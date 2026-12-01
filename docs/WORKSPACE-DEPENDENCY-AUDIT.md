@@ -112,7 +112,7 @@ SBOM, malware detector or certification.
 gates and merged as `2f1ea8d50482ee33f2e1a5850d1a737f21b18bbe`. Its main validation,
 Gitleaks, skill-conform and CodeQL workflows succeeded. The boundary tests,
 blocking audit and receipt upload actually executed in both PR and main runs.
-Main [artifact 15537779768](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46741719460/artifacts/15537779768)
+Main artifact `15537779768` (in the main run linked under S5)
 binds that main SHA; downloaded raw JSON, input and implementation digests match.
 It maps 15 MCP packages within 116 workspace members, with 0 high/critical,
 12 moderate and 2 low occurrences. This verifies the root-workspace integration
