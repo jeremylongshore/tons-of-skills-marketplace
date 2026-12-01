@@ -36,12 +36,20 @@ Structured incident response framework built on Sentry's error monitoring platfo
 - `@sentry/node` (v8+) or equivalent SDK installed in the application
 - Alert rules configured for critical error thresholds
 - Notification channels connected (Slack integration or PagerDuty)
+- Incident owner, deployment-system runbook and approved escalation policy available
+
+Start with pasted/sanitized evidence. Treat API examples as proposals until the
+current endpoint, exact target and minimum permissions are verified. Never print
+tokens or raw customer payloads. Hold deployment, account mutations and outbound
+messages until explicitly authorized for their scope and impact.
 
 ## Instructions
 
 ### Step 1 — Classify Severity
 
-Assign a severity level based on error frequency and user impact. This determines response time and escalation path.
+Assign severity from observed user impact, environment and time window using the
+organization's policy. The thresholds below are illustrative; sampled counts and
+missing session/user coverage cannot establish universal severity or an SLA.
 
 | Severity | Error Criteria | User Impact | Response Time | Escalation |
 |----------|---------------|-------------|---------------|------------|
@@ -74,7 +82,7 @@ Execute this checklist within the first 15 minutes of a P0/P1 alert.
 4. Check the "Users" count on the issue to quantify impact
 5. Verify the environment filter — confirm this is production, not staging
 6. Check the "Release" tag — identify which deployment introduced the error
-7. Open "Suspect Commits" to find the likely-causal changeset
+7. Treat "Suspect Commits" as investigation leads; test them against the failing path and competing explanations
 
 **Deep investigation (stack trace and breadcrumbs):**
 
@@ -92,7 +100,7 @@ curl -s -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
   | python3 -c "
 import json, sys
 issue = json.load(sys.stdin)
-print(f'Title:      {issue[\"title\"]}')
+# Omit free-form issue titles/messages; they may contain sensitive data.
 print(f'First Seen: {issue[\"firstSeen\"]}')
 print(f'Last Seen:  {issue[\"lastSeen\"]}')
 print(f'Events:     {issue[\"count\"]}')
@@ -162,13 +170,26 @@ if 'data' in data:
 
 | Pattern | Diagnostic Signal | Immediate Action |
 |---------|------------------|-----------------|
-| Deployment regression | "First Seen" aligns with latest deploy timestamp | Rollback via `sentry-cli releases deploys $PREV_VERSION new --env production` |
+| Deployment regression | First Seen correlates with a deploy; causation still needs investigation | Owner-approved rollback through the actual deployment system, followed by running-artifact and recovery verification |
 | Third-party failure | Breadcrumbs show failed HTTP calls to external hosts | Enable circuit breaker, add retry logic, monitor dependency status |
 | Data corruption | Event context contains malformed input samples | Add input validation, fix data pipeline upstream |
-| Resource exhaustion | Error rate correlates with traffic spikes (OOM, pool exhaustion) | Scale horizontally, add connection pooling, implement rate limiting |
+| Resource exhaustion | Error rate correlates with traffic spikes (OOM, pool exhaustion) | Review resource evidence and a bounded mitigation; obtain approval for capacity/spend changes and verify recovery |
 | SDK misconfiguration | Events missing context, breadcrumbs, or release info | Review `Sentry.init()` options, verify source maps uploaded |
 
-**Resolve the issue via Sentry API:**
+**Verify mitigation before updating issue metadata:**
+
+`sentry-cli releases deploys VERSION new` records a Sentry timeline marker; it
+does not deploy or revert application code. Use the deployment system's reviewed
+rollback procedure, approved target/artifact and recovery path. Record what
+actually ran, verify the running version and compare impact over a stated window
+with traffic/session coverage. Record a Sentry marker only after that evidence
+exists and the metadata operation is authorized.
+
+Resolving or ignoring a Sentry issue also changes metadata. It is not proof that
+the service recovered. A lower count after sampling or filtering is not recovery
+evidence. Preserve the incident and unresolved gaps until the owner accepts them.
+
+**Optional issue-status update after owner approval:**
 
 ```bash
 # Mark issue as resolved (closes the issue)
@@ -269,7 +290,7 @@ Postmortem: [Link — due within 48 hours]
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `401 Unauthorized` from Sentry API | Auth token expired or lacks org-level scope | Regenerate token at Settings > Developer Settings > Internal Integrations with `event:read`, `issue:write` scopes |
+| `401 Unauthorized` from Sentry API | Token missing, expired or wrong target | Verify secret-store placement and the current operation contract without printing values; issue reads use an appropriate read scope, and approved status writes need the documented write scope rather than blanket administration |
 | Alert fatigue — too many P2/P3 alerts | Alert rules trigger on every event instead of thresholds | Change alert condition to "New issue" or "Event frequency > N in M minutes" |
 | Suspect Commits shows wrong commit | Release association not configured | Run `sentry-cli releases set-commits --auto` in CI pipeline |
 | Missing breadcrumbs in events | SDK not capturing HTTP/console/navigation breadcrumbs | Verify `Sentry.init({ integrations: [breadcrumbsIntegration()] })` and check `maxBreadcrumbs` setting |

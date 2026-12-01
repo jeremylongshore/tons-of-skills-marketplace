@@ -4,6 +4,10 @@
 
 ### Tiered Environments
 
+Illustrative rates only. Validate the environment selector, isolate test
+transport and use actual contract evidence; environment tags are not access
+control. No random error loss is assumed acceptable in production here.
+
 ```typescript
 const config = {
   development: {
@@ -17,7 +21,7 @@ const config = {
     enabled: true,
   },
   production: {
-    sampleRate: 0.5,
+    sampleRate: 1.0,
     tracesSampleRate: 0.01,
     enabled: true,
   },

@@ -1,189 +1,44 @@
-# Network Failure Handling
+# Offline Storage Admission Review
 
-## Offline Event Queue — TypeScript
+The former queue example wrote raw exceptions/context to a fixed plaintext
+`/tmp` path and treated flush completion as a delivery receipt. Do not use that
+implementation. This reference defines review requirements; no durable queue or
+`drainQueue` helper is shipped or claimed production-ready.
 
-```typescript
-// lib/sentry-offline-queue.ts
-import * as Sentry from '@sentry/node';
-import { writeFileSync, readFileSync, existsSync, unlinkSync } from 'fs';
+## Default and Data Boundary
 
-const QUEUE_PATH = process.env.SENTRY_QUEUE_PATH ?? '/tmp/sentry-offline-queue.json';
-const MAX_QUEUED_EVENTS = 1000; // cap to prevent unbounded disk growth
+Keep additional persistence disabled unless there is an approved operational
+need. Prefer the installed SDK's documented behavior and inspect drop/client
+reports. A queue is a new data store: classify errors, stack frames, identifiers,
+context and attachments before deciding what may be retained. A failed scrubber
+must not route its original payload into an offline or alternate destination.
 
-interface QueuedEvent {
-  timestamp: number;
-  error: { name: string; message: string; stack?: string };
-  context?: Record<string, unknown>;
-  tags?: Record<string, string>;
-}
+## Admission Record
 
-/** Buffer an error event to disk when Sentry is unreachable. */
-export function enqueueEvent(
-  error: Error,
-  context?: Record<string, unknown>,
-  tags?: Record<string, string>,
-): void {
-  try {
-    const queue: QueuedEvent[] = existsSync(QUEUE_PATH)
-      ? JSON.parse(readFileSync(QUEUE_PATH, 'utf-8'))
-      : [];
+Record an owner, exact data projection, approved storage location and access,
+retention/deletion policy and recovery decision before implementing persistence.
+Bound event count, total bytes, individual payload size, age, drain concurrency,
+retry count and wall time. A 1,000-item cap alone does not bound bytes or lifetime.
+Specify overflow/expiry behavior and report data loss explicitly.
 
-    queue.push({
-      timestamp: Date.now(),
-      error: { name: error.name, message: error.message, stack: error.stack },
-      context,
-      tags,
-    });
+Use application-owned storage with verified owner/mode, protection appropriate
+to the data policy, safe regular-file/no-symlink handling and crash-safe updates.
+A fixed shared temporary filename or default filesystem permissions do not
+establish those controls. Do not delete a corrupt file automatically: quarantine
+it under the approved retention/incident policy without dumping its contents.
 
-    // Evict oldest events if over capacity
-    if (queue.length > MAX_QUEUED_EVENTS) {
-      queue.splice(0, queue.length - MAX_QUEUED_EVENTS);
-    }
+## Recovery Evidence
 
-    writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2));
-    console.log(`[Sentry Queue] Buffered event (${queue.length} queued)`);
-  } catch (writeError) {
-    console.error('[Sentry Queue] Failed to write queue file:', writeError);
-  }
-}
+Separate local enqueue, capture ID, SDK flush and remote ingestion. Do not delete
+stored evidence merely because capture returned or a flush succeeded. Define the
+actual acknowledgement contract and duplicate/replay behavior before draining.
+Respect SDK/category cooldown and avoid an independent retry storm. Keep unknown
+acceptance as unknown; delivery completeness cannot be inferred from no exception.
 
-/**
- * Drain all queued events to Sentry.
- * Call on startup, after connectivity restores, or on a periodic timer.
- */
-export async function drainQueue(): Promise<number> {
-  if (!existsSync(QUEUE_PATH)) return 0;
+## Offline Verification
 
-  let queue: QueuedEvent[];
-  try {
-    queue = JSON.parse(readFileSync(QUEUE_PATH, 'utf-8'));
-  } catch {
-    console.error('[Sentry Queue] Corrupt queue file — removing');
-    unlinkSync(QUEUE_PATH);
-    return 0;
-  }
-
-  if (queue.length === 0) return 0;
-
-  console.log(`[Sentry Queue] Draining ${queue.length} queued events`);
-
-  for (const item of queue) {
-    Sentry.withScope((scope) => {
-      scope.setTag('offline_queued', 'true');
-      scope.setTag('queued_at', new Date(item.timestamp).toISOString());
-      if (item.tags) {
-        for (const [key, value] of Object.entries(item.tags)) {
-          scope.setTag(key, value);
-        }
-      }
-      if (item.context) scope.setContext('queued_context', item.context);
-
-      const reconstructed = new Error(item.error.message);
-      reconstructed.name = item.error.name;
-      reconstructed.stack = item.error.stack;
-      Sentry.captureException(reconstructed);
-    });
-  }
-
-  // Flush with generous timeout — may be sending many events
-  const flushed = await Sentry.flush(15_000);
-  if (flushed) {
-    unlinkSync(QUEUE_PATH);
-    console.log(`[Sentry Queue] Successfully drained ${queue.length} events`);
-  } else {
-    console.warn('[Sentry Queue] Flush timed out — events may not have been delivered');
-  }
-
-  return queue.length;
-}
-```
-
-## Offline Event Queue — Python
-
-```python
-import json
-import os
-import time
-from pathlib import Path
-from typing import Optional
-import sentry_sdk
-
-QUEUE_PATH = os.getenv("SENTRY_QUEUE_PATH", "/tmp/sentry-offline-queue.json")
-MAX_QUEUED = 1000
-
-def enqueue_event(error: Exception, context: Optional[dict] = None):
-    """Buffer an error event to disk for later replay."""
-    try:
-        queue = json.loads(Path(QUEUE_PATH).read_text()) if Path(QUEUE_PATH).exists() else []
-        queue.append({
-            "timestamp": time.time(),
-            "error": {"type": type(error).__name__, "message": str(error)},
-            "context": context,
-        })
-        if len(queue) > MAX_QUEUED:
-            queue = queue[-MAX_QUEUED:]
-        Path(QUEUE_PATH).write_text(json.dumps(queue, indent=2))
-    except Exception as e:
-        print(f"[Sentry Queue] Write failed: {e}")
-
-def drain_queue() -> int:
-    """Replay queued events to Sentry. Returns count of drained events."""
-    if not Path(QUEUE_PATH).exists():
-        return 0
-    try:
-        queue = json.loads(Path(QUEUE_PATH).read_text())
-    except (json.JSONDecodeError, OSError):
-        Path(QUEUE_PATH).unlink(missing_ok=True)
-        return 0
-
-    for item in queue:
-        with sentry_sdk.push_scope() as scope:
-            scope.set_tag("offline_queued", "true")
-            scope.set_context("queued", item.get("context", {}))
-            sentry_sdk.capture_message(
-                f"[Queued] {item['error']['type']}: {item['error']['message']}",
-                level="error",
-            )
-
-    sentry_sdk.flush(timeout=15)
-    Path(QUEUE_PATH).unlink(missing_ok=True)
-    return len(queue)
-```
-
-## Connectivity Check Pattern
-
-```typescript
-// Periodically check if Sentry is reachable and drain queue
-class ConnectivityMonitor {
-  private intervalId?: ReturnType<typeof setInterval>;
-
-  start(intervalMs = 30_000): void {
-    this.intervalId = setInterval(async () => {
-      const reachable = await this.checkSentryReachable();
-      if (reachable) {
-        const { drainQueue } = await import('./sentry-offline-queue');
-        const count = await drainQueue();
-        if (count > 0) console.log(`[Monitor] Replayed ${count} offline events`);
-      }
-    }, intervalMs);
-  }
-
-  stop(): void {
-    if (this.intervalId) clearInterval(this.intervalId);
-  }
-
-  private async checkSentryReachable(): Promise<boolean> {
-    try {
-      const resp = await fetch('https://sentry.io/api/0/', { method: 'HEAD' });
-      return resp.ok;
-    } catch {
-      return false;
-    }
-  }
-}
-
-export const monitor = new ConnectivityMonitor();
-```
-
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io)*
+Use synthetic records and an inert transport to test byte/count/TTL limits,
+malformed data, disk full/permission errors, symlink targets, concurrent writers,
+crash/restart, partial acknowledgements, duplicates and shutdown deadlines. Do
+not use real customer payloads or a real account as test fixtures. These are
+acceptance requirements, not claims that an implementation or test has run.

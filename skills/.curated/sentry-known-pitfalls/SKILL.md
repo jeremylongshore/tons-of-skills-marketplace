@@ -30,7 +30,7 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Ten production-grade Sentry SDK anti-patterns that silently break error tracking, inflate costs, or leave teams blind to failures. Each pitfall includes the broken pattern, root cause, and production-ready fix.
+Ten Sentry SDK anti-patterns that can break error tracking, inflate costs, or leave teams blind to failures. Each pitfall includes a review example; verify it against the installed SDK and deployment before applying it.
 
 For extended code samples and audit scripts, see [configuration pitfalls](references/configuration-pitfalls.md), [error capture pitfalls](references/error-capture-pitfalls.md), [SDK initialization pitfalls](references/sdk-initialization-pitfalls.md), [integration pitfalls](references/integration-pitfalls.md), and [monitoring pitfalls](references/monitoring-pitfalls.md).
 
@@ -40,6 +40,11 @@ For extended code samples and audit scripts, see [configuration pitfalls](refere
 - Access to the codebase containing `Sentry.init()` configuration
 - Environment variable management (`.env`, secrets manager, or CI/CD vars)
 
+Default to a read-only audit with synthetic examples. Propose exact changes,
+coverage/impact and rollback before owner approval for account or production
+mutations. Notifications require explicit sending authorization; do not dump
+credentials or real event payloads into audit output.
+
 ## Instructions
 
 ### Step 1: Scan for Existing Pitfalls
@@ -48,8 +53,8 @@ For extended code samples and audit scripts, see [configuration pitfalls](refere
 # Hardcoded DSNs (Pitfall 1)
 grep -rn "ingest\.sentry\.io" --include="*.ts" --include="*.js" src/
 
-# 100% sample rates (Pitfall 2)
-grep -rn "sampleRate.*1\.0" --include="*.ts" --include="*.js" src/
+# Full trace collection (Pitfall 2); error sampleRate=1 is not full tracing
+grep -rn "tracesSampleRate.*1\.0" --include="*.ts" --include="*.js" src/
 
 # Missing flush calls (Pitfall 3)
 grep -rn "Sentry\.flush\|Sentry\.close" --include="*.ts" --include="*.js" src/
@@ -60,7 +65,11 @@ grep -rn "@sentry/node" --include="*.tsx" --include="*.jsx" src/
 
 ### Step 2: Pitfall 1 — Hardcoding DSN in Source Code
 
-DSN in source ships in client bundles and cannot be rotated without a deploy. Attackers flood your project with garbage events.
+Keep environment selection outside source. A browser DSN is public even with
+build-time injection; moving it into an environment variable does not hide it
+or prevent event spam. Replacing an injected browser DSN still needs a deploy.
+Review server-side abuse controls separately, and never expose an auth token
+through the same injection mechanism.
 
 ```typescript
 // WRONG
@@ -76,9 +85,11 @@ Sentry.init({ dsn: process.env.SENTRY_DSN });
 // app.ts: Sentry.init({ dsn: __SENTRY_DSN__ });
 ```
 
-### Step 3: Pitfall 2 — `sampleRate: 1.0` in Production
+### Step 3: Pitfall 2 — Unreviewed Trace Volume in Production
 
-100% sampling sends every trace. At 500K requests/day, overage is ~$371/month.
+`sampleRate` controls errors; `tracesSampleRate` controls tracing. Keeping error
+sampling at `1.0` does not mean every request is traced. Review trace volume and
+actual category rates; do not infer a fixed monthly cost from request count.
 
 ```typescript
 // WRONG
@@ -292,7 +303,7 @@ See [audit script](references/configuration-pitfalls.md) for a bash script that 
 | Pitfall | Symptom | Fix |
 |---------|---------|-----|
 | Hardcoded DSN | Spam events from attackers | `process.env.SENTRY_DSN` or build-time injection |
-| `sampleRate: 1.0` | 10-50x cost overrun | `tracesSampler` with per-endpoint rates |
+| Unreviewed trace sampling | Unexpected trace volume | Review `tracesSampleRate`/`tracesSampler`, actual category costs and coverage; error sampling is separate |
 | No `flush()` | Zero events from Lambda/CLI | `await Sentry.flush(2000)` before exit |
 | `beforeSend` drops all | Events silently vanish | Always end with `return event` |
 | Release mismatch | Minified stack traces | Single `SENTRY_RELEASE` env var |

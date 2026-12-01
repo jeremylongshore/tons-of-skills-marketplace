@@ -1,41 +1,83 @@
-# Data Scrubbing
+# Error-Event Minimization Review
 
-## Data Scrubbing
-
-### 1. Built-in Scrubbing (Server-Side)
-
-Enable in Sentry Dashboard:
-
-1. Project Settings > Security & Privacy
-2. Enable "Data Scrubber"
-3. Configure sensitive fields
-
-### 2. Client-Side Scrubbing
+An error-event `beforeSend` hook runs before that event is transmitted. It does
+not establish coverage for every enabled producer. The examples below illustrate
+selected fields only; add domain-specific synthetic cases and an intercepted
+transport before using a reviewed configuration. Unknown or malformed data must
+not take an unsanitized fallback path.
 
 ```typescript
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
+  sendDefaultPii: false,
 
-  beforeSend(event) {
-    // Scrub user data
+  beforeSend(event, hint) {
+    // --- Scrub sensitive headers ---
+    if (event.request?.headers) {
+      for (const name of Object.keys(event.request.headers)) {
+        if (['authorization', 'cookie', 'x-api-key', 'x-auth-token'].includes(name.toLowerCase())) {
+          delete event.request.headers[name];
+        }
+      }
+    }
+
+    // --- Scrub request body fields ---
+    if (event.request?.data) {
+      try {
+        const data = typeof event.request.data === 'string'
+          ? JSON.parse(event.request.data)
+          : { ...event.request.data };
+
+        const sensitiveKeys = [
+          'password', 'passwd', 'secret', 'token',
+          'ssn', 'credit_card', 'card_number', 'cvv',
+          'api_key', 'apiKey', 'access_token', 'refresh_token',
+        ];
+        for (const key of Object.keys(data)) {
+          if (sensitiveKeys.some(s => key.toLowerCase().includes(s))) {
+            data[key] = '[REDACTED]';
+          }
+        }
+        event.request.data = JSON.stringify(data);
+      } catch {
+        return null; // Unreviewed body format: do not send the original payload
+      }
+    }
+
+    // --- Scrub PII from exception messages ---
+    if (event.exception?.values) {
+      for (const exc of event.exception.values) {
+        if (exc.value) {
+          // Email addresses
+          exc.value = exc.value.replace(
+            /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,
+            '[EMAIL_REDACTED]'
+          );
+          // IPv4 addresses
+          exc.value = exc.value.replace(
+            /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g,
+            '[IP_REDACTED]'
+          );
+          // Credit card numbers (with optional separators)
+          exc.value = exc.value.replace(
+            /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,
+            '[CC_REDACTED]'
+          );
+          // Bearer tokens in messages
+          exc.value = exc.value.replace(
+            /Bearer\s+[A-Za-z0-9\-._~+/]+=*/g,
+            'Bearer [TOKEN_REDACTED]'
+          );
+        }
+      }
+    }
+
+    // --- Scrub user context ---
     if (event.user) {
       delete event.user.email;
       delete event.user.ip_address;
-    }
-
-    // Scrub request body
-    if (event.request?.data) {
-      const data = JSON.parse(event.request.data);
-      delete data.password;
-      delete data.creditCard;
-      delete data.ssn;
-      event.request.data = JSON.stringify(data);
-    }
-
-    // Scrub cookies
-    if (event.request?.cookies) {
-      delete event.request.cookies.session;
-      delete event.request.cookies.auth;
+      // IDs can also identify people. Retain only with an explicit policy basis.
+      delete event.user.id;
     }
 
     return event;
@@ -43,24 +85,54 @@ Sentry.init({
 });
 ```
 
-### 3. Sensitive Fields Configuration
+Python equivalent using `before_send`:
 
-```typescript
-Sentry.init({
-  dsn: process.env.SENTRY_DSN,
+```python
+import re
 
-  // Don't send specific data
-  sendDefaultPii: false, // Disable automatic PII collection
+def before_send(event, hint):
+    # Scrub emails from exception messages
+    if 'exception' in event:
+        for exc in event['exception'].get('values', []):
+            if exc.get('value'):
+                exc['value'] = re.sub(
+                    r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',
+                    '[EMAIL_REDACTED]',
+                    exc['value']
+                )
+                exc['value'] = re.sub(
+                    r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b',
+                    '[IP_REDACTED]',
+                    exc['value']
+                )
 
-  beforeBreadcrumb(breadcrumb, hint) {
-    // Scrub sensitive data from breadcrumbs
-    if (breadcrumb.category === 'xhr') {
-      const url = breadcrumb.data?.url;
-      if (url?.includes('password') || url?.includes('token')) {
-        return null;
-      }
-    }
-    return breadcrumb;
-  },
-});
+    # Strip user PII
+    if 'user' in event:
+        event['user'].pop('email', None)
+        event['user'].pop('ip_address', None)
+
+    # Scrub request headers
+    request = event.get('request', {})
+    headers = request.get('headers', {})
+    for key in list(headers):
+        if key.lower() in ('authorization', 'cookie', 'x-api-key', 'x-auth-token'):
+            headers.pop(key, None)
+
+    return event
+
+sentry_sdk.init(
+    dsn=os.environ["SENTRY_DSN"],
+    send_default_pii=False,
+    before_send=before_send,
+)
 ```
+
+## Verification Boundaries
+
+Use synthetic canaries and an intercepted/disabled transport. Check mixed-case
+headers, malformed bodies, exception text and explicitly attached identity.
+These examples cover selected error fields only; inspect other context, stack
+frame data, breadcrumbs and integrations separately. A truncation or hash is not
+proof of anonymization. For breadcrumbs, inspect the installed `beforeBreadcrumb`
+contract and test URLs, queries and breadcrumb data rather than assuming an error
+hook covers them. Server-side controls remain a separate storage defense.

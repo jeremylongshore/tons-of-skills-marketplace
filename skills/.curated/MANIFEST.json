@@ -8,18 +8,18 @@
     "run_id": 162,
     "total": 3307,
     "grades": {
-      "A": 2867,
-      "B": 160,
+      "A": 2868,
+      "B": 159,
       "C": 122,
       "D": 154,
       "F": 4
     },
-    "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2"
+    "grades_csv_sha256": "d75d6f03bddbcb2c988b96e2e0e22701c8a5afaf4bbb19cdc56f94eb8b66c772"
   },
   "selection": {
     "resolver": "graded∩first-party",
     "count": 2426,
-    "sha256": "86c380f7df28027e7403e645fcb82ee74ece4174e197883536370a9379b342c8"
+    "sha256": "d2d19f072e4a959e581ed29da0d3c0cc10fca4fb690fc4c541afbb59d4fe0a50"
   },
   "count": 2426,
   "skills": [
@@ -30233,7 +30233,7 @@
       "category": "saas-packs",
       "plugin": "sentry-pack",
       "recorded_grade": "A",
-      "recorded_score": "100",
+      "recorded_score": "99",
       "fresh_grade": "A",
       "run_id": 162,
       "files": [
@@ -30459,7 +30459,7 @@
       "category": "saas-packs",
       "plugin": "sentry-pack",
       "recorded_grade": "B",
-      "recorded_score": "88",
+      "recorded_score": "87",
       "fresh_grade": "B",
       "run_id": 162,
       "files": [
@@ -30552,9 +30552,9 @@
       "source_path": "plugins/saas-packs/sentry-pack/skills/sentry-security-basics",
       "category": "saas-packs",
       "plugin": "sentry-pack",
-      "recorded_grade": "B",
-      "recorded_score": "86",
-      "fresh_grade": "B",
+      "recorded_grade": "A",
+      "recorded_score": "91",
+      "fresh_grade": "A",
       "run_id": 162,
       "files": [
         "SKILL.md",

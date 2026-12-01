@@ -923,6 +923,11 @@ jobs:
         if: matrix.test-type == 'mcp-plugins'
         run: node --test scripts/supabase-pack-examples.test.mjs
 
+      - name: Test Sentry safety recipes offline
+        timeout-minutes: 2
+        if: matrix.test-type == 'mcp-plugins'
+        run: node --test scripts/sentry-safety-recipes.test.mjs
+
       - name: Build MCP plugins
         if: matrix.test-type == 'mcp-plugins'
         env:
