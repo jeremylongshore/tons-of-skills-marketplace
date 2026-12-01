@@ -43,8 +43,8 @@ Native scope is the five current callers of the reusable publication signer:
 
 This is **not the complete M4 pack deliverable**. The downloadable plugin,
 category and aggregate archives produced by
-[build-cowork-zips.mjs](../scripts/build-cowork-zips.mjs) still need their own
-content inventory/BOM and retained publication binding. They are not covered by
+[build-cowork-zips.mjs](../scripts/build-cowork-zips.mjs) now have a separate [content inventory/BOM implementation](COWORK-SBOM.md),
+with retained signed publication binding still open. They are not covered by
 a root workspace dependency graph. The SBOM child and parent remain open until
 that distribution scope and their other acceptance requirements are resolved.
 
@@ -142,9 +142,10 @@ is its completed-publication receipt. This feature preserves that existing trust
 boundary and makes missing evidence visible; it does not independently query
 every registry to reconstruct deleted or interrupted receipts.
 
-**U1 (open):** per-plugin/category/aggregate Cowork archive bills and their signed
-publication binding. Required for the full M4 scope; do not close the child from
-native workflow coverage alone.
+**U1 (partial):** per-plugin/category/aggregate Cowork archive
+[content bills](COWORK-SBOM.md) are implemented; their signed deployment/publication
+binding remains open. Required for the full M4 scope; do not close the child from
+native workflow coverage or generated bills alone.
 
 **U2 (open):** execution of these new handoff/retention steps for a real approved
 publication and independent verification of the retained result. No release,

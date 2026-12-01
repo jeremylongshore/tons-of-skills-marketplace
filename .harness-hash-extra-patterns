@@ -24,3 +24,9 @@ scripts/publication-sbom-contract.mjs
 scripts/retain-publication-sboms.mjs
 scripts/completed-mcp-publications.mjs
 scripts/safe-fs.mjs
+
+# Static archive inventory producer and binding checks
+scripts/build-cowork-zips.mjs
+scripts/cowork-archive-sbom.mjs
+scripts/validate-cowork-sboms.mjs
+scripts/publication-policy.cjs
