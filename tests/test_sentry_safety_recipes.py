@@ -5,9 +5,8 @@ import io
 import re
 import sys
 import types
-import unittest
+import unittest.mock
 from pathlib import Path
-from unittest import mock
 
 
 RECIPE = (
@@ -34,7 +33,7 @@ class SentrySafetyRecipeTests(unittest.TestCase):
             get_client=lambda: types.SimpleNamespace(is_active=lambda: True),
         )
         namespace = {}
-        with mock.patch.dict(sys.modules, {"sentry_sdk": sdk}):
+        with unittest.mock.patch.dict(sys.modules, {"sentry_sdk": sdk}):
             exec(compile(block.group(1), str(RECIPE), "exec"), namespace)
         return namespace, options
 
