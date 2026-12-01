@@ -7,7 +7,7 @@ description: |
   results. Trigger with "validate this skill", "grade my skill", "deep eval",
   "check SKILL.md", or "/validate-skillmd".
 allowed-tools: "Read,Edit,Write,Bash(python3:*),Bash(pnpm:*),Bash(scripts/run-jrig-eval.sh:*),Glob,Grep,AskUserQuestion"
-version: 7.2.0
+version: 7.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code; requires Python 3, optionally the repository-pinned J-Rig CLI
