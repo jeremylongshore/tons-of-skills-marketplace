@@ -40,7 +40,9 @@ evidence. Volume reduction alone does not prove lower invoices or complete captu
 ## Prerequisites
 
 - Sentry account with a project DSN configured
-- `SENTRY_AUTH_TOKEN` with `org:read` and `project:write` scopes (Settings > Auth Tokens)
+- For approved API reads, a server-side token scoped to the selected endpoints
+  (for example `org:read` for organization usage); request `project:write` only
+  for a separately approved client-key change, never as a read-only prerequisite
 - `SENTRY_ORG` and `SENTRY_PROJECT` slugs known
 - SDK installed: `@sentry/node` (npm) or `sentry-sdk` (pip)
 - Current event volume visible at `sentry.io/stats/`

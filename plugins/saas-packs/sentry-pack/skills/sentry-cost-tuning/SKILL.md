@@ -159,7 +159,9 @@ The `tracesSampler` function receives a `samplingContext` with the transaction `
 
 ### Step 4 — Drop Noisy Events with `beforeSend`
 
-The `beforeSend` hook fires for every error event before it is sent to Sentry. Returning `null` drops the event entirely — it never counts against quota.
+`beforeSend` can inspect events that reach this hook. Earlier sampling and
+filters may already have discarded an event. Returning `null` prevents this
+event's ingestion; verify category-specific accounting separately.
 
 ```typescript
 import * as Sentry from '@sentry/node';
@@ -273,7 +275,7 @@ from a plan label; document what it drops and how that is observed.
 
 ```bash
 # Set rate limit: 1000 errors per hour per DSN key
-curl -s -X PUT \
+curl --fail --silent --show-error -X PUT \
   -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"rateLimit": {"window": 3600, "count": 1000}}' \
