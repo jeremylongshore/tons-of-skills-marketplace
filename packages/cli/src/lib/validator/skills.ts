@@ -449,7 +449,7 @@ export async function findSkillFiles(baseDir: string): Promise<string[]> {
         const fullPath = path.join(dir, entry.name);
         if (entry.isDirectory()) {
           await walkDir(fullPath);
-        } else if (entry.name === 'SKILL.md' && fullPath.includes('/skills/')) {
+        } else if (entry.name === 'SKILL.md' && fullPath.split(path.sep).includes('skills')) {
           skillFiles.push(fullPath);
         }
       }

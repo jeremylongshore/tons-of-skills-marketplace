@@ -3,8 +3,226 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { buildPublishCandidateReport } from './publish-candidate-report.mjs';
 import { parseSourceRecord, resolvePluginProvenance } from './plugin-provenance.mjs';
+
+const publisherPath = path.join(process.cwd(), 'scripts/publish-candidate-report.mjs');
+
+function versionFixture(t) {
+  const root = fixture();
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const git = (...args) =>
+    execFileSync(
+      'git',
+      [
+        '-c',
+        'user.name=Fixture',
+        '-c',
+        'user.email=fixture@example.invalid',
+        '-c',
+        'commit.gpgsign=false',
+        ...args,
+      ],
+      { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    ).trim();
+  git('init', '-q', '-b', 'main');
+  const relativeDir = 'plugins/security/example';
+  const directory = packageFixture(root, relativeDir, { name: '@intentsolutionsio/example' });
+  const manifest = path.join(directory, 'package.json');
+  const commit = () => {
+    git('add', '--all');
+    git('commit', '-q', '-m', 'fixture');
+    return git('rev-parse', 'HEAD');
+  };
+  const base = commit();
+  const report = (sha = git('rev-parse', 'HEAD')) =>
+    buildPublishCandidateReport({
+      root,
+      all: true,
+      scope: '@intentsolutionsio/',
+      requireVersionChange: sha,
+    });
+  const changeVersion = (version) =>
+    writeJson(manifest, {
+      name: '@intentsolutionsio/example',
+      version,
+    });
+  return { root, git, directory, relativeDir, manifest, commit, base, report, changeVersion };
+}
+
+test('version gate skips source and package metadata edits even when npm has no version', (t) => {
+  const f = versionFixture(t);
+  fs.writeFileSync(path.join(f.directory, 'README.md'), 'Updated instructions');
+  writeJson(f.manifest, {
+    name: '@intentsolutionsio/example',
+    version: '1.0.0',
+    description: 'metadata repair',
+  });
+  const sha = f.commit();
+  // The legacy selector still admits this row: the new gate must remove it
+  // without consulting the network or relying on an existing npm release.
+  assert.equal(
+    buildPublishCandidateReport({ root: f.root, all: true }).firstPartyCandidates.length,
+    1,
+  );
+  const report = f.report(sha);
+  assert.deepEqual(report.firstPartyCandidates, []);
+  assert.deepEqual(report.refused, []);
+  assert.equal(report.unchangedVersionSkipped[0].reasonCode, 'UNCHANGED_PACKAGE_VERSION');
+  assert.deepEqual(report.versionIntent, { headSha: sha, baseSha: f.base });
+});
+
+test('version gate retains explicit version changes and genuinely new packages', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1-rc.1+build.2');
+  packageFixture(f.root, 'plugins/security/new', { name: '@intentsolutionsio/new' });
+  const report = f.report(f.commit());
+  assert.deepEqual(report.refused, []);
+  assert.deepEqual(
+    report.firstPartyCandidates.map((row) => [row.name, row.versionIntent]),
+    [
+      ['@intentsolutionsio/example', 'VERSION_CHANGED'],
+      ['@intentsolutionsio/new', 'NEW_PACKAGE'],
+    ],
+  );
+});
+
+test('version gate recognizes a genuine root commit without treating shallow history as one', (t) => {
+  const f = versionFixture(t);
+  const report = f.report(f.base);
+  assert.equal(report.versionIntent.baseSha, null);
+  assert.equal(report.firstPartyCandidates[0].versionIntent, 'NEW_PACKAGE');
+});
+
+test('version gate preserves mirror, private and refused provenance classifications', (t) => {
+  const f = versionFixture(t);
+  packageFixture(f.root, 'plugins/security/mirror', {
+    name: '@intentsolutionsio/mirror',
+    source: JSON.stringify({ synced_from: { repo: 'owner/repo', path: 'mirror' } }),
+  });
+  packageFixture(f.root, 'plugins/security/private', {
+    name: '@intentsolutionsio/private',
+    privateValue: true,
+  });
+  packageFixture(f.root, 'plugins/security/bad', {
+    name: '@intentsolutionsio/bad',
+    source: '{bad',
+  });
+  const sha = f.commit();
+  const before = buildPublishCandidateReport({ root: f.root, all: true });
+  const after = f.report(sha);
+  for (const key of ['mirrorSkipped', 'privateSkipped', 'refused', 'nonPackageIgnored']) {
+    assert.deepEqual(after[key], before[key]);
+  }
+  assert.deepEqual(after.firstPartyCandidates, []);
+});
+
+test('version gate refuses malformed previous versions and changed package identities', (t) => {
+  for (const badBase of [
+    'not-json',
+    '{"name":"@intentsolutionsio/example"}',
+    '{"name":"@intentsolutionsio/example","version":"01.0.0"}',
+  ]) {
+    const f = versionFixture(t);
+    fs.writeFileSync(f.manifest, badBase);
+    f.commit();
+    f.changeVersion('1.0.1');
+    const report = f.report(f.commit());
+    assert.deepEqual(report.firstPartyCandidates, []);
+    assert.equal(report.refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+  }
+  const f = versionFixture(t);
+  writeJson(f.manifest, { name: '@intentsolutionsio/renamed', version: '1.0.1' });
+  assert.equal(f.report(f.commit()).refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+});
+
+test('version gate refuses symlink manifests at either revision', (t) => {
+  const f = versionFixture(t);
+  fs.renameSync(f.manifest, path.join(f.directory, 'actual.json'));
+  fs.symlinkSync('actual.json', f.manifest);
+  assert.equal(f.report(f.commit()).refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+  fs.unlinkSync(f.manifest);
+  f.changeVersion('1.0.1');
+  assert.equal(f.report(f.commit()).refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+});
+
+test('version gate refuses mismatched working-tree identities and wrong or abbreviated SHAs', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  assert.equal(f.report().refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+  const sha = f.commit();
+  assert.throws(() => f.report(sha.slice(0, 12)), /full publication commit/);
+  assert.throws(() => f.report(f.base), /does not match/);
+});
+
+test('version gate refuses shallow history rather than mistaking its boundary for a new package', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  const sha = f.commit();
+  const clone = path.join(f.root, 'shallow');
+  f.git('clone', '-q', '--depth', '1', `file://${f.root}`, clone);
+  assert.throws(
+    () =>
+      buildPublishCandidateReport({
+        root: clone,
+        all: true,
+        requireVersionChange: sha,
+      }),
+    /complete Git history/,
+  );
+});
+
+test('version gate compares the merge first parent, not the side branch or a moving main', (t) => {
+  const f = versionFixture(t);
+  f.git('branch', 'side');
+  f.changeVersion('1.0.1');
+  const base = f.commit();
+  f.git('checkout', '-q', 'side');
+  fs.writeFileSync(path.join(f.directory, 'README.md'), 'Metadata from side branch');
+  f.commit();
+  f.git('checkout', '-q', 'main');
+  f.git('merge', '-q', '--no-ff', 'side', '-m', 'fixture merge');
+  const report = f.report();
+  assert.equal(report.versionIntent.baseSha, base);
+  assert.deepEqual(report.firstPartyCandidates, []);
+  assert.equal(report.unchangedVersionSkipped.length, 1);
+});
+
+test('publisher CLI applies the gate and exits nonzero for refused evidence', (t) => {
+  const f = versionFixture(t);
+  fs.writeFileSync(path.join(f.directory, 'README.md'), 'Metadata edit');
+  const sha = f.commit();
+  const run = () =>
+    spawnSync(
+      process.execPath,
+      [
+        publisherPath,
+        '--all',
+        '--scope',
+        '@intentsolutionsio/',
+        '--require-version-change',
+        sha,
+        '--json',
+      ],
+      { cwd: f.root, encoding: 'utf8' },
+    );
+  const skipped = run();
+  assert.equal(skipped.status, 0, skipped.stderr);
+  assert.equal(JSON.parse(skipped.stdout).firstPartyCandidates.length, 0);
+  f.changeVersion('1.0.1');
+  const refused = run();
+  assert.equal(refused.status, 1, refused.stderr);
+  assert.equal(JSON.parse(refused.stdout).refused[0].reasonCode, 'VERSION_INTENT_REFUSED');
+});
+
+test('automatic publisher filters exact-SHA version intent before emitting job candidates', () => {
+  const workflow = fs.readFileSync('.github/workflows/publish-changed-packages.yml', 'utf8');
+  const filter = workflow.indexOf('--require-version-change "$PUBLISH_SHA"');
+  const output = workflow.indexOf("jq -c '.firstPartyCandidates' /tmp/publish-report.json");
+  assert.ok(filter > 0 && output > filter);
+  assert.match(workflow.slice(filter, output), /unchangedVersionSkipped/);
+});
 
 function fixture() {
   return fs.mkdtempSync(path.join(os.tmpdir(), 'plugin-provenance-'));
