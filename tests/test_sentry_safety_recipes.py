@@ -49,6 +49,17 @@ class SentrySafetyRecipeTests(unittest.TestCase):
         namespace["init_sentry_safe"]("synthetic-dsn", before_send=lambda event, hint: None)
         self.assertIsNone(options["before_send"]({"message": "synthetic"}, {}))
 
+    def test_malformed_configured_hook_is_contained(self):
+        for hook in (False, 0, ""):
+            with self.subTest(hook=hook):
+                namespace, options = self.load_recipe()
+                namespace["init_sentry_safe"]("synthetic-dsn", before_send=hook)
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    result = options["before_send"]({"message": "private-event-canary"}, {})
+                self.assertIsNone(result)
+                self.assertNotIn("private-", output.getvalue())
+
     def test_sanitized_replacement_is_preserved(self):
         namespace, options = self.load_recipe()
         sanitized = {"message": "sanitized"}

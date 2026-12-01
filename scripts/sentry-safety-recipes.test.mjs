@@ -54,6 +54,15 @@ test('an absent hook keeps the event without inventing a delivery receipt', asyn
   assert.equal(await fixture.options().beforeSend(event, {}), event);
 });
 
+test('malformed configured hooks are dropped rather than treated as absent', async () => {
+  for (const hook of [false, null, 0, '']) {
+    const fixture = recipe();
+    fixture.exports.initSentrySafe('synthetic-dsn', { beforeSend: hook });
+    assert.equal(await fixture.options().beforeSend({ message: 'private-event-canary' }, {}), null);
+    assert.doesNotMatch(fixture.logs.join('\n'), /private-/);
+  }
+});
+
 test('an intentional null drop is preserved and the hook is called once', async () => {
   const fixture = recipe();
   let calls = 0;

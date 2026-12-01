@@ -26,22 +26,12 @@ npx sentry-cli releases finalize "$SENTRY_RELEASE"
 
 When quota is exceeded, Sentry returns 429 and the SDK silently drops events. Without monitoring, you lose data during peak traffic.
 
-```typescript
-// Prevention: enable spike protection
-// Sentry Dashboard > Settings > Spike Protection > Enable
-
-// Client-side: circuit breaker pattern
-let sentryDisabled = false;
-let disabledUntil = 0;
-
-Sentry.init({
-  beforeSend(event) {
-    if (sentryDisabled && Date.now() < disabledUntil) return null;
-    sentryDisabled = false;
-    return event;
-  },
-});
-```
+Inspect applicable cooldown/category headers and the installed SDK's native
+handling. A `beforeSend` flag without an actual transport failure signal is not
+an outage circuit breaker, and a locally returned event ID does not prove remote
+health. Do not add an immediate retry loop or use a hook to recover an earlier
+sampling/filter drop. Review any additional breaker against version-specific
+signals, bounded concurrency/deadlines and inert failure fixtures before use.
 
 ---
 *[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io) | [jeremylongshore.com](https://jeremylongshore.com)*

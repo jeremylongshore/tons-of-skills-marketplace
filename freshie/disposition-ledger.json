@@ -3,7 +3,7 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
+    "sha256": "d75d6f03bddbcb2c988b96e2e0e22701c8a5afaf4bbb19cdc56f94eb8b66c772",
     "artifact_count": 3307
   },
   "rule_order": [
@@ -28871,7 +28871,7 @@
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-incident-runbook/SKILL.md",
       "grade": "A",
-      "score": 100,
+      "score": 99,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -29003,7 +29003,7 @@
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-rate-limits/SKILL.md",
       "grade": "B",
-      "score": 88,
+      "score": 87,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -29057,8 +29057,8 @@
     },
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-security-basics/SKILL.md",
-      "grade": "B",
-      "score": 86,
+      "grade": "A",
+      "score": 91,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",

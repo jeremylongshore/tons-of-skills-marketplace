@@ -22,8 +22,8 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2867,
-        "B": 160,
+        "A": 2868,
+        "B": 159,
         "C": 122,
         "D": 154,
         "F": 4
@@ -112,8 +112,8 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2867,
-            "B": 160,
+            "A": 2868,
+            "B": 159,
             "C": 122,
             "D": 154,
             "F": 4
@@ -131,8 +131,8 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2867,
-          "B": 160,
+          "A": 2868,
+          "B": 159,
           "C": 122,
           "D": 154,
           "F": 4
@@ -3371,14 +3371,14 @@
       "status": "partial",
       "values": {
         "coverage": {
-          "conditional_envelopes": 44,
-          "containers": 243,
+          "conditional_envelopes": 45,
+          "containers": 244,
           "containers_with_sites": 16,
           "counts_overlap": true,
           "jobs": 28,
           "opaque_actions": 74,
-          "run_containers": 169,
-          "unreviewed_run_containers": 153,
+          "run_containers": 170,
+          "unreviewed_run_containers": 154,
           "workflows": 3
         },
         "repository_unbounded_total": null,
@@ -3450,7 +3450,7 @@
           {
             "authority": [
               {
-                "line": 962,
+                "line": 967,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3463,7 +3463,7 @@
             "promotion": null,
             "rationale": "Test failure is accumulated and propagated by the final fail check in this bound run body.",
             "run_line": 74,
-            "step": 10,
+            "step": 11,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3531,7 +3531,7 @@
           {
             "authority": [
               {
-                "line": 1181,
+                "line": 1186,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3549,7 +3549,7 @@
             "promotion": null,
             "rationale": "Only grep's no-match status 1 is normalized; find traversal and exclusion-filter failures remain blocking under pipefail, including partial discovery output. Extracted-workflow tests preserve pytest arguments and failures.",
             "run_line": 25,
-            "step": 18,
+            "step": 19,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3637,7 +3637,7 @@
             "promotion": null,
             "rationale": "Full-lane optional runtime installation remains best-effort without case-specific failure authority; the three-file fixture dependency closure is installed strictly afterward in both lanes.",
             "run_line": 14,
-            "step": 15,
+            "step": 16,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3650,7 +3650,7 @@
             "promotion": null,
             "rationale": "Report versus gate role and bounds are unresolved; the later CLI marker does not apply.",
             "run_line": 11,
-            "step": 24,
+            "step": 25,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3661,13 +3661,13 @@
             "observed_deadline": {
               "date": "2026-12-14",
               "expiry_adjudicated": false,
-              "source_line": 1298
+              "source_line": 1303
             },
             "owner": null,
             "promotion": null,
             "rationale": "The CLI marker and historical issue reference do not establish a current owner.",
             "run_line": 57,
-            "step": 24,
+            "step": 25,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3745,7 +3745,7 @@
             "promotion": null,
             "rationale": "Only grep's no-match status 1 selects no-test/Python/test:ci branches; operational errors in all four queries terminate before package commands. Remaining discovery-policy disposition is unresolved.",
             "run_line": 31,
-            "step": 10,
+            "step": 11,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3822,7 +3822,7 @@
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
+        "dolt_commit": "vc8uehee5q448im87ulvcdgmroeh7p6m",
         "header_total_skills": 2730,
         "run_id": 162,
         "skill_row_delta": 0,
@@ -3842,26 +3842,26 @@
       "status": "target_met",
       "values": {
         "compliance_rows": 3307,
-        "export_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
+        "export_dolt_commit": "vc8uehee5q448im87ulvcdgmroeh7p6m",
         "export_run_id": 162,
         "grades_csv_rows": 3307,
-        "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
+        "grades_csv_sha256": "d75d6f03bddbcb2c988b96e2e0e22701c8a5afaf4bbb19cdc56f94eb8b66c772",
         "histogram_grades": {
-          "A": 2867,
-          "B": 160,
+          "A": 2868,
+          "B": 159,
           "C": 122,
           "D": 154,
           "F": 4
         },
         "histogram_total": 3307,
         "immutable_grade_counts": {
-          "A": 2867,
-          "B": 160,
+          "A": 2868,
+          "B": 159,
           "C": 122,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
+        "inventory_dolt_commit": "vc8uehee5q448im87ulvcdgmroeh7p6m",
         "inventory_run_id": 162,
         "target_lag_runs": 0
       }

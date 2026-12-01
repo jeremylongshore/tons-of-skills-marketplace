@@ -65938,8 +65938,7 @@
         "Write",
         "Edit",
         "Grep",
-        "Bash(grep:*)",
-        "Bash(curl:*)"
+        "Bash(grep:*)"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65947,7 +65946,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) bash(curl:*) "
+      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) "
     },
     {
       "type": "skill",

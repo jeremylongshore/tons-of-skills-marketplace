@@ -22,7 +22,7 @@ export function initSentrySafe(
       async beforeSend(event, hint) {
         // Missing hooks keep SDK behavior; configured privacy/filter hooks own
         // their keep/drop decision. Never turn an intentional null into a send.
-        if (!options.beforeSend) return event;
+        if (options.beforeSend === undefined) return event;
         try {
           const filtered = await options.beforeSend(event, hint);
           if (filtered === null) return null;
@@ -94,7 +94,9 @@ function writeToFallbackLog(): void {
 
 The hook wrapper stays after the option spread so a caller cannot replace it.
 It awaits supported asynchronous JavaScript hooks, preserves `null`, and drops
-the event on invalid results or exceptions. Losing this telemetry is preferable
+the event on invalid results or exceptions. A malformed configured hook is not
+an absent hook: non-callable values are contained by the same drop path.
+Losing this telemetry is preferable
 to bypassing a failed privacy control. It does not make an absent hook a scrubber
 or cover other producers such as logs, replay and attachments. Verify the installed
 SDK contract and required collection controls separately.

@@ -11,7 +11,7 @@ description: 'Configure Sentry security settings and data protection.
   "sentry data scrubbing", "secure sentry", "sentry GDPR".
 
   '
-allowed-tools: Read, Write, Edit, Grep, Bash(grep:*), Bash(curl:*)
+allowed-tools: Read, Write, Edit, Grep, Bash(grep:*)
 version: 1.51.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
@@ -32,10 +32,16 @@ Configure Sentry's security posture: PII scrubbing with `beforeSend`, built-in d
 
 ## Prerequisites
 
-- Sentry project created with Owner or Admin role
+- Existing read access to the relevant project and sanitized SDK configuration; use additional permissions only for an explicitly approved operation
 - `@sentry/node` >= 8.x or `@sentry/browser` >= 8.x installed (or `sentry-sdk` >= 2.x for Python)
 - Compliance requirements identified (GDPR, SOC 2, HIPAA, CCPA)
 - List of sensitive data patterns for your domain (PII fields, API keys, tokens)
+- Installed SDK version, enabled producers and accountable security/privacy owner identified
+
+Default to a read-only review and synthetic, intercepted tests. Record proposed
+changes, exact targets, impact and rollback before seeking approval for account
+mutations. Never print tokens or real customer payloads. Configuration examples
+are partial illustrations, not proof of legal compliance or production coverage.
 
 ## Instructions
 
@@ -49,7 +55,7 @@ https://<public-key>@o<org-id>.ingest.us.sentry.io/<project-id>
 
 - The DSN **cannot** read data, delete events, or modify settings
 - It is safe to ship in client-side JavaScript bundles
-- Restrict abuse via **Allowed Domains** (Project Settings > Client Keys > Configure)
+- Review available origin restrictions and quotas for abuse defense; origin headers and a public DSN are not strong authentication of every sender
 
 Auth tokens **ARE secrets** — they grant API access to read/write/delete data:
 
@@ -69,24 +75,26 @@ Auth tokens **ARE secrets** — they grant API access to read/write/delete data:
 
 ### Step 2 — Disable Default PII Collection
 
-`sendDefaultPii` defaults to `false` — but always set it explicitly so intent is clear:
+First identify the installed SDK and its collection contract. Older JavaScript
+versions use `sendDefaultPii`; newer versions provide `dataCollection` controls.
+Do not copy the legacy flag into an unknown version and infer that collection is
+disabled. Explicit context and enabled integrations need separate review.
+
+For a version that documents this legacy option, an illustrative setting is:
 
 ```typescript
 import * as Sentry from '@sentry/node';
 
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
-  sendDefaultPii: false, // explicit: no IPs, no cookies, no user-agent
+  sendDefaultPii: false, // legacy option only; not a universal no-PII guarantee
 });
 ```
 
-When `sendDefaultPii: false` (default):
-
-- **No IP addresses** attached to events
-- **No cookies** sent in request data
-- **No user-agent** strings in request headers
-- **No request body** data captured
-- User context must be set manually via `Sentry.setUser()`
+Inventory automatic and explicit user/context data, headers, bodies, logs, replay,
+attachments and instrumentation separately. Keep untested producers unknown.
+An identifier or hash may remain personal data; do not label it anonymous merely
+because it is not an email address. Check the Python version's contract separately.
 
 ```python
 # Python equivalent
@@ -100,125 +108,11 @@ sentry_sdk.init(
 
 ### Step 3 — Client-Side PII Scrubbing with beforeSend
 
-`beforeSend` runs before every event leaves the client. Use it to strip PII that leaks into error messages, request data, or breadcrumbs:
-
-```typescript
-Sentry.init({
-  dsn: process.env.SENTRY_DSN,
-  sendDefaultPii: false,
-
-  beforeSend(event, hint) {
-    // --- Scrub sensitive headers ---
-    if (event.request?.headers) {
-      delete event.request.headers['Authorization'];
-      delete event.request.headers['Cookie'];
-      delete event.request.headers['X-Api-Key'];
-      delete event.request.headers['X-Auth-Token'];
-    }
-
-    // --- Scrub request body fields ---
-    if (event.request?.data) {
-      try {
-        const data = typeof event.request.data === 'string'
-          ? JSON.parse(event.request.data)
-          : { ...event.request.data };
-
-        const sensitiveKeys = [
-          'password', 'passwd', 'secret', 'token',
-          'ssn', 'credit_card', 'card_number', 'cvv',
-          'api_key', 'apiKey', 'access_token', 'refresh_token',
-        ];
-        for (const key of Object.keys(data)) {
-          if (sensitiveKeys.some(s => key.toLowerCase().includes(s))) {
-            data[key] = '[REDACTED]';
-          }
-        }
-        event.request.data = JSON.stringify(data);
-      } catch {
-        // non-JSON body — leave as-is
-      }
-    }
-
-    // --- Scrub PII from exception messages ---
-    if (event.exception?.values) {
-      for (const exc of event.exception.values) {
-        if (exc.value) {
-          // Email addresses
-          exc.value = exc.value.replace(
-            /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g,
-            '[EMAIL_REDACTED]'
-          );
-          // IPv4 addresses
-          exc.value = exc.value.replace(
-            /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g,
-            '[IP_REDACTED]'
-          );
-          // Credit card numbers (with optional separators)
-          exc.value = exc.value.replace(
-            /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g,
-            '[CC_REDACTED]'
-          );
-          // Bearer tokens in messages
-          exc.value = exc.value.replace(
-            /Bearer\s+[A-Za-z0-9\-._~+/]+=*/g,
-            'Bearer [TOKEN_REDACTED]'
-          );
-        }
-      }
-    }
-
-    // --- Scrub user context ---
-    if (event.user) {
-      delete event.user.email;
-      delete event.user.ip_address;
-      // Keep event.user.id for issue grouping (non-PII identifier)
-    }
-
-    return event;
-  },
-});
-```
-
-Python equivalent using `before_send`:
-
-```python
-import re
-
-def before_send(event, hint):
-    # Scrub emails from exception messages
-    if 'exception' in event:
-        for exc in event['exception'].get('values', []):
-            if exc.get('value'):
-                exc['value'] = re.sub(
-                    r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',
-                    '[EMAIL_REDACTED]',
-                    exc['value']
-                )
-                exc['value'] = re.sub(
-                    r'\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b',
-                    '[IP_REDACTED]',
-                    exc['value']
-                )
-
-    # Strip user PII
-    if 'user' in event:
-        event['user'].pop('email', None)
-        event['user'].pop('ip_address', None)
-
-    # Scrub request headers
-    request = event.get('request', {})
-    headers = request.get('headers', {})
-    for key in ['Authorization', 'Cookie', 'X-Api-Key']:
-        headers.pop(key, None)
-
-    return event
-
-sentry_sdk.init(
-    dsn=os.environ["SENTRY_DSN"],
-    send_default_pii=False,
-    before_send=before_send,
-)
-```
+Review the installed error-hook contract and the partial TypeScript/Python
+examples in [data scrubbing](references/data-scrubbing.md). Test mixed-case
+headers, malformed bodies, explicit identity and hook failures with synthetic
+canaries and an intercepted transport. Keep unsupported formats and untested
+producers unresolved; never recover a failed privacy hook by returning raw data.
 
 ### Step 4 — Server-Side Data Scrubbing Rules
 
@@ -229,10 +123,14 @@ Configure in **Project Settings > Security & Privacy**:
 | **Data Scrubber** | Auto-scrubs fields matching common PII patterns (enabled by default) |
 | **Sensitive Fields** | Custom field names to always scrub: `password`, `ssn`, `credit_card_number`, `api_key`, `secret`, `token`, `authorization` |
 | **Safe Fields** | Fields excluded from scrubbing (e.g., `transaction_id`, `correlation_id`) |
-| **Scrub IP Addresses** | Removes or zeroes IP addresses on all events |
+| **Scrub IP Addresses** | Review available IP scrubbing and verify its product/field coverage |
 | **Scrub Credit Cards** | Detects and removes card number patterns |
 
 Organization-wide defaults: **Organization Settings > Security & Privacy** applies to all projects unless overridden at project level.
+
+Confirm available controls in the actual deployment. Server-side scrubbing is a
+storage defense; it does not prove restricted data never left the application or
+that existing records, exports or backups were erased.
 
 Advanced scrubbing rules (regex-based) can target specific event paths:
 
@@ -274,7 +172,8 @@ Sentry.init({
 });
 ```
 
-Also configure **Allowed Domains** in **Project Settings > Client Keys (DSN) > Configure** to prevent unauthorized origins from sending events to your DSN:
+Where supported, review **Allowed Domains** as an origin restriction for the client key.
+It is not proof that every sender is authenticated or authorized:
 
 ```
 example.com
@@ -304,39 +203,39 @@ Report-To: {"group":"sentry","max_age":86400,"endpoints":[{"url":"https://o12345
 Content-Security-Policy: default-src 'self'; report-to sentry
 ```
 
-### Step 7 — GDPR Data Deletion
+### Step 7 — Review an Erasure Request Before Any Destruction
 
-Sentry supports right-to-erasure requests via API:
+1. Establish the case authority, requester verification and accountable owner.
+   Use a case identifier in the report, not a raw subject identifier or token.
+2. Inventory the exact organization/projects and relevant data categories,
+   including available exports and other copies. Record denied reads, pagination,
+   missing products and retention information as gaps.
+3. A subject search is a lead, not authorization to delete matching issues.
+   Shared issues can contain other people's events. Document collateral impact;
+   never pipe search results into deletion or expose an arbitrary-user erase route.
+4. Propose exact resource operations using the currently documented provider
+   contract and minimum permissions. Hold destructive action until the owner
+   approves its scope and collateral impact. Do not escalate to blanket admin
+   because a request returns 403.
+5. Keep operation acceptance, observed resource state and whole-case acceptance
+   separate. A queued response, 404, empty search or retention window alone does
+   not prove all copies were erased or a legal request completed.
 
-```bash
-# Delete a specific issue and all its events
-curl -X DELETE \
-  -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
-  "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/issues/$ISSUE_ID/"
-
-# Delete events by tag (find issues for a specific user first)
-curl -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
-  "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/issues/?query=user.id:$USER_ID" \
-  | jq '.[].id' \
-  | xargs -I{} curl -X DELETE \
-    -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
-    "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/issues/{}/"
-```
-
-For bulk deletion, use **Organization Settings > Data Privacy > Data Removal Requests** (Business/Enterprise plans).
-
-Data retention settings: **Organization Settings > Subscription > Event Retention** — configure 30/60/90-day retention windows to auto-purge old data.
+For the detailed case-review boundary, see
+[Sentry data handling](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/68fc0b776833955bda1095f5df6d3ec2c21f7738/plugins/saas-packs/sentry-pack/skills/sentry-data-handling/SKILL.md). This skill produces a
+review and proposed next steps; it does not execute erasure or certify compliance.
 
 ### Step 8 — Auth Token Hygiene Checklist
 
 ```bash
 # Scan codebase for leaked auth tokens
-grep -rn "sntrys_" --include="*.ts" --include="*.js" --include="*.py" \
+grep -rl "sntrys_" --include="*.ts" --include="*.js" --include="*.py" \
   --include="*.env*" --include="*.yaml" --include="*.yml" \
   --exclude-dir=node_modules --exclude-dir=.git .
 
-# Sentry auth tokens start with "sntrys_" — any match is a leak
-# If found: revoke immediately at sentry.io/settings/auth-tokens/
+# Print filenames only, never matching credential values.
+# A match needs review; other token formats and historical exposure remain in scope.
+# For an exposed active token: revoke/rotate through the authorized owner.
 ```
 
 Token best practices:
@@ -345,36 +244,39 @@ Token best practices:
 - **Minimal scopes** — `project:releases` + `org:read` for CI source map uploads
 - **Set expiration dates** — 90 days max for CI tokens
 - **Rotate quarterly** — calendar reminder, automate if possible
-- **Audit via API** — `GET /api/0/api-tokens/` to list all active tokens
+- **Audit ownership and use** through the currently documented token inventory; a partial list is not proof that every active token was reviewed
 
 ## Output
 
-After completing these steps you will have:
+Write a review distinguishing observed configuration, synthetic checks and gaps:
 
-- `sendDefaultPii: false` set explicitly in SDK init
-- `beforeSend` callback stripping emails, IPs, credit cards, auth headers, and tokens from events
-- Server-side data scrubber enabled with custom sensitive field list
-- `denyUrls` / `allowUrls` filtering out third-party noise in browser projects
-- Allowed Domains restricting which origins can send events
-- CSP `report-uri` configured for security header violation reporting
-- GDPR deletion workflow documented and tested
-- Auth tokens stored in CI secrets with minimal scopes and expiration dates
+- Installed-version collection controls and enabled producers inventoried
+- Proposed minimization and synthetic pre-transmission checks, with untested fields/producers explicit
+- Server-side storage defenses reviewed separately from transmission and erasure
+- Browser URL-filter configuration and its coverage/visibility tradeoffs recorded
+- Origin restriction and ingestion-abuse limitations documented
+- Proposed CSP report endpoint and available verification evidence recorded
+- Erasure scope, collateral impact, authority and unresolved evidence recorded; no case completion claimed
+- Token placement, scopes, ownership and expiry evidence recorded without token values
 
 ## Error Handling
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| PII appears in captured events | `sendDefaultPii: true` or PII embedded in error messages | Set `sendDefaultPii: false`; add `beforeSend` scrubbing for error message patterns |
-| Auth token leaked in repo | Token committed to version control | Revoke at sentry.io/settings/auth-tokens/ immediately; rotate; add `sntrys_` pattern to `.gitignore` and pre-commit hooks |
+| PII appears in captured events | Versioned collection or explicit data paths are not controlled | Inspect installed SDK and producers, minimize before transmission, and use synthetic intercepted tests; do not assert one flag covers every path |
+| Auth token leaked in repo | Token committed to version control | Authorized revocation/rotation and exposure review; `.gitignore` does not revoke a token or remove committed history |
 | Events from unknown domains | DSN used by unauthorized origins | Configure Allowed Domains in Project Settings > Client Keys > Configure |
 | CSP reports not appearing | Wrong report URI or missing `sentry_key` param | Use the Security Headers endpoint from Project Settings, not the main DSN |
 | `beforeSend` drops all events | Callback returns `null` instead of `event` | Ensure every code path returns the `event` object; return `null` only to intentionally drop |
 | Server scrubber too aggressive | Safe fields being redacted | Add field names to the Safe Fields list in Security & Privacy settings |
-| GDPR delete returns 403 | Auth token missing `project:admin` scope | Generate a new token with `project:admin` scope for deletion operations |
+| Erasure operation denied or incomplete | Missing authority, resource scope or permissions | Hold the operation and resolve exact scope/owner authorization; never grant blanket administration or declare the case complete |
 
 ## Examples
 
-### TypeScript — Full Production Init
+### TypeScript — Partial Legacy Error-Hook Illustration
+
+Use only after checking SDK compatibility and adding tests for the actual
+producer inventory. This example does not establish production privacy coverage.
 
 ```typescript
 import * as Sentry from '@sentry/node';
@@ -401,10 +303,8 @@ Sentry.init({
       delete event.request.headers['Cookie'];
     }
 
-    // Scrub user PII, keep ID for grouping
-    if (event.user) {
-      event.user = { id: event.user.id };
-    }
+    // Drop user identity here; pseudonymous IDs need their own policy basis.
+    delete event.user;
 
     return event;
   },
@@ -472,6 +372,6 @@ sentry_sdk.init(
 
 ## Next Steps
 
-- **sentry-alerts-config** — set up alert rules for security-related events
-- **sentry-performance-monitoring** — configure tracing with PII-safe transaction names
-- **sentry-release-tracking** — source map uploads with scoped auth tokens
+- **sentry-incident-runbook** — investigate security-related events with scoped incident evidence
+- **sentry-performance-tracing** — review tracing and its separate data paths
+- **sentry-release-management** — review source-map uploads and their privileged credentials
