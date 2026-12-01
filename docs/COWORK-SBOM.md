@@ -1,15 +1,15 @@
 # Cowork archive content bills
 
-| Document control             | Value                                                                                  |
-| ---------------------------- | -------------------------------------------------------------------------------------- |
-| ID / type; schema / template | SBOM-002 / design and verification; 1 / blueprint-docs tailored design 3.0.0           |
-| Status                       | Content and served-publication integration implemented; live signed acceptance pending |
-| Owner / reviewers            | Repository maintainers / implementation PR; no completed review asserted               |
-| Created / updated / review   | 2026-12-01 / 2026-12-01 / next distribution change or 2027-01-01                       |
-| Classification               | Public; downloadable file names, sizes and hashes                                      |
-| Sources                      | S1–S7 below; existing [native SBOM design](SBOM.md)                                    |
-| Assumptions / unknowns       | A1 and U1–U3 below                                                                     |
-| Related work / supersession  | `claude-xx4k.13`, `claude-24x2`; extends SBOM-001, supersedes no publication policy    |
+| Document control             | Value                                                                               |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| ID / type; schema / template | SBOM-002 / design and verification; 1 / blueprint-docs tailored design 3.0.0        |
+| Status                       | Content and served-publication integration verified for the dated deployment below  |
+| Owner / reviewers            | Repository maintainers / implementation PR; no completed review asserted            |
+| Created / updated / review   | 2026-12-01 / 2026-12-01 / next distribution change or 2027-01-01                    |
+| Classification               | Public; downloadable file names, sizes and hashes                                   |
+| Sources                      | S1–S7 below; existing [native SBOM design](SBOM.md)                                 |
+| Assumptions / unknowns       | A1 and U1–U3 below                                                                  |
+| Related work / supersession  | `claude-xx4k.13`, `claude-24x2`; extends SBOM-001, supersedes no publication policy |
 
 The Cowork builder now writes one adjacent CycloneDX 1.6 bill for every plugin,
 category and aggregate ZIP. A bill inventories the static files actually appended
@@ -34,7 +34,7 @@ Every requirement below is owned by repository maintainers, priority P1.
 | REQ-ARCH-03 | Preserve existing quarantine/MCP exclusions, hidden/sensitive-name filtering and symlink omission. Refuse unsafe paths, duplicate names and unsupported entries. | Fixture tests include quarantined/MCP units, hidden files, a key filename, linked files, linked source roots and traversal.                                                  |
 | REQ-ARCH-04 | Make ZIPs and bills repeatable for the same content and executable status. Preserve executable files.                                                            | Sorted entries, fixed ZIP timestamps and normalized 0644/0755 permissions; rebuild after source mtime changes produces identical ZIP/bill bytes.                             |
 | REQ-ARCH-05 | Require generated bindings in the marketplace build and existing validation workflow.                                                                            | The normal build invokes the validator; fixture tests execute through the existing `ci/emit-evidence/*.test.mjs` CI lane. No required context or security exception changes. |
-| REQ-ARCH-06 | Bind each actually deployed archive to retained signed publication evidence. Build output alone is insufficient.                                                 | Implemented in the post-deployment collector and existing trusted signing workflow; live acceptance remains U2.                                                              |
+| REQ-ARCH-06 | Bind each actually deployed archive to retained signed publication evidence. Build output alone is insufficient.                                                 | Implemented in the post-deployment collector and existing trusted signing workflow; dated live acceptance recorded below.                                                    |
 
 S5 (verified source, not live installation): the [pinned reusable VPS workflow](https://github.com/jeremylongshore/.github/blob/829cd9717866025072a1ac2cad4a325fb14677ba/.github/workflows/vps-deploy.yml) triggers a server command. The local canonical `intent-os/ops/deploy/force-commands/deploy-tonsofskills.sh` source fetches `main` and rebuilds. Neither source inspection establishes the installed server revision.
 
@@ -134,10 +134,10 @@ S6 (implemented and fixture-tested): [build receipt](../scripts/build-cowork-rec
 S7 (verified consumer source): the pinned dashboard revision
 `546f4fc0a0e7c2a07e5144a61691de0a87bf5e26` allows the existing
 `emit-evidence.yml@refs/heads/main` identity and supports multiple canonical
-statements per bundle. Its actual verifier successfully checked the existing
-five-bundle production gate manifest with signatures and inclusion proofs in an
-isolated memory-only ingest. That baseline does not prove the new archive
-publication path. No consumer allowlist or production store was changed.
+statements per bundle. Its actual verifier checked the retained archive
+publication below, including signatures, certificate identity and inclusion
+proofs, in an isolated memory-only ingest. No consumer allowlist or production
+store was changed; a production dashboard render was not tested.
 
 ## Operation, verification and open acceptance
 
@@ -180,7 +180,34 @@ publisher trusts authenticated GitHub step receipts and the deployed server's
 HTTPS build label, then checks all observed bytes. This is not a claim that a
 compromised server cannot forge its own label, nor a remote hardware attestation.
 
-**U1 (implemented, operational acceptance pending):** the served-revision and
+### Dated live acceptance: 2026-12-01
+
+The ordinary automatic [deployment run 46720146611](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46720146611)
+completed successfully for source
+`30d4bf089694c2d124dfbdb800affdc01480b37c`. The resulting
+[collection and signing run 46721464537](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46721464537)
+confirmed every served ZIP and bill, checked ZIP members, waited for all three
+exact-source protected contexts and successfully signed and retained the result.
+All six primary source workflows and the deployment-triggered E2E run completed
+successfully. No manual deployment, workflow dispatch or signing trial was used.
+
+The [retained publication manifest](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/download/evidence-latest/cowork-publication-manifest-30d4bf089694c2d124dfbdb800affdc01480b37c-46721464537-1.json)
+has SHA-256
+`a882a47b2105347e96cc536166360cfed347bb0a2f2c4505c011117bdb4fea44`.
+At `2026-12-01T19:09:11Z`, the unmodified pinned consumer described in S7
+verified **seven signed bundles and 433 statements** against that independently
+selected source SHA and its existing trusted workflow identity. The retained-byte
+checker then verified **430 original bills**, totaling **17,040,842 UTF-8 bytes**,
+against their signed publication facts. These contain 411 plugin, 18 category
+and one aggregate inventory. The ingest used memory-only stores and did not
+modify production storage or render a dashboard.
+
+This is evidence for that source and deployment, not a standing guarantee for
+later builds or native npm/MCP publications. The [native acceptance](SBOM.md#verification-and-unresolved-acceptance)
+and parent provenance/rights work remain open. Retained release assets are not
+WORM storage and an owner can remove them.
+
+**U1 (verified for the dated deployment):** the served-revision and
 all-unit collection, grouping and retention path is implemented and exercised
 with real producer/assembler code and explicit service fixtures. The canonical
 server-command source rebuilds rather than deploying CI's candidate artifact;
@@ -188,9 +215,11 @@ its installed revision was not inspected or changed. The collector requires the
 served revision to match the recorded deployment, so an intervening main update
 or inconsistent publication fails visibly rather than receiving a signature.
 
-**U2 (open):** Independently verify an approved publication/deployment and the
-retained signed result. Offline tests and a local website build are not that
-acceptance. No manual deployment, release, tag or signing trial is performed here.
+**U2 (verified for the dated deployment):** the automatic deployment, retained
+signed result, pinned consumer signature/identity/inclusion-proof checks and
+retained bill byte bindings passed as recorded above. Later publications require
+their own evidence; this observation does not establish native publication or
+production dashboard acceptance.
 
 **U3 (open in the parent):** Historical archives, source dispositions, tonone
 provenance and rights/licensing gaps remain tracked separately. Current content

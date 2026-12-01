@@ -44,8 +44,8 @@ Native scope is the five current callers of the reusable publication signer:
 This is **not the complete M4 pack deliverable**. The downloadable plugin,
 category and aggregate archives produced by
 [build-cowork-zips.mjs](../scripts/build-cowork-zips.mjs) now have a separate [content inventory/BOM implementation](COWORK-SBOM.md),
-with the served-publication signing integration implemented and live signed
-acceptance still open. They are not covered by
+with [dated served-publication signature and retained-byte acceptance](COWORK-SBOM.md#dated-live-acceptance-2026-12-01)
+verified. They are not covered by
 a root workspace dependency graph. The SBOM child and parent remain open until
 that distribution scope and their other acceptance requirements are resolved.
 
@@ -54,13 +54,13 @@ that distribution scope and their other acceptance requirements are resolved.
 Owner for every requirement is repository maintainers; priority P1. These are
 implementation requirements, not new merge or legal-approval gates.
 
-| ID          | Requirement / rationale                                                                                                                                                                                                                                        | Status / verification                                                                             |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| REQ-SBOM-01 | Supply an appropriate bill for each supported plugin/pack publication unit; a native dependency bill cannot substitute for a static archive inventory.                                                                                                         | Native and Cowork implementations present; live signed acceptance remains. S1/S2; TEST-SBOM-01–03 |
-| REQ-SBOM-02 | Retain the actual SBOM bytes corresponding to every positively recorded native publication, including known partial batch successes. Never turn selected candidates, dry runs or skipped existing versions into publication claims.                            | Implemented; S3/S5; TEST-SBOM-01/02                                                               |
-| REQ-SBOM-03 | Before signing, bind the input artifact to this run/head and check its file digests, supported format and package identity. Before retention, check attachment digests against the canonical signed-payload metadata.                                          | Implemented; S3/S4; TEST-SBOM-01/02                                                               |
-| REQ-SBOM-04 | Resolve the selected npm workspaces from the frozen lockfile without running install lifecycle scripts. Reject a missing declared production dependency or mismatched package identity/version. Preserve all observed edges when dependency identities repeat. | Implemented; S2; TEST-SBOM-01–03                                                                  |
-| REQ-SBOM-05 | Preserve existing source eligibility, required contexts, kernel row format, Cosign version and OIDC identity. Test with synthetic receipts and unsigned assembly fixtures without publishing or performing a signing trial.                                    | Implemented boundary; S1/S3/S6; TEST-SBOM-01/02                                                   |
+| ID          | Requirement / rationale                                                                                                                                                                                                                                        | Status / verification                                                                                                          |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| REQ-SBOM-01 | Supply an appropriate bill for each supported plugin/pack publication unit; a native dependency bill cannot substitute for a static archive inventory.                                                                                                         | Native and Cowork implementations present; dated Cowork acceptance verified, native acceptance remains. S1/S2; TEST-SBOM-01–03 |
+| REQ-SBOM-02 | Retain the actual SBOM bytes corresponding to every positively recorded native publication, including known partial batch successes. Never turn selected candidates, dry runs or skipped existing versions into publication claims.                            | Implemented; S3/S5; TEST-SBOM-01/02                                                                                            |
+| REQ-SBOM-03 | Before signing, bind the input artifact to this run/head and check its file digests, supported format and package identity. Before retention, check attachment digests against the canonical signed-payload metadata.                                          | Implemented; S3/S4; TEST-SBOM-01/02                                                                                            |
+| REQ-SBOM-04 | Resolve the selected npm workspaces from the frozen lockfile without running install lifecycle scripts. Reject a missing declared production dependency or mismatched package identity/version. Preserve all observed edges when dependency identities repeat. | Implemented; S2; TEST-SBOM-01–03                                                                                               |
+| REQ-SBOM-05 | Preserve existing source eligibility, required contexts, kernel row format, Cosign version and OIDC identity. Test with synthetic receipts and unsigned assembly fixtures without publishing or performing a signing trial.                                    | Implemented boundary; S1/S3/S6; TEST-SBOM-01/02                                                                                |
 
 **ADR-SBOM-01 — Transfer files separately from job-output JSON.** The publisher
 uploads only its generated `.cdx.json` files, with an error on an empty upload,
@@ -145,15 +145,19 @@ is its completed-publication receipt. This feature preserves that existing trust
 boundary and makes missing evidence visible; it does not independently query
 every registry to reconstruct deleted or interrupted receipts.
 
-**U1 (partial):** per-plugin/category/aggregate Cowork archive
+**U1 (verified for the dated Cowork deployment):** per-plugin/category/aggregate archive
 [content bills](COWORK-SBOM.md) are implemented; their signed deployment/publication
-binding is implemented but awaits actual signed-path acceptance. Required for the full M4 scope; do not close the child from
-native workflow coverage or generated bills alone.
+binding passed actual collection/signing, independent pinned-consumer crypto and
+all 430 retained-byte checks for source `30d4bf089694c2d124dfbdb800affdc01480b37c`.
+See the dated acceptance record for the immutable asset and digest. Native live
+publication acceptance remains U2; do not close the child from Cowork evidence alone.
 
-**U2 (open):** execution of these new handoff/retention steps for a real approved
-publication and independent verification of the retained result. No release,
-tag push, manual workflow dispatch, signing trial, provider/account access or
-model evaluation was performed to validate this implementation.
+**U2 (open for native publications):** execution of these new handoff/retention
+steps for a real approved native publication and independent verification of its
+retained result. Cowork acceptance does not establish the native workflow path.
+No native publication or protected-environment approval was manufactured to
+validate it. The implementation work used no manual workflow dispatch, signing
+trial, provider/account access or model evaluation.
 
 **U3 (open):** historical releases without retained bills, unsupported BOM shapes
 and registry acceptance not represented by a surviving positive receipt. Do not
