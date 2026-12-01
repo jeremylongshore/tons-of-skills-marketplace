@@ -96,7 +96,9 @@ TEST-SBOM-01/02. No publisher, signing or protection approval is supplied here.
 The generator emits the repository's supported CycloneDX 1.6 **npm production
 dependency graph subset**. The contract checks component identity/purls, graph
 references, duplicate identities and root identity. It rejects unsupported
-fields and credential-bearing or query-bearing distribution URLs. It is not a
+fields and distribution URLs with user information, queries or fragments. These
+shape checks do not establish that every metadata value is public or free of
+sensitive information; publication review still owns that assessment. It is not a
 general CycloneDX schema validator, a license inventory, a complete archive file
 inventory or an assertion that every optional runtime dependency was exercised.
 
