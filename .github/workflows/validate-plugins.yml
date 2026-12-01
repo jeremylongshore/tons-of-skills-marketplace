@@ -2002,6 +2002,11 @@ jobs:
       - name: Run gate test corpus
         run: node --test scripts/check-submission-docs.test.mjs
 
+      - name: Check installed authoring document templates
+        run: |
+          node --test scripts/sync-skill-doc-templates.test.mjs
+          node scripts/sync-skill-doc-templates.mjs --check
+
       - name: Check new plugins carry their tier's submission documents
         if: github.event_name == 'pull_request'
         env:

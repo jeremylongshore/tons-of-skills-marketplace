@@ -236,6 +236,29 @@ loading is sufficient for the authoring modes here.
 
 - Static resources (images, configs, data files)
 
+### Operator / forge requirements and architecture
+
+For an Intent Solutions operator/forge pack, start the requested per-skill
+requirements and architecture documents from the installed
+[PRD template](prd-template.md) and [architecture template](ard-template.md).
+Use Read to inspect both and Write to scaffold `docs/PRD.md` and `docs/ADR.md`
+(or preserve an existing per-skill `PRD.md` / `ARD.md` convention). Keep these
+records separate from runtime SKILL.md and do not overwrite existing decisions.
+The installed templates are self-contained generated copies of the marketplace's
+`templates/skill-docs/` authority; no checkout or network fetch is needed to copy them.
+
+Fill the operator extension: every story and FR needs its original pain ID/source,
+observable acceptance, exact eval-spec criterion and supporting check.
+Unknown historical mappings stay unknown with an owner. Bind architecture
+decisions to those requirements, justify tools and trust boundaries, describe
+L1/L2/L3 disclosure and specify positive/negative evaluation hooks. Mark
+unverified surfaces `[UNVERIFIED - needs doc cite]` and hold them out of executable
+examples. Keep static, fixture, model and live results separate; placeholders,
+doc presence or a planned test are not acceptance evidence. Author the documents
+from the actual supplied scope and evidence, then remove instruction lines.
+This conditional extension does not add documents to ordinary personal skills
+or authorize evaluation, platform access, billable work or publication.
+
 ### Step 6: Validate
 
 Run validation (see `${CLAUDE_SKILL_DIR}/references/validation-rules.md`):

@@ -6,6 +6,16 @@
 
 export const GENERATED_ARTIFACT_REGISTRY = [
   {
+    id: 'skill-creator-document-templates',
+    kind: 'generated_projection',
+    tracking: 'tracked',
+    pattern:
+      /^plugins\/skill-enhancers\/skill-creator\/skills\/skill-creator\/references\/(?:prd|ard)-template\.md$/,
+    canonical: 'templates/skill-docs/PRD.md and ADR.md',
+    regenerate: 'node scripts/sync-skill-doc-templates.mjs',
+    why: 'Self-contained installed authoring templates; byte parity is checked by the submission-documents CI job',
+  },
+  {
     id: 'epic-1-scorecard',
     kind: 'generated_projection',
     tracking: 'tracked',
