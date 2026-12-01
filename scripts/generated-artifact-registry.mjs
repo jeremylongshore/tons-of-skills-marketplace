@@ -171,6 +171,17 @@ export const GENERATED_ARTIFACT_REGISTRY = [
     why: 'runtime static-asset copy of the canonical build data; ~28.5MB when tracked',
   },
   {
+    id: 'cowork-build-receipt',
+    kind: 'generated_projection',
+    tracking: 'untracked',
+    pattern: /^marketplace\/public\/cowork-build\.json$/,
+    pathspec: ':(top)marketplace/public/cowork-build.json',
+    glob: 'marketplace/public/cowork-build.json',
+    canonical: 'checked-out Git HEAD/state and marketplace/public/downloads/manifest.json',
+    regenerate: 'node scripts/build-cowork-receipt.mjs',
+    why: 'build-specific source and manifest binding; never commit a stale receipt',
+  },
+  {
     id: 'cowork-downloads',
     kind: 'generated_projection',
     tracking: 'untracked',

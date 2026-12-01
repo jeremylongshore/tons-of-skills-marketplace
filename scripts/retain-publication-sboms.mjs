@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { safeReadFile, safeWriteFileAtomic } from './safe-fs.mjs';
 import { validatePublicationBom } from './publication-sbom-contract.mjs';
+import { validateArchiveBom } from './cowork-archive-sbom.mjs';
 
 const fail = (code) => {
   throw new Error(code);
@@ -60,7 +61,7 @@ function publications(report) {
   return report.publications.map((p) => {
     if (
       !p ||
-      !['npm', 'mcp-registry', 'github-release'].includes(p.channel) ||
+      !['npm', 'mcp-registry', 'github-release', 'cowork-download'].includes(p.channel) ||
       typeof p.name !== 'string' ||
       !p.name ||
       p.name.length > 2048 ||
@@ -69,6 +70,37 @@ function publications(report) {
       names.has(p.name)
     )
       fail('INVALID_SBOM_PUBLICATION_REPORT');
+    if (p.channel === 'cowork-download') {
+      if (
+        !/^(?:(?:plugins|bundles)\/[a-z0-9]+(?:-[a-z0-9]+)*\.zip|claude-code-plugins-all\.zip)$/.test(
+          p.name,
+        )
+      )
+        fail('INVALID_COWORK_PUBLICATION_FACTS');
+      const fields = [
+        'channel',
+        'name',
+        'version',
+        'artifact_digest',
+        'sbom_digest',
+        'sbom_format',
+        'deployment_run_id',
+        'deployment_run_attempt',
+        'build_receipt_digest',
+        'manifest_digest',
+      ];
+      if (
+        Object.keys(p).length !== fields.length ||
+        fields.some((key) => !Object.hasOwn(p, key)) ||
+        !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(p.version ?? '') ||
+        !/^sha256:[a-f0-9]{64}$/.test(p.artifact_digest ?? '') ||
+        !positive(p.deployment_run_id) ||
+        !positive(p.deployment_run_attempt) ||
+        !/^sha256:[a-f0-9]{64}$/.test(p.build_receipt_digest ?? '') ||
+        !/^sha256:[a-f0-9]{64}$/.test(p.manifest_digest ?? '')
+      )
+        fail('INVALID_COWORK_PUBLICATION_FACTS');
+    }
     names.add(p.name);
     const fact = Object.fromEntries(
       [
@@ -80,12 +112,33 @@ function publications(report) {
         'artifact_digest',
         'sbom_digest',
         'sbom_format',
+        'deployment_run_id',
+        'deployment_run_attempt',
+        'build_receipt_digest',
+        'manifest_digest',
       ]
         .filter((k) => p[k] !== undefined)
         .map((k) => [k, p[k]]),
     );
     return fact;
   });
+}
+function validateForPublication(bom, fact) {
+  if (fact.channel === 'cowork-download') {
+    return validateArchiveBom(bom, {
+      name: fact.name,
+      version: fact.version,
+      checksum: fact.artifact_digest.slice(7),
+    });
+  }
+  validatePublicationBom(bom);
+  const unit = bom.metadata.component;
+  if (
+    unit.name !== (fact.package_name ?? fact.name) ||
+    (fact.channel === 'npm' && unit.version !== fact.version)
+  )
+    fail('SBOM_PUBLICATION_IDENTITY_MISMATCH');
+  return bom;
 }
 export function verifySbomFiles(report, root) {
   const facts = publications(report);
@@ -103,19 +156,14 @@ export function verifySbomFiles(report, root) {
     const content = bytes.toString('utf8');
     if (!Buffer.from(content, 'utf8').equals(bytes)) fail('NON_UTF8_SBOM');
     const sha = digest(bytes);
-    const bom = validatePublicationBom(parse(bytes));
+    const bom = parse(bytes);
     byDigest.set(sha, { digest: sha, content, bom });
   }
   const used = new Set();
   for (const fact of facts) {
     const file = byDigest.get(fact.sbom_digest);
     if (!file) fail('MISSING_OR_CHANGED_SBOM_BYTES');
-    const unit = file.bom.metadata.component;
-    if (
-      unit.name !== (fact.package_name ?? fact.name) ||
-      (fact.channel === 'npm' && unit.version !== fact.version)
-    )
-      fail('SBOM_PUBLICATION_IDENTITY_MISMATCH');
+    validateForPublication(file.bom, fact);
     used.add(fact.sbom_digest);
   }
   if (used.size !== byDigest.size) fail('UNREPORTED_SBOM_BYTES');
@@ -157,25 +205,40 @@ export function embedSboms(manifest, report, attachments, sourceSha) {
       digest(bytes) !== attachment.digest
     )
       fail('INVALID_SBOM_ATTACHMENTS');
-    const bom = validatePublicationBom(parse(bytes));
+    const bom = parse(bytes);
     for (const fact of facts.filter((f) => f.sbom_digest === attachment.digest)) {
-      if (
-        bom.metadata.component.name !== (fact.package_name ?? fact.name) ||
-        (fact.channel === 'npm' && bom.metadata.component.version !== fact.version)
-      )
-        fail('SBOM_PUBLICATION_IDENTITY_MISMATCH');
+      validateForPublication(bom, fact);
     }
   }
   const found = new Set();
   for (const row of manifest.rows) {
+    const payload = row.evidencePayload;
     if (
       row.sourceSha !== sourceSha ||
-      !Array.isArray(row.evidencePayload) ||
-      row.bundle?.storage_key !== digest(canonical(row.evidencePayload))
+      !Array.isArray(payload) ||
+      !payload.length ||
+      row.bundle?.storage_key !== digest(canonical(payload)) ||
+      row.bundle.row_count !== payload.length ||
+      (row.gateResults !== undefined &&
+        canonical(row.gateResults) !== canonical(payload.map((s) => s.predicate)))
     )
       fail('SBOM_EVIDENCE_PAYLOAD_BINDING_MISMATCH');
-    for (const s of row.evidencePayload) {
+    const subjects = [
+      ...new Map(
+        payload.flatMap((s) =>
+          Array.isArray(s?.subject) ? s.subject.map((v) => [canonical(v), v]) : [],
+        ),
+      ).values(),
+    ];
+    const uris = [...new Set(payload.map((s) => s?.predicateType))];
+    if (
+      canonical(row.bundle.subject_set) !== canonical(subjects) ||
+      canonical(row.bundle.predicate_uri_set) !== canonical(uris)
+    )
+      fail('SBOM_EVIDENCE_METADATA_MISMATCH');
+    for (const s of payload) {
       const predicate = s?.predicate;
+      if (predicate?.commit_sha !== sourceSha) fail('SBOM_EVIDENCE_SOURCE_MISMATCH');
       const name = predicate?.gate_name;
       if (typeof name !== 'string' || !name.startsWith('publication-')) continue;
       const fact = expected.get(name);

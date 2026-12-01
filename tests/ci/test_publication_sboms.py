@@ -256,7 +256,12 @@ class PublicationSboms(unittest.TestCase):
                     # checkout need not contain the new retention implementation.
                     controls = root / "controls/scripts"
                     controls.mkdir(parents=True)
-                    for script in ["retain-publication-sboms.mjs", "publication-sbom-contract.mjs", "safe-fs.mjs"]:
+                    for script in [
+                        "retain-publication-sboms.mjs",
+                        "publication-sbom-contract.mjs",
+                        "cowork-archive-sbom.mjs",
+                        "safe-fs.mjs",
+                    ]:
                         shutil.copyfile(ROOT / "scripts" / script, controls / script)
                     check = subprocess.run(
                         [

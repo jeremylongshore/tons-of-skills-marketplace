@@ -27,6 +27,7 @@ const EXAMPLES = new Map([
   ['disposition-ledger', 'freshie/disposition-ledger.json'],
   ['saas-tutorial-lattice', 'freshie/saas-tutorial-lattice.json'],
   ['marketplace-public-data', 'marketplace/public/data/catalog.json'],
+  ['cowork-build-receipt', 'marketplace/public/cowork-build.json'],
   ['cowork-downloads', 'marketplace/public/downloads/example.zip'],
   ['freshie-run-snapshots', 'freshie/exports/run-1/plugin_values.json'],
   ['epic-9-boundary-evidence', '000-docs/810-RA-DATA-epic-9-boundary-evidence.json'],

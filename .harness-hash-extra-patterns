@@ -30,3 +30,10 @@ scripts/build-cowork-zips.mjs
 scripts/cowork-archive-sbom.mjs
 scripts/validate-cowork-sboms.mjs
 scripts/publication-policy.cjs
+
+# Served publication identity, observation and canonical statement production
+scripts/build-cowork-receipt.mjs
+scripts/collect-cowork-publication.mjs
+ci/emit-evidence/emit-evidence.ts
+ci/emit-evidence/assemble-manifest.ts
+scripts/verify-cowork-zip-inventories.py

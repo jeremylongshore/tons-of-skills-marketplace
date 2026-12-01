@@ -63,6 +63,7 @@ jobs:
             ci/emit-evidence/merge-check-pages.mjs
             scripts/retain-publication-sboms.mjs
             scripts/publication-sbom-contract.mjs
+            scripts/cowork-archive-sbom.mjs
             scripts/safe-fs.mjs
           sparse-checkout-cone-mode: false
 
@@ -190,5 +191,6 @@ jobs:
               --title "Evidence manifest (rolling)" \
               --notes "Signed evidence retained by the release workflows."
           fi
-          asset="publication-manifest-${SOURCE_SHA}-${GITHUB_RUN_ID}.json"
-          gh release upload evidence-latest build/evidence/report-manifest.json#"${asset}" --repo "$GITHUB_REPOSITORY"
+          asset="publication-manifest-${SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          cp -- build/evidence/report-manifest.json "build/evidence/${asset}"
+          gh release upload evidence-latest "build/evidence/${asset}" --repo "$GITHUB_REPOSITORY"
