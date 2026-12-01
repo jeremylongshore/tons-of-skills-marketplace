@@ -3,12 +3,12 @@
 | Document control             | Value                                                                                                                        |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | ID / type; schema / template | DEP-AUDIT-001 / operational design and verification; 1 / blueprint-docs tailored design 3.0.0                                |
-| Status                       | Implementation and local verification; hosted acceptance pending                                                             |
+| Status                       | Implemented; PR and main hosted acceptance verified 2026-12-01                                                               |
 | Owner / reviewers            | Repository maintainers / independent implementation review and PR checks                                                     |
 | Created / updated / review   | 2026-12-01 / 2026-12-01 / next workspace or audit-policy change                                                              |
 | Classification               | Public design; live receipts remain outside Git                                                                              |
-| Sources                      | S1–S4 below                                                                                                                  |
-| Assumptions / unknowns       | A1 and U1–U3 below                                                                                                           |
+| Sources                      | S1–S5 below                                                                                                                  |
+| Assumptions / unknowns       | A1 and U2–U3 below; hosted acceptance recorded separately                                                                    |
 | Related / supersession       | `claude-4l09.13`, parent `claude-4l09`, issue #1814; recovers implementation from closed PR #1856, not its obsolete workflow |
 
 The blocking production audit reads the root pnpm lock because CI installs MCP
@@ -18,12 +18,13 @@ high/critical threshold. It does not renew a waiver or promote an advisory lane.
 
 ## Sources and requirements
 
-| Source | Evidence state                                                                                                                                                                                                          |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| S1     | Verified source: [blocking workflow](../.github/workflows/validate-plugins.yml), [workspace membership](../pnpm-workspace.yaml) and root lock. The root audit has been blocking since the Nov 14 mechanism repair.      |
-| S2     | Implemented: [adapter](../scripts/audit-workspace-dependencies.mjs), with the existing [workspace-pattern helper](../scripts/audit-changed-plugin-dependencies.mjs).                                                    |
-| S3     | Executed offline: [boundary tests](../scripts/audit-workspace-dependencies.test.mjs), including the actual CLI with explicit subprocess fixtures.                                                                       |
-| S4     | Verified historical pnpm 9.15.9 response projection: [fixture provenance](../tests/fixtures/pnpm-audit/pnpm-9-counts.json) and its adjacent MIT license. It is a parser fixture, not a current vulnerability inventory. |
+| Source | Evidence state                                                                                                                                                                                                                                                                                                                       |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S1     | Verified source: [blocking workflow](../.github/workflows/validate-plugins.yml), [workspace membership](../pnpm-workspace.yaml) and root lock. The root audit has been blocking since the Nov 14 mechanism repair.                                                                                                                   |
+| S2     | Implemented: [adapter](../scripts/audit-workspace-dependencies.mjs), with the existing [workspace-pattern helper](../scripts/audit-changed-plugin-dependencies.mjs).                                                                                                                                                                 |
+| S3     | Executed offline: [boundary tests](../scripts/audit-workspace-dependencies.test.mjs), including the actual CLI with explicit subprocess fixtures.                                                                                                                                                                                    |
+| S4     | Verified historical pnpm 9.15.9 response projection: [fixture provenance](../tests/fixtures/pnpm-audit/pnpm-9-counts.json) and its adjacent MIT license. It is a parser fixture, not a current vulnerability inventory.                                                                                                              |
+| S5     | Executed hosted: [PR #1904 validation](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46740354673) and [merged main validation](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46741719460), with downloaded receipts checked against the reviewed implementation and graph. |
 
 All requirements below are owned by repository maintainers, priority P1.
 
@@ -107,9 +108,15 @@ dependencies are free of known vulnerabilities.
 audit identifies known findings; it is not a source audit, exploitability proof,
 SBOM, malware detector or certification.
 
-**U1 (open until hosted acceptance):** the actual PR/main workflow must execute
-this adapter and retain matching receipts. Local subprocess fixtures do not
-establish that integration.
+**Hosted acceptance (verified 2026-12-01):** PR #1904 passed all three required
+gates and merged as `2f1ea8d50482ee33f2e1a5850d1a737f21b18bbe`. Its main validation,
+Gitleaks, skill-conform and CodeQL workflows succeeded. The boundary tests,
+blocking audit and receipt upload actually executed in both PR and main runs.
+Main [artifact 15537779768](https://github.com/jeremylongshore/tons-of-skills-marketplace/actions/runs/46741719460/artifacts/15537779768)
+binds that main SHA; downloaded raw JSON, input and implementation digests match.
+It maps 15 MCP packages within 116 workspace members, with 0 high/critical,
+12 moderate and 2 low occurrences. This verifies the root-workspace integration
+at that revision; it does not certify other dependency graphs or future runs.
 
 **U2 (scope limit):** this receipt describes the root pnpm workspace graph.
 Package-local npm/Bun locks, nested native launchers and installed bundles outside
