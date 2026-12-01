@@ -7,10 +7,11 @@ import {
   compare,
   skillPath,
   validateBaseline,
+  validateMetrics,
 } from './check-structural-ratchet.mjs';
 
 const digest = (members) => createHash('sha256').update(members.join('\n')).digest('hex');
-const baselineOf = (members = []) => ({
+const baselineOf = (members = [], sections = []) => ({
   schema_version: '4.1.0',
   classes: {
     first_party_missing_required_frontmatter: {
@@ -18,11 +19,19 @@ const baselineOf = (members = []) => ({
       set_sha256: digest(members),
       members,
     },
+    first_party_missing_required_sections: {
+      count: sections.length,
+      set_sha256: digest(sections),
+      members: sections,
+    },
   },
 });
-const currentOf = (members = []) => ({
+const currentOf = (members = [], sections = []) => ({
   schema_version: '4.1.0',
   first_party_missing_required_frontmatter: members,
+  first_party_missing_required_sections: sections,
+  mirror_missing_required_frontmatter: [],
+  mirror_missing_required_sections: [],
 });
 
 test('the achieved zero first-party target passes', () => {
@@ -97,4 +106,54 @@ test('the live baseline carries count, set hash, and members with no waiver mech
   deepEqual(validateBaseline(baseline), []);
   const source = readFileSync(new URL('./check-structural-ratchet.mjs', import.meta.url), 'utf8');
   ok(!/allowlist\.txt|waiver.*\.txt|WAIVERS\s*=/.test(source));
+});
+
+test('body-section debt cannot grow, swap, disappear from metrics or raise its zero baseline', () => {
+  const member = 'owned/SKILL.md::## Examples';
+  const growth = compare(baselineOf(), currentOf([], [member]));
+  ok(growth.some((failure) => /first_party_missing_required_sections: count grew/.test(failure)));
+  ok(growth.some((failure) => /swap is new debt/.test(failure)));
+  const raised = compare(baselineOf([], [member]), currentOf([], ['other/SKILL.md::## Output']));
+  ok(raised.some((failure) => /zero target may not be raised/.test(failure)));
+  ok(raised.some((failure) => /swap is new debt/.test(failure)));
+  const baseline = baselineOf();
+  delete baseline.classes.first_party_missing_required_sections;
+  ok(
+    validateBaseline(baseline).some((failure) =>
+      /missing required class first_party_missing_required_sections/.test(failure),
+    ),
+  );
+  const current = currentOf();
+  delete current.first_party_missing_required_sections;
+  ok(
+    compare(baselineOf(), current).some((failure) =>
+      /first_party_missing_required_sections: current validator metrics must be an array/.test(
+        failure,
+      ),
+    ),
+  );
+});
+
+test('mirror section metrics cannot vanish or carry malformed findings', () => {
+  const current = currentOf();
+  delete current.mirror_missing_required_sections;
+  ok(validateMetrics(current).some((failure) => /mirror_missing_required_sections/.test(failure)));
+  for (const member of [null, 4, {}, 'missing suffix']) {
+    const invalid = { ...currentOf(), mirror_missing_required_sections: [member] };
+    ok(validateMetrics(invalid).some((failure) => /malformed validator member/.test(failure)));
+  }
+});
+
+test('body-only mirror debt still requires quarantine', () => {
+  const result = checkMirrorDisposition(['mirror/SKILL.md::## Examples'], {
+    artifacts: [{ path: 'mirror/SKILL.md', disposition: 'CERTIFY-UPSTREAM' }],
+  });
+  equal(result.failures.length, 1);
+  match(result.failures[0], /must be QUARANTINE/);
+});
+
+test('an absent metrics schema cannot be written as a new zero baseline', () => {
+  const current = currentOf();
+  delete current.schema_version;
+  ok(validateMetrics(current).some((failure) => /declare a string schema_version/.test(failure)));
 });

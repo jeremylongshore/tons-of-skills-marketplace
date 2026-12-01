@@ -1848,6 +1848,27 @@ and remains at zero; every raw mirror finding stays unedited and quarantined; th
 ratchet fails any first-party growth or equal-count swap. The correction changes neither the
 historical count nor the prohibition on editing upstream-owned files.
 
+**E8.9 regression protection (2026-12-01).** The current canonical census at
+`078e16c56bc6389970f3a0491b7f10d4630f82d9` has zero missing-required-section
+findings among 2,934 first-party skills. Its 1,634 remaining raw findings belong
+to 263 provenance-marked mirror skills, all ledgered `QUARANTINE`; they are not
+credited as locally remediated. The structural ratchet now pins the zero
+first-party section set alongside the existing zero frontmatter set. Both sets
+retain exact finding identities, reject growth or a missing metric/class, and
+cannot be rewritten to a nonzero allowance. Every mirror with either finding
+class must remain quarantined. A fatal validation result fails metric collection
+rather than disappearing from a zero result. The canonical validator's required
+fields, heading aliases, severities and quality checks are unchanged.
+
+This protection measures section **presence**, not substantive quality, model
+behavior or completion of all 6,104 historical findings. The separately reviewed
+`zero-tech-debt` repair supplies meaningful sections and six supporting references;
+a zero presence count does not replace its content review. The original E8.9
+acceptance and no-mirror-edit rule above remain in force. Its final historical
+reconciliation/closure must distinguish actual repairs, independently justified
+retirements and still-quarantined upstream debt; this note does not silently
+waive that work or certify the corpus.
+
 **Bead dependency graph.**
 
 ```
