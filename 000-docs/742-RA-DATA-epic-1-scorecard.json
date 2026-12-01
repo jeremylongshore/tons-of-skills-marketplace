@@ -91,7 +91,7 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2087,
+          "fully_compliant_surfaces": 2088,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -3431,7 +3431,7 @@
           {
             "authority": [
               {
-                "line": 818,
+                "line": 824,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Enforce R1/R2/R3/R4 marketplace compliance ratchet"
               }
@@ -3450,7 +3450,7 @@
           {
             "authority": [
               {
-                "line": 956,
+                "line": 962,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3469,7 +3469,7 @@
           {
             "authority": [
               {
-                "line": 322,
+                "line": 328,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Sync CLI marketplace catalog"
               }
@@ -3488,7 +3488,7 @@
           {
             "authority": [
               {
-                "line": 548,
+                "line": 554,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Security scan - Informational sweep (non-blocking)"
               }
@@ -3507,7 +3507,7 @@
           {
             "authority": [
               {
-                "line": 597,
+                "line": 603,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # grep status 1 means no matches; operational errors must still fail."
               },
@@ -3531,7 +3531,7 @@
           {
             "authority": [
               {
-                "line": 1175,
+                "line": 1181,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3555,7 +3555,7 @@
           {
             "authority": [
               {
-                "line": 297,
+                "line": 300,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Validate agent frontmatter (report-only)"
               },
@@ -3569,9 +3569,9 @@
             "id": "agent-dependency-bootstrap",
             "job": "validate",
             "observed_deadline": {
-              "date": "2026-11-28",
+              "date": "2026-12-14",
               "expiry_adjudicated": false,
-              "source_line": 296
+              "source_line": 299
             },
             "owner": null,
             "promotion": null,
@@ -3586,9 +3586,9 @@
             "id": "agent-advisory-validator",
             "job": "validate",
             "observed_deadline": {
-              "date": "2026-11-28",
+              "date": "2026-12-14",
               "expiry_adjudicated": false,
-              "source_line": 296
+              "source_line": 299
             },
             "owner": null,
             "promotion": null,
@@ -3603,9 +3603,9 @@
             "id": "mcp-advisory-validator",
             "job": "validate",
             "observed_deadline": {
-              "date": "2026-11-17",
+              "date": "2026-12-14",
               "expiry_adjudicated": false,
-              "source_line": 309
+              "source_line": 315
             },
             "owner": null,
             "promotion": null,
@@ -3659,14 +3659,14 @@
             "id": "cli-strict-advisory",
             "job": "test",
             "observed_deadline": {
-              "date": "2026-11-28",
+              "date": "2026-12-14",
               "expiry_adjudicated": false,
-              "source_line": 1289
+              "source_line": 1298
             },
             "owner": null,
             "promotion": null,
             "rationale": "The CLI marker and historical issue reference do not establish a current owner.",
-            "run_line": 54,
+            "run_line": 57,
             "step": 24,
             "workflow": ".github/workflows/validate-plugins.yml"
           },

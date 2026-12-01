@@ -1,6 +1,6 @@
 ---
 name: validate-auth
-description: Review declared authentication configuration and explicit local JWT verification profiles
+description: Review declared authentication settings and local JWT verification profiles
 shortcut: auth
 ---
 
