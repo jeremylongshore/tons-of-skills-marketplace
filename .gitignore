@@ -206,6 +206,8 @@ logs/
 marketplace/.firebase/
 marketplace/backup-*/
 marketplace/public/downloads/
+# Generated from the actual checkout and downloads manifest on each build.
+marketplace/public/cowork-build.json
 # public/data/*.json is a PROJECTION of the canonical marketplace/src/data/*.json,
 # regenerated on every build (and on `predev`) by scripts/copy-public-data.mjs.
 # Tracking it duplicated ~28.5MB and gave a second, silently-divergeable claimant

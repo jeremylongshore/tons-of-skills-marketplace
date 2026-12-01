@@ -66,12 +66,17 @@ function run(root) {
   });
 }
 
+const BUILD_PROJECTIONS = [
+  'marketplace/src/data/readme-sections.json',
+  'marketplace/public/cowork-build.json',
+];
+
 test('untracked marketplace build projections are accepted', (t) => {
   const root = fixture();
   t.after(() => rmSync(root, { recursive: true, force: true }));
 
-  for (const name of ['readme-sections.json']) {
-    const path = join(root, 'marketplace', 'src', 'data', name);
+  for (const relative of BUILD_PROJECTIONS) {
+    const path = join(root, relative);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, '{}\n');
   }
@@ -81,11 +86,10 @@ test('untracked marketplace build projections are accepted', (t) => {
   assert.match(result.stdout, /0 tracked/);
 });
 
-for (const name of ['readme-sections.json']) {
-  test(`tracked ${name} is refused`, (t) => {
+for (const relative of BUILD_PROJECTIONS) {
+  test(`tracked ${relative} is refused`, (t) => {
     const root = fixture();
     t.after(() => rmSync(root, { recursive: true, force: true }));
-    const relative = `marketplace/src/data/${name}`;
     const path = join(root, relative);
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, '{}\n');
@@ -93,7 +97,7 @@ for (const name of ['readme-sections.json']) {
 
     const result = run(root);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, new RegExp(`${name.replace('.', '\\.')}`));
+    assert.ok(result.stderr.includes(relative), result.stderr);
     assert.match(result.stderr, /GENERATED projection/);
   });
 }
