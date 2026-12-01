@@ -166,9 +166,9 @@ runtime report names them; new sources change that list automatically. The paren
 bead retains full-inventory disposition and unresolved source work, including
 tonone. No catalog-wide clearance is claimed.
 
-**U3 — Out of scope:** CycloneDX SBOM generation/retention, signed publication
-evidence and upstream byte-parity verification. The parent remains open for
-these and its other acceptance criteria.
+**U3 — Out of scope for this pilot:** [native publication SBOM retention](SBOM.md),
+complete archive bills, signed publication acceptance and upstream byte-parity
+verification. The parent remains open for these and its other acceptance criteria.
 
 **U4 — Unknown:** future sources with unrecognized root-license titles or
 different license locations. They currently yield incomplete reports, requiring

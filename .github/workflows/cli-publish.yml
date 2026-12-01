@@ -105,6 +105,7 @@ jobs:
     environment: npm-production
     outputs:
       publication_report: ${{ steps.publication-report.outputs.publication_report }}
+      sbom_artifact_id: ${{ steps.sbom-files.outputs.artifact-id }}
 
     steps:
       - name: Checkout code
@@ -168,6 +169,17 @@ jobs:
             --out /tmp/publication-report.json \
             --sbom-dir /tmp/publication-sboms
           echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Hand off completed publication SBOM bytes
+        id: sbom-files
+        if: ${{ always() && steps.publication-report.outputs.publication_report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publication-sboms/*.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
 
       # `gh release create` replaces the archived actions/create-release, which
       # only ever ran on the node12 runtime GitHub removed, so this step could not
@@ -256,7 +268,7 @@ jobs:
   emit-publication-evidence:
     name: Emit signed evidence for the completed CLI publication
     needs: publish
-    if: ${{ needs.publish.result == 'success' && needs.publish.outputs.publication_report != '' }}
+    if: ${{ always() && needs.publish.outputs.publication_report != '' && needs.publish.outputs.sbom_artifact_id != '' }}
     uses: ./.github/workflows/emit-publication-evidence.yml
     permissions:
       actions: read
@@ -266,3 +278,4 @@ jobs:
     with:
       source_sha: ${{ github.sha }}
       publication_report: ${{ needs.publish.outputs.publication_report }}
+      sbom_artifact_id: ${{ needs.publish.outputs.sbom_artifact_id }}

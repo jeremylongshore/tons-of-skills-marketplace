@@ -24,6 +24,7 @@ jobs:
       version: ${{ steps.new_version.outputs.version }}
       release_sha: ${{ steps.release_commit.outputs.sha }}
       publication_report: ${{ steps.publication_report.outputs.publication_report }}
+      sbom_artifact_id: ${{ steps.sbom-files.outputs.artifact-id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -171,6 +172,17 @@ jobs:
           node scripts/build-publication-report.mjs --completed /tmp/completed-publications.json --out /tmp/publication-report.json --sbom-dir /tmp/publication-sboms
           echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
 
+      - name: Hand off completed publication SBOM bytes
+        id: sbom-files
+        if: ${{ always() && steps.publication_report.outputs.publication_report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publication-sboms/*.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
+
       - name: Create release announcement issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -210,6 +222,7 @@ jobs:
   emit-publication-evidence:
     name: Emit signed evidence for the completed marketplace release
     needs: release
+    if: ${{ always() && needs.release.outputs.publication_report != '' && needs.release.outputs.sbom_artifact_id != '' }}
     uses: ./.github/workflows/emit-publication-evidence.yml
     permissions:
       actions: read
@@ -219,3 +232,4 @@ jobs:
     with:
       source_sha: ${{ needs.release.outputs.release_sha }}
       publication_report: ${{ needs.release.outputs.publication_report }}
+      sbom_artifact_id: ${{ needs.release.outputs.sbom_artifact_id }}
