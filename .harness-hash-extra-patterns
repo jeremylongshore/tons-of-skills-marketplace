@@ -15,3 +15,12 @@ skills/.curated/**/eval-spec.yaml
 
 # This extras file itself — bootstrap pin
 .harness-hash-extra-patterns
+
+# The publication attachment boundary must be re-pinned with its implementation.
+.github/workflows/publish-mcp-registry.yml
+scripts/build-publication-report.mjs
+scripts/generate-publication-sbom.mjs
+scripts/publication-sbom-contract.mjs
+scripts/retain-publication-sboms.mjs
+scripts/completed-mcp-publications.mjs
+scripts/safe-fs.mjs

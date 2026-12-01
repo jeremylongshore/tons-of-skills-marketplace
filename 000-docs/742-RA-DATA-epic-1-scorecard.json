@@ -2942,10 +2942,10 @@
       ],
       "status": "measured",
       "values": {
-        "distinct_actions": 7,
+        "distinct_actions": 8,
         "mutable_uses": [],
         "target_mutable_uses": 0,
-        "total_uses": 45
+        "total_uses": 53
       }
     },
     "37": {

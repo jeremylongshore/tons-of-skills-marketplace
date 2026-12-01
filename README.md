@@ -181,6 +181,8 @@ External plugins are hosted **mirror-by-default**: the contributor's repository 
 
 The [source provenance pilot](docs/PROVENANCE.md) adds five offline observation records and reports coverage and license-declaration conflicts. These records do not attest redistribution rights or replace the source lockfile.
 
+[Native publication SBOM retention](docs/SBOM.md) binds retained dependency-bill text to signed publication digests and documents the remaining archive coverage.
+
 ## License
 
 MIT for the repository scaffolding and first-party tooling; each plugin carries its own license in its manifest, and mirrored plugins keep their upstream license verbatim.
