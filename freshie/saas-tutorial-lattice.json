@@ -6,8 +6,8 @@
     "catalog": ".claude-plugin/marketplace.extended.json",
     "catalog_sha256": "11ed03e990656224dee6a0a366afc9fd9e08a8f645f2138e3728a40352b30385",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "dcc9cbc37e6e117809bb4250c177c9b751d51f8cf44cd5172bf8930fb969affa",
-    "tracked_inventory_sha256": "d9c96a78b7f39f4a2e68ee5ec43af1b840285773fd0823dc99a00d5ccf19170c"
+    "curated_manifest_sha256": "ff1dee3dd2a39880906817f8c8f9528f660673e4af170b7a0d766ea9ac215c37",
+    "tracked_inventory_sha256": "13511356354a18d357dd42a683ade1ec8b972a4bd52c0cacdd80d10c3d4f5850"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -1098,8 +1098,8 @@
       "candidate_basis_points": 9000,
       "verification_grade": "A",
       "verification_score": 91,
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "4cb947aefa494769d32bf384fe268a0842c47dc274a7c24621a665f12009d750",
+      "candidate_set_sha256": "b449261ad16309ba317ba9ece336fb1d307055634b078dda5e8ce401deb65fc1",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -29050,8 +29050,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "4cb947aefa494769d32bf384fe268a0842c47dc274a7c24621a665f12009d750",
+      "candidate_set_sha256": "b449261ad16309ba317ba9ece336fb1d307055634b078dda5e8ce401deb65fc1",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 27,

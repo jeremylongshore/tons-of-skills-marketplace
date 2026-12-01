@@ -65360,15 +65360,13 @@
       "id": "sentry-data-handling",
       "slug": "sentry-data-handling",
       "name": "sentry-data-handling",
-      "description": "Configure GDPR-compliant data handling, PII scrubbing, and data retention policies in Sentry. Use when implementing beforeSend filters, server-side data scrubbing rules, IP anonymization, data subject deletion requests, or SOC 2 audit controls. Trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\".",
+      "description": "Review Sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. Use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. Trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
         "Edit",
-        "Grep",
-        "Bash(curl:*)",
-        "Bash(node:*)"
+        "Grep"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65376,7 +65374,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-data-handling configure gdpr-compliant data handling, pii scrubbing, and data retention policies in sentry. use when implementing beforesend filters, server-side data scrubbing rules, ip anonymization, data subject deletion requests, or soc 2 audit controls. trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\". saas-packs read write edit grep bash(curl:*) bash(node:*) "
+      "searchText": "sentry-data-handling review sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\". saas-packs read write edit grep "
     },
     {
       "type": "skill",

@@ -2339,7 +2339,7 @@ plugins/saas-packs/sentry-pack/skills/sentry-architecture-variants,A,92
 plugins/saas-packs/sentry-pack/skills/sentry-ci-integration,B,87
 plugins/saas-packs/sentry-pack/skills/sentry-common-errors,A,92
 plugins/saas-packs/sentry-pack/skills/sentry-cost-tuning,A,93
-plugins/saas-packs/sentry-pack/skills/sentry-data-handling,A,95
+plugins/saas-packs/sentry-pack/skills/sentry-data-handling,A,92
 plugins/saas-packs/sentry-pack/skills/sentry-debug-bundle,A,91
 plugins/saas-packs/sentry-pack/skills/sentry-deploy-integration,A,90
 plugins/saas-packs/sentry-pack/skills/sentry-enterprise-rbac,A,91

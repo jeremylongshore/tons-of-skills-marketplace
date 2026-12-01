@@ -27089,7 +27089,7 @@
     {
       "slug": "sentry-data-handling",
       "name": "sentry-data-handling",
-      "description": "Configure GDPR-compliant data handling, PII scrubbing, and data retention policies in Sentry. Use when implementing beforeSend filters, server-side data scrubbing rules, IP anonymization, data subject deletion requests, or SOC 2 audit controls. Trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\".",
+      "description": "Review Sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. Use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. Trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
