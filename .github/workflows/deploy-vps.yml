@@ -20,6 +20,7 @@ on:
       - 'scripts/safe-fs.mjs'
       - 'scripts/publication-policy.cjs'
       - '.github/workflows/deploy-vps.yml'
+      - '.github/workflows/emit-evidence.yml'
   workflow_dispatch: {}
 
 permissions:

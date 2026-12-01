@@ -4,6 +4,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   copyFileSync,
+  cpSync,
   mkdirSync,
   readFileSync,
   writeFileSync,
@@ -106,7 +107,7 @@ test('actual workflow guards bind completed main deployments and separate them f
   assert.equal(
     expression(signer.if)(
       {},
-      { 'collect-cowork': { outputs: { publication_report: '', sbom_artifact_id: '1' } } },
+      { 'collect-cowork': { outputs: { publication_report_sha256: '', sbom_artifact_id: '1' } } },
     ),
     false,
   );
@@ -126,6 +127,10 @@ test('workflow transports immutable bytes with existing identity, pinned actions
   assert.equal(upload.with.overwrite, false);
   assert.equal(upload.with['if-no-files-found'], 'error');
   assert.match(upload.with.name, /^publication-sboms-/);
+  assert.equal(upload.with.path, '/tmp/cowork-publication/');
+  for (const job of [collector, signer])
+    for (const s of job.steps)
+      assert.equal(Object.hasOwn(s.env ?? {}, 'PUBLICATION_REPORT'), false);
   const download = signer.steps.find((s) => s.uses?.startsWith('actions/download-artifact@'));
   assert.equal(
     download.with['artifact-ids'],
@@ -149,8 +154,8 @@ test('workflow transports immutable bytes with existing identity, pinned actions
   );
 });
 
-async function shellFixture(t) {
-  const f = await fixture(t),
+async function shellFixture(t, options) {
+  const f = await fixture(t, options),
     bins = join(f.root, 'bin'),
     scratch = join(f.root, 'scratch');
   mkdirSync(bins);
@@ -274,66 +279,104 @@ else if(a[0]==='verify-blob'){
     spawnSync(
       'bash',
       ['-euo', 'pipefail', '-c', step(job, name).run.replaceAll('/tmp/', `${scratch}/`)],
-      { cwd: f.root, env, encoding: 'utf8', timeout: 30000 },
+      { cwd: f.root, env, encoding: 'utf8', timeout: options?.pluginCount > 2 ? 120000 : 30000 },
     );
   return { ...f, run, env, scratch };
 }
 
-test('actual workflow shell collects, transports, groups, verifies and retains all fixture publications', async (t) => {
-  const f = await shellFixture(t);
-  // Controls may advance while an earlier main deployment finishes.
-  f.env.GITHUB_SHA = 'b'.repeat(40);
-  f.env.WORKFLOW_HEAD = f.env.GITHUB_SHA;
-  const artifact = JSON.parse(readFileSync(join(f.root, 'artifact.json')));
-  artifact.workflow_run.head_sha = f.env.WORKFLOW_HEAD;
-  f.write('artifact.json', JSON.stringify(artifact));
-  const run = (job, name) => {
-    const r = f.run(job, name);
-    assert.equal(r.status, 0, `${name}\n${r.stderr}\n${r.stdout}`);
-    return r;
-  };
-  run(collector, 'Read authenticated completed deployment receipts');
-  run(collector, 'Confirm actual served source, ZIP and bill bytes');
-  const report = JSON.parse(readFileSync(join(f.scratch, 'publication-report.json')));
-  assert.equal(report.publications.length, 5);
-  assert.match(readFileSync(join(f.root, 'outputs'), 'utf8'), /^publication_report=/);
-  f.env.PUBLICATION_REPORT = JSON.stringify(report);
-  const bills = join(f.scratch, 'publication-sboms'),
-    downloaded = join(f.env.RUNNER_TEMP, 'publication-sboms');
-  mkdirSync(downloaded);
-  for (const file of readdirSync(bills)) copyFileSync(join(bills, file), join(downloaded, file));
-  run(signer, 'Bind bill artifact to this exact workflow run');
-  run(signer, 'Verify all confirmed bill bytes before requesting signing credentials');
-  run(signer, 'Await exact-source protected contexts');
-  run(signer, 'Build every publication statement with bounded grouping');
-  run(signer, 'Sign and verify every grouped payload');
-  run(signer, 'Assemble and bind retained archive bills');
-  run(signer, 'Retain the immutable publication evidence');
-  const manifest = JSON.parse(readFileSync(join(f.root, 'retained.json')));
-  assert.equal(manifest.rows.length, 1);
-  assert.equal(manifest.rows[0].evidencePayload.length, 8);
-  assert.equal(manifest.publication_sboms.length, 5);
-  assert.equal(verifyRetainedManifest(manifest, f.sourceSha), true);
-  const calls = readFileSync(join(f.root, 'cosign-calls.jsonl'), 'utf8')
-    .trim()
-    .split('\n')
-    .map(JSON.parse);
-  assert.deepEqual(
-    calls.map((c) => c[0]),
-    ['sign-blob', 'verify-blob'],
-  );
-  const upload = readFileSync(join(f.root, 'gh-calls.jsonl'), 'utf8')
-    .trim()
-    .split('\n')
-    .map(JSON.parse)
-    .find((c) => c[1] === 'upload');
-  assert.ok(
-    upload.some((v) => v.includes(`cowork-publication-manifest-${f.sourceSha}-900-1.json`)),
-  );
-  assert.deepEqual(JSON.parse(readFileSync(join(f.root, 'uploaded-asset.json'))), {
-    name: `cowork-publication-manifest-${f.sourceSha}-900-1.json`,
+for (const pluginCount of [2, 427]) {
+  test(`actual workflow shell transports and retains all ${pluginCount + 3} fixture publications`, async (t) => {
+    const f = await shellFixture(t, { pluginCount });
+    const publicationCount = pluginCount + 3;
+    // Controls may advance while an earlier main deployment finishes.
+    f.env.GITHUB_SHA = 'b'.repeat(40);
+    f.env.WORKFLOW_HEAD = f.env.GITHUB_SHA;
+    const artifact = JSON.parse(readFileSync(join(f.root, 'artifact.json')));
+    artifact.workflow_run.head_sha = f.env.WORKFLOW_HEAD;
+    f.write('artifact.json', JSON.stringify(artifact));
+    const run = (job, name) => {
+      const r = f.run(job, name);
+      assert.equal(r.status, 0, `${name}\n${r.stderr}\n${r.stdout}`);
+      return r;
+    };
+    run(collector, 'Read authenticated completed deployment receipts');
+    run(collector, 'Confirm actual served source, ZIP and bill bytes');
+    const reportBytes = readFileSync(join(f.scratch, 'cowork-publication/report.json'));
+    const report = JSON.parse(reportBytes);
+    assert.equal(report.publications.length, publicationCount);
+    const outputs = readFileSync(join(f.root, 'outputs'), 'utf8');
+    assert.match(outputs, /^publication_report_sha256=[a-f0-9]{64}\n$/);
+    f.env.PUBLICATION_REPORT_SHA256 = outputs.trim().split('=')[1];
+    if (publicationCount === 430) {
+      assert.ok(reportBytes.length > 131072);
+      if (process.platform === 'linux') {
+        const legacy = spawnSync('bash', ['-c', 'true'], {
+          env: { ...f.env, PUBLICATION_REPORT: reportBytes.toString() },
+        });
+        assert.equal(legacy.error?.code, 'E2BIG');
+      }
+    }
+    cpSync(join(f.scratch, 'cowork-publication'), join(f.env.RUNNER_TEMP, 'cowork-publication'), {
+      recursive: true,
+    });
+    run(signer, 'Bind bill artifact to this exact workflow run');
+    run(signer, 'Verify all confirmed bill bytes before requesting signing credentials');
+    run(signer, 'Await exact-source protected contexts');
+    run(signer, 'Build every publication statement with bounded grouping');
+    run(signer, 'Sign and verify every grouped payload');
+    run(signer, 'Assemble and bind retained archive bills');
+    run(signer, 'Retain the immutable publication evidence');
+    const manifest = JSON.parse(readFileSync(join(f.root, 'retained.json')));
+    const bundleCount = Math.ceil((publicationCount + 3) / 64);
+    assert.equal(manifest.rows.length, bundleCount);
+    assert.equal(
+      manifest.rows.reduce((n, row) => n + row.evidencePayload.length, 0),
+      publicationCount + 3,
+    );
+    assert.equal(manifest.publication_sboms.length, publicationCount);
+    assert.equal(verifyRetainedManifest(manifest, f.sourceSha), true);
+    const calls = readFileSync(join(f.root, 'cosign-calls.jsonl'), 'utf8')
+      .trim()
+      .split('\n')
+      .map(JSON.parse);
+    assert.deepEqual(
+      calls.map((c) => c[0]),
+      Array.from({ length: bundleCount }, () => ['sign-blob', 'verify-blob']).flat(),
+    );
+    const upload = readFileSync(join(f.root, 'gh-calls.jsonl'), 'utf8')
+      .trim()
+      .split('\n')
+      .map(JSON.parse)
+      .find((c) => c[1] === 'upload');
+    assert.ok(
+      upload.some((v) => v.includes(`cowork-publication-manifest-${f.sourceSha}-900-1.json`)),
+    );
+    assert.deepEqual(JSON.parse(readFileSync(join(f.root, 'uploaded-asset.json'))), {
+      name: `cowork-publication-manifest-${f.sourceSha}-900-1.json`,
+    });
+    // External services were fixtures; '{}' is not cryptographic acceptance.
   });
-  // External services were fixtures; '{}' is not cryptographic acceptance.
+}
+
+test('actual verification shell refuses semantically unchanged report bytes with a wrong digest before signing', async (t) => {
+  const f = await shellFixture(t);
+  const receipts = f.run(collector, 'Read authenticated completed deployment receipts');
+  assert.equal(receipts.status, 0, receipts.stderr);
+  const collected = f.run(collector, 'Confirm actual served source, ZIP and bill bytes');
+  assert.equal(collected.status, 0, collected.stderr);
+  f.env.PUBLICATION_REPORT_SHA256 = readFileSync(join(f.root, 'outputs'), 'utf8')
+    .trim()
+    .split('=')[1];
+  const destination = join(f.env.RUNNER_TEMP, 'cowork-publication');
+  cpSync(join(f.scratch, 'cowork-publication'), destination, { recursive: true });
+  const report = join(destination, 'report.json');
+  writeFileSync(report, `${readFileSync(report, 'utf8')}\n`);
+  const checked = f.run(
+    signer,
+    'Verify all confirmed bill bytes before requesting signing credentials',
+  );
+  assert.equal(checked.status, 1, checked.stdout + checked.stderr);
+  assert.equal(readdirSync(f.root).includes('cosign-calls.jsonl'), false);
 });
 
 test('both actual retention steps upload unique asset basenames and preserve earlier attempts', async (t) => {
@@ -379,8 +422,7 @@ test('actual collection shell produces no outputs for an unconfirmed deployment'
     assert.equal(result.status, 0, result.stderr);
   }
   assert.equal(readFileSync(join(f.root, 'outputs'), 'utf8'), '');
-  assert.equal(readdirSync(f.scratch).includes('publication-report.json'), false);
-  assert.equal(readdirSync(f.scratch).includes('publication-sboms'), false);
+  assert.equal(readdirSync(f.scratch).includes('cowork-publication'), false);
   assert.equal(readdirSync(f.root).includes('cosign-calls.jsonl'), false);
 });
 
