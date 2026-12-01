@@ -3,9 +3,9 @@
 | Pitfall | Symptom | Root Cause | Fix |
 |---------|---------|------------|-----|
 | Hardcoded DSN | Spam events from attackers | DSN in client bundle | `process.env.SENTRY_DSN` or build-time injection |
-| `sampleRate: 1.0` | 10-50x cost overrun | Every request traced | `tracesSampler` with endpoint-specific rates |
+| Unreviewed trace volume | Unexpected category usage | Trace rates and workload unmeasured | Review trace sampling and actual contract; error `sampleRate` is a separate control |
 | No `flush()` | Zero events from Lambda/CLI | Process exits before send | `await Sentry.flush(2000)` before exit |
-| `beforeSend` returns null | All events silently dropped | Missing return statement | Always end with `return event` |
+| Hook drops unexpectedly | Eligible events missing | Missing default return or overbroad rule | Make keep/drop explicit; preserve intentional `null` privacy/filter drops rather than forcing the raw event through |
 | Release mismatch | Minified stack traces | SDK vs CLI version differ | Single `SENTRY_RELEASE` env var for both |
 | Swallowed errors | Cascading undefined failures | Catch without re-throw | Re-throw or return typed Result |
 | No `environment` | Dev noise in prod dashboard | Missing config field | `environment: process.env.NODE_ENV` |

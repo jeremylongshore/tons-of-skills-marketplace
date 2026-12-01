@@ -28,15 +28,22 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Reduce Sentry spend by 60-95% through SDK-level sampling, server-side inbound filters, `beforeSend` event dropping, and quota management — without losing visibility into production errors that matter.
+Estimate Sentry spend by category, review sources of noisy volume and propose
+measurable changes with explicit coverage tradeoffs. Sampling and filtering can
+lose important evidence; a lower event count is not automatically an invoice saving.
 
 ## Prerequisites
 
 - Active Sentry account with `org:read` and `project:read` scopes on an auth token
 - Access to the project's `Sentry.init()` configuration (typically `sentry.client.config.ts` or `instrument.ts`)
-- Current plan tier identified: Developer (free, 5K errors/mo), Team ($26/mo, 50K errors + 100K transactions), or Business ($80/mo, 100K errors + 500K transactions)
+- Current contract, category units, included usage, rates and billing period identified; leave dollar savings unknown when these are unavailable
 - `SENTRY_AUTH_TOKEN` and `SENTRY_ORG` environment variables set for API calls
 - `@sentry/node` >= 8.0 or `@sentry/browser` >= 8.0 installed
+
+Default to read-only analysis and synthetic tests. Before changing account
+filters, rates, quotas or paid capacity, obtain owner approval for the exact
+targets, proposed values, visibility/spend impact and rollback. Never purchase
+reserved volume or a plan upgrade automatically. Keep auth tokens and payloads private.
 
 ## Instructions
 
@@ -80,9 +87,13 @@ for name, count in projects[:10]:
 
 Record the baseline numbers. You need these to measure savings after optimization.
 
-### Step 2 — Configure Error Sampling with `sampleRate`
+### Step 2 — Review Error Coverage Before Changing `sampleRate`
 
-The `sampleRate` option in `Sentry.init()` controls the percentage of error events sent to Sentry. Setting it to `0.1` means only 10% of errors are sent, yielding a 90% cost reduction on the error category.
+`sampleRate` controls random error sampling in versions that support it. A rate
+of `0.1` selects approximately 10% of eligible error events; it does not guarantee
+a 90% invoice reduction. It can miss rare or critical failures. Keep error
+sampling at `1.0` unless its loss budget is deliberately approved; tune trace
+sampling and reviewed noise sources separately.
 
 ```typescript
 import * as Sentry from '@sentry/node';
@@ -90,17 +101,22 @@ import * as Sentry from '@sentry/node';
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // 10% of errors sent = 90% cost reduction
-  // Sentry extrapolates counts in the Issues dashboard
-  sampleRate: 0.1,
+  // No random error sampling; filters/transport/ingestion may still drop data.
+  sampleRate: 1.0,
 });
 ```
 
-**Trade-off:** Low-frequency errors (< 10 occurrences/day) may be missed entirely. Mitigate this by using `beforeSend` to always send errors with specific severity or tags rather than relying on blanket sampling.
+**Stage boundary:** `beforeSend` cannot restore events already sampled or
+filtered out. Its keep decision applies only to events reaching that hook and
+does not force delivery through downstream limits. Check installed-version
+semantics and synthetic critical-path cases before accepting a loss tradeoff.
 
 ### Step 3 — Configure Performance Sampling with `tracesSampleRate` and `tracesSampler`
 
-Performance monitoring (transactions/spans) is typically the largest cost driver. A `tracesSampleRate` of `0.05` sends only 5% of traces, cutting performance costs by 95%.
+Use measured category costs to identify the actual driver. Trace sampling is
+separate from error sampling; a `0.05` rate samples approximately 5% of eligible
+traces, not a guaranteed 95% invoice saving. Verify callback/version semantics
+and upstream sampling inheritance before deploying a proposed sampler.
 
 ```typescript
 import * as Sentry from '@sentry/node';
@@ -108,11 +124,7 @@ import * as Sentry from '@sentry/node';
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // Static: 5% of all traces (95% cost reduction)
-  tracesSampleRate: 0.05,
-
-  // Dynamic: per-endpoint sampling for fine-grained control
-  // When tracesSampler is defined, it overrides tracesSampleRate
+  // Dynamic per-endpoint example; use its installed-version contract.
   tracesSampler: (samplingContext) => {
     const { name, attributes } = samplingContext;
 
@@ -159,6 +171,12 @@ Sentry.init({
     const error = hint?.originalException;
     const message = typeof error === 'string' ? error : error?.message || '';
 
+    // Keep eligible critical events at THIS hook before its noise rules.
+    // Earlier sampling/filter drops cannot be restored, and delivery can fail.
+    if (event.level === 'fatal' || event.tags?.critical === 'true') {
+      return event;
+    }
+
     // Drop ResizeObserver noise (Chrome fires this constantly, never actionable)
     if (message.includes('ResizeObserver loop')) return null;
 
@@ -176,12 +194,6 @@ Sentry.init({
     const frames = event.exception?.values?.[0]?.stacktrace?.frames || [];
     if (frames.some(f => f.filename?.match(/extensions?\//i) || f.filename?.match(/^(chrome|moz)-extension:\/\//))) {
       return null;
-    }
-
-    // Always send critical errors regardless of sampleRate
-    // Re-enable any that were sampled out
-    if (event.level === 'fatal' || event.tags?.critical === 'true') {
-      return event;
     }
 
     return event;
@@ -212,19 +224,21 @@ Sentry.init({
 });
 ```
 
-### Step 5 — Enable Server-Side Inbound Data Filters (Free)
+### Step 5 — Review Server-Side Inbound Data Filters
 
-Inbound data filters drop events at Sentry's edge before they are ingested and counted against quota. They cost nothing to enable.
+Review the actual category and contract treatment of inbound filters. These are
+prospective controls and can suppress meaningful failures. Test exact rules
+against synthetic critical-path cases before owner-approved activation.
 
 Navigate to **Project Settings > Inbound Filters** (or use the API) and enable:
 
 | Filter | What it drops | Impact |
 |--------|--------------|--------|
-| Browser Extensions | Errors from Chrome/Firefox extensions | 5-15% of frontend errors |
-| Legacy Browsers | IE 11, old Safari/Chrome versions | 2-10% depending on audience |
+| Browser Extensions | Errors from Chrome/Firefox extensions | Measure for this workload |
+| Legacy Browsers | Older browser errors | Depends on supported users |
 | Localhost Events | Errors from `localhost` and `127.0.0.1` | Dev noise (variable) |
-| Web Crawlers | Bot-triggered errors (Googlebot, Bingbot) | 1-5% of frontend errors |
-| Filtered Transactions | Health checks, static asset requests | 10-40% of transactions |
+| Web Crawlers | Bot-triggered errors | Measure for this workload |
+| Filtered Transactions | Selected health/static routes | Depends on exact rules |
 
 ```bash
 # Enable inbound filters via API
@@ -251,7 +265,9 @@ curl -s -X PUT \
 
 ### Step 6 — Configure Spike Protection and Per-Key Rate Limits
 
-**Spike protection** is auto-enabled on all Sentry plans and caps burst events during sudden spikes (deploy bugs, infinite loops). Verify it is active under **Organization Settings > Spike Protection**.
+Review the availability, enabled state and behavior of **spike protection** in
+the current account. Do not infer a universal default or lossless protection
+from a plan label; document what it drops and how that is observed.
 
 **Per-key rate limits** restrict events per DSN key per time window. Set these in **Project Settings > Client Keys (DSN) > Rate Limiting** or via the API:
 
@@ -264,18 +280,24 @@ curl -s -X PUT \
   "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/keys/$KEY_ID/"
 ```
 
-**Spend allocations** (Team and Business plans): Set per-category budgets under **Settings > Subscription > Spend Allocations** to cap on-demand spending per billing period.
+Where the contract supports spend allocations, propose category budgets and
+document cap/overage behavior before seeking owner approval.
 
 ### Step 7 — Optimize Reserved vs On-Demand Volume
 
-Sentry offers two pricing models for volume above the plan's included quota:
+Compare reserved and on-demand options using the account's actual contract. The
+following figures are a **fictional arithmetic example**, not current Sentry
+pricing, a quote or a recommendation to purchase:
 
 | Model | Rate (errors) | Best for |
 |-------|--------------|----------|
 | Reserved volume | ~$0.000180/event (pre-paid blocks) | Predictable workloads |
 | On-demand volume | ~$0.000290/event (pay-as-you-go) | Spiky/seasonal traffic |
 
-Reserved volume is approximately 38% cheaper per event than on-demand. If your 30-day audit shows consistent volume, purchase reserved blocks to match the P90 usage. Let spikes overflow into on-demand.
+At these fictional rates the per-event difference is about 38%; actual savings
+also depend on reservation utilization and contract terms. Show utilization,
+commitment and overage scenarios. Present an exact purchase/budget proposal to
+the owner; do not buy capacity as part of the analysis.
 
 ```
 Example calculation:
@@ -333,7 +355,10 @@ Sentry.init({
 
 ### Step 9 — Verify Savings
 
-After deploying changes, wait 48-72 hours and re-run the usage audit from Step 1 to measure actual savings.
+After an approved rollout, compare equivalent traffic, category, environment and
+observation windows with the baseline. Account for processing/billing delay and
+missing outcomes. Report projected volume/cost separately from settled invoice
+savings, and verify that critical-path visibility remains acceptable.
 
 ```bash
 # Compare current period vs previous period
@@ -369,7 +394,7 @@ After completing this skill:
 
 | Problem | Cause | Fix |
 |---------|-------|-----|
-| Critical errors missing from Sentry | `sampleRate` too low | Add `beforeSend` logic that always sends `level: 'fatal'` events regardless of sampling |
+| Critical errors missing from Sentry | Sampling, filters or delivery limits | Identify the drop stage and review error coverage; a later hook cannot restore an earlier drop |
 | Zero performance data | `tracesSampleRate: 0` or `tracesSampler` returning `0` for all routes | Set minimum `0.01` baseline in the `tracesSampler` default return |
 | Unexpected overage charges | No rate limits or spend allocations | Set per-key rate limits (Step 6) and spend allocations in billing settings |
 | Spike consuming entire monthly quota | Spike protection disabled or infinite error loop | Verify spike protection is active; add circuit breaker in `beforeSend` |
@@ -379,7 +404,11 @@ After completing this skill:
 
 ## Examples
 
-### Example 1 — Startup on Team Plan ($26/mo) with 800K Monthly Transactions
+The following workloads, included quantities and prices are hypothetical
+arithmetic illustrations. They are not current plan quotes or observed savings;
+validate the actual contract, utilization and coverage before making a decision.
+
+### Example 1 — Fictional Contract with 800K Monthly Transactions
 
 ```
 Before: 45K errors + 800K transactions
@@ -395,7 +424,7 @@ After optimization:
   Annual savings: $210
 ```
 
-### Example 2 — Business Plan ($80/mo) with High Frontend Error Volume
+### Example 2 — Fictional Contract with High Frontend Error Volume
 
 ```
 Before: 450K errors + 200K transactions + 5K replays
@@ -448,7 +477,7 @@ Sentry.init({
 
 1. Run the Step 1 usage audit to establish a baseline before making any changes
 2. Deploy SDK sampling changes (`sampleRate`, `tracesSampler`, `beforeSend`) to a staging environment first
-3. Enable all free inbound data filters immediately — zero risk, immediate savings
+3. Review exact inbound filters against supported users and synthetic critical cases; obtain approval before applying
 4. Monitor the Sentry Stats page for 72 hours post-deployment to verify reduction targets
 5. Set spend allocations and rate limits as guardrails against future spikes
 6. Evaluate reserved volume blocks if monthly overage exceeds $15 consistently
