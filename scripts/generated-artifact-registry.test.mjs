@@ -8,6 +8,10 @@ import {
 } from './generated-artifact-registry.mjs';
 
 const EXAMPLES = new Map([
+  [
+    'skill-creator-document-templates',
+    'plugins/skill-enhancers/skill-creator/skills/skill-creator/references/prd-template.md',
+  ],
   ['epic-1-scorecard', '000-docs/742-RA-DATA-epic-1-scorecard.json'],
   ['marketplace-catalog-projection', 'marketplace/src/data/catalog.json'],
   ['marketplace-skills-catalog-projection', 'marketplace/src/data/skills-catalog.json'],

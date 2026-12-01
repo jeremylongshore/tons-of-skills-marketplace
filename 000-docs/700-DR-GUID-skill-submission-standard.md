@@ -90,3 +90,29 @@ backport job that does not exist and would contradict the freeze.)
   the human procedure for listing, reviewing, and suspending sources.
 - [STANDARDS.md](../STANDARDS.md): the 8-field marketplace frontmatter rubric and where
   the machine-readable source of truth lives.
+
+## 6. Operator / forge documentation extension
+
+For Intent Solutions operator/forge packs, use the conditional extension in the
+existing PRD and ADR templates. Every user story and functional requirement keeps
+its pain-catalog source ID, acceptance result, exact eval-spec criterion and supporting fixture or manual
+check. Missing historical sources or unimplemented criteria remain unknown
+with an owner; a plausible story is not a recovered research record. Record actual
+evidence separately for static validation, offline contracts, model behavior and
+live operation. See the certification authority in [STANDARDS.md](../STANDARDS.md).
+
+The architecture record maps requirements to components and trust boundaries,
+justifies scoped tools, defines L1/L2/L3 disclosure and evaluation hooks, and keeps
+safety limits at every supported detail level. Surfaces require primary sources;
+`[UNVERIFIED - needs doc cite]` marks unresolved endpoints or platform behavior and
+holds them out of executable examples. This extension does not authorize account
+access, billable operations, behavioral evaluation or release.
+
+The canonical home remains `templates/skill-docs/` in this repository. Skill
+Creator scaffolds from self-contained generated copies of those templates, checked
+by the existing submission-documents CI job. Existing skill `ARD.md` records may
+retain their filename; new submission files follow the tier table's `ADR.md` path.
+This extension does not change the tier matrix or turn the document-presence gate
+into substantive, behavioral or production certification. CoreWeave's historical
+PRD/ARD and pain/eval reconciliation remains per-skill work, not completed by
+shipping these templates.
