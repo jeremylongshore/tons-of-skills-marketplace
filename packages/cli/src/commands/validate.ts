@@ -125,7 +125,7 @@ function displayValidationError(message: string, options: ValidateOptions): void
  * Validate a single file
  */
 async function validateSingleFile(filePath: string, options: ValidateOptions): Promise<void> {
-  const isSkill = filePath.includes('SKILL.md') || filePath.includes('/skills/');
+  const isSkill = filePath.includes('SKILL.md') || filePath.split(path.sep).includes('skills');
 
   if (isSkill) {
     const result = await validateSkillFile(filePath);
