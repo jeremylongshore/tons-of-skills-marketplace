@@ -2,7 +2,8 @@ name: Publish changed @intentsolutionsio packages
 
 # Runs after the canonical Validate Plugins workflow completes successfully on
 # a push to main. For each
-# changed plugin whose package.json `version` is not yet on npm:
+# changed plugin with an explicit package version change (or a new package),
+# whose package.json `version` is not yet on npm:
 #   1. Creates an annotated git tag of the form `<scope>/<name>@<version>`.
 #   2. Opens a GitHub Release linked to that tag with auto-generated notes.
 #   3. Publishes to npm with provenance only after the source-release tuple is
@@ -146,9 +147,11 @@ jobs:
           node scripts/publish-candidate-report.mjs \
             --changed-files /tmp/changed.txt \
             --scope '@intentsolutionsio/' \
+            --require-version-change "$PUBLISH_SHA" \
             --json > /tmp/publish-report.json
           jq -r '.mirrorSkipped[] | "Mirror skipped: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           jq -r '.refused[] | "Refused: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
+          jq -r '.unchangedVersionSkipped[] | "Unchanged version skipped: \(.name)@\(.version)"' /tmp/publish-report.json
           jq -r '.firstPartyCandidates[] | "First-party candidate: \(.name)@\(.version)"' /tmp/publish-report.json
           jq -c '.firstPartyCandidates' /tmp/publish-report.json > /tmp/packages.json
 
