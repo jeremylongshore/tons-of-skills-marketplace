@@ -3822,7 +3822,7 @@
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "ht9atkea6j03qk3lhu9ngtl7gmghocm5",
+        "dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
         "header_total_skills": 2730,
         "run_id": 162,
         "skill_row_delta": 0,
@@ -3842,10 +3842,10 @@
       "status": "target_met",
       "values": {
         "compliance_rows": 3307,
-        "export_dolt_commit": "ht9atkea6j03qk3lhu9ngtl7gmghocm5",
+        "export_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
         "export_run_id": 162,
         "grades_csv_rows": 3307,
-        "grades_csv_sha256": "7b7d1dfafc59d4e09859dee98f33bd46c611c6b44e3ac5e6d5a2ba46082b3072",
+        "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
         "histogram_grades": {
           "A": 2867,
           "B": 160,
@@ -3861,7 +3861,7 @@
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "ht9atkea6j03qk3lhu9ngtl7gmghocm5",
+        "inventory_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
         "inventory_run_id": 162,
         "target_lag_runs": 0
       }

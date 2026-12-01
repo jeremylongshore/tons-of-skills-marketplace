@@ -14,12 +14,12 @@
       "D": 154,
       "F": 4
     },
-    "grades_csv_sha256": "7b7d1dfafc59d4e09859dee98f33bd46c611c6b44e3ac5e6d5a2ba46082b3072"
+    "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2"
   },
   "selection": {
     "resolver": "graded∩first-party",
     "count": 2426,
-    "sha256": "fc8800e22ff1b16040f35005e40275eaeb1864694a14b53c886aa9ac3c49d8c8"
+    "sha256": "86c380f7df28027e7403e645fcb82ee74ece4174e197883536370a9379b342c8"
   },
   "count": 2426,
   "skills": [
@@ -30119,7 +30119,7 @@
       "category": "saas-packs",
       "plugin": "sentry-pack",
       "recorded_grade": "A",
-      "recorded_score": "95",
+      "recorded_score": "92",
       "fresh_grade": "A",
       "run_id": 162,
       "files": [
