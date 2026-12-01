@@ -2345,7 +2345,7 @@ plugins/saas-packs/sentry-pack/skills/sentry-deploy-integration,A,90
 plugins/saas-packs/sentry-pack/skills/sentry-enterprise-rbac,A,91
 plugins/saas-packs/sentry-pack/skills/sentry-error-capture,A,90
 plugins/saas-packs/sentry-pack/skills/sentry-hello-world,A,92
-plugins/saas-packs/sentry-pack/skills/sentry-incident-runbook,A,100
+plugins/saas-packs/sentry-pack/skills/sentry-incident-runbook,A,99
 plugins/saas-packs/sentry-pack/skills/sentry-install-auth,A,92
 plugins/saas-packs/sentry-pack/skills/sentry-known-pitfalls,A,96
 plugins/saas-packs/sentry-pack/skills/sentry-load-scale,B,88
@@ -2357,12 +2357,12 @@ plugins/saas-packs/sentry-pack/skills/sentry-performance-tracing,B,89
 plugins/saas-packs/sentry-pack/skills/sentry-performance-tuning,A,91
 plugins/saas-packs/sentry-pack/skills/sentry-policy-guardrails,B,89
 plugins/saas-packs/sentry-pack/skills/sentry-prod-checklist,A,90
-plugins/saas-packs/sentry-pack/skills/sentry-rate-limits,B,88
+plugins/saas-packs/sentry-pack/skills/sentry-rate-limits,B,87
 plugins/saas-packs/sentry-pack/skills/sentry-reference-architecture,A,91
 plugins/saas-packs/sentry-pack/skills/sentry-release-management,A,94
 plugins/saas-packs/sentry-pack/skills/sentry-reliability-patterns,A,96
 plugins/saas-packs/sentry-pack/skills/sentry-sdk-patterns,B,86
-plugins/saas-packs/sentry-pack/skills/sentry-security-basics,B,86
+plugins/saas-packs/sentry-pack/skills/sentry-security-basics,A,91
 plugins/saas-packs/sentry-pack/skills/sentry-upgrade-migration,A,92
 plugins/saas-packs/serpapi-pack/skills/serpapi-ci-integration,A,95
 plugins/saas-packs/serpapi-pack/skills/serpapi-common-errors,A,93
