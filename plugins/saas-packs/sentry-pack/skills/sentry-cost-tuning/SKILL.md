@@ -256,7 +256,7 @@ Add custom error message filters for project-specific noise:
 
 ```bash
 # Add custom inbound filter for error messages
-curl -s -X PUT \
+curl --fail --silent --show-error -X PUT \
   -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"active": true, "subfilters": ["ResizeObserver", "ChunkLoadError", "Script error"]}' \
@@ -277,8 +277,14 @@ curl -s -X PUT \
   -H "Authorization: Bearer $SENTRY_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"rateLimit": {"window": 3600, "count": 1000}}' \
-  "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/keys/$KEY_ID/"
+  "https://sentry.io/api/0/projects/$SENTRY_ORG/$SENTRY_PROJECT/keys/$KEY_ID/" \
+  | jq '{id, rateLimit}'
 ```
+
+Client-key responses can contain credentials and DSNs; never print the full
+response. Before applying a limit, obtain approval for the exact key and loss
+budget, record the previous `rateLimit`, and restore that value on the same key
+if rollback is needed. Critical errors are subject to this limit too.
 
 Where the contract supports spend allocations, propose category budgets and
 document cap/overage behavior before seeking owner approval.
