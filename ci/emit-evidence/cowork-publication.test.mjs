@@ -33,6 +33,29 @@ test('positive deployment receipts survive later unrelated workflow/cleanup fail
   r.pages[0].jobs[0].conclusion = 'failure';
   assert.equal(completedDeployment(r.run, r.pages, args()), true);
 });
+test('cache-bypass queries use a generated nonce while deployment IDs stay in publication facts', async (t) => {
+  const f = await fixture(t);
+  const urls = [];
+  const fetchImpl = async (url, options) => {
+    urls.push(new URL(url));
+    return f.fetchImpl(url, options);
+  };
+  const report = await collectCoworkPublication({ ...f.options, fetchImpl });
+  assert.equal(urls.length, 13);
+  const nonces = new Set();
+  for (const url of urls) {
+    assert.equal(url.origin, 'https://tonsofskills.com');
+    assert.deepEqual([...url.searchParams.keys()], ['publication_nonce']);
+    const nonce = url.searchParams.get('publication_nonce');
+    assert.match(nonce, /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
+    nonces.add(nonce);
+  }
+  assert.equal(nonces.size, urls.length);
+  for (const fact of report.publications) {
+    assert.equal(fact.deployment_run_id, f.options.runId);
+    assert.equal(fact.deployment_run_attempt, String(f.options.run.run_attempt));
+  }
+});
 for (const [name, mutate] of [
   [
     'wrong revision',

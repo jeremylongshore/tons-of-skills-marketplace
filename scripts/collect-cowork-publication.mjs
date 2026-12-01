@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Confirm an authenticated deployment receipt and every currently served archive. */
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { TextDecoder } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readdirSync, rmSync, lstatSync } from 'node:fs';
@@ -158,7 +158,9 @@ export async function collectCoworkPublication({
     mkdirSync(join(downloads, 'bundles'), { recursive: true });
     const abort = new globalThis.AbortController();
     const fetchBytes = async (path, maximum) => {
-      const url = `${ORIGIN}${path}?publication_run=${runId}-${run.run_attempt}`;
+      // Bypass stale caches on every read, including the final receipt recheck,
+      // without putting file-derived deployment metadata into outbound URLs.
+      const url = `${ORIGIN}${path}?publication_nonce=${randomUUID()}`;
       const response = await fetchImpl(url, {
         redirect: 'error',
         signal: globalThis.AbortSignal.any([abort.signal, globalThis.AbortSignal.timeout(30000)]),
