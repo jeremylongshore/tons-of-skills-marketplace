@@ -37,3 +37,8 @@ scripts/collect-cowork-publication.mjs
 ci/emit-evidence/emit-evidence.ts
 ci/emit-evidence/assemble-manifest.ts
 scripts/verify-cowork-zip-inventories.py
+
+# Root workspace production audit and its scope/count interpretation boundary
+scripts/audit-workspace-dependencies.mjs
+scripts/audit-changed-plugin-dependencies.mjs
+tests/fixtures/pnpm-audit/pnpm-9-counts.json
