@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "ea139e28a157a178ef03a11ab4d273e87c9e5d64f89362ba1c277f36857f3b21"
+      "sha256": "8ecbaa970328b6c46342a9a60c767749a881e160201e4dbac0c999a9a594ff52"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -23,7 +23,7 @@
       {
         "path": "CLAUDE.md",
         "line": 192,
-        "text": "## CI gate architecture — three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
+        "text": "## CI gate architecture \u2014 three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
       },
       {
         "path": "000-docs/727-AT-ARCH-master-modernization-blueprint.md",
@@ -42,8 +42,8 @@
     "site_containers": 16,
     "workflows": 3,
     "jobs": 28,
-    "containers": 242,
-    "run_containers": 168,
+    "containers": 243,
+    "run_containers": 169,
     "opaque_actions": 74,
     "conditional_envelopes": 44
   },
@@ -131,7 +131,7 @@
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
       "step": 10,
-      "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
+      "step_name": "Run plugin tests (widened loop \u2014 every package.json with a test script)",
       "job_sha256": "2c571287fac48c06804dd415f7c5f1f6f6b12d38f964bc353e7b50c9321abadd",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
@@ -147,7 +147,7 @@
         {
           "path": ".github/workflows/validate-plugins.yml",
           "line": 962,
-          "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
+          "text": "      - name: Run plugin tests (widened loop \u2014 every package.json with a test script)"
         }
       ],
       "deadline_marker": null
@@ -534,7 +534,7 @@
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
       "step": 10,
-      "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
+      "step_name": "Run plugin tests (widened loop \u2014 every package.json with a test script)",
       "job_sha256": "2c571287fac48c06804dd415f7c5f1f6f6b12d38f964bc353e7b50c9321abadd",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
