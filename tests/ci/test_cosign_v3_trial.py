@@ -210,7 +210,9 @@ process.stdout.write(JSON.stringify(cases.map(github => !!check(github, {}))));
                     binary.mkdir()
                     helper = pathlib.Path("ci/emit-evidence/merge-check-pages.mjs")
                     if kind == "publication":
-                        helper = pathlib.Path(controls["with"]["path"]) / controls["with"]["sparse-checkout"]
+                        selected = controls["with"]["sparse-checkout"].splitlines()
+                        self.assertIn("ci/emit-evidence/merge-check-pages.mjs", selected)
+                        helper = pathlib.Path(controls["with"]["path"]) / "ci/emit-evidence/merge-check-pages.mjs"
                         self.assertFalse((work / "ci/emit-evidence/merge-check-pages.mjs").exists())
                     (work / helper).parent.mkdir(parents=True)
                     (work / helper).write_text((ROOT / "ci/emit-evidence/merge-check-pages.mjs").read_text())
