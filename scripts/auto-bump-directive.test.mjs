@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { hasSkipDirective } from './auto-bump-directive.mjs';
-import yaml from 'js-yaml';
+import yaml from './vendor/js-yaml-4.1.1/js-yaml.mjs';
 
 const workflow = yaml.load(
   readFileSync(new URL('../.github/workflows/auto-bump-on-pr.yml', import.meta.url), 'utf8'),
