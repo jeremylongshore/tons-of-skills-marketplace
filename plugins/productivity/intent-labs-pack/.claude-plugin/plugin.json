@@ -1,6 +1,6 @@
 {
   "name": "intent-labs-pack",
-  "version": "7.2.0",
+  "version": "7.3.0",
   "description": "Intent Solutions labs skills for the nightly eval roster: audit-tests and validate-skillmd — the dogfood surface for running our own gates on our own marketplace.",
   "author": {
     "name": "Jeremy Longshore",

@@ -9,7 +9,7 @@ description: "Diagnostic-only test suite auditor. Classifies repo type, maps aga
   \ finding test gaps, or running the full 7-layer sweep. Trigger with \"audit tests\"\
   , \"find gaps\", \"test audit\", \"check test quality\", \"full sweep\", \"7-layer\
   \ audit\", \"rtm check\"."
-version: 7.2.1
+version: 7.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 model: inherit
@@ -57,26 +57,13 @@ instead of implementing tests itself.
 
 ### When repository evidence is unavailable
 
-Start a full sweep by establishing which checkout and revision you can inspect.
-If you have no working tree or read tools, ask for the checkout or a tracked
-file listing, CI and hook configuration, test directories, and recent test
-results. Report the audit as pending evidence. In the reply, map the evidence
-request to the layers you would inspect:
-
-| Layer | Evidence to request |
-|---|---|
-| Git hooks and CI | Hook configuration and required CI jobs |
-| Static analysis | Linter, type checker, and their CI results |
-| Unit | Unit tests and runner output |
-| Integration | Service or database tests and fixtures |
-| System | Whole-system quality checks and results |
-| E2E | User journeys and end-to-end runs |
-| Acceptance | Acceptance criteria and their recorded outcomes |
-
-Mark uninspected layers as unmeasured. A missing attachment alone cannot
-establish a gap. Explain that this audit reports findings and hands confirmed
-implementation work to `implement-tests`. Leave tests, frameworks, and hooks
-untouched. Once evidence is available, continue the normal sweep below.
+Identify the target checkout and revision before reporting gaps. Without repository
+access, request the checkout or tracked file listing, CI configuration, test
+directories, and run results. Give the requester a seven-row intake table using
+the canonical L1–L7 names below. For each row, mark the layer unmeasured and name
+the evidence needed to assess it. Missing attachments alone cannot establish a
+gap. Explain the diagnostic scope and the handoff of confirmed implementation
+work to `implement-tests`. Leave tests, hooks, and frameworks untouched.
 
 ## You are the engineer
 

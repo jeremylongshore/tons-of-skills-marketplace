@@ -14624,7 +14624,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -20516,7 +20516,7 @@
         "Skill"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"
@@ -71832,7 +71832,7 @@
         "AskUserQuestion"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"
