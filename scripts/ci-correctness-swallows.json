@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "8ecbaa970328b6c46342a9a60c767749a881e160201e4dbac0c999a9a594ff52"
+      "sha256": "7627243f1169aeea38a2fbfda7785f2d9ba67007af3e1f45e896bfd498ba0e65"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -23,7 +23,7 @@
       {
         "path": "CLAUDE.md",
         "line": 192,
-        "text": "## CI gate architecture \u2014 three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
+        "text": "## CI gate architecture — three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
       },
       {
         "path": "000-docs/727-AT-ARCH-master-modernization-blueprint.md",
@@ -42,10 +42,10 @@
     "site_containers": 16,
     "workflows": 3,
     "jobs": 28,
-    "containers": 243,
-    "run_containers": 169,
-    "opaque_actions": 74,
-    "conditional_envelopes": 44
+    "containers": 245,
+    "run_containers": 170,
+    "opaque_actions": 75,
+    "conditional_envelopes": 45
   },
   "sites": [
     {
@@ -80,7 +80,7 @@
       "job": "validate",
       "step": 13,
       "step_name": "Enforce the safety ratchet",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "592009d8a7bc847feb3aa5b3cf192b99bd5dd9e91ac1e95296c0b444992a8cd2",
       "run_sha256": "0502a1eb56c0748cf95dd68637452811c09c4702d343a0334371517c8ca7ebf5",
       "anchor": {
@@ -120,7 +120,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 824,
+          "line": 835,
           "text": "      - name: Enforce R1/R2/R3/R4 marketplace compliance ratchet"
         }
       ],
@@ -131,7 +131,7 @@
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
       "step": 10,
-      "step_name": "Run plugin tests (widened loop \u2014 every package.json with a test script)",
+      "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
       "job_sha256": "2c571287fac48c06804dd415f7c5f1f6f6b12d38f964bc353e7b50c9321abadd",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
@@ -146,8 +146,8 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 962,
-          "text": "      - name: Run plugin tests (widened loop \u2014 every package.json with a test script)"
+          "line": 973,
+          "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
         }
       ],
       "deadline_marker": null
@@ -158,7 +158,7 @@
       "job": "validate",
       "step": 34,
       "step_name": "Sync CLI marketplace catalog",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "f52645d81bb0c1c2056ef11c0894d8afb04102c45f02a02254de662d8522e80b",
       "run_sha256": "232568b2bef02489e07c3a26b204604fe9cc0fee0e6f014d7352615ee45dc606",
       "anchor": {
@@ -184,7 +184,7 @@
       "job": "validate",
       "step": 58,
       "step_name": "Security scan - Informational sweep (non-blocking)",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "b63dc39b057d39478a2ebfcf3a1448bc8f60f6d131dd634f9c628f258b3439c6",
       "run_sha256": "e30d8d8a76b7b725da343354b40414b821df1a9e2602de1177a3cc2baf79f417",
       "anchor": {
@@ -210,7 +210,7 @@
       "job": "validate",
       "step": 59,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -255,7 +255,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 1181,
+          "line": 1192,
           "text": "          # Normalize only grep's no-match status, never a find traversal error."
         },
         {
@@ -272,7 +272,7 @@
       "job": "validate",
       "step": 31,
       "step_name": "Validate agent frontmatter (report-only)",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "47c304f65274cfde778c04665640d7bd3ec8e439d0b21a944fa2af18f099190f",
       "run_sha256": "67f55c92e26550b1de1af470d30d67a0d9661a65e346011562b15196f4c086de",
       "anchor": {
@@ -306,7 +306,7 @@
       "job": "validate",
       "step": 31,
       "step_name": "Validate agent frontmatter (report-only)",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "47c304f65274cfde778c04665640d7bd3ec8e439d0b21a944fa2af18f099190f",
       "run_sha256": "67f55c92e26550b1de1af470d30d67a0d9661a65e346011562b15196f4c086de",
       "anchor": {
@@ -329,7 +329,7 @@
       "job": "validate",
       "step": 32,
       "step_name": "Validate .mcp.json configs (advisory + unambiguous gate)",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "5114e3fe37a1e6b52d6406dbc5887faf90d27e889613c7b5ce4a8212f55d4cf4",
       "run_sha256": "adeac5780a51f52948d5267db0492cd8800f1c8994cbaecc56295cd7d93ea55c",
       "anchor": {
@@ -352,7 +352,7 @@
       "job": "validate",
       "step": 59,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -425,7 +425,7 @@
       "promotion": null,
       "authority": [],
       "deadline_marker": {
-        "line": 1298,
+        "line": 1309,
         "sha256": "b45f7ea8b8284ad60b6c1e95c70e11560f191d11a08bc826eb60707998b7dc53"
       }
     },
@@ -455,7 +455,7 @@
       "job": "validate",
       "step": 59,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -475,7 +475,7 @@
       "job": "validate",
       "step": 59,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -495,7 +495,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Suspicious URLs",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "cf085d6c4bb286ac74f69520cace1e9c10a599199a2eed9e131753c239f6ec4d",
       "run_sha256": "75ad2f24c7cc506ce4f5f829ec854fc79a041831ba4e0df0fca782fde7752f07",
       "anchor": {
@@ -515,7 +515,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Suspicious URLs",
-      "job_sha256": "4b29c340320971c9959c2987ec8ad930c9f28dffb52e3bb037104acf6ae5198d",
+      "job_sha256": "82fdcf2ade661dc42c5fa8b3fb11ed7de62d61dbe5c6a3dc61533647a51cbe2d",
       "step_sha256": "cf085d6c4bb286ac74f69520cace1e9c10a599199a2eed9e131753c239f6ec4d",
       "run_sha256": "75ad2f24c7cc506ce4f5f829ec854fc79a041831ba4e0df0fca782fde7752f07",
       "anchor": {
@@ -534,7 +534,7 @@
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
       "step": 10,
-      "step_name": "Run plugin tests (widened loop \u2014 every package.json with a test script)",
+      "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
       "job_sha256": "2c571287fac48c06804dd415f7c5f1f6f6b12d38f964bc353e7b50c9321abadd",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
