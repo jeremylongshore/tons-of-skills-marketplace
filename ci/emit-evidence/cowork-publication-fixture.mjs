@@ -71,7 +71,7 @@ export function git(root, argv) {
   assert.equal(r.status, 0, r.stderr);
   return r.stdout.trim();
 }
-export async function fixture(t) {
+export async function fixture(t, { pluginCount = 2 } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'cowork-publication-test-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const write = (file, data) => {
@@ -79,18 +79,23 @@ export async function fixture(t) {
     writeFileSync(join(root, file), data);
   };
   write('.gitignore', 'marketplace/public/\nmarketplace/src/data/\n*.local\n');
+  assert.ok(Number.isInteger(pluginCount) && pluginCount >= 2 && pluginCount <= 997);
+  const plugins = [
+    { name: 'alpha', source: './plugins/testing/alpha' },
+    { name: 'beta', source: './plugins/security/beta' },
+    ...Array.from({ length: pluginCount - 2 }, (_, i) => {
+      const name = `synthetic-${String(i).padStart(4, '0')}`;
+      return { name, source: `./plugins/${i % 2 ? 'testing' : 'security'}/${name}` };
+    }),
+  ];
   write(
     '.claude-plugin/marketplace.extended.json',
     JSON.stringify({
       metadata: { version: '1.2.3' },
-      plugins: [
-        { name: 'alpha', source: './plugins/testing/alpha' },
-        { name: 'beta', source: './plugins/security/beta' },
-      ],
+      plugins,
     }),
   );
-  write('plugins/testing/alpha/README.md', 'fixture alpha\n');
-  write('plugins/security/beta/README.md', 'fixture beta\n');
+  for (const plugin of plugins) write(`${plugin.source}/README.md`, `fixture ${plugin.name}\n`);
   git(root, ['init', '-q', '--template=']);
   git(root, ['config', 'user.name', 'Synthetic fixture']);
   git(root, ['config', 'user.email', 'fixture@example.invalid']);

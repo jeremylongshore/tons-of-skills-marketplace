@@ -97,8 +97,10 @@ ZIP/bill transfer, 8 MiB per bill and 32 MiB total bill text. Requests are bound
 at 30 seconds. The member check requires Python 3.12 in CI, caps decompressed
 files at 64 MiB and each archive at 1 GiB, and has a 60-second process bound.
 Cache-bypass queries use an internally generated random nonce.
-The compact report's UTF-16 size is limited to 900,000 bytes to
-fit GitHub job outputs. Exceeding a bound fails the collection; it does not omit
+The compact report's UTF-16 size is limited to 900,000 bytes. It travels inside
+the immutable artifact with its bills; job outputs carry only a 64-character
+report checksum and artifact ID. A large report must never pass through a process
+environment variable. Exceeding a bound fails the collection; it does not omit
 units or truncate data. Public errors do not echo input bodies.
 
 **ADR-ARCH-06:** Confirmed facts use `cowork-download` in the existing publication
