@@ -8298,6 +8298,25 @@
       "homepage": "https://github.com/hashgraph-online/hol-guard",
       "repository": "https://github.com/hashgraph-online/hol-guard-plugin",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "shotik-onboarding-paywall-audit",
+      "source": "./plugins/business-tools/shotik-onboarding-paywall-audit",
+      "description": "Fix your mobile app's onboarding and paywall with AI. Shotik's free audit of onboarding and paywall code, with a fix and file and line for each finding.",
+      "version": "1.1.0",
+      "category": "business-tools",
+      "keywords": [
+        "onboarding",
+        "paywall",
+        "mobile",
+        "audit"
+      ],
+      "author": {
+        "name": "Shotik",
+        "url": "https://shotik.app"
+      },
+      "homepage": "https://shotik.app",
+      "repository": "https://github.com/rahimwws/shotik-audit"
     }
   ]
 }
