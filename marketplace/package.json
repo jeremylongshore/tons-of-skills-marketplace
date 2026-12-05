@@ -34,7 +34,7 @@
     "axe-core": "^4.11.4"
   },
   "overrides": {
-    "cross-spawn@>=7.0.0 <7.1.0": "7.1.0",
+    "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
     "svgo": "4.1.0",
     "brace-expansion@2": "2.1.7",
     "devalue": "5.9.3",
