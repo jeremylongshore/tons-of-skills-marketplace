@@ -1513,6 +1513,33 @@ sources:
       - '*.log'
       - '**/__pycache__/**'
 
+  # ============================================================
+  # Publora (Publora team)
+  # https://github.com/publora-team/claude-code-publora
+  # ============================================================
+
+  - name: publora
+    description: Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server
+    repo: publora-team/claude-code-publora
+    source_path: .
+    target_path: plugins/mcp/publora
+    author:
+      name: Publora
+      github: publora-team
+      email: support@publora.com
+    license: MIT
+    category: mcp
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/.claude-plugin/icon.png'
+      - '/.mcp.json'
+      - '/skills/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - '.git/**'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)
