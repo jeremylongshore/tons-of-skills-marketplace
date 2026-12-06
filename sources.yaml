@@ -1513,6 +1513,36 @@ sources:
       - '*.log'
       - '**/__pycache__/**'
 
+  # ============================================================
+  # Semurg memory (Semurg)
+  # https://github.com/One-Semurg/semurg-mcp
+  # ============================================================
+
+  - name: semurg-memory
+    description: Memory your AI agents keep across sessions. Connects Claude Code to your own Semurg node over MCP; answers cite their source or say nothing is stored. Includes a skill that says when to remember and when to ask.
+    repo: One-Semurg/semurg-mcp
+    source_path: plugins/semurg-memory
+    target_path: plugins/community/semurg-memory
+    author:
+      name: Semurg
+      github: One-Semurg
+      email: semurg@semurg.org
+    license: Apache-2.0
+    category: community
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/.mcp.json'
+      - '/README.md'
+      - '/LICENSE'
+      - '/SECURITY.md'
+      - '/assets/**'
+      - '/skills/**'
+    exclude:
+      - '/.git/**'
+      - '**/node_modules/**'
+      - '**/*.log'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)
