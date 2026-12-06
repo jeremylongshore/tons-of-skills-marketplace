@@ -158,6 +158,12 @@ Adopted model: **mirror by default · upstream improvements · never clobber.** 
 
 **Forge-generated plugins** include a `.forge/` audit trail dir (`research.md`, `ecosystem.md`, `proofs.md`) — build-time only, not used at runtime. Canonical example: `plugins/productivity/plane/`.
 
+### MCP plugin testing policy
+
+First-party MCP runtime packages must declare a meaningful `test` or `test:ci` script. Prefer real tests that run offline, need no credentials, and exercise the runtime's behavior. An explicit successful no-op is acceptable only for a genuine scaffold that has a tracked follow-up for real coverage. A pass-with-no-tests runner option may describe intended empty-test handling, but it is not evidence of coverage. Neither pattern may hide a real test failure or a provisioning error, and a blanket `|| true` is not a testing contract. For upstream mirrors, keep the upstream tests and native test contract inside the approved sync boundary; ask upstream for changes instead of hand-editing mirrored source. A packaging-only manifest with no test script needs a written assessment of which upstream, nested-runtime or repository-level test contract applies; the missing script alone proves neither a defect nor an exemption.
+
+What CI enforces today, and no more: the `test (mcp-plugins)` job visits each direct `plugins/*/*/package.json` (SaaS packs excluded), skips manifests with no `test`/`test:ci`, prefers `test:ci`, and fails if any test command fails. There is no automated checker for this policy and no "plugins missing tests" report; the rest is a review requirement.
+
 ### SKILL.md Required Frontmatter (marketplace tier — all 8 fields)
 
 ```yaml
@@ -199,6 +205,8 @@ Beyond the 8 required fields, schema 3.5.0+ adds optional visibility-gating fiel
 - **Advisory (never required):** `.github/workflows/skill-eval-advisory.yml` — j-rig behavioral eval on changed skills that already carry `eval-spec.yaml`. Kill-switch `vars.ENABLE_SKILL_EVAL=true` + same-repo guard + `MINIMAX_API_KEY`. Graduation to required needs Jeremy + ≥4-week clean flap window (doc 110).
 - **Ruff pin:** `validate-plugins.yml` installs **`ruff==0.15.22`** for both ruff-check and ruff-format-check. Unpinned install pulled 0.16.0 mid-2026-07-23 and treated SKILL.md fenced Python as format targets (~1132 files). Do not unpin without a deliberate corpus reformat.
 
+**Content-only direct lane (the one exception to "everything goes through a pull request").** The daily blog publisher commits straight to `main`. That is allowed only when the commit touches nothing but files under `marketplace/src/content/blog-posts/` and carries a `content(blog):` subject. It works because `enforce_admins` is `false`; it is a deliberate, narrow use of that, not a general permission. Code, CI, plugin, catalog, generated-projection and governance changes always go through a pull request and the three required checks. A content commit that would change any other tracked file (including a regenerated projection) does not qualify and must be a pull request.
+
 **Why, and the rules that keep it fixed (do not regress):** the previous 10-context required set sourced checks from path-filtered workflows, so a PR without matching files left them "Expected" forever and could never merge (the #778/#964 stuck-PR class).
 
 1. `validate-plugins.yml` runs on **every** `pull_request` — never add a `paths:` filter to it.
@@ -216,13 +224,15 @@ Beyond the 8 required fields, schema 3.5.0+ adds optional visibility-gating fiel
 
 ### AI review — Greptile is active and advisory; CI is the only merge gate
 
-**As of 2026-07-23 Greptile is active through the GitHub App and has reviewed recent CCPI PRs.** Its version-controlled policy lives under `.greptile/`; treat its findings as advisory semantic-review input, not a merge signal. Gemini Code Assist consumer product is **sunset** (bot posts a sunset notice only; `.gemini/config.yaml` has `code_review.disable: true`). Fully removing Apps is a UI/admin action. Optional future path: SHA-pinned MiniMax review (`MINIMAX_API_KEY` + `ENABLE_MINIMAX_REVIEW`) as already patterned in `minimax-review.yml`.
+**As of 2026-07-23 Greptile is active through the GitHub App and has reviewed recent CCPI PRs.** Its version-controlled policy lives under `.greptile/`; treat its findings as advisory semantic-review input, not a merge signal. Gemini Code Assist consumer product is **sunset** (bot posts a sunset notice only; `.gemini/config.yaml` has `code_review.disable: true`). Fully removing Apps is a UI/admin action. MiniMax review (`minimax-review.yml`, `MINIMAX_API_KEY` + `ENABLE_MINIMAX_REVIEW`) is wired but off: see the next paragraph.
+
+**Three workflows are switched off in repository settings (since 2026-10-27) and stay off:** MiniMax Code Review (`minimax-review.yml`), PR Pre-screen Respond (`pr-prescreen-respond.yml`) and Skill Eval Advisory (`skill-eval-advisory.yml`). Their kill-switch variables agree: `ENABLE_MINIMAX_REVIEW=false`, `ENABLE_SKILL_EVAL=false`. All three are advisory, so nothing that gates a merge changed. Do not describe MiniMax as reviewing pull requests in this repository, and do not re-enable any of the three as a side effect of other work; turning one back on is an owner decision. Check the live state with `gh api repos/jeremylongshore/tons-of-skills-marketplace/actions/workflows --jq '.workflows[]|select(.state!="active")|.name'`.
 
 **Operationally: never block a merge waiting for an AI review.** Required contexts are **`ci-required` + `gitleaks` + `skill-conform`**.
 
-### PR pre-screen (advisory respond leg)
+### PR pre-screen (advisory)
 
-`pr-prescreen.yml` (`pull_request`, two jobs `validate` → `respond`; kill switch `vars.ENABLE_PR_PRESCREEN`) grades changed plugins with the pinned validator and responds in two low-noise ways: a **`prescreen-grade` commit status** on every run (advisory forever — never a required context) and **one upserted marker comment** only on `CHANGES_REQUESTED`/`HARD_BLOCK` (silent on PASS; re-runs edit the same comment). **Known gap (tracked as the bead "Make the PR pre-screen actually run on fork pull requests"):** GitHub passes no repository variables or secrets to fork `pull_request` runs, so both jobs are skipped on fork PRs, and outside contributors get no prescreen at all. The fix is a separate `workflow_run` responder; until it lands, do not describe prescreen as covering fork PRs. Two hard-won invariants:
+Two workflows. `pr-prescreen.yml` (`pull_request`, one job `validate`, no secrets, no write token; kill switch `vars.ENABLE_PR_PRESCREEN`) grades changed plugins with the pinned validator and uploads a verdict artifact. `pr-prescreen-respond.yml` (`workflow_run`, base-repository token) is the posting half: a **`prescreen-grade` commit status** on every run (advisory forever, never a required context) and **one upserted marker comment** only on `CHANGES_REQUESTED`/`HARD_BLOCK`. It never checks out or executes PR bytes and treats the artifact as attacker-controlled. **The posting half is currently switched off** (see § AI review), so today the grade exists only as the `validate` job result and its artifact; nobody gets the status or the comment, on fork PRs or same-repo PRs. Do not describe prescreen as giving contributors feedback until the responder is back on. Two hard-won invariants:
 
 - **The validator anchors its scan root to its own script location** (`Path(__file__).resolve().parents[1]`), not the cwd. Prescreen therefore copies the BASE-authored validator into the PR tree and runs the copy — invoking `../base/scripts/…` directly grades **main's** tree and false-PASSes every frontmatter change (the 2026-07 bug, fixed in #980). Do not "simplify" this back.
 - **Never checkout or execute PR-authored code in a `pull_request_target` workflow.** Applies equally to `plane-sync.yml` (which runs on `pull_request_target` so fork-PR close-outs get secrets — it reads event context only).
