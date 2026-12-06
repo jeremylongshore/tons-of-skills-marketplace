@@ -1,0 +1,42 @@
+{
+  "name": "@intentsolutionsio/shotik-onboarding-paywall-audit",
+  "version": "1.1.0",
+  "description": "Fix your mobile app's onboarding and paywall with AI. Shotik finds why people quit your mobile app's onboarding and paywall, then your coding agent fixes it in a branch.",
+  "keywords": [
+    "onboarding",
+    "paywall",
+    "mobile",
+    "audit",
+    "react-native",
+    "expo",
+    "swift",
+    "flutter",
+    "android",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/business-tools/shotik-onboarding-paywall-audit"
+  },
+  "homepage": "https://tonsofskills.com/plugins/shotik-onboarding-paywall-audit",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Shotik",
+    "url": "https://shotik.app"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install shotik-onboarding-paywall-audit\\\\n  or /plugin install shotik-onboarding-paywall-audit@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
+  }
+}
