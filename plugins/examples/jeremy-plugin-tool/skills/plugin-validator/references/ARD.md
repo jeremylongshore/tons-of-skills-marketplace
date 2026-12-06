@@ -31,7 +31,7 @@ Validation Report
 
 | Decision | Choice | Rationale |
 |----------|--------|-----------|
-| CI-parity checks | Same validation logic as `validate-all-plugins.sh` | Ensures local validation catches exactly what CI catches; no surprises |
+| CI-parity checks | Same validation logic as `validate-skills-schema.py` | Ensures local validation catches exactly what CI catches; no surprises |
 | Fix commands in output | Every failure includes a runnable command | Eliminates guesswork; developer can copy-paste to fix |
 | Sequential check execution | Run all checks even if early ones fail | Complete picture in one run; developer fixes all issues at once |
 | Read-only operation | Never modify files during validation | Validators should never have side effects; separation of concerns |

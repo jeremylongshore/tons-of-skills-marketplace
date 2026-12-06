@@ -1,3 +1,3 @@
 # References
 
-Bundled resources for skills-powerkit skill
+Bundled resources for the jeremy-plugin-tool plugin
