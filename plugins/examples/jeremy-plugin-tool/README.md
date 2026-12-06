@@ -142,11 +142,17 @@ The bundled `skills/plugin-validator/scripts/validate_plugin_marketplace.py` is 
 
 ## Troubleshooting
 
-**A skill does not activate.** Confirm the plugin is installed with `/plugin list`, and phrase the request with the task in it ("create a plugin", "validate", "audit", "bump version").
+### A skill does not activate
 
-**Marketplace sync fails.** Run `pnpm run sync-marketplace` yourself and read the error. Check `.claude-plugin/marketplace.extended.json` with `jq empty`, and look for a duplicate plugin name.
+Confirm the plugin is installed with `/plugin list`, and phrase the request with the task in it ("create a plugin", "validate", "audit", "bump version").
 
-**Validation fails.** Run the validator command above against the plugin directory. Each error names the file and the rule.
+### Marketplace sync fails
+
+Run `pnpm run sync-marketplace` yourself and read the error. Check `.claude-plugin/marketplace.extended.json` with `jq empty`, and look for a duplicate plugin name.
+
+### Validation fails
+
+Run the validator command above against the plugin directory. Each error names the file and the rule.
 
 ---
 
