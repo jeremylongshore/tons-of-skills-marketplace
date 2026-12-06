@@ -63,7 +63,7 @@
   },
   "pnpm": {
     "overrides": {
-      "cross-spawn@>=7.0.0 <7.1.0": "7.1.0",
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
       "hono@<4.13.11": "4.13.13",
       "body-parser@>=2.0.0 <2.4.0": "2.4.0",
       "express-rate-limit>ip-address": "10.7.4",

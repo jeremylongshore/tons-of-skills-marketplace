@@ -282,41 +282,33 @@ jobs:
       - name: Enforce CI deadlines (no report-only rot)
         run: python3 scripts/check-ci-deadlines.py
 
-      # Agent-frontmatter validation — surfaces agent.md schema findings on every
-      # PR (previously ungated). REPORT-ONLY for now: the agent corpus is
-      # unbaselined (currently has pre-existing errors), so this reports without
-      # walling merges; flip to a blocking gate once the corpus is curated.
-      # 2026-11-01 renewal: 229 canonical agent errors (235 baseline); follow-up #1814.
-      # 2026-11-14 renewal (#1814), fresh count: 230 errors in 30 agent files,
-      # ALL in external mirrors (hyperflow 23, sugar 3, cli-ux-tester,
-      # pair-programmer, over-50s-health, obsidian-project-documentation,
-      # cli-power-skills). Zero first-party agent errors. Mirrors are never
-      # edited locally; #1862 resyncs hyperflow (upstream removed those 23),
-      # the rest need upstream fixes. Retire this marker when the count is 0.
-      # 2026-12-01 review (#1814): 366 agents / 582 manifests; 230 errors total:
-      # 229 in 30 mirrored agents plus one mirrored cli-power-skills manifest.
-      # No first-party errors in this reporter; upstream delivery is still pending.
-      # REPORT-ONLY-UNTIL: 2026-12-14 (agent/manifest mirror findings; #1814)
-      - name: Validate agent frontmatter (report-only)
+      # Agent and plugin-manifest validation. First-party findings BLOCK; findings
+      # inside external mirrors (a directory carrying .source.json) are reported
+      # and never block, because a mirror is fixed upstream and cannot be edited
+      # here. scripts/ci/first_party_gate.py runs the validator unchanged,
+      # attributes every error to a file and fails closed if the validator's
+      # total cannot be reconciled. This replaced a dated report-only waiver that
+      # had been renewed three times while every remaining error sat in mirrors
+      # (2026-12: 230 errors in 31 mirrored files, 0 first-party). Upstream
+      # delivery of the mirror fixes is tracked in #1814.
+      - name: Validate agent frontmatter (first-party blocking, mirrors advisory)
         run: |
           python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
-          python3 scripts/validate-skills-schema.py --agents-only || true
+          python3 scripts/ci/first_party_gate.py agents
 
-      # .mcp.json validation, two lanes (E4.8, blueprint 727):
-      #   1. UNAMBIGUOUS classes block: JSON parse failures, non-object server
-      #      maps/entries, and a server missing its transport-essential field
-      #      (stdio ⇒ command; http/sse ⇒ url). Landed with zero baseline debt.
-      #   2. Everything else (the IS overlay: description/version/enabled/…)
-      #      stays advisory under the deadline below; full --strict promotion
-      #      remains the DR-049 soak checklist's call — never pass --strict here.
-      # 2026-12-01 review (#1814): 16 server entries, 14 advisory findings,
-      # zero parse failures; --gate-unambiguous passes. Overlay requirements
-      # remain a separate policy/soak decision; this renewal does not promote them.
-      # REPORT-ONLY-UNTIL: 2026-12-14 (MCP overlay advisory; structural gate remains blocking; #1814)
-      - name: Validate .mcp.json configs (advisory + unambiguous gate)
-        run: |
-          node scripts/validate-mcp-config.mjs || true
-          node scripts/validate-mcp-config.mjs --gate-unambiguous
+      # .mcp.json validation (E4.8, blueprint 727). One invocation does both jobs:
+      #   1. It BLOCKS on the unambiguous classes: JSON parse failures, non-object
+      #      server maps or entries, and a server missing its transport-essential
+      #      field (stdio needs command; http/sse needs url).
+      #   2. It prints every kernel-overlay finding (description/version/enabled
+      #      and the kernel's transport/env fields) as a report and does not fail
+      #      on them. Whether those become blocking is the kernel cutover decision
+      #      (DR-049 conditions in CLAUDE.md), not a rolling date, so never pass
+      #      --strict here.
+      # The earlier second invocation (`... || true`) printed the same report and
+      # was removed; nothing in this step swallows an exit status.
+      - name: Validate .mcp.json configs (structural gate + overlay report)
+        run: node scripts/validate-mcp-config.mjs --gate-unambiguous
 
       # Design-tell gate (VibeCheck 25/100 regression guard, 2026-05-31).
       # Fails on chrome gradients, glassmorphism, purple/indigo/violet
@@ -1275,46 +1267,18 @@ jobs:
           python3 scripts/validate-skills-schema.py --standard plugins/ai-ml/ai-ethics-validator/skills/validating-ai-ethics-and-fairness/SKILL.md || exit 1
           echo "✅ Single-skill validation passed"
 
-          # 4. ccpi validate backward compat
-          # TEMPORARY: non-blocking until the frontmatter cleanup campaign
-          # clears. Live count as of 2026-07-01: 317 errors of 672 frontmatter
-          # items (reproduce: `node packages/cli/dist/index.js validate --strict`,
-          # read the "Frontmatter Summary" line). Issue #604 (the original
-          # tracker) was CLOSED while 182 errors remained and the count has
-          # since GROWN to 317 — the campaign did NOT finish and this gate was
-          # never flipped. Re-tracked under #927.
-          #
-          # Re-measured after the 2026-10-01 reviewed drift relock
-          # (`ccpi validate --strict`, which prints two summaries):
-          #   Frontmatter Summary: 5 errors (down from 317), split brand-forge 4
-          #     and hyperflow 1. x-bug-triage's 4 cleared with its relock.
-          #   Skills Summary: 6 errors, all "description exceeds 1024 chars" or
-          #     unknown tool names: hermes-tweet 2, publishing-skills 2, aomi 1.
-          # Every remaining error is in an external mirror (a .source.json
-          # plugin). Mirrors are fixed upstream and never edited locally, so
-          # making this blocking now would fail every PR on mirror state no PR
-          # can change, and the date is extended. The 10 first-party errors
-          # were fixed in #1594.
-          #
-          # 2026-11-01 renewal: 3 skill and 6 frontmatter errors; #1814.
-          # Findings include owned authentication-validator content, so the
-          # previous mirror-only description above is historical, not current.
-          # 2026-11-14 renewal (#1814), fresh count: 3 skill + 6 frontmatter
-          # errors, ALL in external mirrors: hermes-tweet (undeclared tweet_*
-          # tools) and brand-forge (invalid YAML in two commands). Zero
-          # first-party errors. Upstream fixes tracked in #1814.
-          # 2026-12-01 review (#1814): fixed the owned validate-auth description.
-          # Remaining strict-CLI summary: 3 skill / 5 frontmatter errors in mirrors
-          # (hermes-tweet, skillcrossroads, hyperflow, brand-forge); upstream review pending.
-          # REPORT-ONLY-UNTIL: 2026-12-14 (frontmatter --strict; mirror findings; #1814)
-          # The check-ci-deadlines job (above) FAILS the build once this date
-          # passes, so this mitigation cannot rot silently into a permanent
-          # bypass. Before the date: clear the errors and flip `|| true` →
-          # `|| exit 1` in one PR (the real fix), or extend the date with a
-          # documented reason. Resolve the remaining mirror findings before promotion.
-          echo "Running ccpi validate (reporting mode until frontmatter cleanup — see #1814; current owned and mirror findings)..."
-          node packages/cli/dist/index.js validate --strict || true
-          echo "✅ ccpi validate complete (non-blocking; report-only until 2026-12-14 — see #1814 and check-ci-deadlines)"
+          # 4. ccpi validate --strict. First-party errors BLOCK; errors inside
+          # external mirrors (.source.json subtrees) are reported and never
+          # block, because mirrors are fixed upstream and cannot be edited here.
+          # scripts/ci/first_party_gate.py reads the CLI's JSON report,
+          # attributes each failing file by ownership and fails closed if the
+          # CLI's own counts do not reconcile. History: this ran as
+          # `validate --strict || true` from 2026-07 while the first-party
+          # backlog was cleared (317 errors down to 0 by 2026-12-01); the
+          # remaining errors are all in mirrors and are tracked in #1814.
+          echo "Running ccpi validate --strict (first-party blocking, mirrors advisory)..."
+          python3 scripts/ci/first_party_gate.py cli
+          echo "✅ ccpi validate: no first-party errors"
 
           echo "✅ All validation tests passed"
 

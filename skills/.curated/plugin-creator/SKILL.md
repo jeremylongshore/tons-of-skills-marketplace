@@ -28,7 +28,7 @@ Scaffolds new Claude Code plugins with proper directory structure, required file
 - Write access to the `plugins/` directory and `.claude-plugin/marketplace.extended.json`
 - `jq` installed for JSON generation and validation
 - `pnpm run sync-marketplace` available at the repository root
-- `./scripts/validate-all-plugins.sh` available for post-creation validation
+- `python3 scripts/validate-skills-schema.py --marketplace` available for post-creation validation
 
 ## Instructions
 
@@ -54,7 +54,7 @@ Scaffolds new Claude Code plugins with proper directory structure, required file
    - **MCP**: create `package.json`, `tsconfig.json`, `src/index.ts`, and `.mcp.json`.
 7. Add the new plugin entry to `.claude-plugin/marketplace.extended.json` with matching name, version, category, description, source path, and keywords.
 8. Run `pnpm run sync-marketplace` to regenerate `marketplace.json`.
-9. Validate the new plugin by running `./scripts/validate-all-plugins.sh plugins/[category]/[plugin-name]/`. Fix any reported issues before completion.
+9. Validate the new plugin by running `python3 scripts/validate-skills-schema.py --marketplace plugins/[category]/[plugin-name]/`. Fix any reported issues before completion.
 
 ## Output
 
@@ -64,7 +64,7 @@ A complete, CI-ready plugin containing:
 - Component files matching the requested plugin type with proper frontmatter
 - Marketplace catalog entry in `marketplace.extended.json`
 - Synchronized `marketplace.json`
-- Validation confirmation from `validate-all-plugins.sh`
+- Validation confirmation from `validate-skills-schema.py`
 
 ## Error Handling
 
