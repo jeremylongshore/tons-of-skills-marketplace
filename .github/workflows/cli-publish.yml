@@ -132,60 +132,23 @@ jobs:
       - name: Build for production
         run: pnpm -C packages/cli build
 
-      # A pre-release version (one with a hyphen, e.g. 3.1.0-beta.1) publishes
-      # under the `next` dist-tag. Without --tag, npm would make it `latest`,
-      # and every `npx @intentsolutionsio/ccpi` user would get the pre-release.
-      - name: Publish to npm (with provenance)
-        working-directory: packages/cli
-        run: |
-          set -euo pipefail
-          VERSION=$(node -p "require('./package.json').version")
-          case "$VERSION" in
-            *-*) DIST_TAG=next ;;
-            *) DIST_TAG=latest ;;
-          esac
-          echo "Publishing $VERSION with dist-tag $DIST_TAG"
-          npm publish --provenance --access public --tag "$DIST_TAG"
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
       - name: Extract version from tag
         id: version
         run: |
           VERSION=${GITHUB_REF#refs/tags/cli-v}
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "✅ Published version: $VERSION"
+          echo "Release version: $VERSION"
 
-      - name: Record completed CLI publication for signed evidence
-        id: publication-report
-        run: |
-          set -euo pipefail
-          VERSION='${{ steps.version.outputs.version }}'
-          jq -cn --arg version "$VERSION" --arg tag "${GITHUB_REF_NAME}" \
-            '[{channel:"npm", name:"@intentsolutionsio/ccpi", version:$version, release_tag:$tag, package_path:"packages/cli"}]' \
-            > /tmp/completed-publications.json
-          node scripts/build-publication-report.mjs \
-            --completed /tmp/completed-publications.json \
-            --out /tmp/publication-report.json \
-            --sbom-dir /tmp/publication-sboms
-          echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
-
-      - name: Hand off completed publication SBOM bytes
-        id: sbom-files
-        if: ${{ always() && steps.publication-report.outputs.publication_report != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
-          path: /tmp/publication-sboms/*.cdx.json
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: false
-
+      # The release is created and read back BEFORE npm publish. An npm version
+      # can never be reused once published, while a GitHub release can be
+      # deleted, so the reversible step goes first: if the release cannot be
+      # created, this step fails and nothing reaches the registry.
+      #
       # `gh release create` replaces the archived actions/create-release, which
       # only ever ran on the node12 runtime GitHub removed, so this step could not
       # start. The version reaches the shell through env, never by interpolating
       # an expression into the script. Skips cleanly if the release already
-      # exists, so a re-run after a partial publish does not fail here.
+      # exists, so a re-run after a failed publish does not fail here.
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -223,6 +186,49 @@ jobs:
           - [Website](https://tonsofskills.com)
           - [CLI documentation](https://github.com/${GITHUB_REPOSITORY}/tree/main/packages/cli)
           NOTES
+          gh release view "$GITHUB_REF_NAME" >/dev/null
+
+      # A pre-release version (one with a hyphen, e.g. 3.1.0-beta.1) publishes
+      # under the `next` dist-tag. Without --tag, npm would make it `latest`,
+      # and every `npx @intentsolutionsio/ccpi` user would get the pre-release.
+      - name: Publish to npm (with provenance)
+        working-directory: packages/cli
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./package.json').version")
+          case "$VERSION" in
+            *-*) DIST_TAG=next ;;
+            *) DIST_TAG=latest ;;
+          esac
+          echo "Publishing $VERSION with dist-tag $DIST_TAG"
+          npm publish --provenance --access public --tag "$DIST_TAG"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Record completed CLI publication for signed evidence
+        id: publication-report
+        run: |
+          set -euo pipefail
+          VERSION='${{ steps.version.outputs.version }}'
+          jq -cn --arg version "$VERSION" --arg tag "${GITHUB_REF_NAME}" \
+            '[{channel:"npm", name:"@intentsolutionsio/ccpi", version:$version, release_tag:$tag, package_path:"packages/cli"}]' \
+            > /tmp/completed-publications.json
+          node scripts/build-publication-report.mjs \
+            --completed /tmp/completed-publications.json \
+            --out /tmp/publication-report.json \
+            --sbom-dir /tmp/publication-sboms
+          echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Hand off completed publication SBOM bytes
+        id: sbom-files
+        if: ${{ always() && steps.publication-report.outputs.publication_report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publication-sboms/*.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
 
       - name: Report success
         run: |
