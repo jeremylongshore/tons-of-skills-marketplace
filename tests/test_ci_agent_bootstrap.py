@@ -1,4 +1,4 @@
-"""Exercise the actual advisory agent step without installing or running Python tools."""
+"""Exercise the actual agent-gate step without installing or running Python tools."""
 
 import os
 import subprocess
@@ -18,7 +18,7 @@ class AgentBootstrapTests(unittest.TestCase):
         step = next(
             item
             for item in workflow["jobs"]["validate"]["steps"]
-            if item.get("name") == "Validate agent frontmatter (report-only)"
+            if item.get("name") == "Validate agent frontmatter (first-party blocking, mirrors advisory)"
         )
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -30,7 +30,7 @@ class AgentBootstrapTests(unittest.TestCase):
                 '  exit "$BOOTSTRAP_IMPORT_STATUS"\n'
                 'elif [ "$*" = "-m pip install --quiet pyyaml" ]; then\n'
                 '  exit "$BOOTSTRAP_INSTALL_STATUS"\n'
-                'elif [ "$*" = "scripts/validate-skills-schema.py --agents-only" ]; then\n'
+                'elif [ "$*" = "scripts/ci/first_party_gate.py agents" ]; then\n'
                 '  exit "$BOOTSTRAP_VALIDATOR_STATUS"\n'
                 "fi\nexit 99\n"
             )
@@ -55,14 +55,14 @@ class AgentBootstrapTests(unittest.TestCase):
     def test_available_dependency_skips_install(self):
         result, calls = self.run_step(install_status=4)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls, ["-c import yaml", "scripts/validate-skills-schema.py --agents-only"])
+        self.assertEqual(calls, ["-c import yaml", "scripts/ci/first_party_gate.py agents"])
 
     def test_missing_dependency_installs_before_validator(self):
         result, calls = self.run_step(import_status=1)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
             calls,
-            ["-c import yaml", "-m pip install --quiet pyyaml", "scripts/validate-skills-schema.py --agents-only"],
+            ["-c import yaml", "-m pip install --quiet pyyaml", "scripts/ci/first_party_gate.py agents"],
         )
 
     def test_failed_install_stops_before_validator(self):
@@ -70,15 +70,15 @@ class AgentBootstrapTests(unittest.TestCase):
         self.assertEqual(result.returncode, 4, result.stdout + result.stderr)
         self.assertEqual(calls, ["-c import yaml", "-m pip install --quiet pyyaml"])
 
-    def test_existing_validator_errors_remain_advisory(self):
+    def test_gate_failure_fails_the_step(self):
         result, calls = self.run_step(validator_status=9)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[-1], "scripts/validate-skills-schema.py --agents-only")
+        self.assertEqual(result.returncode, 9, result.stdout + result.stderr)
+        self.assertEqual(calls[-1], "scripts/ci/first_party_gate.py agents")
 
-    def test_validator_errors_after_install_remain_advisory(self):
+    def test_gate_failure_after_install_fails_the_step(self):
         result, calls = self.run_step(import_status=1, validator_status=9)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(calls[-1], "scripts/validate-skills-schema.py --agents-only")
+        self.assertEqual(result.returncode, 9, result.stdout + result.stderr)
+        self.assertEqual(calls[-1], "scripts/ci/first_party_gate.py agents")
 
 
 if __name__ == "__main__":
