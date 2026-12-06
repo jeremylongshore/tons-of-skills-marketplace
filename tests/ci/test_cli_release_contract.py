@@ -6,6 +6,11 @@ better-sqlite3 for @intentsolutions/jrig-cli, which the CLI never loads; on
 Windows that needed a pinned node-gyp while the runner used Node 20. And the
 publish job ran a bare ``npm publish``, so a pre-release tag such as
 cli-v3.1.0-beta.1 would have become the ``latest`` dist-tag for every user.
+
+A third: the publish job ran ``npm publish`` first and created the GitHub
+release afterwards. An npm version can never be reused, so a release step that
+failed after it left a published package with no source release. The release is
+now created and read back before the registry is touched.
 """
 
 import re
@@ -75,3 +80,42 @@ def test_prerelease_github_releases_are_marked_prerelease() -> None:
     step = next(s for s in _steps(CLI_PUBLISH) if s.get("name") == "Create GitHub Release")
     assert "PRERELEASE_ARGS=(--prerelease)" in step["run"]
     assert '"${PRERELEASE_ARGS[@]}"' in step["run"]
+
+
+RELEASE_STEP = "Create GitHub Release"
+PUBLISH_STEP = "Publish to npm (with provenance)"
+RELEASE_READ_BACK = 'gh release view "$GITHUB_REF_NAME" >/dev/null'
+
+
+def _publish_job_steps() -> list[dict]:
+    workflow = yaml.safe_load(CLI_PUBLISH.read_text(encoding="utf-8"))
+    return workflow["jobs"]["publish"]["steps"]
+
+
+def test_release_is_created_before_the_irreversible_npm_publish() -> None:
+    steps = _publish_job_steps()
+    names = [step.get("name") for step in steps]
+    assert names.index(RELEASE_STEP) < names.index(PUBLISH_STEP), names
+    # No other step may reach the registry ahead of the release.
+    publishers = [step.get("name") for step in _steps(CLI_PUBLISH) if "npm publish" in step.get("run", "")]
+    assert publishers == [PUBLISH_STEP], publishers
+
+
+def test_release_step_reads_the_release_back_after_creating_it() -> None:
+    step = next(s for s in _publish_job_steps() if s.get("name") == RELEASE_STEP)
+    run = step["run"]
+    assert "set -euo pipefail" in run
+    assert run.rstrip().splitlines()[-1].strip() == RELEASE_READ_BACK
+    assert run.rindex(RELEASE_READ_BACK) > run.index('gh release create "$GITHUB_REF_NAME"')
+    assert "|| true" not in run
+
+
+def test_a_failed_release_stops_the_job_before_npm_publish() -> None:
+    steps = _publish_job_steps()
+    names = [step.get("name") for step in steps]
+    # Every step from the release through the publish must fail the job on error
+    # and run only on success; an `if:` or `continue-on-error:` here would let
+    # the publish start after a release that did not land.
+    for step in steps[names.index(RELEASE_STEP) : names.index(PUBLISH_STEP) + 1]:
+        assert "if" not in step, step.get("name")
+        assert "continue-on-error" not in step, step.get("name")
