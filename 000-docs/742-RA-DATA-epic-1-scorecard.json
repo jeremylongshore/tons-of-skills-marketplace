@@ -2557,10 +2557,10 @@
       "source": ["sources.lock.json", "sources.yaml"],
       "status": "measured",
       "values": {
-        "lock_keys": 45,
+        "lock_keys": 46,
         "lock_only": [],
         "target_equal": true,
-        "yaml_keys": 45,
+        "yaml_keys": 46,
         "yaml_only": []
       }
     },
