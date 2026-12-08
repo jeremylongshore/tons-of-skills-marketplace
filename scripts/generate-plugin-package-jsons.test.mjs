@@ -8,6 +8,8 @@ import test from 'node:test';
 
 import {
   buildPackageJson,
+  INSTALL_LIFECYCLE_SCRIPTS,
+  installLifecycleScripts,
   isRepositoryGeneratedTrackingManifest,
   isPathAtOrBelow,
   reconcileGeneratedPackageMetadata,
@@ -147,13 +149,112 @@ test('source-owned scaffolds are private tracking manifests without public acces
   );
   assert.equal(sourceOwned.private, true);
   assert.equal(Object.hasOwn(sourceOwned, 'publishConfig'), false);
-  assert.equal(sourceOwned.scripts.postinstall, trackingPostinstall('example-plugin'));
+  // A mirror scaffold runs nothing on install: it has no scripts key at all.
+  assert.equal(Object.hasOwn(sourceOwned, 'scripts'), false);
+  assert.deepEqual(installLifecycleScripts(sourceOwned), []);
 
   const firstParty = buildPackageJson('/tmp/plugins/community/example-plugin', {
     description: 'A first-party plugin',
   });
   assert.equal(firstParty.private, undefined);
   assert.deepEqual(firstParty.publishConfig, { access: 'public' });
+  // First-party packages are published, so they keep the install notice.
+  assert.equal(firstParty.scripts.postinstall, trackingPostinstall('example-plugin'));
+});
+
+test('a script-free private manifest is recognised as ours; a public one is not', () => {
+  const directory = 'plugins/community/example-plugin';
+  const current = managedMirrorPackage(directory);
+  delete current.scripts;
+  assert.equal(isRepositoryGeneratedTrackingManifest(current, directory), true);
+  assert.equal(isRepositoryGeneratedTrackingManifest({ ...current, scripts: {} }, directory), true);
+
+  for (const mutation of [
+    (pkg) => (pkg.private = false),
+    (pkg) => delete pkg.private,
+    (pkg) => (pkg.scripts = { test: 'vitest run' }),
+    (pkg) => (pkg.scripts = { prepare: 'husky' }),
+    (pkg) => (pkg.scripts = 'postinstall'),
+    (pkg) => (pkg.name = '@intentsolutionsio/other-plugin'),
+    (pkg) => (pkg.repository.directory = 'plugins/community/other-plugin'),
+  ]) {
+    const mutated = JSON.parse(JSON.stringify(current));
+    mutation(mutated);
+    assert.equal(isRepositoryGeneratedTrackingManifest(mutated, directory), false);
+  }
+});
+
+test('mirror reconciliation strips the install notice and leaves other scripts alone', () => {
+  const directory = 'plugins/community/example-plugin';
+  const legacy = managedMirrorPackage(directory);
+  const first = reconcileGeneratedPackageMetadata(legacy, directory, { sourceOwned: true });
+  assert.equal(first.changed, true);
+  assert.equal(Object.hasOwn(first.pkg, 'scripts'), false);
+  assert.deepEqual(installLifecycleScripts(first.pkg), []);
+  // Idempotent: the stripped manifest is still ours and needs no further change.
+  assert.equal(isRepositoryGeneratedTrackingManifest(first.pkg, directory), true);
+  assert.equal(
+    reconcileGeneratedPackageMetadata(first.pkg, directory, { sourceOwned: true }).changed,
+    false,
+  );
+
+  const withOther = managedMirrorPackage(directory);
+  withOther.scripts.test = 'node --test';
+  const second = reconcileGeneratedPackageMetadata(withOther, directory, { sourceOwned: true });
+  assert.deepEqual(second.pkg.scripts, { test: 'node --test' });
+
+  // A first-party manifest keeps its notice: only mirrors are stripped.
+  const firstParty = managedMirrorPackage(directory);
+  delete firstParty.private;
+  const kept = reconcileGeneratedPackageMetadata(firstParty, directory);
+  assert.equal(kept.pkg.scripts.postinstall, trackingPostinstall('example-plugin'));
+});
+
+test('installLifecycleScripts names only the commands a plain install runs', () => {
+  assert.deepEqual(INSTALL_LIFECYCLE_SCRIPTS, ['preinstall', 'install', 'postinstall', 'prepare']);
+  assert.deepEqual(
+    installLifecycleScripts({
+      scripts: {
+        prepare: 'a',
+        test: 'b',
+        postinstall: 'c',
+        prepublishOnly: 'd',
+        'hooks:install': 'e',
+      },
+    }),
+    ['postinstall', 'prepare'],
+  );
+  for (const pkg of [
+    undefined,
+    null,
+    {},
+    { scripts: null },
+    { scripts: 'x' },
+    { scripts: ['install'] },
+  ]) {
+    assert.deepEqual(installLifecycleScripts(pkg), []);
+  }
+});
+
+test('mirror reconciliation fails closed on a lifecycle script it does not own', () => {
+  const pluginDir = join(repositoryRoot, 'plugins/mcp/pr-to-spec');
+  for (const name of INSTALL_LIFECYCLE_SCRIPTS) {
+    const upstream = { name: 'pr-to-spec', private: true, scripts: { [name]: 'node setup.js' } };
+    // Upstream-owned by inventory: never rewritten, so the run must stop.
+    assert.throws(
+      () => reconcileMirrorPackage(pluginDir, upstream, { files: ['package.json'] }),
+      new RegExp(`install lifecycle script\\(s\\) ${name} beside a \\.source\\.json marker`),
+    );
+    // Frozen mirror with no inventory and a manifest that is not ours: same.
+    assert.throws(() => reconcileMirrorPackage(pluginDir, upstream, {}), /install lifecycle/);
+  }
+  // Not upstream-owned: the stale manifest is replaced, so nothing survives.
+  const replaced = reconcileMirrorPackage(
+    pluginDir,
+    { name: 'pr-to-spec', private: true, scripts: { postinstall: 'node setup.js' } },
+    { files: ['.claude-plugin/plugin.json'] },
+  );
+  assert.equal(Object.hasOwn(replaced.pkg, 'scripts'), false);
 });
 
 test('first-party generated metadata preserves public access', () => {
@@ -241,6 +342,13 @@ test('upstream-owned source package remains byte/object unchanged', () => {
   assert.equal(JSON.stringify(result.pkg), before);
 });
 
+test('no tracked mirror manifest declares an install lifecycle script', () => {
+  const offenders = sourcePackageRows(repositoryRoot)
+    .filter((row) => installLifecycleScripts(row.package).length > 0)
+    .map((row) => row.directory);
+  assert.deepEqual(offenders, []);
+});
+
 test('current source-owned package census has exactly 34 managed and 5 upstream manifests', () => {
   const rows = sourcePackageRows(repositoryRoot);
   const managed = rows
@@ -271,11 +379,11 @@ test('source inventory replaces an unowned stale build manifest with a private t
   assert.equal(first.pkg.private, true);
   assert.equal(first.pkg.devDependencies, undefined);
   assert.equal(first.pkg.publishConfig, undefined);
-  assert.deepEqual(Object.keys(first.pkg.scripts), ['postinstall']);
+  assert.equal(Object.hasOwn(first.pkg, 'scripts'), false);
   assert.equal(reconcileMirrorPackage(pluginDir, first.pkg, marker).changed, false);
   const drifted = {
     ...first.pkg,
-    scripts: { ...first.pkg.scripts, test: 'vitest run' },
+    scripts: { test: 'vitest run' },
     devDependencies: { vitest: '^3.0.0' },
   };
   const repaired = reconcileMirrorPackage(pluginDir, drifted, marker);

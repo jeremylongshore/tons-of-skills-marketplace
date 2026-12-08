@@ -166,9 +166,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Mirrored plugin manifests no longer run anything on install. The 34 repository-generated `package.json` files that sit beside a `.source.json` marker carried a `postinstall` notice; four of them are workspace packages, so a plain `pnpm install` executed it. Mirror manifests are now written with no scripts, the generator stops on any `preinstall`, `install`, `postinstall` or `prepare` it finds in a mirror manifest it does not own, and CI blocks one from landing. First-party packages keep their install notice.
+
 ## [4.34.0] - 2026-12-08
 
 This release covers the work since v4.33.0 (2026-05-25). It adds new plugins and a verified CLI install path, modernizes dozens of SaaS operator packs, retires a number of packs and mirrors that did not meet the marketplace bar, tightens the site's content security policy, and patches a run of dependency advisories. Retired packs stay published on npm; only the marketplace listings and install entries are gone.
+
+Outside contributors whose pull requests merged in this range: ejentum (#761), victorchimakanu (#818), a11forallstudio (#880), trpsbill (#890), olispeedy (#916, #918), MulhamAnalytics (#960), anuveyatsu (#981), alib8b8 (#983), Mohammed-Abdelhady (#1008), el-zachariah (#1009, from #964), khendzel (#1020), metrox-eth (#1029), astrotars (#1081), FaintFlower (#1224), objective-bot (#1242), sgharlow (#1447, and #1460 from #1125), condao23152 (#1609) and ankur-arch (#1907). Several other contributions were integrated through maintainer pull requests with the original authors credited on the commits. Thank you.
 
 ### Added
 
