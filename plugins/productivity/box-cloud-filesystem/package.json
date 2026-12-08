@@ -36,8 +36,5 @@
     "skills",
     "hooks",
     "scripts"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install box-cloud-filesystem\\\\n  or /plugin install box-cloud-filesystem@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

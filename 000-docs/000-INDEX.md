@@ -5,7 +5,7 @@
 > **Generated — do not edit.** Stage newly filed documents, then run
 > `node scripts/generate-docs-index.mjs`.
 
-Covers the **tracked** documentation estate (276 files). Local-only working
+Covers the **tracked** documentation estate (277 files). Local-only working
 documents are counted in doc 720 but deliberately not listed here. The inventory excludes only this
 index and `000-docs/.gitignore`.
 
@@ -258,6 +258,7 @@ index and `000-docs/.gitignore`.
 - [832a-RA-DATA-discovery-baseline.json](832a-RA-DATA-discovery-baseline.json)
 - [833-RA-REPT-tonone-bundle-disposition.md](833-RA-REPT-tonone-bundle-disposition.md)
 - [833a-RA-DATA-tonone-bundle-evidence.json](833a-RA-DATA-tonone-bundle-evidence.json)
+- [834-RL-REPT-claude-code-plugins-release-v4.34.0.md](834-RL-REPT-claude-code-plugins-release-v4.34.0.md)
 - [20260131-RL-REPT-claude-code-plugins-v4.14.0.md](20260131-RL-REPT-claude-code-plugins-v4.14.0.md)
 - [6767-a-SPEC-DR-STND-claude-code-plugins-standard.md](6767-a-SPEC-DR-STND-claude-code-plugins-standard.md)
 - [6767-b-SPEC-DR-STND-claude-skills-standard.md](6767-b-SPEC-DR-STND-claude-skills-standard.md)

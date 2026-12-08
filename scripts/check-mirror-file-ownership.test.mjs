@@ -29,7 +29,6 @@ function fixture() {
       url: 'git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git',
       directory: root,
     },
-    scripts: { postinstall: trackingPostinstall('example') },
   });
   const sources = [{ target_path: root }];
   const baseline = { schema_version: 'mirror-file-ownership/v1', entries: [] };
@@ -85,6 +84,9 @@ test('unowned tracking manifests cannot accumulate build scripts or dependencies
   for (const change of [
     { private: false },
     { scripts: { test: 'vitest' } },
+    // The install notice mirrors used to carry is itself a lifecycle command.
+    { scripts: { postinstall: trackingPostinstall('example') } },
+    { scripts: { prepare: 'husky' } },
     { devDependencies: { vitest: '*' } },
   ]) {
     const f = fixture();

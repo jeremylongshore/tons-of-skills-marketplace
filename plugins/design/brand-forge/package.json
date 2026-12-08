@@ -34,8 +34,5 @@
     "commands",
     "agents",
     "hooks"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install brand-forge\\\\n  or /plugin install brand-forge@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }
