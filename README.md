@@ -10,7 +10,7 @@ Intent Solutions is a Claude Partner Network Select Services Partner.
 
 **A model-agnostic agent-skills platform.** The canonical layer is harness-free by construction; [Claude Code](https://code.claude.com/docs/en/) is currently the verified-native harness. Other harnesses remain engineering candidates until their native-path integration is verified; source research alone is never presented as public support.
 
-[![Release](https://img.shields.io/badge/release-v4.33.0-green)](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/latest)
+[![Release](https://img.shields.io/badge/release-v4.34.0-green)](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/latest)
 [![CLI](https://img.shields.io/badge/CLI-ccpi-blueviolet?logo=npm)](https://www.npmjs.com/package/@intentsolutionsio/ccpi)
 [![Plugins](https://img.shields.io/badge/plugins-428-blue)](https://tonsofskills.com/explore)
 [![Skills](https://img.shields.io/badge/skills-2716-green)](https://tonsofskills.com/skills)
