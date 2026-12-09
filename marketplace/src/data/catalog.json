@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 429,
+    "totalSkills": 2724,
     "totalCommands": 82,
-    "pluginsWithSkills": 394,
+    "pluginsWithSkills": 395,
     "byCategory": {
       "productivity": 28,
       "security": 28,
@@ -26,7 +26,7 @@
       "business-tools": 4,
       "community": 19,
       "examples": 5,
-      "saas-packs": 96,
+      "saas-packs": 97,
       "analytics": 1,
       "design": 2
     },
@@ -11584,6 +11584,34 @@
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "taskade-pack",
+      "name": "taskade-pack",
+      "displayName": "taskade pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "hasSkills": true,
+      "skillCount": 8,
+      "commandCount": 0,
+      "installCommand": "/plugin install taskade-pack",
+      "sourcePath": "./plugins/saas-packs/taskade-pack",
+      "isFeatured": false,
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
       },
       "type": "instruction-plugin"
     },

@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 429,
+    "totalSkills": 2724,
     "totalDocs": 25,
-    "totalItems": 3169,
+    "totalItems": 3178,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -1566,6 +1566,7 @@
       "task-management",
       "task-router",
       "task-tracking",
+      "taskade",
       "tasks",
       "tax",
       "tdd",
@@ -1713,6 +1714,7 @@
       "work-orders",
       "workday",
       "workflow",
+      "workflow-automation",
       "workflows",
       "workhuman",
       "workload-identity-federation",
@@ -1737,8 +1739,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 46,
-    "communityContributors": 36
+    "communityPlugins": 47,
+    "communityContributors": 37
   },
   "items": [
     {
@@ -14909,6 +14911,38 @@
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "claude pack claude code skill pack for building with the claude api and anthropic sdk. saas-packs claude anthropic ai sdk messages-api"
+    },
+    {
+      "type": "plugin",
+      "id": "taskade-pack",
+      "slug": "taskade-pack",
+      "name": "taskade-pack",
+      "displayName": "taskade pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
+      },
+      "authorType": "community",
+      "version": "1.0.0",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 8,
+      "verificationScore": 99,
+      "verificationGrade": "A",
+      "verificationBadge": "gold",
+      "searchText": "taskade pack taskade operator pack with 8 source-grounded skills for api auth, projects and tasks, ai agents, automations and taskade genesis apps through the hosted mcp server, signed webhooks, rate limits, errors, and deployment. saas-packs taskade project-management ai-agents workflow-automation mcp webhooks"
     },
     {
       "type": "plugin",
@@ -69724,6 +69758,190 @@
         "category": "productivity"
       },
       "searchText": "sync-status use when the user wants to check what config has changed, see sync status, or compare local vs remote config. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-common-errors",
+      "slug": "taskade-common-errors",
+      "name": "taskade-common-errors",
+      "description": "Analyze and fix Taskade API, webhook, and MCP failures from the ok-false error envelope, status codes, and plan refusals. Use when a Taskade call fails. Trigger with \"Taskade error\", \"Taskade 401\", or \"Taskade FST_ERR_VALIDATION\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-common-errors analyze and fix taskade api, webhook, and mcp failures from the ok-false error envelope, status codes, and plan refusals. use when a taskade call fails. trigger with \"taskade error\", \"taskade 401\", or \"taskade fst_err_validation\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-core-workflow-a",
+      "slug": "taskade-core-workflow-a",
+      "name": "taskade-core-workflow-a",
+      "description": "Create, reconcile, update, and retire Taskade projects, tasks, and custom field values with schema checks and explicit destructive approval. Use when automating project management or task management in Taskade. Trigger with \"Taskade task sync\", \"create Taskade tasks\", or \"Taskade project API\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-core-workflow-a create, reconcile, update, and retire taskade projects, tasks, and custom field values with schema checks and explicit destructive approval. use when automating project management or task management in taskade. trigger with \"taskade task sync\", \"create taskade tasks\", or \"taskade project api\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-core-workflow-b",
+      "slug": "taskade-core-workflow-b",
+      "name": "taskade-core-workflow-b",
+      "description": "Create and prompt Taskade AI agents, manage their knowledge, run and inspect automations, and edit Taskade Genesis apps through the API and the hosted Taskade MCP server. Use when automating agents or workflow automation in Taskade. Trigger with \"Taskade AI agent\", \"run a Taskade automation\", or \"Taskade Genesis app\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-core-workflow-b create and prompt taskade ai agents, manage their knowledge, run and inspect automations, and edit taskade genesis apps through the api and the hosted taskade mcp server. use when automating agents or workflow automation in taskade. trigger with \"taskade ai agent\", \"run a taskade automation\", or \"taskade genesis app\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-deploy-integration",
+      "slug": "taskade-deploy-integration",
+      "name": "taskade-deploy-integration",
+      "description": "Deploy a Taskade API or webhook integration with server-side secrets, a read-only health probe, Retry-After handling, and a rollback path. Use when shipping a Taskade integration to production. Trigger with \"deploy Taskade integration\", \"Taskade production rollout\", or \"Taskade webhook deploy\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-deploy-integration deploy a taskade api or webhook integration with server-side secrets, a read-only health probe, retry-after handling, and a rollback path. use when shipping a taskade integration to production. trigger with \"deploy taskade integration\", \"taskade production rollout\", or \"taskade webhook deploy\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-hello-world",
+      "slug": "taskade-hello-world",
+      "name": "taskade-hello-world",
+      "description": "Prove the smallest safe Taskade API connection by listing the workspaces of a token without creating work. Use when you validate a new Taskade credential. Trigger with \"Taskade hello world\", \"test Taskade token\", or \"first Taskade API call\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-hello-world prove the smallest safe taskade api connection by listing the workspaces of a token without creating work. use when you validate a new taskade credential. trigger with \"taskade hello world\", \"test taskade token\", or \"first taskade api call\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-install-auth",
+      "slug": "taskade-install-auth",
+      "name": "taskade-install-auth",
+      "description": "Configure Taskade API access with a personal access token or OAuth 2.0, and connect an agent client to the hosted Taskade MCP server. Use when connecting an application or agent to Taskade. Trigger with \"Taskade auth\", \"Taskade API token\", or \"connect the Taskade MCP server\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-install-auth configure taskade api access with a personal access token or oauth 2.0, and connect an agent client to the hosted taskade mcp server. use when connecting an application or agent to taskade. trigger with \"taskade auth\", \"taskade api token\", or \"connect the taskade mcp server\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-rate-limits",
+      "slug": "taskade-rate-limits",
+      "name": "taskade-rate-limits",
+      "description": "Size and monitor Taskade API traffic from the per-IP limit, the RateLimit response headers, and Retry-After on 429. Use when preventing or recovering from Taskade 429 responses. Trigger with \"Taskade rate limit\", \"Taskade 429\", or \"Taskade API throttling\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-rate-limits size and monitor taskade api traffic from the per-ip limit, the ratelimit response headers, and retry-after on 429. use when preventing or recovering from taskade 429 responses. trigger with \"taskade rate limit\", \"taskade 429\", or \"taskade api throttling\". saas-packs read glob grep webfetch write edit "
+    },
+    {
+      "type": "skill",
+      "id": "taskade-webhooks-events",
+      "slug": "taskade-webhooks-events",
+      "name": "taskade-webhooks-events",
+      "description": "Register, verify, process, and reconcile signed Taskade webhooks, and start Taskade automations from inbound webhooks. Use when building event-driven Taskade integrations. Trigger with \"Taskade webhook\", \"verify X-Taskade-Signature-V2\", or \"Taskade events\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "WebFetch",
+        "Write",
+        "Edit"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "taskade-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "taskade-webhooks-events register, verify, process, and reconcile signed taskade webhooks, and start taskade automations from inbound webhooks. use when building event-driven taskade integrations. trigger with \"taskade webhook\", \"verify x-taskade-signature-v2\", or \"taskade events\". saas-packs read glob grep webfetch write edit "
     },
     {
       "type": "skill",

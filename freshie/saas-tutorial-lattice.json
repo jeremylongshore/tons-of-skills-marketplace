@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "3a8ab50d279ee151d13fb0d7f6d4915f66f2de557f7ddc46b23231ee3a4c4d0f",
+    "catalog_sha256": "79f1930916a840c0212e46ed8cf2520396034decc26d9c28300f3b922010cb08",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "24a5651cc7e7a5ee8629f21bb2e8483cb2d3b13fb4ac3bf9a38bb72d9e1a1592",
-    "tracked_inventory_sha256": "1a8a0fb906bfae5840a0651b50bf2d6fd9d777b5fda42f0ec943f1e712179618"
+    "tracked_inventory_sha256": "58189689736e60446997b9018d47048a7fb9394652820caa28e114752d49726b"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -65,12 +65,12 @@
     }
   ],
   "summary": {
-    "active_saas_packs": 96,
-    "active_skills": 2097,
-    "tutorial_lattice_skills": 1940,
-    "affected_packs": 89,
-    "fully_lattice_packs": 74,
-    "at_least_80_percent_lattice_packs": 82,
+    "active_saas_packs": 97,
+    "active_skills": 2105,
+    "tutorial_lattice_skills": 1948,
+    "affected_packs": 90,
+    "fully_lattice_packs": 75,
+    "at_least_80_percent_lattice_packs": 83,
     "unaffected_packs": 7,
     "prefix_mismatch_skills": 1,
     "prefix_override_candidate_skills": 48
@@ -79,17 +79,17 @@
     "advanced-troubleshooting": 15,
     "architecture-variants": 14,
     "ci-integration": 84,
-    "common-errors": 88,
-    "core-workflow-a": 81,
-    "core-workflow-b": 81,
+    "common-errors": 89,
+    "core-workflow-a": 82,
+    "core-workflow-b": 82,
     "cost-tuning": 83,
     "data-handling": 53,
     "debug-bundle": 87,
-    "deploy-integration": 82,
+    "deploy-integration": 83,
     "enterprise-rbac": 53,
-    "hello-world": 87,
+    "hello-world": 88,
     "incident-runbook": 53,
-    "install-auth": 88,
+    "install-auth": 89,
     "known-pitfalls": 18,
     "local-dev-loop": 87,
     "load-scale": 15,
@@ -99,13 +99,13 @@
     "performance-tuning": 85,
     "policy-guardrails": 14,
     "prod-checklist": 86,
-    "rate-limits": 86,
+    "rate-limits": 87,
     "reference-architecture": 85,
     "reliability-patterns": 15,
     "sdk-patterns": 88,
     "security-basics": 85,
     "upgrade-migration": 87,
-    "webhooks-events": 81
+    "webhooks-events": 82
   },
   "queue_policy": {
     "completion_authority": "Beads under claude-juoz.3.11",
@@ -1008,6 +1008,18 @@
     },
     {
       "rank": 74,
+      "pack": "taskade-pack",
+      "candidate_skills": 8,
+      "skill_count": 8,
+      "candidate_basis_points": 10000,
+      "verification_grade": "A",
+      "verification_score": 99,
+      "pack_inventory_sha256": "6f132f3ec7c9fe43361801ceb37a973b488af2ff2e691dffdf9a0b707f70fd6f",
+      "candidate_set_sha256": "42daf2e6dd1b9393d7f920ab962886438ac225c14f2c110cc6f0e1930167a3c5",
+      "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
+    },
+    {
+      "rank": 75,
       "pack": "linear-pack",
       "candidate_skills": 24,
       "skill_count": 24,
@@ -1019,7 +1031,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 75,
+      "rank": 76,
       "pack": "claude-pack",
       "candidate_skills": 30,
       "skill_count": 32,
@@ -1031,7 +1043,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 76,
+      "rank": 77,
       "pack": "notion-pack",
       "candidate_skills": 30,
       "skill_count": 32,
@@ -1043,7 +1055,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 77,
+      "rank": 78,
       "pack": "vercel-pack",
       "candidate_skills": 28,
       "skill_count": 30,
@@ -1055,7 +1067,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 78,
+      "rank": 79,
       "pack": "supabase-pack",
       "candidate_skills": 28,
       "skill_count": 30,
@@ -1067,7 +1079,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 79,
+      "rank": 80,
       "pack": "oraclecloud-pack",
       "candidate_skills": 24,
       "skill_count": 26,
@@ -1079,7 +1091,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 80,
+      "rank": 81,
       "pack": "navan-pack",
       "candidate_skills": 24,
       "skill_count": 26,
@@ -1091,7 +1103,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 81,
+      "rank": 82,
       "pack": "sentry-pack",
       "candidate_skills": 27,
       "skill_count": 30,
@@ -1103,7 +1115,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 82,
+      "rank": 83,
       "pack": "customerio-pack",
       "candidate_skills": 21,
       "skill_count": 24,
@@ -1115,7 +1127,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 83,
+      "rank": 84,
       "pack": "shopify-pack",
       "candidate_skills": 30,
       "skill_count": 38,
@@ -1127,7 +1139,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 84,
+      "rank": 85,
       "pack": "coreweave-pack",
       "candidate_skills": 20,
       "skill_count": 26,
@@ -1139,7 +1151,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 85,
+      "rank": 86,
       "pack": "langchain-py-pack",
       "candidate_skills": 18,
       "skill_count": 33,
@@ -1151,7 +1163,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 86,
+      "rank": 87,
       "pack": "guidewire-pack",
       "candidate_skills": 5,
       "skill_count": 10,
@@ -1163,7 +1175,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 87,
+      "rank": 88,
       "pack": "klingai-pack",
       "candidate_skills": 12,
       "skill_count": 30,
@@ -1175,7 +1187,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 88,
+      "rank": 89,
       "pack": "openrouter-pack",
       "candidate_skills": 11,
       "skill_count": 30,
@@ -1187,7 +1199,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 89,
+      "rank": 90,
       "pack": "cursor-pack",
       "candidate_skills": 10,
       "skill_count": 30,
@@ -31383,6 +31395,166 @@
         "supabase-auth-storage-realtime-core",
         "supabase-schema-from-requirements"
       ],
+      "required_blast_radius_checks": [
+        "catalog",
+        "curated_projection",
+        "npm_publication_history",
+        "compatibility_redirects",
+        "repository_references",
+        "mirror_ownership"
+      ]
+    },
+    {
+      "name": "taskade-pack",
+      "source": "plugins/saas-packs/taskade-pack",
+      "version": "1.0.0",
+      "verification": {
+        "grade": "A",
+        "score": 99
+      },
+      "npm_candidate": {
+        "name": "@intentsolutionsio/taskade-pack",
+        "version": "1.0.0",
+        "private": false,
+        "files_include_skills": true,
+        "live_registry_check": "REQUIRED_BEFORE_MUTATION"
+      },
+      "publication": "published",
+      "ownership": {
+        "status": "first-party"
+      },
+      "pack_inventory_sha256": "6f132f3ec7c9fe43361801ceb37a973b488af2ff2e691dffdf9a0b707f70fd6f",
+      "candidate_set_sha256": "42daf2e6dd1b9393d7f920ab962886438ac225c14f2c110cc6f0e1930167a3c5",
+      "skill_count": 8,
+      "catalog_declared_skill_count": 8,
+      "tutorial_lattice_count": 8,
+      "tutorial_lattice_basis_points": 10000,
+      "curated_skill_count": 0,
+      "candidate_curated_count": 0,
+      "candidate_skills": [
+        {
+          "directory_name": "taskade-common-errors",
+          "public_name": "taskade-common-errors",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-common-errors/SKILL.md",
+          "family": "common-errors",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-core-workflow-a",
+          "public_name": "taskade-core-workflow-a",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-core-workflow-a/SKILL.md",
+          "family": "core-workflow-a",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-core-workflow-b",
+          "public_name": "taskade-core-workflow-b",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-core-workflow-b/SKILL.md",
+          "family": "core-workflow-b",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-deploy-integration",
+          "public_name": "taskade-deploy-integration",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-deploy-integration/SKILL.md",
+          "family": "deploy-integration",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-hello-world",
+          "public_name": "taskade-hello-world",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-hello-world/SKILL.md",
+          "family": "hello-world",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-install-auth",
+          "public_name": "taskade-install-auth",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-install-auth/SKILL.md",
+          "family": "install-auth",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-rate-limits",
+          "public_name": "taskade-rate-limits",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-rate-limits/SKILL.md",
+          "family": "rate-limits",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        },
+        {
+          "directory_name": "taskade-webhooks-events",
+          "public_name": "taskade-webhooks-events",
+          "path": "plugins/saas-packs/taskade-pack/skills/taskade-webhooks-events/SKILL.md",
+          "family": "webhooks-events",
+          "match_rule": "canonical-pack-prefix",
+          "curated": {
+            "present": false,
+            "curated_name": null
+          },
+          "ownership": {
+            "status": "first-party"
+          },
+          "disposition": "REVIEW_REQUIRED"
+        }
+      ],
+      "prefix_mismatch_skills": [],
+      "non_lattice_skills": [],
       "required_blast_radius_checks": [
         "catalog",
         "curated_projection",

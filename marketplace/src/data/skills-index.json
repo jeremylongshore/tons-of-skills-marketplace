@@ -29367,6 +29367,102 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "taskade-common-errors",
+      "name": "taskade-common-errors",
+      "description": "Analyze and fix Taskade API, webhook, and MCP failures from the ok-false error envelope, status codes, and plan refusals. Use when a Taskade call fails. Trigger with \"Taskade error\", \"Taskade 401\", or \"Taskade FST_ERR_VALIDATION\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-core-workflow-a",
+      "name": "taskade-core-workflow-a",
+      "description": "Create, reconcile, update, and retire Taskade projects, tasks, and custom field values with schema checks and explicit destructive approval. Use when automating project management or task management in Taskade. Trigger with \"Taskade task sync\", \"create Taskade tasks\", or \"Taskade project API\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-core-workflow-b",
+      "name": "taskade-core-workflow-b",
+      "description": "Create and prompt Taskade AI agents, manage their knowledge, run and inspect automations, and edit Taskade Genesis apps through the API and the hosted Taskade MCP server. Use when automating agents or workflow automation in Taskade. Trigger with \"Taskade AI agent\", \"run a Taskade automation\", or \"Taskade Genesis app\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-deploy-integration",
+      "name": "taskade-deploy-integration",
+      "description": "Deploy a Taskade API or webhook integration with server-side secrets, a read-only health probe, Retry-After handling, and a rollback path. Use when shipping a Taskade integration to production. Trigger with \"deploy Taskade integration\", \"Taskade production rollout\", or \"Taskade webhook deploy\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-hello-world",
+      "name": "taskade-hello-world",
+      "description": "Prove the smallest safe Taskade API connection by listing the workspaces of a token without creating work. Use when you validate a new Taskade credential. Trigger with \"Taskade hello world\", \"test Taskade token\", or \"first Taskade API call\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-install-auth",
+      "name": "taskade-install-auth",
+      "description": "Configure Taskade API access with a personal access token or OAuth 2.0, and connect an agent client to the hosted Taskade MCP server. Use when connecting an application or agent to Taskade. Trigger with \"Taskade auth\", \"Taskade API token\", or \"connect the Taskade MCP server\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-rate-limits",
+      "name": "taskade-rate-limits",
+      "description": "Size and monitor Taskade API traffic from the per-IP limit, the RateLimit response headers, and Retry-After on 429. Use when preventing or recovering from Taskade 429 responses. Trigger with \"Taskade rate limit\", \"Taskade 429\", or \"Taskade API throttling\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "taskade-webhooks-events",
+      "name": "taskade-webhooks-events",
+      "description": "Register, verify, process, and reconcile signed Taskade webhooks, and start Taskade automations from inbound webhooks. Use when building event-driven Taskade integrations. Trigger with \"Taskade webhook\", \"verify X-Taskade-Signature-V2\", or \"Taskade events\".",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "parentPlugin": "taskade-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "technical-analyst",
       "name": "technical-analyst",
       "description": "Technical analysis translator for Product Managers. Use when the user needs to analyze a system, codebase, API, or technical concept in PM-friendly terms. Trigger with \"understand system\", \"explain code\", \"technical analysis\", \"how does X work\", or \"what does this service do\".",
@@ -32595,7 +32691,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2716,
+  "count": 2724,
   "categories": [
     "ai-agency",
     "ai-ml",
