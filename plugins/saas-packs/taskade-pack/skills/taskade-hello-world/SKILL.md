@@ -74,8 +74,12 @@ Return auth mode, probe status, workspace count, expected-ID match, latency, rat
 curl -s -X POST https://www.taskade.com/api/v2/listSpaces \
   -H "Authorization: Bearer $TASKADE_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{}' \
+  | jq -c --arg expected "$TASKADE_EXPECTED_SPACE_ID" \
+      '{ok, workspaces: ((.items // []) | length), expected_workspace: ((.items // []) | any(.id == $expected))}'
 ```
+
+The `jq` filter prints only the workspace count and the expected-ID match, so no workspace name reaches the log.
 
 A live answer has the shape `{"ok":true,"items":[{"id":"...","name":"..."}]}`.
 

@@ -82,7 +82,7 @@ export function verifyTaskadeWebhook(rawBody, headers, secret) {
   const expected =
     "sha256=" +
     crypto.createHmac("sha256", secret).update(`${timestamp}.`).update(rawBody).digest("hex");
-  if (expected.length !== signature.length) return false;
+  if (!/^sha256=[0-9a-f]{64}$/.test(signature)) return false;
   if (!crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature))) return false;
   return Math.abs(Date.now() / 1000 - Number(timestamp)) <= 5 * 60;
 }
