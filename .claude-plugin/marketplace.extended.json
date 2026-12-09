@@ -11423,6 +11423,35 @@
       }
     },
     {
+      "name": "taskade-pack",
+      "source": "./plugins/saas-packs/taskade-pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
+      },
+      "components": {
+        "skills": 8
+      },
+      "verification": {
+        "score": 99,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-09T00:00:00.000Z"
+      }
+    },
+    {
       "name": "hol-guard",
       "source": "./plugins/security/hol-guard",
       "description": "Local pre-execution security controls and pre-install scanning for AI agent tools, packages, skills, plugins, and MCP servers.",
