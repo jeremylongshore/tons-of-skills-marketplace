@@ -490,7 +490,7 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server needs a workspace on a paid plan"
+            "value": "Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server works on every plan"
           },
           {
             "count": 1,
@@ -542,7 +542,7 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; agent prompts spend AI credits, and the MCP tools need a workspace on a paid plan"
+            "value": "Designed for Claude Code; agent prompts spend AI credits, and the MCP tools work on every plan"
           },
           {
             "count": 1,

@@ -18,7 +18,7 @@ Taskade is an AI-native workspace where Taskade Genesis turns one prompt into a 
 - The Action API v2 (`https://www.taskade.com/api/v2`, beta) is RPC style: every operation is a `POST` with an `ok` envelope. REST API v1 (`https://www.taskade.com/api/v1`) is resource style. Plain API calls work on every plan.
 - The rate limit is 40 requests per 60 seconds for each IP address, with `RateLimit-*` headers and `Retry-After` on `429`.
 - Signed webhooks cover 6 events, sign `<timestamp>.<raw body>` with HMAC-SHA256 in `X-Taskade-Signature-V2`, and need the Pro plan or higher.
-- The hosted Taskade MCP server (`https://www.taskade.com/mcp`) reaches workspaces on paid plans. It adds automation runs, automation edits, Taskade Genesis app files, and app builds. `promptAgent`, `run_flow`, and `build_app` spend AI credits or plan runs.
+- The hosted Taskade MCP server (`https://www.taskade.com/mcp`) reaches workspaces on every plan, Free included, up to a daily number of MCP calls. It adds automation runs, automation edits, Taskade Genesis app files, and app builds. `promptAgent`, `run_flow`, and `build_app` spend AI credits or plan runs.
 
 ## Skills
 

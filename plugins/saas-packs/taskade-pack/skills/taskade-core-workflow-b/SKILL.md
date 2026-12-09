@@ -15,7 +15,7 @@ tags:
 - mcp
 model: inherit
 effort: high
-compatibility: Designed for Claude Code; agent prompts spend AI credits, and the MCP tools need a workspace on a paid plan
+compatibility: Designed for Claude Code; agent prompts spend AI credits, and the MCP tools work on every plan
 ---
 # Taskade AI Agents, Automations, and Apps Workflow
 
@@ -25,7 +25,7 @@ Drive the intelligence and execution layers of a Taskade workspace: AI agents wi
 
 ## Prerequisites
 
-- An allow-listed workspace, and for MCP a workspace on a paid plan (Starter or above)
+- An allow-listed workspace
 - An owner who approves AI credit use and automation runs
 - For automations that start from a webhook, the Pro plan or higher
 

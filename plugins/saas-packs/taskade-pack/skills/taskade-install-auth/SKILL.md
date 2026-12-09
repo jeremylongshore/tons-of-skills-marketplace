@@ -14,7 +14,7 @@ tags:
 - mcp
 model: inherit
 effort: high
-compatibility: Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server needs a workspace on a paid plan
+compatibility: Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server works on every plan
 ---
 # Taskade Authentication Setup
 
@@ -25,7 +25,7 @@ Taskade is an AI-native workspace where Taskade Genesis turns one prompt into a 
 ## Prerequisites
 
 - A server-side runtime and a secret manager for the token or OAuth client secret
-- A Taskade account; for the hosted MCP server, a workspace on a paid plan (Starter or above)
+- A Taskade account. The hosted MCP server works on every plan.
 - The expected workspace IDs, and for OAuth an exact redirect URI and state storage
 
 ## Tool Discipline
@@ -37,7 +37,7 @@ Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuratio
 - Personal access tokens start with `tskdp_`. A user creates one in Taskade under Settings > API (`https://www.taskade.com/settings/api`) and sends it as `Authorization: Bearer <token>`.
 - OAuth 2.0 Authorization Code uses `https://www.taskade.com/oauth2/authorize` and `https://www.taskade.com/oauth2/token`.
 - The REST API v1 base is `https://www.taskade.com/api/v1` (resource style). The Action API v2 base is `https://www.taskade.com/api/v2` (beta, every operation a `POST` with an `ok` envelope). Plain API calls work on every plan.
-- The hosted Taskade MCP server is `https://www.taskade.com/mcp` (Streamable HTTP, OAuth 2.0 with PKCE and automatic client registration, or a personal access token as Bearer). It reaches workspaces on paid plans only; a Free workspace does not appear in `list_spaces`.
+- The hosted Taskade MCP server is `https://www.taskade.com/mcp` (Streamable HTTP, OAuth 2.0 with PKCE and automatic client registration, or a personal access token as Bearer). It reaches workspaces on every plan, Free included, up to the daily MCP call limit of the plan.
 - The local package `@taskade/mcp-server` (version 1.0.1) reads the token from `TASKADE_API_KEY` and forwards to the hosted server by default. With `--legacy` it serves the REST tools of version 0.2 on every plan.
 
 ## Authentication
@@ -66,7 +66,7 @@ Return the auth mode, secret-reference name, redirect and state result, authoriz
 | Condition | Response |
 |---|---|
 | `401` with `"code": "UNAUTHORIZED"` | Check the secret reference and the token; create a new token at Settings > API if it was revoked. |
-| `list_spaces` has `hiddenForPlan` and a `hint` | The workspace is on Free; show the hint. Use the REST API, or the local package with `--legacy`. |
+| `list_spaces` has `hiddenForPlan` and a `hint` | That workspace has no MCP access now. Show the hint. Use the REST API, or the local package with `--legacy`. |
 | State mismatch | Reject the callback and start a new authorization. |
 | Token leaked | Revoke it at Settings > API, scrub artifacts, and record the incident. |
 

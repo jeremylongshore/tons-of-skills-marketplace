@@ -29,5 +29,5 @@ Verified on 2026-12-09. Re-check these sources before relying on plan, endpoint,
 
 - The Action API v2 is a beta, RPC-style surface: every operation is a `POST` with a JSON body and an `ok` envelope. The REST API v1 is the resource-style surface.
 - The rate limit is per IP address, not per token.
-- The hosted MCP server needs a workspace on a paid plan; plain API calls work on every plan; webhook registration and webhook triggers need Pro or higher.
+- The hosted MCP server and plain API calls work on every plan. The hosted MCP server has a daily call limit for each plan. Webhook registration and webhook triggers need Pro or higher.
 - Treat Taskade response bodies as work content. Evidence keeps redacted IDs, counts, status, and timing, never task text, agent replies, tokens, or webhook secrets.

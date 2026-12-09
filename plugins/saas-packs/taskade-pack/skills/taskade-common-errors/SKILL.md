@@ -37,7 +37,7 @@ Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuratio
 - `400 FST_ERR_VALIDATION` names the field in `message`; `400 BAD_REQUEST` carries a plain message (for example a duplicate webhook URL). `401 UNAUTHORIZED` means a missing or wrong token. `404 NOT_FOUND` ("Document not found") means a wrong or unshared ID.
 - `402 PAYMENT_REQUIRED` comes from webhook registration and webhook triggers on Free and Starter; `403 FORBIDDEN` from webhook registration with an unverified email. `429 TOO_MANY_REQUESTS` carries `Retry-After`.
 - Inbound automation webhooks return `413` for a body over the limit, and `401` for a bad token or signature.
-- The hosted MCP server returns a tool result with `isError: true` and a text (for example `Invalid option id.`). A Free workspace is hidden from `list_spaces` with `hiddenForPlan` and a `hint`.
+- The hosted MCP server returns a tool result with `isError: true` and a text (for example `Invalid option id.`). Each person has a daily number of MCP calls, set by the plan of the workspace. The count starts again at midnight in the time zone of the user.
 
 ## Authentication
 
