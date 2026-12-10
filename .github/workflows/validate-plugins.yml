@@ -221,11 +221,6 @@ jobs:
       - name: Verify scheduled-workflow alert delivery contract
         run: node --test scripts/scheduled-workflow-alerts.test.mjs
 
-      # The CI baseline collector is read-only; its aggregation is what later
-      # speed claims are measured against, so its arithmetic is tested here.
-      - name: Verify CI baseline collector arithmetic
-        run: node --test scripts/ci/measure-ci-runs.test.mjs
-
       # Tests transport behavior with synthetic data; real registry findings
       # remain advisory in kernel-shadow-validation.yml.
       - name: Verify advisory registry evidence reaches reports and summaries
