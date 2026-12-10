@@ -55,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A failed title check recovers when you fix the title and re-run the job.** The check read the title from
+  the event that created the run, and a re-run reuses that event, so a corrected title was never seen without a
+  new push. It now reads the live title, and falls back to the event's title if that read fails.
+- **`skill-conform` no longer cancels its own run on `main`.** A newer push cancelled the run in progress. The
+  publish pre-flight needs that check to have succeeded on the exact commit, so a cancelled run blocked that
+  commit's publish (1 of the last 100 runs on `main`). Pull-request runs are still superseded.
 - **A package whose publish run never ran is no longer lost.** The automatic publisher compared each commit
   with its parent, so a version bump was proposed once, by the run for its own commit. If that run was
   cancelled, replaced or never approved, no later run looked again. It now compares with a fixed floor commit
