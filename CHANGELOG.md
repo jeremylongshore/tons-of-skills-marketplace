@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Whole-corpus validator runs use the runner's cores.** `scripts/validate-skills-schema.py` takes a new
+  `--jobs N` flag: `1` (the default) validates skills one after another exactly as before, `0` uses one
+  worker process per core up to four. Rules, tiers, grading and output are untouched: stdout, stderr and
+  the exit code are byte-identical for any job count on the full 3,312-skill corpus in JSON, text, verbose
+  and structural-metrics modes, and `tests/test_validator_parallel_jobs.py` holds that. The four
+  whole-corpus callers (evidence collector, disposition ledger, structural ratchet, verification
+  pipeline) pass `--jobs 0`. Measured on the dev box: one skills pass 52 s to 21 s; structural ratchet
+  72 s to 25 s; ledger check 66 s to 43 s; verification check 42 s to 23 s.
 - The Python test job installs only the requirements files its tests depend on, and installs them strictly. It used to install every `requirements.txt` under `plugins/` with failures ignored (169 packages, including the Google Cloud SDKs, about 55 seconds on each pull request), and one pinned test dependency arrived only through that ignored step. The BigQuery client one test exercises is now installed by name. One entry leaves the register of unresolved CI failure-swallowing sites.
 - The Epic 1 scorecard (`pnpm run measure:e1` and its `--check`) runs in about 90 seconds, down from about 175. One pattern that looks for Python write targets took time that grew with the square of a statement's length and ran once per source file per generated artifact; it now runs once per source and only on files that call `.write_text`. The scorecard is byte-identical.
 - `./scripts/quick-test.sh` now runs the changed-scope checks by default and fails when one fails. It used to install, build the whole workspace including the site, and print lint and validation failures as warnings. `--full` installs, builds the packages without the site, lints, then runs every applicable check including the slow ones. Logs go to a new directory per run instead of fixed names in `/tmp`.

@@ -85,7 +85,7 @@ function runValidator() {
 
   let stdout;
   try {
-    stdout = execSync(`python3 "${validatorScript}" --json --skills-only`, {
+    stdout = execSync(`python3 "${validatorScript}" --json --skills-only --jobs 0`, {
       cwd: repoRoot,
       encoding: 'utf-8',
       maxBuffer: 50 * 1024 * 1024,

@@ -4602,6 +4602,63 @@ def validate_skill(path: Path, tier: str = TIER_STANDARD) -> Dict[str, Any]:
     }
 
 
+# === PARALLEL SKILL VALIDATION (opt-in, same results) ===
+
+# The work list a forked worker inherits. Workers receive only an index, so
+# nothing but the result crosses the process boundary.
+_PARALLEL_WORK: Optional[Tuple[List[Path], str]] = None
+MAX_AUTO_JOBS = 4
+
+
+def _validate_skill_at(index: int) -> Dict[str, Any]:
+    paths, tier = _PARALLEL_WORK  # type: ignore[misc]
+    return validate_skill(paths[index], tier)
+
+
+def resolve_jobs(requested: int) -> int:
+    """Turn the --jobs value into a worker count. 0 means one per core, at most four."""
+    if requested < 0:
+        raise ValueError("--jobs must be 0 (automatic) or a positive integer")
+    if requested == 0:
+        return max(1, min(MAX_AUTO_JOBS, os.cpu_count() or 1))
+    return requested
+
+
+def iter_skill_results(paths: List[Path], tier: str, jobs: int = 1):
+    """Yield validate_skill(path, tier) for every path, in the order given.
+
+    jobs == 1 is the plain loop. With more jobs the same function runs in forked
+    worker processes and the results come back in input order, so every consumer
+    sees exactly what the plain loop would have produced: a skill's result depends
+    only on its own files, and a forked worker is a copy of this process (same
+    code, same hash seed). The plain loop is used whenever forking is not
+    available or this module cannot be found by name in a worker.
+    """
+    global _PARALLEL_WORK
+    module = sys.modules.get(__name__)
+    can_fork = jobs > 1 and len(paths) > 1 and getattr(module, "_validate_skill_at", None) is _validate_skill_at
+    if can_fork:
+        import multiprocessing
+
+        can_fork = "fork" in multiprocessing.get_all_start_methods()
+    if not can_fork:
+        for path in paths:
+            yield validate_skill(path, tier)
+        return
+
+    from concurrent.futures import ProcessPoolExecutor
+
+    _PARALLEL_WORK = (list(paths), tier)
+    try:
+        with ProcessPoolExecutor(
+            max_workers=min(jobs, len(paths)), mp_context=multiprocessing.get_context("fork")
+        ) as executor:
+            # A worker that dies raises BrokenProcessPool here; nothing is skipped silently.
+            yield from executor.map(_validate_skill_at, range(len(paths)), chunksize=8)
+    finally:
+        _PARALLEL_WORK = None
+
+
 # === MARKETPLACE COMPLIANCE BASELINE =========================================
 
 
@@ -5599,7 +5656,7 @@ def populate_compliance_db(
     conn.close()
 
 
-def collect_structural_metrics(repo_root: Path) -> Dict[str, Any]:
+def collect_structural_metrics(repo_root: Path, jobs: int = 1) -> Dict[str, Any]:
     """Project canonical structural findings without changing validation semantics."""
     patterns = {
         "missing_required_frontmatter": re.compile(
@@ -5612,7 +5669,8 @@ def collect_structural_metrics(repo_root: Path) -> Dict[str, Any]:
         for owner in ("first_party", "mirror"):
             metrics[f"{owner}_{name}"] = []
 
-    for skill_path in find_skill_files(repo_root):
+    skill_paths = find_skill_files(repo_root)
+    for skill_path, result in zip(skill_paths, iter_skill_results(skill_paths, TIER_MARKETPLACE, jobs)):
         rel = skill_path.relative_to(repo_root).as_posix()
         probe = skill_path.parent
         owner = "first_party"
@@ -5621,7 +5679,6 @@ def collect_structural_metrics(repo_root: Path) -> Dict[str, Any]:
                 owner = "mirror"
                 break
             probe = probe.parent
-        result = validate_skill(skill_path, TIER_MARKETPLACE)
         if result.get("fatal"):
             raise RuntimeError(f"structural metrics incomplete for {rel}: {result['fatal']}")
         for error in result.get("errors", []):
@@ -5785,12 +5842,27 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help=(
+            "Worker processes for a whole-corpus skill run. 1 (the default) validates "
+            "skills one after another; 0 picks one per core, at most four. Results and "
+            "output are the same for any value."
+        ),
+    )
+    parser.add_argument(
         "path",
         nargs="?",
         default=None,
         help="Path to a single SKILL.md file to validate (optional)",
     )
     args, _unknown = parser.parse_known_args()
+    try:
+        jobs = resolve_jobs(args.jobs)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
     repo_root = args.repo_root.resolve()
     verbose = args.verbose
     machine_output = args.json or args.emit_baseline
@@ -6079,7 +6151,7 @@ def main() -> int:
         return 0
 
     if args.structural_metrics:
-        print(json_module.dumps(collect_structural_metrics(repo_root), indent=1))
+        print(json_module.dumps(collect_structural_metrics(repo_root, jobs), indent=1))
         return 0
 
     # Determine what to validate
@@ -6142,9 +6214,8 @@ def main() -> int:
     json_skill_results = []  # Collected for --json output
     baseline_findings: List[Tuple[str, str, str]] = []
 
-    for skill in skills:
+    for skill, result in zip(skills, iter_skill_results(skills, tier, jobs)):
         rel = skill.relative_to(repo_root)
-        result = validate_skill(skill, tier)
 
         if "fatal" in result:
             if not machine_output:
