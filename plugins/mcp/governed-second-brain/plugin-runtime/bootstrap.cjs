@@ -116,19 +116,6 @@ function main() {
 }
 
 if (require.main === module) {
-  // `bootstrap.cjs capture [--host <name>]`: the host-neutral session-end capture
-  // entry. It never loads the MCP bundle or provisions native modules, so it stays
-  // fast enough for synchronous host hooks, and it always exits 0.
-  if (process.argv[2] === 'capture') {
-    require('./capture.cjs').main({ argv: process.argv.slice(3) });
-    return;
-  }
-  // `bootstrap.cjs http [--port <n>] [--host <loopback>]`: serve this same server over
-  // loopback MCP Streamable HTTP with a bearer token (see http.cjs).
-  if (process.argv[2] === 'http') {
-    require('./http.cjs').main({ argv: process.argv.slice(3) });
-    return;
-  }
   try {
     main();
   } catch (error) {

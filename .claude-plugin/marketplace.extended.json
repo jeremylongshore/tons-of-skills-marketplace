@@ -10601,9 +10601,9 @@
       "repository": "https://github.com/rohithzr/claudebase",
       "license": "MIT",
       "verification": {
-        "score": 97,
-        "grade": "A",
-        "badge": "gold",
+        "score": 70,
+        "grade": "C",
+        "badge": "bronze",
         "lastValidated": "2026-12-10T00:00:00.000Z"
       }
     },

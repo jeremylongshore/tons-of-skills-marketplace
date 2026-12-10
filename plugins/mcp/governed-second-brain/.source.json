@@ -4,14 +4,14 @@
     "path": ".",
     "branch": "main"
   },
-  "last_sync": "2026-12-10T12:29:32.959Z",
+  "last_sync": "2026-10-05T02:12:31.613Z",
   "author": {
     "name": "Jeremy Longshore",
     "github": "jeremylongshore",
     "email": "jeremy@intentsolutions.io"
   },
   "license": "Apache-2.0",
-  "files_synced": 22,
+  "files_synced": 13,
   "files": [
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json",
@@ -19,21 +19,12 @@
     "LICENSE",
     "README.md",
     "plugin-runtime/bootstrap.cjs",
-    "plugin-runtime/capture.cjs",
     "plugin-runtime/governed-brain.cjs",
-    "plugin-runtime/http.cjs",
-    "plugin-runtime/local-recovery.cjs",
-    "plugin-runtime/local-review.cjs",
     "plugin-runtime/package-lock.json",
     "plugin-runtime/package.json",
-    "plugin-runtime/qmd-command.cjs",
-    "skills/EVALUATION.md",
     "skills/brain-save/SKILL.md",
-    "skills/brain-save/eval-spec.yaml",
     "skills/brain-save/references/runtime-contract.md",
     "skills/brain/SKILL.md",
-    "skills/brain/eval-spec.yaml",
-    "skills/brain/references/runtime-contract.md",
-    "skills/eval-profile-validation.json"
+    "skills/brain/references/runtime-contract.md"
   ]
 }

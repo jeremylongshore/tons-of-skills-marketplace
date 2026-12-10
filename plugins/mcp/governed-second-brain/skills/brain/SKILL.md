@@ -6,10 +6,10 @@ description: |
   captured about architecture, infrastructure, decisions, or operating practices.
   Trigger with "/brain", "ask the brain", or "check my knowledge base".
 allowed-tools: "mcp__governed-brain__brain_search"
-version: 1.2.2
+version: 1.2.1
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: Apache-2.0
-compatibility: "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name (brain_search) because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
+compatibility: "Designed for Claude Code; ships with the bobs-big-brain (governed-brain) plugin, which auto-wires the governed-brain MCP server. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
 tags: [brain, knowledge, search, citations, governance, local-first, team]
 argument-hint: "[question]"
 model: inherit
@@ -27,7 +27,7 @@ verifiable after the fact.
 
 This is the read surface of Bob's Big Brain: your files are **compiled** into
 governed memories, **governed** by deterministic code, and **retrieved** with citations
-through qmd BM25, native FTS5 and configured dense retrieval. The `brain_search` MCP tool fronts that retrieval. Your product
+by **Tobi's qmd** (OSS). The `brain_search` MCP tool fronts that retrieval. Your product
 surround is INTKB govern + ICO compile + this plugin — not a fork of qmd.
 
 The job here is to turn a natural-language question into a cited answer — and to refuse
@@ -37,7 +37,7 @@ to answer beyond what the citations support.
 
 - The **bobs-big-brain** / governed-brain plugin is installed (MCP `governed-brain`).
 - **Mode is automatic.** In **local mode** (default) search runs **in-process**
-  against your local `~/.teamkb` index — no remote brain service or API key; a compatible **qmd**
+  against your local `~/.teamkb` index — no network, no API key; a compatible **qmd**
   binary must be available (prefer monorepo pin `@tobilu/qmd` via the Registrar / installer).
   Operators can use `scripts/bbb-qmd` from bobs-big-brain-registrar so XDG points at the team
   index, not personal `~/.cache/qmd`. In **team mode** (`TEAMKB_API_URL` set) search
@@ -49,17 +49,8 @@ to answer beyond what the citations support.
 
 ### Step 1: Search the governed corpus
 
-The source entrypoints at the Registrar revision in `gsb.lock.json` configure
-**Tobi's qmd BM25**, native **FTS5** and a
-**sqlite-vec dense arm**, joined with reciprocal-rank fusion and a freshness/category rerank.
-Dense is enabled by default in those entrypoints, but requires a built index and
-the configured loopback query embedder; disabling it or an unavailable arm leaves
-the lexical results. Team mode uses the deployed server's configuration.
-Retrieval makes no query-time generative LLM call.
-
-Short keyword queries are useful for the lexical arms and empty-result retry;
-the configured dense arm also accepts natural-language phrasing. A zero-hit query
-is not proof that the brain lacks the fact.
+Retrieval is **Tobi's qmd** (BM25 keyword via the MCP). Prefer **short keyword queries**
+over full sentences.
 
 1. Derive **1–4 distinctive nouns/verbs** from the user question (drop what/why/how, articles,
    auxiliaries, prepositions).
@@ -138,7 +129,7 @@ Sources:
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `brain_search` returns empty `results` | Run the empty-result ladder (keywords → scope all); only then refuse. Do not fabricate.                                          |
 | `qmd` missing / index empty            | Retrieval degrades to empty. Tell operator: install `@tobilu/qmd`, run INTKB `pnpm search-canary -- --heal` or `bbb-qmd status`. |
-| MCP tool unavailable                   | Plugin not enabled; install/enable governed-second-brain (governed-brain MCP server).                                                              |
+| MCP tool unavailable                   | Plugin not enabled; install/enable bobs-big-brain / governed-brain.                                                              |
 | User asks to write/capture             | Out of scope here — direct them to `/brain-save`.                                                                                |
 
 ## Guardrails

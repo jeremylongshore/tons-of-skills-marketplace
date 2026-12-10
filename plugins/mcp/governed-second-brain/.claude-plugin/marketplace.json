@@ -1,26 +1,11 @@
 {
   "name": "governed-second-brain",
-  "version": "1.2.0",
-  "description": "Marketplace catalog for Bob's Big Brain.",
-  "license": "Apache-2.0",
-  "homepage": "https://github.com/jeremylongshore/bobs-big-brain-plugin",
-  "keywords": [
-    "memory",
-    "knowledge",
-    "governance",
-    "qmd",
-    "citations",
-    "local-first",
-    "team",
-    "tailnet",
-    "second-brain"
-  ],
   "owner": {
     "name": "Jeremy Longshore",
     "email": "jeremy@intentsolutions.io"
   },
   "metadata": {
-    "description": "Bob's Big Brain — the installable governed second brain for Claude Code. Cited (qmd://) recall + governed capture with a tamper-evident SHA-256 hash-chained audit trail. One plugin, two modes: local (in-process over your own files) or team (your team's single governed brain over the tailnet).",
+    "description": "Bob's Big Brain — the installable governed second brain for Claude Code and Cowork. Cited (qmd://) recall + governed capture with a tamper-evident SHA-256 hash-chained audit trail. One plugin, two modes: local (in-process over your own files) or team (your team's single governed brain over the tailnet).",
     "version": "1.2.0"
   },
   "plugins": [
