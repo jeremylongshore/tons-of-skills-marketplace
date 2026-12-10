@@ -29,7 +29,10 @@ const VERSION = /^[0-9A-Za-z.+-]+$/;
 
 export async function registryLookup(name, version, { fetchImpl = fetch, timeoutMs = 10000 } = {}) {
   if (!NAME.test(name) || !VERSION.test(version)) return 'unknown';
-  const url = `${REGISTRY}/${name.replace('/', '%2F')}/${encodeURIComponent(version)}`;
+  // NAME allows exactly one slash; build the path from the two halves rather
+  // than rewriting the string.
+  const [scope, bare] = name.split('/');
+  const url = `${REGISTRY}/${scope}%2F${encodeURIComponent(bare)}/${encodeURIComponent(version)}`;
   const controller = new AbortController();
   const deadline = setTimeout(() => controller.abort(new Error('timed out')), timeoutMs);
   try {
