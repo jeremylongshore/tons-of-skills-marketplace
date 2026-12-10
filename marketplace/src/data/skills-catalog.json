@@ -9442,7 +9442,7 @@
         "name": "x-bug-triage-plugin",
         "category": "mcp",
         "path": "plugins/mcp/x-bug-triage",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "description": "Public X complaint intake and local triage prototype with explicitly labeled downstream contract stubs"
       },
       "filePath": "plugins/mcp/x-bug-triage/skills/bug-clustering/SKILL.md"
@@ -23463,7 +23463,7 @@
         "name": "dolt-mcp-vcs",
         "category": "mcp",
         "path": "plugins/mcp/dolt-mcp-vcs",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "description": "Dolt/DoltHub version-control toolkit for Claude Code, via the dolthub/dolt-mcp server. A version-control-surface skill + expert agents over a Dolt backend — diagnosing DoltHub visibility, taming server sprawl, auditing the graph, and recovering incidents — with a verb-class mutation gate that keeps destructive ops (push/merge/reset/branch-delete) recommend-only. Ships the beads (bd) task-tracker as use-case adapter #1 today; evolving to a dialect-invariant core with thin flavor adapters (Dolt/Doltgres/DoltLite/DumboDB). Formerly `beads-dolt`."
       },
       "filePath": "plugins/mcp/dolt-mcp-vcs/skills/dolt-mcp-vcs/SKILL.md"
@@ -59335,7 +59335,7 @@
         "name": "x-bug-triage-plugin",
         "category": "mcp",
         "path": "plugins/mcp/x-bug-triage",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "description": "Public X complaint intake and local triage prototype with explicitly labeled downstream contract stubs"
       },
       "filePath": "plugins/mcp/x-bug-triage/skills/owner-routing/SKILL.md"
@@ -66684,7 +66684,7 @@
         "name": "x-bug-triage-plugin",
         "category": "mcp",
         "path": "plugins/mcp/x-bug-triage",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "description": "Public X complaint intake and local triage prototype with explicitly labeled downstream contract stubs"
       },
       "filePath": "plugins/mcp/x-bug-triage/skills/repo-scanning/SKILL.md"
@@ -79029,7 +79029,7 @@
         "name": "x-bug-triage-plugin",
         "category": "mcp",
         "path": "plugins/mcp/x-bug-triage",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "description": "Public X complaint intake and local triage prototype with explicitly labeled downstream contract stubs"
       },
       "filePath": "plugins/mcp/x-bug-triage/skills/triage-display/SKILL.md"
@@ -85237,7 +85237,7 @@
         "name": "x-bug-triage-plugin",
         "category": "mcp",
         "path": "plugins/mcp/x-bug-triage",
-        "version": "0.6.7",
+        "version": "0.6.8",
         "description": "Public X complaint intake and local triage prototype with explicitly labeled downstream contract stubs"
       },
       "filePath": "plugins/mcp/x-bug-triage/skills/x-bug-triage/SKILL.md"

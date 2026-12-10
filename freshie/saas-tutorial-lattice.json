@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "183928e17e20461fd98b783d0e0cfb546a0ac9294d7c0647ed3dee94450b0c58",
+    "catalog_sha256": "86ae59fc3a8f9c44588f1e119cb15043d571d3d33177817fe350283a3f7cae96",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "745a0b71cc48e8bc1f489004d95e3b0db777dcdca6024b485e78ac7dc39da36d",
-    "tracked_inventory_sha256": "458209917b9096ee97210bed619aeb58bbb4fd3615424c5e2a3351c7568dc302"
+    "tracked_inventory_sha256": "4474226661db51bfd1ad24d27f5524b068b8c0e64d8d7aa24fe96657edfe3026"
   },
   "family_definition": [
     "advanced-troubleshooting",
