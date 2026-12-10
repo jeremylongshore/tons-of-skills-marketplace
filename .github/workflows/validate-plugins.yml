@@ -1104,24 +1104,26 @@ jobs:
             pip install -r requirements.txt
           fi
 
-          if [ "${CI_LANE:-}" != lightweight ]; then
-            # Preserve full-lane provisioning of plugin runtime dependencies.
-            find plugins/ -name "requirements.txt" | while read -r req; do
-              echo "Installing deps from $req"
-              pip install -r "$req" || true
-            done
-          fi
-
-          # Install the fixture dependency closure strictly in both lanes after
-          # runtime provisioning, which can change the installed packages.
+          # Every requirements file a test depends on is named here and
+          # installed strictly, in both lanes: a failed install fails the job.
+          # Plugins that ship no tests do not get their runtime dependencies
+          # installed; the suite never imported them.
           pip install \
             -r plugins/mcp/lumera-agent-memory/requirements.txt \
             -r plugins/security/penetration-tester/skills/performing-penetration-testing/scripts/requirements.txt \
             -r plugins/crypto/trading-strategy-backtester/requirements.txt \
-            -r plugins/crypto/crypto-news-aggregator/requirements.txt
+            -r plugins/crypto/crypto-news-aggregator/requirements.txt \
+            -r plugins/security/authentication-validator/skills/validating-authentication-implementations/scripts/requirements.txt
 
           # Install additional testing tools
           pip install pyyaml jsonschema
+
+          if [ "${CI_LANE:-}" != lightweight ]; then
+            # One full-lane test proves a request against the real BigQuery
+            # client when it is installed and skips when it is not
+            # (tests/test_ga4_export_collection.py). Install it on purpose.
+            pip install google-cloud-bigquery
+          fi
 
       - name: Install pinned Dolt for Freshie integration tests
         if: matrix.test-type == 'python-tests'

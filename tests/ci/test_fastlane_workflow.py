@@ -182,7 +182,7 @@ class WorkflowRoutingContractTests(unittest.TestCase):
         self.assertLess(names.index("Enforce the safety ratchet"), names.index("Test CI routing policy"))
         self.assertLess(names.index("Enforce the safety ratchet"), names.index("Validate funding metadata"))
 
-    def test_python_provisioning_preserves_full_fallback_and_fails_on_missing_fixture_dependencies(self):
+    def test_python_provisioning_installs_only_named_requirements_and_fails_on_any_of_them(self):
         step = next(s for s in self.jobs["test"]["steps"] if s.get("name") == "Install Python test dependencies")
         self.assertEqual(step["env"], {"CI_LANE": "${{ needs.classify-changes.outputs.lane }}"})
         with tempfile.TemporaryDirectory(prefix="ci-python-routing-") as directory:
@@ -218,20 +218,13 @@ class WorkflowRoutingContractTests(unittest.TestCase):
                         "plugins/security/penetration-tester/skills/performing-penetration-testing/scripts/requirements.txt",
                         "plugins/crypto/trading-strategy-backtester/requirements.txt",
                         "plugins/crypto/crypto-news-aggregator/requirements.txt",
+                        "plugins/security/authentication-validator/skills/validating-authentication-implementations/scripts/requirements.txt",
                     }
+                    # Only the named files are installed. A requirements file that
+                    # merely exists under plugins/ (the find stub offers two) is not.
                     actual = {arg for arg in installed if arg.startswith("plugins/")}
-                    self.assertEqual(
-                        actual,
-                        fixtures
-                        if lane == "lightweight"
-                        else fixtures
-                        | {"plugins/full-runtime/requirements.txt", "plugins/optional-runtime/requirements.txt"},
-                    )
-                    if lane != "lightweight":
-                        self.assertLess(
-                            installed.index("plugins/optional-runtime/requirements.txt"),
-                            installed.index("plugins/mcp/lumera-agent-memory/requirements.txt"),
-                        )
+                    self.assertEqual(actual, fixtures)
+                    self.assertEqual("google-cloud-bigquery" in installed, lane != "lightweight")
             for lane, fixture in ((lane, fixture) for lane in ("lightweight", "full") for fixture in sorted(fixtures)):
                 with self.subTest(failed_fixture_lane=lane, fixture=fixture):
                     trace.write_text("")
