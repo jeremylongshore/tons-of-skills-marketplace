@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "980305cd4666708556b400893dd194daeca461cfb64d545cef84edb8ceaa5fb5"
+      "sha256": "fe09d121098f73313d5c2d6a5f627306903eefe89812d5fd91727905146a89b5"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -13,7 +13,7 @@
     },
     {
       "path": ".github/workflows/skill-conform.yml",
-      "sha256": "aa110d3073a8fe180776bd43d7ad5daf7013e51d535db7fb77ccf3187991ec18"
+      "sha256": "74512dab6eb6b60604e0b222d77a8ce014e8862fbd7e037f14b625a6054dc84e"
     }
   ],
   "aggregate_policy": {

@@ -2010,6 +2010,9 @@ jobs:
   # still REPORTS success, so the ci-required aggregate never sees a skip.
   commit-scope-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # read the live title
     steps:
       - uses: actions/checkout@v7
 
@@ -2027,7 +2030,24 @@ jobs:
               return;
             }
 
-            const title = (context.payload.pull_request?.title ?? '').trim();
+            // Read the title as it is now. A re-run reuses the event that
+            // created the run, so after a retitle the event still carries the
+            // rejected title and only a new push could turn this job green.
+            // If the read fails, the event's title is checked, as before.
+            let title = (context.payload.pull_request?.title ?? '').trim();
+            try {
+              const { data } = await github.rest.pulls.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.payload.pull_request.number,
+              });
+              title = (data.title ?? '').trim();
+              core.info('Title read live from the pull request.');
+            } catch (error) {
+              core.warning(
+                `Could not read the live title (${error.message}); checking the title from the event.`,
+              );
+            }
             core.info(`PR title: ${title}`);
 
             // type(scope)!: subject   — scope and ! optional. A literal ": "
