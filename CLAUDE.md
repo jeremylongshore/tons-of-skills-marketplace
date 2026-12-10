@@ -43,6 +43,12 @@ pnpm lint
 pnpm run verify                   # Rewrite recorded plugin verification results (score/grade/badge)
 node scripts/run-verification-pipeline.mjs --check   # What CI's `verify` job runs: fails on drift, writes nothing
 
+# Regenerate every projection after a skill, catalog or validator change. Stage your own edits
+# first: it stages only the files each generator wrote, and refuses while tracked files have
+# unstaged changes. (--stage is for CI's disposable checkout: it stages the whole tree.)
+node scripts/regenerate-after-bump.mjs --stage-written   # about 3.5 minutes
+node scripts/regenerate-after-bump.mjs --check           # verify every projection, writes nothing
+
 # Validator (schema 4.1.0 — see 000-docs/SCHEMA_CHANGELOG.md)
 python3 scripts/validate-skills-schema.py --verbose
 python3 scripts/validate-skills-schema.py --marketplace --verbose
