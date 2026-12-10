@@ -44,6 +44,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A required Python test no longer fails on a busy runner.** `tests/test_standalone_dependency_checker.py` gave the
+  checker a 0.2-second tool deadline in all seven of its outcomes, so a fake tool that took longer than that
+  to start was killed before it recorded its call, and the test failed on code nobody had changed (seen on
+  #1940). Only the timeout outcome now uses a short deadline. Under twelve competing busy processes the test
+  failed 8 of 8 runs before and 0 of 8 after.
 - `pnpm run check:changed` no longer fails on files inside an external mirror that CI does not grade that way. The marketplace validator and shellcheck now skip mirrored files and say where CI grades them instead, and ruff honours the exclude list in `ruff.toml`. On the six-source relock (#1934) the old behaviour reported four failures that CI did not have.
 - The external sync no longer appends a second catalog row for a source registered with capital letters. The lookup used the registered name while rows are written in lower case, so relocking `Claudebase` added a duplicate `claudebase` row (#1934).
 - `vercel-pack` no longer teaches the deprecated `@vercel/kv` package; its Redis examples use Upstash Redis (#1878, thanks @CahidArda). The same change corrects a `hootsuite-pack` example.
