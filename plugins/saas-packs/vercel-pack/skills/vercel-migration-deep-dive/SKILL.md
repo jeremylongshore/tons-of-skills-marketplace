@@ -13,7 +13,7 @@ description: 'Migrate to Vercel from other platforms or re-architecture existing
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Bash(npx:*)
-version: 1.18.0
+version: 1.19.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -115,7 +115,7 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 |------------|-------------------|
 | Workers | Edge Functions |
 | Pages Functions | API routes |
-| KV | Vercel KV or Edge Config |
+| KV | Upstash Redis or Edge Config |
 | R2 | Vercel Blob |
 | D1 | Vercel Postgres |
 | `wrangler.toml` | `vercel.json` |
