@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The curated-mirror refresh reads the Git index once per run.** `freshie/scripts/promote-to-curated.py`
+  used to start one `git ls-files` process for each of about 2,400 promoted skills. A build or a drift
+  check now lists the index once and answers each skill from memory; the selection, the copied files and
+  the manifest are unchanged. Measured on the dev box: `--check` 69 s to 6 s, full rebuild 108 s to 46 s.
 - **Whole-corpus validator runs use the runner's cores.** `scripts/validate-skills-schema.py` takes a new
   `--jobs N` flag: `1` (the default) validates skills one after another exactly as before, `0` uses one
   worker process per core up to four. Rules, tiers, grading and output are untouched: stdout, stderr and
