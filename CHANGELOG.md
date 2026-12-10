@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Epic 1 scorecard (`pnpm run measure:e1` and its `--check`) runs in about 90 seconds, down from about 175. One pattern that looks for Python write targets took time that grew with the square of a statement's length and ran once per source file per generated artifact; it now runs once per source and only on files that call `.write_text`. The scorecard is byte-identical.
 - `./scripts/quick-test.sh` now runs the changed-scope checks by default and fails when one fails. It used to install, build the whole workspace including the site, and print lint and validation failures as warnings. `--full` installs, builds the packages without the site, lints, then runs every applicable check including the slow ones. Logs go to a new directory per run instead of fixed names in `/tmp`.
 - The local commit hook applies the type, scope and subject-length rules from `.github/.commit-rules.json`, the same rules CI applies to the pull request title. It used to accept scopes that CI then rejected, and it rejected the `content` type that CI allows.
 - The Python test job runs on four workers instead of two, matching the four cores of the hosted runners.
