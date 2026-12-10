@@ -22,7 +22,8 @@
       "when": ["plugins/**/skills/**"],
       "target": "owning-skill",
       "tier": "fast",
-      "command": ["python3", "scripts/validate-skills-schema.py", "--marketplace", "{each}"]
+      "command": ["python3", "scripts/validate-skills-schema.py", "--marketplace", "{each}"],
+      "skip_mirrors": "the marketplace compliance ratchet grades them against the accepted baseline (compliance-ratchet, with --slow)."
     },
     {
       "id": "unicode-hygiene",
@@ -80,7 +81,7 @@
         "runner": ["uvx", "--quiet", "--from", "ruff==0.15.22"],
         "install": "install uv (https://docs.astral.sh/uv/) or `pip install ruff==0.15.22`"
       },
-      "command": ["ruff", "check", "{files}"]
+      "command": ["ruff", "check", "--force-exclude", "{files}"]
     },
     {
       "id": "ruff-format",
@@ -96,7 +97,7 @@
         "runner": ["uvx", "--quiet", "--from", "ruff==0.15.22"],
         "install": "install uv (https://docs.astral.sh/uv/) or `pip install ruff==0.15.22`"
       },
-      "command": ["ruff", "format", "--check", "{files}"],
+      "command": ["ruff", "format", "--check", "--force-exclude", "{files}"],
       "fix": "uvx --from ruff==0.15.22 ruff format <file>"
     },
     {
@@ -106,7 +107,8 @@
       "when": ["plugins/**/*.sh"],
       "target": "files",
       "tier": "fast",
-      "command": ["shellcheck", "--severity=warning", "--shell=bash", "{files}"]
+      "command": ["shellcheck", "--severity=warning", "--shell=bash", "{files}"],
+      "skip_mirrors": "nothing lints them; the shellcheck job leaves mirrored scripts to their upstream maintainer."
     },
     {
       "id": "node-unit-tests",
@@ -226,6 +228,24 @@
       "target": "repo",
       "tier": "fast",
       "command": ["node", "scripts/check-mirror-file-ownership.mjs"]
+    },
+    {
+      "id": "generated-artifacts",
+      "protects": "Generated projections stay untracked, and the pinned list of mirror package manifests matches the tree.",
+      "ci_job": "doc-governance",
+      "when": [
+        "plugins/**/package.json",
+        "plugins/**/.source.json",
+        "sources.yaml",
+        "scripts/generate*.mjs",
+        "scripts/check-generated-artifacts*.mjs",
+        "marketplace/src/data/**",
+        ".gitignore"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["pnpm", "run", "-s", "validate:generated-artifacts"],
+      "fix": "a new mirror must be added to the census list in scripts/generate-plugin-package-jsons.test.mjs"
     },
     {
       "id": "doc-citations",
@@ -432,6 +452,21 @@
       "command": ["node", "scripts/check-structural-ratchet.mjs"]
     },
     {
+      "id": "compliance-ratchet",
+      "protects": "No skill, agent or plugin gains a marketplace-tier finding that is not already in the accepted baseline. It reads the committed tree, so commit first.",
+      "ci_job": "marketplace-compliance-ratchet",
+      "when": [
+        "plugins/**",
+        "skills/**",
+        "scripts/.marketplace-compliance-baseline.json",
+        "scripts/validate-skills-schema.py"
+      ],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["python3", "scripts/check-marketplace-compliance-baseline.py"],
+      "fix": "fix the finding in a first-party file; a mirror that gains one goes back to its locked content, because the baseline only shrinks"
+    },
+    {
       "id": "saas-lattice",
       "protects": "The SaaS tutorial-lattice denominator matches the packs on disk.",
       "ci_job": "validate",
@@ -471,7 +506,7 @@
     {
       "ci_job": "scan-synced-content",
       "when": ["plugins/**", "sources.yaml"],
-      "why": "The supply-chain scanner needs the pull request's base and waiver context."
+      "why": "The supply-chain scanner needs the pull request's base and waiver context. For the blocking-mode answer on tracked files, run: node scripts/scan-synced-content.mjs --changed-only --base origin/main"
     },
     {
       "ci_job": "test",
