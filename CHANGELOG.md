@@ -55,6 +55,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Pull-request runs no longer cancel a queued publish.** The publish workflow started for every completion
+  of `Validate Plugins`, including pull-request runs that it then refused. Each of those starts cancelled the
+  publish run already queued behind the `npm-production` approval (86 of the last 100 runs were cancelled with
+  no job started). It now starts only for completions on `main`. A newer push to `main` still replaces the
+  queued run; that part is tracked separately.
 - **A required Python test no longer fails on a busy runner.** `tests/test_standalone_dependency_checker.py` gave the
   checker a 0.2-second tool deadline in all seven of its outcomes, so a fake tool that took longer than that
   to start was killed before it recorded its call, and the test failed on code nobody had changed (seen on
