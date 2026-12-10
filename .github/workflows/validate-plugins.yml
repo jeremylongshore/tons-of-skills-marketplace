@@ -1212,7 +1212,9 @@ jobs:
             # Run pytest with coverage
             # This exact case already ran above with explicit no-skip/execution guards.
             # Keep all unique cases, while avoiding a second scratch publication cycle.
-            pytest -v -n 2 --dist=loadfile --durations=25 \
+            # Four workers: hosted runners for this public repository have
+            # four cores. Files stay on one worker each (--dist=loadfile).
+            pytest -v -n 4 --dist=loadfile --durations=25 \
               --deselect=tests/test_freshie_hermetic_cycle.py::HermeticFreshieCycleTests::test_full_cycle_uses_only_scratch_state_and_refuses_live_server \
               --cov=. --cov-report=term-missing --cov-report=xml || exit 1
             echo "✅ Python tests passed"

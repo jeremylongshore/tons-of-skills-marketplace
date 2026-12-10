@@ -62,6 +62,13 @@ cd marketplace/ && npx playwright test
 # claim against the recorded baseline, 000-docs/835-RA-DATA-ci-baseline-2026-12-10.json.
 node scripts/ci/measure-ci-runs.mjs --repo jeremylongshore/tons-of-skills-marketplace --days 30
 
+# After ANY edit to validate-plugins.yml / secret-scan.yml / skill-conform.yml, or lines
+# inserted into CLAUDE.md: re-bind the swallows register, re-pin the harness hash, then
+# regenerate the Epic 1 scorecard (its --check reads the Git index, so stage inputs first).
+node scripts/refresh-ci-correctness-swallows.mjs            # dry run; --write to save
+node scripts/refresh-ci-correctness-swallows.mjs --accept-site <id> --write   # only after reading that step's diff
+git add <inputs> && pnpm run measure:e1 && git add 000-docs/742-RA-DATA-epic-1-scorecard.json && node scripts/measure-epic-1.mjs --check
+
 # Single test (vitest has no --grep; filter by test name with -t, or pass a file path)
 cd packages/cli && pnpm exec vitest run -t "pattern"
 node --test scripts/<name>.test.mjs                            # a root script's suite
