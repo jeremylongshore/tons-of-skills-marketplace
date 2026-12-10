@@ -55,6 +55,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Scheduled jobs name a bad bot token.** The daily stats refresh, the weekly curated-mirror refresh and the
+  weekly external sync push a branch and open a pull request with `BOT_PR_TOKEN`. An expired token used to fail
+  the stats job at checkout with a generic authentication error, and the other two fell back to the built-in
+  token, whose pull requests start no required checks and can never merge. All three now run
+  `scripts/ci/bot-token-preflight.sh` first: a missing, expired or revoked token fails the job by name with the
+  fix, and none falls back. It cannot tell whether a valid token has enough permissions. Auto-bump on pull
+  requests is unchanged.
 - **A failed title check recovers when you fix the title and re-run the job.** The check read the title from
   the event that created the run, and a re-run reuses that event, so a corrected title was never seen without a
   new push. It now reads the live title, and falls back to the event's title if that read fails.

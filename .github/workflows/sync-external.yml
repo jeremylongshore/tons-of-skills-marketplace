@@ -57,15 +57,34 @@ jobs:
     name: Sync from external repos
 
     steps:
+      # The check lives in the repository and the real checkout below needs the
+      # token it checks, so fetch that one file first with the built-in
+      # read-only token, into its own directory.
+      - name: Fetch the bot-token pre-flight
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: .preflight
+          sparse-checkout: scripts/ci/bot-token-preflight.sh
+          sparse-checkout-cone-mode: false
+
+      # No fallback to the built-in token: a pull request opened with it starts
+      # no required checks and can never merge. A missing, expired or revoked
+      # token fails here, by name, instead of at checkout.
+      - name: Require a working BOT_PR_TOKEN (no silent fallback)
+        env:
+          BOT_PR_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
+        run: bash .preflight/scripts/ci/bot-token-preflight.sh
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # BOT_PR_TOKEN (fine-grained PAT, contents:write + pull-requests:write) re-triggers required checks; GITHUB_TOKEN cannot (anti-recursion). See ops-review bead claude-k0h2.
           # This persisted credential authenticates the `git push origin "$BRANCH"`
-          # in the Create-PR step below. Falls back to GITHUB_TOKEN (today's
-          # behavior) until the BOT_PR_TOKEN secret exists.
-          token: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          # in the Create-PR step below. No fallback: the pre-flight above fails
+          # the job when the token is missing or rejected.
+          token: ${{ secrets.BOT_PR_TOKEN }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -228,7 +247,7 @@ jobs:
         # are easier to debug than a third-party action's internal commit pipeline.
         env:
           # BOT_PR_TOKEN (fine-grained PAT, contents:write + pull-requests:write) re-triggers required checks; GITHUB_TOKEN cannot (anti-recursion). See ops-review bead claude-k0h2.
-          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
         run: |
           set -euo pipefail
           # Unique per-run branch. Fixes three bugs at once:
@@ -248,9 +267,8 @@ jobs:
 
           # Stage everything the sync wrote, then commit WITHOUT running pre-commit
           # hooks (--no-verify). The auto-PR runs through normal CI on the PR side
-          # ONLY when BOT_PR_TOKEN is set — a GITHUB_TOKEN-authored push fires no
-          # pull_request events, so ci-required/gitleaks sit "Expected" and the PR
-          # needs a manual owner empty-commit to wake the checks.
+          # because it is pushed with BOT_PR_TOKEN — a GITHUB_TOKEN-authored push
+          # fires no pull_request events, which is why this job has no fallback.
           git add -A
           git commit --no-verify -m "chore(sync): update external plugins from upstream
 
@@ -292,7 +310,7 @@ jobs:
       - name: Record sync PR provenance
         if: steps.create_pr.outputs.created == 'true' && steps.sync.outputs.errors == '0' && inputs.dry_run != true
         env:
-          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
           SYNC_PR_NUMBER: ${{ steps.create_pr.outputs.number }}
           SYNC_BASE_COMMIT_SHA: ${{ github.sha }}
           SYNC_RECEIPT_PATH: ${{ runner.temp }}/sync-pr-provenance/sync-pr-provenance.json

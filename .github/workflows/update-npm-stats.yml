@@ -28,20 +28,27 @@ jobs:
   update:
     runs-on: ${{ github.ref == 'refs/heads/main' && fromJSON('["self-hosted", "linux", "ccpi-stats"]') || 'ubuntu-latest' }}
     steps:
-      # Fail RED the moment the token is missing — no silent fallback. The
+      # The check lives in the repository and the real checkout below needs the
+      # token it checks, so fetch that one file first with the built-in
+      # read-only token, into its own directory.
+      - name: Fetch the bot-token pre-flight
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: .preflight
+          sparse-checkout: scripts/ci/bot-token-preflight.sh
+          sparse-checkout-cone-mode: false
+
+      # Fail RED the moment the token is missing, expired or revoked — no silent
+      # fallback, and no generic checkout error. The
       # 2026-08 audit found `BOT_PR_TOKEN || GITHUB_TOKEN` meant token expiry
       # would silently regress to the GITHUB_TOKEN path, whose stats PRs never
       # re-trigger required checks (anti-recursion) — the exact zero-checks
       # failure the token was added to fix, wearing a green badge.
-      - name: Require BOT_PR_TOKEN (no silent fallback)
+      - name: Require a working BOT_PR_TOKEN (no silent fallback)
         env:
           BOT_PR_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
-        run: |
-          if [ -z "$BOT_PR_TOKEN" ]; then
-            echo "::error::BOT_PR_TOKEN is absent or empty (expired, revoked, or never set). This workflow refuses to fall back to GITHUB_TOKEN because its PRs cannot re-trigger required checks. Rotate the fine-grained PAT (contents:write + pull-requests:write) and re-run."
-            exit 1
-          fi
-          echo "BOT_PR_TOKEN present."
+        run: bash .preflight/scripts/ci/bot-token-preflight.sh
 
       - uses: actions/checkout@v7
         with:
@@ -49,7 +56,8 @@ jobs:
           filter: blob:none
           # BOT_PR_TOKEN (fine-grained PAT, contents:write + pull-requests:write) re-triggers required checks; GITHUB_TOKEN cannot (anti-recursion). See ops-review bead claude-k0h2.
           # This persisted credential authenticates the branch push below.
-          # No fallback: the guard step above fails red when the secret is gone.
+          # No fallback: the guard step above fails red when the token is missing
+          # or rejected.
           token: ${{ secrets.BOT_PR_TOKEN }}
 
       - name: Enable repository-pinned pnpm

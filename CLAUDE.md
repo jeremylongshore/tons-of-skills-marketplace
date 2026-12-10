@@ -334,6 +334,16 @@ A recent cleanup removed 74 dead duplicate `validation.sh` stubs, collapsed prev
 
 `.github/workflows/auto-bump-on-pr.yml` auto-bumps changed plugins' patch versions on PRs (only on `plugins/**` / `packages/**` changes). For a docs-only or otherwise non-release PR, put **`[skip auto-bump]`** in the PR title, or on its own line in the body outside prose, quotes, comments, and code examples, so the auto-bumper steps aside. Minor/major bumps stay a deliberate human choice — hand-edit the version in the same PR. It stays on `pull_request` (not `pull_request_target`) by design — the bump needs a write token, which must never be handed to fork code; fork PRs are skipped cleanly, and a first-time fork contributor's queued "Approve and run" entry just no-ops when approved.
 
+### Bot token for scheduled jobs
+
+Three scheduled workflows push a branch and open a pull request with the `BOT_PR_TOKEN` secret:
+`update-npm-stats.yml`, `promote-curated.yml` and `sync-external.yml`. Each runs
+`scripts/ci/bot-token-preflight.sh` first and has no fallback to the built-in token (a pull request
+opened with that token starts no required checks). A missing, expired or revoked token fails the job
+by name and says what to create. The check cannot tell whether a valid token has enough permissions.
+`auto-bump-on-pr.yml` still falls back; changing that is an owner decision, because no required check
+verifies that a plugin change carries its version bump.
+
 ## Adding a New Plugin
 
 **Hand-authored:** copy from `templates/`, add catalog entry to `marketplace.extended.json`, run `pnpm run sync-marketplace`, validate with `--marketplace`.

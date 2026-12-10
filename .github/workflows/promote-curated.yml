@@ -42,14 +42,33 @@ jobs:
     runs-on: ubuntu-latest
     name: Rebuild skills/.curated/ and open a PR on change
     steps:
+      # The check lives in the repository and the real checkout below needs the
+      # token it checks, so fetch that one file first with the built-in
+      # read-only token, into its own directory.
+      - name: Fetch the bot-token pre-flight
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: .preflight
+          sparse-checkout: scripts/ci/bot-token-preflight.sh
+          sparse-checkout-cone-mode: false
+
+      # No fallback to the built-in token: a pull request opened with it starts
+      # no required checks and can never merge. A missing, expired or revoked
+      # token fails here, by name, instead of at checkout.
+      - name: Require a working BOT_PR_TOKEN (no silent fallback)
+        env:
+          BOT_PR_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
+        run: bash .preflight/scripts/ci/bot-token-preflight.sh
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # BOT_PR_TOKEN (fine-grained PAT, contents:write + pull-requests:write) re-triggers required checks; GITHUB_TOKEN cannot (anti-recursion). See ops-review bead claude-k0h2.
           # This persisted credential authenticates the `git push origin "$BRANCH"`
-          # in the Create-PR step below. Falls back to GITHUB_TOKEN (today's
-          # behavior) until the BOT_PR_TOKEN secret exists.
-          token: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          # in the Create-PR step below. No fallback: the pre-flight above fails
+          # the job when the token is missing or rejected.
+          token: ${{ secrets.BOT_PR_TOKEN }}
 
       - name: Setup Python
         uses: actions/setup-python@v7
@@ -125,7 +144,7 @@ jobs:
         if: steps.changes.outputs.has_changes == 'true'
         env:
           # BOT_PR_TOKEN (fine-grained PAT, contents:write + pull-requests:write) re-triggers required checks; GITHUB_TOKEN cannot (anti-recursion). See ops-review bead claude-k0h2.
-          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN }}
         run: |
           set -euo pipefail
           BRANCH="automation/promote-curated-${{ github.run_id }}"
