@@ -30,6 +30,8 @@ Follow the existing file’s style; use Prettier for JavaScript, TypeScript, JSO
 
 Add or update focused tests beside the affected package or in `tests/`; Python tests use `test_*.py` and TypeScript tests commonly use `*.test.ts`. Run the narrowest relevant test first, then the commands above. Changes to validators, schemas, or catalog generation require their targeted regression suite plus the marketplace schema validation.
 
+A workflow edit also moves three pinned records: `.harness-hash`, `scripts/ci-correctness-swallows.json` and the Epic 1 scorecard. Run `node scripts/refresh-ci-correctness-swallows.mjs` (it refuses if a reviewed step changed; read that step's diff before passing `--accept-site`), then the regeneration order in `CLAUDE.md` § Essential Commands. Prefer running a new script's unit test from `tests/ci/test_ci_node_script_suites.py` over adding a workflow step.
+
 In shell tests that run under `set -o pipefail`, never assert with `echo "$OUT" | grep -q PATTERN`. `grep -q` exits on its first match, the writer is killed by SIGPIPE, and the check fails for text that was present (measured: 5 false failures per 1,000 runs on 6 KB of output). Match with a here-string instead: `grep -q PATTERN <<<"$OUT"`.
 
 ## Commits and Pull Requests

@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "c4d875fc02b99562114b83cb57f6bf1e787c444f45133a843b70cb71463fab43"
+      "sha256": "0525d03d8a60807f716192f960a86eca155c1ef79a1b7b74bbcde26f3e270cf3"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -22,7 +22,7 @@
     "authority": [
       {
         "path": "CLAUDE.md",
-        "line": 202,
+        "line": 209,
         "text": "## CI gate architecture — three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
       },
       {
@@ -132,7 +132,7 @@
       "job": "test",
       "step": 10,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "d8fae732196142d637df3117d3158b721db14c984d923aac6ca4aca1db5dafbc",
+      "job_sha256": "2a477e46931ac12b15b5d5deb627ceb639f2483d69ccd2d9c249ecab048e24d7",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {
@@ -241,9 +241,9 @@
       "job": "test",
       "step": 18,
       "step_name": "Run Python tests",
-      "job_sha256": "d8fae732196142d637df3117d3158b721db14c984d923aac6ca4aca1db5dafbc",
-      "step_sha256": "8353895f7aa8bce1fc5c1ff033fc64d65367d5e7e832ab87d61b79c2101b8c2f",
-      "run_sha256": "2cae59dbf4d6997a8620417566f688802fe45db92a8efcb156ba68323dc0a352",
+      "job_sha256": "2a477e46931ac12b15b5d5deb627ceb639f2483d69ccd2d9c249ecab048e24d7",
+      "step_sha256": "0cc693db247a7338c5fb2d4ab84d72952e9217849ff537db3597467b45f2cf40",
+      "run_sha256": "87053b5f175784d663b871a7e2f21e3a6dec13909901c5f360022ee7e332148e",
       "anchor": {
         "line": 25,
         "text": "TEST_FILES=$(find . -name \"test_*.py\" -o -name \"*_test.py\" | grep_allow_no_match -v \"__pycache__\" | grep_allow_no_match -v \"backups/\")"
@@ -323,7 +323,7 @@
       "job": "test",
       "step": 15,
       "step_name": "Install Python test dependencies",
-      "job_sha256": "d8fae732196142d637df3117d3158b721db14c984d923aac6ca4aca1db5dafbc",
+      "job_sha256": "2a477e46931ac12b15b5d5deb627ceb639f2483d69ccd2d9c249ecab048e24d7",
       "step_sha256": "ea3357190010050d0cbbb9f88575ac3f326df4165ed0949d77ac57098ac07aa2",
       "run_sha256": "90118d578cf93f6233ef9c53998290995808ce9f12117bc2a2325456d48c98bc",
       "anchor": {
@@ -343,7 +343,7 @@
       "job": "test",
       "step": 24,
       "step_name": "Run validation with universal validator",
-      "job_sha256": "d8fae732196142d637df3117d3158b721db14c984d923aac6ca4aca1db5dafbc",
+      "job_sha256": "2a477e46931ac12b15b5d5deb627ceb639f2483d69ccd2d9c249ecab048e24d7",
       "step_sha256": "2f101f645dd3af261abdb10f0214c0793fd0600edc08f4dbd2e05974674635bc",
       "run_sha256": "0db8ba7d156ee5b5464eefe5d733e0f455a3636916cd23691f634cd1dbb0ee41",
       "anchor": {
@@ -463,7 +463,7 @@
       "job": "test",
       "step": 10,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "d8fae732196142d637df3117d3158b721db14c984d923aac6ca4aca1db5dafbc",
+      "job_sha256": "2a477e46931ac12b15b5d5deb627ceb639f2483d69ccd2d9c249ecab048e24d7",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {

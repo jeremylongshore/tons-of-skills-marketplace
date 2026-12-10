@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
 
+- `scripts/refresh-ci-correctness-swallows.mjs` re-binds the CI swallows register after a workflow or `CLAUDE.md` edit. It recomputes position (workflow hash, job hashes, step indexes, line numbers, step counts) and refuses to touch content: a reviewed step that changed needs `--accept-site <id>`, and a changed aggregate policy is always refused. Before this, any inserted workflow line meant refreshing those values by hand.
+
+### Changed
+
+- The Python test job runs on four workers instead of two, matching the four cores of the hosted runners.
+
 ### Fixed
 
 - `vercel-pack` no longer teaches the deprecated `@vercel/kv` package; its Redis examples use Upstash Redis (#1878, thanks @CahidArda). The same change corrects a `hootsuite-pack` example.
