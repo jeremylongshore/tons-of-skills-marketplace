@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "f43149282b793e4b5b18851189a5567c99a3879a2a1b171351af8fdcd79a68d5",
+    "catalog_sha256": "83aea34f0cf61025a7082ae07ddb52b88b035f61d71242ce970c9f5fd370597e",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "24a5651cc7e7a5ee8629f21bb2e8483cb2d3b13fb4ac3bf9a38bb72d9e1a1592",
-    "tracked_inventory_sha256": "1598a9a685a617147a82a5b75ccd2001a62bccf80fd27fd6669d4f357bc66916"
+    "tracked_inventory_sha256": "7992161f3aaa6423bf344b0a9f4c2d4cc561bd81d54af5c5ee5aa56357a6751a"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -1050,8 +1050,8 @@
       "candidate_basis_points": 9333,
       "verification_grade": "A",
       "verification_score": 92,
-      "pack_inventory_sha256": "ac9f9b41d00b5099cc46369bcad22fafa1eb8173d89a4e6370a7d0745fb907cf",
-      "candidate_set_sha256": "7ede9df348cbd9325097c5807d6902ec542e34b0c67c9c7dbd9ca4fa1b9144f3",
+      "pack_inventory_sha256": "82273709c92154a2f2d7ced5f8885170ddbd8e2eb79d2fe96459d1764961c467",
+      "candidate_set_sha256": "f909949106230b5be11b13374ff7d347570ac468cf7112d4faf66b1d91ea7991",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -32785,14 +32785,14 @@
     {
       "name": "vercel-pack",
       "source": "plugins/saas-packs/vercel-pack",
-      "version": "1.19.0",
+      "version": "1.20.0",
       "verification": {
         "grade": "A",
         "score": 92
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/vercel-pack",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -32801,8 +32801,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "ac9f9b41d00b5099cc46369bcad22fafa1eb8173d89a4e6370a7d0745fb907cf",
-      "candidate_set_sha256": "7ede9df348cbd9325097c5807d6902ec542e34b0c67c9c7dbd9ca4fa1b9144f3",
+      "pack_inventory_sha256": "82273709c92154a2f2d7ced5f8885170ddbd8e2eb79d2fe96459d1764961c467",
+      "candidate_set_sha256": "f909949106230b5be11b13374ff7d347570ac468cf7112d4faf66b1d91ea7991",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 28,
