@@ -7453,7 +7453,7 @@
       "name": "vercel-pack",
       "displayName": "vercel pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.18.0",
+      "version": "1.19.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -9429,7 +9429,7 @@
       "name": "hootsuite-pack",
       "displayName": "hootsuite pack",
       "description": "Claude Code skill pack for Hootsuite (18 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "hootsuite",

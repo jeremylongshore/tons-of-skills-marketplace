@@ -13,7 +13,7 @@ description: 'Handle Vercel API rate limits, implement retry logic, and configur
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.18.0
+version: 1.19.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
