@@ -212,7 +212,7 @@ CI runs the following checks on every PR:
 
 Marketplace-UI PRs additionally run Playwright E2E tests (chromium, webkit, mobile viewports) — but those are path-filtered to the `marketplace/` UI surface and advisory (they also run on every push to `main`), so don't expect them on a plugin or docs PR.
 
-Run the marketplace-tier validator on your plugin plus `./scripts/quick-test.sh` locally to catch the most common issues before pushing. quick-test is a fast sanity check, not the full CI suite — catalog-sync drift, unicode hygiene, markdownlint, the synced-content scanner, and the submission-docs gate only run in CI.
+Run `pnpm run check:changed` before pushing. It runs the checks that apply to the files you changed (the marketplace-tier validator on each changed skill, unicode hygiene, markdownlint, formatting, lint and more), names the CI job each one corresponds to, and exits non-zero if any fails. `pnpm run check:changed -- --explain` shows what would run and why. It is not the full CI suite: the supply-chain scanner, the site build, the full test suites and the submission-docs gate only run in CI, and the command lists which of those your change will meet. To check your pull request title before opening it: `pnpm run check:changed -- --title "feat(scope): subject"`.
 
 The pre-push hook also runs focused, read-only checks: actionlint for changed workflows,
 matching Node/Python CI unit suites, and typechecking for affected first-party packages.

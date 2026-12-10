@@ -11,10 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
 
+- `pnpm run check:changed` runs only the local checks that apply to the files you changed, and says why. `scripts/ci/change-impact.json` holds the path-to-check policy; each check names the CI job that owns the same assertion. It exits 0 only when every applicable check ran and passed, 1 on a failure, and 2 when a check could not run. A failure prints the requirement, the command to reproduce it and the fix. `--explain` lists what would run without running it; `--slow` adds the checks that take minutes; `--title` checks a pull request title.
 - `scripts/refresh-ci-correctness-swallows.mjs` re-binds the CI swallows register after a workflow or `CLAUDE.md` edit. It recomputes position (workflow hash, job hashes, step indexes, line numbers, step counts) and refuses to touch content: a reviewed step that changed needs `--accept-site <id>`, and a changed aggregate policy is always refused. Before this, any inserted workflow line meant refreshing those values by hand.
 
 ### Changed
 
+- `./scripts/quick-test.sh` now runs the changed-scope checks by default and fails when one fails. It used to install, build the whole workspace including the site, and print lint and validation failures as warnings. `--full` installs, builds the packages without the site, lints, then runs every applicable check including the slow ones. Logs go to a new directory per run instead of fixed names in `/tmp`.
+- The local commit hook applies the type, scope and subject-length rules from `.github/.commit-rules.json`, the same rules CI applies to the pull request title. It used to accept scopes that CI then rejected, and it rejected the `content` type that CI allows.
 - The Python test job runs on four workers instead of two, matching the four cores of the hosted runners.
 
 ### Fixed

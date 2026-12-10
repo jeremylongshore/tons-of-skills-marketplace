@@ -10,7 +10,9 @@ Use Node 22.12+ and pnpm 9.15.9+ for repository-level commands; `.node-version` 
 
 ```bash
 pnpm install
-./scripts/quick-test.sh                 # fast repository sanity check
+pnpm run check:changed                  # the local checks that apply to your diff (seconds)
+pnpm run check:changed -- --explain     # what would run and why
+./scripts/quick-test.sh --full          # install, build packages, lint, plus the slow checks
 pnpm test && pnpm typecheck && pnpm lint
 pnpm run verify                         # rewrite recorded plugin verification results
 pnpm run sync-marketplace               # regenerate catalog-derived files
