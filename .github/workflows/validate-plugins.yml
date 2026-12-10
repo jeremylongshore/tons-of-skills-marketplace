@@ -938,7 +938,11 @@ jobs:
             # independent marketplace job still builds and audits the site.
             pnpm --filter './plugins/mcp/*...' build
           else
-            pnpm build
+            # Every workspace package except the site. marketplace-validation
+            # builds and audits the site on every pull request and is never
+            # skipped; building its 3,500+ pages here as well added about
+            # 37 s to this job and checked nothing new.
+            pnpm --filter '!./marketplace' build
           fi
           echo "✅ Build complete"
 

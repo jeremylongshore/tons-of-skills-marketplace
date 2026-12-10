@@ -111,7 +111,9 @@ after classification. Neither job consumes outputs from the other, and the
 aggregate still requires both. For proven lightweight changes, the MCP job
 builds every MCP workspace and its workspace dependencies; the independent
 marketplace job still builds the site and checks CSP and Cowork artifacts.
-Full, missing, and unknown lane values retain the whole-workspace build.
+Full, missing, and unknown lane values build every workspace package except the
+site, which that same marketplace job builds on every pull request and never
+skips. `tests/ci/test_fastlane_workflow.py` fails if that job gains a condition.
 The MCP job retains its full dependency installation, tests, coverage,
 typechecking, and linting. The Python job installs the test tools and, strictly,
 the five requirements files its tests depend on (Lumera, penetration-tester,

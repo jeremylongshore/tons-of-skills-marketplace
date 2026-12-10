@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The plugin-test job no longer builds the whole site.** On an ordinary pull request `test (mcp-plugins)` ran
+  the workspace-wide build, which rebuilt all 3,590 site pages that `marketplace-validation` builds and audits
+  anyway. It now builds every workspace package except the site. The plugin and package builds took 13 s of
+  that 50-second step; the rest was the duplicate. A new test fails if the site job ever becomes skippable.
 - **The curated-mirror refresh reads the Git index once per run.** `freshie/scripts/promote-to-curated.py`
   used to start one `git ls-files` process for each of about 2,400 promoted skills. A build or a drift
   check now lists the index once and answers each skill from memory; the selection, the copied files and
