@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `swift-ship` (five skills for packaging and releasing Swift and macOS apps, by chsistrying) is mirrored into the catalog (#1932).
+- `pnpm run check:changed` gains two checks that previously failed only in CI: the pinned list of mirror package manifests (fast), and the marketplace compliance ratchet (with `--slow`, on a committed tree).
 - `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
 
 - `pnpm run check:changed` runs only the local checks that apply to the files you changed, and says why. `scripts/ci/change-impact.json` holds the path-to-check policy; each check names the CI job that owns the same assertion. It exits 0 only when every applicable check ran and passed, 1 on a failure, and 2 when a check could not run. A failure prints the requirement, the command to reproduce it and the fix. `--explain` lists what would run without running it; `--slow` adds the checks that take minutes; `--title` checks a pull request title.
@@ -22,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pnpm run check:changed` no longer fails on files inside an external mirror that CI does not grade that way. The marketplace validator and shellcheck now skip mirrored files and say where CI grades them instead, and ruff honours the exclude list in `ruff.toml`. On the six-source relock (#1934) the old behaviour reported four failures that CI did not have.
+- The external sync no longer appends a second catalog row for a source registered with capital letters. The lookup used the registered name while rows are written in lower case, so relocking `Claudebase` added a duplicate `claudebase` row (#1934).
 - `vercel-pack` no longer teaches the deprecated `@vercel/kv` package; its Redis examples use Upstash Redis (#1878, thanks @CahidArda). The same change corrects a `hootsuite-pack` example.
 - `vercel-pack` uses Vercel's current product names and links: Global Config (formerly Edge Config), Routing Middleware (formerly Edge Middleware), and Marketplace Redis and Postgres in place of the discontinued Vercel KV and Vercel Postgres (#1926).
 - `contributing-clanker`'s bundled test suites no longer report a wrong verdict at random. They checked gate output with `echo "$OUT" | grep -q` under `pipefail`; when `grep -q` matched early and exited, `echo` was killed by SIGPIPE and the check read as "gate did not run". On 6 KB of output that was 5 false failures per 1,000 runs. The suites now match with here-strings, and a test blocks the pattern from returning.

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import yaml from 'js-yaml';
-import { globToRegExp, invocations, plan, validatePolicy } from './check-changed.mjs';
+import { globToRegExp, invocations, mirrorRoot, plan, validatePolicy } from './check-changed.mjs';
 
 const policy = JSON.parse(readFileSync('scripts/ci/change-impact.json', 'utf8'));
 // Built from parts so the citation check does not read a sample path as a real citation.
@@ -12,7 +12,8 @@ const run = (paths, extra = {}) =>
   plan({
     policy,
     changes: paths.map((path) => (typeof path === 'string' ? { path, deleted: false } : path)),
-    exists: () => true,
+    // Every file exists, and no plugin folder is an external mirror, unless a test says so.
+    exists: (path) => !path.endsWith('/.source.json'),
     ...extra,
   });
 const ids = (entries) => entries.map((entry) => entry.check.id);
@@ -163,4 +164,63 @@ test('a path nothing maps is reported, not silently passed', () => {
   const { selected, unmapped } = run(['some/new/place/thing.bin']);
   assert.deepEqual(selected, []);
   assert.deepEqual(unmapped, ['some/new/place/thing.bin']);
+});
+
+test('a mirror is a plugin folder that carries the source marker, found the way CI finds it', () => {
+  const marker = 'plugins/community/upstream-thing/.source.json';
+  const exists = (path) => path === marker;
+  assert.equal(
+    mirrorRoot('plugins/community/upstream-thing/skills/a/SKILL.md', exists),
+    'plugins/community/upstream-thing',
+  );
+  assert.equal(mirrorRoot('plugins/community/ours/skills/a/SKILL.md', exists), null);
+  assert.equal(mirrorRoot('scripts/a.sh', exists), null);
+  assert.equal(mirrorRoot('plugins/community/README.md', exists), null);
+});
+
+test('mirrored files are left out of the checks CI does not grade them with, and are reported', () => {
+  const marker = 'plugins/community/upstream-thing/.source.json';
+  const exists = (path) => !path.endsWith('/.source.json') || path === marker;
+  const mirroredSkill = 'plugins/community/upstream-thing/skills/a/SKILL.md';
+  const ownSkill = 'plugins/community/ours/skills/b/SKILL.md';
+  const mirroredScript = 'plugins/community/upstream-thing/scripts/run.sh';
+  const result = run([mirroredSkill, ownSkill, mirroredScript], { exists });
+
+  const validator = result.selected.find((entry) => entry.check.id === 'skill-validator');
+  assert.deepEqual(validator.inputs, [ownSkill]);
+  // Every input of the shellcheck entry was mirrored, so the check does not run at all.
+  assert.ok(!ids(result.selected).includes('shellcheck'));
+  assert.deepEqual(
+    result.mirrored.map((entry) => [entry.check.id, entry.skipped]),
+    [
+      ['skill-validator', [mirroredSkill]],
+      ['shellcheck', [mirroredScript]],
+    ],
+  );
+  // A mirrored file is still covered by the checks that do apply to it.
+  assert.ok(ids(result.selected).includes('unicode-hygiene'));
+  assert.ok(ids(result.selected).includes('mirror-file-ownership'));
+  assert.ok(ids(result.deferred).includes('compliance-ratchet'));
+});
+
+test('a check that skips mirrors must say where CI grades them instead', () => {
+  const bad = JSON.parse(JSON.stringify(policy));
+  bad.checks.find((check) => check.id === 'shellcheck').skip_mirrors = true;
+  assert.ok(validatePolicy(bad).some((problem) => problem.includes('skip_mirrors')));
+});
+
+test('ruff honours the exclude list in ruff.toml, as the directory run in CI does', () => {
+  // Without --force-exclude ruff lints an explicitly named file even when ruff.toml excludes it.
+  for (const id of ['ruff-check', 'ruff-format']) {
+    assert.ok(byId[id].command.includes('--force-exclude'), id);
+    assert.ok(
+      byId[id].command.indexOf('--force-exclude') < byId[id].command.indexOf('{files}'),
+      `${id}: the flag must come before the files`,
+    );
+  }
+});
+
+test('adding a mirror selects the check that pins the list of mirror package manifests', () => {
+  const result = run(['plugins/community/new-mirror/package.json']);
+  assert.ok(ids(result.selected).includes('generated-artifacts'));
 });

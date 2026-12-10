@@ -66,15 +66,29 @@ export function validatePolicy(policy) {
     if (!Array.isArray(check.command) || !check.command.length) {
       problems.push(`${where}: command missing`);
     }
+    if (check.skip_mirrors !== undefined && typeof check.skip_mirrors !== 'string') {
+      problems.push(`${where}: skip_mirrors must say where CI grades mirrored files instead`);
+    }
   }
   if (!seen.size) problems.push('no checks declared');
   return problems;
+}
+
+/**
+ * The plugin folder a path belongs to when that folder is an external mirror
+ * (it carries a `.source.json` marker), else null. CI finds mirrors the same
+ * way: `find plugins -maxdepth 3 -name .source.json`.
+ */
+export function mirrorRoot(path, exists) {
+  const match = path.match(/^(plugins\/[^/]+\/[^/]+)\//);
+  return match && exists(`${match[1]}/.source.json`) ? match[1] : null;
 }
 
 /** Decide what each check would run on. Pure: `exists` is the only I/O. */
 export function plan({ policy, changes, exists, includeSlow = false, listedPaths = () => [] }) {
   const selected = [];
   const deferred = [];
+  const mirrored = [];
   const mapped = new Set();
   for (const check of policy.checks) {
     const listed = check.when_listed_in ? new Set(listedPaths(check.when_listed_in)) : null;
@@ -99,12 +113,20 @@ export function plan({ policy, changes, exists, includeSlow = false, listedPaths
       );
       inputs = [...new Set(tests)].filter((path) => /\.test\.mjs$/.test(path) && exists(path));
     } else inputs = only;
+    if (check.skip_mirrors && check.target !== 'repo') {
+      // CI does not grade a mirrored file with this check, so neither do we.
+      const skipped = inputs.filter((path) => mirrorRoot(path, exists));
+      if (skipped.length) {
+        mirrored.push({ check, skipped });
+        inputs = inputs.filter((path) => !skipped.includes(path));
+      }
+    }
     if (!inputs.length) continue;
     const entry = { check, inputs, because: triggers.map((change) => change.path) };
     (check.tier === 'slow' && !includeSlow ? deferred : selected).push(entry);
   }
   const unmapped = changes.map((change) => change.path).filter((path) => !mapped.has(path));
-  return { selected, deferred, unmapped };
+  return { selected, deferred, unmapped, mirrored };
 }
 
 /** Expand `{files}` (all inputs, one run) or `{each}` (one run per input). */
@@ -210,7 +232,7 @@ function main() {
     }
   }
 
-  const { selected, deferred, unmapped } = plan({
+  const { selected, deferred, unmapped, mirrored } = plan({
     policy,
     changes,
     exists: existsSync,
@@ -311,6 +333,13 @@ function main() {
     console.log(`\nNo local check is mapped for ${unmapped.length} path(s); CI still checks them:`);
     unmapped.slice(0, 10).forEach((path) => console.log(`  ${path}`));
     if (unmapped.length > 10) console.log(`  … and ${unmapped.length - 10} more`);
+  }
+  for (const { check, skipped } of mirrored) {
+    console.log(
+      `\n${check.id} skipped ${skipped.length} mirrored file(s), as CI does. In CI: ${check.skip_mirrors}`,
+    );
+    skipped.slice(0, 5).forEach((path) => console.log(`  ${path}`));
+    if (skipped.length > 5) console.log(`  … and ${skipped.length - 5} more`);
   }
   const ciOnly = (policy.ci_only ?? []).filter((entry) =>
     changes.some((change) => matchesAny(change.path, entry.when)),
