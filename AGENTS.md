@@ -78,5 +78,18 @@ bd prime                # Refresh Beads context
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
 <!-- END BEADS CODEX SETUP -->
 
+## Where knowledge lives
+
+The generated block above mentions `bd remember`. In this repository stored tracker notes are
+retired for new knowledge; this section is the rule.
+
+- Task state lives in Beads (`bd`). Tracker data is pushed to a ref on the public remote, so
+  nothing private goes in a note, title or closure.
+- Decisions, lessons, conventions and architecture live in the maintainers' governed knowledge
+  base (`governed-brain` MCP server: `brain_search` first, then `brain_capture` and `brain_govern`
+  to add). Contributors do not need it; everything required to contribute is in tracked files.
+- Both agent hosts run one pre-flight at session start (`scripts/hooks/session-start.mjs`). Hooks
+  and memory owners are listed in `000-docs/837-DR-REFF-hook-and-memory-responsibility-register.md`.
+
 <!-- markdownlint-enable MD022 -->
 <!-- prettier-ignore-end -->

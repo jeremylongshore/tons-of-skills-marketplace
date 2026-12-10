@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **One session-start pre-flight for both agent hosts.** `scripts/hooks/session-start.mjs` runs the local
+  pre-flight checks for Claude Code and now for Codex too, which had none. It reports each check as passed,
+  failed or could not run; the old inline hook printed "a plaintext credential sits on this box" for any
+  non-zero exit, including a check that never ran. It never blocks a session; the commit hook still does.
+- **A register of hooks and memory ownership** (`000-docs/837`): every session and git hook with its owner,
+  time budget and failure mode, and which system owns each kind of knowledge. Stored tracker notes are
+  retired for new knowledge; `CLAUDE.md` and `AGENTS.md` say where it goes instead.
 - **`node scripts/regenerate-after-bump.mjs --stage-written`**, for regenerating projections in a working
   checkout. After each generator it stages exactly the files that generator created, changed or deleted, so
   the generators that read the Git index (the curated mirror, the Epic 1 scorecard) see current inputs and

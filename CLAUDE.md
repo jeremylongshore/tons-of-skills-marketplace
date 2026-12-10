@@ -443,6 +443,27 @@ Key tables: `skill_compliance` (scores, grades, JRig columns) and `forge_proofs`
 
 Patch version bumps happen automatically on PR (via `auto-bump-on-pr.yml`). For minor/major bumps, hand-edit the version in the same PR. Merge to main triggers publish + tag + GitHub Release via `publish-changed-packages.yml`. See `RELEASING.md` for the full operator flow.
 
+## Where knowledge lives (one owner per kind)
+
+| Kind of knowledge                                     | Owner                                                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Task state, dependencies, closures and their evidence | Beads (`bd`)                                                                             |
+| Decisions, lessons, conventions, architecture         | The maintainers' governed knowledge base (`governed-brain` MCP server). Maintainers only |
+| What anyone needs in order to change this repository  | This file, `AGENTS.md`, `000-docs/`                                                      |
+| How to work with the owner                            | The agent host's own session memory, outside the repository                              |
+
+- **Search the knowledge base before re-deriving a decision**: `brain_search` with one or two strong
+  keywords (for example `Freshie`, `curated mirror`, `sync-external`, `ci-required`, `auto-bump`).
+  Add to it with `brain_capture` then `brain_govern`. Outside contributors and hosted CI have no
+  path to it and do not need one.
+- **Stored tracker notes (`bd remember`) are retired for new knowledge in this repository.** This
+  overrides the `bd remember` line in the generated Beads block below, which `bd setup` rewrites.
+- **Nothing private goes in a tracker note, title or closure.** Tracker data is pushed to a ref on
+  the public remote.
+- Both agent hosts run one pre-flight at session start, `scripts/hooks/session-start.mjs`. Every
+  session and git hook, with its owner, time budget and failure mode, is listed in
+  `000-docs/837-DR-REFF-hook-and-memory-responsibility-register.md`.
+
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
 
 ## Internal governance agents — use them, don't re-derive their checks
