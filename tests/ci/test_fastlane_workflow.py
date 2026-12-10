@@ -155,8 +155,23 @@ class WorkflowRoutingContractTests(unittest.TestCase):
                             env["CI_LANE"] = lane
                         result = subprocess.run(["bash", "-c", step["run"]], env=env, text=True, capture_output=True)
                         self.assertEqual(result.returncode, code, result.stderr)
-                        expected = ["--filter", "./plugins/mcp/*...", "build"] if lane == "lightweight" else ["build"]
+                        expected = ["--filter", "./plugins/mcp/*...", "build"]
+                        if lane != "lightweight":
+                            expected = ["--filter", "!./marketplace", "build"]
                         self.assertEqual(trace.read_text().splitlines(), expected)
+
+    def test_the_site_is_always_built_by_its_own_job(self):
+        # The plugin-test job leaves the site out of its build. That is only safe while the site
+        # job cannot be skipped and still builds the site without a condition.
+        self.assertIn("marketplace-validation", REQUIRED)
+        self.assertNotIn("marketplace-validation", SKIPPABLE)
+        job = self.jobs["marketplace-validation"]
+        self.assertNotIn("if", job)
+        self.assertNotIn("needs", job)
+        build = next(s for s in job["steps"] if s.get("name") == "Build marketplace")
+        self.assertNotIn("if", build)
+        self.assertNotIn("continue-on-error", build)
+        self.assertEqual(build["run"].split(), ["cd", "marketplace", "npm", "run", "build"])
 
     def test_security_and_funding_steps_remain_unconditional(self):
         protected = {

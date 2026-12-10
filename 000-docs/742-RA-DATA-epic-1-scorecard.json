@@ -3458,7 +3458,7 @@
           {
             "authority": [
               {
-                "line": 965,
+                "line": 969,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3539,7 +3539,7 @@
           {
             "authority": [
               {
-                "line": 1186,
+                "line": 1190,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },

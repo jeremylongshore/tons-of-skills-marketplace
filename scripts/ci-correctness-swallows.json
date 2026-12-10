@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "ad9850f2ff591e1b1fa3cfe0cf4664e7dd87e18b2cde7924cc9e997b673464ef"
+      "sha256": "980305cd4666708556b400893dd194daeca461cfb64d545cef84edb8ceaa5fb5"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -132,7 +132,7 @@
       "job": "test",
       "step": 10,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "10ad283e6670d097d47a3a9359262bbdf64cd32e62e8414378fdd0fda08a92c0",
+      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {
@@ -146,7 +146,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 965,
+          "line": 969,
           "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
         }
       ],
@@ -241,7 +241,7 @@
       "job": "test",
       "step": 18,
       "step_name": "Run Python tests",
-      "job_sha256": "10ad283e6670d097d47a3a9359262bbdf64cd32e62e8414378fdd0fda08a92c0",
+      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
       "step_sha256": "0cc693db247a7338c5fb2d4ab84d72952e9217849ff537db3597467b45f2cf40",
       "run_sha256": "87053b5f175784d663b871a7e2f21e3a6dec13909901c5f360022ee7e332148e",
       "anchor": {
@@ -255,7 +255,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 1186,
+          "line": 1190,
           "text": "          # Normalize only grep's no-match status, never a find traversal error."
         },
         {
@@ -323,7 +323,7 @@
       "job": "test",
       "step": 24,
       "step_name": "Run validation with universal validator",
-      "job_sha256": "10ad283e6670d097d47a3a9359262bbdf64cd32e62e8414378fdd0fda08a92c0",
+      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
       "step_sha256": "2f101f645dd3af261abdb10f0214c0793fd0600edc08f4dbd2e05974674635bc",
       "run_sha256": "0db8ba7d156ee5b5464eefe5d733e0f455a3636916cd23691f634cd1dbb0ee41",
       "anchor": {
@@ -443,7 +443,7 @@
       "job": "test",
       "step": 10,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "10ad283e6670d097d47a3a9359262bbdf64cd32e62e8414378fdd0fda08a92c0",
+      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {
