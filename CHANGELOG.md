@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`node scripts/regenerate-after-bump.mjs --stage-written`**, for regenerating projections in a working
+  checkout. After each generator it stages exactly the files that generator created, changed or deleted, so
+  the generators that read the Git index (the curated mirror, the Epic 1 scorecard) see current inputs and
+  no untracked scratch file is swept in. It refuses to start while tracked files have unstaged changes and
+  lists them. `--stage`, which stages the whole tree, is unchanged and stays the mode for CI's disposable
+  checkout.
 - `swift-ship` (five skills for packaging and releasing Swift and macOS apps, by chsistrying) is mirrored into the catalog (#1932).
 - `pnpm run check:changed` gains two checks that previously failed only in CI: the pinned list of mirror package manifests (fast), and the marketplace compliance ratchet (with `--slow`, on a committed tree).
 - `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
