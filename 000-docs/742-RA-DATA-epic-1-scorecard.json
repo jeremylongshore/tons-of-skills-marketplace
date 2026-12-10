@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2867,
-        "B": 160,
-        "C": 122,
+        "A": 2869,
+        "B": 161,
+        "C": 124,
         "D": 154,
         "F": 4
       },
-      "rows": 3307
+      "rows": 3312
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2807
+        "raw_tracked_plugin_skill_files": 2812
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 431,
+        "distinct_names": 434,
         "duplicate_names": [],
-        "entries": 431
+        "entries": 434
       }
     },
     "3": {
@@ -80,27 +80,27 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 773,
+          "fully_compliant_surfaces": 774,
           "terminal_denominator": {
             "agents": 366,
-            "files": 948,
+            "files": 949,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 582
+            "plugin_manifests": 583
           },
-          "validator_reported_mixed_denominator_percent": 81.5
+          "validator_reported_mixed_denominator_percent": 81.6
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2088,
+          "fully_compliant_surfaces": 2089,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4625,
+            "files": 4631,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 582,
-            "skills": 3307
+            "plugin_manifests": 583,
+            "skills": 3312
           },
-          "validated_plugin_manifests": 589,
+          "validated_plugin_manifests": 590,
           "validator_reported_mixed_denominator_percent": 45.1
         },
         "skill_rows": {
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2867,
-            "B": 160,
-            "C": 122,
+            "A": 2869,
+            "B": 161,
+            "C": 124,
             "D": 154,
             "F": 4
           },
-          "rows": 3307
+          "rows": 3312
         }
       }
     },
@@ -131,20 +131,20 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2867,
-          "B": 160,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.7,
-          "B": 4.8,
+          "A": 86.6,
+          "B": 4.9,
           "C": 3.7,
-          "D": 4.7,
+          "D": 4.6,
           "F": 0.1
         },
-        "rows": 3307
+        "rows": 3312
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3307
+        "skill_summary_rows": 3312
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3307,
+        "skill_rows": 3312,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -238,7 +238,7 @@
       "values": {
         "agent_errors": 230,
         "agent_files": 366,
-        "reported_compliance_percent": 81.5,
+        "reported_compliance_percent": 81.6,
         "target_errors": 0,
         "target_percent_max": 100
       }
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3296,
+        "declared": 3301,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3307,
+        "rows": 3312,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 457,
+        "distinct_values": 462,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -1314,6 +1314,10 @@
           },
           {
             "count": 1,
+            "value": "Language-agnostic; requires git and standard Unix shell tools"
+          },
+          {
+            "count": 1,
             "value": "Live checks require a protected CI environment and a read-only QuickNode credential"
           },
           {
@@ -1934,6 +1938,10 @@
           },
           {
             "count": 1,
+            "value": "Requires git and the GitHub CLI (gh), authenticated"
+          },
+          {
+            "count": 1,
             "value": "Requires incident authority, approved read-only diagnostics, service ownership, and rollback access."
           },
           {
@@ -1951,6 +1959,10 @@
           {
             "count": 1,
             "value": "Requires locally pinned infrastructure tools; optional sandbox checks require an explicitly selected non-production kube context"
+          },
+          {
+            "count": 1,
+            "value": "Requires macOS with qlmanage, sips, and iconutil (all ship with macOS; no third-party install needed)."
           },
           {
             "count": 1,
@@ -2118,6 +2130,10 @@
           },
           {
             "count": 1,
+            "value": "Swift Package Manager projects on GitHub Actions (macOS runners)"
+          },
+          {
+            "count": 1,
             "value": "The live lane requires a protected environment and dedicated low-privilege test user; forked code must never receive secrets."
           },
           {
@@ -2143,6 +2159,10 @@
           {
             "count": 1,
             "value": "macOS (Apple Silicon), Linux (x64), and Windows (x64, under Git Bash). The Kobiton CLI is downloaded on install: the plugin pins a build version (skills/run-interactive-session/CLI_VERSION) and the install script fetches the matching platform build from public.kobiton.download, sha256-verified and cached under ~/.kobiton/cli/. Intel Macs are not supported (no macos-x64 build is published) - there, use run-automation-suite or drive-automation-session, or the Kobiton MCP tools directly. Requires local file access for the cached binary and ~/.kobiton/.credentials. Run /automate:setup once before first use to install the CLI wrapper and write credentials."
+          },
+          {
+            "count": 1,
+            "value": "macOS 12+; Xcode Command Line Tools (swift, codesign, xcrun); hdiutil (bundled with macOS)"
           }
         ]
       }
@@ -2492,11 +2512,11 @@
           },
           {
             "cohort": "graded",
-            "value": 3307
+            "value": 3312
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2716
+            "value": 2721
           }
         ],
         "distinct_numeric_answers": 5,
@@ -2583,6 +2603,7 @@
         "plugins/community/quit-sponsor/.source.json",
         "plugins/community/skillcrossroads/.source.json",
         "plugins/community/skills-janitor/.source.json",
+        "plugins/community/swift-ship/.source.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/design/brand-forge/.source.json",
         "plugins/design/uizze/.source.json",
@@ -2611,17 +2632,17 @@
       ],
       "status": "measured",
       "values": {
-        "mirrors_shipping_license_text": 39,
+        "mirrors_shipping_license_text": 40,
         "missing_license_text": [],
-        "provenance_marked_mirrors": 39,
-        "target_shipping_license_text": 39
+        "provenance_marked_mirrors": 40,
+        "target_shipping_license_text": 40
       }
     },
     "29": {
       "cohort": "provenance-marked mirrors",
       "dimension": "Mirror SKILL.md contradicting upstream license",
       "measured_proxy": {
-        "local_source_records_with_parseable_json": 39
+        "local_source_records_with_parseable_json": 40
       },
       "reason_code": "MISSING_PINNED_UPSTREAM_LICENSE_EVIDENCE",
       "reproduce": "pnpm run measure:e1 --row=29 --stdout",
@@ -2644,6 +2665,7 @@
         "plugins/community/quit-sponsor/.source.json",
         "plugins/community/skillcrossroads/.source.json",
         "plugins/community/skills-janitor/.source.json",
+        "plugins/community/swift-ship/.source.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/design/brand-forge/.source.json",
         "plugins/design/uizze/.source.json",
@@ -2709,6 +2731,8 @@
         "plugins/community/skillcrossroads/package.json",
         "plugins/community/skills-janitor/.source.json",
         "plugins/community/skills-janitor/package.json",
+        "plugins/community/swift-ship/.source.json",
+        "plugins/community/swift-ship/package.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/crypto/aomi/package.json",
         "plugins/design/brand-forge/.source.json",
@@ -2763,9 +2787,9 @@
       "status": "partial",
       "values": {
         "non_private": [],
-        "private_packages": 39,
-        "repository_package_mirrors": 39,
-        "scoped_packages": 35,
+        "private_packages": 40,
+        "repository_package_mirrors": 40,
+        "scoped_packages": 36,
         "target_publishable": 0
       }
     },
@@ -2805,6 +2829,8 @@
         "plugins/community/skillcrossroads/package.json",
         "plugins/community/skills-janitor/.source.json",
         "plugins/community/skills-janitor/package.json",
+        "plugins/community/swift-ship/.source.json",
+        "plugins/community/swift-ship/package.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/crypto/aomi/package.json",
         "plugins/design/brand-forge/.source.json",
@@ -4022,7 +4048,7 @@
       "values": {
         "adoption_percent": 2.74,
         "curated_copies": 66,
-        "plugin_skill_rows": 2807,
+        "plugin_skill_rows": 2812,
         "source_eval_specs": 77,
         "tracked_eval_specs": 143
       }

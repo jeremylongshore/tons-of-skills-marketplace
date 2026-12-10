@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 429,
+    "totalSkills": 2721,
     "totalCommands": 82,
-    "pluginsWithSkills": 394,
+    "pluginsWithSkills": 395,
     "byCategory": {
       "productivity": 28,
       "security": 28,
@@ -24,7 +24,7 @@
       "skill-enhancers": 10,
       "database": 26,
       "business-tools": 4,
-      "community": 19,
+      "community": 20,
       "examples": 5,
       "saas-packs": 96,
       "analytics": 1,
@@ -11611,6 +11611,25 @@
       "author": {
         "name": "Hashgraph Online",
         "url": "https://github.com/hashgraph-online"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "swift-ship",
+      "name": "swift-ship",
+      "displayName": "swift ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "version": "1.1.0",
+      "category": "community",
+      "keywords": [],
+      "hasSkills": true,
+      "skillCount": 5,
+      "commandCount": 0,
+      "installCommand": "/plugin install swift-ship",
+      "sourcePath": "./plugins/community/swift-ship",
+      "isFeatured": false,
+      "author": {
+        "name": "chsistrying"
       },
       "type": "instruction-plugin"
     }

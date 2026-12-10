@@ -364,7 +364,12 @@ plugins/community/sprint/skills/agent-patterns,A,95
 plugins/community/sprint/skills/api-contract,A,97
 plugins/community/sprint/skills/spec-writing,A,100
 plugins/community/sprint/skills/sprint-workflow,A,96
-plugins/crypto/aomi/skills/transact,A,94
+plugins/community/swift-ship/skills/macos-app-icon,B,85
+plugins/community/swift-ship/skills/oss-readiness-audit,C,77
+plugins/community/swift-ship/skills/swift-ci-portability,A,91
+plugins/community/swift-ship/skills/swift-release-flow,C,79
+plugins/community/swift-ship/skills/swiftpm-app-bundle,A,91
+plugins/crypto/aomi/skills/transact,A,95
 plugins/crypto/arbitrage-opportunity-finder/skills/finding-arbitrage-opportunities,A,96
 plugins/crypto/blockchain-explorer-cli/skills/exploring-blockchain-data,A,100
 plugins/crypto/cross-chain-bridge-monitor/skills/monitoring-cross-chain-bridges,A,92
@@ -433,7 +438,7 @@ plugins/devops/deployment-pipeline-orchestrator/skills/orchestrating-deployment-
 plugins/devops/deployment-rollback-manager/skills/managing-deployment-rollbacks,A,97
 plugins/devops/disaster-recovery-planner/skills/planning-disaster-recovery,A,99
 plugins/devops/docker-compose-generator/skills/generating-docker-compose-files,A,99
-plugins/devops/engineer-design-diagram/skills/engineer-design-diagram,A,96
+plugins/devops/engineer-design-diagram/skills/engineer-design-diagram,A,97
 plugins/devops/environment-config-manager/skills/managing-environment-configurations,A,97
 plugins/devops/fairdb-operations-kit/skills/fairdb-backup-manager,A,99
 plugins/devops/gh-dash/skills/gh-dash,A,92
@@ -550,7 +555,7 @@ plugins/productivity/cli-power-skills/skills/web-research,C,70
 plugins/productivity/content-multiplier/skills/brand-voice,A,100
 plugins/productivity/content-multiplier/skills/channel-formats,A,100
 plugins/productivity/content-multiplier/skills/transcreation,A,100
-plugins/productivity/intent-labs-pack/skills/audit-tests,A,91
+plugins/productivity/intent-labs-pack/skills/audit-tests,A,90
 plugins/productivity/intent-labs-pack/skills/validate-skillmd,A,95
 plugins/productivity/j-rig/skills/j-rig,A,99
 plugins/productivity/navigating-github/skills/navigating-github,A,94
@@ -1032,7 +1037,7 @@ plugins/saas-packs/coreweave-pack/skills/coreweave-data-handling,A,100
 plugins/saas-packs/coreweave-pack/skills/coreweave-debug-bundle,A,96
 plugins/saas-packs/coreweave-pack/skills/coreweave-deploy-integration,A,95
 plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac,A,98
-plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics,A,98
+plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics,A,97
 plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-cost-leak-hunter,A,98
 plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-node-forensics,A,96
 plugins/saas-packs/coreweave-pack/skills/coreweave-hello-world,A,97
@@ -1627,7 +1632,7 @@ plugins/saas-packs/klaviyo-pack/skills/klaviyo-hello-world,A,97
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-incident-runbook,A,95
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-install-auth,A,95
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-local-dev-loop,A,97
-plugins/saas-packs/klaviyo-pack/skills/klaviyo-migration-deep-dive,A,97
+plugins/saas-packs/klaviyo-pack/skills/klaviyo-migration-deep-dive,A,98
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-multi-env-setup,A,98
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-observability,A,97
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-performance-tuning,A,96
@@ -1635,7 +1640,7 @@ plugins/saas-packs/klaviyo-pack/skills/klaviyo-prod-checklist,A,97
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-rate-limits,A,95
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-reference-architecture,A,99
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-sdk-patterns,A,94
-plugins/saas-packs/klaviyo-pack/skills/klaviyo-security-basics,A,94
+plugins/saas-packs/klaviyo-pack/skills/klaviyo-security-basics,A,95
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-upgrade-migration,A,93
 plugins/saas-packs/klaviyo-pack/skills/klaviyo-webhooks-events,A,95
 plugins/saas-packs/klingai-pack/skills/klingai-async-workflows,A,96
@@ -2788,8 +2793,8 @@ plugins/testing/integration-test-runner/skills/running-integration-tests,A,100
 plugins/testing/kobiton-automate/skills/create-test-run,C,74
 plugins/testing/kobiton-automate/skills/drive-automation-session,B,81
 plugins/testing/kobiton-automate/skills/monitor-test-run,C,70
-plugins/testing/kobiton-automate/skills/run-automation-suite,B,88
-plugins/testing/kobiton-automate/skills/run-interactive-session,A,90
+plugins/testing/kobiton-automate/skills/run-automation-suite,B,89
+plugins/testing/kobiton-automate/skills/run-interactive-session,A,91
 plugins/testing/load-balancer-tester/skills/testing-load-balancers,A,98
 plugins/testing/mobile-app-tester/skills/testing-mobile-apps,A,100
 plugins/testing/mutation-test-runner/skills/running-mutation-tests,A,100

@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
-    "artifact_count": 3307
+    "sha256": "926f02ef6b35d7df464af632abbac739dd6edaa98a31859261c2c146a887be48",
+    "artifact_count": 3312
   },
   "rule_order": [
     "G0",
@@ -24,7 +24,7 @@
     "CERTIFY-PENDING-EVIDENCE": 2933,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 1,
-    "QUARANTINE": 373
+    "QUARANTINE": 378
   },
   "artifacts": [
     {
@@ -6837,9 +6837,64 @@
       ]
     },
     {
+      "path": "plugins/community/swift-ship/skills/macos-app-icon/SKILL.md",
+      "grade": "B",
+      "score": 85,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/oss-readiness-audit/SKILL.md",
+      "grade": "C",
+      "score": 77,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swift-ci-portability/SKILL.md",
+      "grade": "A",
+      "score": 91,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swift-release-flow/SKILL.md",
+      "grade": "C",
+      "score": 79,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swiftpm-app-bundle/SKILL.md",
+      "grade": "A",
+      "score": 91,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
       "path": "plugins/crypto/aomi/skills/transact/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 95,
       "diagnostics": [
         "[frontmatter] 'compatibility' exceeds 500 characters (agentskills.io/specification limit): 640 chars"
       ],
@@ -7600,7 +7655,7 @@
     {
       "path": "plugins/devops/engineer-design-diagram/skills/engineer-design-diagram/SKILL.md",
       "grade": "A",
-      "score": 96,
+      "score": 97,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -9098,7 +9153,7 @@
     {
       "path": "plugins/productivity/intent-labs-pack/skills/audit-tests/SKILL.md",
       "grade": "A",
-      "score": 91,
+      "score": 90,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -14426,7 +14481,7 @@
     {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics/SKILL.md",
       "grade": "A",
-      "score": 98,
+      "score": 97,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -20971,7 +21026,7 @@
     {
       "path": "plugins/saas-packs/klaviyo-pack/skills/klaviyo-migration-deep-dive/SKILL.md",
       "grade": "A",
-      "score": 97,
+      "score": 98,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21059,7 +21114,7 @@
     {
       "path": "plugins/saas-packs/klaviyo-pack/skills/klaviyo-security-basics/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -33772,7 +33827,7 @@
     {
       "path": "plugins/testing/kobiton-automate/skills/run-automation-suite/SKILL.md",
       "grade": "B",
-      "score": 88,
+      "score": 89,
       "diagnostics": [
         "[relative-link] Link escapes skill directory: [Sample prompt patterns](../../docs/examples.md)"
       ],
@@ -33785,7 +33840,7 @@
     {
       "path": "plugins/testing/kobiton-automate/skills/run-interactive-session/SKILL.md",
       "grade": "A",
-      "score": 90,
+      "score": 91,
       "diagnostics": [
         "[frontmatter] 'compatibility' exceeds 500 characters (agentskills.io/specification limit): 659 chars",
         "[relative-link] Link escapes skill directory: [](../run-automation-suite/SKILL.md)"
