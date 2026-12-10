@@ -3056,7 +3056,6 @@
       ],
       "reproduce": "pnpm run measure:e1 --row=40 --stdout",
       "source": [
-        ".github/workflows/minimax-review.yml",
         ".github/workflows/pr-prescreen.yml",
         ".github/workflows/promote-curated.yml",
         ".github/workflows/validate-plugins.yml",
@@ -3068,23 +3067,6 @@
       "values": {
         "blocking_candidates": 1,
         "invocations": [
-          {
-            "blocking_candidate": false,
-            "job": "grade",
-            "kind": "unproven-reference",
-            "path": ".github/workflows/minimax-review.yml",
-            "reason_codes": [
-              "OUTSIDE_REQUIRED_WORKFLOW",
-              "UNPROVEN_UNFILTERED_PR_ADMISSION",
-              "NOT_REQUIRED_DEPENDENCY",
-              "UNPROVEN_CANONICAL_AGGREGATE",
-              "CONDITIONAL_OR_SUPPRESSED_JOB",
-              "UNPROVEN_ENFORCEMENT_CHECKOUT",
-              "UNPROVEN_FULL_CORPUS_COMMAND"
-            ],
-            "step": "Run the validator on changed skills",
-            "step_index": 2
-          },
           {
             "blocking_candidate": false,
             "job": "validate",
