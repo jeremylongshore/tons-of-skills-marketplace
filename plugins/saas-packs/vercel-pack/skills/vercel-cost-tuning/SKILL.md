@@ -47,7 +47,7 @@ Vercel uses **Fluid Compute** pricing (for new projects):
 | Bandwidth | 100 GB | 1 TB included | Custom |
 | Serverless Execution | 100 GB-hrs | 1000 GB-hrs included | Custom |
 | Edge Function invocations | 500K | 1M included | Custom |
-| Edge Middleware invocations | 1M | 1M included | Custom |
+| Routing Middleware invocations | 1M | 1M included | Custom |
 | Image Optimizations | 1000 | 5000 included | Custom |
 | Builds per day | 6000 | 6000 | Custom |
 | Concurrent builds | 1 | 1 (more available) | Custom |
@@ -68,7 +68,7 @@ curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
 # Top cost drivers on Vercel:
 # 1. Serverless function execution time (CPU + memory)
 # 2. Bandwidth (large responses, unoptimized images)
-# 3. Edge Middleware invocations (runs on EVERY request)
+# 3. Routing Middleware invocations (runs on EVERY request)
 # 4. Image optimizations (each unique transform costs)
 # 5. Build minutes (frequent deploys or slow builds)
 ```

@@ -104,7 +104,7 @@ export default async function handler(req, res) {
 }
 ```
 
-**Important for serverless:** Circuit breaker state lives in a single function instance. Different instances have independent circuits. For global circuit state, use a shared store such as Upstash Redis.
+**Important for serverless:** Circuit breaker state lives in a single function instance. Different instances have independent circuits. For global circuit state, use a shared Redis store from the Vercel Marketplace, such as Upstash Redis.
 
 ### Step 2: Retry with Exponential Backoff
 
@@ -316,9 +316,9 @@ echo "Deployment healthy"
 
 | Pattern | Protects Against | Vercel Implementation |
 |---------|-----------------|----------------------|
-| Circuit breaker | Dependency degradation | In-function state or Edge Config |
+| Circuit breaker | Dependency degradation | In-function state, or Marketplace Redis for shared state |
 | Retry + backoff | Transient failures | withRetry wrapper |
-| Stale cache | Primary source outage | Upstash Redis with TTL |
+| Stale cache | Primary source outage | Marketplace Redis (for example Upstash Redis) with TTL |
 | Idempotency | Duplicate mutations | Database record per request |
 | Health checks | Bad deployments | `/api/health` + rollback automation |
 | Instant rollback | Deployment regression | `vercel rollback` in CI |
@@ -350,8 +350,9 @@ Require a client-supplied idempotency key for the mutation, store the key and ou
 ## Resources
 
 - [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
+- [Redis on Vercel](https://vercel.com/docs/redis)
 - [Upstash Redis TypeScript SDK](https://upstash.com/docs/redis/sdks/ts/overview)
-- [Edge Config](https://vercel.com/docs/edge-config)
+- [Global Config](https://vercel.com/docs/global-config)
 - [Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html)
 
 ## Next Steps

@@ -211,7 +211,7 @@ curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
 - Team roles configured with least-privilege access
 - Access Groups scoping members to specific projects
 - SSO/SAML enforced for all team authentication
-- Application-level RBAC in Edge Middleware
+- Application-level RBAC in Routing Middleware
 - Audit logs exported for compliance
 
 ## Error Handling
