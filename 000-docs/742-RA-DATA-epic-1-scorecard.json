@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 434,
+        "distinct_names": 432,
         "duplicate_names": [],
-        "entries": 434
+        "entries": 432
       }
     },
     "3": {
@@ -3769,17 +3769,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
-        "header_total_skills": 2730,
-        "run_id": 162,
+        "dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "header_total_skills": 2736,
+        "run_id": 163,
         "skill_row_delta": 0,
-        "skill_rows": 2730,
+        "skill_rows": 2736,
         "target_skill_row_delta": 0
       }
     },
@@ -3790,32 +3790,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-162.json"
+        "freshie/reports/run-delta-163.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3307,
-        "export_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
-        "export_run_id": 162,
-        "grades_csv_rows": 3307,
-        "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
+        "compliance_rows": 3312,
+        "export_dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "export_run_id": 163,
+        "grades_csv_rows": 3312,
+        "grades_csv_sha256": "926f02ef6b35d7df464af632abbac739dd6edaa98a31859261c2c146a887be48",
         "histogram_grades": {
-          "A": 2867,
-          "B": 160,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3307,
+        "histogram_total": 3312,
         "immutable_grade_counts": {
-          "A": 2867,
-          "B": 160,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
-        "inventory_run_id": 162,
+        "inventory_dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "inventory_run_id": 163,
         "target_lag_runs": 0
       }
     },
@@ -3825,7 +3825,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3839,7 +3839,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 162,
+        "current_run_id": 163,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3863,7 +3863,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
