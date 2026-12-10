@@ -46,6 +46,7 @@ node scripts/run-verification-pipeline.mjs --check   # What CI's `verify` job ru
 # Validator (schema 4.1.0 — see 000-docs/SCHEMA_CHANGELOG.md)
 python3 scripts/validate-skills-schema.py --verbose
 python3 scripts/validate-skills-schema.py --marketplace --verbose
+python3 scripts/validate-skills-schema.py --marketplace --jobs 0   # same output, about 3x faster on a whole-corpus run
 python3 scripts/validate-skills-schema.py --marketplace --populate-db freshie/inventory.sqlite
 python3 scripts/validate-skills-schema.py --agents-only --verbose   # agents only (kernel-strict gate)
 
