@@ -28,6 +28,13 @@ on:
   workflow_run:
     workflows: ['Validate Plugins']
     types: [completed]
+    # Only completions on main start this workflow. Without the filter every
+    # pull-request run of Validate Plugins started a run here too. Those runs
+    # could never publish (the guard job refuses them), but each one entered
+    # the concurrency group below and cancelled the run already queued behind
+    # an approval, before any of its jobs started. The guard job still checks
+    # the event, branch and conclusion: a fork branch can be named main.
+    branches: [main]
 
 permissions:
   actions: read
