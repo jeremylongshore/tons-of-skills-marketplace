@@ -113,9 +113,12 @@ builds every MCP workspace and its workspace dependencies; the independent
 marketplace job still builds the site and checks CSP and Cowork artifacts.
 Full, missing, and unknown lane values retain the whole-workspace build.
 The MCP job retains its full dependency installation, tests, coverage,
-typechecking, and linting. The lightweight Python job installs the test tools
-and the Lumera, penetration-tester, and trading-strategy requirements used by
-the complete fixture suite. It still installs root requirements when present.
-Full, missing, and unknown lanes retain recursive plugin provisioning. Python
-test selection, coverage, and the pinned-Dolt publication fixture are unchanged.
+typechecking, and linting. The Python job installs the test tools and, strictly,
+the five requirements files its tests depend on (Lumera, penetration-tester,
+trading-strategy, crypto-news and authentication-validator) in every lane. It
+still installs root requirements when present. Full, missing, and unknown lanes
+also install the BigQuery client that one test exercises. No lane installs the
+runtime requirements of plugins that ship no tests; recursive provisioning with
+ignored failures was removed on 2026-12-10. Python test selection, coverage, and
+the pinned-Dolt publication fixture are unchanged.
 Hosted savings from these changes require a new paired measurement.

@@ -3381,12 +3381,12 @@
         "coverage": {
           "conditional_envelopes": 45,
           "containers": 245,
-          "containers_with_sites": 15,
+          "containers_with_sites": 14,
           "counts_overlap": true,
           "jobs": 28,
           "opaque_actions": 75,
           "run_containers": 170,
-          "unreviewed_run_containers": 155,
+          "unreviewed_run_containers": 156,
           "workflows": 3
         },
         "repository_unbounded_total": null,
@@ -3395,7 +3395,7 @@
           "authorized_control_flow": 9,
           "informational": 1,
           "unbounded_correctness": 0,
-          "unresolved": 10
+          "unresolved": 9
         },
         "sites": [
           {
@@ -3539,7 +3539,7 @@
           {
             "authority": [
               {
-                "line": 1184,
+                "line": 1186,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3595,19 +3595,6 @@
             "rationale": "Only grep's no-match status 1 is normalized across discovery and both exclusion filters; operational errors fail the existing capture under pipefail. Matching eval findings remain warning-only; role and bounds remain unresolved.",
             "run_line": 41,
             "step": 59,
-            "workflow": ".github/workflows/validate-plugins.yml"
-          },
-          {
-            "authority": [],
-            "classification": "unresolved",
-            "id": "python-dependency-install",
-            "job": "test",
-            "observed_deadline": null,
-            "owner": null,
-            "promotion": null,
-            "rationale": "Full-lane optional runtime installation remains best-effort without case-specific failure authority; the three-file fixture dependency closure is installed strictly afterward in both lanes.",
-            "run_line": 14,
-            "step": 15,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
