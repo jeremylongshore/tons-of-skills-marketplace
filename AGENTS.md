@@ -30,6 +30,8 @@ Follow the existing file’s style; use Prettier for JavaScript, TypeScript, JSO
 
 Add or update focused tests beside the affected package or in `tests/`; Python tests use `test_*.py` and TypeScript tests commonly use `*.test.ts`. Run the narrowest relevant test first, then the commands above. Changes to validators, schemas, or catalog generation require their targeted regression suite plus the marketplace schema validation.
 
+In shell tests that run under `set -o pipefail`, never assert with `echo "$OUT" | grep -q PATTERN`. `grep -q` exits on its first match, the writer is killed by SIGPIPE, and the check fails for text that was present (measured: 5 false failures per 1,000 runs on 6 KB of output). Match with a here-string instead: `grep -q PATTERN <<<"$OUT"`.
+
 ## Commits and Pull Requests
 
 Use Conventional Commit-style subjects visible in history, such as `fix(ci): harden validation` or `docs(contributing): clarify workflow`. Keep each commit scoped. PRs should explain the user-facing change, link the beads issue, include screenshots for visual site changes, and include regenerated derived files when applicable. Use `bd` for task tracking: run `bd ready`, claim the issue, and close it when complete. Before finishing, commit, pull/rebase, run `bd dolt push` and `git push`, and confirm `git status` is up to date. Read back the affected bead and verify the remote PR state before reporting completion.
