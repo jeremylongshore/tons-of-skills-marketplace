@@ -62,3 +62,15 @@ in SKILL.md and `references/`; they must not require loading the build diary.
 Keep research, provenance, static results and any authorized behavioral evidence
 in the forge record. Do not manufacture a verified result when a provider run
 was absent, skipped or incomplete.
+
+## Requirements and architecture templates
+
+The marketplace's `templates/skill-docs/PRD.md` and `ADR.md`, governed by
+`000-docs/700-DR-GUID-skill-submission-standard.md`, own submission document
+structure. Installed [PRD](prd-template.md) and [architecture](ard-template.md)
+resources are generated copies for offline scaffolding. Edit the canonical
+source in a marketplace checkout and run `node scripts/sync-skill-doc-templates.mjs`;
+`--check` detects stale copies without writing. The historical `ard-template.md`
+resource name is preserved for existing consumers; it does not create a second
+architecture template authority. Target-specific requirements and existing
+architecture filenames remain authoritative for their project.

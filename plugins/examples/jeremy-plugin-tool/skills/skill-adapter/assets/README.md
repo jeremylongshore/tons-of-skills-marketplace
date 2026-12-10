@@ -1,6 +1,6 @@
 # Assets
 
-Bundled resources for skills-powerkit skill
+Bundled resources for the jeremy-plugin-tool plugin
 
 - [ ] plugin_template/: Template files for creating new plugins.
 - [ ] validation_rules.json: JSON file containing validation rules for plugins.

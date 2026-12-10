@@ -1,6 +1,6 @@
 # Examples
 
-**User says:** "Validate the skills-powerkit plugin"
+**User says:** "Validate the jeremy-plugin-tool plugin"
 
 **I automatically:**
 

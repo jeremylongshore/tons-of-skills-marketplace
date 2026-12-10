@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "5d390347dc8b48a33d15ce9df2927dfa081ccf1f7002e40b985c46e2ea470dcc",
+    "catalog_sha256": "3a8ab50d279ee151d13fb0d7f6d4915f66f2de557f7ddc46b23231ee3a4c4d0f",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "dcc9cbc37e6e117809bb4250c177c9b751d51f8cf44cd5172bf8930fb969affa",
-    "tracked_inventory_sha256": "9c7cd6c11053ece4a7d4670950316f17ce0ebc7946a95dda7db53195bf25a543"
+    "curated_manifest_sha256": "24a5651cc7e7a5ee8629f21bb2e8483cb2d3b13fb4ac3bf9a38bb72d9e1a1592",
+    "tracked_inventory_sha256": "1a8a0fb906bfae5840a0651b50bf2d6fd9d777b5fda42f0ec943f1e712179618"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -1098,8 +1098,8 @@
       "candidate_basis_points": 9000,
       "verification_grade": "A",
       "verification_score": 91,
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "6f9d8543c1aa7ba9b070a44651d554b78ffc37d6317285faf45f8eb780ea50ac",
+      "candidate_set_sha256": "21961aaae0bd603d17bd11d0a6d09c5b91066d9af84163f7435f712f7bcadcdc",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -29050,8 +29050,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "6f9d8543c1aa7ba9b070a44651d554b78ffc37d6317285faf45f8eb780ea50ac",
+      "candidate_set_sha256": "21961aaae0bd603d17bd11d0a6d09c5b91066d9af84163f7435f712f7bcadcdc",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 27,

@@ -28,6 +28,8 @@ run('catalog:sync', 'node', ['scripts/sync-catalog.mjs']);
 run('search:generate', 'node', ['scripts/generate-unified-search.mjs']);
 run('cowork:zips', 'node', [resolve(repoRoot, 'scripts/build-cowork-zips.mjs')]);
 run('cowork:validate', 'node', [resolve(repoRoot, 'scripts/validate-cowork-manifest.mjs')]);
+run('cowork:sboms', 'node', [resolve(repoRoot, 'scripts/validate-cowork-sboms.mjs')]);
+run('cowork:receipt', 'node', [resolve(repoRoot, 'scripts/build-cowork-receipt.mjs')]);
 
 // Project the large generated data files into public/data/ so Astro serves them
 // as static assets at runtime. src/data/ stays canonical; public/data/ is an

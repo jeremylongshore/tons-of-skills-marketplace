@@ -5251,7 +5251,7 @@
       "isNew": false,
       "badges": [],
       "skillCount": 1,
-      "verificationScore": 96,
+      "verificationScore": 97,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "engineer design diagram generate production-grade engineering design diagrams (architecture, sequence, delta, drift) as self-contained dark-themed html files with accessible inline svg. grounds every diagram in real repo topology via dci — package manifests, docker-compose, k8s, terraform, import graph. four modes: generate, diff, trace, watch. semantic oklch palette; mermaid fallback for large graphs. devops architecture diagram visualization svg html pr-review drift-detection sequence-diagram engineering-design documentation onboarding"
@@ -13818,7 +13818,7 @@
       "isNew": false,
       "badges": [],
       "skillCount": 1,
-      "verificationScore": 94,
+      "verificationScore": 95,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "aomi aomi for ai agents — drive the aomi cli from natural-language prompts to chat, simulate, and sign on-chain transactions with account-abstraction-first execution across defi, perps, cex, and social apps on evm mainnets and l2s. crypto crypto defi web3 evm ethereum wallet account-abstraction trading agent mcp"
@@ -14624,7 +14624,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -20516,7 +20516,7 @@
         "Skill"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"
@@ -65360,15 +65360,13 @@
       "id": "sentry-data-handling",
       "slug": "sentry-data-handling",
       "name": "sentry-data-handling",
-      "description": "Configure GDPR-compliant data handling, PII scrubbing, and data retention policies in Sentry. Use when implementing beforeSend filters, server-side data scrubbing rules, IP anonymization, data subject deletion requests, or SOC 2 audit controls. Trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\".",
+      "description": "Review Sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. Use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. Trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
         "Edit",
-        "Grep",
-        "Bash(curl:*)",
-        "Bash(node:*)"
+        "Grep"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65376,7 +65374,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-data-handling configure gdpr-compliant data handling, pii scrubbing, and data retention policies in sentry. use when implementing beforesend filters, server-side data scrubbing rules, ip anonymization, data subject deletion requests, or soc 2 audit controls. trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\". saas-packs read write edit grep bash(curl:*) bash(node:*) "
+      "searchText": "sentry-data-handling review sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\". saas-packs read write edit grep "
     },
     {
       "type": "skill",
@@ -71834,7 +71832,7 @@
         "AskUserQuestion"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"

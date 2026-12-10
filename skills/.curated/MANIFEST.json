@@ -14,12 +14,12 @@
       "D": 154,
       "F": 4
     },
-    "grades_csv_sha256": "7b7d1dfafc59d4e09859dee98f33bd46c611c6b44e3ac5e6d5a2ba46082b3072"
+    "grades_csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2"
   },
   "selection": {
     "resolver": "graded∩first-party",
     "count": 2426,
-    "sha256": "fc8800e22ff1b16040f35005e40275eaeb1864694a14b53c886aa9ac3c49d8c8"
+    "sha256": "86c380f7df28027e7403e645fcb82ee74ece4174e197883536370a9379b342c8"
   },
   "count": 2426,
   "skills": [
@@ -30026,6 +30026,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/breadcrumbs-issues.md",
         "references/diagnostic-script.md",
         "references/errors.md",
@@ -30048,6 +30049,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/event-driven-architecture.md",
         "references/examples.md",
@@ -30071,6 +30073,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/circleci.md",
         "references/errors.md",
         "references/examples.md",
@@ -30089,6 +30092,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/common-issues-and-solutions.md",
         "references/errors.md",
         "references/examples.md"
@@ -30105,6 +30109,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/cost-effective-architecture.md",
         "references/errors.md",
         "references/examples.md",
@@ -30119,7 +30124,7 @@
       "category": "saas-packs",
       "plugin": "sentry-pack",
       "recorded_grade": "A",
-      "recorded_score": "95",
+      "recorded_score": "92",
       "fresh_grade": "A",
       "run_id": 162,
       "files": [
@@ -30143,6 +30148,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/debug-information-checklist.md",
         "references/debug-script.md",
         "references/errors.md",
@@ -30161,6 +30167,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/deployment-tracking.md",
         "references/errors.md",
         "references/examples.md"
@@ -30177,6 +30184,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/api-token-management.md",
         "references/best-practices.md",
         "references/errors.md",
@@ -30195,6 +30203,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/advanced-techniques.md",
         "references/errors.md",
         "references/examples.md",
@@ -30212,6 +30221,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/implementation.md"
@@ -30228,6 +30238,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/common-issue-patterns.md",
         "references/errors.md",
         "references/examples.md",
@@ -30246,6 +30257,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/implementation.md"
@@ -30262,6 +30274,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/configuration-pitfalls.md",
         "references/error-capture-pitfalls.md",
         "references/errors.md",
@@ -30282,6 +30295,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/buffering-and-batching.md",
         "references/errors.md",
         "references/examples.md",
@@ -30301,6 +30315,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/implementation.md"
@@ -30317,6 +30332,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/migration-from-bugsnag.md",
@@ -30334,6 +30350,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/environment-configuration.md",
         "references/errors.md",
         "references/examples.md",
@@ -30351,6 +30368,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/apm-tool-integration.md",
         "references/errors.md",
         "references/examples.md",
@@ -30369,6 +30387,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/best-practices.md",
         "references/errors.md",
         "references/examples.md",
@@ -30386,6 +30405,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/reduce-sdk-overhead.md",
@@ -30404,6 +30424,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/alert-policies.md",
         "references/audit-and-compliance.md",
         "references/compliance-enforcement.md",
@@ -30424,6 +30445,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/pre-deployment-checklist.md",
@@ -30442,6 +30464,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/strategies-to-reduce-event-volume.md"
@@ -30458,6 +30481,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/alerting-architecture.md",
         "references/configuration-patterns.md",
         "references/distributed-tracing-architecture.md",
@@ -30477,6 +30501,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/best-practices.md",
         "references/errors.md",
         "references/examples.md",
@@ -30494,6 +30519,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/circuit-breaker-pattern.md",
         "references/dual-write-pattern.md",
         "references/errors.md",
@@ -30515,6 +30541,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/implementation.md"
@@ -30531,6 +30558,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/data-scrubbing.md",
         "references/errors.md",
         "references/examples.md",
@@ -30548,6 +30576,7 @@
       "run_id": 162,
       "files": [
         "SKILL.md",
+        "eval-spec.yaml",
         "references/errors.md",
         "references/examples.md",
         "references/major-version-migrations.md",

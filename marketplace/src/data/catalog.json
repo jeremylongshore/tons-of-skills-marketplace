@@ -11325,7 +11325,7 @@
       "name": "intent-labs-pack",
       "displayName": "intent labs pack",
       "description": "Labs skills for Intent Eval Platform dogfood: audit-tests (7-layer test auditor) and validate-skillmd (four-tier SKILL.md grader). Public checkout path for the nightly signed roster.",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "category": "productivity",
       "keywords": [
         "audit-tests",

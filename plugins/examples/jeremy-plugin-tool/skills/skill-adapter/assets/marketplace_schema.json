@@ -7,13 +7,13 @@
     "id": {
       "type": "string",
       "description": "Unique identifier for the plugin (e.g., UUID).",
-      "example": "skills-powerkit-12345",
+      "example": "example-plugin-12345",
       "_comment": "Consider using a UUID generator for this."
     },
     "name": {
       "type": "string",
       "description": "Human-readable name of the plugin.",
-      "example": "Skills Powerkit"
+      "example": "Example Plugin"
     },
     "version": {
       "type": "string",
@@ -40,7 +40,7 @@
       "type": "string",
       "format": "url",
       "description": "URL to the plugin's source code repository.",
-      "example": "https://github.com/awesomeplugindevs/skills-powerkit"
+      "example": "https://github.com/awesomeplugindevs/example-plugin"
     },
     "license": {
       "type": "string",
@@ -78,19 +78,19 @@
       "type": "string",
       "format": "url",
       "description": "URL to the plugin's icon.",
-      "example": "https://example.com/icons/skills-powerkit.png"
+      "example": "https://example.com/icons/example-plugin.png"
     },
     "readme_url": {
       "type": "string",
       "format": "url",
       "description": "URL to the plugin's README file.",
-      "example": "https://raw.githubusercontent.com/awesomeplugindevs/skills-powerkit/main/README.md"
+      "example": "https://raw.githubusercontent.com/awesomeplugindevs/example-plugin/main/README.md"
     },
     "plugin_url": {
       "type": "string",
       "format": "url",
       "description": "URL to the main plugin manifest or entry point.",
-      "example": "https://raw.githubusercontent.com/awesomeplugindevs/skills-powerkit/main/plugin.yaml"
+      "example": "https://raw.githubusercontent.com/awesomeplugindevs/example-plugin/main/plugin.yaml"
     },
     "dependencies": {
       "type": "array",

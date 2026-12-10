@@ -21,7 +21,7 @@ required**. The plugin ships a single skill, `cad-dxf-agent`, that drives the
 The skill drives the `cad-analyze` CLI from the `cad-dxf-agent` Python package:
 
 ```bash
-pip install "git+https://github.com/jeremylongshore/cad-ai-agent.git"
+pip install "git+https://github.com/jeremylongshore/cad-ai-agent.git@f2b9cf3db195d68a572a86f34888f27d175513e7"
 cad-analyze --version
 ```
 

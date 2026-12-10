@@ -111,6 +111,18 @@ Write designs to `references/compound-commands.md`. Each entry includes:
 - Output format (table / JSON / annotated narrative)
 - Caching strategy (if local SQLite is needed for performance, plan it here)
 
+### Requirements and architecture before generation
+
+After research and compound-command design, scaffold each planned operator skill's
+PRD and architecture record from the installed [PRD](prd-template.md) and
+[architecture](ard-template.md) templates. Use the operator extension and the
+[creation workflow](creation-workflow.md) for pain/story/requirement → eval
+traceability, verified surfaces, scoped tools, disclosure levels and evaluation
+hooks. Preserve missing evidence and proposed status; a convincing NOI or catalog
+of endpoints does not establish acceptance. Runtime instructions should not load
+these build-time documents on every invocation. Keep an existing ARD filename
+when revising a pack rather than introducing a competing ADR record.
+
 ### Forge Gate 6: Skill + Agent Generation
 
 Generate the plugin per the output anatomy above:

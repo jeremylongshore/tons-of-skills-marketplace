@@ -166,596 +166,76 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed (2026-08-17 — published count cohort labels)
+### Security
 
-- **Live marketplace skill totals now identify the population they count.** The homepage, explore,
-  comparison, sponsor, and skills-directory pages label their unchanged totals as
-  `marketplace-visible` and expose the canonical corpus-resolver command beside the value. A
-  machine-readable registry and fixture-driven, fail-closed CI gate discover count expressions by
-  meaning rather than one variable name across public Astro pages and components, rejecting any
-  unregistered rendered expression—including unfamiliar or multiline identifiers split from the
-  `skills` noun by adjacent markup—or pre/post-noun literal count, collection length, catalog count,
-  unsafe or unreadable path,
-  comment-only labels, and missing provenance without adding another required status context. The
-  first inventory finds 51 public Astro source files. Forty-six non-global or point-in-time files
-  plus the generated social image remain path-level deferrals; three local/query expressions on
-  otherwise enforced pages are separately owned, expression-level deferrals. The gate binds every
-  detected expression to its exact normalized registration—including any formatter call. Simple
-  brace/interpolation wrappers normalize; compound outer expressions do not inherit an inner
-  registration. Adding a second count or extending a registered expression therefore cannot bypass
-  cohort governance. Frontmatter, script/style bodies, comments, and markup
-  attributes are masked for the rendered count/label contract; provenance must be a standalone
-  top-level component tag parsed outside quoted attributes and Astro expression strings, while
-  self-closing head scripts remain correctly parsed. Quote- and brace-aware raw-text parsing prevents
-  a quoted `/>` attribute from exposing paired script content as visible evidence and refuses
-  malformed raw-text elements. Fixtures distinguish `/skills/` paths, prose durations, and adjacent
-  time units, stars, notebook/agent populations, narrative heading shapes, collection renderers, and
-  unrelated attributes from actual published skill totals without relying on count-like identifier
-  names. Plain, canonical, and hyphenated count-label headings remain associated with adjacent
-  counts. Nested object syntax remains part of its enclosing registered expression rather than
-  being misclassified as a second rendered count.
+- Mirrored plugin manifests no longer run anything on install. The 34 repository-generated `package.json` files that sit beside a `.source.json` marker carried a `postinstall` notice; four of them are workspace packages, so a plain `pnpm install` executed it. Mirror manifests are now written with no scripts, the generator stops on any `preinstall`, `install`, `postinstall` or `prepare` it finds in a mirror manifest it does not own, and CI blocks one from landing. First-party packages keep their install notice.
 
-### Fixed (2026-08-17 — canonical catalog name uniqueness)
+## [4.34.0] - 2026-12-08
 
-- **The editable plugin catalog now contains 467 rows with 467 unique names.** Three redundant
-  `claudebase` rows and one duplicate `geepers-agents` row were collapsed without renaming either
-  plugin; the retained Geepers record preserves its richer component metadata and upstream links.
-  The existing catalog invariant validator now fails closed on exact or normalization-equivalent
-  duplicates, empty names, and non-string names, while `marketplace.json` and the README catalog
-  navigation are regenerated from the corrected source.
+This release covers the work since v4.33.0 (2026-05-25). It adds new plugins and a verified CLI install path, modernizes dozens of SaaS operator packs, retires a number of packs and mirrors that did not meet the marketplace bar, tightens the site's content security policy, and patches a run of dependency advisories. Retired packs stay published on npm; only the marketplace listings and install entries are gone.
 
-### Fixed (2026-08-17 — README star-history chart)
-
-- **The README star-history chart now uses the working `star-history.dera.page` mirror.** The
-  image and its destination no longer depend on the broken tokenless upstream endpoint.
-
-### Fixed (2026-08-17 — blog Markdown validation)
-
-- **The newly published failure-diagnostics article now preserves blank-line boundaries around its
-  numbered list.** This restores the repository-wide blocking Markdownlint gate without changing
-  article wording or weakening MD032.
-
-### Fixed (2026-08-17 — Actionlint bootstrap availability)
-
-- **Actionlint now downloads its pinned release archive directly and verifies the upstream
-  SHA-256 before extraction.** This removes the executable installer-script dependency on
-  `raw.githubusercontent.com`, which returned HTTP 429 before lint execution in three consecutive
-  PR runs, while preserving the blocking v1.7.4 lint command and fail-closed behavior.
-
-### Added (2026-08-17 — deterministic generated skill projections)
-
-- **The marketplace L0 skill index now has a fail-closed regenerate-and-diff gate.** A dedicated,
-  unconditional `Validate Plugins` job renders `skills-index.json` in memory and byte-compares it
-  with the Git index without touching the working tree, receiving no credentials and performing no
-  network calls. Fixtures refuse mutated, untracked, symlinked, duplicate, and path-escaping
-  candidates. Skill names now use a fixture-pinned ordinal sort instead of host-locale ordering, and
-  any unreadable source aborts generation rather than emitting a partial artifact. The
-  generated-artifact registry now separates four deterministic local
-  projections from three external-stat snapshots and editorial marketplace data; this first E1.8
-  slice gates one of four and leaves the full skill catalog, plugin catalog, and unified search
-  projection explicitly pending rather than treating unlike populations as interchangeable.
-
-- **The full marketplace skill catalog now has the same fail-closed content gate.** The reviewed
-  baseline moves from 3,008 to 3,068 marketplace-visible skills: 96 source paths entered, 36 left,
-  and 2,943 of 2,972 shared records changed as current skill and parent-plugin metadata replaced the
-  stale 2026-06-02 projection. CI renders both skill projections in memory, compares both with
-  stage-0 Git-index bytes, and refuses if either drifts; a matching L0 index cannot hide a stale L1
-  catalog. Of the added and removed paths, 73 and 7 respectively are provenance-marked mirrors;
-  only the generated projection changed, with zero mirrored `SKILL.md` edits. E1.8 deterministic
-  content-drift coverage is now two of four. Plugin catalog and unified search remain separate
-  follow-up slices.
-
-- **The website plugin catalog is now a deterministic projection instead of its own historical
-  input.** Its renderer no longer preserves stale rows or flags from `catalog.json`, emits runtime
-  timestamps, or silently ignores malformed skill data. It derives 467 plugins in canonical
-  catalog order and 3,068 distinct skill paths from the extended catalog plus the full skill
-  projection; aliases that share one source receive the same source-derived count without
-  double-counting the global total. The projection preserves the legacy default author for the two
-  canonical rows without one and applies the governed retired-domain normalization to every output
-  field. Fixture tests reject duplicate identities and paths, contradictory ancestry, traversal,
-  malformed inputs, and staged drift. The unconditional
-  generated-content job now byte-checks three of four deterministic marketplace projections with
-  no new required context; unified search remains the final E1.8 slice.
-
-- **Unified marketplace search now completes the deterministic projection gate.** The renderer
-  removes its wall-clock timestamp and never reads the tracked output, then derives the current
-  plugin, skill, documentation, agent, and hook search surface from governed repository inputs.
-  It preserves the public item order and consumer fields, parses the repository's scalar, block,
-  and inline-list documentation frontmatter forms, rejects malformed identities and symlinked or
-  unreadable surfaces, writes atomically, and compares exact stage-0 Git-index bytes in `--check`
-  mode without repairing drift. The shared unconditional `Validate Plugins` job now gates all four
-  deterministic marketplace projections without adding a required status context or path filter.
-
-### Fixed (2026-08-17 — release-note coverage evidence)
-
-- **Release-note coverage now fails closed when Git tag evidence is absent or incomplete.** The
-  newly pinned changelog-coverage check runs with fetched tags inside `Validate Plugins`, rejects tag
-  enumeration failures, tagless or floor-incomplete clones, missing or duplicate release notes,
-  non-regular note paths, and malformed version metadata, and carries deterministic red fixtures.
-  Every release from v4.14.0 onward must have exactly one public changelog entry; older tags remain
-  explicitly grandfathered.
-
-### Fixed (2026-08-17 — JRig/Freshie authority boundary)
-
-- **First-party operator guidance can no longer send JRig's runtime tables into the Freshie
-  inventory.** The public validation skill and Plane evidence note now use
-  `scripts/run-jrig-eval.sh`, which evaluates against a `/dev/shm` scratch database and delegates
-  the governed `forge_proofs` write to the repository recorder. A provenance-aware, fail-closed
-  check rejects direct `j-rig eval --db ...freshie/inventory.sqlite` commands and equivalent prose
-  directives across active first-party operator surfaces, including `npx` invocations, folded
-  and flow-style YAML commands, shell-escaped executable and flag spellings, statically resolvable
-  executable/verb/flag/value indirection, ad hoc shell-function aliases, command substitution,
-  parameter assignment, brace expansion, parsed YAML tags/keys/anchors, and active filesystem-glob
-  path spellings. Command state follows shell ordering while assignments isolated by subshells,
-  pipelines, background jobs, or skipped `&&`/`||` branches cannot overwrite parent state; quoted
-  or escaped literal glob characters remain literal, and mirrors remain upstream-owned.
-  The check runs inside the existing
-  documentation-governance job and adds no required status context.
-
-### Changed (2026-08-16 — build-derived marketplace data ownership)
-
-- **Two build-only marketplace JSON projections no longer have a second committed claimant.**
-  `readme-sections.json` is regenerated before both Astro build and local development, while the
-  now-unconsumed `jrig-data.json` is generated only from local `forge_proofs` evidence and writes a
-  deterministic empty map when that untracked database is absent. The shared generated-artifact
-  registry and fail-closed tracking gate reject either file if it is committed again. Four audited
-  build-derived files remain tracked because supported non-build consumers or prior-state semantics
-  still read their committed bytes; Epic 1.8 owns their regenerate-and-diff controls. The unconsumed
-  JRig projection is temporary: blueprint bead E9.2 still owns deleting it and its build step.
-
-### Changed (2026-08-16 — retired public-domain containment)
-
-- **First-party and generated surfaces now use only the live Tons of Skills domain.** A
-  case-insensitive, fail-closed policy classifies every tracked occurrence before allowing it:
-  editable sources and registered generated projections must be clean, while frozen standards,
-  provenance-owned mirrors, and registered point-in-time exports remain byte-identical. The exact
-  base contained 356 occurrences across 125 files: 292 actionable and 64 retained by policy.
-  The existing documentation-governance job now runs the fixture-backed lint so mixed case,
-  symlinks, malformed provenance, path traversal, and unregistered frozen paths cannot bypass it.
-  Retained frozen and Freshie evidence is path-and-byte pinned, and the generated postprocessor
-  skips every `.source.json` ancestry boundary. Historical claims use neutral redaction instead of
-  rewriting past evidence; command and URL examples use the reserved non-resolving
-  `retired-domain.invalid` host so they remain syntactically clear without reviving the dead
-  property. Unsupported email identities are removed or mapped to the existing
-  Intent Solutions contact, CLI catalog repair uses the verified canonical GitHub artifact, and
-  the MCP preset catalog no longer advertises an unserved remote schema URL.
-  [Exact-path supply-chain waivers](scripts/scan-allowlist.txt) record review of seven pre-existing
-  dual-use capabilities whose files have only domain or contact changes in this slice; the
-  underlying capabilities and scanner remain unchanged. The catalog schema permits an author
-  email and author URL to be omitted, so the unsupported Mattyp address and marketplace attribution
-  URL are removed while contributor credit is retained; the first-party Excel listing uses the
-  matching Intent Solutions identity and contact.
-  Retained-evidence, provenance, and generated-projection I/O is descriptor-bound with
-  no-follow semantics where available, closing metadata-check/file-use races without weakening
-  refusal behavior. Provenance absence is accepted only when the initial descriptor open reports
-  no path; disappearance after a successful open is refused as a concurrent mutation.
-  Cross-platform CLI validation now installs only the CLI package and its
-  dependencies, avoiding unrelated native-workspace build failures while preserving every CLI
-  runtime, package-manager, and operating-system assertion. Windows jobs use the maintained
-  Node-20-compatible `node-gyp` release that recognizes the hosted runner's Visual Studio 2026
-  toolchain when a transitive native dependency has no prebuilt binary. The production redirect
-  assertion for the retired external domain is removed intentionally: the dead property is no
-  longer an owned compatibility surface, while `tonsofskills.com` remains the governed live site.
-
-### Fixed (2026-08-16 — curated asset content-type integrity)
-
-- **Curated promotion now validates file content instead of relying on a NUL-byte prefix.**
-  Recognized image, archive, document, font, and executable signatures are omitted from the
-  text-only `skills/.curated/` projection, while misleading extensions, unreadable paths,
-  symlinks, NUL-bearing data, non-UTF-8 payloads, and failed `git ls-files` enumeration fail
-  closed in both build and drift-check modes instead of silently producing an empty mirror. The
-  paired corpus correction replaces seven first-party text placeholders that masqueraded as
-  `.png`, `.pdf`, or `.zip` files with truthful Markdown briefs or removes them, then rebuilds
-  all 1,915 curated skills. The pre-change scorecard found 11 extension/byte mismatches: seven
-  source artifacts and four generated curated copies; the corrected tree reports zero.
-
-### Added (2026-08-16 — required supersession records)
-
-- **Document supersession now has one reviewable record shape.** A filed template binds the frozen
-  class marker, `SUPERSEDED–FROZEN` banner, per-section disposition, and `STANDARDS.md` canonical
-  pointer into one pull request. A fixture-driven checker rejects missing components, placeholders,
-  and fenced or commented decoys inside the existing documentation-governance gate. The same gate
-  discovers every tracked completed record or malformed attempt; the five-document 6767 to 727
-  reconciliation is the worked example. The corpus gate fails closed if no completed record remains,
-  so removing that example requires filing a replacement record in the same change.
-
-### Changed (2026-08-16 — single README metrics writer)
-
-- **README counts now have one enforced writer.** The orphaned
-  `scripts/update-metrics.mjs` command was removed, leaving
-  `scripts/generate-readme-toc.mjs` as the only governed writer for catalog,
-  skill, and agent counts. The Epic 1 measurement gate searches the full tracked
-  executable tree, excluding explicit test and provenance-owned mirror surfaces,
-  and fails closed if another production writer appears. A package-level planted
-  writer proves the duplicate path cannot return silently.
-
-### Changed (2026-08-16 — canonical skill cohorts)
-
-- **Four binding skill-count surfaces now use one corpus resolver.** README
-  metrics, marketplace discovery, canonical validation, and curated promotion
-  consume sorted tracked paths from the named `marketplace-visible`, `graded`,
-  `first-party`, `curated-mirror`, and `curriculum` cohorts. Fixture-tree tests
-  pin provenance, hidden-path, traversal, and malformed-record behavior without
-  freezing live corpus totals. The README badge now reports the 3,068
-  marketplace-visible skills the site can render; the broader graded and
-  first-party cohorts remain available under their own names. Status-quo
-  compatibility is explicit: an orphan plugin with neither provenance nor a
-  manifest remains first-party rather than being silently reclassified.
-  Scorecard consumers must migrate row 1 from `plugin_skill_files` to the
-  explicit `raw_tracked_plugin_skill_files` key; row 24 owns governed cohort
-  counts. Both direct Git scans and caller-supplied tracked inventories reject
-  `SKILL.md` symlinks before cohort membership is computed.
-
-### Added (2026-08-16 — Epic 1 measurement harness)
-
-- **All 62 modernization scorecard rows now have one deterministic evidence
-  command.** `pnpm run measure:e1` measures the exact staged Git tree, preserves
-  distinct plugin, validator, Freshie, generated-index, and terminal cohorts,
-  and records explicit `not_reproducible` reason codes instead of copying stale
-  numbers where the repository lacks committed evidence. Per-row commands are
-  valid, `pnpm run measure:e1:check` is enforced inside the existing required
-  validation aggregate, and fixtures prove ignored mirrors, unstaged edits,
-  malformed protocols, bad signatures, missing inputs, and one-value drift fail
-  closed.
-
-### Fixed (2026-08-16 — malformed tool-allowlist enforcement)
-
-- **Structurally malformed `allowed-tools` entries now fail closed.** Validator
-  schema 4.0.0 reports malformed entries as errors at every tier while keeping
-  well-formed unknown tool names advisory. Empty CSV fields and non-string or
-  blank YAML-list members can no longer be normalized away. Corpus regression
-  coverage proves zero first-party baseline debt and preserves the ten parseable
-  mirror-owned Kobiton folded-scalar copies without editing mirrored content.
-
-### Added (2026-08-15 — frozen prose-anchor gate)
-
-- **Frozen 6767-h section anchors are now regression-gated.** The existing `doc-governance` job
-  verifies the exact 21-section manifest, exercises valid and invalid citation fixtures, and proves
-  that renaming a cited heading fails closed before schema references can silently drift.
-
-### Added (2026-08-15 — generated documentation index)
-
-- **The documentation estate index is now generated and drift-gated.** A deterministic generator
-  builds `000-docs/000-INDEX.md` from Git's tracked documentation inventory, preserves archived and
-  non-Markdown artifacts, and fails the existing `doc-governance` job when any count, row, order, or
-  generator-owned reference text is stale.
-
-### Added (2026-08-15 — document authority gate)
-
-- **Documents can no longer self-grant canonical authority.** The existing
-  `doc-governance` job now rejects an effective `AUTHORITATIVE` or `CANONICAL`
-  declaration unless `STANDARDS.md` § Canonical documents links the claimant. The gate's first
-  live run also demoted the subordinate schema 3.6.0 configuration guide from self-declared
-  authority to a reference that points at its existing schema owners.
-
-### Changed (2026-08-15 — documentation authority consolidation)
-
-- **Superseded standards are explicitly frozen.** Documents 6767-a/c/d/e/h now identify
-  their known-false authority or schema rules with evidence from the ratified modernization
-  blueprint, while scaffold diagrams 6767-f/g are reference-only and the canonical 6767-b
-  skill rubric remains untouched. ([#1197](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1197))
-
-### Added (2026-08-15 — governed-brain v1.2.0)
-
-- **The governed-brain mirror now documents hybrid local search and provenance limits.**
-  Upstream v1.2.0 describes native FTS5 plus `qmd` reciprocal-rank fusion with a
-  freshness/category rerank, and makes explicit that authenticated origin proves where a
-  capture came from—not that its content is true. ([#1195](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1195))
-
-### Fixed (2026-08-15 — governed-brain MCP startup)
-
-- **`governed-second-brain` now provisions and probes all three pinned native modules before
-  MCP initialization.** The v1.2.0 upstream mirror adds `sqlite-vec` to the runtime manifest,
-  lockfile, and native-dependency readiness probe so partial dependency sets cannot skip
-  provisioning and fail before the initialize response. Its install guide, plugin and marketplace
-  manifests, and bootstrap guidance now describe all three lockfile-pinned native modules accurately.
-  ([#1195](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1195))
-
-### Fixed (2026-08-15 — catalog source-of-truth protection)
-
-- **Tracked catalog shadows are forbidden.** The stale
-  `.claude-plugin/marketplace.extended.json.backup` copy is removed, and the catalog
-  invariant validator now fails closed if either canonical catalog is untracked or any
-  additional tracked `marketplace*.json*` variant appears beside them. ([#1196](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1196))
-
-### Added (2026-08-03/06 — site correctness gates)
-
-- **`scripts/generate-og-image.mjs`** — renders the social card and gates it. `BaseLayout`
-  had emitted `og:image` → `/og-image.png` on 3,830 pages since **2026-03-09**; the file was
-  never committed, so every link preview of the site rendered imageless for five months.
-  `--check` validates PNG signature, IHDR dimensions and minimum size — an earlier
-  existence-only version was correctly flagged in review as reproducing the original failure
-  one level up. ([#1156](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1156))
-- **`scripts/check-security-headers.mjs`** — asserts the LIVE response carries the security
-  headers. Not wired as a blocking gate: the headers are set in Caddy on the VPS, and a gate
-  nobody in this repo can fix is a gate that gets disabled.
-- **`scripts/check-changelog-coverage.mjs`** — every released tag at or above a pinned floor
-  (v4.14.0) must have release notes. `/changelog` had 3 entries, newest v4.16.0, while the
-  site ran v4.33.0. ([#1162](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1162))
-- **`scripts/name-leak-gate.sh`** — anonymity gate for the rebrand's design reference,
-  ported from the sibling blog repo; base64 patterns, scans untracked files.
-
-### Changed (2026-08-02/04 — neobrutalist rebrand)
-
-- **Marketplace visual system rebranded.** `--radius-*` → `0`; JetBrains Mono as the single
-  typeface (Inter and Inter Tight removed, a strictly smaller font request); `--shadow-hard`
-  as the only elevation device, rationed to one element per page. 373 hardcoded radius
-  declarations flattened and 261 font references tokenised across 82 files; 9 genuine
-  circles preserved after individual audit. `marketplace/DESIGN.md` §§ 1/3/4/6/8 amended
-  first — § 8 previously banned the very device being adopted.
-  ([#1152](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1152))
-- **Homepage cut to a single action.** 1,742 lines → ~9 elements, leading with the
-  Claude-Code-native `/plugin marketplace add …`. Nothing deleted: Killer Skill of the Week,
-  Jeremy's Stash and the Stack Builder moved to `/collections`, the partner bar to
-  `/community`.
-- **Site chrome made model-agnostic** — third-party tool names dropped from the footer, hero
-  subhead, meta description and social card. `Claude Code` retained only where it is the
-  literal mechanism. ([#1159](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1159))
-- **Retired URLs now served as real HTTP 301s** from Caddy rather than Astro `redirects`,
-  which emit one thin meta-refresh page per entry (3 → 85 in one deploy). Three pre-existing
-  entries stay in Astro because `check-routes.mjs` asserts those files exist.
-  ([#1158](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1158))
-
-### Fixed (2026-08-03/04 — defects found by probing the deployed site)
-
-- **Security headers were inert.** `X-Frame-Options` and `X-Content-Type-Options` were
-  declared as `<meta http-equiv>`, which browsers ignore outright — the site had no
-  clickjacking or MIME-sniffing protection since **2025-12-24** while appearing to have both.
-  Only `<meta name="referrer">` is a valid HTML form; the real headers now come from Caddy.
-- **`/research/` had no design system.** It linked `/styles/global.css`, a source path never
-  published (404 since **2026-03-04**), and lacked `tokens.css` entirely — so every
-  `var(--*)` was undefined and six pages rendered as browser-default serif on a transparent
-  background while loading a webfont they never applied. Also had no analytics tag, so that
-  traffic was invisible in Umami.
-  ([#1156](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1156),
-  [#1157](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1157))
-- **104 dead URLs**, 177 pageviews/week, the 404 page the 3rd most-served on the site — 76%
-  under `/skills/` from rewritten SaaS packs. 81 now redirect to their vendor pack page.
-- **42 dead in-content blog links** across 29 posts, each verified 200 at its new target
-  before rewriting.
-- **Homepage version resolution** walked a fixed `../../../../` from `import.meta.url`, which
-  is a bundler path during an Astro build — it broke the VPS deploy. Now searches upward for
-  the manifest that names itself the monorepo root, and fails soft.
-  ([#1153](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1153))
-- **Mobile footer collapsed to one 17-link column** below 480px; now 2-up with 44px touch
-  targets, 1291px → 979px.
-  ([#1154](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1154))
-- **Stale fallback meta description** claiming "244 searchable agent skills and 259 plugins"
-  against an actual 3,000+/470+. Rendered on zero pages, which is why it rotted unnoticed.
-
-### Infrastructure (2026-08-03/04 — VPS, recorded in intent-os)
-
-- **Security headers added to 8 of 16 hosts** that never imported the existing
-  `(security-headers)` Caddy snippet, including the authenticated `erp.intentsolutions.io`
-  and `mandy.intentsolutions.io`.
-- **VPS build log made legible on failure.** `pnpm … | tail -3/-5` discarded the error, which
-  a failing build reports early; now captured to a log, tailed on success and dumped in full
-  on failure, with `CI=true` to stop pnpm's interactive prompt overwriting output.
-
-### Fixed (2026-07-26 kernel-vendor-hash fail-open)
-
-- **`kernel-vendor-hash` fail-open — the drift-watch was blind locally and printed a
-  green check for a check that never ran.** Two defects, one symptom:
-  1. **Wrong kernel path.** `KERNEL_REPO_PKG` resolved `REPO_ROOT/../../intent-eval-platform/...`
-     → `~/intent-eval-platform/`, which does not exist. The canonical layout is
-     `~/000-projects/{claude-code-plugins,intent-eval-platform}/` — the umbrella is **one**
-     level up, not two. `K` therefore never resolved on a local run, so the `C ≤ K` and
-     staleness legs were silently skipped. Replaced with a candidate list covering all
-     three plausible layouts.
-  2. **Dishonest verdict.** With `K` unresolved and no violations recorded, the CLI printed
-     `✅ ordering + staleness OK (or skipped where inputs absent)` — a checkmark for a
-     skipped check. Skipped legs now report `⚠️ INCONCLUSIVE … This is NOT a pass`, naming
-     which of V/C/K was unresolved. The decision moved out of `printHuman` into an exported
-     pure `verdictFor()` so presentation cannot fork from what the corpus asserts (the same
-     no-logic-fork rule that keeps `evaluateCoupling` pure), with 5 new tests —
-     **mutation-verified**: restoring the fail-open turns exactly 2 of them red.
-
-  Consequence: a **real 17-day staleness breach** was reading as clean on every local run.
-  CI was unaffected (it passes `--kernel-latest` explicitly) and had been correctly
-  reporting `❌ VIOLATION: STALENESS` on the daily sweep since ~2026-07-16 — advisory,
-  exit 0, so nobody saw it.
-
-- **Stale hardcoded kernel-currency claims.** The report footer asserted
-  `kernel pin tracks latest published (0.9.0)` as a string literal; that went false the
-  moment `0.10.0` shipped, printing misinformation under a green check. It is now derived
-  from live `C`/`K` state each run. The same false claim was corrected in the script's
-  header docblock and in two places in `CLAUDE.md`, which now records that the pin is
-  **behind** (`0.9.0` vs `0.10.0`, published 2026-07-09) and that catching up is a
-  **lockstep** bump with `@intentsolutions/jrig-cli` (`0.1.2` → `0.2.0`), since jrig-cli
-  pins `core` exactly and the two must stay hoisted to one copy.
-
-  Not done here on purpose: **the pin itself is unchanged.** Bumping it re-baselines the
-  DR-049 shadow-soak agreement numbers and is the owner's call, separate from this fix.
+Outside contributors whose pull requests merged in this range: ejentum (#761), victorchimakanu (#818), a11forallstudio (#880), trpsbill (#890), olispeedy (#916, #918), MulhamAnalytics (#960), anuveyatsu (#981), alib8b8 (#983), Mohammed-Abdelhady (#1008), el-zachariah (#1009, from #964), khendzel (#1020), metrox-eth (#1029), astrotars (#1081), FaintFlower (#1224), objective-bot (#1242), sgharlow (#1447, and #1460 from #1125), condao23152 (#1609) and ankur-arch (#1907). Several other contributions were integrated through maintainer pull requests with the original authors credited on the commits. Thank you.
 
 ### Added
 
-- **Required `skill-conform` gate** (`.github/workflows/skill-conform.yml`) — own
-  branch-protection context running `audit-harness conform --strict` over the full
-  marketplace corpus. Never inside `ci-required`'s `needs:` (doc 110 § 5).
-  Companion **advisory** `skill-eval-advisory.yml` for changed skills with
-  `eval-spec.yaml` (kill-switch `ENABLE_SKILL_EVAL`).
-  ([#1118](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1118)).
-- **`skill-creator` hand-authored `eval-spec.yaml`** (+ curated mirror + harness
-  re-pin) so the j-rig nightly roster can grow 13→14
-  ([#1118](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1118);
-  j-rig [#234](https://github.com/jeremylongshore/j-rig-skill-binary-eval/pull/234)).
-- **Eval-spec harness pin** — `.harness-hash-extra-patterns` pins
-  `plugins/**/eval-spec.yaml` so `audit-harness verify` is a real gate
-  ([#1117](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1117)).
-- **`intent-labs-pack`** public skills (`audit-tests`, `validate-skillmd`) for the
-  nightly roster
-  ([#1116](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1116)).
-- **Deterministic fork-safe CI failure-explainer** reusing j-rig `CheckResult`
-  ([#1107](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1107)).
-
-### Fixed (2026-07-23 marketplace gates)
-
-- **VALID_TOOLS expanded to the canonical 43** + `Task`→`Agent` legacy alias
-  (schema 3.16.0)
-  ([#1115](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1115)).
-- **Conform advisories cleared + escape-scan fail-open closed** via
-  `audit-harness@1.3.1`
-  ([#1108](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1108)).
-- **Ruff pinned to 0.15.22** in `validate-plugins.yml` after 0.16.0 reformatted
-  ~1132 SKILL.md files mid-flight (#1118 fix-up).
-
-### Added (prior unreleased)
-
-- **Operator guidance for the `dolt-mcp-vcs` MCP plugin** in `CLAUDE.md` (Freshie
-  Inventory) — how to query the freshie Dolt run-history over MCP instead of raw
-  `dolt sql`: start the `127.0.0.1:3308` sql-server first (it is not auto-started),
-  load the `mcp__dolt-mcp-vcs__*` tools, the ⚠️ stop-the-server-before-`dolt-sync.py`
-  lock caveat, and the recommend-only mutation gate (`push`/`merge`/`reset` never
-  execute via MCP — DoltHub pushes stay on the one-way `dolt-sync.py` exporter).
-- **Marketplace version reconstruction** (`scripts/reconstruct-versions.mjs`) —
-  deterministic, idempotent tool that rebuilds every in-repo plugin's DISPLAY
-  version from full first-parent git history (`minor` = lifetime update count,
-  bulk sweeps counted once, `final = semver-max(existing, derived)`, never a
-  downgrade) and writes the three browse-visible surfaces (`plugin.json`, the
-  `marketplace.extended.json`/`marketplace.json` entries, and SKILL.md
-  frontmatter) — leaving `package.json` and the external mirrors untouched. Fixed
-  381/470 catalog entries + 2,463 SKILL.md files frozen at `1.0.0` while only the
-  never-displayed `package.json` surface ever moved. Audit trail:
-  `000-docs/708-AT-AUDT-version-reconstruction-report.json`
-  ([#1086](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1086)).
-- **Freshie inventory grading — notion-pack + supabase-pack raised to A-grade.**
-  All 32 notion-pack skills (avg **80.8 → 94.6**, min 90) and all 30 supabase-pack
-  skills (avg **88.7 → 93.6**, min 90) remediated to the 90+ marketplace bar via
-  genuine progressive-disclosure extraction — deep code moved verbatim into 115
-  new per-skill `references/` files, lean SKILL.md bodies (~140-160 lines), plus
-  `Use when …` discoverability clauses and Authentication sections. snowflake-pack
-  (75.6) is separately **waived** with a filed raise-later task — recorded, not
-  delisted — settling issue #941 item 13 / closing #938
-  ([#1092](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1092)).
-- **`databricks-workspace-mcp` plugin** (mcp) — a TypeScript MCP server giving
-  Claude Code typed, live access to the Databricks **control plane**: 8 read-only
-  tools across clusters (list/get/events), instance pools, DLT pipelines
-  (get/event-log), and Unity Catalog external-locations / storage-credentials —
-  the endpoint families no managed Databricks MCP exposes
-  ([#891](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/891)).
-- **`beads-dolt` plugin** (mcp) — Dolt/DoltHub-aware upgrade to the beads (bd)
-  task tracker: a diagnostic skill, five expert agents, and a wired dolt-mcp
-  server. Registered for external-repo sync
-  ([#892](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/892))
-  and vendored into the catalog
-  ([#895](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/895)).
-- **`governed-second-brain`** (mcp) — local-first governed second brain, listed
-  via `sources.yaml`
-  ([#873](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/873)).
-- **`.greptile/` advisory code-review config** — `config.json` + `rules.md` +
-  `files.json` encoding the repo's structured review invariants
-  ([#897](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/897)).
-- **Synced-plugin lint-exclusion drift gate** (`scripts/check-synced-lint-exclusions.mjs`)
-  — CI gate asserting every external-synced plugin is excluded from markdownlint
-  and ruff, failing with the exact lines to add
-  ([#898](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/898)).
-- **kernel-vendor V≤C≤K version-coupling gate** (advisory) + ordering-invariant
-  test corpus
-  ([#868](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/868),
-  [#888](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/888)),
-  and **kernel-shadow validation** (advisory soak, DR-049)
-  ([#855](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/855),
-  [#862](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/862)).
-- Marketplace **`/grading` rubric page** + drift-detection test
-  ([#847](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/847)).
+- New first-party and community plugins: `a2a-client` (hardened A2A protocol client, #1412), `agent-safety-preflight` (#1009, recreated from an outside contributor's PR with credit to @el-zachariah), `j-rig` skill refiner (#1005), `agent-systems-toolkit` (model-neutral, #1451), `intent-labs-pack` with `audit-tests` and `validate-skillmd` (#1116), `databricks-workspace-mcp` (8 read-only Databricks control-plane tools, #891), `dolt-mcp-vcs` (Dolt/DoltHub-aware beads tooling, #895), `governed-second-brain` (#873), and a rebuilt `consistency-validator` 3.0.0 (#1012).
+- New external plugin sources, mirrored from their authors' repositories: the four Ejentum harness plugins (#761), UIZZE (#1127), skills-janitor (#1020), quit-sponsor (#1029), portaljs (#981), mnemos (#987), ServiceGraph and schedule-after-usage-reset (#990), brand-forge and content-multiplier (#1044), HOL Guard (#1476), and pricewin (#1609). Swift-ship, orca-replay, dvera, agent-memory-discipline and schliff were also registered as sources.
+- New skills in existing packs: `penetration-tester` static-analysis and debug-endpoint skills (#810, #812, #813), three CoreWeave GPU diagnostics skills (#957, #958, #959), Databricks cost-leak, cluster-forensics, Unity Catalog migration, streaming-guardian and bundle-medic skills (#906, #1031, #1033, #1034, #1035), and Snowflake governance, Native App and evidence-collection skills with a model-neutral operator CLI (#1403, #1432-#1443).
+- `ccpi skills` portable install: installs a skill from a clean source tree into a verified path, refusing mirrors, symlinks and dirty sources, and writes an immutable receipt (#1454, #1675). `ccpi skills doctor` re-hashes installed files against their receipt and reports verified, outdated, locally modified, missing or unverifiable (#1677).
+- Website: a public 100-point grading rubric at `/grading` (#847), an About page written for AI search (#1566), documentation pages in unified search (#951), optional deep-dive links on plugin pages (#1311), and a link from skills to the Intent deployment method (#1593).
+- Cowork downloads now ship a CycloneDX content inventory for every plugin ZIP, category bundle and the aggregate ZIP (#1898).
+- Contributor tooling: an intake check that new plugins ship the tiered submission documents (#1042), `disallowed-tools` documented in `skill-creator` (#1043), shared operator documentation templates (#1890), a maintainer ladder with per-area CODEOWNERS (#1076), and a persisted consistency audit report in the productivity plugins (#1761).
+- Marketplace data: the Freshie inventory is versioned in Dolt with public history, and the A/B-graded skills are mirrored to `skills/.curated/` for skills.sh discovery (#1018, #1040). Display versions for 397 plugins were reconstructed from git history, and auto-bump now updates every version surface (#1086, #1098).
+- Daily engineering posts are dual-published to tonsofskills.com/blog.
 
 ### Changed
 
-- **CI/CD — auto-bump now moves all four version surfaces (recurrence fix).**
-  `scripts/auto-bump-changed-plugins.mjs` previously edited only `package.json`
-  (the npm-publish surface nothing browsable reads), so every display surface
-  re-froze after each PR. It now also minor-bumps `plugin.json`, both catalog
-  entries, and the PR's changed SKILL.md frontmatter on every bump — riding the
-  same `bumpDecision` idempotency guard — so the version freeze cannot regrow.
-  Unit tests extended 6 → 14
-  ([#1086](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1086)).
-- **Kernel coupling — declared `@intentsolutions/core` pin `0.4.1` → `0.9.0`.**
-  Bumped the exact (no `^`/`~`) `C` (CCPI-declared kernel) in `package.json` to the
-  latest published kernel, re-vendored `V` (the installed snapshot in
-  `node_modules`) via `pnpm install`, and re-mirrored the `KERNEL_PIN` literal in
-  `scripts/kernel-shadow-validation.mjs`. The `authoring/v1` schema family is
-  byte-frozen across kernel versions, so the shadow lane reads an identical
-  frontmatter contract and the V≤C≤K coupling is consistent at `V=C=K=0.9.0`. This
-  is a governance/coupling update only — both kernel lanes stay **advisory**; the
-  advisory→authoritative flip remains a separate, gated step.
-- **Schema 3.10.0 → 3.11.0 — kernel-strict agent gate.** Every authored agent
-  must carry the kernel-floor 8 fields + the enterprise live set (errors at every
-  tier); banned fields are errors; added a body-vs-allowlist consistency check
-  (an agent invoking an `mcp__server__tool` outside its `tools` allowlist is an
-  error). All 317 in-repo agents elevated to A-grade
-  ([#878](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/878),
-  [#881](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/881),
-  [#883](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/883),
-  [#887](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/887)).
-- **AI PR reviewer churn** — adopted Greptile (replacing CodeRabbit + Gemini),
-  then paused Greptile on its 50-review/month quota and re-enabled Gemini Code
-  Assist; CONTRIBUTING wording made tool-agnostic. The PR pre-screen LLM also
-  switched Groq → DeepSeek
-  ([#852](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/852),
-  [#893](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/893),
-  [#899](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/899)).
-- **`databricks-pack` v1.1.0 deprecation release** — deprecation banners on all 24
-  v1 skills + a v1→v2 migration map, ahead of the live-detection v2 rebuild
-  ([#889](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/889)).
-- **Branding** — purged the "CCP" acronym → "CCPI" across live surfaces
-  ([#885](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/885));
-  removed Nixtla branding from eval tools, catalog data, and sponsor surfaces
-  ([#853](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/853),
-  [#858](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/858)).
-- Re-pinned `@intentsolutions/core` to exactly `0.4.1`; the kernel `authoring/v1`
-  CHANGELOG is now canonical for kernel-tracked fields
-  ([#857](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/857),
-  [#864](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/864)).
+- **BREAKING:** `@intentsolutionsio/ccpi` 3.0.0 requires Node.js 22 or later. `ccpi doctor` now reports Node 18 and 20 as unsupported. Migration: upgrade Node, or stay on `@intentsolutionsio/ccpi@2`.
+- **BREAKING:** `databricks-pack` 2.0.0 replaces the 24 generic v1 skills with five live-detection skills and the `databricks-workspace-mcp` server (#1036). Migration: reinstall the pack and use the new skill names; v1.1.0 carried a migration map (#889).
+- **BREAKING:** the GA4 pack was rebuilt around operator workflows (#1763) and the Langfuse tutorial pack was replaced by five operator skills (#1764). Migration: reinstall and check the new skill names before relying on old slash commands.
+- Modernized SaaS operator packs against current vendor documentation, with offline evidence collectors and stricter failure handling in place of tutorial-style examples: Snowflake, CoreWeave, Sentry, Notion, OneNote, Navan, Procore, Runway, Linear, Instantly, Salesforce, Attio, Algolia, Webflow, PostHog, StackBlitz, BambooHR, AssemblyAI, Fireflies, Firecrawl, SerpAPI, Workhuman, Grammarly, Cohere, Abridge, Miro, ClickUp, Together AI, TechSmith, Salesloft, Mistral and Lindy (#1403-#1548, #1846, #1891). CoreWeave is labelled as an unofficial community pack (#1819).
+- Contributors: first-party errors from the agent and plugin-manifest frontmatter check and from `ccpi validate --strict` now fail CI, while errors inside external mirrors are reported but do not block, since mirrors are fixed upstream (#1917).
+- Validator schema 3.10.0 to 4.x: every authored agent must carry the kernel-floor fields, agents that call an MCP tool missing from their `tools` list are errors, `plugin.json` fields are checked against the kernel, `disallowed-tools` shape and overlap with `allowed-tools` are enforced, malformed `allowed-tools` entries are errors at every tier, and the valid tool list expanded to 43 names with a `Task` to `Agent` warning (#878, #883, #915, #1022, #1115). All 317 in-repo agents were raised to A-grade (#881).
+- CI: one `ci-required` aggregate check plus `gitleaks` and `skill-conform` now gate merges, with path routing, compliance-debt ratchets and a guard against unexplained catalog shrink (#971, #1118, #1384, #1691, #1699). Skill and catalog index drift are checked by regenerate-and-diff gates (#1227).
+- External plugin sync was rewritten around sparse checkout, a content lockfile with drift quarantine, mirror-by-default semantics and a supply-chain scanner, and 16 pipeline bugs were fixed, including lost executable bits and shared-branch clobbering (#819, #896, #898, #932, #968, #969).
+- Site redesign: zero-radius, monospace visual system with a one-action homepage (#1152), banded home sections (#1138), skills.sh install total in the hero (#1139), and removal of decorative badges, invented statistics and duplicate claims (#1046, #1047, #1050, #1053). Skill totals now say which population they count.
+- Google Analytics is removed; Umami is the only analytics on the site (#1648). Retired catalog URLs now return real 301 redirects to the closest live page where one exists (#1158, #1605).
+- The site footer and README carry a non-affiliation notice (Tons of Skills is an independent marketplace, not an Anthropic product; Claude and Claude Code are Anthropic trademarks), and the homepage partner row is labelled "Partners" (#1918).
+- The CLI publish job now creates the GitHub release before the irreversible npm publish (#1914).
+- Retired the "CCP" abbreviation in favour of "CCPI" on live pages (#885), removed Nixtla branding from catalog and sponsor surfaces (#853, #858), and removed Discord community links from first-party docs (#1619).
+
+### Deprecated
+
+- `databricks-pack` v1 skills were flagged as deprecated in 1.1.0, ahead of their removal in 2.0.0 (#889).
+
+### Removed
+
+- Retired SaaS packs, including their install entries and generated copies: AppFolio (#1765), Anthropic tutorials (#1807), Apple Notes (#1803), Clay (#1768), Framer (#1804), Gamma (#1771), Glean (#1770), Perplexity (#1428), Replit (#1480), Veeva (#1413) and Wispr (#1315). Retired URLs return 404; published npm packages are not unpublished.
+- Delisted placeholder skills: eight StackBlitz and two Together AI duplicates (#1413).
+- Retired six external mirrors that did not meet licensing, security or metadata requirements: Promptbook, Executive Assistant Skills, Local TTS, Boycott Filter, Claude Reflect and Hyperfocus (#1485).
+- Removed external listings whose authors did not fix validation findings by the posted deadline, including the `wondelai-*` plugins, `gastown` and `zai-cli` (#1308).
+- Removed the JRig-Verified and Verified Gold/Silver/Bronze badges from the site (#1046, #1047), and Google Analytics scripts (#1648).
 
 ### Fixed
 
-- **Version-surface completeness** — an adversarial re-audit of the reconstruction
-  (#1086) found its `--check` verified only `plugin.json` vs the catalog (never
-  SKILL.md frontmatter or `marketplace.json`), so it falsely reported "all surfaces
-  agree" while 33 pack SKILL.md files (clerk/supabase/notion) had drifted a minor
-  behind and 3 plugins had been silently downgraded a full major
-  (`claude-never-forgets` 1.0.0→0.21.0, `formatter` 2.1.0→1.26.0,
-  `browser-compatibility-tester` 2.0.0→1.20.0 — the reconstruction floored on the
-  catalog value alone). `--check` now verifies **all three** display surfaces and
-  reports catalog dirs lacking a `plugin.json`; the reconstruction floor is
-  `max(catalog, plugin.json)`; and `auto-bump-changed-plugins.mjs` stamps **every**
-  SKILL.md in a bumped plugin (via `findSkillFiles`), not just diff-changed ones, so
-  sibling skill versions can no longer strand. Drifted files restamped and the three
-  downgrades restored to `1.21.0` / `2.26.0` / `2.20.0`
-  ([#1098](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1098)).
-- **CI/CD — supply-chain scanner skips version-only diffs.**
-  `scripts/scan-synced-content.mjs` (`--changed-only`) now excludes any changed
-  `plugins/**` file whose entire diff vs base is the version string
-  (`isVersionOnlyChange` + 7 regression tests). A mass version reconstruction /
-  auto-bump edits the version line in thousands of first-party SKILL.md +
-  plugin.json files, which previously pulled every one into a full re-scan and
-  surfaced pre-existing documented dual-use examples (the `secret-exfil-cooccur`
-  own-service-API false positive) as fresh CHALLENGEs — 820 on the reconstruction
-  PR. The skip is precise, not a bypass: any other changed line keeps the file in
-  full scope, so a payload cannot hide behind a co-changed version bump; REFUSE
-  grading and fail-closed behavior are untouched
-  ([#1086](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/1086)).
-- **External-plugin sync pipeline hardening** — a multi-agent audit found 16 bugs;
-  all fixed across two passes
-  ([#896](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/896),
-  [#898](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/898)):
-  preserve the executable bit + exact bytes (Buffer read + chmod — no more binary
-  corruption), run the full `pnpm run sync-marketplace` onboarding (package.json +
-  README TOC), a unique per-run `automation/` branch (no shared-branch clobber, no
-  auto-bump version drift, no PR-create strand), serialized concurrency, orphan
-  prune via a persisted manifest, a partial-sync gate, and catalog-seam formatting.
-- **CI / workflow hygiene** — resolved all 75 actionlint/shellcheck findings across
-  15 workflows; per-domain lint workflows + path-routing; PR-noise reduction + dead
-  workflow pruning
-  ([#839](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/839),
-  [#861](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/861),
-  [#869](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/869)).
-- **plane-sync** — HTML-escape the issue body before `description_html` injection
-  ([#882](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/882)).
-- **claude-never-forgets** — quote plugin paths to handle spaces on Windows
-  ([#880](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/880)).
-- Real `allowed-tools` validation + missing-name diagnostic in the validator
-  ([#860](https://github.com/jeremylongshore/claude-code-plugins-plus-skills/pull/860)).
+- Five first-party MCP plugins (`project-health-auditor`, `conversational-api-debugger`, `design-to-code`, `domain-memory-agent`, `workflow-orchestrator`) now ship a runnable server after a marketplace install and declare the fields the MCP contract requires (#1614, #1624). Two Python MCP servers are capped below MCP SDK 2.x, and two others were ported to its API (#1557, #1568).
+- Plugin hardening: path traversal in the `podium-pack` webchat state file, shell quoting in `conversational-api-debugger` (also #1801), unbounded result pages in `project-health-auditor` and `domain-memory-agent` (#1798, #1800), Flask debug mode defaulting on in a webhook template, log leaks in three example plugins (#1603), and Windows path handling across the repository (#1461).
+- `prisma-schema-gen` in the `fullstack-starter-pack` now targets Prisma 7: the `prisma-client` generator, no datasource `url`, a driver adapter, and installs pinned to `@7` (#1907, thanks @ankur-arch).
+- `jeremy-plugin-tool` docs no longer use the retired `skills-powerkit` name, its failing install command, or scripts that no longer exist (#1916).
+- Crypto skills: restored the deleted exchange client, rebuilt derivatives and arbitrage skills on live public exchange data, and labelled backtests as historical simulations (#1597, #1788, #1790).
+- Validator and CLI: link fragments resolve before filesystem checks, missing body sections are caught, `ccpi` preserves complete validation JSON, and `ccpi doctor` replaces catalogs atomically in fix mode (#1885, #1886, #1888).
+- Site: keyboard bypass link, link contrast, a tappable mobile menu close button, the broken contributing link, an unfilled About page placeholder, missing social-card image, inert security headers, and other errors visitors could reach (#1156, #1611, #1662, #1684, #1786, #1787).
+- Marketplace data: restored missing catalog entries, removed duplicate catalog rows, corrected the Cowork manifest checks, and prevented the version freeze that left display versions stuck at 1.0.0 (#1086, #1098, #1310).
+- Release: npm publication fails closed unless required checks and provenance pass, and provenance-marked mirrors are refused.
+- `claude-never-forgets` quotes plugin paths with spaces on Windows (#880).
+
+### Security
+
+- Pinned `cross-spawn` to 7.1.1 for GHSA-w3gc-668g-rf8f, a Windows command-injection advisory, in the root workspace, the marketplace site and the Databricks MCP plugin's own lockfile (#1887, #1913, #1915).
+- Patched dependency advisories in shipped and build tooling: `ws` pong exhaustion (#1903), RE2JS lookbehind denial of service (#1883), Astro transition escaping (#1766), a critical `simple-git` and a high MCP SDK advisory in shipped MCP servers (#1631), `hono`, `qs`, `ip-address` and `fast-uri` (#1618), `sharp`, `smol-toml` and `source-map-js` (#1632), `devalue` (#1596), and `undici` in the rebuilt A2A client bundle. A stale `pr-to-spec` website copy that carried every critical and high alert was removed.
+- Site content security policy: no inline scripts or handlers, `'unsafe-inline'` removed from `script-src` and refused by the policy check, Fuse.js bundled locally, and Google script hosts dropped (#1642-#1646, #1661, #1648).
+- Supply chain: synced mirrors are pinned by content lockfile with drift quarantine, scanned for dangerous patterns, contained against links and path races, and required to carry license text (#968, #969).
+- Secret handling: unverifiable secrets are blocked on every pull request, file-type blanket allowances were removed from the secret-scan allowlist, and local MCP servers refuse to start on a plaintext credential (#1280, #1282, #1287). The Plane issue-sync workflow now HTML-escapes issue bodies before injecting them (#882).
 
 ## [4.33.0] - 2026-05-25
 

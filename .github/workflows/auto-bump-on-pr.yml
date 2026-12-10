@@ -63,7 +63,42 @@ jobs:
       !startsWith(github.head_ref, 'automation/') &&
       !contains(github.event.pull_request.title, '[skip auto-bump]')
     steps:
+      - name: Validate immutable base revision
+        id: base
+        env:
+          DIRECTIVE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "$DIRECTIVE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::A complete PR base SHA is required before body inspection."
+            exit 1
+          fi
+
+      # Body inspection uses the immutable base parser and the built-in token,
+      # without persisting credentials. A non-release PR can therefore opt out
+      # even when the separate write credential is unavailable or invalid.
+      - name: Checkout immutable base for body inspection
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          token: ${{ github.token }}
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: /scripts/auto-bump-directive.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Read standalone body skip directive
+        id: directive
+        run: node scripts/auto-bump-directive.mjs
+
       - name: Checkout PR head with full history
+        if: success() && steps.directive.outputs.skip == 'false'
         uses: actions/checkout@v7
         with:
           # Push to the PR head branch directly. `pull_request` events run
@@ -81,14 +116,6 @@ jobs:
           # PRs only (forks are skipped by the job `if:`), so the token is
           # never exposed to fork code.
           token: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-
-      - name: Read standalone body skip directive
-        id: directive
-        run: node scripts/auto-bump-directive.mjs
 
       - name: Compute and apply patch bumps
         id: bump

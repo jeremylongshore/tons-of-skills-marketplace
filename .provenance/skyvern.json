@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_name": "skyvern",
+  "observed_at": "2026-12-01T14:18:37.909Z",
+  "observed_repository_commit": "78d25fdce40dbc52c41174ebb8a9ac956aedf1b8",
+  "upstream": {
+    "repo": "Skyvern-AI/skyvern",
+    "source_path": "skyvern/cli/skills/skyvern",
+    "resolved_ref": "4a3ca3abccf831250f81b01f741b571564249bc4"
+  },
+  "mirror": {
+    "target_path": "plugins/productivity/skyvern",
+    "marker_path": "plugins/productivity/skyvern/.source.json",
+    "marker_sha256": "sha256:19c81263115bb443e59f4fc7da5463ac6a61608c2dd384c89a7494f6f4e6325e",
+    "content_sha256": "sha256:e4c32b3d2b356057539360f73d514dba228d6f291e54f49310f7c71011ec417f",
+    "files_count": 24
+  },
+  "authorship": {
+    "name": "Skyvern-AI",
+    "github": "Skyvern-AI"
+  },
+  "license": {
+    "declared_identifier": "AGPL-3.0",
+    "observed_root_identifier": "AGPL-3.0",
+    "upstream_path": "LICENSE",
+    "local_path": "plugins/productivity/skyvern/LICENSE",
+    "sha256": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "url": "https://github.com/Skyvern-AI/skyvern/blob/4a3ca3abccf831250f81b01f741b571564249bc4/LICENSE",
+    "applicability": "not_assessed"
+  },
+  "scope": {
+    "include": ["/SKILL.md", "/references/**", "/examples/**", "/LICENSE"],
+    "exclude": ["node_modules/**", ".git/**", "*.log"],
+    "locked_files_count": 24,
+    "lock_entry_sha256": "sha256:2a1161bd6c303d32038ece849d8fb222623f17bc5ddf2273e81b6e48d44f43ba",
+    "snapshot_scope": "source_marker_files_bytes_and_paths"
+  },
+  "sync": {
+    "last_sync": "2026-10-01T05:33:26.667Z",
+    "locked_at": "2026-10-01T05:33:26.761Z"
+  },
+  "rights_review": "not_assessed"
+}

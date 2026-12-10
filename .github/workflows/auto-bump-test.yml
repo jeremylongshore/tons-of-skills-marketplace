@@ -22,6 +22,7 @@ on:
       - 'scripts/auto-bump-directive.test.mjs'
       - '.github/workflows/auto-bump-on-pr.yml'
       - 'scripts/reconstruct-versions.mjs'
+      - 'scripts/vendor/js-yaml-4.1.1/**'
       - '.github/workflows/auto-bump-test.yml'
 
 # Read-only — pure unit tests, no writes.
@@ -44,7 +45,7 @@ jobs:
         with:
           node-version: '22'
 
-      # Zero-install: the module and its tests use only node built-ins
-      # (node:test, node:assert) by design.
+      # Zero-install: Node built-ins plus the tracked, vendored YAML reader;
+      # no package installation is needed for the workflow contract tests.
       - name: Auto-bump decision unit corpus
         run: node --test scripts/auto-bump-changed-plugins.test.mjs scripts/auto-bump-directive.test.mjs

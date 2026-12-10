@@ -8,6 +8,10 @@ import {
 } from './generated-artifact-registry.mjs';
 
 const EXAMPLES = new Map([
+  [
+    'skill-creator-document-templates',
+    'plugins/skill-enhancers/skill-creator/skills/skill-creator/references/prd-template.md',
+  ],
   ['epic-1-scorecard', '000-docs/742-RA-DATA-epic-1-scorecard.json'],
   ['marketplace-catalog-projection', 'marketplace/src/data/catalog.json'],
   ['marketplace-skills-catalog-projection', 'marketplace/src/data/skills-catalog.json'],
@@ -23,6 +27,7 @@ const EXAMPLES = new Map([
   ['disposition-ledger', 'freshie/disposition-ledger.json'],
   ['saas-tutorial-lattice', 'freshie/saas-tutorial-lattice.json'],
   ['marketplace-public-data', 'marketplace/public/data/catalog.json'],
+  ['cowork-build-receipt', 'marketplace/public/cowork-build.json'],
   ['cowork-downloads', 'marketplace/public/downloads/example.zip'],
   ['freshie-run-snapshots', 'freshie/exports/run-1/plugin_values.json'],
   ['epic-9-boundary-evidence', '000-docs/810-RA-DATA-epic-9-boundary-evidence.json'],
