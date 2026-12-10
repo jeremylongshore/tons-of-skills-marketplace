@@ -7012,7 +7012,7 @@
       "name": "vercel-pack",
       "source": "./plugins/saas-packs/vercel-pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.19.0",
+      "version": "1.20.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
