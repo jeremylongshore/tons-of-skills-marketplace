@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "$comment": [
+    "Which checks apply to which paths. One policy, read by `pnpm run check:changed` today.",
+    "Each check names the CI job that owns the same assertion, so the local answer and the CI",
+    "answer are derived from one file. scripts/ci/check-changed.test.mjs fails if a named job",
+    "does not exist or a command points at a script that is gone.",
+    "",
+    "tier: `fast` runs by default (seconds). `slow` runs only with --slow (minutes); CI always",
+    "runs it. target: `files` passes the changed files that match; `each` runs once per file;",
+    "`repo` runs once; `owning-skill` maps any file inside a skill folder to its SKILL.md;",
+    "`sibling-node-test` maps scripts/x.mjs to scripts/x.test.mjs.",
+    "",
+    "This file does not route CI. CI routing stays in scripts/ci/fastlane.py, run from the",
+    "pull request's base, and a path this file does not mention still gets the full CI set."
+  ],
+  "checks": [
+    {
+      "id": "skill-validator",
+      "protects": "A changed skill passes the marketplace-tier validator, the tier CI grades at.",
+      "ci_job": "validate",
+      "when": ["plugins/**/skills/**"],
+      "target": "owning-skill",
+      "tier": "fast",
+      "command": ["python3", "scripts/validate-skills-schema.py", "--marketplace", "{each}"]
+    },
+    {
+      "id": "unicode-hygiene",
+      "protects": "No hidden tag or bidirectional-override characters in instruction files.",
+      "ci_job": "validate",
+      "when": ["plugins/**", ".claude/**"],
+      "only": ["**/*.md", "**/*.json"],
+      "target": "files",
+      "tier": "fast",
+      "command": ["python3", "scripts/validate-unicode-hygiene.py", "{files}"]
+    },
+    {
+      "id": "markdownlint",
+      "protects": "Changed Markdown meets the repository's lint rules.",
+      "ci_job": "markdownlint",
+      "when": ["**/*.md"],
+      "target": "files",
+      "tier": "fast",
+      "command": ["bin:markdownlint-cli2", "--no-globs", "{files}"]
+    },
+    {
+      "id": "prettier",
+      "protects": "Changed scripts and root documents are formatted.",
+      "ci_job": "format-check",
+      "when": [
+        "scripts/**/*.{js,mjs,cjs,ts}",
+        "*.{js,mjs,cjs,ts,json,md,yml,yaml}",
+        "packages/cli/src/**/*.{ts,json}"
+      ],
+      "target": "files",
+      "tier": "fast",
+      "command": ["bin:prettier", "--check", "{files}"],
+      "fix": "pnpm exec prettier --write <file>"
+    },
+    {
+      "id": "eslint",
+      "protects": "Changed root scripts pass eslint.",
+      "ci_job": "eslint-check",
+      "when": ["scripts/**/*.{js,mjs,cjs}", "*.{js,mjs,cjs}"],
+      "target": "files",
+      "tier": "fast",
+      "command": ["bin:eslint", "{files}"]
+    },
+    {
+      "id": "ruff-check",
+      "protects": "Changed Python passes ruff at the version CI pins.",
+      "ci_job": "ruff-check",
+      "when": ["plugins/**/*.py", "scripts/**/*.py"],
+      "target": "files",
+      "tier": "fast",
+      "pinned_tool": {
+        "name": "ruff",
+        "version": "0.15.22",
+        "probe": ["ruff", "--version"],
+        "runner": ["uvx", "--quiet", "--from", "ruff==0.15.22"],
+        "install": "install uv (https://docs.astral.sh/uv/) or `pip install ruff==0.15.22`"
+      },
+      "command": ["ruff", "check", "{files}"]
+    },
+    {
+      "id": "ruff-format",
+      "protects": "Changed Python is formatted by ruff at the version CI pins.",
+      "ci_job": "ruff-format-check",
+      "when": ["plugins/**/*.py", "scripts/**/*.py"],
+      "target": "files",
+      "tier": "fast",
+      "pinned_tool": {
+        "name": "ruff",
+        "version": "0.15.22",
+        "probe": ["ruff", "--version"],
+        "runner": ["uvx", "--quiet", "--from", "ruff==0.15.22"],
+        "install": "install uv (https://docs.astral.sh/uv/) or `pip install ruff==0.15.22`"
+      },
+      "command": ["ruff", "format", "--check", "{files}"],
+      "fix": "uvx --from ruff==0.15.22 ruff format <file>"
+    },
+    {
+      "id": "node-unit-tests",
+      "protects": "A changed script's own unit suite passes.",
+      "ci_job": "validate",
+      "when": ["scripts/**/*.{mjs,cjs,js}", "marketplace/scripts/**/*.mjs", "*.mjs"],
+      "target": "sibling-node-test",
+      "tier": "fast",
+      "command": ["node", "--test", "{files}"]
+    },
+    {
+      "id": "change-impact-policy",
+      "protects": "This policy file is valid and every job and script it names exists.",
+      "ci_job": "test",
+      "when": [
+        "scripts/ci/change-impact.json",
+        ".github/workflows/*.yml",
+        ".github/.commit-rules.json"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": [
+        "node",
+        "--test",
+        "scripts/ci/check-changed.test.mjs",
+        "scripts/ci/commit-rules.test.mjs"
+      ]
+    },
+    {
+      "id": "workflow-lint",
+      "protects": "Changed workflow files are valid GitHub Actions syntax.",
+      "ci_job": "actionlint",
+      "when": [".github/workflows/*.{yml,yaml}"],
+      "target": "files",
+      "tier": "fast",
+      "command": ["actionlint", "{files}"]
+    },
+    {
+      "id": "harness-hash",
+      "protects": "Every hash-pinned file still matches .harness-hash.",
+      "ci_job": "validate",
+      "when": [".harness-hash"],
+      "when_listed_in": ".harness-hash",
+      "target": "repo",
+      "tier": "fast",
+      "command": ["bin:audit-harness", "verify"],
+      "fix": "after reviewing the edit, put the file's new sha256 on its line in .harness-hash"
+    },
+    {
+      "id": "swallows-register",
+      "protects": "The reviewed-CI-steps register still points at the steps and lines it reviewed.",
+      "ci_job": "doc-governance",
+      "when": [
+        ".github/workflows/validate-plugins.yml",
+        ".github/workflows/secret-scan.yml",
+        ".github/workflows/skill-conform.yml",
+        "scripts/ci-correctness-swallows.json",
+        "scripts/ci/fastlane.py",
+        "tests/ci/test_fastlane_workflow.py",
+        "CLAUDE.md",
+        "000-docs/727-*"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/refresh-ci-correctness-swallows.mjs", "--check"],
+      "fix": "node scripts/refresh-ci-correctness-swallows.mjs --write   (it refuses if a reviewed step changed)"
+    },
+    {
+      "id": "docs-index",
+      "protects": "000-docs/000-INDEX.md lists exactly the tracked documents.",
+      "ci_job": "doc-governance",
+      "when": ["000-docs/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/generate-docs-index.mjs", "--check"],
+      "fix": "node scripts/generate-docs-index.mjs"
+    },
+    {
+      "id": "doc-facts",
+      "protects": "Facts stated in CLAUDE.md and AGENTS.md match the workflow and the validator.",
+      "ci_job": "doc-governance",
+      "when": [
+        "CLAUDE.md",
+        "AGENTS.md",
+        ".github/workflows/validate-plugins.yml",
+        "000-docs/SCHEMA_CHANGELOG.md",
+        "scripts/validate-skills-schema.py",
+        "scripts/check-doc-fact-assertions.mjs"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-doc-fact-assertions.mjs"]
+    },
+    {
+      "id": "changelog-coverage",
+      "protects": "Every released tag has release notes.",
+      "ci_job": "validate",
+      "when": ["CHANGELOG.md"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-changelog-coverage.mjs"]
+    },
+    {
+      "id": "sources-lock-parity",
+      "protects": "sources.yaml and sources.lock.json name the same sources.",
+      "ci_job": "validate",
+      "when": ["sources.yaml", "sources.lock.json"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-sources-lock-parity.mjs"]
+    },
+    {
+      "id": "mirror-file-ownership",
+      "protects": "Every file inside a mirrored plugin is owned by its source record (reads the Git index).",
+      "ci_job": "validate",
+      "when": ["plugins/**", "sources.yaml"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-mirror-file-ownership.mjs"]
+    },
+    {
+      "id": "curated-mirror",
+      "protects": "skills/.curated/ matches the plugin skills it mirrors.",
+      "ci_job": "promote-curated-check",
+      "when": [
+        "plugins/**/skills/**",
+        "freshie/grades.csv",
+        "freshie/scripts/promote-to-curated.py"
+      ],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["python3", "freshie/scripts/promote-to-curated.py", "--check"],
+      "fix": "python3 freshie/scripts/promote-to-curated.py"
+    },
+    {
+      "id": "generated-projections",
+      "protects": "The tracked skill index, skill catalog and plugin catalog match their sources.",
+      "ci_job": "generated-content-drift",
+      "when": ["plugins/**", ".claude-plugin/marketplace.extended.json", "marketplace/scripts/**"],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["pnpm", "run", "-s", "validate:generated-content"]
+    },
+    {
+      "id": "verification-results",
+      "protects": "Recorded plugin verification results match a fresh run.",
+      "ci_job": "verify",
+      "when": ["plugins/**", ".claude-plugin/marketplace.extended.json"],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["node", "scripts/run-verification-pipeline.mjs", "--check"],
+      "fix": "pnpm run verify"
+    },
+    {
+      "id": "structural-ratchet",
+      "protects": "Missing-frontmatter and missing-section counts did not go up.",
+      "ci_job": "validate",
+      "when": ["plugins/**/skills/**", "plugins/**/agents/**", "plugins/**/commands/**"],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["node", "scripts/check-structural-ratchet.mjs"]
+    },
+    {
+      "id": "saas-lattice",
+      "protects": "The SaaS tutorial-lattice denominator matches the packs on disk.",
+      "ci_job": "validate",
+      "when": ["plugins/saas-packs/**"],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["node", "scripts/generate-saas-tutorial-lattice.mjs", "--check"]
+    },
+    {
+      "id": "disposition-ledger",
+      "protects": "The generated legacy disposition ledger matches the corpus.",
+      "ci_job": "validate",
+      "when": ["plugins/**"],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["node", "scripts/generate-disposition-ledger.mjs", "--check"]
+    },
+    {
+      "id": "epic-1-scorecard",
+      "protects": "The Epic 1 scorecard matches the Git index. Stage your inputs before running it.",
+      "ci_job": "doc-governance",
+      "when": [
+        "000-docs/**",
+        "scripts/ci-correctness-swallows.json",
+        ".github/workflows/**",
+        "CLAUDE.md",
+        ".claude-plugin/**",
+        "plugins/**"
+      ],
+      "target": "repo",
+      "tier": "slow",
+      "command": ["node", "scripts/measure-epic-1.mjs", "--check"],
+      "fix": "git add <inputs> && pnpm run measure:e1 && git add 000-docs/742-RA-DATA-epic-1-scorecard.json"
+    }
+  ],
+  "ci_only": [
+    {
+      "ci_job": "scan-synced-content",
+      "when": ["plugins/**", "sources.yaml"],
+      "why": "The supply-chain scanner needs the pull request's base and waiver context."
+    },
+    {
+      "ci_job": "test",
+      "when": ["plugins/mcp/**", "packages/**", "tests/**", "scripts/**/*.py", "freshie/**"],
+      "why": "The full Python and MCP test suites take minutes and need built packages."
+    },
+    {
+      "ci_job": "marketplace-validation",
+      "when": ["marketplace/**", "plugins/**", ".claude-plugin/**"],
+      "why": "The site build and its budgets take minutes."
+    },
+    {
+      "ci_job": "skill-conform",
+      "when": ["plugins/**/skills/**", "skills/**"],
+      "why": "The conformance run covers the whole corpus."
+    }
+  ]
+}
