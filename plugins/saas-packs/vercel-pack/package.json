@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/vercel-pack",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "description": "Claude Code skill pack for Vercel - 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations",
   "main": "README.md",
   "type": "module",

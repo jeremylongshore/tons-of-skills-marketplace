@@ -1685,7 +1685,7 @@ def calculate_modifiers(path: Path, body: str, fm: dict) -> dict:
     if refs_dir.exists():
         orphan_refs = []
         for match in re.finditer(r"\[([^\]]*)\]\((references/[^)]+)\)", body):
-            ref_target = skill_dir / match.group(2)
+            ref_target = skill_dir / relative_link_file_target(match.group(2))
             if not ref_target.exists():
                 orphan_refs.append(match.group(2))
         if orphan_refs:
@@ -3565,6 +3565,11 @@ def validate_resource_files_exist(path: Path, body: str) -> Tuple[List[str], Lis
     return errors, warnings
 
 
+def relative_link_file_target(target: str) -> str:
+    """Remove the fragment for file checks; do not validate headings or decode URLs."""
+    return target.split("#", 1)[0]
+
+
 def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]]:
     """
     Validate that relative markdown links in SKILL.md point to existing files.
@@ -3594,7 +3599,8 @@ def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]
         if link_target.startswith(("#", "mailto:", "${")):
             continue
 
-        target_path = (skill_dir / link_target).resolve()
+        file_target = relative_link_file_target(link_target)
+        target_path = (skill_dir / file_target).resolve()
 
         # Ensure path doesn't escape skill directory
         try:
@@ -3606,7 +3612,7 @@ def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]
         if not target_path.exists():
             warnings.append(
                 f"[relative-link] Linked file not found: [{link_text}]({link_target}) "
-                f"(expected at {skill_dir.name}/{link_target})"
+                f"(expected at {skill_dir.name}/{file_target})"
             )
 
     return errors, warnings
@@ -5593,6 +5599,42 @@ def populate_compliance_db(
     conn.close()
 
 
+def collect_structural_metrics(repo_root: Path) -> Dict[str, Any]:
+    """Project canonical structural findings without changing validation semantics."""
+    patterns = {
+        "missing_required_frontmatter": re.compile(
+            r"^\[frontmatter\] Missing required field: '([^']+)' \(marketplace\)$"
+        ),
+        "missing_required_sections": re.compile(r"^\[body\] Required section missing: '([^']+)'"),
+    }
+    metrics: Dict[str, Any] = {"schema_version": SCHEMA_VERSION}
+    for name in patterns:
+        for owner in ("first_party", "mirror"):
+            metrics[f"{owner}_{name}"] = []
+
+    for skill_path in find_skill_files(repo_root):
+        rel = skill_path.relative_to(repo_root).as_posix()
+        probe = skill_path.parent
+        owner = "first_party"
+        while probe != repo_root and probe != probe.parent:
+            if (probe / ".source.json").exists():
+                owner = "mirror"
+                break
+            probe = probe.parent
+        result = validate_skill(skill_path, TIER_MARKETPLACE)
+        if result.get("fatal"):
+            raise RuntimeError(f"structural metrics incomplete for {rel}: {result['fatal']}")
+        for error in result.get("errors", []):
+            for name, pattern in patterns.items():
+                match = pattern.match(error)
+                if match:
+                    metrics[f"{owner}_{name}"].append(f"{rel}::{match.group(1)}")
+    for name in patterns:
+        for owner in ("first_party", "mirror"):
+            metrics[f"{owner}_{name}"].sort()
+    return metrics
+
+
 # === MAIN ===
 
 
@@ -5615,7 +5657,7 @@ def main() -> int:
         "--structural-metrics",
         action="store_true",
         help=(
-            "4.1.0 (E8.8): emit missing-required-frontmatter metrics as JSON and exit. "
+            "4.1.0 (E8.8/E8.9): emit missing-required-frontmatter and body-section metrics as JSON and exit. "
             "First-party and provenance-marked mirror records are reported separately so "
             "the remediation ratchet can fail closed without editing upstream-owned files."
         ),
@@ -6037,35 +6079,7 @@ def main() -> int:
         return 0
 
     if args.structural_metrics:
-
-        def _is_mirror(path: Path) -> bool:
-            probe = path.parent
-            while probe != repo_root and probe != probe.parent:
-                if (probe / ".source.json").exists():
-                    return True
-                probe = probe.parent
-            return False
-
-        missing_pattern = re.compile(r"^\[frontmatter\] Missing required field: '([^']+)' \(marketplace\)$")
-        first_party: List[str] = []
-        mirrors: List[str] = []
-        for skill_path in find_skill_files(repo_root):
-            rel = str(skill_path.relative_to(repo_root))
-            result = validate_skill(skill_path, TIER_MARKETPLACE)
-            for error in result.get("errors", []):
-                match = missing_pattern.match(error)
-                if not match:
-                    continue
-                member = f"{rel}::{match.group(1)}"
-                (mirrors if _is_mirror(skill_path) else first_party).append(member)
-        import json as _json
-
-        metrics = {
-            "schema_version": SCHEMA_VERSION,
-            "first_party_missing_required_frontmatter": sorted(first_party),
-            "mirror_missing_required_frontmatter": sorted(mirrors),
-        }
-        print(_json.dumps(metrics, indent=1))
+        print(json_module.dumps(collect_structural_metrics(repo_root), indent=1))
         return 0
 
     # Determine what to validate

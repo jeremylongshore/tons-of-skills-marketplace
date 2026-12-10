@@ -5,6 +5,15 @@ All notable changes to the Jeremy Plugin Tool will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- README and `/demo-skills` still described the plugin as Skills Powerkit, listed a fifth "Marketplace Manager" skill that was removed in 2.0.0, and gave the install command for the retired `skills-powerkit` name. Both now describe the four shipped skills and install `jeremy-plugin-tool`.
+- Skills, references and `/create-plugin` told the reader to run `./scripts/validate-all-plugins.sh` (or `validate-all.sh`), which no longer exists in the repository. They now name the current validator, `python3 scripts/validate-skills-schema.py --marketplace`.
+- `/create-plugin` Step 5 called the bundled validator through a path that does not resolve from a command.
+- `npm run sync-marketplace` corrected to `pnpm run sync-marketplace`.
+
 ## [2.0.0] - 2025-12-22
 
 ### 🎉 Major Transformation: skills-powerkit → jeremy-plugin-tool

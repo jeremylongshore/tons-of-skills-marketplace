@@ -1,6 +1,6 @@
 # Scripts
 
-Bundled resources for skills-powerkit skill
+Bundled resources for the jeremy-plugin-tool plugin
 
 - [ ] plugin_creator.py: Automates the creation of plugin files and directory structure.
 - [ ] plugin_validator.py: Validates the plugin.json schema, required files, and markdown frontmatter.

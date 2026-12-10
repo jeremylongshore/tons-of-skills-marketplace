@@ -10,7 +10,7 @@ Intent Solutions is a Claude Partner Network Select Services Partner.
 
 **A model-agnostic agent-skills platform.** The canonical layer is harness-free by construction; [Claude Code](https://code.claude.com/docs/en/) is currently the verified-native harness. Other harnesses remain engineering candidates until their native-path integration is verified; source research alone is never presented as public support.
 
-[![Release](https://img.shields.io/badge/release-v4.33.0-green)](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/latest)
+[![Release](https://img.shields.io/badge/release-v4.34.0-green)](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/latest)
 [![CLI](https://img.shields.io/badge/CLI-ccpi-blueviolet?logo=npm)](https://www.npmjs.com/package/@intentsolutionsio/ccpi)
 [![Plugins](https://img.shields.io/badge/plugins-428-blue)](https://tonsofskills.com/explore)
 [![Skills](https://img.shields.io/badge/skills-2716-green)](https://tonsofskills.com/skills)
@@ -179,6 +179,14 @@ Start with the contribution guide, then the intake and review standards every su
 
 External plugins are hosted **mirror-by-default**: the contributor's repository stays the source of truth, every mirrored source is pinned in a content lockfile, and upstream credit — author, license, resolved commit — is recorded in the mirror itself. Improvements flow by upstreaming to the author's repository, never by silently editing the mirror. The full decision record is [the external-sync model](000-docs/694-AT-DECR-external-sync-mirror-by-default-model.md).
 
+The [source provenance pilot](docs/PROVENANCE.md) adds five offline observation records and reports coverage and license-declaration conflicts. These records do not attest redistribution rights or replace the source lockfile.
+
+[Native publication SBOM retention](docs/SBOM.md) binds retained dependency-bill text to signed publication digests and documents the remaining archive coverage.
+
 ## License
 
 MIT for the repository scaffolding and first-party tooling; each plugin carries its own license in its manifest, and mirrored plugins keep their upstream license verbatim.
+
+## Trademarks
+
+Tons of Skills is an independent marketplace operated by intentsolutions.io LLC, not an Anthropic product. Claude and Claude Code are trademarks of Anthropic. Plugin listings do not imply Anthropic's sponsorship or endorsement.

@@ -37,6 +37,16 @@ The bar scales with the tier — a bigger claim carries more paperwork, not a bi
    (`<like this>`) mark every blank.
 4. **Link the issue from your PR** (`Closes #N` or `Refs #N`) with the docs included.
 
-Each template is deliberately short (under ~80 lines). If your filled-in version is
+Start with the short core sections. The PRD and ADR include a conditional
+operator/forge extension for pain/evaluation traceability, verified surfaces and
+progressive disclosure; use it for that scope rather than imposing it on every
+micro-skill. If your filled-in version is
 shorter than the template, that's fine — completeness beats length, same as the rest of
 the marketplace bar.
+
+Skill Creator's installed `references/prd-template.md` and
+`references/ard-template.md` are generated copies of these two templates. Refresh
+with `node scripts/sync-skill-doc-templates.mjs` from the marketplace root; verify
+with `node scripts/sync-skill-doc-templates.mjs --check`. Edit the templates here,
+then regenerate. Existing ARD filenames remain supported as architecture records;
+they do not create a second template authority.

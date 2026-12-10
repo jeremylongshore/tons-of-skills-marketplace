@@ -6,6 +6,16 @@
 
 export const GENERATED_ARTIFACT_REGISTRY = [
   {
+    id: 'skill-creator-document-templates',
+    kind: 'generated_projection',
+    tracking: 'tracked',
+    pattern:
+      /^plugins\/skill-enhancers\/skill-creator\/skills\/skill-creator\/references\/(?:prd|ard)-template\.md$/,
+    canonical: 'templates/skill-docs/PRD.md and ADR.md',
+    regenerate: 'node scripts/sync-skill-doc-templates.mjs',
+    why: 'Self-contained installed authoring templates; byte parity is checked by the submission-documents CI job',
+  },
+  {
     id: 'epic-1-scorecard',
     kind: 'generated_projection',
     tracking: 'tracked',
@@ -159,6 +169,17 @@ export const GENERATED_ARTIFACT_REGISTRY = [
     canonical: 'marketplace/src/data/*.json',
     regenerate: 'cd marketplace && npm run build   (or: node scripts/copy-public-data.mjs)',
     why: 'runtime static-asset copy of the canonical build data; ~28.5MB when tracked',
+  },
+  {
+    id: 'cowork-build-receipt',
+    kind: 'generated_projection',
+    tracking: 'untracked',
+    pattern: /^marketplace\/public\/cowork-build\.json$/,
+    pathspec: ':(top)marketplace/public/cowork-build.json',
+    glob: 'marketplace/public/cowork-build.json',
+    canonical: 'checked-out Git HEAD/state and marketplace/public/downloads/manifest.json',
+    regenerate: 'node scripts/build-cowork-receipt.mjs',
+    why: 'build-specific source and manifest binding; never commit a stale receipt',
   },
   {
     id: 'cowork-downloads',

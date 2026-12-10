@@ -14,7 +14,7 @@ description: 'Configure Vercel across development, preview, and production envir
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*)
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

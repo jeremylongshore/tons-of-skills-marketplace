@@ -30,11 +30,11 @@ When activated, I will:
 
 4. **Add to Marketplace Catalog**
    - Update `.claude-plugin/marketplace.extended.json`
-   - Run `npm run sync-marketplace` automatically
+   - Run `pnpm run sync-marketplace` automatically
    - Validate catalog schema
 
 5. **Validate Everything**
-   - Run `./scripts/validate-all.sh` on new plugin
+   - Run `python3 scripts/validate-skills-schema.py --marketplace` on new plugin
    - Check JSON syntax with `jq`
    - Verify frontmatter in markdown files
    - Ensure scripts are executable

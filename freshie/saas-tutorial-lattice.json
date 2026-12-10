@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "5d390347dc8b48a33d15ce9df2927dfa081ccf1f7002e40b985c46e2ea470dcc",
+    "catalog_sha256": "83aea34f0cf61025a7082ae07ddb52b88b035f61d71242ce970c9f5fd370597e",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "dcc9cbc37e6e117809bb4250c177c9b751d51f8cf44cd5172bf8930fb969affa",
-    "tracked_inventory_sha256": "9c7cd6c11053ece4a7d4670950316f17ce0ebc7946a95dda7db53195bf25a543"
+    "curated_manifest_sha256": "24a5651cc7e7a5ee8629f21bb2e8483cb2d3b13fb4ac3bf9a38bb72d9e1a1592",
+    "tracked_inventory_sha256": "7992161f3aaa6423bf344b0a9f4c2d4cc561bd81d54af5c5ee5aa56357a6751a"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -198,8 +198,8 @@
       "candidate_basis_points": 10000,
       "verification_grade": "A",
       "verification_score": 90,
-      "pack_inventory_sha256": "767902f7cda8b940864b245cbf28351f712e866afd81aac4d3a0d23c450c6c9b",
-      "candidate_set_sha256": "ccc301ac874dc288bbdd675869bcfdd99a6901650b3aecf395f2a7ba9672ba06",
+      "pack_inventory_sha256": "299872154a97e3560b4391ab87ecefb0181b32dbcf6726ab7a9485cb7491922a",
+      "candidate_set_sha256": "bc8687d1e847ebbda827465d89190aa0c1a29a9b4a4d51ebc87212012223b84f",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -1050,8 +1050,8 @@
       "candidate_basis_points": 9333,
       "verification_grade": "A",
       "verification_score": 92,
-      "pack_inventory_sha256": "a6352b234ac9a92638f71b2470690b97dba66fa23b8442e67e65fb072d9a74d5",
-      "candidate_set_sha256": "57b42d8d7a38f1db044230b0c8a7b7f2f3b2534a672e0f003f8d207b127ca601",
+      "pack_inventory_sha256": "82273709c92154a2f2d7ced5f8885170ddbd8e2eb79d2fe96459d1764961c467",
+      "candidate_set_sha256": "f909949106230b5be11b13374ff7d347570ac468cf7112d4faf66b1d91ea7991",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -1098,8 +1098,8 @@
       "candidate_basis_points": 9000,
       "verification_grade": "A",
       "verification_score": 91,
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "6f9d8543c1aa7ba9b070a44651d554b78ffc37d6317285faf45f8eb780ea50ac",
+      "candidate_set_sha256": "21961aaae0bd603d17bd11d0a6d09c5b91066d9af84163f7435f712f7bcadcdc",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -16003,14 +16003,14 @@
     {
       "name": "hootsuite-pack",
       "source": "plugins/saas-packs/hootsuite-pack",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "verification": {
         "grade": "A",
         "score": 90
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/hootsuite-pack",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -16019,8 +16019,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "767902f7cda8b940864b245cbf28351f712e866afd81aac4d3a0d23c450c6c9b",
-      "candidate_set_sha256": "ccc301ac874dc288bbdd675869bcfdd99a6901650b3aecf395f2a7ba9672ba06",
+      "pack_inventory_sha256": "299872154a97e3560b4391ab87ecefb0181b32dbcf6726ab7a9485cb7491922a",
+      "candidate_set_sha256": "bc8687d1e847ebbda827465d89190aa0c1a29a9b4a4d51ebc87212012223b84f",
       "skill_count": 18,
       "catalog_declared_skill_count": 18,
       "tutorial_lattice_count": 18,
@@ -29050,8 +29050,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "487ba0aeb8570c98f12430fed0d43c0024c96bcd9bd23b51efd33d15de2fd6bd",
-      "candidate_set_sha256": "5e59caef1d60965ffe86ad7382c25a2e42a6225ee72e4561724ff4b2d73b90ee",
+      "pack_inventory_sha256": "6f9d8543c1aa7ba9b070a44651d554b78ffc37d6317285faf45f8eb780ea50ac",
+      "candidate_set_sha256": "21961aaae0bd603d17bd11d0a6d09c5b91066d9af84163f7435f712f7bcadcdc",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 27,
@@ -32785,14 +32785,14 @@
     {
       "name": "vercel-pack",
       "source": "plugins/saas-packs/vercel-pack",
-      "version": "1.18.0",
+      "version": "1.20.0",
       "verification": {
         "grade": "A",
         "score": 92
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/vercel-pack",
-        "version": "1.0.3",
+        "version": "1.0.5",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -32801,8 +32801,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "a6352b234ac9a92638f71b2470690b97dba66fa23b8442e67e65fb072d9a74d5",
-      "candidate_set_sha256": "57b42d8d7a38f1db044230b0c8a7b7f2f3b2534a672e0f003f8d207b127ca601",
+      "pack_inventory_sha256": "82273709c92154a2f2d7ced5f8885170ddbd8e2eb79d2fe96459d1764961c467",
+      "candidate_set_sha256": "f909949106230b5be11b13374ff7d347570ac468cf7112d4faf66b1d91ea7991",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 28,

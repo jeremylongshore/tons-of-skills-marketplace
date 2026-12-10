@@ -2,7 +2,7 @@
 // check-structural-ratchet.mjs — Blueprint 727 E8 structural-debt boundary.
 //
 // The canonical validator owns classification. This gate pins editable,
-// first-party missing-required-frontmatter records by count, sorted-set hash,
+// first-party missing-required-frontmatter and body-section records by count, sorted-set hash,
 // and members. Growth and equal-count swaps fail. Provenance-marked mirror
 // findings are not "fixed" locally: every affected skill must instead have a
 // QUARANTINE row in the disposition ledger.
@@ -17,7 +17,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE = resolve(ROOT, 'scripts/structural-ratchet-baseline.json');
 const LEDGER = resolve(ROOT, 'freshie/disposition-ledger.json');
 const WRITE = process.argv.includes('--write');
-const REQUIRED_CLASS = 'first_party_missing_required_frontmatter';
+const REQUIRED_CLASSES = {
+  first_party_missing_required_frontmatter: 'mirror_missing_required_frontmatter',
+  first_party_missing_required_sections: 'mirror_missing_required_sections',
+};
 
 const sha = (items) => createHash('sha256').update(items.join('\n')).digest('hex');
 
@@ -48,8 +51,10 @@ export function validateBaseline(baseline) {
     failures.push('baseline must declare classes');
     return failures;
   }
-  if (!Object.hasOwn(baseline.classes, REQUIRED_CLASS)) {
-    failures.push(`baseline is missing required class ${REQUIRED_CLASS}`);
+  for (const name of Object.keys(REQUIRED_CLASSES)) {
+    if (!Object.hasOwn(baseline.classes, name)) {
+      failures.push(`baseline is missing required class ${name}`);
+    }
   }
   for (const [name, entry] of Object.entries(baseline.classes)) {
     if (!Number.isInteger(entry?.count) || entry.count < 0 || !Array.isArray(entry.members)) {
@@ -62,15 +67,37 @@ export function validateBaseline(baseline) {
     if (entry.set_sha256 !== sha(entry.members)) {
       failures.push(`${name}: baseline set_sha256 does not match members`);
     }
-    if (name === REQUIRED_CLASS && entry.count !== 0) {
+    if (Object.hasOwn(REQUIRED_CLASSES, name) && entry.count !== 0) {
       failures.push(`${name}: the achieved zero target may not be raised`);
     }
   }
   return failures;
 }
 
+export function validateMetrics(metrics) {
+  const failures = [];
+  if (typeof metrics?.schema_version !== 'string') {
+    failures.push('current validator metrics must declare a string schema_version');
+  }
+  for (const name of [...Object.keys(REQUIRED_CLASSES), ...Object.values(REQUIRED_CLASSES)]) {
+    if (!Array.isArray(metrics?.[name])) {
+      failures.push(`${name}: current validator metrics must be an array`);
+    } else {
+      for (const member of metrics[name]) {
+        try {
+          if (typeof member !== 'string') throw new Error('not a string');
+          skillPath(member);
+        } catch {
+          failures.push(`${name}: malformed validator member`);
+        }
+      }
+    }
+  }
+  return failures;
+}
+
 export function compare(baseline, current) {
-  const failures = validateBaseline(baseline);
+  const failures = [...validateBaseline(baseline), ...validateMetrics(current)];
   if (baseline.schema_version !== current.schema_version) {
     failures.push(
       `schema version changed ${baseline.schema_version} → ${current.schema_version}; review and re-pin`,
@@ -79,7 +106,6 @@ export function compare(baseline, current) {
   for (const [name, baseEntry] of Object.entries(baseline.classes ?? {})) {
     const nowMembers = current[name];
     if (!Array.isArray(nowMembers)) {
-      failures.push(`${name}: current validator metrics must be an array`);
       continue;
     }
     const baseSet = new Set(baseEntry.members ?? []);
@@ -119,12 +145,13 @@ export function checkMirrorDisposition(members, ledger) {
 
 function main() {
   const metrics = collectMetrics();
-  const classMembers = metrics.first_party_missing_required_frontmatter;
-  const mirrorMembers = metrics.mirror_missing_required_frontmatter;
-  if (!Array.isArray(classMembers) || !Array.isArray(mirrorMembers)) {
-    console.error('structural-ratchet: FAIL — canonical validator omitted a required metric array');
+  const metricFailures = validateMetrics(metrics);
+  if (metricFailures.length > 0) {
+    for (const failure of metricFailures) console.error(`structural-ratchet: FAIL — ${failure}`);
     process.exit(1);
   }
+  const firstParty = Object.entries(REQUIRED_CLASSES).map(([name]) => [name, metrics[name]]);
+  const mirrorMembers = Object.values(REQUIRED_CLASSES).flatMap((name) => metrics[name]);
   const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
   const mirrorCheck = checkMirrorDisposition(mirrorMembers, ledger);
   if (mirrorCheck.failures.length > 0) {
@@ -135,9 +162,10 @@ function main() {
   }
 
   if (WRITE) {
-    if (classMembers.length !== 0) {
+    const nonzero = firstParty.filter(([, members]) => members.length !== 0);
+    if (nonzero.length !== 0) {
       console.error(
-        `structural-ratchet: FAIL — refusing to write a nonzero first-party baseline (${classMembers.length})`,
+        `structural-ratchet: FAIL — refusing to write a nonzero first-party baseline (${nonzero.map(([name, members]) => `${name}=${members.length}`).join('; ')})`,
       );
       process.exit(1);
     }
@@ -152,17 +180,20 @@ function main() {
         first_party_records: 1,
         mirror_records: 727,
       },
-      classes: {
-        first_party_missing_required_frontmatter: {
-          count: classMembers.length,
-          set_sha256: sha(classMembers),
-          members: classMembers,
-        },
-      },
+      classes: Object.fromEntries(
+        firstParty.map(([name, members]) => [
+          name,
+          {
+            count: members.length,
+            set_sha256: sha(members),
+            members,
+          },
+        ]),
+      ),
     };
     writeFileSync(BASELINE, `${JSON.stringify(pinned, null, 2)}\n`);
     console.log(
-      `structural-ratchet: baseline written (first_party_missing_required_frontmatter=${classMembers.length}; ${mirrorMembers.length} mirror records quarantined)`,
+      `structural-ratchet: baseline written (${firstParty.map(([name, members]) => `${name}=${members.length}`).join('; ')}; ${mirrorMembers.length} mirror records quarantined)`,
     );
     return;
   }
@@ -177,15 +208,8 @@ function main() {
     process.exit(1);
   }
 
-  const baselineCount = baseline.classes.first_party_missing_required_frontmatter.count;
-  if (classMembers.length < baselineCount) {
-    console.log(
-      `structural-ratchet: OK — first-party debt SHRANK (${baselineCount} → ${classMembers.length}); lock it in with --write`,
-    );
-    return;
-  }
   console.log(
-    `structural-ratchet: OK (first-party missing-required-frontmatter=${classMembers.length}; ` +
+    `structural-ratchet: OK (${firstParty.map(([name, members]) => `${name}=${members.length}`).join('; ')}; ` +
       `${mirrorMembers.length} mirror records across ${mirrorCheck.paths.length} quarantined skills; ` +
       `schema ${baseline.schema_version})`,
   );

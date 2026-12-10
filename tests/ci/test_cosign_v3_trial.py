@@ -25,7 +25,12 @@ class CosignTrialContract(unittest.TestCase):
         events = self.workflow.get("on", self.workflow.get(True))
         self.assertEqual(set(events), {"workflow_run", "workflow_dispatch"})
         self.assertEqual(
-            events["workflow_run"], {"workflows": ["Validate Plugins"], "types": ["completed"], "branches": ["main"]}
+            events["workflow_run"],
+            {
+                "workflows": ["Validate Plugins", "Deploy tonsofskills.com to VPS"],
+                "types": ["completed"],
+                "branches": ["main"],
+            },
         )
         option = events["workflow_dispatch"]["inputs"]["cosign_v3_trial"]
         self.assertEqual(option["type"], "boolean")
@@ -96,6 +101,8 @@ process.stdout.write(JSON.stringify(cases.map(({github, inputs}) =>
                     "repository": "owner/repo",
                     "event": {
                         "workflow_run": {
+                            "name": "Validate Plugins",
+                            "path": ".github/workflows/validate-plugins.yml",
                             "event": event,
                             "head_branch": branch,
                             "head_sha": sha,
@@ -210,7 +217,9 @@ process.stdout.write(JSON.stringify(cases.map(github => !!check(github, {}))));
                     binary.mkdir()
                     helper = pathlib.Path("ci/emit-evidence/merge-check-pages.mjs")
                     if kind == "publication":
-                        helper = pathlib.Path(controls["with"]["path"]) / controls["with"]["sparse-checkout"]
+                        selected = controls["with"]["sparse-checkout"].splitlines()
+                        self.assertIn("ci/emit-evidence/merge-check-pages.mjs", selected)
+                        helper = pathlib.Path(controls["with"]["path"]) / "ci/emit-evidence/merge-check-pages.mjs"
                         self.assertFalse((work / "ci/emit-evidence/merge-check-pages.mjs").exists())
                     (work / helper).parent.mkdir(parents=True)
                     (work / helper).write_text((ROOT / "ci/emit-evidence/merge-check-pages.mjs").read_text())

@@ -13,7 +13,7 @@ description: 'Implement a Vercel reference architecture with layered project str
 
   '
 allowed-tools: Read, Write, Edit, Grep
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -67,7 +67,7 @@ my-vercel-app/
 │   ├── components/            # React components
 │   │   ├── ui/                # Design system primitives
 │   │   └── features/          # Feature-specific components
-│   └── middleware.ts          # Edge Middleware (auth, redirects)
+│   └── middleware.ts          # Routing Middleware (auth, redirects)
 ├── vercel.json                # Vercel configuration
 ├── next.config.js             # Next.js configuration
 ├── tsconfig.json
@@ -155,7 +155,7 @@ export async function POST(request: NextRequest) {
 }
 ```
 
-### Step 5: Edge Middleware for Auth
+### Step 5: Routing Middleware for Auth
 
 ```typescript
 // src/middleware.ts
@@ -260,7 +260,7 @@ export async function GET() {
 - Layered project structure with clear separation of concerns
 - Typed environment variables validated at startup
 - Lazy-initialized database client minimizing cold starts
-- Edge Middleware handling authentication before server layer
+- Routing Middleware handling authentication before server layer
 - Health check endpoint for deployment verification
 
 ## Error Handling
@@ -282,7 +282,7 @@ Implement edge middleware only for routing and authorization decisions, keep dat
 
 - [Next.js Project Structure](https://nextjs.org/docs/getting-started/project-structure)
 - [Vercel Project Configuration](https://vercel.com/docs/project-configuration)
-- [Middleware Documentation](https://vercel.com/docs/functions/edge-middleware)
+- [Middleware Documentation](https://vercel.com/docs/routing-middleware)
 - [API Routes (App Router)](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)
 
 ## Next Steps

@@ -25,7 +25,7 @@ Deploy, scale, and operate Vercel applications with real API endpoints (`api.ver
 | S03 | `vercel-local-dev-loop` | Run `vercel dev`, manage `.env` files, test functions locally with Vitest |
 | S04 | `vercel-sdk-patterns` | Typed REST API client wrapper with pagination, retry, and error classes |
 | S05 | `vercel-deploy-preview` | Create preview deployments via CLI and API, configure deployment protection |
-| S06 | `vercel-edge-functions` | Build Edge Functions with geo headers, middleware, streaming, Edge Config |
+| S06 | `vercel-edge-functions` | Build Edge Functions with geo headers, middleware, streaming, Global Config |
 | S07 | `vercel-common-errors` | Diagnose BUILD_FAILED, FUNCTION_INVOCATION_TIMEOUT, 404s, and env var issues |
 | S08 | `vercel-debug-bundle` | Collect deployment state, function logs, and platform status for support tickets |
 | S09 | `vercel-rate-limits` | Handle API 429s with retry, implement WAF rate limiting with @vercel/firewall |

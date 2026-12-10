@@ -3,7 +3,7 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "7b7d1dfafc59d4e09859dee98f33bd46c611c6b44e3ac5e6d5a2ba46082b3072",
+    "sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
     "artifact_count": 3307
   },
   "rule_order": [
@@ -28805,7 +28805,7 @@
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-data-handling/SKILL.md",
       "grade": "A",
-      "score": 95,
+      "score": 92,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
