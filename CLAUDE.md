@@ -28,8 +28,13 @@ Full protocol (loaded by every session under `/home/jeremy`): `/home/jeremy/CLAU
 # Before ANY commit — regenerates marketplace.json, plugin package.jsons, README TOC
 pnpm run sync-marketplace
 
-# Quick sanity check (~30s)
-./scripts/quick-test.sh
+# Local checks for what you changed (seconds). Decided by scripts/ci/change-impact.json.
+# Exit 0 = every applicable check ran and passed; 1 = a check failed; 2 = a check could not run.
+pnpm run check:changed                          # same as ./scripts/quick-test.sh
+pnpm run check:changed -- --explain             # what would run and why; runs nothing
+pnpm run check:changed -- --slow                # add the checks that take minutes (scorecard, curated mirror, ratchets)
+pnpm run check:changed -- --title "fix(ci): …"  # also check a pull request title against .github/.commit-rules.json
+./scripts/quick-test.sh --full                  # install + build packages (not the site) + lint + all of the above
 
 # Build & test
 pnpm install && pnpm build

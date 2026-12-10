@@ -100,6 +100,15 @@
       "fix": "uvx --from ruff==0.15.22 ruff format <file>"
     },
     {
+      "id": "shellcheck",
+      "protects": "Changed plugin shell scripts pass shellcheck at the severity CI uses.",
+      "ci_job": "shellcheck-skills",
+      "when": ["plugins/**/*.sh"],
+      "target": "files",
+      "tier": "fast",
+      "command": ["shellcheck", "--severity=warning", "--shell=bash", "{files}"]
+    },
+    {
       "id": "node-unit-tests",
       "protects": "A changed script's own unit suite passes.",
       "ci_job": "validate",
