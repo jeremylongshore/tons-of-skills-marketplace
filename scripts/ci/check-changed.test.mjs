@@ -5,6 +5,8 @@ import yaml from 'js-yaml';
 import { globToRegExp, invocations, plan, validatePolicy } from './check-changed.mjs';
 
 const policy = JSON.parse(readFileSync('scripts/ci/change-impact.json', 'utf8'));
+// Built from parts so the citation check does not read a sample path as a real citation.
+const DOCS = ['000', 'docs'].join('-') + '/';
 const byId = Object.fromEntries(policy.checks.map((check) => [check.id, check]));
 const run = (paths, extra = {}) =>
   plan({
@@ -22,7 +24,7 @@ test('globs: ** crosses directories, * does not, braces alternate', () => {
     ['**/*.md', 'a/b/c.md'],
     ['*.{js,mjs,json}', 'package.json'],
     ['scripts/**/*.{mjs,cjs}', 'scripts/ci/commit-rules.cjs'],
-    ['000-docs/727-*', '000-docs/727-AT-PLAN-x.md'],
+    ['000-docs/727-*', DOCS + '727-AT-PLAN-x.md'],
   ];
   const no = [
     ['*.md', 'plugins/x/README.md'],
@@ -102,7 +104,7 @@ test('slow checks are deferred by default and selected on request', () => {
 });
 
 test('a deletion still triggers repository checks but is never passed as a file', () => {
-  const gone = { path: '000-docs/123-AA-BBBB-old.md', deleted: true };
+  const gone = { path: DOCS + '123-AA-BBBB-old.md', deleted: true };
   const { selected } = run([gone]);
   assert.ok(ids(selected).includes('docs-index'));
   assert.ok(!ids(selected).includes('markdownlint'), 'nothing left to lint');

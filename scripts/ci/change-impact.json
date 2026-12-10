@@ -228,6 +228,168 @@
       "command": ["node", "scripts/check-mirror-file-ownership.mjs"]
     },
     {
+      "id": "doc-citations",
+      "protects": "Every 000-docs path a tracked file cites is a tracked file (reads the Git index).",
+      "ci_job": "doc-governance",
+      "when": [
+        "**/*.md",
+        "**/*.mjs",
+        "**/*.cjs",
+        "**/*.js",
+        "**/*.ts",
+        "**/*.py",
+        "**/*.sh",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.json",
+        "**/*.astro"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-doc-citations.mjs"],
+      "fix": "Correct the cited path, or `git add -f` the cited document. In a test fixture, build the sample path from parts so it is not read as a citation."
+    },
+    {
+      "id": "internal-doc-links",
+      "protects": "Relative links between tracked documents resolve.",
+      "ci_job": "validate",
+      "when": ["**/*.md"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-internal-doc-links.mjs"]
+    },
+    {
+      "id": "docs-ignore-policy",
+      "protects": "The 000-docs ignore rules still classify the fixture paths as intended.",
+      "ci_job": "doc-governance",
+      "when": ["000-docs/**", ".gitignore"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-docs-ignore-policy.mjs"]
+    },
+    {
+      "id": "dead-domain",
+      "protects": "The retired domain does not appear on an actionable surface.",
+      "ci_job": "doc-governance",
+      "when": [
+        "**/*.md",
+        "**/*.mjs",
+        "**/*.cjs",
+        "**/*.js",
+        "**/*.ts",
+        "**/*.py",
+        "**/*.sh",
+        "**/*.yml",
+        "**/*.yaml",
+        "**/*.json",
+        "**/*.astro"
+      ],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-dead-domain.mjs"]
+    },
+    {
+      "id": "readme-contract",
+      "protects": "The README keeps its landing contract.",
+      "ci_job": "doc-governance",
+      "when": ["README.md"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-readme-contract.mjs"]
+    },
+    {
+      "id": "readme-toc",
+      "protects": "The README plugin table matches the catalog.",
+      "ci_job": "validate",
+      "when": ["README.md", ".claude-plugin/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/generate-readme-toc.mjs", "--check"],
+      "fix": "pnpm run sync-marketplace"
+    },
+    {
+      "id": "identity-compatibility",
+      "protects": "The post-rename repository identities are used where each one is required.",
+      "ci_job": "doc-governance",
+      "when": ["**/*.md", "**/*.json", "**/*.astro", "**/*.yml"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-identity-compatibility.mjs"]
+    },
+    {
+      "id": "published-count-cohorts",
+      "protects": "Every published count names the cohort it counts.",
+      "ci_job": "validate",
+      "when": ["**/*.md", "marketplace/src/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-published-count-cohorts.mjs"]
+    },
+    {
+      "id": "catalog-invariants",
+      "protects": "Each catalog entry's path matches its category.",
+      "ci_job": "validate",
+      "when": [".claude-plugin/**", "plugins/**/.claude-plugin/plugin.json"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["python3", "scripts/validate-catalog-invariants.py"]
+    },
+    {
+      "id": "version-surfaces",
+      "protects": "The version surfaces of each plugin agree.",
+      "ci_job": "validate",
+      "when": ["plugins/**", ".claude-plugin/**", "packages/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/reconstruct-versions.mjs", "--check"]
+    },
+    {
+      "id": "codeowners",
+      "protects": "The per-plugin CODEOWNERS block matches the plugin directories.",
+      "ci_job": "codeowners-drift",
+      "when": ["plugins/**/.claude-plugin/plugin.json", ".github/CODEOWNERS"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/generate-codeowners.mjs", "--check"],
+      "fix": "node scripts/generate-codeowners.mjs"
+    },
+    {
+      "id": "privileged-action-pins",
+      "protects": "Actions in privileged workflows are pinned to a commit.",
+      "ci_job": "validate",
+      "when": [".github/workflows/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-privileged-action-pins.mjs"]
+    },
+    {
+      "id": "ci-deadlines",
+      "protects": "No dated report-only waiver in CI has expired.",
+      "ci_job": "validate",
+      "when": [".github/workflows/**", "scripts/**"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["python3", "scripts/check-ci-deadlines.py"]
+    },
+    {
+      "id": "mirror-licenses",
+      "protects": "Every mirrored plugin carries a licence.",
+      "ci_job": "validate",
+      "when": ["sources.yaml", "plugins/**/.source.json", "plugins/**/LICENSE*"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/check-mirror-licenses.mjs"]
+    },
+    {
+      "id": "mcp-config",
+      "protects": "Every .mcp.json passes the structural gate.",
+      "ci_job": "validate",
+      "when": ["**/.mcp.json", ".mcp.json"],
+      "target": "repo",
+      "tier": "fast",
+      "command": ["node", "scripts/validate-mcp-config.mjs", "--gate-unambiguous"]
+    },
+    {
       "id": "curated-mirror",
       "protects": "skills/.curated/ matches the plugin skills it mirrors.",
       "ci_job": "promote-curated-check",
