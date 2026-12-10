@@ -443,6 +443,12 @@ Key tables: `skill_compliance` (scores, grades, JRig columns) and `forge_proofs`
 
 Patch version bumps happen automatically on PR (via `auto-bump-on-pr.yml`). For minor/major bumps, hand-edit the version in the same PR. Merge to main triggers publish + tag + GitHub Release via `publish-changed-packages.yml`. See `RELEASING.md` for the full operator flow.
 
+A publish run picks up every first-party package whose version differs from the floor commit in
+`scripts/ci/publish-window.json`, has no release tag yet and is not already on npm, so a run that is
+cancelled or never approved loses nothing. Versions last changed before the floor are never picked up automatically;
+that backlog is released only through the manual publish-all workflow, which is the owner's call.
+Nothing publishes without the `npm-production` approval.
+
 ## Where knowledge lives (one owner per kind)
 
 | Kind of knowledge                                     | Owner                                                                                    |

@@ -55,6 +55,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A package whose publish run never ran is no longer lost.** The automatic publisher compared each commit
+  with its parent, so a version bump was proposed once, by the run for its own commit. If that run was
+  cancelled, replaced or never approved, no later run looked again. It now compares with a fixed floor commit
+  (`scripts/ci/publish-window.json`) and leaves out versions that already carry a release tag or are already
+  on npm, so a bump stays a candidate until it is released. A version that was tagged but never reached npm,
+  and a package renamed since the floor, are reported as warnings for a person to handle. Versions last changed before the floor (181 packages bumped between August
+  and October 2026 and never published) are deliberately not picked up; releasing them is an owner decision
+  through the manual publish-all workflow. The run's summary page now lists what one approval will publish.
 - **Pull-request runs no longer cancel a queued publish.** The publish workflow started for every completion
   of `Validate Plugins`, including pull-request runs that it then refused. Each of those starts cancelled the
   publish run already queued behind the `npm-production` approval (86 of the last 100 runs were cancelled with

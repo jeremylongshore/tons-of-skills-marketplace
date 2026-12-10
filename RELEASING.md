@@ -66,6 +66,47 @@ Two ways:
 1. Push to a branch starting with `automation/` (e.g., `automation/npm-stats`, `automation/external-sync`). The workflow skips these to avoid self-bumping its own generated PRs.
 2. Add `[skip auto-bump]` to the PR title or body.
 
+## Which packages a publish run picks up
+
+A publish run starts when `Validate Plugins` succeeds on a push to `main`. Its `detect` job compares
+each first-party package's version at that commit with its version at one fixed older commit, the
+**floor** recorded in `scripts/ci/publish-window.json`. A package is a candidate when:
+
+- its version differs from the floor's (or the package is new since the floor), and
+- no release tag `@scope/name@version` exists for that version, and
+- the public npm registry does not already have that exact version.
+
+So a version bump stays a candidate on every run until it is tagged or on npm. A run that is
+cancelled, replaced by a newer run, or never approved loses nothing: the next run proposes the same
+packages again. (Before 2026-12-10 the comparison was with the parent commit, and a package whose
+run never published was never looked at again.)
+
+Git decides what can be a candidate. The registry lookup can only remove one, so that a run with
+nothing new does not ask anyone to approve a no-op. If the registry gives no clear answer the
+candidate stays, and the publish job checks npm again before each publish.
+
+What this does not do:
+
+- **Versions last changed before the floor are never picked up**, whatever npm says. Releasing
+  those is a deliberate act: the manual `publish-all-packages.yml` workflow, dry run first.
+- **A version that already has a release tag is never retried.** The run pushes the tag before it
+  publishes, so a run that fails or stops between the two leaves a tag with nothing on npm. The
+  `detect` job raises a warning naming that version on every later run. Bump the patch version to
+  retry.
+- **A package renamed since the floor is never published automatically.** The `detect` job raises a
+  warning and carries on with the other packages. Release it by hand; the warning stops once its
+  release tag exists.
+- **Nothing is published without the `npm-production` approval.** The `detect` job writes the list
+  of packages to the run's summary page, so the approver sees exactly what one approval ships.
+
+Only one publish run waits for approval at a time, and one more can queue behind it. A newer run
+replaces the queued one. That is safe now, because the newer run proposes everything the replaced
+one did.
+
+Move the floor only in a reviewed pull request, to a commit on `main`, after confirming that no
+package changed version between the old and new floor without being released. The script refuses a
+floor that is not on the publication commit's first-parent line.
+
 ## Anatomy of a release
 
 When `publish-changed-packages.yml` ships `@intentsolutionsio/langchain-pack@1.1.0`, here's what lands:
@@ -114,17 +155,17 @@ If the package mix shifts — fewer markdown plugins, more hand-curated APIs —
 
 ## Failure modes + recovery
 
-| Symptom                                            | Cause                                                                 | Fix                                                                                                          |
-| -------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                           | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.         |
-| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry.   |
-| Tag was created but publish failed                 | Order: publish first, then tag. If you see this, something raced.     | Delete the orphan tag (`git push origin :refs/tags/<tag>`) and bump the patch to retry.                      |
-| `gh release create` fails                          | Permissions or transient API hiccup                                   | The publish + tag still landed; create the release manually with `gh release create <tag> --generate-notes`. |
-| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                            | The workflow sleeps 2s between publishes. If you hit this, split the merge into smaller batches.             |
+| Symptom                                            | Cause                                                                                                         | Fix                                                                                                          |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                                                                   | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.         |
+| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision                                         | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry.   |
+| Tag was created but publish failed                 | The run tags and creates the GitHub Release first, then publishes. A failed `npm publish` leaves both behind. | Bump the patch version to retry. The tagged version is not retried automatically.                            |
+| `gh release create` fails                          | Permissions or transient API hiccup                                                                           | The publish + tag still landed; create the release manually with `gh release create <tag> --generate-notes`. |
+| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                                                                    | The workflow sleeps 2s between publishes. If you hit this, split the merge into smaller batches.             |
 
 ## Operational guardrails
 
-- **Branch protection on `main`:** `validate` + `marketplace-validation` are the only required checks. Both must be green for merge. The `auto-bump-on-pr` workflow is informational — it always runs, but doesn't block merges.
+- **Branch protection on `main`:** the required checks are `ci-required`, `gitleaks` and `skill-conform`. The `auto-bump-on-pr` workflow is informational: it always runs, but doesn't block merges.
 - **No skipping hooks (`--no-verify`)** in normal commits. The workflows that do use `--no-verify` are explicitly bot-authored and bypass husky/prettier OOM in CI.
 - **No force pushes to `main`.** Tag pushes (`refs/tags/*`) are allowed via `contents: write`.
 - **npm provenance is on.** Every publish carries an attestation tying the tarball to this repo + commit, visible in npm's UI.
