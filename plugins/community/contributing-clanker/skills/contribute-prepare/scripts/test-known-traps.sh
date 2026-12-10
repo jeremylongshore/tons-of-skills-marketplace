@@ -51,7 +51,9 @@ gate_fired_with_severity() {
     /usr/bin/printf '\n--- transition output for %s on %s ---\n%s\n---\n' \
       "$action" "$(/usr/bin/basename "$candidate")" "$stderr_output" >&2
   fi
-  /usr/bin/echo "$stderr_output" | /usr/bin/grep -qE "\[$gate_id\].*$expected_sev"
+  # Here-string, not `echo | grep -q`: under pipefail, grep -q exits on an early
+  # match and echo takes SIGPIPE (141), which read as "gate did not fire".
+  /usr/bin/grep -qE "\[$gate_id\].*$expected_sev" <<<"$stderr_output"
 }
 
 assert_gate() {

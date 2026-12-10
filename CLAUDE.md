@@ -58,6 +58,10 @@ cd marketplace/ && npm run dev    # localhost:4321
 cd marketplace/ && npm run build
 cd marketplace/ && npx playwright test
 
+# CI cost baseline (read-only; needs an authenticated `gh`). Compare any CI speed
+# claim against the recorded baseline, 000-docs/835-RA-DATA-ci-baseline-2026-12-10.json.
+node scripts/ci/measure-ci-runs.mjs --repo jeremylongshore/tons-of-skills-marketplace --days 30
+
 # Single test (vitest has no --grep; filter by test name with -t, or pass a file path)
 cd packages/cli && pnpm exec vitest run -t "pattern"
 node --test scripts/<name>.test.mjs                            # a root script's suite
