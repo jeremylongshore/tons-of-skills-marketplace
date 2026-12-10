@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 429,
+    "totalSkills": 2721,
     "totalDocs": 25,
-    "totalItems": 3169,
+    "totalItems": 3175,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -127,10 +127,12 @@
       "Bash(duckdb*)",
       "Bash(duckdb:*)",
       "Bash(echo:*)",
+      "Bash(env:*)",
       "Bash(export:*)",
       "Bash(fd:*)",
       "Bash(ffmpeg:*)",
       "Bash(ffprobe:*)",
+      "Bash(file:*)",
       "Bash(find:*)",
       "Bash(flake8:*)",
       "Bash(fly:*)",
@@ -138,10 +140,27 @@
       "Bash(gcloud:*)",
       "Bash(general:*)",
       "Bash(gh *)",
+      "Bash(gh api:*)",
+      "Bash(gh auth:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh release view:*)",
+      "Bash(gh run:*)",
       "Bash(gh*)",
       "Bash(gh:*)",
       "Bash(gherkin-lint:*)",
       "Bash(git *)",
+      "Bash(git add:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit:*)",
+      "Bash(git fetch:*)",
+      "Bash(git log:*)",
+      "Bash(git push:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git status:*)",
+      "Bash(git switch:*)",
+      "Bash(git tag:*)",
       "Bash(git-cliff*)",
       "Bash(git:*)",
       "Bash(go:*)",
@@ -151,12 +170,14 @@
       "Bash(grep:*)",
       "Bash(gron*)",
       "Bash(gzip:*)",
+      "Bash(hdiutil:*)",
       "Bash(head:*)",
       "Bash(helm:*)",
       "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)",
       "Bash(httpx*)",
       "Bash(hurl*)",
       "Bash(iac-check:*)",
+      "Bash(iconutil:*)",
       "Bash(identify:*)",
       "Bash(inkscape:*)",
       "Bash(install:*)",
@@ -217,6 +238,7 @@
       "Bash(pip:*)",
       "Bash(pipdeptree:*)",
       "Bash(pkill:*)",
+      "Bash(plutil:*)",
       "Bash(pnpm exec j-rig:*)",
       "Bash(pnpm:*)",
       "Bash(profiling:*)",
@@ -236,6 +258,7 @@
       "Bash(python:*launch_tracker*)",
       "Bash(python:*mempool*)",
       "Bash(python:*whale*)",
+      "Bash(qlmanage:*)",
       "Bash(qn:*)",
       "Bash(radon:*)",
       "Bash(redis-cli:*)",
@@ -259,6 +282,7 @@
       "Bash(sha256sum:*)",
       "Bash(shellcheck*)",
       "Bash(shopify:*)",
+      "Bash(sips:*)",
       "Bash(sops*)",
       "Bash(sops:*)",
       "Bash(sort:*)",
@@ -268,6 +292,7 @@
       "Bash(ssh:*)",
       "Bash(supabase:*)",
       "Bash(sw_vers:*)",
+      "Bash(swift:*)",
       "Bash(system:*)",
       "Bash(system_profiler:*)",
       "Bash(tar:*)",
@@ -313,6 +338,7 @@
       "Bash(wc:*)",
       "Bash(webpack:*)",
       "Bash(wslview:*)",
+      "Bash(xattr:*)",
       "Bash(xdg-open:*)",
       "Bash(xsv*)",
       "Bash(yarn:*)",
@@ -1737,8 +1763,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 46,
-    "communityContributors": 36
+    "communityPlugins": 47,
+    "communityContributors": 37
   },
   "items": [
     {
@@ -14940,6 +14966,29 @@
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "hol guard local pre-execution security controls and pre-install scanning for ai agent tools, packages, skills, plugins, and mcp servers. security hol-guard ai-security agent-security plugin-security mcp-security supply-chain-security"
+    },
+    {
+      "type": "plugin",
+      "id": "swift-ship",
+      "slug": "swift-ship",
+      "name": "swift-ship",
+      "displayName": "swift ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "category": "community",
+      "keywords": [],
+      "author": {
+        "name": "chsistrying"
+      },
+      "authorType": "community",
+      "version": "1.1.0",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 5,
+      "verificationScore": 85,
+      "verificationGrade": "B",
+      "verificationBadge": "silver",
+      "searchText": "swift ship five agent skills for shipping swift/macos apps — .icns icons, .app/dmg packaging, ci portability traps, oss readiness audit, release flow community "
     },
     {
       "type": "skill",
@@ -49954,6 +50003,29 @@
     },
     {
       "type": "skill",
+      "id": "macos-app-icon",
+      "slug": "macos-app-icon",
+      "name": "macos-app-icon",
+      "description": "Generates a complete macOS .icns app icon file from a single source image (SVG or PNG at least 1024px). Use when asked to create/build/generate a macOS app icon, .icns file, AppIcon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an Xcode project or app bundle. Also covers menu bar / status bar icon requirements (separate from .icns). Trigger with \"/macos-app-icon\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(qlmanage:*)",
+        "Bash(sips:*)",
+        "Bash(iconutil:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "macos-app-icon generates a complete macos .icns app icon file from a single source image (svg or png at least 1024px). use when asked to create/build/generate a macos app icon, .icns file, appicon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an xcode project or app bundle. also covers menu bar / status bar icon requirements (separate from .icns). trigger with \"/macos-app-icon\". community read write bash(qlmanage:*) bash(sips:*) bash(iconutil:*) bash(file:*) "
+    },
+    {
+      "type": "skill",
       "id": "maintainx-ci-integration",
       "slug": "maintainx-ci-integration",
       "name": "maintainx-ci-integration",
@@ -57110,6 +57182,31 @@
         "category": "testing"
       },
       "searchText": "orchestrating-test-execution test coordinate parallel test execution across multiple environments and frameworks. use when performing specialized testing. trigger with phrases like \"orchestrate tests\", \"run parallel tests\", or \"coordinate test execution\". testing read write edit grep glob bash(test:orchestrate-*) "
+    },
+    {
+      "type": "skill",
+      "id": "oss-readiness-audit",
+      "slug": "oss-readiness-audit",
+      "name": "oss-readiness-audit",
+      "description": "Systematic pre-publish audit for a project about to go public on GitHub (open source release or portfolio piece). Use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to GitHub first time\", \"portfolio repo review\", \"is this repo ready for GitHub\", \"can I make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. Walks a checklist covering git repo scope, .gitignore coverage, secrets/PII sweep, LICENSE, README completeness, misleading naming, internal process docs, doc consistency, and CI — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. Language-agnostic across Swift, Node, Python, Rust, Go, etc. Trigger with \"/oss-readiness-audit\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash(git:*)",
+        "Bash(grep:*)",
+        "Bash(find:*)",
+        "Bash(du:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "oss-readiness-audit systematic pre-publish audit for a project about to go public on github (open source release or portfolio piece). use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to github first time\", \"portfolio repo review\", \"is this repo ready for github\", \"can i make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. walks a checklist covering git repo scope, .gitignore coverage, secrets/pii sweep, license, readme completeness, misleading naming, internal process docs, doc consistency, and ci — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. language-agnostic across swift, node, python, rust, go, etc. trigger with \"/oss-readiness-audit\". community read glob grep bash(git:*) bash(grep:*) bash(find:*) bash(du:*) bash(file:*) "
     },
     {
       "type": "skill",
@@ -69599,6 +69696,95 @@
         "category": "ai-agency"
       },
       "searchText": "surge-retention retention diagnosis + intervention plan — analyze the retention curve, identify the primary drop-off point, and produce a specific intervention plan with expected impact. use when asked to \"improve retention\", \"why are users churning\", \"build a retention playbook\", \"reduce churn\", \"win-back campaign\", or \"users aren't coming back\". ai-agency read write edit bash glob grep webfetch websearch task todowrite askuserquestion "
+    },
+    {
+      "type": "skill",
+      "id": "swift-ci-portability",
+      "slug": "swift-ci-portability",
+      "name": "swift-ci-portability",
+      "description": "Sets up GitHub Actions CI for Swift Package Manager projects (minimal macOS build+test workflow, Xcode/macOS version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent Swift bugs that pass locally but fail on CI (JSONDecoder ISO8601 fractional seconds, NumberFormatter locale grouping, Date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, Bundle.module resource paths, Decimal/Double formatting). Use when asked for \"swift CI\", \"GitHub Actions swift test\", when \"tests pass locally but fail on CI\", or when debugging \"locale\" or \"Foundation differences\" between macOS/Xcode versions. Trigger with \"/swift-ci-portability\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(swift:*)",
+        "Bash(mkdir:*)",
+        "Bash(cp:*)",
+        "Bash(env:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-ci-portability sets up github actions ci for swift package manager projects (minimal macos build+test workflow, xcode/macos version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent swift bugs that pass locally but fail on ci (jsondecoder iso8601 fractional seconds, numberformatter locale grouping, date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, bundle.module resource paths, decimal/double formatting). use when asked for \"swift ci\", \"github actions swift test\", when \"tests pass locally but fail on ci\", or when debugging \"locale\" or \"foundation differences\" between macos/xcode versions. trigger with \"/swift-ci-portability\". community read write edit bash(swift:*) bash(mkdir:*) bash(cp:*) bash(env:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swift-release-flow",
+      "slug": "swift-release-flow",
+      "name": "swift-release-flow",
+      "description": "Drives a clean, end-to-end release of a macOS/Swift app hosted on GitHub — preflight checks, version bump, CHANGELOG update, DMG build, git tag, and GitHub release. Use when asked to cut a release, publish a version, ship a new build, create a GitHub release DMG, or tag and release a macOS app. Trigger with \"/swift-release-flow\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(git status:*)",
+        "Bash(git rev-parse:*)",
+        "Bash(git fetch:*)",
+        "Bash(git log:*)",
+        "Bash(git branch:*)",
+        "Bash(git switch:*)",
+        "Bash(git add:*)",
+        "Bash(git commit:*)",
+        "Bash(git tag:*)",
+        "Bash(git push:*)",
+        "Bash(gh auth:*)",
+        "Bash(gh run:*)",
+        "Bash(gh api:*)",
+        "Bash(gh pr:*)",
+        "Bash(gh release create:*)",
+        "Bash(gh release view:*)",
+        "Bash(gh release delete:*)",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(grep:*)",
+        "Bash(ls:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-release-flow drives a clean, end-to-end release of a macos/swift app hosted on github — preflight checks, version bump, changelog update, dmg build, git tag, and github release. use when asked to cut a release, publish a version, ship a new build, create a github release dmg, or tag and release a macos app. trigger with \"/swift-release-flow\". community read write edit bash(git status:*) bash(git rev-parse:*) bash(git fetch:*) bash(git log:*) bash(git branch:*) bash(git switch:*) bash(git add:*) bash(git commit:*) bash(git tag:*) bash(git push:*) bash(gh auth:*) bash(gh run:*) bash(gh api:*) bash(gh pr:*) bash(gh release create:*) bash(gh release view:*) bash(gh release delete:*) bash(swift:*) bash(hdiutil:*) bash(grep:*) bash(ls:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swiftpm-app-bundle",
+      "slug": "swiftpm-app-bundle",
+      "name": "swiftpm-app-bundle",
+      "description": "Package a Swift Package Manager (SwiftPM) executable target — an AppKit or SwiftUI app built without an Xcode project — into a distributable macOS .app bundle and an unsigned .dmg. Use when the user wants to package .app, build a DMG, turn a SwiftPM executable to app bundle, prepare a menu bar app distribution, ship a Swift command-line/GUI target as a double-clickable Mac app, or asks about Info.plist / .icns / LSUIElement / codesign / notarization for a package-based (no .xcodeproj) macOS app. Trigger with \"/swiftpm-app-bundle\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(chmod:*)",
+        "Bash(xattr:*)",
+        "Bash(plutil:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swiftpm-app-bundle package a swift package manager (swiftpm) executable target — an appkit or swiftui app built without an xcode project — into a distributable macos .app bundle and an unsigned .dmg. use when the user wants to package .app, build a dmg, turn a swiftpm executable to app bundle, prepare a menu bar app distribution, ship a swift command-line/gui target as a double-clickable mac app, or asks about info.plist / .icns / lsuielement / codesign / notarization for a package-based (no .xcodeproj) macos app. trigger with \"/swiftpm-app-bundle\". community read write bash(swift:*) bash(hdiutil:*) bash(chmod:*) bash(xattr:*) bash(plutil:*) "
     },
     {
       "type": "skill",

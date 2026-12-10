@@ -76,6 +76,7 @@ const expectedManagedMirrorDirectories = [
   'plugins/community/quit-sponsor',
   'plugins/community/skillcrossroads',
   'plugins/community/skills-janitor',
+  'plugins/community/swift-ship',
   'plugins/crypto/aomi',
   'plugins/design/brand-forge',
   'plugins/design/uizze',
@@ -349,7 +350,7 @@ test('no tracked mirror manifest declares an install lifecycle script', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('current source-owned package census has exactly 34 managed and 5 upstream manifests', () => {
+test('current source-owned package census has exactly 35 managed and 5 upstream manifests', () => {
   const rows = sourcePackageRows(repositoryRoot);
   const managed = rows
     .filter((row) => isRepositoryGeneratedTrackingManifest(row.package, row.directory))
@@ -358,7 +359,7 @@ test('current source-owned package census has exactly 34 managed and 5 upstream 
     .filter((row) => !isRepositoryGeneratedTrackingManifest(row.package, row.directory))
     .map((row) => row.directory);
 
-  assert.equal(rows.length, 39);
+  assert.equal(rows.length, 40);
   assert.deepEqual(managed, expectedManagedMirrorDirectories);
   assert.deepEqual(upstream, expectedUpstreamMirrorDirectories);
 });

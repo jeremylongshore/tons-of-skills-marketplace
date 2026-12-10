@@ -11449,6 +11449,23 @@
         "badge": "gold",
         "lastValidated": "2026-10-01T00:00:00.000Z"
       }
+    },
+    {
+      "name": "swift-ship",
+      "source": "./plugins/community/swift-ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "version": "1.1.0",
+      "category": "community",
+      "author": {
+        "name": "chsistrying"
+      },
+      "license": "MIT",
+      "verification": {
+        "score": 85,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-10T00:00:00.000Z"
+      }
     }
   ]
 }
