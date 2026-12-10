@@ -6,10 +6,10 @@ description: |
   auto-fires. Use when preserving a durable fact without a full recompile or changing
   a memory's lifecycle. Trigger with "/brain-save".
 allowed-tools: "mcp__governed-brain__brain_search, mcp__governed-brain__brain_capture, mcp__governed-brain__brain_govern, mcp__governed-brain__brain_transition, mcp__governed-brain__brain_status, mcp__governed-brain__brain_audit_verify"
-version: 1.0.1
+version: 1.0.2
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: Apache-2.0
-compatibility: "Designed for Claude Code; ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
+compatibility: "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
 tags: [brain, governance, save, capture, local-first, team]
 argument-hint: "[save <fact> | retire <memory-id>]"
 disable-model-invocation: true
@@ -32,7 +32,7 @@ are proposing an item for the brain to keep; the deterministic curator owns whet
 
 ## Why this never auto-fires
 
-`disable-model-invocation: true` means Claude will not trigger this from conversation — it runs only
+`disable-model-invocation: true` means the agent will not trigger this from conversation — and on hosts that ignore that Claude Code key, this paragraph is the rule: it runs only
 when you explicitly type it. Writing to **your durable brain** is a deliberate act, not a chat side
 effect. In **local mode** you own the brain outright — no server, token, or role; the only gate is
 that you asked. In **team mode** the same deliberate-act rule holds, and the server _additionally_
@@ -61,8 +61,11 @@ enforces your role (a member proposes; an admin governs and retires).
 **First, search the brain (search-before-save).** Call **`brain_search`** with
 `{ query: "TITLE_AND_KEY_TERMS", scope: "all" }` and summarize what the brain already knows
 from the `qmd://` hits. If the fact is **already covered, stop and say so** — don't duplicate it (the
-inbox does _not_ dedupe at intake; only promotion dedupes, so this pre-save search is what keeps the
-inbox from piling up). An empty `results` list (e.g. `qmd` isn't on `PATH`, or the brain is empty)
+Registrar intake at the revision in `gsb.lock.json` deduplicates candidate identity and identical
+content within the tenant, while local capture appends a spool proposal and deduplicates during
+governance; neither detects every semantic restatement, so pre-save search still reduces noise).
+A remote server can run a different version; use the capture response as evidence of intake,
+never as proof of promotion. An empty `results` list (e.g. `qmd` isn't on `PATH`, or the brain is empty)
 means _no known coverage_ — proceed to capture; it is **not** a block. Then capture only the
 genuinely-new delta:
 
@@ -75,8 +78,8 @@ genuinely-new delta:
    the new source of truth for those subjects, so it can supersede older memories about them.
    In **team mode**,
    SessionEnd/autocapture must also pass `sessionId` + `learningIndex` (0..4) so each learning has its
-   own idempotency slot; manual captures omit both. The team inbox deduplicates at intake, but the
-   pre-save search still reduces noise.
+   own idempotency slot; manual captures omit both. Pre-save search still reduces noise even on servers
+   implementing intake deduplication.
 4. In **local mode only**, call **`brain_govern`** to drain the spool through deterministic dedupe,
    policy, secret detection, and promotion. Report the returned promoted, quarantined, rejected,
    duplicate, flagged, and skipped counts.

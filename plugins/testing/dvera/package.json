@@ -1,0 +1,46 @@
+{
+  "name": "@intentsolutionsio/dvera",
+  "private": true,
+  "version": "0.1.5",
+  "description": "DVERA connects coding agents to CT for C/C++ unit and integration verification in functional-safety projects through MCP and Skills.",
+  "keywords": [
+    "functional-safety",
+    "mcp",
+    "dvera",
+    "ct",
+    "controller-tester",
+    "suresoft",
+    "c",
+    "cpp",
+    "embedded",
+    "unit-testing",
+    "integration-testing",
+    "test-automation",
+    "test-generation",
+    "code-coverage",
+    "mcdc",
+    "mission-critical",
+    "requirements-traceability",
+    "regression-testing",
+    "googletest",
+    "iso-26262"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/testing/dvera"
+  },
+  "homepage": "https://tonsofskills.com/plugins/dvera",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Suresoft Technologies",
+    "email": "bizcenter@suresofttech.com",
+    "url": "https://www.suresofttech.com"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

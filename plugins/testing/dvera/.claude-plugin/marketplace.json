@@ -1,0 +1,42 @@
+{
+  "name": "suresofttech",
+  "description": "Suresoft Technologies plugins for AI coding agents",
+  "owner": {
+    "name": "Suresoft Technologies",
+    "email": "bizcenter@suresofttech.com",
+    "url": "https://www.suresofttech.com"
+  },
+  "plugins": [
+    {
+      "name": "dvera",
+      "description": "DVERA connects coding agents to CT for C/C++ unit and integration verification in functional-safety projects through MCP and Skills.",
+      "source": "./",
+      "version": "0.1.5",
+      "category": "testing",
+      "tags": [
+        "functional-safety",
+        "mcp",
+        "dvera",
+        "ct",
+        "controller-tester",
+        "suresoft",
+        "c",
+        "cpp",
+        "embedded",
+        "unit-testing",
+        "integration-testing",
+        "test-automation",
+        "test-generation",
+        "code-coverage",
+        "mcdc",
+        "mission-critical",
+        "requirements-traceability",
+        "regression-testing",
+        "googletest",
+        "iso-26262",
+        "do-178c",
+        "en-50128"
+      ]
+    }
+  ]
+}

@@ -4,14 +4,14 @@
   "sources": {
     "Claudebase": {
       "repo": "rohithzr/claudebase",
-      "resolved_ref": "f0cf4f44b371df37cbdd25d3ddbddc7b41b447ab",
-      "locked_at": "2026-07-07T02:39:20.747Z",
+      "resolved_ref": "c2ddaa7eae823c15dcac6df721a0766c058bcb90",
+      "locked_at": "2026-12-10T12:29:37.715Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:3e779e4e493164d7182a957a95cee504502f872b0ed910b63c6b02034a2e4838",
-        ".claude-plugin/plugin.json": "sha256:83a13fed0595b6e36fd28240faf2cdea2f22ab72f875cf3f9f6d27cb46d94ce1",
+        ".claude-plugin/marketplace.json": "sha256:4537dedbd72d0aa49e5932c7b444ea107effcbcff549c8ac8ca5b961bfb88c12",
+        ".claude-plugin/plugin.json": "sha256:f24730615aa41bc4c54a01e7aa12ccb374ef58176024e73519e136d4e0aecd32",
         ".sync-manifest.json": "sha256:0b70a3f07f27101da99fc7899c7ac672f48cfa191acd88f99f8464b2d53a014d",
         "LICENSE": "sha256:fd47cfbe8a36234dda56944cc0e2d7f7a4bc15b1edbd422c25170ad7803db9af",
-        "README.md": "sha256:10693ce2bb755db9a5fa53b0f0aa503fc98514b7896f7cc9164b52b00a2a9778",
+        "README.md": "sha256:7ec28684368e49d247667e9523a3253fae6e7d5053eb175343ae4e8c3e548c87",
         "hooks/hooks.json": "sha256:422c61425cd9cde497f5c8f1c8175208bdb69484d636976700e69eea6e69e0f4",
         "hooks/run-hook.cmd": "sha256:d183eb692d4e7cd1aaf29faecfeed0ab9f54f63f5dc656058d73238b69dabb5a",
         "scripts/common.sh": "sha256:698fb50bf12b3c0746adfc3f3eaedf66bdcadccf0d522a0d012e797c1a8f0ee6",
@@ -20,13 +20,13 @@
         "scripts/ensure-repo.sh": "sha256:e84917bf86b543f17952bdf20073f9bf2812fb1b6307f82b9b528ee9637f23e3",
         "scripts/profile-manager.sh": "sha256:67e5995369c4b95b3fe8a540773373d567ccbe0ac2a9dade01a9af57859ea77e",
         "scripts/sync-pull.sh": "sha256:ac21b536154f83d44045a0f6350656a28b95acc819b675ee1464306d262ee297",
-        "scripts/sync-push.sh": "sha256:ff784399c6136e9f3b172788613ea56131143d8fb8a3bf2e9921985366d0a1b4",
-        "skills/sync-config/SKILL.md": "sha256:c634f39753f41ed0210bb971e97275e17b0bb212b1341e43a587ad4619801f08",
-        "skills/sync-profiles/SKILL.md": "sha256:1ac4ce8036b26a34dfda3909f01f48da2d7102864e50fd18237ba51d13294018",
-        "skills/sync-pull/SKILL.md": "sha256:633f419cf4a100312e94d3a538ded56f3e7498c12e4a7884a592bb799bfd1ebb",
-        "skills/sync-push/SKILL.md": "sha256:4447ff010751fff3d8f3bea222de33e5833f11b143a5f6bf6adc555369a75a26",
-        "skills/sync-setup/SKILL.md": "sha256:b5dc0ca0273a1b9b1a10079beddde3e8bd23a1f346c183a1005f9c4a498799c2",
-        "skills/sync-status/SKILL.md": "sha256:98a7aaec07bf527f1f728754980232cdfb459201e9fd87dd64f657d565f32c1f"
+        "scripts/sync-push.sh": "sha256:bd27c72026b7ff810fb77091f893ec3bcdba97053a37b72a74310fe19907d3ae",
+        "skills/sync-config/SKILL.md": "sha256:df414a5c263c518fa6a223bb10ffb02901de261c058716d41ff2a8404add96ef",
+        "skills/sync-profiles/SKILL.md": "sha256:17d8bccd90c1f26cd18226d803c320e09aaed6f3c7e8ebc7e6eaea15b388f0e0",
+        "skills/sync-pull/SKILL.md": "sha256:bd39f2fd21fc1d09d41990d09ca1559f9f2f841d65096df3432ff85806cfb58b",
+        "skills/sync-push/SKILL.md": "sha256:ea88d6a7ce59b754d7c697688e2298938019294069018bcaccec426f4a00f5cb",
+        "skills/sync-setup/SKILL.md": "sha256:95f9d7e3ee4475b0c06b123848f4ce9288c8dc05bee73a8d1ab7cad6a07be307",
+        "skills/sync-status/SKILL.md": "sha256:345fd0e0329f1304ea31484ffc772bcff0228262a59de5955ee57caccaf5b992"
       }
     },
     "agent-memory-discipline": {
@@ -67,13 +67,13 @@
     },
     "box-cloud-filesystem": {
       "repo": "jeremylongshore/box-cloud-filesystem",
-      "resolved_ref": "e95343dc5b718f671b20064ff813af64ed0062d3",
-      "locked_at": "2026-10-01T05:13:23.940Z",
+      "resolved_ref": "2a794c2881fc6ca4763c46430ba46b9c021e8768",
+      "locked_at": "2026-12-10T12:29:25.301Z",
       "files": {
         ".claude-plugin/marketplace.json": "sha256:5d28c062230c93c5f69fa93096500a86d625f9f4d78a5214e760148badf18842",
         ".claude-plugin/plugin.json": "sha256:ec4f008acd03385f7c4d89f4218742ae5654a3da31cd9bad8bfac2d765e0d306",
         "LICENSE": "sha256:de159f8b7187122b900631b0440010b2855269d21c7ca4f76ab6f4a05dc385f2",
-        "README.md": "sha256:a70ee2d996fbdb0cf5b9fdeca9a7f89d36598788644d41138d0e70c08a77f3c0",
+        "README.md": "sha256:aae37156770e3f11a2e91479ac8eb0635064544fd5acbf084faf3130faf89e9c",
         "hooks/hooks.json": "sha256:8ae8aaf0f3abe4435dd3d5095a6cc0edf6d3677d27ac4e27200e854f7b7343b3",
         "scripts/box-init-workspace.sh": "sha256:6b35207f8c787ca04b9aa09adaa13e3c00f3e54bd9bb51f0f8d8e0d397a5f9c6",
         "scripts/box-sync-on-write.sh": "sha256:128c96dc351269b351931e792d5c0f1a93cc95e3afd44e510a807411d4cbefca",
@@ -134,15 +134,15 @@
     },
     "claude-workflow-skills": {
       "repo": "ali5ter/claude-workflow-skills",
-      "resolved_ref": "70db6a5e18765d11d5e2e8a80d436c11be20157b",
-      "locked_at": "2026-07-07T02:39:20.747Z",
+      "resolved_ref": "6d091ba860d6d0e6dc18c9f23f4a1b17e139992f",
+      "locked_at": "2026-12-10T12:29:41.706Z",
       "files": {
-        ".claude-plugin/plugin.json": "sha256:ae284c3991cf4c2c34718cd4bdd64fa05f4f6ee2e2252de14381032d9cc609ec",
+        ".claude-plugin/plugin.json": "sha256:0f9ee4e4d5131b83f2865f7da316a5303414fc27724eab9f886162d903207262",
         "LICENSE": "sha256:8c1c429e597017f49d70b8b15518f15ee6d382c8ceafa35a352fd8ce797cfa57",
-        "README.md": "sha256:5508985181bb08aa641314a84341cfaa8d3f4e4386836280a1c3284102a995c7",
-        "skills/audit-plugin/SKILL.md": "sha256:747f40bf0ccc6b301e384323e8a3a9bc0826bbd6cd162b5964c45b4998eb205e",
-        "skills/audit-standards/SKILL.md": "sha256:b0732358a70f3b9fa3cd81cc37c86d45b04930d95cad1318c66e14f30bcc646b",
-        "skills/improve/SKILL.md": "sha256:a4aa54f043ad47bef1dbccf88dafab32edee400ca0457f5f5e55af2224f0728d",
+        "README.md": "sha256:4edbdaf71e657a12689e42094d532ef86a288e1b8db5440d10f472d8ec989ddb",
+        "skills/audit-plugin/SKILL.md": "sha256:5227e39ba7ab054cf6adba4e5e32eb891de38c3d9732a6534ac8ee2f0f20f392",
+        "skills/audit-standards/SKILL.md": "sha256:ba7d9cf1f2e1a2c4a6d89c2ae9a41930e72d5c27dd5fe8283caa76e1ded4d34e",
+        "skills/improve/SKILL.md": "sha256:9a0bac9a3aa8f353b1a68fe1a859576d459fe84512c7cf1a22ded85a0f34524e",
         "skills/promote/SKILL.md": "sha256:17ddda85299ca1c94ce595713614fc70476b9aa30313e93547e9081716cbbbaa",
         "skills/review-pr/SKILL.md": "sha256:219b4d0bb5273b495fd2a841ea10bb5d34c2f47efe5d14627ce3fc96ab19ea82",
         "skills/triage/SKILL.md": "sha256:0f0541775aae0fb361ebb3a2697d0fa14b5f1f24689320ebf2332331682f8e43"
@@ -432,14 +432,14 @@
     },
     "dolt-mcp-vcs": {
       "repo": "jeremylongshore/dolt-mcp-vcs-plugin",
-      "resolved_ref": "fe35723176f102bafdc7c5e3d4d119b1abeb68fd",
-      "locked_at": "2026-10-22T18:47:28.831Z",
+      "resolved_ref": "f6a714fb58cb7565ca6641f07535997b9994e231",
+      "locked_at": "2026-12-10T12:29:34.088Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:84a8d99079e0815d7af67f0ebbfc0d61718521e21907165bd9ca037101d97422",
-        ".claude-plugin/plugin.json": "sha256:a7fa6b88949373e817e81880df110fa135f0eaf98c9d174937b9b3f08b211ded",
+        ".claude-plugin/marketplace.json": "sha256:abf7e3bc134d4ac80db40a1ca69447c7dcd0b50ca61adab5cf6c17cbc81f3bf6",
+        ".claude-plugin/plugin.json": "sha256:fbadbad22f396943eb5e232259bb65b286c358fef058859e08f113c7e8d17e4a",
         ".mcp.json": "sha256:9471cefcd978dbc64531b374641151749f50f9411aee18d3f995d7ee05fbf8d4",
         "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "README.md": "sha256:bfaf9ff28237fe5b0a6d8bb51c993d23af3b40e6a13b1a484a8e2198f0ee07d5",
+        "README.md": "sha256:e10b962b95261eb683afc3c27567157e97296e20f6d48dabc82007f49c3f8789",
         "agents/bead-dependency-mapper.md": "sha256:56ccfd4f9b1cb072f9c72d810f3f55363836fc30f9c178a5a821f2a02418e582",
         "agents/bead-epic-auditor.md": "sha256:bc4adcb4bf69e12ab827fb04a6d18465fcea6659c964dc8e6ef0ad17dec15ac8",
         "agents/bead-recovery-specialist.md": "sha256:62f71d8cd9fa20721e621547e7a1fa4b231448603dd57a1cbf64e5bdb72ecf20",
@@ -461,7 +461,7 @@
         "scripts/reaper_endpoint.py": "sha256:b66fb186d01d4c52d3057c9a2bc7fa6179ba4866c92559f41e5c5615c6a7db56",
         "scripts/resolve-creds-ref.py": "sha256:3082992ed604103359022da661ab785c6934e4eab82f98a71b56221ff47d1b20",
         "scripts/server-health.sh": "sha256:dbf32f04e35ba321352d0b5082576e7615a705c15d58e5d0822479c30b4bbb85",
-        "scripts/sql_classifier.py": "sha256:e885c7668b4e758471866f038c2bf4e1b3db13f9b8d4832b95ca105bbca258df",
+        "scripts/sql_classifier.py": "sha256:ec85c1f8e34ebf68e1fc6787442647da29fe76ae0823eab5141b360848773bab",
         "skills/dolt-mcp-vcs/SKILL.md": "sha256:b2c475843bbdec8ba6f3560fc8f7d8cfa15db88754ad6f198e83732b626def48",
         "skills/dolt-mcp-vcs/eval.yaml": "sha256:a5bfe75a8d43cc48ae819854d7c4a63fe9b3640235d0a77920211ef11027c5c3",
         "skills/dolt-mcp-vcs/references/connection-descriptor-and-profiles.md": "sha256:f9d86828cb8e0cb14531d93e6253bc8104ccdfa5e473fd7fd22447aaab83c3f1",
@@ -471,13 +471,13 @@
     },
     "dvera": {
       "repo": "SuresoftTechnologies/dvera-plugin",
-      "resolved_ref": "92e1256bdcf4fb26f035e7933d990e921ca5b66c",
-      "locked_at": "2026-10-03T20:01:13.230Z",
+      "resolved_ref": "128b9cd82c621a5a744fec5ccf9e05955658f406",
+      "locked_at": "2026-12-10T12:30:13.079Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:ff298378f2818d49d2ddbafb4df3941b83f58fcac1b466173cdece194d1b9bdd",
-        ".claude-plugin/plugin.json": "sha256:e5bedf202a02fb4bdafdc91d98fc041fa0e0475b5aaba84daef8557b66bd72e9",
+        ".claude-plugin/marketplace.json": "sha256:c16d797be35ee9019f36bc0ec01245dab7182ceb16b325c0c38bacbb98a599b6",
+        ".claude-plugin/plugin.json": "sha256:548fbe3d1955e1d9196ed26518031c06f0aea28165374bb56253a46477997e88",
         "LICENSE": "sha256:61f23eb18302318a4090c52ed35f542ea8894ff2be45a1bc501819e8f77edc9a",
-        "README.md": "sha256:6be520abb75a514705318399b703cb011d7cfc49875f41e2bc8256d64897b40f",
+        "README.md": "sha256:365647f929601d6847913961a753d1f314eec5c8af4cfeab011beec2971acd29",
         "skills/ct-analysis-loop/SKILL.md": "sha256:d3a2c8ce50d2b5916b5c23cd212cbb47d741dddaa9e64bae37f3ffa8725a2ad6",
         "skills/ct-extract-macro/SKILL.md": "sha256:ac0e076765c89b4dd2e2ca046b845012039eff1ef0e24941b6e7759189473608",
         "skills/ct-init-project/SKILL.md": "sha256:3c06c74eef76c609bc724de837477e1cdfd3ef70c78ee64256ce11c55c46f01f",
@@ -532,22 +532,31 @@
     },
     "governed-second-brain": {
       "repo": "jeremylongshore/bobs-big-brain-plugin",
-      "resolved_ref": "52f1962c00949dd5d9fbb1903af8f7f02cd5f5df",
-      "locked_at": "2026-10-05T02:12:31.649Z",
+      "resolved_ref": "9e6af8cf65a9c3db187aecaa6351b8df65163fcb",
+      "locked_at": "2026-12-10T12:29:32.976Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:8d88bb14bb5df1a735a9556f2d05132f6f93887d37105126bac4da444316b9b5",
+        ".claude-plugin/marketplace.json": "sha256:1149f20db5876b00d8487e83c918e3595b04e37dc11beebd75dc690356acaa1e",
         ".claude-plugin/plugin.json": "sha256:fde877e405e4f370ac5bf834668cd857365ad5b88d3f65084081d91e159ac9aa",
         ".mcp.json": "sha256:1bd53541a222be3eba0f4e6029c66a43b2f9fa394fd9bb6f200cdbe06ff99385",
         "LICENSE": "sha256:393f9b0a3ffff1e35d5243049719ec982d0663713542fd417b64a7df4c04a361",
-        "README.md": "sha256:a9231feac0d218edfc5a982b9dc8e60347e31edf273ee8be7176cebfa70b817f",
-        "plugin-runtime/bootstrap.cjs": "sha256:66ce30eff81b1ddb78d8f85ee89ac1d7165e86f7401060f911d5aa2c2690fb72",
-        "plugin-runtime/governed-brain.cjs": "sha256:dfc2dabcb95424403d66d5b11d695b8bd3e9764d8534d4243832ffa42bf24799",
+        "README.md": "sha256:65f2d117b50fd4a85f9bbf312ded5629dc7622fdf4fb769151f9f171bd0796e1",
+        "plugin-runtime/bootstrap.cjs": "sha256:e7b5cde5c83ad67b4142b3ff12fdf3a1e62731352bf44ca969d55289b905b3f3",
+        "plugin-runtime/capture.cjs": "sha256:f580873deb764f6330c76151ee5b74e11efb2334e2b230700a00635a5ead70ec",
+        "plugin-runtime/governed-brain.cjs": "sha256:63e5e6d559e38aa4ba03c57f54f7559820637bc30d1569384081d84723912c95",
+        "plugin-runtime/http.cjs": "sha256:d5c37f1144f27d97e75fecbf595ef1687e6d5d4c1f26efca841b9ca8a871b0bc",
+        "plugin-runtime/local-recovery.cjs": "sha256:e93e85fd7823fc5eab1cf7a6d4ae5d2bce65fe01f90c82890372cb03e6b2127c",
+        "plugin-runtime/local-review.cjs": "sha256:11806c4d9977affd4332b11d41f7aa56e410fc336464d98afb86fefd531cd0e2",
         "plugin-runtime/package-lock.json": "sha256:20cd0ae1e63b44874dff0e6dd53ce897abc7751253ac7886164588169c81523c",
         "plugin-runtime/package.json": "sha256:486fdccd22a64b801eaaf799591deb987f76eb45cc41b35090be0d7ed4dfb560",
-        "skills/brain-save/SKILL.md": "sha256:7f68834d0fdbda43429fec14d91ffea979f8ca0972d6abd2b2e80d78c1fa9c68",
+        "plugin-runtime/qmd-command.cjs": "sha256:c75e74c57d1c74783ca907aff2e341762d98fdd27fe6a03190ccd1b9a63239a2",
+        "skills/EVALUATION.md": "sha256:b9e9904d62f9fd22f24b0e2eea2f4e4742103d75c3c98da9108da5dd4aabe4ff",
+        "skills/brain-save/SKILL.md": "sha256:3c399ee27df401c21ce4c785743258f4d7bbb999cd657776a4ca72f57f6adf0e",
+        "skills/brain-save/eval-spec.yaml": "sha256:c5ea79d2e00a1c6b2d376cd1dbf52d8290d6f54a33f503ddb15cb84f194afeeb",
         "skills/brain-save/references/runtime-contract.md": "sha256:7c8658ca06c1438bd7a389aabb0a04ba3b0306ad4f61421af222ffcfc0bf3065",
-        "skills/brain/SKILL.md": "sha256:126ea9468b82c0165f26ef8f886330a0172c19217a47d7318f8648a4bd913608",
-        "skills/brain/references/runtime-contract.md": "sha256:4cd0150cd95c6e9677a35224f1c3eebdbc05fce453717a8f032d9e2382693d6b"
+        "skills/brain/SKILL.md": "sha256:a497042809b825cd073baccee09ff0429b2bba688504048c20521b872dfa3300",
+        "skills/brain/eval-spec.yaml": "sha256:21f901c748629cafb1d142db203fca1f8f88275a5cae62068602ee9481165dc0",
+        "skills/brain/references/runtime-contract.md": "sha256:4cd0150cd95c6e9677a35224f1c3eebdbc05fce453717a8f032d9e2382693d6b",
+        "skills/eval-profile-validation.json": "sha256:b95994f2f6a337ec0dfdb796e717c396c8f9ce69e50b0e58706c66291fbdf7cd"
       }
     },
     "hermes-tweet": {
@@ -818,13 +827,13 @@
     },
     "mnemos": {
       "repo": "polyxmedia/mnemos",
-      "resolved_ref": "abcea3715899993c8988fd1162f934e2abb9d09c",
-      "locked_at": "2026-10-01T05:34:08.818Z",
+      "resolved_ref": "2c126aa0e139815a50dcd24c55f278fa809a3f2e",
+      "locked_at": "2026-12-10T12:29:52.762Z",
       "files": {
         ".claude-plugin/plugin.json": "sha256:c2ddfda076f5ec377193585740e31da16c6f599376f7c73031d35e757f403ff7",
         ".claude/skills/mnemos/SKILL.md": "sha256:2b73060620c58a203d0c5c2f887ddfdb125761538d3c4434080a6870481ea993",
         "LICENSE": "sha256:c67322efb843fd3d60e3ea22985db62123693581e464a2c786414433b3b5d139",
-        "README.md": "sha256:6f9eafa932e8e668dff7b2cbe507e97c5c6d784190b094cc7c40f43b001b53a9"
+        "README.md": "sha256:8f92738864f4b41fa5dfe1021a0be9d7f60d74be9ec4c383dff0e0997d8a9efb"
       }
     },
     "obsidian-project-documentation": {
@@ -916,16 +925,16 @@
     },
     "pr-to-spec": {
       "repo": "jeremylongshore/pr-to-prompt",
-      "resolved_ref": "52c329d624b0bc5e82d6517121cd0d983ad15d24",
-      "locked_at": "2026-10-22T07:09:18.533Z",
+      "resolved_ref": "a497803e0ea47648b118120795fd3d94682d8dff",
+      "locked_at": "2026-12-10T12:29:26.823Z",
       "files": {
         ".claude-plugin/plugin.json": "sha256:0be6886973e78e06b70b9e6b799043ae9ef9d3bd1c4cfc5b8ecf589e06c3ad1b",
         ".claude/skills/pr-to-spec/SKILL.md": "sha256:3b5b3f486a7f2e5d7ceadc16e699bfb7bb6911d485764a048d91b65068a4be2e",
         ".claude/skills/pr-to-spec/references/cli-contract.md": "sha256:c4049415fa51cab0afec61590d694eca5000862a9c459455138d63ca89148357",
         ".mcp.json": "sha256:7bac3b60948ed472742c1fd91d8dad668a06774a8792d7828540d10f4e41c0f7",
         "LICENSE": "sha256:34b2d4ddc849022f69796f7951544e2a4e42a745ac30964e9c0926229c6babd2",
-        "README.md": "sha256:462738b904bf6d92c5c6a7cac3cba85f1c2f7db6ac21476b8b186bfdc021ab39",
-        "dist/mcp-bundle/index.js": "sha256:68bc70b3548fdcee87e8c5f442bc65a7db85219bda17bbd4abb5ce1e5b5275d2",
+        "README.md": "sha256:c4fc80717aca2a633145f1cd509c0a9958e9f7d9f7befecb1570f409bef356b9",
+        "dist/mcp-bundle/index.js": "sha256:a02a5e3ee9f7a7c54242e72681687fe3369a9c326c0770faaf1d94220cdd0df7",
         "dist/mcp-bundle/package.json": "sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
         "src/servers/pr-spec-analyzer.ts": "sha256:3e7d62ff9bcd954528082fecc6afbf6c352a2ecd7c70ebbbb7bafc84d6690b66"
       }
@@ -1076,8 +1085,8 @@
     },
     "skyvern": {
       "repo": "Skyvern-AI/skyvern",
-      "resolved_ref": "4a3ca3abccf831250f81b01f741b571564249bc4",
-      "locked_at": "2026-10-01T05:33:26.761Z",
+      "resolved_ref": "3f3cbce46226844408cac1fca0910ca139a8e774",
+      "locked_at": "2026-12-10T12:29:35.172Z",
       "files": {
         "LICENSE": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
         "SKILL.md": "sha256:6162d1691682d2dd83be0d6ef26a25da63caffff24c41817bb79491c2a9b88d5",
@@ -1102,7 +1111,7 @@
         "references/screenshots.md": "sha256:768d40f2cf5037d2aeed90d7e9669e678efad17493b16e34f3ce89a2fb64e1aa",
         "references/sessions.md": "sha256:d4c25af174a45a333027566be796dc826d3c216a908c9c303037c6dda55095c8",
         "references/status-lifecycle.md": "sha256:5e456b909f7e9ca53df169cd8595f4384fab02783c099a0dd66616cbe354cc0b",
-        "references/tool-map.md": "sha256:110eb17365b84cc18a6da26a9d32396b0346029c3f2d54671541a0cf333f8bc1"
+        "references/tool-map.md": "sha256:79c0f0851f42f93a03405dcccb122cfe9c86aa178240c7f028aac054f75feebd"
       }
     },
     "slack-channel": {
@@ -1730,13 +1739,13 @@
     },
     "x-bug-triage": {
       "repo": "jeremylongshore/x-bug-triage-plugin",
-      "resolved_ref": "06f262b4150e08df087649bf63df77160de0f6e0",
-      "locked_at": "2026-10-01T05:33:07.354Z",
+      "resolved_ref": "77b08d925f7c9fe031a4b8f0229c807bb7150610",
+      "locked_at": "2026-12-10T12:29:29.351Z",
       "files": {
-        ".claude-plugin/plugin.json": "sha256:9c76d79267e5cdb3b6d8a04a4d8703263f1a89d041bc12c9c22932999e91ad7b",
+        ".claude-plugin/plugin.json": "sha256:bd5313fd469aaca614102162a6b7ea8f14d8c3a5d646f006ad3380d59064204c",
         ".mcp.json": "sha256:09f1cc9f6f4802bf83c322dcb365c8749a3ebead8b189be4c2cdc151dc8c4d7b",
         "LICENSE": "sha256:32ef688a3e3c3b0c811cb5909788e1e4af711f2a672ee3a9941702e6603aa33b",
-        "README.md": "sha256:64fe009f1a6e28f599ed4072349dd0af924f08e65d84847000df90aa7313df38",
+        "README.md": "sha256:c34f4abed83643fff06aa8438a8d6a26ffbba4ef099a3672b153d9599eba8d38",
         "agents/bug-clusterer.md": "sha256:ed5c9f9590352c2f4da530910982473ece2c8bb5b93056c215e63fc9b585e036",
         "agents/owner-router.md": "sha256:ab6a0df7e9570c849cf6bcc799ce4430fc424225f8b8df6610c01b4cee1cce04",
         "agents/repo-scanner.md": "sha256:74dd0e4ae0195ad3e55b7ef2a5f54b541667bd7139c41e7f94f6844892f6ab84",
@@ -1789,7 +1798,7 @@
         "mcp/triage-server/server.ts": "sha256:7073bbb6934eba910c3001f2094f4f4c7720395f7dca6ef0cb00d185bc41d204",
         "mcp/triage-server/tsconfig.json": "sha256:2f3f045d573d9e9a34f3c87fbf3a0768d7c503a724f23db9827f7a02cae0206b",
         "mcp/triage-server/types.ts": "sha256:7157367177abd67032854a997716b8c272f79850b8b39255f7dd9706e860a4c3",
-        "package.json": "sha256:63a3ef0fefddde27f39cec57187af5e38dba3daaf18ab355cf2ea4a7dab46b9d",
+        "package.json": "sha256:255cfb3592b61a0608b5ff74d836d7f47f882af841ff1caf785924e44f02aa03",
         "scripts/backup.sh": "sha256:1b51be89db2c23d963fa22efecde1e400ff27c5b81b8263b05999f288d4c4b29",
         "scripts/cleanup.sh": "sha256:4bdb287cd437a44eff54513467aa77e42609a4f7c952a2cfe4491899f3a6fafb",
         "skills/bug-clustering/SKILL.md": "sha256:2e8151fd81adde4002c0a7f8e841934da428cbdc06d25a61050f4bf047a99f10",
