@@ -74,7 +74,12 @@
       "Bash(az:*)",
       "Bash(az:storage:*)",
       "Bash(bandit:*)",
-      "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/config-manager.sh *)",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/diff-config.sh *)",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-repo.sh *)",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/profile-manager.sh *)",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-pull.sh *)",
+      "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-push.sh *)",
       "Bash(bash:*)",
       "Bash(bc:*)",
       "Bash(bd config get:*)",
@@ -139,7 +144,6 @@
       "Bash(forensics:*)",
       "Bash(gcloud:*)",
       "Bash(general:*)",
-      "Bash(gh *)",
       "Bash(gh api:*)",
       "Bash(gh auth:*)",
       "Bash(gh pr:*)",
@@ -150,7 +154,6 @@
       "Bash(gh*)",
       "Bash(gh:*)",
       "Bash(gherkin-lint:*)",
-      "Bash(git *)",
       "Bash(git add:*)",
       "Bash(git branch:*)",
       "Bash(git commit:*)",
@@ -14052,9 +14055,9 @@
       "isNew": false,
       "badges": [],
       "skillCount": 6,
-      "verificationScore": 70,
-      "verificationGrade": "C",
-      "verificationBadge": "bronze",
+      "verificationScore": 97,
+      "verificationGrade": "A",
+      "verificationBadge": "gold",
       "searchText": "claudebase back up, restore, and sync your claude code config to a private github repo with named profiles productivity github sync backup config profiles settings"
     },
     {
@@ -21253,7 +21256,7 @@
         "mcp__governed-brain__brain_search"
       ],
       "compatibleWith": [],
-      "version": "1.2.1",
+      "version": "1.2.2",
       "parentPlugin": {
         "name": "governed-second-brain",
         "category": "mcp"
@@ -21276,7 +21279,7 @@
         "mcp__governed-brain__brain_audit_verify"
       ],
       "compatibleWith": [],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "parentPlugin": {
         "name": "governed-second-brain",
         "category": "mcp"
@@ -69791,125 +69794,116 @@
       "id": "sync-config",
       "slug": "sync-config",
       "name": "sync-config",
-      "description": "Use when the user wants to view or change claudebase settings like global sync, agent skills sync, auto-push, or machine ID.",
+      "description": "Use when the user wants to view or change claudebase settings like global sync, agent skills sync, auto-push, or machine ID. Trigger with /sync-config.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/config-manager.sh *)",
         "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-config use when the user wants to view or change claudebase settings like global sync, agent skills sync, auto-push, or machine id. productivity bash(bash \"${claude_plugin_root}/scripts/*\") read "
+      "searchText": "sync-config use when the user wants to view or change claudebase settings like global sync, agent skills sync, auto-push, or machine id. trigger with /sync-config. productivity bash(bash ${claude_plugin_root}/scripts/config-manager.sh *) read "
     },
     {
       "type": "skill",
       "id": "sync-profiles",
       "slug": "sync-profiles",
       "name": "sync-profiles",
-      "description": "Use when the user wants to list, create, switch, delete, compare, or inspect config sync profiles.",
+      "description": "Use when the user wants to list, create, switch, delete, compare, or inspect config sync profiles. Trigger with /sync-profiles.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
-        "Bash(gh *)",
-        "Bash(git *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/profile-manager.sh *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-pull.sh *)",
         "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-profiles use when the user wants to list, create, switch, delete, compare, or inspect config sync profiles. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read "
+      "searchText": "sync-profiles use when the user wants to list, create, switch, delete, compare, or inspect config sync profiles. trigger with /sync-profiles. productivity bash(bash ${claude_plugin_root}/scripts/profile-manager.sh *) bash(bash ${claude_plugin_root}/scripts/sync-pull.sh *) read "
     },
     {
       "type": "skill",
       "id": "sync-pull",
       "slug": "sync-pull",
       "name": "sync-pull",
-      "description": "Use when the user wants to restore, download, or pull their Claude Code config from GitHub onto this machine.",
+      "description": "Use when the user wants to restore, download, or pull their Claude Code config from GitHub onto this machine. Trigger with /sync-pull.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
-        "Bash(gh *)",
-        "Bash(git *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-pull.sh *)",
         "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-pull use when the user wants to restore, download, or pull their claude code config from github onto this machine. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read "
+      "searchText": "sync-pull use when the user wants to restore, download, or pull their claude code config from github onto this machine. trigger with /sync-pull. productivity bash(bash ${claude_plugin_root}/scripts/sync-pull.sh *) read "
     },
     {
       "type": "skill",
       "id": "sync-push",
       "slug": "sync-push",
       "name": "sync-push",
-      "description": "Use when the user wants to back up, save, or push their current Claude Code config to GitHub.",
+      "description": "Use when the user wants to back up, save, or push their current Claude Code config to GitHub. Trigger with /sync-push.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
-        "Bash(gh *)",
-        "Bash(git *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-push.sh *)",
         "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-push use when the user wants to back up, save, or push their current claude code config to github. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read "
+      "searchText": "sync-push use when the user wants to back up, save, or push their current claude code config to github. trigger with /sync-push. productivity bash(bash ${claude_plugin_root}/scripts/sync-push.sh *) read "
     },
     {
       "type": "skill",
       "id": "sync-setup",
       "slug": "sync-setup",
       "name": "sync-setup",
-      "description": "Use when the user wants to set up config sync for the first time, connect to GitHub, or re-initialize the backup repo.",
+      "description": "Use when the user wants to set up config sync for the first time, connect to GitHub, or re-initialize the backup repo. Trigger with /sync-setup.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
-        "Bash(gh *)",
-        "Bash(git *)",
-        "Read",
-        "Write"
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/ensure-repo.sh *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/sync-push.sh *)",
+        "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-setup use when the user wants to set up config sync for the first time, connect to github, or re-initialize the backup repo. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read write "
+      "searchText": "sync-setup use when the user wants to set up config sync for the first time, connect to github, or re-initialize the backup repo. trigger with /sync-setup. productivity bash(bash ${claude_plugin_root}/scripts/ensure-repo.sh *) bash(bash ${claude_plugin_root}/scripts/sync-push.sh *) read "
     },
     {
       "type": "skill",
       "id": "sync-status",
       "slug": "sync-status",
       "name": "sync-status",
-      "description": "Use when the user wants to check what config has changed, see sync status, or compare local vs remote config.",
+      "description": "Use when the user wants to check what config has changed, see sync status, or compare local vs remote config. Trigger with /sync-status.",
       "category": "productivity",
       "allowedTools": [
-        "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/scripts/*\")",
-        "Bash(gh *)",
-        "Bash(git *)",
+        "Bash(bash ${CLAUDE_PLUGIN_ROOT}/scripts/diff-config.sh *)",
         "Read"
       ],
       "compatibleWith": [],
-      "version": "0.2.0",
+      "version": "0.2.6",
       "parentPlugin": {
         "name": "claudebase",
         "category": "productivity"
       },
-      "searchText": "sync-status use when the user wants to check what config has changed, see sync status, or compare local vs remote config. productivity bash(bash \"${claude_plugin_root}/scripts/*\") bash(gh *) bash(git *) read "
+      "searchText": "sync-status use when the user wants to check what config has changed, see sync status, or compare local vs remote config. trigger with /sync-status. productivity bash(bash ${claude_plugin_root}/scripts/diff-config.sh *) read "
     },
     {
       "type": "skill",

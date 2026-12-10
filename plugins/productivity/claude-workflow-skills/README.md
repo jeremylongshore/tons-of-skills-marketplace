@@ -51,9 +51,9 @@ prefix. Claude will not fire them automatically, even if the conversation matche
 This prevents accidental side effects (commits, issue creation, PR reviews) without explicit user
 intent.
 
-When to invoke each skill:
+Recognised trigger phrases (for reference — always invoke manually):
 
-| Skill | Natural language cues |
+| Skill | Trigger phrases |
 |---|---|
 | `/promote` | "ship this", "release", "get back to main", "tag and release" |
 | `/audit-plugin` | "audit this plugin", "review this skill", "check this agent" |

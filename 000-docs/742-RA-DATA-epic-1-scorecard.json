@@ -19,13 +19,13 @@
       "ab_error_total": 163,
       "ab_failing": 20,
       "b_failing": 13,
-      "error_files": 277,
-      "error_total": 2791,
+      "error_files": 271,
+      "error_total": 2743,
       "grade_distribution": {
-        "A": 2869,
+        "A": 2875,
         "B": 161,
-        "C": 124,
-        "D": 154,
+        "C": 121,
+        "D": 151,
         "F": 4
       },
       "rows": 3312
@@ -80,18 +80,18 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 774,
+          "fully_compliant_surfaces": 773,
           "terminal_denominator": {
             "agents": 366,
             "files": 949,
             "label": "agents_plus_plugin_manifests",
             "plugin_manifests": 583
           },
-          "validator_reported_mixed_denominator_percent": 81.6
+          "validator_reported_mixed_denominator_percent": 81.5
         },
         "marketplace_terminal": {
-          "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2089,
+          "error_total_all_validated_surfaces": 2974,
+          "fully_compliant_surfaces": 2088,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -109,13 +109,13 @@
           "ab_error_total": 163,
           "ab_failing": 20,
           "b_failing": 13,
-          "error_files": 277,
-          "error_total": 2791,
+          "error_files": 271,
+          "error_total": 2743,
           "grade_distribution": {
-            "A": 2869,
+            "A": 2875,
             "B": 161,
-            "C": 124,
-            "D": 154,
+            "C": 121,
+            "D": 151,
             "F": 4
           },
           "rows": 3312
@@ -131,14 +131,14 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2869,
+          "A": 2875,
           "B": 161,
-          "C": 124,
-          "D": 154,
+          "C": 121,
+          "D": 151,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.6,
+          "A": 86.8,
           "B": 4.9,
           "C": 3.7,
           "D": 4.6,
@@ -182,21 +182,21 @@
       "status": "measured",
       "target_status": "fail",
       "values": {
-        "affected_skills": 273,
-        "all_skill_error_occurrences": 2791,
+        "affected_skills": 267,
+        "all_skill_error_occurrences": 2743,
         "measurement_schema_version": 1,
-        "missing_required_field_occurrences": 580,
-        "missing_required_section_occurrences": 1634,
+        "missing_required_field_occurrences": 568,
+        "missing_required_section_occurrences": 1598,
         "other_skill_error_occurrences": 577,
         "skill_rows": 3312,
-        "structural_occurrences": 2214,
-        "structural_share_of_skill_errors_pct": 79.3264,
+        "structural_occurrences": 2166,
+        "structural_share_of_skill_errors_pct": 78.9646,
         "target": 0,
         "target_met": false,
-        "unique_structural_triples": 846,
+        "unique_structural_triples": 828,
         "unique_triples_by_rule": {
-          "E-MISSING-REQUIRED-FIELD": 580,
-          "E-MISSING-REQUIRED-SECTION": 266
+          "E-MISSING-REQUIRED-FIELD": 568,
+          "E-MISSING-REQUIRED-SECTION": 260
         },
         "validator_schema_version": "4.1.0",
         "validator_sha256": "05a1b34ed95fbfb7dbcedbb984c37c240908b8ee49721aa7d924ff1f21c93e94"
@@ -238,7 +238,7 @@
       "values": {
         "agent_errors": 230,
         "agent_files": 366,
-        "reported_compliance_percent": 81.6,
+        "reported_compliance_percent": 81.5,
         "target_errors": 0,
         "target_percent_max": 100
       }
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 462,
+        "distinct_values": 464,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -1206,14 +1206,6 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; ships with the bobs-big-brain (governed-brain) plugin, which auto-wires the governed-brain MCP server. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
-          },
-          {
-            "count": 1,
-            "value": "Designed for Claude Code; ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
-          },
-          {
-            "count": 1,
             "value": "Designed for Claude Code; submission requires network access, a project key, training data, and funded Together AI usage"
           },
           {
@@ -1431,6 +1423,14 @@
           {
             "count": 1,
             "value": "Requires CAST AI organization notification access and an HTTPS receiver governed by the target incident-management system"
+          },
+          {
+            "count": 1,
+            "value": "Requires Claude Code with Claudebase installed and initialized, Bash, and jq."
+          },
+          {
+            "count": 5,
+            "value": "Requires Claude Code with Claudebase installed, Bash, jq, Git, and GitHub CLI."
           },
           {
             "count": 1,
@@ -2131,6 +2131,14 @@
           {
             "count": 1,
             "value": "Swift Package Manager projects on GitHub Actions (macOS runners)"
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name (brain_search) because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
           },
           {
             "count": 1,
@@ -3900,6 +3908,8 @@
       "dimension": "eval-spec.yaml source adoption",
       "reproduce": "pnpm run measure:e1 --row=57 --stdout",
       "source": [
+        "plugins/mcp/governed-second-brain/skills/brain-save/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml",
@@ -4046,11 +4056,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 2.74,
+        "adoption_percent": 2.81,
         "curated_copies": 66,
         "plugin_skill_rows": 2812,
-        "source_eval_specs": 77,
-        "tracked_eval_specs": 143
+        "source_eval_specs": 79,
+        "tracked_eval_specs": 145
       }
     },
     "58": {

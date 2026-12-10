@@ -10601,10 +10601,10 @@
       "repository": "https://github.com/rohithzr/claudebase",
       "license": "MIT",
       "verification": {
-        "score": 70,
-        "grade": "C",
-        "badge": "bronze",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "score": 97,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-10T00:00:00.000Z"
       }
     },
     {
@@ -11466,97 +11466,6 @@
         "badge": "silver",
         "lastValidated": "2026-12-10T00:00:00.000Z"
       }
-    },
-    {
-      "name": "claudebase",
-      "source": "./plugins/productivity/claudebase",
-      "description": "Back up, restore, and sync your Claude Code config to a private GitHub repo with named profiles",
-      "version": "0.2.6",
-      "category": "productivity",
-      "keywords": [
-        "backup",
-        "restore",
-        "sync",
-        "github",
-        "config",
-        "settings",
-        "profiles",
-        "dotfiles",
-        "migration",
-        "productivity"
-      ],
-      "author": {
-        "name": "Rohit Hazra",
-        "url": "https://github.com/rohithzr"
-      },
-      "homepage": "https://github.com/rohithzr/claudebase",
-      "repository": "https://github.com/rohithzr/claudebase",
-      "license": "MIT"
-    },
-    {
-      "name": "schliff",
-      "source": "./plugins/community/schliff",
-      "description": "Deterministic linter and scorer for SKILL.md, AGENTS.md and CLAUDE.md - no model in the loop, same bytes score the same everywhere; also checks whether the commands a file promises actually resolve in the repo.",
-      "version": "0.1.0",
-      "category": "community",
-      "author": {
-        "name": "Zandereins",
-        "url": "https://github.com/Zandereins"
-      },
-      "repository": "https://github.com/Zandereins/schliff",
-      "license": "MIT"
-    },
-    {
-      "name": "dvera",
-      "source": "./plugins/testing/dvera",
-      "description": "Prepare and coordinate C/C++ verification with CT (Controller Tester) for mission-critical software - project setup, analysis, test generation and execution, MC-DC coverage review, GoogleTest reuse, and regression follow-up.",
-      "version": "0.1.5",
-      "category": "testing",
-      "keywords": [
-        "functional-safety",
-        "mcp",
-        "dvera",
-        "ct",
-        "controller-tester",
-        "suresoft",
-        "c",
-        "cpp",
-        "embedded",
-        "unit-testing",
-        "integration-testing",
-        "test-automation",
-        "test-generation",
-        "code-coverage",
-        "mcdc",
-        "mission-critical",
-        "requirements-traceability",
-        "regression-testing",
-        "googletest",
-        "iso-26262",
-        "do-178c",
-        "en-50128"
-      ],
-      "author": {
-        "name": "Suresoft Technologies",
-        "url": "https://www.suresofttech.com",
-        "email": "bizcenter@suresofttech.com"
-      },
-      "homepage": "https://github.com/SuresoftTechnologies/dvera-plugin",
-      "repository": "https://github.com/SuresoftTechnologies/dvera-plugin",
-      "license": "MIT"
-    },
-    {
-      "name": "orca-replay",
-      "source": "./plugins/skill-enhancers/orca-replay",
-      "description": "Answer questions about a past agent run from its recording instead of from memory - which step changed a file, why a command ran, where the build broke - and replay or fork that run offline. Requires the orcareplay npm package with its MCP server registered as orca, and at least one recorded run.",
-      "version": "0.1.0",
-      "category": "skill-enhancers",
-      "author": {
-        "name": "Continuum AI",
-        "url": "https://github.com/Continuum-AI-Corp"
-      },
-      "repository": "https://github.com/Continuum-AI-Corp/OrcaReplay",
-      "license": "Apache-2.0"
     }
   ]
 }

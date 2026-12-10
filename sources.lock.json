@@ -1,5 +1,5 @@
 {
-  "$comment": "Content-pinning lockfile for the sources.yaml mirrors (scripts/sync-external.mjs). Each entry pins one upstream source: the resolved upstream commit and a sha256 per mirrored file. The diff of this file is the security review surface — a drifted source is quarantined by the sync and only re-baselined via an explicit --relock=<source> / --relock-all after human review. Managed by scripts/sync-lockfile.mjs; do not hand-edit digests.",
+  "$comment": "Content-pinning lockfile for the sources.yaml mirrors (scripts/sync-external.mjs). Each entry pins one upstream source: the resolved upstream commit and a sha256 per mirrored file. The diff of this file is the security review surface \u2014 a drifted source is quarantined by the sync and only re-baselined via an explicit --relock=<source> / --relock-all after human review. Managed by scripts/sync-lockfile.mjs; do not hand-edit digests.",
   "version": 1,
   "sources": {
     "Claudebase": {
@@ -134,15 +134,15 @@
     },
     "claude-workflow-skills": {
       "repo": "ali5ter/claude-workflow-skills",
-      "resolved_ref": "6d091ba860d6d0e6dc18c9f23f4a1b17e139992f",
-      "locked_at": "2026-12-10T12:29:41.706Z",
+      "resolved_ref": "70db6a5e18765d11d5e2e8a80d436c11be20157b",
+      "locked_at": "2026-07-07T02:39:20.747Z",
       "files": {
-        ".claude-plugin/plugin.json": "sha256:0f9ee4e4d5131b83f2865f7da316a5303414fc27724eab9f886162d903207262",
+        ".claude-plugin/plugin.json": "sha256:ae284c3991cf4c2c34718cd4bdd64fa05f4f6ee2e2252de14381032d9cc609ec",
         "LICENSE": "sha256:8c1c429e597017f49d70b8b15518f15ee6d382c8ceafa35a352fd8ce797cfa57",
-        "README.md": "sha256:4edbdaf71e657a12689e42094d532ef86a288e1b8db5440d10f472d8ec989ddb",
-        "skills/audit-plugin/SKILL.md": "sha256:5227e39ba7ab054cf6adba4e5e32eb891de38c3d9732a6534ac8ee2f0f20f392",
-        "skills/audit-standards/SKILL.md": "sha256:ba7d9cf1f2e1a2c4a6d89c2ae9a41930e72d5c27dd5fe8283caa76e1ded4d34e",
-        "skills/improve/SKILL.md": "sha256:9a0bac9a3aa8f353b1a68fe1a859576d459fe84512c7cf1a22ded85a0f34524e",
+        "README.md": "sha256:5508985181bb08aa641314a84341cfaa8d3f4e4386836280a1c3284102a995c7",
+        "skills/audit-plugin/SKILL.md": "sha256:747f40bf0ccc6b301e384323e8a3a9bc0826bbd6cd162b5964c45b4998eb205e",
+        "skills/audit-standards/SKILL.md": "sha256:b0732358a70f3b9fa3cd81cc37c86d45b04930d95cad1318c66e14f30bcc646b",
+        "skills/improve/SKILL.md": "sha256:a4aa54f043ad47bef1dbccf88dafab32edee400ca0457f5f5e55af2224f0728d",
         "skills/promote/SKILL.md": "sha256:17ddda85299ca1c94ce595713614fc70476b9aa30313e93547e9081716cbbbaa",
         "skills/review-pr/SKILL.md": "sha256:219b4d0bb5273b495fd2a841ea10bb5d34c2f47efe5d14627ce3fc96ab19ea82",
         "skills/triage/SKILL.md": "sha256:0f0541775aae0fb361ebb3a2697d0fa14b5f1f24689320ebf2332331682f8e43"

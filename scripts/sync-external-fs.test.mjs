@@ -507,6 +507,32 @@ test('a catalog outside the repository root is refused', () => {
   }
 });
 
+test('a source registered with capitals finds its lower-case catalog entry instead of adding a second one', () => {
+  const s = sandbox();
+  try {
+    const catalogFile = put(
+      s.repo,
+      'marketplace.extended.json',
+      '{\n  "plugins": [\n    {\n      "name": "a"\n    }\n  ]\n}\n',
+    );
+    const source = {
+      name: 'MixedCase',
+      target_path: 'plugins/community/mixedcase',
+      repo: 'o/mixedcase',
+      license: 'MIT',
+    };
+    assert.equal(ensureCatalogEntry(source, { root: s.repo, catalogFile, dryRun: false }), true);
+    assert.equal(ensureCatalogEntry(source, { root: s.repo, catalogFile, dryRun: false }), false);
+    const data = JSON.parse(fs.readFileSync(catalogFile, 'utf8'));
+    assert.deepEqual(
+      data.plugins.map((p) => p.name),
+      ['a', 'mixedcase'],
+    );
+  } finally {
+    s.cleanup();
+  }
+});
+
 test('catalog append is atomic and leaves no temp file', () => {
   const s = sandbox();
   try {
