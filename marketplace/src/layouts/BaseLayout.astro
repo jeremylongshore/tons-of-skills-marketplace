@@ -711,15 +711,28 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                 padding-top: 64px;
             }
 
+            /* Phones: each group takes the full width and its links flow side
+               by side, wrapping. Every link keeps a 44px tap height (DESIGN.md
+               § 9), but a group is two or three rows instead of one row per
+               link. The 2-up grid of vertical lists this replaces still put
+               every link on its own 44px row (owner screenshot, 2026-12-11). */
             .footer-columns {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: var(--space-5) var(--space-4);
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
             }
 
-            /* Touch targets: DESIGN.md § 9 and the 44px floor. Affordable only
-               because the grid stays 2-up (see the note below). */
-            .footer-col a {
+            .footer-col h5 {
+                margin-bottom: 0;
+            }
+
+            .footer-col ul {
                 display: flex;
+                flex-wrap: wrap;
+                gap: 0 var(--space-5);
+            }
+
+            .footer-col a {
+                display: inline-flex;
                 min-height: 44px;
             }
 
@@ -730,11 +743,10 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
 
         /* NOTE: there is deliberately NO 1-column collapse below 480px.
            A `@media (max-width: 480px) { .footer-columns { grid-template-columns: 1fr } }`
-           rule used to live here, and it is what turned the phone footer into a
-           single ~18-row list you had to scroll through (reported 2026-08-03).
-           Four short link groups fit 2-up at 375px with room to spare; stacking
-           them buys nothing and costs a screen and a half of scrolling.
-           Do not reintroduce it. */
+           rule used to live here, and it turned the phone footer into a single
+           ~18-row list (reported 2026-08-03). The phone footer is one column
+           again since 2026-12-11, but each group's links flow side by side, so
+           it is not a one-link-per-row list. Do not stack the links vertically. */
 
         /* Prevent body scroll when mobile menu is open */
         body.menu-open {
