@@ -44,12 +44,12 @@ Colours are OKLCH and live in `src/styles/tokens.css`. Components reference toke
 | Token | Dark | Light | Use |
 |---|---|---|---|
 | `--signal` | `#ff9257` | `#ff9257` | The accent as a fill. Text on it is near-black. |
-| `--signal-deep` | `#be5300` | `#be5300` | The accent where it must read against a light surface. |
+| `--signal-deep` | `#b44c00` | `#b44c00` | The accent where it must read against a light surface. |
 | `--primary` | `--signal` | `--signal-deep` | What components reference for "the accent" in either theme. |
 | `--focus-ring` | `--signal` | `--signal-deep` | Keyboard focus outline, 2 px, offset 2 px. |
 | `--ink-link` | `#7dd3fc` | `#0369a1` | Inline links in prose. |
-| `--alert` | `#ff3d6e` | same | Errors and destructive actions only. |
-| `--positive` | `#6dffa1` | same | Success states only. |
+| `--alert` | `#ff3d6e` | `#b9133d` | Errors and destructive actions only. |
+| `--positive` | `#6dffa1` | `#15803d` | Success states only. |
 
 Older alias names (`--surface`, `--text`, `--border`, `--brand-*`) still resolve to these tokens so existing components keep working. New code uses the names above.
 
@@ -62,11 +62,12 @@ Computed from the token values with the WCAG 2 relative-luminance formula. The l
 | `--ink` on any surface | 14.94 | 18.13 | AAA. |
 | `--ink-2` on any surface | 6.41 | 7.09 | AA at every size. Use for secondary running text. |
 | `--ink-3` on any surface | 3.40 | 4.43 | Fails AA for normal text. Separators, disabled states and control boundaries only. |
-| `--primary` as text | 7.43 | 4.35 | Dark: fine. Light: passes on `--bg` (4.54) and `--panel` (4.74) but not on `--panel-2`. On light surfaces small text is `--ink` with an orange underline or border. |
+| `--primary` as text | 7.43 | 4.83 | Passes in both themes on every surface. Light: 5.04 on `--bg`, 5.27 on `--panel`, 4.83 on `--panel-2`. |
 | near-black on a `--signal` fill | 8.95 | 8.95 | AAA. The primary button. |
 | `--ink-link` on any surface | 9.85 | 5.44 | AA. The light value was `#0284c7` (3.75) until this date. |
-| `--focus-ring` against any surface | 7.43 | 4.35 | Above the 3:1 floor for a focus indicator. Raw `--signal` on the light canvas is 2.2 and is not used for the ring. |
+| `--focus-ring` against any surface | 7.43 | 4.83 | Above the 3:1 floor for a focus indicator. Raw `--signal` on the light canvas is 2.2 and is not used for the ring. |
 | `--rule-control` against any surface | 3.40 | 4.43 | Above the 3:1 floor for a control boundary. |
+| `--alert` / `--positive` as text | 4.81 / 12.88 | 5.98 / 4.60 | Lowest value across surfaces. The light theme has its own darker pair; the dark-theme pair is 3.4 and 1.2 on white. |
 | `--rule`, `--rule-bright` | 1.15 to 1.75 | 1.16 to 1.48 | Decorative only. Never the sole boundary of a control. |
 
 ## 3. Typography
@@ -268,6 +269,7 @@ Entries below are a record of past decisions. Where an entry disagrees with sect
   2. **Fonts are self-hosted.** Three woff2 files in `public/fonts/` (about 136 KB together), with licence texts and hashes. The Google Fonts links in `BaseLayout`, `ResearchTemplate` and `tools`, and the Poppins and Lora import on `sponsor` (also used by `chats`), are removed. The Content-Security-Policy no longer allows `fonts.googleapis.com` or `fonts.gstatic.com`.
   3. **This document was rewritten.** Sections 1 to 9 no longer name the retired yellow accent, Inter, or an all-mono system, and no longer disagree about the homepage's shadowed element (it is the search box). The card-on-mobile rule no longer mentions a grade.
   4. **Contrast re-measured in both themes** (§ 2). Three fixes: the light-theme inline link colour moved from `#0284c7` (3.75:1 on `--panel-2`) to `#0369a1` (5.44:1); the focus ring has its own token, `--focus-ring`, because raw signal orange is 2.2:1 on the light canvas; and `--rule-control` exists for control boundaries, because hairline `--rule` is below 3:1.
+  5. **Second pass, same day, when the axe gate went to zero allowances.** `--signal-deep` darkened from `#be5300` to `#b44c00` so the light-theme accent passes as text on all three surfaces (it was 4.35 on `--panel-2`); the light theme got its own `--alert` and `--positive`; per-vendor colours were removed from the learn pages (one accent); form controls moved to the `--rule-control` boundary. Scrollable code blocks and tables are keyboard-reachable.
 
 - **2026-12-11** — Secondary pages read the semantic tokens the right way round. Cowork, research, skill-enhancers, learning, playbooks, collections, compare, changelog, community, docs, chats, sponsor and tools had used `--brand-light` as a card background and `--brand-dark` as text, which on the dark canvas drew a light page with dark text, or white text on the orange hero. Each rule now names the token it means. Text on an orange fill is `--bg`; small orange text and light-theme links on light surfaces are `--ink` with a `--primary` underline. Sponsor and tools import `tokens.css` and follow the saved theme. Community contributor cards toggle through a real `<button aria-expanded>` instead of an interactive wrapper around links. Standalone controls are at least 24px tall on phones (WCAG 2.5.8). Token values are unchanged. Axe (wcag2a/aa) is at zero on 16 pages in both themes at 1440 and 390.
 - **2026-12-11** — Find first; the company asks only after the content. Owner verdict on the live site: the top-of-page "hire us" treatment was wrong. A go-to-market review, a design review and outside research on open-source catalogues run by service companies (Spatie, thoughtbot, Tailwind, shadcn, Datasette) agreed.

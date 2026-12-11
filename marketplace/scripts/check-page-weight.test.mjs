@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+import { DATA_BUDGETS, PAGE_BUDGETS, firstLoadAssets, weighPage } from './check-page-weight.mjs';
+
+test('first-load assets are same-site scripts, stylesheets and preloaded fonts', () => {
+  const html = `
+    <link rel="stylesheet" href="/_astro/a.css">
+    <link rel="preload" href="/fonts/x.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="canonical" href="https://example.test/">
+    <script src="/scripts/nav.js?v=2"></script>
+    <script defer src="https://analytics.example/script.js"></script>
+    <script type="application/ld+json">{}</script>
+    <script src="/scripts/nav.js"></script>`;
+  assert.deepEqual(firstLoadAssets(html), [
+    { path: '/_astro/a.css', kind: 'style' },
+    { path: '/fonts/x.woff2', kind: 'font' },
+    { path: '/scripts/nav.js', kind: 'script' },
+  ]);
+});
+
+test('a page weighs its gzipped HTML plus its assets, and reports a missing asset', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'page-weight-'));
+  try {
+    mkdirSync(join(dir, 'p'));
+    mkdirSync(join(dir, 'fonts'));
+    writeFileSync(join(dir, 'p', 'index.html'), '<link rel="preload" href="/fonts/x.woff2" as="font"><script src="/gone.js"></script>');
+    writeFileSync(join(dir, 'fonts', 'x.woff2'), Buffer.alloc(1000, 7));
+    const { total, html, parts, missing } = weighPage(dir, '/p/');
+    assert.deepEqual(parts, [{ path: '/fonts/x.woff2', kind: 'font', bytes: 1000 }]);
+    assert.deepEqual(missing, ['/gone.js']);
+    assert.equal(total, html + 1000);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('every budget records the measurement it was set from', () => {
+  for (const entry of [...PAGE_BUDGETS, ...DATA_BUDGETS]) {
+    assert.match(entry.measured, /^\d+(\.\d)? KB on \d{4}-\d{2}-\d{2}$/);
+    assert.ok(entry.budget > Number.parseFloat(entry.measured) * 1024, `${entry.route ?? entry.file}: budget is below its measurement`);
+  }
+});

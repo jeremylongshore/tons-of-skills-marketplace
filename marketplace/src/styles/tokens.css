@@ -72,7 +72,7 @@
   --signal-tint:  oklch(76.542% 0.1509 47.74 / 0.08);
   --signal-edge:  oklch(76.542% 0.1509 47.74 / 0.25);
   --signal-light: oklch(84.500% 0.0928 47.74);  /* lighter step for hover on the signal CTA */
-  --signal-deep:  oklch(57.031% 0.1566 47.49);  /* AA-compliant variant for use ON light bg (4.54:1) */
+  --signal-deep:  oklch(54.5% 0.154 47.49);  /* the accent on light surfaces: 4.83:1 or better as text, 5.04:1 under --bg text */
 
   /* ── Semantic accents (used sparingly) ── */
   --alert:    oklch(66.512% 0.2278 11.90);  /* errors, destructive — sparing */
@@ -235,8 +235,8 @@
 
   /* Signal orange has insufficient contrast on white for text use; --signal-deep is the
      WCAG-AA variant used wherever signal needs to read against light bg */
-  --signal-tint:  oklch(57.031% 0.1566 47.49 / 0.12);
-  --signal-edge:  oklch(57.031% 0.1566 47.49 / 0.4);
+  --signal-tint:  oklch(54.5% 0.154 47.49 / 0.12);
+  --signal-edge:  oklch(54.5% 0.154 47.49 / 0.4);
 
   /* Preserved alias remap */
   --primary:        var(--signal-deep);
@@ -248,6 +248,10 @@
   /* Inline-link reads dark cyan on light bg */
   --ink-link:       oklch(49.998% 0.1193 242.75);
   --ink-link-hover: oklch(44.300% 0.1010 240.79);
+
+  /* The dark-theme state colours are 1.2:1 and 3.4:1 on white. These read at AA. */
+  --alert:    oklch(50.5% 0.193 16);
+  --positive: oklch(52.7% 0.137 150.07);
 
   /* Raw signal orange is 2.2:1 on the light canvas; the ring uses the deep step. */
   --focus-ring:     var(--signal-deep);

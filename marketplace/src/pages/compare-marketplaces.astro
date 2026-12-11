@@ -64,7 +64,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
       <h2>Feature Comparison</h2>
       <p class="section-desc">How Tons of Skills compares to other Claude Code plugin sources.</p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Marketplace comparison table">
         <table>
           <thead>
             <tr>
@@ -367,15 +367,16 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
   tr:hover { background: var(--surface-2); }
 
   .highlight {
-    background: oklch(77.785% 0.1605 81.33 / 0.06);
+    background: var(--signal-tint);
   }
   th.highlight {
-    color: var(--primary);
-    background: oklch(77.785% 0.1605 81.33 / 0.1);
+    color: var(--ink);
+    background: var(--signal-tint);
+    border-bottom: 2px solid var(--primary);
   }
 
-  .yes { color: var(--positive); font-weight: 600; }
-  .no { color: var(--text-3); }
+  .yes { color: var(--ink); font-weight: 700; }
+  .no { color: var(--ink-2); }
   code {
     font-family: var(--font-mono);
     font-size: 0.85em;
@@ -467,10 +468,12 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
     line-height: 1.7;
   }
   .faq-item a {
-    color: var(--primary);
-    text-decoration: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 2px;
   }
-  .faq-item a:hover { text-decoration: underline; }
+  .faq-item a:hover { color: var(--ink-2); }
 
   /* CTA */
   .cta-section {
@@ -501,8 +504,8 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
   .cta-primary {
     display: inline-block;
     padding: 0.85rem 2rem;
-    background: var(--red);
-    color: white;
+    background: var(--primary);
+    color: var(--bg);
     font-weight: 600;
     border-radius: 0;
     text-decoration: none;
@@ -510,8 +513,8 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
     transition: all 0.2s;
   }
   .cta-primary:hover {
-    background: #a50d33;
-    transform: translateY(-2px);
+    background: var(--ink);
+    transform: translateY(-1px);
   }
   .cta-secondary {
     display: inline-block;

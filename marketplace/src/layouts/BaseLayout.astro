@@ -485,7 +485,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             min-height: 44px;
             padding: 0.6rem 0.75rem;
             background: var(--surface-2);
-            border: 1px solid var(--border);
+            border: 1px solid var(--rule-control);
             border-radius: 0;
             color: var(--text);
             font-size: 0.85rem;
@@ -987,5 +987,8 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
 
     <!-- Footer site map: one tappable row per group on phones -->
     <script is:inline src="/scripts/footer-accordion.js"></script>
+
+    <!-- Keyboard access to code blocks and tables that scroll sideways -->
+    <script is:inline src="/scripts/scroll-regions.js"></script>
 </body>
 </html>

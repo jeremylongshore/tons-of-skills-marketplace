@@ -19,8 +19,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         .chat-header {
             padding: 1.5rem 1rem;
-            background: var(--brand-dark);
-            color: var(--brand-light);
+            background: var(--bg);
+            color: var(--ink);
             position: sticky;
             top: 0;
             z-index: 50;
@@ -115,7 +115,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             flex: 1;
             padding: 0.5rem;
             border-radius: 0;
-            border: 1px solid var(--rule);
+            border: 1px solid var(--rule-control);
             background: var(--panel);
             color: var(--ink);
             font-family: var(--font-body);
@@ -549,7 +549,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 default:
                     // Escape the entire JSON output for unknown event types
-                    detailsHtml = `<div class="detail-row"><pre class="detail-value" style="white-space: pre-wrap; font-size: 0.75rem;">${escapeHtml(JSON.stringify(event, null, 2))}</pre></div>`;
+                    detailsHtml = `<div class="detail-row"><pre tabindex="0" class="detail-value" style="white-space: pre-wrap; font-size: 0.75rem;">${escapeHtml(JSON.stringify(event, null, 2))}</pre></div>`;
             }
 
             return `
