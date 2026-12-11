@@ -21,15 +21,17 @@ async function recordClipboard(page: Page) {
 }
 
 test.describe('page scripts', () => {
-  test('skill page: install command copies its data-copy text', async ({ page }) => {
+  test('skill page: Copy button copies the install command', async ({ page }) => {
     await recordClipboard(page);
     await page.goto('/skills/');
     const href = await page.locator('.skills-grid a[href^="/skills/"]').first().getAttribute('href');
     await page.goto(href!);
-    const cmd = page.locator('.install-command[data-copy]').first();
-    const text = await cmd.getAttribute('data-copy');
-    await cmd.click();
-    await expect(cmd).toHaveText('Copied to clipboard!');
+    const btn = page.locator('.install-box .copy-btn[data-copy]').first();
+    const text = await btn.getAttribute('data-copy');
+    expect(text).toMatch(/^\/plugin install \S+@\S+$/);
+    await expect(page.locator('.install-box .install-command').first()).toHaveText(text!);
+    await btn.click();
+    await expect(btn).toHaveText('Copied');
     expect(await page.evaluate(() => (window as unknown as { __copied: string[] }).__copied)).toEqual([text]);
   });
 

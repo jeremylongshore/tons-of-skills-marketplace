@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import DetailCta from '../../components/DetailCta.astro';
 import skillsCatalog from '../../data/skills-catalog.json';
-import { focusableScrollers } from '../../lib/focusable-scrollers';
 
 export async function getStaticPaths() {
   const skills = skillsCatalog.skills;
@@ -330,7 +329,11 @@ const cleanTools = (tools: string[]) =>
       border: 1px solid var(--rule);
       padding: 1rem 1.25rem;
       border-radius: var(--radius-md);
-      overflow-x: auto;
+      /* Wrap rather than scroll: a scrolling region needs keyboard focus, and
+         adding tabindex would alter the rendered skill (T10 requires it
+         byte-for-byte equal to its source). */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       margin-bottom: 1rem;
     }
     .skill-content :global(pre code) {
@@ -358,8 +361,8 @@ const cleanTools = (tools: string[]) =>
       border-collapse: collapse;
       margin-bottom: 1rem;
       font-size: 0.875rem;
-      overflow-x: auto;
-      display: block;
+      table-layout: fixed;
+      overflow-wrap: anywhere;
     }
     .skill-content :global(thead) {
       background: var(--surface-3, var(--brand-light-gray));
@@ -576,7 +579,7 @@ const cleanTools = (tools: string[]) =>
     <section class="skill-content-section">
       <h2>Instructions</h2>
       <div class="skill-content">
-        <div set:html={focusableScrollers(skill.content)} />
+        <div set:html={skill.content} />
       </div>
     </section>
 

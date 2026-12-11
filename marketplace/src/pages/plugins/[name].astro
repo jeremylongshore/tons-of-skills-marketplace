@@ -9,7 +9,6 @@ import PluginCard from '../../components/PluginCard.astro';
 import skillsCatalog from '../../data/skills-catalog.json';
 import readmeSections from '../../data/readme-sections.json';
 import { truncateHtml } from '../../../scripts/truncate-html.mjs';
-import { focusableScrollers } from '../../lib/focusable-scrollers';
 
 export async function getStaticPaths() {
   const catalogPath = join(process.cwd(), '../.claude-plugin/marketplace.extended.json');
@@ -163,7 +162,7 @@ statsItems.push({
       {readme?.overview && (
         <div class="section readme-section" data-expandable>
           <h2>What It Does</h2>
-          <div class="readme-content" set:html={focusableScrollers(readme.overview)} />
+          <div class="readme-content" set:html={readme.overview} />
         </div>
       )}
 
@@ -171,7 +170,7 @@ statsItems.push({
       {readme?.features && (
         <div class="section readme-section features-section">
           <h2>Features</h2>
-          <div class="readme-content" set:html={focusableScrollers(readme.features)} />
+          <div class="readme-content" set:html={readme.features} />
         </div>
       )}
 
@@ -208,7 +207,7 @@ statsItems.push({
                 </div>
                 <div class="gist-content" style="display: none;">
                   <div class="gist-content-inner" set:html={
-                    skill.content ? focusableScrollers(truncateHtml(skill.content, 3000)) : ''
+                    skill.content ? truncateHtml(skill.content, 3000) : ''
                   } />
                 </div>
               </div>
@@ -230,7 +229,7 @@ statsItems.push({
       {readme?.usage && (
         <div class="section readme-section">
           <h2>How It Works</h2>
-          <div class="readme-content" set:html={focusableScrollers(readme.usage)} />
+          <div class="readme-content" set:html={readme.usage} />
         </div>
       )}
 
@@ -238,7 +237,7 @@ statsItems.push({
       {readme?.useCases && (
         <div class="section readme-section">
           <h2>Use Cases</h2>
-          <div class="readme-content" set:html={focusableScrollers(readme.useCases)} />
+          <div class="readme-content" set:html={readme.useCases} />
         </div>
       )}
 
@@ -644,11 +643,13 @@ statsItems.push({
   }
 
   .readme-content :global(pre) {
-    background: var(--brand-dark);
-    color: var(--brand-light, #f5f5f5);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
     padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    overflow-x: auto;
+    border-radius: 0;
+    white-space: pre-wrap; /* wrap, not scroll: no unfocusable scrolling region */
+    overflow-wrap: anywhere;
     margin-bottom: 0.75rem;
     font-size: 0.85rem;
   }
