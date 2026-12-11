@@ -15,7 +15,12 @@
  * payload while giving a second, silently-divergeable claimant to a fact that
  * `src/data/` already owns.
  *
- * Every projected file is a byte-identical copy except one field.
+ * `explore-index.json` is the exception to "copy": it is derived here from
+ * `unified-search-index.json` (minified, card and filter fields only) and is
+ * what the Explore and Skills pages fetch. The two full files stay published
+ * at their URLs for anyone who reads them directly.
+ *
+ * Every other projected file is a byte-identical copy except one field.
  * `skills-catalog.json` gets `generatedAt`, the time this public copy was
  * built. The tracked source carries no timestamp, because a wall-clock value
  * changed its bytes on every regeneration and made unrelated pull requests
@@ -31,10 +36,18 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { renderExploreIndexBytes } from './search-projection.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const PROJECTED_FILES = ['unified-search-index.json', 'skills-catalog.json'];
 export const TIMESTAMPED_FILES = new Set(['skills-catalog.json']);
+/**
+ * The one projected file that is derived, not copied: the minified subset of
+ * the unified index that the Explore and Skills pages download. See
+ * search-projection.mjs for what it holds and why.
+ */
+export const EXPLORE_INDEX_FILE = 'explore-index.json';
+export const EXPLORE_INDEX_SOURCE = 'unified-search-index.json';
 
 /** Resolve the build time, honoring SOURCE_DATE_EPOCH for reproducible builds. */
 export function buildTimestamp(env = process.env, now = () => new Date()) {
@@ -89,6 +102,13 @@ export function projectPublicData({
       log(`[data:copy] ${file} → public/data/${file}`);
     }
   }
+  const exploreBytes = renderExploreIndexBytes(
+    JSON.parse(readFileSync(resolve(srcDir, EXPLORE_INDEX_SOURCE), 'utf8')),
+  );
+  writeFileSync(resolve(publicDataDir, EXPLORE_INDEX_FILE), exploreBytes);
+  log(
+    `[data:copy] ${EXPLORE_INDEX_SOURCE} → public/data/${EXPLORE_INDEX_FILE} (${Buffer.byteLength(exploreBytes)} bytes, derived)`,
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -206,6 +206,39 @@ export function normalizeListField(value, fieldName) {
   throw new TypeError(`frontmatter ${fieldName} must be a string or a list of strings`);
 }
 
+/**
+ * Split one tool-list entry on whitespace that sits outside parentheses.
+ * `allowed-tools` may be written space-separated (`Read Glob Bash(git status:*)`),
+ * and a scope such as `Bash(command -v jq)` carries spaces that belong to it.
+ */
+export function splitToolEntry(entry) {
+  const tools = [];
+  let depth = 0;
+  let current = '';
+  for (const char of entry) {
+    if (char === '(') depth += 1;
+    if (char === ')') depth = Math.max(0, depth - 1);
+    if (depth === 0 && /\s/.test(char)) {
+      if (current) tools.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  if (current) tools.push(current);
+  return tools;
+}
+
+/**
+ * Normalize `allowed-tools` to one entry per tool. Commas and whitespace both
+ * separate tools; before this, a space-separated list became a single
+ * "tool" (the longest was 217 characters) and surfaced as one filter option.
+ * Each tool keeps its exact scope and its position.
+ */
+export function normalizeAllowedTools(value) {
+  return normalizeListField(value, 'allowed-tools').flatMap(splitToolEntry);
+}
+
 function optionalStringField(metadata, fieldName, fallback) {
   const value = metadata[fieldName];
   if (value === undefined || value === null || value === '') return fallback;
@@ -379,7 +412,7 @@ function processSkillFile(filePath, opts = {}) {
     const slug = generateSlug(name || 'unnamed-skill');
 
     // Ensure allowedTools is always an array
-    const allowedTools = normalizeListField(frontmatter['allowed-tools'], 'allowed-tools');
+    const allowedTools = normalizeAllowedTools(frontmatter['allowed-tools']);
 
     // Normalize author to string
     const authorStr = normalizeAuthor(frontmatter.author ?? pluginMetadata.author);

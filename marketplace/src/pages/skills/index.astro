@@ -5,28 +5,34 @@ import PluginCard from '../../components/PluginCard.astro';
 import CrossProperty from '../../components/CrossProperty.astro';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { buildExploreIndex } from '../../../scripts/search-projection.mjs';
+import { PAGE_SIZE } from '../../lib/catalog-state.js';
+import { renderCard } from '../../lib/result-card.js';
 
-// Read only the metadata fields from skills-catalog.json at build time.
-// The full 22.8 MB catalog is NOT inlined into HTML — it is fetched lazily at
-// runtime from /data/skills-catalog.json (copied to public/data/ during build).
-const _rawCatalog = JSON.parse(
-  readFileSync(resolve(process.cwd(), 'src/data/skills-catalog.json'), 'utf-8')
+// PluginCard is imported for the side-effect of registering the global `.pcard`
+// stylesheet; the cards themselves are built by renderCard().
+void PluginCard;
+
+// The page renders the filter options and the first page of skills at build
+// time. The browser downloads catalog data only when a visitor searches,
+// filters or asks for more, and then it is /data/explore-index.json (the
+// minified projection Explore also uses), not the full skill catalog: that
+// file carries every skill body and is about 4.9 MB gzipped.
+const exploreIndex = buildExploreIndex(
+  JSON.parse(readFileSync(resolve(process.cwd(), 'src/data/unified-search-index.json'), 'utf-8'))
 );
-
-const PAGE_SIZE = 24;
-const firstPageSkills = _rawCatalog.skills.slice(0, PAGE_SIZE).map((skill: any) => ({
-  slug: skill.slug,
-  name: skill.name,
-  description: skill.description,
-  allowedTools: skill.allowedTools,
-  version: skill.version,
-  parentPlugin: skill.parentPlugin,
-}));
+const { facets } = exploreIndex;
+const skillCount = exploreIndex.counts.skill;
+const firstPageHtml = exploreIndex.items
+  .filter((item) => item.type === 'skill')
+  .slice(0, PAGE_SIZE)
+  .map(renderCard)
+  .join('');
+const fmt = (value: number) => value.toLocaleString('en-US');
+const skillCountText = fmt(skillCount);
 
 const pageTitle = 'Skills (Embedded in Plugins)';
-const pageDescription = `Browse ${_rawCatalog.count} agent skills embedded in plugins across ${_rawCatalog.categories.length} categories`;
-
-const allTools = _rawCatalog.allowedToolsUsed;
+const pageDescription = `Browse ${skillCountText} agent skills embedded in plugins across ${facets.skillCategories.length} categories`;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -69,7 +75,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
 
     .filters-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
       margin-bottom: 1.5rem;
     }
@@ -83,8 +89,17 @@ const allTools = _rawCatalog.allowedToolsUsed;
       margin-bottom: 0.5rem;
     }
 
+    .filter-group {
+      min-width: 0;
+    }
+
     .filter-input {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 44px;
+      overflow: hidden;
+      text-overflow: ellipsis;
       padding: 0.75rem 1rem;
       border: 2px solid var(--border);
       border-radius: var(--radius-md);
@@ -93,10 +108,46 @@ const allTools = _rawCatalog.allowedToolsUsed;
       transition: all var(--duration-fast) var(--ease-out);
     }
 
-    .filter-input:focus {
-      outline: none;
+    .filter-input:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
       border-color: var(--primary);
-      
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .results-note {
+      margin: 0 0 1.5rem;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--signal);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .results-note[hidden] {
+      display: none;
+    }
+
+    .results-note button {
+      margin-left: 0.5rem;
+      min-height: 32px;
+      padding: 0 0.75rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--rule-bright);
+      cursor: pointer;
     }
 
     .filter-input::placeholder {
@@ -115,6 +166,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
     }
 
     .clear-filters-btn {
+      min-height: 44px;
       font-family: var(--font-body);
       background: transparent;
       border: none;
@@ -235,7 +287,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
   <div class="skills-header">
     <div class="skills-header-content">
       <h1 class="skills-title">Skills Directory</h1>
-      <p class="skills-subtitle"><strong style="font-family: var(--font-mono); color: var(--primary);">{_rawCatalog.count}</strong> skills across {_rawCatalog.categories.length} categories. Download plugins with <a href="/cowork" style="color: var(--primary); text-decoration: underline;">Cowork</a> or install via CLI.</p>
+      <p class="skills-subtitle"><strong style="font-family: var(--font-mono); color: var(--primary);">{skillCountText}</strong> skills across {facets.skillCategories.length} categories. Download plugins with <a href="/cowork" style="color: var(--primary); text-decoration: underline;">Cowork</a> or install via CLI.</p>
       <CountProvenance cohort="marketplace-visible" />
     </div>
   </div>
@@ -243,38 +295,37 @@ const allTools = _rawCatalog.allowedToolsUsed;
   <!-- Filters -->
   <div class="filters-section">
     <div class="filters-container">
-      <div class="filters-grid">
-        <!-- Search -->
+      <div class="filters-grid" role="search">
         <div class="filter-group">
-          <label for="search-input">Search Skills</label>
+          <label for="search-input">Search skills</label>
           <input
-            type="text"
+            type="search"
             id="search-input"
+            name="q"
             class="filter-input"
-            placeholder="Search by name, description..."
+            placeholder="Name, task or tool"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="results-count"
           />
         </div>
 
-        <!-- Category Filter -->
         <div class="filter-group">
-          <label for="category-filter">Filter by Category</label>
+          <label for="category-filter">Category</label>
           <select id="category-filter" class="filter-input">
-            <option value="">All Categories</option>
-            {_rawCatalog.categories.map((category: string) => (
-              <option value={category}>
-                {category.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}
-              </option>
+            <option value="">All categories</option>
+            {facets.skillCategories.map((option) => (
+              <option value={option.value}>{option.label} ({fmt(option.count)})</option>
             ))}
           </select>
         </div>
 
-        <!-- Tool Filter -->
         <div class="filter-group">
-          <label for="tool-filter">Filter by Tool</label>
+          <label for="tool-filter">Uses tool</label>
           <select id="tool-filter" class="filter-input">
-            <option value="">All Tools</option>
-            {allTools.map(tool => (
-              <option value={tool}>{tool}</option>
+            <option value="">Any tool</option>
+            {facets.tools.map((option) => (
+              <option value={option.value}>{option.label} ({fmt(option.count)})</option>
             ))}
           </select>
         </div>
@@ -282,215 +333,59 @@ const allTools = _rawCatalog.allowedToolsUsed;
 
       <div class="filters-footer">
         <p id="results-count" class="results-count">
-          Showing {_rawCatalog.count} of {_rawCatalog.count} marketplace-visible skills
+          Showing {skillCountText} of {skillCountText} marketplace-visible skills
         </p>
         <button type="button" data-action="clear-filters" class="clear-filters-btn">
-          Clear Filters
+          Clear filters
         </button>
       </div>
       <CountProvenance classification="query-result-local" class="count-provenance--start" />
     </div>
   </div>
 
-  <!-- Skills Grid — first 24 server-rendered for fast paint; remaining loaded via JS fetch -->
+  <!-- Skills grid: the first page is rendered here at build time; search, filters
+       and "Show more" load /data/explore-index.json and redraw the grid. -->
   <div class="skills-grid-section">
-    <div id="skills-grid" class="skills-grid" aria-live="polite">
-      {firstPageSkills.map((skill: any) => (
-        <div data-slug={skill.slug}>
-          <PluginCard
-            name={skill.name}
-            description={skill.description || 'No description available'}
-            installCommand={`/plugin install ${skill.parentPlugin.name}@claude-code-plugins-plus`}
-            author={`Provided by ${skill.parentPlugin.name}`}
-            href={`/skills/${skill.slug}/`}
-          />
-        </div>
-      ))}
-      <!-- Remaining skills appended by JS after /data/skills-catalog.json fetch -->
-      <div id="skills-loading-more" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-2); font-size: 0.9rem;">
-        Loading remaining skills&hellip;
-      </div>
-    </div>
-    <div id="skills-more" class="results-more" hidden>
+    <p id="results-status" class="sr-only" role="status"></p>
+    <p id="results-note" class="results-note" hidden></p>
+    <div id="skills-grid" class="skills-grid" aria-busy="false" data-total={skillCount} set:html={firstPageHtml} />
+    <div id="skills-more" class="results-more">
       <button type="button" id="skills-more-btn">Show more</button>
     </div>
+    <noscript>
+      <p class="results-note">
+        Search and filters need JavaScript. Without it, every skill is listed on its
+        plugin's page: <a href="/plugins/">browse all plugins</a>.
+      </p>
+    </noscript>
   </div>
 
-  <!-- Client-side search functionality using Fuse.js -->
-  <script type="module">
-    import Fuse from 'fuse.js';
+  <script>
+    import { initCatalogBrowser } from '../../lib/catalog-browser.js';
 
-    // Full skills catalog fetched lazily — not inlined into HTML.
-    // First 24 cards are already server-rendered for instant paint.
-    let allSkills = [];
-    let fuse = null;
-    let dataReady = false;
-
-    const grid = document.getElementById('skills-grid');
-    const loadingMoreEl = document.getElementById('skills-loading-more');
-    const moreWrap = document.getElementById('skills-more');
-    const moreBtn = document.getElementById('skills-more-btn');
-    const RESULTS_PAGE = 60;
-    let currentSkills = [];
-    let renderedCount = 0;
-
-    // Begin fetch immediately; append remaining cards + enable search when ready
-    fetch('/data/skills-catalog.json')
-      .then(r => r.json())
-      .then(catalog => {
-        // Build lightweight skill objects (skip heavy 'content' field)
-        allSkills = catalog.skills.map(s => ({
-          slug: s.slug,
-          name: s.name,
-          description: s.description,
-          allowedTools: s.allowedTools || [],
-          version: s.version,
-          parentPlugin: s.parentPlugin,
-        }));
-        fuse = new Fuse(allSkills, {
-          keys: ['name', 'description', 'parentPlugin.category', 'allowedTools'],
-          threshold: 0.3,
-          includeScore: true
-        });
-        dataReady = true;
-        // Remove the loading indicator
-        if (loadingMoreEl) loadingMoreEl.remove();
-        // The first 24 cards are server-rendered; continue paging from there.
-        currentSkills = allSkills;
-        renderedCount = Math.min(24, allSkills.length);
-        appendNextSkills();
-        updateResultsCount(allSkills.length, allSkills.length);
-      })
-      .catch(err => {
-        console.error('Failed to load skills catalog:', err);
-        if (loadingMoreEl) loadingMoreEl.textContent = 'Failed to load additional skills. Please refresh.';
-      });
-
-    function escHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function skillCardHtml(skill) {
-      const parent = (skill.parentPlugin && skill.parentPlugin.name) || '';
-      const installCmd = parent ? `/plugin install ${parent}@claude-code-plugins-plus` : '';
-      return `<div data-slug="${escHtml(skill.slug)}"><a class="pcard" href="/skills/${escHtml(skill.slug)}/">
-        <h3>${escHtml(skill.name)}</h3>
-        <p>${escHtml(skill.description || 'No description available')}</p>
-        ${installCmd ? `<code>${escHtml(installCmd)}</code>` : ''}
-        ${parent ? `<small><span>Provided by ${escHtml(parent)}</span></small>` : ''}
-      </a></div>`;
-    }
-
-    function appendNextSkills() {
-      const skills = currentSkills.slice(renderedCount, renderedCount + RESULTS_PAGE);
-      renderedCount += skills.length;
-      moreWrap.hidden = renderedCount >= currentSkills.length;
-      const frag = document.createDocumentFragment();
-      skills.forEach(skill => {
-        const wrapper = document.createElement('div');
-        wrapper.innerHTML = skillCardHtml(skill);
-        frag.appendChild(wrapper.firstChild);
-      });
-      grid.appendChild(frag);
-      return skills.length;
-    }
-
-    moreBtn.addEventListener('click', () => {
-      const firstNew = renderedCount;
-      if (appendNextSkills() > 0) {
-        // Keyboard users continue from the first card that was just added.
-        const cards = grid.querySelectorAll('.pcard');
-        if (cards[firstNew]) cards[firstNew].focus();
-      }
+    initCatalogBrowser({
+      fixedType: 'skill',
+      grid: 'skills-grid',
+      search: 'search-input',
+      info: 'results-count',
+      status: 'results-status',
+      note: 'results-note',
+      more: 'skills-more',
+      moreButton: 'skills-more-btn',
+      category: 'category-filter',
+      tool: 'tool-filter',
+      total: Number(document.getElementById('skills-grid').dataset.total),
+      noun: 'skills',
+      clearAction: 'clear-filters',
+      clearLabel: 'Clear filters',
+      renderCount: (el, shown, total) => updateResultsCount(el, shown, total),
     });
 
-    let activeFilters = {
-      category: null,
-      tool: null,
-      search: ''
-    };
-
-    function filterSkills() {
-      if (!dataReady) return;
-
-      let filtered = allSkills;
-
-      if (activeFilters.search && fuse) {
-        const results = fuse.search(activeFilters.search);
-        filtered = results.map(r => r.item);
-      }
-
-      if (activeFilters.category) {
-        filtered = filtered.filter(s => s.parentPlugin.category === activeFilters.category);
-      }
-
-      if (activeFilters.tool) {
-        filtered = filtered.filter(s => s.allowedTools.includes(activeFilters.tool));
-      }
-
-      renderSkills(filtered);
-      updateResultsCount(filtered.length, allSkills.length);
+    // The filtered count is drawn here, in the page, so the published-count
+    // register can bind it (scripts/published-count-cohorts.json).
+    function updateResultsCount(el, shown, total) {
+      el.innerHTML = `<span data-count-provenance="query-result-local">Showing ${shown} of ${total} skills</span>`;
     }
-
-    function renderSkills(skills) {
-      if (skills.length === 0) {
-        currentSkills = [];
-        renderedCount = 0;
-        moreWrap.hidden = true;
-        grid.innerHTML = `
-          <div class="no-results" style="grid-column: 1 / -1;">
-            <p>No skills found matching your filters.</p>
-            <button type="button" data-action="clear-filters">Clear Filters</button>
-          </div>
-        `;
-        return;
-      }
-
-      currentSkills = skills;
-      renderedCount = 0;
-      grid.innerHTML = '';
-      appendNextSkills();
-    }
-
-    function updateResultsCount(shown, total) {
-      const el = document.getElementById('results-count');
-      if (el) {
-        el.innerHTML = `<span data-count-provenance="query-result-local">Showing ${shown} of ${total} skills</span>`;
-      }
-    }
-
-    // Event listeners
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('search-input').addEventListener('input', (e) => {
-        activeFilters.search = e.target.value;
-        filterSkills();
-      });
-
-      document.getElementById('category-filter').addEventListener('change', (e) => {
-        activeFilters.category = e.target.value || null;
-        filterSkills();
-      });
-
-      document.getElementById('tool-filter').addEventListener('change', (e) => {
-        activeFilters.tool = e.target.value || null;
-        filterSkills();
-      });
-
-      window.clearFilters = () => {
-        activeFilters = { category: null, tool: null, search: '' };
-        document.getElementById('search-input').value = '';
-        document.getElementById('category-filter').value = '';
-        document.getElementById('tool-filter').value = '';
-        filterSkills();
-      };
-
-      // Both "Clear Filters" buttons (one static, one rendered into the grid
-      // at runtime) bind by delegation instead of an inline onclick.
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="clear-filters"]')) window.clearFilters();
-      });
-    });
   </script>
 
   <CrossProperty eyebrow="Built while shipping" />

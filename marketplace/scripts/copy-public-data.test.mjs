@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import {
   buildTimestamp,
+  EXPLORE_INDEX_FILE,
   PROJECTED_FILES,
   projectPublicData,
   stampGeneratedAt,
@@ -87,7 +88,25 @@ test('projectPublicData stamps only the catalog and copies the search index byte
     const srcDir = join(root, 'src');
     const publicDataDir = join(root, 'public', 'data');
     mkdirSync(srcDir);
-    const search = '{\n  "meta": {\n    "version": "1.0.0"\n  }\n}';
+    const search = JSON.stringify(
+      {
+        meta: { version: '1.0.0' },
+        items: [
+          {
+            type: 'skill',
+            id: 'b-skill',
+            name: 'b-skill',
+            description: 'Does b.',
+            category: 'devops',
+            allowedTools: ['Read', 'Bash(git:*)'],
+            parentPlugin: { name: 'b-plugin', category: 'devops' },
+            searchText: 'b-skill does b. devops read bash(git:*)',
+          },
+        ],
+      },
+      null,
+      2,
+    );
     writeFileSync(join(srcDir, 'unified-search-index.json'), search);
     writeFileSync(join(srcDir, 'skills-catalog.json'), catalogSource());
     const logs = [];
@@ -97,7 +116,21 @@ test('projectPublicData stamps only the catalog and copies the search index byte
       JSON.parse(readFileSync(join(publicDataDir, 'skills-catalog.json'), 'utf8')).generatedAt,
       STAMP,
     );
-    assert.equal(logs.length, PROJECTED_FILES.length);
+    assert.equal(logs.length, PROJECTED_FILES.length + 1);
+    const exploreBytes = readFileSync(join(publicDataDir, EXPLORE_INDEX_FILE), 'utf8');
+    // Minified: one line, newline-terminated.
+    assert.equal(exploreBytes.trimEnd().includes('\n'), false);
+    assert.deepEqual(JSON.parse(exploreBytes).items, [
+      {
+        type: 'skill',
+        id: 'b-skill',
+        name: 'b-skill',
+        description: 'Does b.',
+        category: 'devops',
+        parent: 'b-plugin',
+        tools: ['Read', 'Bash'],
+      },
+    ]);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
