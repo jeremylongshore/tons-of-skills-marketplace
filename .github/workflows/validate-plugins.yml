@@ -236,6 +236,11 @@ jobs:
       - name: Contain external-sync filesystem I/O
         run: node --test scripts/safe-fs.test.mjs scripts/sync-external-fs.test.mjs
 
+      # The Cowork archive cache may only return the bytes a fresh compression
+      # would produce: same entries reuse, any changed path, mode or byte misses.
+      - name: Cowork archive cache returns only fresh-compression bytes
+        run: node --test scripts/build-cowork-zips-cache.test.mjs
+
       # E4.13: a denylist (disallowed-tools) posture is enforced by the
       # Claude Code runtime only. This gate forbids silent-drop: a
       # denylist-bearing skill may not claim a foreign harness in
