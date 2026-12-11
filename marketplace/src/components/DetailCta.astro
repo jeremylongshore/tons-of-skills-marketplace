@@ -12,7 +12,7 @@ interface Props {
 }
 
 import ServicesNote from './ServicesNote.astro';
-import { CODING_AGENTS_PATH } from '../lib/services-links';
+import { ASSESSMENT_PATH, CODING_AGENTS_PATH } from '../lib/services-links';
 
 const { installCommand, pluginName, repositoryUrl } = Astro.props;
 ---
@@ -41,6 +41,7 @@ const { installCommand, pluginName, repositoryUrl } = Astro.props;
     lead="Rolling this out across a team? Intent Solutions sets up and runs AI coding agents in production."
     label="See how we help"
     path={CODING_AGENTS_PATH}
+    extra={{ label: 'Take the AI readiness assessment', path: ASSESSMENT_PATH, content: 'assessment' }}
   />
 </section>
 
