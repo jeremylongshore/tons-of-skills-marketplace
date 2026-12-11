@@ -2,6 +2,7 @@
 import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PluginCard from '../components/PluginCard.astro';
+import { installCommand } from '../lib/install.js';
 import PartnerBar from '../components/PartnerBar.astro';
 import searchIndex from '../data/unified-search-index.json';
 import spotlightData from '../data/spotlights.json';
@@ -640,7 +641,7 @@ function getContributionSummary(plugins: any[]): string {
         <PluginCard
           name={plugin.displayName || plugin.name}
           description={plugin.description}
-          installCommand={`/plugin install ${plugin.name}@claude-code-plugins-plus`}
+          installCommand={installCommand(plugin.name)}
           author={plugin.author?.name || 'Community'}
           href={`/plugins/${plugin.name}/`}
         />

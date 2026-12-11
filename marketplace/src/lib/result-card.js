@@ -1,3 +1,4 @@
+import { MARKETPLACE_ID } from './install.js';
 /**
  * One result card, as an HTML string.
  *
@@ -32,7 +33,7 @@ export function renderCard(item) {
   const install =
     item.type === 'docs' || !installName
       ? ''
-      : `<code>/plugin install ${escapeHtml(installName)}@claude-code-plugins-plus</code>`;
+      : `<code>/plugin install ${escapeHtml(installName)}@${MARKETPLACE_ID}</code>`;
 
   const meta = [];
   if (item.type === 'skill' && item.parent) {

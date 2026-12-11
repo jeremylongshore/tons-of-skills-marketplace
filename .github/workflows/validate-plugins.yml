@@ -1379,6 +1379,7 @@ jobs:
           marketplace/scripts/sitemap-xml.test.mjs
           marketplace/scripts/search-projection.test.mjs
           marketplace/scripts/catalog-state.test.mjs
+          marketplace/scripts/install-model.test.mjs
 
       - name: Smoke Test - Verify Build Output
         run: |

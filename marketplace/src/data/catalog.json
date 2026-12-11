@@ -55,7 +55,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install 000-jeremy-content-consistency-validator",
+      "installCommand": "/plugin install 000-jeremy-content-consistency-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/000-jeremy-content-consistency-validator",
       "isFeatured": false,
       "author": {
@@ -84,7 +84,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install 002-jeremy-yaml-master-agent",
+      "installCommand": "/plugin install 002-jeremy-yaml-master-agent@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/002-jeremy-yaml-master-agent",
       "isFeatured": false,
       "author": {
@@ -117,7 +117,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install 003-jeremy-vertex-ai-media-master",
+      "installCommand": "/plugin install 003-jeremy-vertex-ai-media-master@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/003-jeremy-vertex-ai-media-master",
       "isFeatured": false,
       "author": {
@@ -151,7 +151,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install 004-jeremy-google-cloud-agent-sdk",
+      "installCommand": "/plugin install 004-jeremy-google-cloud-agent-sdk@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/004-jeremy-google-cloud-agent-sdk",
       "isFeatured": false,
       "author": {
@@ -175,7 +175,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install access-control-auditor",
+      "installCommand": "/plugin install access-control-auditor@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/access-control-auditor",
       "isFeatured": false,
       "author": {
@@ -203,7 +203,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install accessibility-test-scanner",
+      "installCommand": "/plugin install accessibility-test-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/accessibility-test-scanner",
       "isFeatured": false,
       "author": {
@@ -227,7 +227,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install agent-context-manager",
+      "installCommand": "/plugin install agent-context-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/agent-context-manager",
       "isFeatured": false,
       "author": {
@@ -254,7 +254,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install agency-os",
+      "installCommand": "/plugin install agency-os@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/agency-os",
       "isFeatured": false,
       "author": {
@@ -282,7 +282,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 1,
-      "installCommand": "/plugin install ai-commit-gen",
+      "installCommand": "/plugin install ai-commit-gen@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/ai-commit-gen",
       "isFeatured": true,
       "author": {
@@ -308,7 +308,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ai-ethics-validator",
+      "installCommand": "/plugin install ai-ethics-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/ai-ethics-validator",
       "isFeatured": false,
       "author": {
@@ -333,7 +333,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install ai-experiment-logger",
+      "installCommand": "/plugin install ai-experiment-logger@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/ai-experiment-logger",
       "isFeatured": false,
       "author": {
@@ -363,7 +363,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ai-ml-engineering-pack",
+      "installCommand": "/plugin install ai-ml-engineering-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/packages/ai-ml-engineering-pack",
       "isFeatured": true,
       "author": {
@@ -397,7 +397,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 3,
-      "installCommand": "/plugin install ai-sdk-agents",
+      "installCommand": "/plugin install ai-sdk-agents@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/ai-sdk-agents",
       "isFeatured": true,
       "author": {
@@ -422,7 +422,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install alerting-rule-creator",
+      "installCommand": "/plugin install alerting-rule-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/alerting-rule-creator",
       "isFeatured": false,
       "author": {
@@ -448,7 +448,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install anomaly-detection-system",
+      "installCommand": "/plugin install anomaly-detection-system@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/anomaly-detection-system",
       "isFeatured": false,
       "author": {
@@ -474,7 +474,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ansible-playbook-creator",
+      "installCommand": "/plugin install ansible-playbook-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/ansible-playbook-creator",
       "isFeatured": false,
       "author": {
@@ -499,7 +499,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-authentication-builder",
+      "installCommand": "/plugin install api-authentication-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-authentication-builder",
       "isFeatured": false,
       "author": {
@@ -524,7 +524,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-batch-processor",
+      "installCommand": "/plugin install api-batch-processor@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-batch-processor",
       "isFeatured": false,
       "author": {
@@ -549,7 +549,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-cache-manager",
+      "installCommand": "/plugin install api-cache-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-cache-manager",
       "isFeatured": false,
       "author": {
@@ -574,7 +574,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-contract-generator",
+      "installCommand": "/plugin install api-contract-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-contract-generator",
       "isFeatured": false,
       "author": {
@@ -600,7 +600,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-documentation-generator",
+      "installCommand": "/plugin install api-documentation-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-documentation-generator",
       "isFeatured": false,
       "author": {
@@ -625,7 +625,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-error-handler",
+      "installCommand": "/plugin install api-error-handler@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-error-handler",
       "isFeatured": false,
       "author": {
@@ -651,7 +651,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-event-emitter",
+      "installCommand": "/plugin install api-event-emitter@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-event-emitter",
       "isFeatured": false,
       "author": {
@@ -678,7 +678,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-fuzzer",
+      "installCommand": "/plugin install api-fuzzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/api-fuzzer",
       "isFeatured": false,
       "author": {
@@ -703,7 +703,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-gateway-builder",
+      "installCommand": "/plugin install api-gateway-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-gateway-builder",
       "isFeatured": false,
       "author": {
@@ -728,7 +728,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-load-tester",
+      "installCommand": "/plugin install api-load-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-load-tester",
       "isFeatured": false,
       "author": {
@@ -753,7 +753,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-migration-tool",
+      "installCommand": "/plugin install api-migration-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-migration-tool",
       "isFeatured": false,
       "author": {
@@ -778,7 +778,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-mock-server",
+      "installCommand": "/plugin install api-mock-server@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-mock-server",
       "isFeatured": false,
       "author": {
@@ -803,7 +803,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-monitoring-dashboard",
+      "installCommand": "/plugin install api-monitoring-dashboard@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-monitoring-dashboard",
       "isFeatured": false,
       "author": {
@@ -828,7 +828,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-rate-limiter",
+      "installCommand": "/plugin install api-rate-limiter@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-rate-limiter",
       "isFeatured": false,
       "author": {
@@ -853,7 +853,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-request-logger",
+      "installCommand": "/plugin install api-request-logger@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-request-logger",
       "isFeatured": false,
       "author": {
@@ -878,7 +878,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-response-validator",
+      "installCommand": "/plugin install api-response-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-response-validator",
       "isFeatured": false,
       "author": {
@@ -904,7 +904,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-schema-validator",
+      "installCommand": "/plugin install api-schema-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-schema-validator",
       "isFeatured": false,
       "author": {
@@ -929,7 +929,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-sdk-generator",
+      "installCommand": "/plugin install api-sdk-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-sdk-generator",
       "isFeatured": false,
       "author": {
@@ -954,7 +954,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-security-scanner",
+      "installCommand": "/plugin install api-security-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-security-scanner",
       "isFeatured": false,
       "author": {
@@ -981,7 +981,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-test-automation",
+      "installCommand": "/plugin install api-test-automation@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/api-test-automation",
       "isFeatured": false,
       "author": {
@@ -1006,7 +1006,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-throttling-manager",
+      "installCommand": "/plugin install api-throttling-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-throttling-manager",
       "isFeatured": false,
       "author": {
@@ -1031,7 +1031,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install api-versioning-manager",
+      "installCommand": "/plugin install api-versioning-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/api-versioning-manager",
       "isFeatured": false,
       "author": {
@@ -1057,7 +1057,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install apm-dashboard-creator",
+      "installCommand": "/plugin install apm-dashboard-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/apm-dashboard-creator",
       "isFeatured": false,
       "author": {
@@ -1082,7 +1082,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install application-profiler",
+      "installCommand": "/plugin install application-profiler@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/application-profiler",
       "isFeatured": false,
       "author": {
@@ -1108,7 +1108,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install arbitrage-opportunity-finder",
+      "installCommand": "/plugin install arbitrage-opportunity-finder@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/arbitrage-opportunity-finder",
       "isFeatured": true,
       "author": {
@@ -1132,7 +1132,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install authentication-validator",
+      "installCommand": "/plugin install authentication-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/authentication-validator",
       "isFeatured": false,
       "author": {
@@ -1158,7 +1158,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install auto-scaling-configurator",
+      "installCommand": "/plugin install auto-scaling-configurator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/auto-scaling-configurator",
       "isFeatured": false,
       "author": {
@@ -1184,7 +1184,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install automl-pipeline-builder",
+      "installCommand": "/plugin install automl-pipeline-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/automl-pipeline-builder",
       "isFeatured": false,
       "author": {
@@ -1209,7 +1209,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install backup-strategy-implementor",
+      "installCommand": "/plugin install backup-strategy-implementor@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/backup-strategy-implementor",
       "isFeatured": false,
       "author": {
@@ -1236,7 +1236,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install blockchain-explorer-cli",
+      "installCommand": "/plugin install blockchain-explorer-cli@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/blockchain-explorer-cli",
       "isFeatured": false,
       "author": {
@@ -1261,7 +1261,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install bottleneck-detector",
+      "installCommand": "/plugin install bottleneck-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/bottleneck-detector",
       "isFeatured": false,
       "author": {
@@ -1288,7 +1288,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install browser-compatibility-tester",
+      "installCommand": "/plugin install browser-compatibility-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/browser-compatibility-tester",
       "isFeatured": false,
       "author": {
@@ -1313,7 +1313,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cache-performance-optimizer",
+      "installCommand": "/plugin install cache-performance-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/cache-performance-optimizer",
       "isFeatured": false,
       "author": {
@@ -1338,7 +1338,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install calendar-to-workflow",
+      "installCommand": "/plugin install calendar-to-workflow@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/calendar-to-workflow",
       "isFeatured": false,
       "author": {
@@ -1362,7 +1362,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install capacity-planning-analyzer",
+      "installCommand": "/plugin install capacity-planning-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/capacity-planning-analyzer",
       "isFeatured": false,
       "author": {
@@ -1389,7 +1389,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install chaos-engineering-toolkit",
+      "installCommand": "/plugin install chaos-engineering-toolkit@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/chaos-engineering-toolkit",
       "isFeatured": false,
       "author": {
@@ -1416,7 +1416,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ci-cd-pipeline-builder",
+      "installCommand": "/plugin install ci-cd-pipeline-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/ci-cd-pipeline-builder",
       "isFeatured": true,
       "author": {
@@ -1443,7 +1443,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cad-dxf-agent",
+      "installCommand": "/plugin install cad-dxf-agent@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/cad-dxf-agent",
       "isFeatured": false,
       "author": {
@@ -1469,7 +1469,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install classification-model-builder",
+      "installCommand": "/plugin install classification-model-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/classification-model-builder",
       "isFeatured": false,
       "author": {
@@ -1496,7 +1496,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cloud-cost-optimizer",
+      "installCommand": "/plugin install cloud-cost-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/cloud-cost-optimizer",
       "isFeatured": false,
       "author": {
@@ -1522,7 +1522,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install clustering-algorithm-runner",
+      "installCommand": "/plugin install clustering-algorithm-runner@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/clustering-algorithm-runner",
       "isFeatured": false,
       "author": {
@@ -1549,7 +1549,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install compliance-checker",
+      "installCommand": "/plugin install compliance-checker@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/compliance-checker",
       "isFeatured": false,
       "author": {
@@ -1573,7 +1573,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install compliance-report-generator",
+      "installCommand": "/plugin install compliance-report-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/compliance-report-generator",
       "isFeatured": false,
       "author": {
@@ -1599,7 +1599,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install computer-vision-processor",
+      "installCommand": "/plugin install computer-vision-processor@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/computer-vision-processor",
       "isFeatured": false,
       "author": {
@@ -1626,7 +1626,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install container-registry-manager",
+      "installCommand": "/plugin install container-registry-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/container-registry-manager",
       "isFeatured": false,
       "author": {
@@ -1653,7 +1653,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install container-security-scanner",
+      "installCommand": "/plugin install container-security-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/container-security-scanner",
       "isFeatured": false,
       "author": {
@@ -1681,7 +1681,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install contract-test-validator",
+      "installCommand": "/plugin install contract-test-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/contract-test-validator",
       "isFeatured": false,
       "author": {
@@ -1710,7 +1710,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install conversational-api-debugger",
+      "installCommand": "/plugin install conversational-api-debugger@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/conversational-api-debugger",
       "isFeatured": true,
       "author": {
@@ -1734,7 +1734,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cors-policy-validator",
+      "installCommand": "/plugin install cors-policy-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/cors-policy-validator",
       "isFeatured": false,
       "author": {
@@ -1759,7 +1759,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cpu-usage-monitor",
+      "installCommand": "/plugin install cpu-usage-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/cpu-usage-monitor",
       "isFeatured": false,
       "author": {
@@ -1798,7 +1798,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 10,
-      "installCommand": "/plugin install creator-studio-pack",
+      "installCommand": "/plugin install creator-studio-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/packages/creator-studio-pack",
       "isFeatured": true,
       "author": {
@@ -1827,7 +1827,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cross-chain-bridge-monitor",
+      "installCommand": "/plugin install cross-chain-bridge-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/cross-chain-bridge-monitor",
       "isFeatured": false,
       "author": {
@@ -1857,7 +1857,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install crypto-derivatives-tracker",
+      "installCommand": "/plugin install crypto-derivatives-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/crypto-derivatives-tracker",
       "isFeatured": false,
       "author": {
@@ -1883,7 +1883,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install crypto-news-aggregator",
+      "installCommand": "/plugin install crypto-news-aggregator@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/crypto-news-aggregator",
       "isFeatured": false,
       "author": {
@@ -1911,7 +1911,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install crypto-portfolio-tracker",
+      "installCommand": "/plugin install crypto-portfolio-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/crypto-portfolio-tracker",
       "isFeatured": true,
       "author": {
@@ -1937,7 +1937,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install crypto-signal-generator",
+      "installCommand": "/plugin install crypto-signal-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/crypto-signal-generator",
       "isFeatured": false,
       "author": {
@@ -1964,7 +1964,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install crypto-tax-calculator",
+      "installCommand": "/plugin install crypto-tax-calculator@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/crypto-tax-calculator",
       "isFeatured": false,
       "author": {
@@ -1988,7 +1988,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install csrf-protection-validator",
+      "installCommand": "/plugin install csrf-protection-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/csrf-protection-validator",
       "isFeatured": false,
       "author": {
@@ -2014,7 +2014,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install data-preprocessing-pipeline",
+      "installCommand": "/plugin install data-preprocessing-pipeline@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/data-preprocessing-pipeline",
       "isFeatured": false,
       "author": {
@@ -2038,7 +2038,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install data-privacy-scanner",
+      "installCommand": "/plugin install data-privacy-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/data-privacy-scanner",
       "isFeatured": false,
       "author": {
@@ -2064,7 +2064,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install data-seeder-generator",
+      "installCommand": "/plugin install data-seeder-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/data-seeder-generator",
       "isFeatured": false,
       "author": {
@@ -2088,7 +2088,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install data-validation-engine",
+      "installCommand": "/plugin install data-validation-engine@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/data-validation-engine",
       "isFeatured": false,
       "author": {
@@ -2114,7 +2114,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install data-visualization-creator",
+      "installCommand": "/plugin install data-visualization-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/data-visualization-creator",
       "isFeatured": false,
       "author": {
@@ -2138,7 +2138,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-archival-system",
+      "installCommand": "/plugin install database-archival-system@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-archival-system",
       "isFeatured": false,
       "author": {
@@ -2162,7 +2162,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-audit-logger",
+      "installCommand": "/plugin install database-audit-logger@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-audit-logger",
       "isFeatured": false,
       "author": {
@@ -2188,7 +2188,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-backup-automator",
+      "installCommand": "/plugin install database-backup-automator@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-backup-automator",
       "isFeatured": false,
       "author": {
@@ -2212,7 +2212,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-cache-layer",
+      "installCommand": "/plugin install database-cache-layer@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-cache-layer",
       "isFeatured": false,
       "author": {
@@ -2238,7 +2238,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-connection-pooler",
+      "installCommand": "/plugin install database-connection-pooler@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-connection-pooler",
       "isFeatured": false,
       "author": {
@@ -2262,7 +2262,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-deadlock-detector",
+      "installCommand": "/plugin install database-deadlock-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-deadlock-detector",
       "isFeatured": false,
       "author": {
@@ -2286,7 +2286,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-diff-tool",
+      "installCommand": "/plugin install database-diff-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-diff-tool",
       "isFeatured": false,
       "author": {
@@ -2310,7 +2310,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-documentation-gen",
+      "installCommand": "/plugin install database-documentation-gen@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-documentation-gen",
       "isFeatured": false,
       "author": {
@@ -2334,7 +2334,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-health-monitor",
+      "installCommand": "/plugin install database-health-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-health-monitor",
       "isFeatured": false,
       "author": {
@@ -2359,7 +2359,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-index-advisor",
+      "installCommand": "/plugin install database-index-advisor@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-index-advisor",
       "isFeatured": false,
       "author": {
@@ -2385,7 +2385,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-migration-manager",
+      "installCommand": "/plugin install database-migration-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-migration-manager",
       "isFeatured": false,
       "author": {
@@ -2409,7 +2409,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-partition-manager",
+      "installCommand": "/plugin install database-partition-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-partition-manager",
       "isFeatured": false,
       "author": {
@@ -2435,7 +2435,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install database-query-profiler",
+      "installCommand": "/plugin install database-query-profiler@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/database-query-profiler",
       "isFeatured": false,
       "author": {
@@ -2459,7 +2459,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-recovery-manager",
+      "installCommand": "/plugin install database-recovery-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-recovery-manager",
       "isFeatured": false,
       "author": {
@@ -2485,7 +2485,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-replication-manager",
+      "installCommand": "/plugin install database-replication-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-replication-manager",
       "isFeatured": false,
       "author": {
@@ -2511,7 +2511,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-schema-designer",
+      "installCommand": "/plugin install database-schema-designer@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-schema-designer",
       "isFeatured": false,
       "author": {
@@ -2535,7 +2535,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-security-scanner",
+      "installCommand": "/plugin install database-security-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-security-scanner",
       "isFeatured": false,
       "author": {
@@ -2559,7 +2559,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-sharding-manager",
+      "installCommand": "/plugin install database-sharding-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-sharding-manager",
       "isFeatured": false,
       "author": {
@@ -2587,7 +2587,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-test-manager",
+      "installCommand": "/plugin install database-test-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/database-test-manager",
       "isFeatured": false,
       "author": {
@@ -2611,7 +2611,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install database-transaction-monitor",
+      "installCommand": "/plugin install database-transaction-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/database-transaction-monitor",
       "isFeatured": false,
       "author": {
@@ -2637,7 +2637,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install dataset-splitter",
+      "installCommand": "/plugin install dataset-splitter@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/dataset-splitter",
       "isFeatured": false,
       "author": {
@@ -2663,7 +2663,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install deep-learning-optimizer",
+      "installCommand": "/plugin install deep-learning-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/deep-learning-optimizer",
       "isFeatured": false,
       "author": {
@@ -2691,7 +2691,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install defi-yield-optimizer",
+      "installCommand": "/plugin install defi-yield-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/defi-yield-optimizer",
       "isFeatured": false,
       "author": {
@@ -2718,7 +2718,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install dependency-checker",
+      "installCommand": "/plugin install dependency-checker@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/dependency-checker",
       "isFeatured": false,
       "author": {
@@ -2744,7 +2744,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install deployment-pipeline-orchestrator",
+      "installCommand": "/plugin install deployment-pipeline-orchestrator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/deployment-pipeline-orchestrator",
       "isFeatured": false,
       "author": {
@@ -2770,7 +2770,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install deployment-rollback-manager",
+      "installCommand": "/plugin install deployment-rollback-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/deployment-rollback-manager",
       "isFeatured": false,
       "author": {
@@ -2799,7 +2799,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install design-to-code",
+      "installCommand": "/plugin install design-to-code@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/design-to-code",
       "isFeatured": true,
       "author": {
@@ -2829,7 +2829,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install devops-automation-pack",
+      "installCommand": "/plugin install devops-automation-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/packages/devops-automation-pack",
       "isFeatured": true,
       "author": {
@@ -2856,7 +2856,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install dex-aggregator-router",
+      "installCommand": "/plugin install dex-aggregator-router@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/dex-aggregator-router",
       "isFeatured": false,
       "author": {
@@ -2881,7 +2881,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install disaster-recovery-planner",
+      "installCommand": "/plugin install disaster-recovery-planner@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/disaster-recovery-planner",
       "isFeatured": false,
       "author": {
@@ -2908,7 +2908,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install discovery-questionnaire",
+      "installCommand": "/plugin install discovery-questionnaire@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/discovery-questionnaire",
       "isFeatured": false,
       "author": {
@@ -2932,7 +2932,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install distributed-tracing-setup",
+      "installCommand": "/plugin install distributed-tracing-setup@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/distributed-tracing-setup",
       "isFeatured": false,
       "author": {
@@ -2958,7 +2958,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install docker-compose-generator",
+      "installCommand": "/plugin install docker-compose-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/docker-compose-generator",
       "isFeatured": true,
       "author": {
@@ -2986,7 +2986,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install domain-memory-agent",
+      "installCommand": "/plugin install domain-memory-agent@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/domain-memory-agent",
       "isFeatured": true,
       "author": {
@@ -3015,7 +3015,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install lumera-agent-memory",
+      "installCommand": "/plugin install lumera-agent-memory@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/lumera-agent-memory",
       "isFeatured": false,
       "author": {
@@ -3042,7 +3042,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install e2e-test-framework",
+      "installCommand": "/plugin install e2e-test-framework@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/e2e-test-framework",
       "isFeatured": false,
       "author": {
@@ -3066,7 +3066,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install encryption-tool",
+      "installCommand": "/plugin install encryption-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/encryption-tool",
       "isFeatured": false,
       "author": {
@@ -3098,7 +3098,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install engineer-design-diagram",
+      "installCommand": "/plugin install engineer-design-diagram@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/engineer-design-diagram",
       "isFeatured": false,
       "author": {
@@ -3124,7 +3124,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install environment-config-manager",
+      "installCommand": "/plugin install environment-config-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/environment-config-manager",
       "isFeatured": false,
       "author": {
@@ -3149,7 +3149,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install error-rate-monitor",
+      "installCommand": "/plugin install error-rate-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/error-rate-monitor",
       "isFeatured": false,
       "author": {
@@ -3182,7 +3182,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 3,
-      "installCommand": "/plugin install excel-analyst-pro",
+      "installCommand": "/plugin install excel-analyst-pro@claude-code-plugins-plus",
       "sourcePath": "./plugins/business-tools/excel-analyst-pro",
       "isFeatured": true,
       "author": {
@@ -3211,7 +3211,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install brand-strategy-framework",
+      "installCommand": "/plugin install brand-strategy-framework@claude-code-plugins-plus",
       "sourcePath": "./plugins/business-tools/brand-strategy-framework",
       "isFeatured": false,
       "author": {
@@ -3237,7 +3237,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install experiment-tracking-setup",
+      "installCommand": "/plugin install experiment-tracking-setup@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/experiment-tracking-setup",
       "isFeatured": false,
       "author": {
@@ -3272,7 +3272,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install fairdb-operations-kit",
+      "installCommand": "/plugin install fairdb-operations-kit@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/fairdb-operations-kit",
       "isFeatured": false,
       "author": {
@@ -3296,7 +3296,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install fairdb-ops-manager",
+      "installCommand": "/plugin install fairdb-ops-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/fairdb-ops-manager",
       "isFeatured": false,
       "author": {
@@ -3320,7 +3320,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install skillcrossroads",
+      "installCommand": "/plugin install skillcrossroads@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/skillcrossroads",
       "isFeatured": false,
       "author": {
@@ -3345,7 +3345,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install feature-engineering-toolkit",
+      "installCommand": "/plugin install feature-engineering-toolkit@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/feature-engineering-toolkit",
       "isFeatured": false,
       "author": {
@@ -3369,7 +3369,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install file-to-code",
+      "installCommand": "/plugin install file-to-code@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/file-to-code",
       "isFeatured": false,
       "author": {
@@ -3397,7 +3397,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install flash-loan-simulator",
+      "installCommand": "/plugin install flash-loan-simulator@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/flash-loan-simulator",
       "isFeatured": false,
       "author": {
@@ -3421,7 +3421,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install formatter",
+      "installCommand": "/plugin install formatter@claude-code-plugins-plus",
       "sourcePath": "./plugins/examples/formatter",
       "isFeatured": false,
       "author": {
@@ -3449,7 +3449,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install freshie-inventory-manager",
+      "installCommand": "/plugin install freshie-inventory-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/freshie-inventory-manager",
       "isFeatured": false,
       "author": {
@@ -3479,7 +3479,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install fullstack-starter-pack",
+      "installCommand": "/plugin install fullstack-starter-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/packages/fullstack-starter-pack",
       "isFeatured": true,
       "author": {
@@ -3506,7 +3506,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install gas-fee-optimizer",
+      "installCommand": "/plugin install gas-fee-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/gas-fee-optimizer",
       "isFeatured": false,
       "author": {
@@ -3530,7 +3530,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install gdpr-compliance-scanner",
+      "installCommand": "/plugin install gdpr-compliance-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/gdpr-compliance-scanner",
       "isFeatured": false,
       "author": {
@@ -3557,7 +3557,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install git-commit-smart",
+      "installCommand": "/plugin install git-commit-smart@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/git-commit-smart",
       "isFeatured": true,
       "author": {
@@ -3584,7 +3584,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install gitops-workflow-builder",
+      "installCommand": "/plugin install gitops-workflow-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/gitops-workflow-builder",
       "isFeatured": false,
       "author": {
@@ -3611,7 +3611,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install graphql-server-builder",
+      "installCommand": "/plugin install graphql-server-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/graphql-server-builder",
       "isFeatured": true,
       "author": {
@@ -3636,7 +3636,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install grpc-service-generator",
+      "installCommand": "/plugin install grpc-service-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/grpc-service-generator",
       "isFeatured": false,
       "author": {
@@ -3660,7 +3660,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install hello-world",
+      "installCommand": "/plugin install hello-world@claude-code-plugins-plus",
       "sourcePath": "./plugins/examples/hello-world",
       "isFeatured": false,
       "author": {
@@ -3685,7 +3685,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install helm-chart-generator",
+      "installCommand": "/plugin install helm-chart-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/helm-chart-generator",
       "isFeatured": false,
       "author": {
@@ -3709,7 +3709,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install hipaa-compliance-checker",
+      "installCommand": "/plugin install hipaa-compliance-checker@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/hipaa-compliance-checker",
       "isFeatured": false,
       "author": {
@@ -3735,7 +3735,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install hyperparameter-tuner",
+      "installCommand": "/plugin install hyperparameter-tuner@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/hyperparameter-tuner",
       "isFeatured": false,
       "author": {
@@ -3762,7 +3762,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install infrastructure-as-code-generator",
+      "installCommand": "/plugin install infrastructure-as-code-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/infrastructure-as-code-generator",
       "isFeatured": true,
       "author": {
@@ -3788,7 +3788,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install infrastructure-drift-detector",
+      "installCommand": "/plugin install infrastructure-drift-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/infrastructure-drift-detector",
       "isFeatured": false,
       "author": {
@@ -3813,7 +3813,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install infrastructure-metrics-collector",
+      "installCommand": "/plugin install infrastructure-metrics-collector@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/infrastructure-metrics-collector",
       "isFeatured": false,
       "author": {
@@ -3837,7 +3837,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install input-validation-scanner",
+      "installCommand": "/plugin install input-validation-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/input-validation-scanner",
       "isFeatured": false,
       "author": {
@@ -3863,7 +3863,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install integration-test-runner",
+      "installCommand": "/plugin install integration-test-runner@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/integration-test-runner",
       "isFeatured": false,
       "author": {
@@ -3894,7 +3894,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install kobiton-automate",
+      "installCommand": "/plugin install kobiton-automate@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/kobiton-automate",
       "isFeatured": false,
       "author": {
@@ -3920,7 +3920,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install kubernetes-deployment-creator",
+      "installCommand": "/plugin install kubernetes-deployment-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/kubernetes-deployment-creator",
       "isFeatured": true,
       "author": {
@@ -3947,7 +3947,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install liquidity-pool-analyzer",
+      "installCommand": "/plugin install liquidity-pool-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/liquidity-pool-analyzer",
       "isFeatured": false,
       "author": {
@@ -3974,7 +3974,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install load-balancer-configurator",
+      "installCommand": "/plugin install load-balancer-configurator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/load-balancer-configurator",
       "isFeatured": false,
       "author": {
@@ -4000,7 +4000,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install load-balancer-tester",
+      "installCommand": "/plugin install load-balancer-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/load-balancer-tester",
       "isFeatured": false,
       "author": {
@@ -4025,7 +4025,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install load-test-runner",
+      "installCommand": "/plugin install load-test-runner@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/load-test-runner",
       "isFeatured": false,
       "author": {
@@ -4052,7 +4052,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install log-aggregation-setup",
+      "installCommand": "/plugin install log-aggregation-setup@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/log-aggregation-setup",
       "isFeatured": false,
       "author": {
@@ -4077,7 +4077,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install log-analysis-tool",
+      "installCommand": "/plugin install log-analysis-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/log-analysis-tool",
       "isFeatured": false,
       "author": {
@@ -4104,7 +4104,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install make-scenario-builder",
+      "installCommand": "/plugin install make-scenario-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/make-scenario-builder",
       "isFeatured": false,
       "author": {
@@ -4131,7 +4131,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install market-movers-scanner",
+      "installCommand": "/plugin install market-movers-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/market-movers-scanner",
       "isFeatured": false,
       "author": {
@@ -4159,7 +4159,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install market-price-tracker",
+      "installCommand": "/plugin install market-price-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/market-price-tracker",
       "isFeatured": false,
       "author": {
@@ -4186,7 +4186,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install market-sentiment-analyzer",
+      "installCommand": "/plugin install market-sentiment-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/market-sentiment-analyzer",
       "isFeatured": true,
       "author": {
@@ -4211,7 +4211,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install memory-leak-detector",
+      "installCommand": "/plugin install memory-leak-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/memory-leak-detector",
       "isFeatured": false,
       "author": {
@@ -4240,7 +4240,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install mempool-analyzer",
+      "installCommand": "/plugin install mempool-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/mempool-analyzer",
       "isFeatured": false,
       "author": {
@@ -4265,7 +4265,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install metrics-aggregator",
+      "installCommand": "/plugin install metrics-aggregator@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/metrics-aggregator",
       "isFeatured": false,
       "author": {
@@ -4291,7 +4291,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ml-model-trainer",
+      "installCommand": "/plugin install ml-model-trainer@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/ml-model-trainer",
       "isFeatured": false,
       "author": {
@@ -4320,7 +4320,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install mobile-app-tester",
+      "installCommand": "/plugin install mobile-app-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/mobile-app-tester",
       "isFeatured": false,
       "author": {
@@ -4346,7 +4346,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install model-deployment-helper",
+      "installCommand": "/plugin install model-deployment-helper@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/model-deployment-helper",
       "isFeatured": false,
       "author": {
@@ -4372,7 +4372,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install model-evaluation-suite",
+      "installCommand": "/plugin install model-evaluation-suite@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/model-evaluation-suite",
       "isFeatured": false,
       "author": {
@@ -4398,7 +4398,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install model-explainability-tool",
+      "installCommand": "/plugin install model-explainability-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/model-explainability-tool",
       "isFeatured": false,
       "author": {
@@ -4424,7 +4424,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install model-versioning-tracker",
+      "installCommand": "/plugin install model-versioning-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/model-versioning-tracker",
       "isFeatured": false,
       "author": {
@@ -4450,7 +4450,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install monitoring-stack-deployer",
+      "installCommand": "/plugin install monitoring-stack-deployer@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/monitoring-stack-deployer",
       "isFeatured": false,
       "author": {
@@ -4476,7 +4476,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install mutation-test-runner",
+      "installCommand": "/plugin install mutation-test-runner@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/mutation-test-runner",
       "isFeatured": false,
       "author": {
@@ -4503,7 +4503,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install n8n-workflow-designer",
+      "installCommand": "/plugin install n8n-workflow-designer@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/n8n-workflow-designer",
       "isFeatured": true,
       "author": {
@@ -4528,7 +4528,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install network-latency-analyzer",
+      "installCommand": "/plugin install network-latency-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/network-latency-analyzer",
       "isFeatured": false,
       "author": {
@@ -4554,7 +4554,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install network-policy-manager",
+      "installCommand": "/plugin install network-policy-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/network-policy-manager",
       "isFeatured": false,
       "author": {
@@ -4580,7 +4580,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install neural-network-builder",
+      "installCommand": "/plugin install neural-network-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/neural-network-builder",
       "isFeatured": false,
       "author": {
@@ -4607,7 +4607,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install nft-rarity-analyzer",
+      "installCommand": "/plugin install nft-rarity-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/nft-rarity-analyzer",
       "isFeatured": false,
       "author": {
@@ -4633,7 +4633,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install nlp-text-analyzer",
+      "installCommand": "/plugin install nlp-text-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/nlp-text-analyzer",
       "isFeatured": false,
       "author": {
@@ -4663,7 +4663,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install ollama-local-ai",
+      "installCommand": "/plugin install ollama-local-ai@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/ollama-local-ai",
       "isFeatured": false,
       "author": {
@@ -4687,7 +4687,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install nosql-data-modeler",
+      "installCommand": "/plugin install nosql-data-modeler@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/nosql-data-modeler",
       "isFeatured": false,
       "author": {
@@ -4713,7 +4713,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install on-chain-analytics",
+      "installCommand": "/plugin install on-chain-analytics@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/on-chain-analytics",
       "isFeatured": true,
       "author": {
@@ -4749,7 +4749,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 6,
-      "installCommand": "/plugin install openbb-terminal",
+      "installCommand": "/plugin install openbb-terminal@claude-code-plugins-plus",
       "sourcePath": "./plugins/business-tools/openbb-terminal",
       "isFeatured": true,
       "author": {
@@ -4776,7 +4776,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install options-flow-analyzer",
+      "installCommand": "/plugin install options-flow-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/options-flow-analyzer",
       "isFeatured": false,
       "author": {
@@ -4802,7 +4802,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install orm-code-generator",
+      "installCommand": "/plugin install orm-code-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/orm-code-generator",
       "isFeatured": false,
       "author": {
@@ -4832,7 +4832,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install overnight-dev",
+      "installCommand": "/plugin install overnight-dev@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/overnight-dev",
       "isFeatured": true,
       "author": {
@@ -4857,7 +4857,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install owasp-compliance-checker",
+      "installCommand": "/plugin install owasp-compliance-checker@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/owasp-compliance-checker",
       "isFeatured": false,
       "author": {
@@ -4881,7 +4881,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install pci-dss-validator",
+      "installCommand": "/plugin install pci-dss-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/pci-dss-validator",
       "isFeatured": false,
       "author": {
@@ -4912,7 +4912,7 @@
       "hasSkills": true,
       "skillCount": 26,
       "commandCount": 0,
-      "installCommand": "/plugin install penetration-tester",
+      "installCommand": "/plugin install penetration-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/penetration-tester",
       "isFeatured": false,
       "author": {
@@ -4937,7 +4937,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install performance-budget-validator",
+      "installCommand": "/plugin install performance-budget-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/performance-budget-validator",
       "isFeatured": false,
       "author": {
@@ -4962,7 +4962,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install performance-optimization-advisor",
+      "installCommand": "/plugin install performance-optimization-advisor@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/performance-optimization-advisor",
       "isFeatured": false,
       "author": {
@@ -4987,7 +4987,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install performance-regression-detector",
+      "installCommand": "/plugin install performance-regression-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/performance-regression-detector",
       "isFeatured": false,
       "author": {
@@ -5013,7 +5013,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install performance-test-suite",
+      "installCommand": "/plugin install performance-test-suite@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/performance-test-suite",
       "isFeatured": false,
       "author": {
@@ -5044,7 +5044,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install pi-pathfinder",
+      "installCommand": "/plugin install pi-pathfinder@claude-code-plugins-plus",
       "sourcePath": "./plugins/examples/pi-pathfinder",
       "isFeatured": true,
       "author": {
@@ -5076,7 +5076,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install code-cleanup",
+      "installCommand": "/plugin install code-cleanup@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/code-cleanup",
       "isFeatured": false,
       "author": {
@@ -5104,7 +5104,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install project-health-auditor",
+      "installCommand": "/plugin install project-health-auditor@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/project-health-auditor",
       "isFeatured": true,
       "author": {
@@ -5130,7 +5130,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install query-performance-analyzer",
+      "installCommand": "/plugin install query-performance-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/query-performance-analyzer",
       "isFeatured": false,
       "author": {
@@ -5155,7 +5155,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install real-user-monitoring",
+      "installCommand": "/plugin install real-user-monitoring@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/real-user-monitoring",
       "isFeatured": false,
       "author": {
@@ -5181,7 +5181,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install recommendation-engine",
+      "installCommand": "/plugin install recommendation-engine@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/recommendation-engine",
       "isFeatured": false,
       "author": {
@@ -5207,7 +5207,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install regression-analysis-tool",
+      "installCommand": "/plugin install regression-analysis-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/regression-analysis-tool",
       "isFeatured": false,
       "author": {
@@ -5233,7 +5233,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install regression-test-tracker",
+      "installCommand": "/plugin install regression-test-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/regression-test-tracker",
       "isFeatured": false,
       "author": {
@@ -5257,7 +5257,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install research-to-deploy",
+      "installCommand": "/plugin install research-to-deploy@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/research-to-deploy",
       "isFeatured": false,
       "author": {
@@ -5281,7 +5281,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install resource-usage-tracker",
+      "installCommand": "/plugin install resource-usage-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/resource-usage-tracker",
       "isFeatured": false,
       "author": {
@@ -5306,7 +5306,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install response-time-tracker",
+      "installCommand": "/plugin install response-time-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/response-time-tracker",
       "isFeatured": false,
       "author": {
@@ -5333,7 +5333,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install rest-api-generator",
+      "installCommand": "/plugin install rest-api-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/rest-api-generator",
       "isFeatured": true,
       "author": {
@@ -5360,7 +5360,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install roi-calculator",
+      "installCommand": "/plugin install roi-calculator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/roi-calculator",
       "isFeatured": false,
       "author": {
@@ -5384,7 +5384,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install search-to-slack",
+      "installCommand": "/plugin install search-to-slack@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/search-to-slack",
       "isFeatured": false,
       "author": {
@@ -5409,7 +5409,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install secret-scanner",
+      "installCommand": "/plugin install secret-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/secret-scanner",
       "isFeatured": false,
       "author": {
@@ -5438,7 +5438,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 2,
-      "installCommand": "/plugin install severity1-marketplace",
+      "installCommand": "/plugin install severity1-marketplace@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/severity1-marketplace",
       "isFeatured": false,
       "author": {
@@ -5465,7 +5465,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install secrets-manager-integrator",
+      "installCommand": "/plugin install secrets-manager-integrator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/secrets-manager-integrator",
       "isFeatured": false,
       "author": {
@@ -5489,7 +5489,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-agent",
+      "installCommand": "/plugin install security-agent@claude-code-plugins-plus",
       "sourcePath": "./plugins/examples/security-agent",
       "isFeatured": false,
       "author": {
@@ -5512,7 +5512,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-audit-reporter",
+      "installCommand": "/plugin install security-audit-reporter@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/security-audit-reporter",
       "isFeatured": false,
       "author": {
@@ -5536,7 +5536,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-headers-analyzer",
+      "installCommand": "/plugin install security-headers-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/security-headers-analyzer",
       "isFeatured": false,
       "author": {
@@ -5560,7 +5560,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-incident-responder",
+      "installCommand": "/plugin install security-incident-responder@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/security-incident-responder",
       "isFeatured": false,
       "author": {
@@ -5584,7 +5584,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-misconfiguration-finder",
+      "installCommand": "/plugin install security-misconfiguration-finder@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/security-misconfiguration-finder",
       "isFeatured": false,
       "author": {
@@ -5615,7 +5615,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-pro-pack",
+      "installCommand": "/plugin install security-pro-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/packages/security-pro-pack",
       "isFeatured": true,
       "author": {
@@ -5641,7 +5641,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install security-test-scanner",
+      "installCommand": "/plugin install security-test-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/security-test-scanner",
       "isFeatured": false,
       "author": {
@@ -5667,7 +5667,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install sentiment-analysis-tool",
+      "installCommand": "/plugin install sentiment-analysis-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/sentiment-analysis-tool",
       "isFeatured": false,
       "author": {
@@ -5693,7 +5693,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install service-mesh-configurator",
+      "installCommand": "/plugin install service-mesh-configurator@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/service-mesh-configurator",
       "isFeatured": false,
       "author": {
@@ -5717,7 +5717,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install session-security-checker",
+      "installCommand": "/plugin install session-security-checker@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/session-security-checker",
       "isFeatured": false,
       "author": {
@@ -5747,7 +5747,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-plugin-tool",
+      "installCommand": "/plugin install jeremy-plugin-tool@claude-code-plugins-plus",
       "sourcePath": "./plugins/examples/jeremy-plugin-tool",
       "isFeatured": true,
       "author": {
@@ -5773,7 +5773,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install sla-sli-tracker",
+      "installCommand": "/plugin install sla-sli-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/sla-sli-tracker",
       "isFeatured": false,
       "author": {
@@ -5799,7 +5799,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install smoke-test-runner",
+      "installCommand": "/plugin install smoke-test-runner@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/smoke-test-runner",
       "isFeatured": false,
       "author": {
@@ -5826,7 +5826,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install snapshot-test-manager",
+      "installCommand": "/plugin install snapshot-test-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/snapshot-test-manager",
       "isFeatured": false,
       "author": {
@@ -5850,7 +5850,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install soc2-audit-helper",
+      "installCommand": "/plugin install soc2-audit-helper@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/soc2-audit-helper",
       "isFeatured": false,
       "author": {
@@ -5877,7 +5877,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install sow-generator",
+      "installCommand": "/plugin install sow-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/sow-generator",
       "isFeatured": false,
       "author": {
@@ -5900,7 +5900,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install sql-injection-detector",
+      "installCommand": "/plugin install sql-injection-detector@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/sql-injection-detector",
       "isFeatured": false,
       "author": {
@@ -5926,7 +5926,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install sql-query-optimizer",
+      "installCommand": "/plugin install sql-query-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/sql-query-optimizer",
       "isFeatured": false,
       "author": {
@@ -5950,7 +5950,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ssl-certificate-manager",
+      "installCommand": "/plugin install ssl-certificate-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/ssl-certificate-manager",
       "isFeatured": false,
       "author": {
@@ -5977,7 +5977,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install staking-rewards-optimizer",
+      "installCommand": "/plugin install staking-rewards-optimizer@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/staking-rewards-optimizer",
       "isFeatured": false,
       "author": {
@@ -6001,7 +6001,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install stored-procedure-generator",
+      "installCommand": "/plugin install stored-procedure-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/database/stored-procedure-generator",
       "isFeatured": false,
       "author": {
@@ -6039,7 +6039,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-firestore",
+      "installCommand": "/plugin install jeremy-firestore@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/jeremy-firestore",
       "isFeatured": true,
       "author": {
@@ -6071,7 +6071,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install sugar",
+      "installCommand": "/plugin install sugar@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/sugar",
       "isFeatured": true,
       "author": {
@@ -6096,7 +6096,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install synthetic-monitoring-setup",
+      "installCommand": "/plugin install synthetic-monitoring-setup@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/synthetic-monitoring-setup",
       "isFeatured": false,
       "author": {
@@ -6122,7 +6122,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install terraform-module-builder",
+      "installCommand": "/plugin install terraform-module-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/terraform-module-builder",
       "isFeatured": false,
       "author": {
@@ -6148,7 +6148,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-coverage-analyzer",
+      "installCommand": "/plugin install test-coverage-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-coverage-analyzer",
       "isFeatured": false,
       "author": {
@@ -6174,7 +6174,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-data-generator",
+      "installCommand": "/plugin install test-data-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-data-generator",
       "isFeatured": false,
       "author": {
@@ -6203,7 +6203,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-doubles-generator",
+      "installCommand": "/plugin install test-doubles-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-doubles-generator",
       "isFeatured": false,
       "author": {
@@ -6230,7 +6230,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-environment-manager",
+      "installCommand": "/plugin install test-environment-manager@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-environment-manager",
       "isFeatured": false,
       "author": {
@@ -6257,7 +6257,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-orchestrator",
+      "installCommand": "/plugin install test-orchestrator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-orchestrator",
       "isFeatured": false,
       "author": {
@@ -6284,7 +6284,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install test-report-generator",
+      "installCommand": "/plugin install test-report-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/test-report-generator",
       "isFeatured": false,
       "author": {
@@ -6309,7 +6309,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install throughput-analyzer",
+      "installCommand": "/plugin install throughput-analyzer@claude-code-plugins-plus",
       "sourcePath": "./plugins/performance/throughput-analyzer",
       "isFeatured": false,
       "author": {
@@ -6335,7 +6335,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install time-series-forecaster",
+      "installCommand": "/plugin install time-series-forecaster@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/time-series-forecaster",
       "isFeatured": false,
       "author": {
@@ -6364,7 +6364,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install token-launch-tracker",
+      "installCommand": "/plugin install token-launch-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/token-launch-tracker",
       "isFeatured": false,
       "author": {
@@ -6391,7 +6391,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install trading-strategy-backtester",
+      "installCommand": "/plugin install trading-strategy-backtester@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/trading-strategy-backtester",
       "isFeatured": false,
       "author": {
@@ -6417,7 +6417,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install transfer-learning-adapter",
+      "installCommand": "/plugin install transfer-learning-adapter@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/transfer-learning-adapter",
       "isFeatured": false,
       "author": {
@@ -6450,7 +6450,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 6,
-      "installCommand": "/plugin install travel-assistant",
+      "installCommand": "/plugin install travel-assistant@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/travel-assistant",
       "isFeatured": true,
       "author": {
@@ -6478,7 +6478,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install unit-test-generator",
+      "installCommand": "/plugin install unit-test-generator@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/unit-test-generator",
       "isFeatured": false,
       "author": {
@@ -6506,7 +6506,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install visual-regression-tester",
+      "installCommand": "/plugin install visual-regression-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/visual-regression-tester",
       "isFeatured": false,
       "author": {
@@ -6532,7 +6532,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install vulnerability-scanner",
+      "installCommand": "/plugin install vulnerability-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/vulnerability-scanner",
       "isFeatured": false,
       "author": {
@@ -6559,7 +6559,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install wallet-portfolio-tracker",
+      "installCommand": "/plugin install wallet-portfolio-tracker@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/wallet-portfolio-tracker",
       "isFeatured": false,
       "author": {
@@ -6588,7 +6588,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install web-to-github-issue",
+      "installCommand": "/plugin install web-to-github-issue@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/web-to-github-issue",
       "isFeatured": true,
       "author": {
@@ -6613,7 +6613,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install webhook-handler-creator",
+      "installCommand": "/plugin install webhook-handler-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/webhook-handler-creator",
       "isFeatured": false,
       "author": {
@@ -6638,7 +6638,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install websocket-server-builder",
+      "installCommand": "/plugin install websocket-server-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/websocket-server-builder",
       "isFeatured": false,
       "author": {
@@ -6664,7 +6664,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install whale-alert-monitor",
+      "installCommand": "/plugin install whale-alert-monitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/whale-alert-monitor",
       "isFeatured": true,
       "author": {
@@ -6692,7 +6692,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install workflow-orchestrator",
+      "installCommand": "/plugin install workflow-orchestrator@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/workflow-orchestrator",
       "isFeatured": true,
       "author": {
@@ -6716,7 +6716,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install xss-vulnerability-scanner",
+      "installCommand": "/plugin install xss-vulnerability-scanner@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/xss-vulnerability-scanner",
       "isFeatured": false,
       "author": {
@@ -6743,7 +6743,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install zapier-zap-builder",
+      "installCommand": "/plugin install zapier-zap-builder@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/zapier-zap-builder",
       "isFeatured": false,
       "author": {
@@ -6770,7 +6770,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install jeremy-genkit-pro",
+      "installCommand": "/plugin install jeremy-genkit-pro@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-genkit-pro",
       "isFeatured": false,
       "author": {
@@ -6797,7 +6797,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-adk-orchestrator",
+      "installCommand": "/plugin install jeremy-adk-orchestrator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-adk-orchestrator",
       "isFeatured": false,
       "author": {
@@ -6823,7 +6823,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-vertex-validator",
+      "installCommand": "/plugin install jeremy-vertex-validator@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-vertex-validator",
       "isFeatured": false,
       "author": {
@@ -6852,7 +6852,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install jeremy-google-adk",
+      "installCommand": "/plugin install jeremy-google-adk@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-google-adk",
       "isFeatured": false,
       "author": {
@@ -6881,7 +6881,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-vertex-ai",
+      "installCommand": "/plugin install jeremy-vertex-ai@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-vertex-ai",
       "isFeatured": false,
       "author": {
@@ -6907,7 +6907,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-genkit-terraform",
+      "installCommand": "/plugin install jeremy-genkit-terraform@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/jeremy-genkit-terraform",
       "isFeatured": false,
       "author": {
@@ -6934,7 +6934,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-adk-terraform",
+      "installCommand": "/plugin install jeremy-adk-terraform@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/jeremy-adk-terraform",
       "isFeatured": false,
       "author": {
@@ -6960,7 +6960,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-vertex-terraform",
+      "installCommand": "/plugin install jeremy-vertex-terraform@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/jeremy-vertex-terraform",
       "isFeatured": false,
       "author": {
@@ -6987,7 +6987,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-vertex-engine",
+      "installCommand": "/plugin install jeremy-vertex-engine@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-vertex-engine",
       "isFeatured": false,
       "author": {
@@ -7016,7 +7016,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-gcp-starter-examples",
+      "installCommand": "/plugin install jeremy-gcp-starter-examples@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-gcp-starter-examples",
       "isFeatured": false,
       "author": {
@@ -7049,7 +7049,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-github-actions-gcp",
+      "installCommand": "/plugin install jeremy-github-actions-gcp@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/jeremy-github-actions-gcp",
       "isFeatured": false,
       "author": {
@@ -7078,7 +7078,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install prettier-markdown-hook",
+      "installCommand": "/plugin install prettier-markdown-hook@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/prettier-markdown-hook",
       "isFeatured": false,
       "author": {
@@ -7113,7 +7113,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install axiom",
+      "installCommand": "/plugin install axiom@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/axiom",
       "isFeatured": false,
       "author": {
@@ -7139,7 +7139,7 @@
       "hasSkills": true,
       "skillCount": 2,
       "commandCount": 0,
-      "installCommand": "/plugin install skill-creator",
+      "installCommand": "/plugin install skill-creator@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/skill-creator",
       "isFeatured": true,
       "author": {
@@ -7168,7 +7168,7 @@
       "hasSkills": true,
       "skillCount": 3,
       "commandCount": 0,
-      "installCommand": "/plugin install agent-systems-toolkit",
+      "installCommand": "/plugin install agent-systems-toolkit@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/agent-systems-toolkit",
       "isFeatured": false,
       "author": {
@@ -7195,7 +7195,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 3,
-      "installCommand": "/plugin install claude-never-forgets",
+      "installCommand": "/plugin install claude-never-forgets@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/claude-never-forgets",
       "isFeatured": false,
       "author": {
@@ -7230,7 +7230,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install geepers-agents",
+      "installCommand": "/plugin install geepers-agents@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/geepers-agents",
       "isFeatured": false,
       "author": {
@@ -7263,7 +7263,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 6,
-      "installCommand": "/plugin install sprint",
+      "installCommand": "/plugin install sprint@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/sprint",
       "isFeatured": false,
       "author": {
@@ -7293,7 +7293,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 7,
-      "installCommand": "/plugin install vibe-guide",
+      "installCommand": "/plugin install vibe-guide@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/vibe-guide",
       "isFeatured": false,
       "author": {
@@ -7318,7 +7318,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-adk-software-engineer",
+      "installCommand": "/plugin install jeremy-adk-software-engineer@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-ml/jeremy-adk-software-engineer",
       "isFeatured": false,
       "author": {
@@ -7353,7 +7353,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install jeremy-firebase",
+      "installCommand": "/plugin install jeremy-firebase@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/jeremy-firebase",
       "isFeatured": false,
       "author": {
@@ -7379,7 +7379,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install wallet-security-auditor",
+      "installCommand": "/plugin install wallet-security-auditor@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/wallet-security-auditor",
       "isFeatured": false,
       "author": {
@@ -7406,7 +7406,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 3,
-      "installCommand": "/plugin install mattyp-changelog",
+      "installCommand": "/plugin install mattyp-changelog@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/mattyp-changelog",
       "isFeatured": false,
       "author": {
@@ -7438,7 +7438,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install supabase-pack",
+      "installCommand": "/plugin install supabase-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/supabase-pack",
       "isFeatured": false,
       "author": {
@@ -7470,7 +7470,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install vercel-pack",
+      "installCommand": "/plugin install vercel-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/vercel-pack",
       "isFeatured": false,
       "author": {
@@ -7499,7 +7499,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install cursor-pack",
+      "installCommand": "/plugin install cursor-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/cursor-pack",
       "isFeatured": false,
       "author": {
@@ -7528,7 +7528,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install exa-pack",
+      "installCommand": "/plugin install exa-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/exa-pack",
       "isFeatured": false,
       "author": {
@@ -7557,7 +7557,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install firecrawl-pack",
+      "installCommand": "/plugin install firecrawl-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/firecrawl-pack",
       "isFeatured": false,
       "author": {
@@ -7586,7 +7586,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install klingai-pack",
+      "installCommand": "/plugin install klingai-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/klingai-pack",
       "isFeatured": false,
       "author": {
@@ -7614,7 +7614,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install openrouter-pack",
+      "installCommand": "/plugin install openrouter-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/openrouter-pack",
       "isFeatured": false,
       "author": {
@@ -7643,7 +7643,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install retellai-pack",
+      "installCommand": "/plugin install retellai-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/retellai-pack",
       "isFeatured": false,
       "author": {
@@ -7672,7 +7672,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install sentry-pack",
+      "installCommand": "/plugin install sentry-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/sentry-pack",
       "isFeatured": false,
       "author": {
@@ -7701,7 +7701,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install windsurf-pack",
+      "installCommand": "/plugin install windsurf-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/windsurf-pack",
       "isFeatured": false,
       "author": {
@@ -7729,7 +7729,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install coderabbit-pack",
+      "installCommand": "/plugin install coderabbit-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/coderabbit-pack",
       "isFeatured": false,
       "author": {
@@ -7757,7 +7757,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install fireflies-pack",
+      "installCommand": "/plugin install fireflies-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/fireflies-pack",
       "isFeatured": false,
       "author": {
@@ -7786,7 +7786,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install groq-pack",
+      "installCommand": "/plugin install groq-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/groq-pack",
       "isFeatured": false,
       "author": {
@@ -7815,7 +7815,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install ideogram-pack",
+      "installCommand": "/plugin install ideogram-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/ideogram-pack",
       "isFeatured": false,
       "author": {
@@ -7843,7 +7843,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install instantly-pack",
+      "installCommand": "/plugin install instantly-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/instantly-pack",
       "isFeatured": false,
       "author": {
@@ -7871,7 +7871,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install posthog-pack",
+      "installCommand": "/plugin install posthog-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/posthog-pack",
       "isFeatured": false,
       "author": {
@@ -7902,7 +7902,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install vastai-pack",
+      "installCommand": "/plugin install vastai-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/vastai-pack",
       "isFeatured": false,
       "author": {
@@ -7932,7 +7932,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install apollo-pack",
+      "installCommand": "/plugin install apollo-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/apollo-pack",
       "isFeatured": false,
       "author": {
@@ -7962,7 +7962,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install deepgram-pack",
+      "installCommand": "/plugin install deepgram-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/deepgram-pack",
       "isFeatured": false,
       "author": {
@@ -7991,7 +7991,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install juicebox-pack",
+      "installCommand": "/plugin install juicebox-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/juicebox-pack",
       "isFeatured": false,
       "author": {
@@ -8021,7 +8021,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install customerio-pack",
+      "installCommand": "/plugin install customerio-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/customerio-pack",
       "isFeatured": false,
       "author": {
@@ -8053,7 +8053,7 @@
       "hasSkills": true,
       "skillCount": 33,
       "commandCount": 0,
-      "installCommand": "/plugin install langchain-py-pack",
+      "installCommand": "/plugin install langchain-py-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/langchain-py-pack",
       "isFeatured": false,
       "author": {
@@ -8081,7 +8081,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install lindy-pack",
+      "installCommand": "/plugin install lindy-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/lindy-pack",
       "isFeatured": false,
       "author": {
@@ -8110,7 +8110,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install granola-pack",
+      "installCommand": "/plugin install granola-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/granola-pack",
       "isFeatured": false,
       "author": {
@@ -8140,7 +8140,7 @@
       "hasSkills": true,
       "skillCount": 3,
       "commandCount": 0,
-      "installCommand": "/plugin install ga4-pack",
+      "installCommand": "/plugin install ga4-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/ga4-pack",
       "isFeatured": false,
       "author": {
@@ -8170,7 +8170,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install clerk-pack",
+      "installCommand": "/plugin install clerk-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/clerk-pack",
       "isFeatured": false,
       "author": {
@@ -8198,7 +8198,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install linear-pack",
+      "installCommand": "/plugin install linear-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/linear-pack",
       "isFeatured": false,
       "author": {
@@ -8228,7 +8228,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install databricks-pack",
+      "installCommand": "/plugin install databricks-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/databricks-pack",
       "isFeatured": false,
       "author": {
@@ -8257,7 +8257,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install mistral-pack",
+      "installCommand": "/plugin install mistral-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/mistral-pack",
       "isFeatured": false,
       "author": {
@@ -8286,7 +8286,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install langfuse-pack",
+      "installCommand": "/plugin install langfuse-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/langfuse-pack",
       "isFeatured": false,
       "author": {
@@ -8315,7 +8315,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install obsidian-pack",
+      "installCommand": "/plugin install obsidian-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/obsidian-pack",
       "isFeatured": false,
       "author": {
@@ -8344,7 +8344,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install documenso-pack",
+      "installCommand": "/plugin install documenso-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/documenso-pack",
       "isFeatured": false,
       "author": {
@@ -8373,7 +8373,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install evernote-pack",
+      "installCommand": "/plugin install evernote-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/evernote-pack",
       "isFeatured": false,
       "author": {
@@ -8402,7 +8402,7 @@
       "hasSkills": true,
       "skillCount": 10,
       "commandCount": 0,
-      "installCommand": "/plugin install guidewire-pack",
+      "installCommand": "/plugin install guidewire-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/guidewire-pack",
       "isFeatured": false,
       "author": {
@@ -8431,7 +8431,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install lokalise-pack",
+      "installCommand": "/plugin install lokalise-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/lokalise-pack",
       "isFeatured": false,
       "author": {
@@ -8460,7 +8460,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install maintainx-pack",
+      "installCommand": "/plugin install maintainx-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/maintainx-pack",
       "isFeatured": false,
       "author": {
@@ -8488,7 +8488,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install openevidence-pack",
+      "installCommand": "/plugin install openevidence-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/openevidence-pack",
       "isFeatured": false,
       "author": {
@@ -8517,7 +8517,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install speak-pack",
+      "installCommand": "/plugin install speak-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/speak-pack",
       "isFeatured": false,
       "author": {
@@ -8546,7 +8546,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install twinmind-pack",
+      "installCommand": "/plugin install twinmind-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/twinmind-pack",
       "isFeatured": false,
       "author": {
@@ -8574,7 +8574,7 @@
       "hasSkills": true,
       "skillCount": 3,
       "commandCount": 0,
-      "installCommand": "/plugin install contributing-clanker",
+      "installCommand": "/plugin install contributing-clanker@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/contributing-clanker",
       "isFeatured": false,
       "author": {
@@ -8603,7 +8603,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install neurodivergent-visual-org",
+      "installCommand": "/plugin install neurodivergent-visual-org@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/neurodivergent-visual-org",
       "isFeatured": false,
       "author": {
@@ -8631,7 +8631,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install gh-dash",
+      "installCommand": "/plugin install gh-dash@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/gh-dash",
       "isFeatured": true,
       "author": {
@@ -8661,7 +8661,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 7,
-      "installCommand": "/plugin install youtube-strategy",
+      "installCommand": "/plugin install youtube-strategy@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/youtube-strategy",
       "isFeatured": false,
       "author": {
@@ -8688,7 +8688,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install b12-claude-plugin",
+      "installCommand": "/plugin install b12-claude-plugin@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/b12-claude-plugin",
       "isFeatured": false,
       "author": {
@@ -8719,7 +8719,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 1,
-      "installCommand": "/plugin install navigating-github",
+      "installCommand": "/plugin install navigating-github@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/navigating-github",
       "isFeatured": false,
       "author": {
@@ -8745,7 +8745,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install abridge-pack",
+      "installCommand": "/plugin install abridge-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/abridge-pack",
       "isFeatured": false,
       "author": {
@@ -8775,7 +8775,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install adobe-pack",
+      "installCommand": "/plugin install adobe-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/adobe-pack",
       "isFeatured": false,
       "author": {
@@ -8803,7 +8803,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install alchemy-pack",
+      "installCommand": "/plugin install alchemy-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/alchemy-pack",
       "isFeatured": false,
       "author": {
@@ -8829,7 +8829,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install algolia-pack",
+      "installCommand": "/plugin install algolia-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/algolia-pack",
       "isFeatured": false,
       "author": {
@@ -8855,7 +8855,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install anima-pack",
+      "installCommand": "/plugin install anima-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/anima-pack",
       "isFeatured": false,
       "author": {
@@ -8881,7 +8881,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install apify-pack",
+      "installCommand": "/plugin install apify-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/apify-pack",
       "isFeatured": false,
       "author": {
@@ -8907,7 +8907,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install assemblyai-pack",
+      "installCommand": "/plugin install assemblyai-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/assemblyai-pack",
       "isFeatured": false,
       "author": {
@@ -8933,7 +8933,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install attio-pack",
+      "installCommand": "/plugin install attio-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/attio-pack",
       "isFeatured": false,
       "author": {
@@ -8961,7 +8961,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install bamboohr-pack",
+      "installCommand": "/plugin install bamboohr-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/bamboohr-pack",
       "isFeatured": false,
       "author": {
@@ -8990,7 +8990,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install brightdata-pack",
+      "installCommand": "/plugin install brightdata-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/brightdata-pack",
       "isFeatured": false,
       "author": {
@@ -9016,7 +9016,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install canva-pack",
+      "installCommand": "/plugin install canva-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/canva-pack",
       "isFeatured": false,
       "author": {
@@ -9043,7 +9043,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install castai-pack",
+      "installCommand": "/plugin install castai-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/castai-pack",
       "isFeatured": false,
       "author": {
@@ -9070,7 +9070,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install clari-pack",
+      "installCommand": "/plugin install clari-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/clari-pack",
       "isFeatured": false,
       "author": {
@@ -9096,7 +9096,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install clickhouse-pack",
+      "installCommand": "/plugin install clickhouse-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/clickhouse-pack",
       "isFeatured": false,
       "author": {
@@ -9123,7 +9123,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install clickup-pack",
+      "installCommand": "/plugin install clickup-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/clickup-pack",
       "isFeatured": false,
       "author": {
@@ -9150,7 +9150,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install cohere-pack",
+      "installCommand": "/plugin install cohere-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/cohere-pack",
       "isFeatured": false,
       "author": {
@@ -9176,7 +9176,7 @@
       "hasSkills": true,
       "skillCount": 26,
       "commandCount": 0,
-      "installCommand": "/plugin install coreweave-pack",
+      "installCommand": "/plugin install coreweave-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/coreweave-pack",
       "isFeatured": false,
       "author": {
@@ -9202,7 +9202,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install elevenlabs-pack",
+      "installCommand": "/plugin install elevenlabs-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/elevenlabs-pack",
       "isFeatured": false,
       "author": {
@@ -9228,7 +9228,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install fathom-pack",
+      "installCommand": "/plugin install fathom-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/fathom-pack",
       "isFeatured": false,
       "author": {
@@ -9254,7 +9254,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install figma-pack",
+      "installCommand": "/plugin install figma-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/figma-pack",
       "isFeatured": false,
       "author": {
@@ -9280,7 +9280,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install finta-pack",
+      "installCommand": "/plugin install finta-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/finta-pack",
       "isFeatured": false,
       "author": {
@@ -9307,7 +9307,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install flexport-pack",
+      "installCommand": "/plugin install flexport-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/flexport-pack",
       "isFeatured": false,
       "author": {
@@ -9335,7 +9335,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install flyio-pack",
+      "installCommand": "/plugin install flyio-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/flyio-pack",
       "isFeatured": false,
       "author": {
@@ -9361,7 +9361,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install fondo-pack",
+      "installCommand": "/plugin install fondo-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/fondo-pack",
       "isFeatured": false,
       "author": {
@@ -9388,7 +9388,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install grammarly-pack",
+      "installCommand": "/plugin install grammarly-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/grammarly-pack",
       "isFeatured": false,
       "author": {
@@ -9414,7 +9414,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install hex-pack",
+      "installCommand": "/plugin install hex-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/hex-pack",
       "isFeatured": false,
       "author": {
@@ -9440,7 +9440,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install hootsuite-pack",
+      "installCommand": "/plugin install hootsuite-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/hootsuite-pack",
       "isFeatured": false,
       "author": {
@@ -9466,7 +9466,7 @@
       "hasSkills": true,
       "skillCount": 10,
       "commandCount": 0,
-      "installCommand": "/plugin install hubspot-pack",
+      "installCommand": "/plugin install hubspot-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/hubspot-pack",
       "isFeatured": false,
       "author": {
@@ -9492,7 +9492,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install intercom-pack",
+      "installCommand": "/plugin install intercom-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/intercom-pack",
       "isFeatured": false,
       "author": {
@@ -9518,7 +9518,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install klaviyo-pack",
+      "installCommand": "/plugin install klaviyo-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/klaviyo-pack",
       "isFeatured": false,
       "author": {
@@ -9544,7 +9544,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install linktree-pack",
+      "installCommand": "/plugin install linktree-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/linktree-pack",
       "isFeatured": false,
       "author": {
@@ -9571,7 +9571,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install lucidchart-pack",
+      "installCommand": "/plugin install lucidchart-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/lucidchart-pack",
       "isFeatured": false,
       "author": {
@@ -9598,7 +9598,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install mindtickle-pack",
+      "installCommand": "/plugin install mindtickle-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/mindtickle-pack",
       "isFeatured": false,
       "author": {
@@ -9624,7 +9624,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install miro-pack",
+      "installCommand": "/plugin install miro-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/miro-pack",
       "isFeatured": false,
       "author": {
@@ -9653,7 +9653,7 @@
       "hasSkills": true,
       "skillCount": 26,
       "commandCount": 0,
-      "installCommand": "/plugin install navan-pack",
+      "installCommand": "/plugin install navan-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/navan-pack",
       "isFeatured": false,
       "author": {
@@ -9683,7 +9683,7 @@
       "hasSkills": true,
       "skillCount": 32,
       "commandCount": 0,
-      "installCommand": "/plugin install notion-pack",
+      "installCommand": "/plugin install notion-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/notion-pack",
       "isFeatured": false,
       "author": {
@@ -9713,7 +9713,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install onenote-pack",
+      "installCommand": "/plugin install onenote-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/onenote-pack",
       "isFeatured": false,
       "author": {
@@ -9740,7 +9740,7 @@
       "hasSkills": true,
       "skillCount": 26,
       "commandCount": 0,
-      "installCommand": "/plugin install oraclecloud-pack",
+      "installCommand": "/plugin install oraclecloud-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/oraclecloud-pack",
       "isFeatured": false,
       "author": {
@@ -9768,7 +9768,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install palantir-pack",
+      "installCommand": "/plugin install palantir-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/palantir-pack",
       "isFeatured": false,
       "author": {
@@ -9794,7 +9794,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install persona-pack",
+      "installCommand": "/plugin install persona-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/persona-pack",
       "isFeatured": false,
       "author": {
@@ -9825,7 +9825,7 @@
       "hasSkills": true,
       "skillCount": 10,
       "commandCount": 0,
-      "installCommand": "/plugin install podium-pack",
+      "installCommand": "/plugin install podium-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/podium-pack",
       "isFeatured": false,
       "author": {
@@ -9852,7 +9852,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install procore-pack",
+      "installCommand": "/plugin install procore-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/procore-pack",
       "isFeatured": false,
       "author": {
@@ -9879,7 +9879,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install quicknode-pack",
+      "installCommand": "/plugin install quicknode-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/quicknode-pack",
       "isFeatured": false,
       "author": {
@@ -9907,7 +9907,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install ramp-pack",
+      "installCommand": "/plugin install ramp-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/ramp-pack",
       "isFeatured": false,
       "author": {
@@ -9935,7 +9935,7 @@
       "hasSkills": true,
       "skillCount": 12,
       "commandCount": 0,
-      "installCommand": "/plugin install remofirst-pack",
+      "installCommand": "/plugin install remofirst-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/remofirst-pack",
       "isFeatured": false,
       "author": {
@@ -9964,7 +9964,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install runway-pack",
+      "installCommand": "/plugin install runway-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/runway-pack",
       "isFeatured": false,
       "author": {
@@ -9991,7 +9991,7 @@
       "hasSkills": true,
       "skillCount": 30,
       "commandCount": 0,
-      "installCommand": "/plugin install salesforce-pack",
+      "installCommand": "/plugin install salesforce-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/salesforce-pack",
       "isFeatured": false,
       "author": {
@@ -10017,7 +10017,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install salesloft-pack",
+      "installCommand": "/plugin install salesloft-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/salesloft-pack",
       "isFeatured": false,
       "author": {
@@ -10044,7 +10044,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install serpapi-pack",
+      "installCommand": "/plugin install serpapi-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/serpapi-pack",
       "isFeatured": false,
       "author": {
@@ -10072,7 +10072,7 @@
       "hasSkills": true,
       "skillCount": 38,
       "commandCount": 0,
-      "installCommand": "/plugin install shopify-pack",
+      "installCommand": "/plugin install shopify-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/shopify-pack",
       "isFeatured": false,
       "author": {
@@ -10098,7 +10098,7 @@
       "hasSkills": true,
       "skillCount": 10,
       "commandCount": 0,
-      "installCommand": "/plugin install snowflake-pack",
+      "installCommand": "/plugin install snowflake-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/snowflake-pack",
       "isFeatured": false,
       "author": {
@@ -10124,7 +10124,7 @@
       "hasSkills": true,
       "skillCount": 10,
       "commandCount": 0,
-      "installCommand": "/plugin install stackblitz-pack",
+      "installCommand": "/plugin install stackblitz-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/stackblitz-pack",
       "isFeatured": false,
       "author": {
@@ -10150,7 +10150,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install techsmith-pack",
+      "installCommand": "/plugin install techsmith-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/techsmith-pack",
       "isFeatured": false,
       "author": {
@@ -10177,7 +10177,7 @@
       "hasSkills": true,
       "skillCount": 16,
       "commandCount": 0,
-      "installCommand": "/plugin install together-pack",
+      "installCommand": "/plugin install together-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/together-pack",
       "isFeatured": false,
       "author": {
@@ -10203,7 +10203,7 @@
       "hasSkills": true,
       "skillCount": 24,
       "commandCount": 0,
-      "installCommand": "/plugin install webflow-pack",
+      "installCommand": "/plugin install webflow-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/webflow-pack",
       "isFeatured": false,
       "author": {
@@ -10229,7 +10229,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install workhuman-pack",
+      "installCommand": "/plugin install workhuman-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/workhuman-pack",
       "isFeatured": false,
       "author": {
@@ -10257,7 +10257,7 @@
       "hasSkills": true,
       "skillCount": 12,
       "commandCount": 6,
-      "installCommand": "/plugin install pm-ai-partner",
+      "installCommand": "/plugin install pm-ai-partner@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/pm-ai-partner",
       "isFeatured": false,
       "author": {
@@ -10282,7 +10282,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install validate-plugin",
+      "installCommand": "/plugin install validate-plugin@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/validate-plugin",
       "isFeatured": false,
       "author": {
@@ -10309,7 +10309,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install zero-tech-debt",
+      "installCommand": "/plugin install zero-tech-debt@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/zero-tech-debt",
       "isFeatured": false,
       "author": {
@@ -10340,7 +10340,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install box-cloud-filesystem",
+      "installCommand": "/plugin install box-cloud-filesystem@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/box-cloud-filesystem",
       "isFeatured": true,
       "author": {
@@ -10366,7 +10366,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install a2a-client",
+      "installCommand": "/plugin install a2a-client@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/a2a-client",
       "isFeatured": false,
       "author": {
@@ -10392,7 +10392,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install pr-to-spec",
+      "installCommand": "/plugin install pr-to-spec@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/pr-to-spec",
       "isFeatured": true,
       "author": {
@@ -10419,7 +10419,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 0,
-      "installCommand": "/plugin install slack-channel",
+      "installCommand": "/plugin install slack-channel@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/slack-channel",
       "isFeatured": true,
       "author": {
@@ -10445,7 +10445,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install x-bug-triage-plugin",
+      "installCommand": "/plugin install x-bug-triage-plugin@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/x-bug-triage",
       "isFeatured": false,
       "author": {
@@ -10472,7 +10472,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install framecraft",
+      "installCommand": "/plugin install framecraft@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/framecraft",
       "isFeatured": false,
       "author": {
@@ -10501,7 +10501,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 2,
-      "installCommand": "/plugin install tweetclaw",
+      "installCommand": "/plugin install tweetclaw@claude-code-plugins-plus",
       "sourcePath": "./plugins/devops/tweetclaw",
       "isFeatured": false,
       "author": {
@@ -10532,7 +10532,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 4,
-      "installCommand": "/plugin install shipwright",
+      "installCommand": "/plugin install shipwright@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/shipwright",
       "isFeatured": false,
       "author": {
@@ -10560,7 +10560,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install plane",
+      "installCommand": "/plugin install plane@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/plane",
       "isFeatured": false,
       "author": {
@@ -10589,7 +10589,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install web-analytics",
+      "installCommand": "/plugin install web-analytics@claude-code-plugins-plus",
       "sourcePath": "./plugins/analytics/web-analytics",
       "isFeatured": false,
       "author": {
@@ -10621,7 +10621,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install aomi",
+      "installCommand": "/plugin install aomi@claude-code-plugins-plus",
       "sourcePath": "./plugins/crypto/aomi",
       "isFeatured": false,
       "author": {
@@ -10650,7 +10650,7 @@
       "hasSkills": true,
       "skillCount": 7,
       "commandCount": 0,
-      "installCommand": "/plugin install cli-power-skills",
+      "installCommand": "/plugin install cli-power-skills@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/cli-power-skills",
       "isFeatured": false,
       "author": {
@@ -10681,7 +10681,7 @@
       "hasSkills": true,
       "skillCount": 6,
       "commandCount": 0,
-      "installCommand": "/plugin install claude-workflow-skills",
+      "installCommand": "/plugin install claude-workflow-skills@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/claude-workflow-skills",
       "isFeatured": false,
       "author": {
@@ -10708,7 +10708,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install cli-ux-tester",
+      "installCommand": "/plugin install cli-ux-tester@claude-code-plugins-plus",
       "sourcePath": "./plugins/testing/cli-ux-tester",
       "isFeatured": false,
       "author": {
@@ -10753,7 +10753,7 @@
       "hasSkills": true,
       "skillCount": 189,
       "commandCount": 0,
-      "installCommand": "/plugin install tonone",
+      "installCommand": "/plugin install tonone@claude-code-plugins-plus",
       "sourcePath": "./plugins/ai-agency/tonone",
       "isFeatured": false,
       "author": {
@@ -10779,7 +10779,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install x-bug-triage",
+      "installCommand": "/plugin install x-bug-triage@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/x-bug-triage",
       "isFeatured": false,
       "author": {
@@ -10806,7 +10806,7 @@
       "hasSkills": true,
       "skillCount": 6,
       "commandCount": 0,
-      "installCommand": "/plugin install claudebase",
+      "installCommand": "/plugin install claudebase@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/claudebase",
       "isFeatured": false,
       "author": {
@@ -10826,7 +10826,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ejentum-anti-deception",
+      "installCommand": "/plugin install ejentum-anti-deception@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/ejentum-anti-deception",
       "isFeatured": false,
       "author": {
@@ -10847,7 +10847,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ejentum-code",
+      "installCommand": "/plugin install ejentum-code@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/ejentum-code",
       "isFeatured": false,
       "author": {
@@ -10868,7 +10868,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ejentum-memory",
+      "installCommand": "/plugin install ejentum-memory@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/ejentum-memory",
       "isFeatured": false,
       "author": {
@@ -10889,7 +10889,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install ejentum-reasoning",
+      "installCommand": "/plugin install ejentum-reasoning@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/ejentum-reasoning",
       "isFeatured": false,
       "author": {
@@ -10916,7 +10916,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install over-50s-health",
+      "installCommand": "/plugin install over-50s-health@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/over-50s-health",
       "isFeatured": false,
       "author": {
@@ -10941,7 +10941,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install obsidian-project-documentation",
+      "installCommand": "/plugin install obsidian-project-documentation@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/obsidian-project-documentation",
       "isFeatured": false,
       "author": {
@@ -10966,7 +10966,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install pair-programmer",
+      "installCommand": "/plugin install pair-programmer@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/pair-programmer",
       "isFeatured": false,
       "author": {
@@ -10995,7 +10995,7 @@
       "hasSkills": true,
       "skillCount": 2,
       "commandCount": 0,
-      "installCommand": "/plugin install governed-second-brain",
+      "installCommand": "/plugin install governed-second-brain@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/governed-second-brain",
       "isFeatured": false,
       "author": {
@@ -11024,7 +11024,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install databricks-workspace-mcp",
+      "installCommand": "/plugin install databricks-workspace-mcp@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/databricks-workspace-mcp",
       "isFeatured": false,
       "author": {
@@ -11053,7 +11053,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install beads-dolt",
+      "installCommand": "/plugin install beads-dolt@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/dolt-mcp-vcs",
       "isFeatured": false,
       "author": {
@@ -11080,7 +11080,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 0,
-      "installCommand": "/plugin install publishing-skills",
+      "installCommand": "/plugin install publishing-skills@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/publishing-skills",
       "isFeatured": false,
       "author": {
@@ -11112,7 +11112,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install dolt-mcp-vcs",
+      "installCommand": "/plugin install dolt-mcp-vcs@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/dolt-mcp-vcs",
       "isFeatured": false,
       "author": {
@@ -11141,7 +11141,7 @@
       "hasSkills": true,
       "skillCount": 2,
       "commandCount": 0,
-      "installCommand": "/plugin install hermes-tweet",
+      "installCommand": "/plugin install hermes-tweet@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/hermes-tweet",
       "isFeatured": false,
       "author": {
@@ -11161,7 +11161,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install x-twitter-scraper",
+      "installCommand": "/plugin install x-twitter-scraper@claude-code-plugins-plus",
       "sourcePath": "./plugins/api-development/x-twitter-scraper",
       "isFeatured": false,
       "author": {
@@ -11198,7 +11198,7 @@
       "hasSkills": true,
       "skillCount": 18,
       "commandCount": 0,
-      "installCommand": "/plugin install servicegraph",
+      "installCommand": "/plugin install servicegraph@claude-code-plugins-plus",
       "sourcePath": "./plugins/mcp/servicegraph",
       "isFeatured": false,
       "author": {
@@ -11225,7 +11225,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install schedule-after-usage-reset",
+      "installCommand": "/plugin install schedule-after-usage-reset@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/schedule-after-usage-reset",
       "isFeatured": false,
       "author": {
@@ -11258,7 +11258,7 @@
       "hasSkills": false,
       "skillCount": 0,
       "commandCount": 0,
-      "installCommand": "/plugin install mnemos",
+      "installCommand": "/plugin install mnemos@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/mnemos",
       "isFeatured": false,
       "author": {
@@ -11285,7 +11285,7 @@
       "hasSkills": true,
       "skillCount": 14,
       "commandCount": 0,
-      "installCommand": "/plugin install portaljs",
+      "installCommand": "/plugin install portaljs@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/portaljs",
       "isFeatured": false,
       "author": {
@@ -11311,7 +11311,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install j-rig",
+      "installCommand": "/plugin install j-rig@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/j-rig",
       "isFeatured": false,
       "author": {
@@ -11338,7 +11338,7 @@
       "hasSkills": true,
       "skillCount": 2,
       "commandCount": 0,
-      "installCommand": "/plugin install intent-labs-pack",
+      "installCommand": "/plugin install intent-labs-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/intent-labs-pack",
       "isFeatured": false,
       "author": {
@@ -11367,7 +11367,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install agent-safety-preflight",
+      "installCommand": "/plugin install agent-safety-preflight@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/agent-safety-preflight",
       "isFeatured": false,
       "author": {
@@ -11394,7 +11394,7 @@
       "hasSkills": true,
       "skillCount": 6,
       "commandCount": 0,
-      "installCommand": "/plugin install skills-janitor",
+      "installCommand": "/plugin install skills-janitor@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/skills-janitor",
       "isFeatured": false,
       "author": {
@@ -11423,7 +11423,7 @@
       "hasSkills": true,
       "skillCount": 4,
       "commandCount": 0,
-      "installCommand": "/plugin install brand-forge",
+      "installCommand": "/plugin install brand-forge@claude-code-plugins-plus",
       "sourcePath": "./plugins/design/brand-forge",
       "isFeatured": false,
       "author": {
@@ -11450,7 +11450,7 @@
       "hasSkills": true,
       "skillCount": 3,
       "commandCount": 0,
-      "installCommand": "/plugin install content-multiplier",
+      "installCommand": "/plugin install content-multiplier@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/content-multiplier",
       "isFeatured": false,
       "author": {
@@ -11470,7 +11470,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install quit-sponsor",
+      "installCommand": "/plugin install quit-sponsor@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/quit-sponsor",
       "isFeatured": false,
       "author": {
@@ -11496,7 +11496,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 0,
-      "installCommand": "/plugin install uizze",
+      "installCommand": "/plugin install uizze@claude-code-plugins-plus",
       "sourcePath": "./plugins/design/uizze",
       "isFeatured": false,
       "author": {
@@ -11527,7 +11527,7 @@
       "hasSkills": true,
       "skillCount": 12,
       "commandCount": 0,
-      "installCommand": "/plugin install general-legal-assistant",
+      "installCommand": "/plugin install general-legal-assistant@claude-code-plugins-plus",
       "sourcePath": "./plugins/business-tools/general-legal-assistant",
       "isFeatured": false,
       "author": {
@@ -11553,7 +11553,7 @@
       "hasSkills": true,
       "skillCount": 1,
       "commandCount": 5,
-      "installCommand": "/plugin install claude-memory-kit",
+      "installCommand": "/plugin install claude-memory-kit@claude-code-plugins-plus",
       "sourcePath": "./plugins/productivity/claude-memory-kit",
       "isFeatured": false,
       "author": {
@@ -11578,7 +11578,7 @@
       "hasSkills": true,
       "skillCount": 32,
       "commandCount": 0,
-      "installCommand": "/plugin install claude-pack",
+      "installCommand": "/plugin install claude-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/claude-pack",
       "isFeatured": false,
       "author": {
@@ -11605,7 +11605,7 @@
       "hasSkills": true,
       "skillCount": 2,
       "commandCount": 0,
-      "installCommand": "/plugin install hol-guard",
+      "installCommand": "/plugin install hol-guard@claude-code-plugins-plus",
       "sourcePath": "./plugins/security/hol-guard",
       "isFeatured": false,
       "author": {
@@ -11625,7 +11625,7 @@
       "hasSkills": true,
       "skillCount": 5,
       "commandCount": 0,
-      "installCommand": "/plugin install swift-ship",
+      "installCommand": "/plugin install swift-ship@claude-code-plugins-plus",
       "sourcePath": "./plugins/community/swift-ship",
       "isFeatured": false,
       "author": {

@@ -64,13 +64,13 @@ Do not use `sudo` to work around npm permission problems; follow the setup guide
 Run this in a terminal:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 The equivalent interactive command, inside Claude Code, is:
 
 ```text
-/plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+/plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 Use the [native plugin manager](https://code.claude.com/docs/en/discover-plugins) to inspect configured marketplaces and installed plugins. Do not treat a printed setup command as evidence it ran.

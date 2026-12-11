@@ -39,7 +39,7 @@ The canonical repository is [jeremylongshore/tons-of-skills-marketplace](https:/
 After adding the marketplace, native installation uses an explicit scope:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install api-test-automation@claude-code-plugins-plus --scope project
 ```
 

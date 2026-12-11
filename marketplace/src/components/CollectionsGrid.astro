@@ -138,10 +138,12 @@ if (limit) {
 </div>
 
 <script>
+  import { installCommand } from '../lib/install.js';
+
   function copyInstallCommand(plugins) {
     const pluginList = plugins.split(',');
     const command = pluginList.map(p =>
-      `/plugin install ${p}@claude-code-plugins-plus`
+      installCommand(p)
     ).join('\n');
 
     navigator.clipboard.writeText(command).then(() => {

@@ -7,6 +7,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import TeamsFit from '../../components/TeamsFit.astro';
 import PluginCard from '../../components/PluginCard.astro';
+import InstallSteps from '../../components/InstallSteps.astro';
+import PluginFacts from '../../components/PluginFacts.astro';
+import { installCommand as installCommandFor } from '../../lib/install.js';
+import { pluginFacts } from '../../lib/plugin-facts';
 import skillsCatalog from '../../data/skills-catalog.json';
 import readmeSections from '../../data/readme-sections.json';
 import { truncateHtml } from '../../../scripts/truncate-html.mjs';
@@ -26,8 +30,6 @@ export async function getStaticPaths() {
 
 const { plugin } = Astro.props;
 
-const MARKETPLACE_SLUG = 'claude-code-plugins-plus';
-const installCommand = `/plugin install ${plugin.name}@${MARKETPLACE_SLUG}`;
 
 const readme = (readmeSections as any)[plugin.name] || null;
 
@@ -64,6 +66,7 @@ const cleanTools = (tools: string[]) =>
 
 const isSaasPack = plugin.category === 'saas-packs';
 const pluginSkillCount = pluginSkills.length;
+const facts = pluginFacts(plugin, pluginSkills);
 const hasSkills = pluginSkillCount > 0;
 const hasMultipleSkills = pluginSkillCount > 1;
 const componentSkillCount = plugin.components?.skills;
@@ -74,7 +77,6 @@ const statsItems: Array<{ label: string; value: string }> = [];
 if (plugin.components?.commands) statsItems.push({ label: 'Commands', value: String(plugin.components.commands) });
 if (plugin.components?.agents) statsItems.push({ label: 'Agents', value: String(plugin.components.agents) });
 if (plugin.mcpTools) statsItems.push({ label: 'MCP Tools', value: String(plugin.mcpTools) });
-statsItems.push({ label: 'License', value: plugin.license || 'MIT' });
 
 // Declared adapters (blueprint 727 E3.12). The registered adapter set is the
 // canonical contract's enum (schemas/canonical/v0) — a harness appears here
@@ -147,21 +149,14 @@ statsItems.push({
       )}
       <CountProvenance classification="plugin-local" class="count-provenance--start" />
 
-      <!-- 5. Installation -->
-      <div class="section">
-        <h2>Installation</h2>
-        <p class="section-hint">Open Claude Code and run this command:</p>
-        <div class="install-box">
-          <code class="install-command">{installCommand}</code>
-          <button class="copy-btn" id="copy-btn">Copy</button>
-        </div>
-        <p class="tip">
-          Use <code>--global</code> to install for all projects, or <code>--project</code> for current project only.
-        </p>
-        {plugin.repository && (
-          <p class="tip"><a class="source-link" href={plugin.repository} target="_blank" rel="noopener noreferrer">View the source on GitHub</a></p>
-        )}
-      </div>
+      <!-- 5. Facts, then installation -->
+      <PluginFacts facts={facts} />
+      <InstallSteps
+        plugin={plugin.name}
+        source="plugin_detail"
+        skill={pluginSkills[0] ? cleanName(pluginSkills[0].name) : undefined}
+        sourceUrl={facts.sourceUrl ?? undefined}
+      />
 
       <!-- 6. Overview / What It Does (from README) -->
       {readme?.overview && (
@@ -267,7 +262,7 @@ statsItems.push({
               <PluginCard
                 name={related.name}
                 description={related.description}
-                installCommand={`/plugin install ${related.name}@claude-code-plugins-plus`}
+                installCommand={installCommandFor(related.name)}
                 href={`/plugins/${related.name}`}
               />
             ))}
@@ -290,31 +285,6 @@ statsItems.push({
   </div>
 
   <script>
-    const copyBtn = document.getElementById('copy-btn');
-    const installCommand = document.querySelector('.install-command');
-
-    if (copyBtn && installCommand) {
-      copyBtn.addEventListener('click', async () => {
-        const text = installCommand.textContent || '';
-        await navigator.clipboard.writeText(text);
-
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copied');
-
-        if (window.trackEvent) {
-          window.trackEvent('install_copied', {
-            plugin_name: text.split(' ').pop() || '',
-            source: 'plugin_detail'
-          });
-        }
-
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy';
-          copyBtn.classList.remove('copied');
-        }, 2000);
-      });
-    }
-
     // Gist expand/collapse
     document.querySelectorAll('.gist-toggle').forEach(btn => {
       btn.addEventListener('click', () => {

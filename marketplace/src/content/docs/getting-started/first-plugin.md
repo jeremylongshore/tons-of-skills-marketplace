@@ -44,7 +44,7 @@ This currently displays guidance rather than performing a complete native instal
 Run this in a terminal with the intended Claude Code installation:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 The canonical repository is `jeremylongshore/tons-of-skills-marketplace`; the marketplace slug used by plugin installation is `claude-code-plugins-plus`. The native `/plugin` interface also provides marketplace management.

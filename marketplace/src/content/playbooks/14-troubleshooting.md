@@ -50,11 +50,12 @@ user-invocable: true</code></pre>
 
 <h3>3. Plugin not installed or loaded</h3>
 
-<pre><code class="language-bash"># Check if the plugin is installed
-/plugins
+<pre><code class="language-bash"># Check if the plugin is installed: open the panel, look under Installed
+/plugin
 
-# Reinstall if missing
-/plugin marketplace add jeremylongshore/claude-code-plugins</code></pre>
+# Add the marketplace if it is missing, then install the plugin
+/plugin marketplace add jeremylongshore/claude-code-plugins
+/plugin install plugin-name@claude-code-plugins-plus</code></pre>
 
 <h3>4. Frontmatter parsing error</h3>
 

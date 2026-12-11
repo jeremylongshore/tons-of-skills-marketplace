@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountProvenance from '../components/CountProvenance.astro';
+import { MARKETPLACE_ID } from '../lib/install.js';
 import searchIndex from '../data/unified-search-index.json';
 
 const stats = searchIndex.stats;
@@ -174,7 +175,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
         </div>
         <div class="diff-card">
           <h3>CLI-First Install</h3>
-          <p>Install any plugin with <code>/plugin install name@claude-code-plugins-plus</code> or use the <code>ccpi</code> CLI. Copy the command right from the explore page.</p>
+          <p>Install any plugin with <code>/plugin install name@{MARKETPLACE_ID}</code> or use the <code>ccpi</code> CLI. Copy the command right from the explore page.</p>
         </div>
         <div class="diff-card">
           <h3>Quality Validated</h3>
@@ -218,7 +219,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
         </div>
         <div class="faq-item">
           <h3>How do I install plugins from Tons of Skills?</h3>
-          <p>Use the CLI command <code>/plugin install pluginname@claude-code-plugins-plus</code> directly in Claude Code, or use the <code>ccpi</code> npm package for batch installs and management.</p>
+          <p>Use the CLI command <code>/plugin install name@{MARKETPLACE_ID}</code> directly in Claude Code, or use the <code>ccpi</code> npm package for batch installs and management.</p>
         </div>
         <div class="faq-item">
           <h3>Is Tons of Skills free?</h3>
