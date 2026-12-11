@@ -14,7 +14,9 @@ const fontsDir = join(root, 'public', 'fonts');
 const tokens = readFileSync(join(root, 'src', 'styles', 'tokens.css'), 'utf8');
 const readme = readFileSync(join(fontsDir, 'README.md'), 'utf8');
 
-const FONT_HOST = /fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net|fonts\.bunny\.net/;
+// Plain substrings: any mention of a font host in page code is a failure, wherever it appears.
+const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'use.typekit.net', 'fonts.bunny.net'];
+const namesFontHost = (text) => FONT_HOSTS.some((host) => text.includes(host));
 
 function* sourceFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -65,7 +67,7 @@ test('the type tokens resolve to the two families and nothing else', () => {
 });
 
 test('no page code asks another host for a font, and the policy allows none', () => {
-  const offenders = [...sourceFiles(join(root, 'src'))].filter((path) => FONT_HOST.test(readFileSync(path, 'utf8')));
+  const offenders = [...sourceFiles(join(root, 'src'))].filter((path) => namesFontHost(readFileSync(path, 'utf8')));
   assert.deepEqual(offenders, []);
   assert.deepEqual(CSP_DIRECTIVES['font-src'], ["'self'", 'data:']);
   assert.deepEqual(CSP_DIRECTIVES['style-src'], ["'self'", "'unsafe-inline'"]);
