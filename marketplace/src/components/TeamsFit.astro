@@ -35,6 +35,7 @@ const headingId = `teams-fit-${placement}`;
 ---
 
 <aside class="teams-fit" aria-labelledby={headingId}>
+  <div class="teams-fit__inner">
   <h2 class="teams-fit__title" id={headingId}>Rolling this out across a team?</h2>
   <p class="teams-fit__body">
     Intent Solutions
@@ -49,10 +50,16 @@ const headingId = `teams-fit-${placement}`;
     <a class="teams-fit__request" href={servicesUrl(REQUEST_PATH, placement, 'request')} data-services-cta={placement}>Request an outcome</a>
     <a class="teams-fit__assess" href={servicesUrl(ASSESSMENT_PATH, placement, 'assessment')} data-services-cta={`${placement}_assessment`}>Take the 5-minute readiness assessment</a>
   </div>
+  </div>
 </aside>
 
 <style>
+  /* A size container. Capped at 48rem by default (content pages); a page
+     that lets it span a wider column (the homepage) gets the wide layout:
+     the copy keeps its 62ch measure on the left and the two actions stack in
+     a right-hand column, instead of hugging the left beside empty space. */
   .teams-fit {
+    container-type: inline-size;
     max-width: 48rem;
     margin: var(--space-10, 2.5rem) 0 0;
     padding: var(--space-6, 1.5rem);
@@ -100,6 +107,39 @@ const headingId = `teams-fit-${placement}`;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3, 0.75rem) var(--space-5, 1.25rem);
+  }
+
+  @container (min-width: 50rem) {
+    .teams-fit__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 62ch) auto;
+      justify-content: space-between;
+      column-gap: var(--space-8, 3rem);
+      align-items: center;
+    }
+
+    .teams-fit__title,
+    .teams-fit__body,
+    .teams-fit__not {
+      grid-column: 1;
+    }
+
+    .teams-fit__not {
+      margin-bottom: 0;
+    }
+
+    .teams-fit__actions {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+
+    .teams-fit a.teams-fit__request,
+    .teams-fit a.teams-fit__assess {
+      justify-content: center;
+    }
   }
 
   .teams-fit a.teams-fit__request {

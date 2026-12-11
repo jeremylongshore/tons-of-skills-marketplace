@@ -265,7 +265,13 @@ const pageDescription = `${fmt(totalSkills)} marketplace-visible agent skills ac
         .home {
             max-width: 64rem;
             margin: 0 auto;
-            padding: var(--space-10) var(--space-5) var(--space-12);
+            padding: var(--space-10) var(--space-5) var(--space-8);
+        }
+
+        /* The company band spans the content column so its edges line up
+           with the picks grid above (TeamsFit switches to its wide layout). */
+        .home > :global(.teams-fit) {
+            max-width: none;
         }
 
         .visually-hidden {
@@ -588,7 +594,7 @@ const pageDescription = `${fmt(totalSkills)} marketplace-visible agent skills ac
             .home {
                 display: flex;
                 flex-direction: column;
-                padding: var(--space-6) var(--space-4) var(--space-10);
+                padding: var(--space-6) var(--space-4) var(--space-8);
             }
 
             .home-picks { order: 1; }

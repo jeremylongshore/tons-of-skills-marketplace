@@ -419,7 +419,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         footer {
             background: var(--surface);
             color: var(--text-2);
-            margin-top: var(--space-10);
+            margin-top: var(--space-8);
             padding: var(--space-8) var(--space-6) var(--space-5);
             border-top: 1px solid var(--border);
         }
@@ -528,10 +528,13 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             font-family: var(--font-mono);
         }
 
+        /* Three equal link columns, then the Intent Solutions column sized to
+           its longest link so "AI coding agents for teams" never wraps. The old
+           `repeat(4, auto)` + space-between spaced the columns by their text
+           width, so the gaps came out uneven (155/186/194px at 1440). */
         .footer-columns {
             display: grid;
-            grid-template-columns: repeat(4, auto);
-            justify-content: space-between;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
             gap: var(--space-5) var(--space-6);
         }
 
@@ -635,14 +638,17 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         }
 
         @media (max-width: 1023px) {
+            footer {
+                padding-inline: var(--space-5);
+            }
+
             .footer-top {
                 grid-template-columns: 1fr;
                 gap: var(--space-6);
             }
 
             .footer-columns {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                justify-content: stretch;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
                 gap: var(--space-5) var(--space-4);
             }
         }
@@ -711,33 +717,49 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                 padding-top: 64px;
             }
 
-            /* Phones: each group takes the full width and its links flow side
-               by side, wrapping. Every link keeps a 44px tap height (DESIGN.md
-               § 9), but a group is two or three rows instead of one row per
-               link. The 2-up grid of vertical lists this replaces still put
-               every link on its own 44px row (owner screenshot, 2026-12-11). */
+            /* Phones: the footer shares the page's 16px gutter, so the brand,
+               the groups and the page content above all start on one edge.
+               Each group is a heading over two aligned columns of links, every
+               link a 44px row (DESIGN.md § 9). This replaced links that flowed
+               side by side and wrapped into ragged rows with single links left
+               on their own line (owner screenshot, 2026-12-11). */
+            footer {
+                padding-inline: var(--space-4);
+            }
+
             .footer-columns {
                 grid-template-columns: 1fr;
-                gap: var(--space-4);
+                gap: var(--space-5);
             }
 
             .footer-col h5 {
-                margin-bottom: 0;
+                margin-bottom: var(--space-1);
             }
 
             .footer-col ul {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0 var(--space-5);
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: var(--space-4);
             }
 
             .footer-col a {
-                display: inline-flex;
+                display: flex;
                 min-height: 44px;
             }
 
             .footer-col li {
                 margin-bottom: 0;
+            }
+
+            /* The Intent Solutions links are long ("AI coding agents for
+               teams"); in half a phone width they wrap, so they take one
+               column. */
+            .footer-col:last-child ul {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                margin-top: var(--space-6);
             }
         }
 
@@ -745,7 +767,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
            A `@media (max-width: 480px) { .footer-columns { grid-template-columns: 1fr } }`
            rule used to live here, and it turned the phone footer into a single
            ~18-row list (reported 2026-08-03). The phone footer is one column
-           again since 2026-12-11, but each group's links flow side by side, so
+           again since 2026-12-11, but each group's links sit in two columns, so
            it is not a one-link-per-row list. Do not stack the links vertically. */
 
         /* Prevent body scroll when mobile menu is open */
