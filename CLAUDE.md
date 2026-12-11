@@ -127,13 +127,13 @@ CI fails if any derived file is out of sync. Never hand-edit auto-generated file
 
 `discover-skills.mjs` emits two artifacts (schema 3.4.0+): `skills-index.json` (L0, ~97 KB gzipped, metadata only — for trigger-match / browse) and `skills-catalog.json` (L1, ~5.5 MB gzipped, full body HTML). Both carry top-level `schemaVersion` + `level` fields. CLI flag `--level=metadata|full|file` (default `full`).
 
-`pnpm run validate:generated-content` regenerates the L0 index, L1 full catalog, and plugin catalog
-in memory and byte-compares all three with the Git index. The check is non-mutating and
-network-free. The plugin catalog renderer reads only the canonical extended catalog and L1 skill
-projection; its tracked output is never an input. The unified search projection remains tracked
-but is not yet covered by this command; blueprint E1.8 owns its separately reviewed determinism
-repair and gate expansion. External statistics are E1.10 snapshots, and `spotlights.json` is
-canonical editorial data, not deterministic build output.
+`pnpm run validate:generated-content` regenerates the L0 index, L1 full catalog, plugin catalog
+and unified search index in memory and byte-compares all four with the Git index. The check is
+non-mutating and network-free, and it runs the same projection checks as the
+`generated-content-drift` CI job (a test pins that the two lists are equal). The plugin catalog
+renderer reads only the canonical extended catalog and L1 skill projection; its tracked output is
+never an input. External statistics are E1.10 snapshots, and `spotlights.json` is canonical
+editorial data, not deterministic build output.
 
 **Gotcha:** `compressHTML` is disabled in `astro.config.mjs` — iOS Safari fails on lines > 5000 chars. CI enforces this.
 
@@ -159,13 +159,13 @@ Performance budgets (CI-enforced; authority is `scripts/check-performance.mjs` `
 
 Adopted model: **mirror by default · upstream improvements · never clobber.** Decision record: `000-docs/694-AT-DECR-external-sync-mirror-by-default-model.md`; pipeline audit + hardening: `000-docs/691-AT-AUDT-sync-external-pipeline-audit-and-hardening.md`.
 
-**Scale first — external is a minority augment, not the core.** 437 entries in `marketplace.extended.json` (the `measure:e1` catalog-entry cohort is measured separately — regenerate with `pnpm run measure:e1` rather than quoting a number from here), but only 37 are externally synced (31 third-party sources + 6 of Jeremy's own repos, per `sources.yaml`; the mirror plugins are the 37 dirs carrying a `.source.json`). The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
+**Scale first — external is a minority augment, not the core.** 432 entries in `marketplace.extended.json` (the `measure:e1` catalog-entry cohort is measured separately — regenerate with `pnpm run measure:e1` rather than quoting a number from here), but only 45 sources are registered in `sources.yaml` and 40 plugin directories carry a `.source.json` marker (counted 2026-12-10; recount with `git ls-files '*/.source.json' | wc -l`). The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
 
 **How sync works.** `sources.yaml` registers each external source. `.github/workflows/sync-external.yml` runs weekly (Mondays 06:00 UTC) and on demand (`workflow_dispatch` / `repository_dispatch`), invoking `scripts/sync-external.mjs` to mirror a source's files into `plugins/` and open an automated PR. A human reviews every auto-PR — historically ~1 in 10 sync PRs merges. The contributor's own repo is the source of truth; we do NOT locally edit a pure-mirror plugin.
 
 **Mirror vs curate.** Default is a pure mirror — the upstream repo governs, and improvements flow by upstreaming (see below), so the mirror becomes A-grade naturally with nothing to revert. Only when we deliberately harden a plugin past its upstream do we mark it `curated:` and freeze it.
 
-**Never-clobber guard (`curated:` freeze).** A source with `curated: true` in `sources.yaml` is FROZEN: `sync-external.mjs` logs `Curated — mirror frozen`, writes no files (no clone, no overwrite, no orphan-prune), and only keeps the catalog entry current — so even a `--force` sync can never revert our edits. `tonone`, `servicegraph`, and `schedule-after-usage-reset` carry `curated: true` today; `hyperflow` does NOT — it is the completed off-ramp example (its frontmatter hardening merged upstream, so the flag was dropped in #1008). This guard exists because a prior `--force` run reverted ~100 A-graded agents back to 3-field upstream stubs — the ~18.9k-line deletion that motivated the whole model. Note `curated:` (we hardened it locally) and `verified:` (a maintainer vetted quality/trust) are orthogonal: all three curated sources are `curated: true` but `verified: false`, an honest state and exactly why the two flags are separate.
+**Never-clobber guard (`curated:` freeze).** A source with `curated: true` in `sources.yaml` is FROZEN: `sync-external.mjs` logs `Curated — mirror frozen`, writes no files (no clone, no overwrite, no orphan-prune), and only keeps the catalog entry current — so even a `--force` sync can never revert our edits. `tonone`, `publishing-skills`, `servicegraph`, and `schedule-after-usage-reset` carry `curated: true` today (the data in `sources.yaml` is the authority, not this sentence); `hyperflow` does NOT — it is the completed off-ramp example (its frontmatter hardening merged upstream, so the flag was dropped in #1008). This guard exists because a prior `--force` run reverted ~100 A-graded agents back to 3-field upstream stubs — the ~18.9k-line deletion that motivated the whole model. Note `curated:` (we hardened it locally) and `verified:` (a maintainer vetted quality/trust) are orthogonal: all four curated sources are `curated: true` but `verified: false`, an honest state and exactly why the two flags are separate.
 
 **Pileup auto-close (≤1 open sync PR).** `sync-external.yml` runs a "Close superseded sync PRs" step before Create-PR: it closes older open `automation/sync-external-*` PRs (with `--delete-branch`), keeping at most one open sync PR. The safe unique-per-run-branch model (from the 691 audit, which fixed an earlier shared-branch clobber) is preserved — this only prunes the pileup that model produced.
 
@@ -245,11 +245,11 @@ Beyond the 8 required fields, schema 3.5.0+ adds optional visibility-gating fiel
 
 **Advisory lanes (report, never block — never promote into the required set from a side PR):** the two kernel lanes (next section); the `.mcp.json` kernel-overlay report (`scripts/validate-mcp-config.mjs --gate-unambiguous` blocks the structural classes and prints the overlay findings; never `--strict` — that promotion belongs to the DR-049 soak checklist); CodeQL (advisory by policy: first-party alerts are triaged, alerts inside mirrors are fixed upstream or dismissed as third-party; PR trigger scoped to `packages/**` + `marketplace/src/**` so it adds no fan-out to plugin PRs); and the PR pre-screen (below).
 
-### AI review — Greptile is active and advisory; CI is the only merge gate
+### AI review — no reviewer is posting; CI is the only merge gate
 
-**As of 2026-07-23 Greptile is active through the GitHub App and has reviewed recent CCPI PRs.** Its version-controlled policy lives under `.greptile/`; treat its findings as advisory semantic-review input, not a merge signal. Gemini Code Assist consumer product is **sunset** (bot posts a sunset notice only; `.gemini/config.yaml` has `code_review.disable: true`). Fully removing Apps is a UI/admin action. MiniMax review (`minimax-review.yml`, `MINIMAX_API_KEY` + `ENABLE_MINIMAX_REVIEW`) is wired but off: see the next paragraph.
+**No automated reviewer posts on pull requests here today (checked 2026-12-10).** Greptile's policy is still version-controlled under `.greptile/`, but its last review on this repository was 2026-08-26 (pull request 1322). If a Greptile review does appear, read it before merging and treat it as advisory semantic-review input, not a merge signal. Gemini Code Assist is **sunset** (`.gemini/config.yaml` has `code_review.disable: true`). MiniMax review is retired across the estate: its workflow file was removed from this repository on 2026-12-10 and must not be added back without a new owner decision; the `ENABLE_MINIMAX_REVIEW` variable is still set to `false`. Fully removing Apps is a UI/admin action.
 
-**Three workflows are switched off in repository settings (since 2026-10-27) and stay off:** MiniMax Code Review (`minimax-review.yml`), PR Pre-screen Respond (`pr-prescreen-respond.yml`) and Skill Eval Advisory (`skill-eval-advisory.yml`). Their kill-switch variables agree: `ENABLE_MINIMAX_REVIEW=false`, `ENABLE_SKILL_EVAL=false`. All three are advisory, so nothing that gates a merge changed. Do not describe MiniMax as reviewing pull requests in this repository, and do not re-enable any of the three as a side effect of other work; turning one back on is an owner decision. Check the live state with `gh api repos/jeremylongshore/tons-of-skills-marketplace/actions/workflows --jq '.workflows[]|select(.state!="active")|.name'`.
+**Two workflows are switched off in repository settings (since 2026-10-27) and stay off:** PR Pre-screen Respond (`pr-prescreen-respond.yml`) and Skill Eval Advisory (`skill-eval-advisory.yml`); `ENABLE_SKILL_EVAL=false`. Both are advisory, so nothing that gates a merge changed. Do not re-enable either as a side effect of other work; turning one back on is an owner decision. Check the live state with `gh api repos/jeremylongshore/tons-of-skills-marketplace/actions/workflows --jq '.workflows[]|select(.state!="active")|.name'`.
 
 **Operationally: never block a merge waiting for an AI review.** Required contexts are **`ci-required` + `gitleaks` + `skill-conform`**.
 

@@ -55,6 +55,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The local generated-content check now covers the search index.** CI has checked the unified search
+  projection for drift since 2026-08-17, but `pnpm run validate:generated-content` (which
+  `pnpm run check:changed -- --slow` runs) never did, so a stale search index passed locally and failed in CI.
+  The local command now runs the same projection checks as the `generated-content-drift` job, and a test fails
+  if the two lists ever differ.
+- **Guides corrected where the repository had moved on.** `CLAUDE.md`: no automated reviewer posts here now
+  (Greptile's last review was 2026-08-26; the MiniMax workflow file was removed), four sources are frozen with
+  `curated: true`, 45 sources are registered and 40 directories carry a mirror marker. `CONTRIBUTING.md` no
+  longer promises an AI review or a Slack ping. `GOVERNANCE.md` no longer names a MiniMax coach lane.
+  `RELEASING.md` now shows tag, release, then npm publish, and says `packages/` is not released by this pipeline.
 - **Scheduled jobs name a bad bot token.** The daily stats refresh, the weekly curated-mirror refresh and the
   weekly external sync push a branch and open a pull request with `BOT_PR_TOKEN`. An expired token used to fail
   the stats job at checkout with a generic authentication error, and the other two fell back to the built-in

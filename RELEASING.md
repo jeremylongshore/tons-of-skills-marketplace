@@ -9,11 +9,12 @@ PR with code change           merge to main
         │                           │
         ▼                           ▼
 auto-bump-on-pr.yml          publish-changed-packages.yml
-  · detects which plugins'     · for each changed plugin where local
-    source files changed         version is not yet on npm:
-  · bumps each plugin's          · npm publish --provenance
+  · detects which plugins'     · for each package whose version changed
+    source files changed         since the floor, untagged and not on npm
+  · bumps each plugin's          (after the npm-production approval):
     package.json patch           · git tag @scope/name@version
     version (X.Y.Z → X.Y.Z+1)    · gh release create (auto-generated notes)
+                                 · npm publish --provenance
   · commits the bump back
     to the PR branch
 ```
@@ -22,14 +23,13 @@ End-to-end: a code change reaches `pnpm update` users without any human version-
 
 ## What gets released this way
 
-`@intentsolutionsio/*` scoped packages — currently ~430 of them, covering:
+First-party `@intentsolutionsio/*` scoped packages under `plugins/` — about 380 of them (counted 2026-12-10), covering:
 
 - `plugins/<category>/<plugin>/` — AI-instruction plugins (markdown-only)
 - `plugins/mcp/<plugin>/` — MCP server plugins (TypeScript)
 - `plugins/saas-packs/<pack>/` — SaaS skill packs
-- `packages/<pkg>/` — root packages (CLI, analytics-daemon, etc.)
 
-Anything outside `@intentsolutionsio/*` (legacy-named packages, third-party publishes) is not handled by this pipeline.
+Not handled by this pipeline: anything under `packages/` (the candidate step walks `plugins/` only), mirrored plugins (a directory with a source record is skipped), `private` packages, and anything outside `@intentsolutionsio/*`.
 
 The CLI (`@intentsolutionsio/ccpi` in `packages/cli/`) has a separate tag-driven publish workflow (`cli-publish.yml`) for now and is not auto-bumped.
 
@@ -155,13 +155,13 @@ If the package mix shifts — fewer markdown plugins, more hand-curated APIs —
 
 ## Failure modes + recovery
 
-| Symptom                                            | Cause                                                                                                         | Fix                                                                                                          |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                                                                   | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.         |
-| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision                                         | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry.   |
-| Tag was created but publish failed                 | The run tags and creates the GitHub Release first, then publishes. A failed `npm publish` leaves both behind. | Bump the patch version to retry. The tagged version is not retried automatically.                            |
-| `gh release create` fails                          | Permissions or transient API hiccup                                                                           | The publish + tag still landed; create the release manually with `gh release create <tag> --generate-notes`. |
-| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                                                                    | The workflow sleeps 2s between publishes. If you hit this, split the merge into smaller batches.             |
+| Symptom                                            | Cause                                                                                                         | Fix                                                                                                        |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                                                                   | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.       |
+| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision                                         | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry. |
+| Tag was created but publish failed                 | The run tags and creates the GitHub Release first, then publishes. A failed `npm publish` leaves both behind. | Bump the patch version to retry. The tagged version is not retried automatically.                          |
+| `gh release create` fails                          | Permissions or transient API hiccup                                                                           | The run stops before `npm publish`, with the tag already pushed. Bump the patch version to retry.          |
+| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                                                                    | The workflow sleeps 2s between publishes. If you hit this, split the merge into smaller batches.           |
 
 ## Operational guardrails
 

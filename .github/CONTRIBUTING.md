@@ -230,8 +230,8 @@ unavailable comparison evidence and scheduled scans retain full link coverage.
 ### What happens when you open the PR
 
 1. GitHub runs the CI gate. Three checks are required: **`ci-required`** (aggregates every gate job in `validate-plugins.yml`), **`gitleaks`** (secret scan) and **`skill-conform`** (its own workflow, run over the whole skill corpus). **Those three are the gate**: your PR is mergeable once they're green.
-2. **Greptile** (the repo's AI reviewer) posts inline comments. Treat its findings like any review: address them, or reply if you think it got something wrong and a human will weigh in. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
-3. A maintainer gets a Slack ping and follows up.
+2. No automated reviewer posts on pull requests at the moment, and the pre-screen's status and comment are switched off, so the check results are your feedback: open a failed job to see what it wants. If an AI review does appear, treat it like any review: address it, or reply if you think it got something wrong. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
+3. A maintainer reads the pull request and follows up there.
 4. Push fixes; the required checks re-run on each push.
 5. Once the required checks pass and any review threads are resolved, a maintainer reviews and merges.
 
