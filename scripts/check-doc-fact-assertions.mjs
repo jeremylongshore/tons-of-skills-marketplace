@@ -25,10 +25,24 @@
  *     banner, and SCHEMA_CHANGELOG.md's newest "## [X.Y.Z]" entry must all
  *     equal it.
  *
+ * ASSERTION 3 — workflow files the live guides cite exist:
+ *   - Every workflow file a live guide names in backticks, either as
+ *     `.github/workflows/<name>` or as a bare `<name>.yml`, must be a tracked
+ *     workflow.
+ *   - Why: on 2026-12-10 a workflow file was deleted and CLAUDE.md went on
+ *     citing it, twice, until an independent read found it. To mention a file
+ *     that is gone, name it without backticks.
+ *
+ * ASSERTION 4 — the curated (frozen) source list:
+ *   - The sources CLAUDE.md names as carrying `curated: true` must equal the
+ *     sources.yaml entries with `curated: true`. The data is the authority.
+ *   - Why: the prose named three while the data had four.
+ *
  * Historical version strings inside dated changelog entries or record-class
  * docs are deliberately NOT scanned — only the live claim surfaces above.
  */
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -107,6 +121,100 @@ export function schemaClaims({ claudeText, specText, changelogText }) {
   return claims;
 }
 
+/** Floors for the two citation forms (8 and 19 when written, 2026-12-10). */
+export const MIN_PREFIXED_CITATIONS = 3;
+export const MIN_BARE_CITATIONS = 8;
+
+/** Guides that describe the repository as it is now. Dated records are not scanned. */
+export const LIVE_GUIDES = [
+  'CLAUDE.md',
+  'AGENTS.md',
+  'GOVERNANCE.md',
+  'RELEASING.md',
+  'STANDARDS.md',
+  '.github/CONTRIBUTING.md',
+  '.github/CI_ROUTING.md',
+];
+
+/**
+ * Workflow files a guide cites in backticks: `.github/workflows/<name>` and
+ * bare `<name>.yml`. A bare `.yaml` name is not treated as a workflow (those
+ * are data and config files here).
+ */
+export function citedWorkflowFiles(text) {
+  const prefixed = new Set();
+  const bare = new Set();
+  for (const m of text.matchAll(/`\.github\/workflows\/([\w.-]+\.ya?ml)`/g)) prefixed.add(m[1]);
+  for (const m of text.matchAll(/`([\w-]+\.yml)`/g)) bare.add(m[1]);
+  return { prefixed: [...prefixed].sort(), bare: [...bare].sort() };
+}
+
+/**
+ * Names a guide cites that are not tracked workflows. A bare name is resolved
+ * against .github/workflows/ only: other files called ci.yml or
+ * docker-compose.yml exist under plugins/ and must not vouch for a deleted
+ * workflow. A guide that needs to cite a non-workflow .yml cites it by path.
+ */
+export function unknownWorkflowCitations(cited, trackedFiles) {
+  const workflows = new Set();
+  for (const file of trackedFiles) {
+    if (file.startsWith('.github/workflows/')) workflows.add(file.slice(file.lastIndexOf('/') + 1));
+  }
+  return [...new Set([...cited.prefixed, ...cited.bare])]
+    .filter((name) => !workflows.has(name))
+    .sort();
+}
+
+/** CLAUDE.md's claim: "`a`, `b`, and `c` carry `curated: true` today". */
+export function documentedCuratedSources(claudeText) {
+  const anchor = claudeText.indexOf('carry `curated: true` today');
+  if (anchor === -1) return null;
+  // Only the names directly before the anchor, read from a bounded window.
+  const window = claudeText.slice(Math.max(0, anchor - 600), anchor);
+  const run = window.match(/(?:`[\w.-]+`(?:,\s*(?:and\s+)?|\s+and\s+|\s*))+$/);
+  if (!run) return null;
+  const names = [...run[0].matchAll(/`([\w.-]+)`/g)].map((x) => x[1]).sort();
+  return names.length > 0 ? names : null;
+}
+
+/** The authority: sources.yaml entries with `curated: true`. */
+export function actualCuratedSources(sourcesText) {
+  const parsed = yaml.load(sourcesText);
+  const sources = Array.isArray(parsed) ? parsed : parsed?.sources;
+  if (!Array.isArray(sources) || sources.length === 0) {
+    throw new Error('sources.yaml: no sources array');
+  }
+  return sources
+    .filter((source) => source?.curated === true)
+    .map((source) => String(source.name))
+    .sort();
+}
+
+export function compareCurated(claim, actual) {
+  if (claim === null) {
+    return [
+      'CLAUDE.md: could not find the "… carry `curated: true` today" sentence — the assertion anchor moved',
+    ];
+  }
+  const problems = [];
+  for (const name of actual)
+    if (!claim.includes(name)) problems.push(`curated source missing from CLAUDE.md: ${name}`);
+  for (const name of claim)
+    if (!actual.includes(name))
+      problems.push(`CLAUDE.md names a source that is not curated in sources.yaml: ${name}`);
+  return problems;
+}
+
+function trackedFiles() {
+  return execFileSync('git', ['ls-files', '-z'], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+  })
+    .split('\0')
+    .filter(Boolean);
+}
+
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 if (isMain) {
   const violations = [];
@@ -142,12 +250,51 @@ if (isMain) {
     violations.push(err.message);
   }
 
+  // Workflow files cited by the live guides
+  let workflowCitations = 0;
+  try {
+    const tracked = trackedFiles();
+    let prefixed = 0;
+    let bare = 0;
+    for (const guide of LIVE_GUIDES) {
+      const cited = citedWorkflowFiles(read(guide));
+      prefixed += cited.prefixed.length;
+      bare += cited.bare.length;
+      for (const name of unknownWorkflowCitations(cited, tracked)) {
+        violations.push(
+          `${guide} cites \`${name}\`, which is not a tracked workflow. Correct the name, or if the file was removed on purpose, say so without backticks.`,
+        );
+      }
+    }
+    workflowCitations = prefixed + bare;
+    // A check that finds nothing to check must not pass quietly. Each citation
+    // form has its own floor, so one broken pattern cannot hide behind the other.
+    if (prefixed < MIN_PREFIXED_CITATIONS || bare < MIN_BARE_CITATIONS) {
+      violations.push(
+        `found ${prefixed} path and ${bare} bare workflow citations across the live guides (expected at least ${MIN_PREFIXED_CITATIONS} and ${MIN_BARE_CITATIONS}) — a citation pattern no longer matches`,
+      );
+    }
+  } catch (err) {
+    violations.push(err.message);
+  }
+
+  // Curated (frozen) sources
+  try {
+    const problems = compareCurated(
+      documentedCuratedSources(read('CLAUDE.md')),
+      actualCuratedSources(read('sources.yaml')),
+    );
+    for (const p of problems) violations.push(p);
+  } catch (err) {
+    violations.push(err.message);
+  }
+
   for (const v of violations) console.error(`doc-fact-assertions: VIOLATION — ${v}`);
   if (violations.length > 0) {
     console.error(`doc-fact-assertions: FAIL — ${violations.length} violation(s).`);
     process.exit(1);
   }
   console.log(
-    'doc-fact-assertions: OK (ci-required prose == workflow; schema claims == SCHEMA_VERSION)',
+    `doc-fact-assertions: OK (ci-required prose == workflow; schema claims == SCHEMA_VERSION; ${workflowCitations} cited workflow files exist; curated list == sources.yaml)`,
   );
 }

@@ -159,7 +159,7 @@ Performance budgets (CI-enforced; authority is `scripts/check-performance.mjs` `
 
 Adopted model: **mirror by default · upstream improvements · never clobber.** Decision record: `000-docs/694-AT-DECR-external-sync-mirror-by-default-model.md`; pipeline audit + hardening: `000-docs/691-AT-AUDT-sync-external-pipeline-audit-and-hardening.md`.
 
-**Scale first — external is a minority augment, not the core.** 432 entries in `marketplace.extended.json` (the `measure:e1` catalog-entry cohort is measured separately — regenerate with `pnpm run measure:e1` rather than quoting a number from here), but only 45 sources are registered in `sources.yaml` and 40 plugin directories carry a `.source.json` marker (counted 2026-12-10; recount with `git ls-files '*/.source.json' | wc -l`). The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
+**Scale first — external is a minority augment, not the core.** Of the entries in `marketplace.extended.json`, only about one in ten is externally synced. No count is quoted here because nothing would keep it true: count registered sources in `sources.yaml`, count mirror directories with `git ls-files '*/.source.json' | wc -l`, and regenerate the catalog-entry cohort with `pnpm run measure:e1`. The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
 
 **How sync works.** `sources.yaml` registers each external source. `.github/workflows/sync-external.yml` runs weekly (Mondays 06:00 UTC) and on demand (`workflow_dispatch` / `repository_dispatch`), invoking `scripts/sync-external.mjs` to mirror a source's files into `plugins/` and open an automated PR. A human reviews every auto-PR — historically ~1 in 10 sync PRs merges. The contributor's own repo is the source of truth; we do NOT locally edit a pure-mirror plugin.
 
@@ -266,7 +266,9 @@ Two workflows. `pr-prescreen.yml` (`pull_request`, one job `validate`, no secret
 > `000-docs/727` § 11 (indexed by `STANDARDS.md § Canonical documents`). The sections below are
 > operational guidance that NAMES its authorities — where this file and an owner disagree, the
 > owner wins, and the doc-governance assertions (`validate:doc-fact-assertions`) pin the facts
-> most prone to drift.
+> most prone to drift: the gate-job list, the schema version, every workflow file the live guides
+> cite in backticks (it must exist; name a removed file without backticks), and the curated-source
+> list (it must equal `sources.yaml`).
 
 Two things grade frontmatter in this repo today, and the relationship between them is the load-bearing context to preserve.
 
