@@ -1,4 +1,5 @@
 ---
+import { servicesUrl, SERVICES_PATH } from '../lib/services-links';
 interface Props {
   title: string;
   description?: string;
@@ -294,6 +295,12 @@ const isHome = currentPath === '/';
             list-style: none;
             align-items: center;
             font-family: var(--font-body);
+        }
+
+        /* Tighter gaps on mid widths keep the row on one line after the
+           "Hire us" link was added (it used to wrap from 1199px down). */
+        @media (min-width: 769px) and (max-width: 1199px) {
+            .nav-links { gap: 1.25rem; }
         }
 
         .nav-links a {
@@ -761,6 +768,7 @@ const isHome = currentPath === '/';
             <li><a href="/cowork" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
             <li><a href="/community" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
             <li><a href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Work Diary</a></li>
+            <li><a href={servicesUrl(SERVICES_PATH, 'nav')} data-services-cta="nav">Hire us</a></li>
             <li><a href="/getting-started" class="nav-cta">Get Started</a></li>
         </ul>
         </div>
@@ -770,7 +778,7 @@ const isHome = currentPath === '/';
 <aside class="intent-partner" aria-label="Intent Solutions partner status" data-intent-partner>
   <div class="intent-partner__inner">
     <p class="intent-partner__owner">Built by <strong>Intent Solutions</strong></p>
-    <a class="intent-partner__link" href="https://intentsolutions.io/" aria-label="About Intent Solutions, a Claude Partner Network Select Services Partner">
+    <a class="intent-partner__link" href={servicesUrl(SERVICES_PATH, 'partner_strip')} data-services-cta="partner_strip" aria-label="Intent Solutions services, from a Select Services Partner in the Claude Partner Network">
       <img class="intent-partner__image" src="/assets/claude-select-partner.svg" alt="Claude Partner Network: Select Services Partner" width="600" height="190" decoding="async" />
     </a>
   </div>
@@ -821,6 +829,7 @@ const isHome = currentPath === '/';
                     <h5>Company</h5>
                     <ul>
                         <li><a href="/about">About</a></li>
+                        <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">Services</a></li>
                         <li><a href="https://intentsolutions.io/about/#team">Our team</a></li>
                         <li><a href="/community">Community</a></li>
                         <li><a href="/community#hall-of-fame">Hall of Fame</a></li>
