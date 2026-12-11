@@ -135,6 +135,35 @@ const allTools = _rawCatalog.allowedToolsUsed;
       padding: 3rem 4rem;
     }
 
+    /* "Show more": the grid renders RESULTS_PAGE cards at a time. Rendering the
+       whole catalogue (3,000+ cards, ~24,000 elements, a 275,000px page) made
+       the page slow to settle and a screen-reader live region announce
+       thousands of cards. Search and filters still run over every item. */
+    .results-more {
+      display: flex;
+      justify-content: center;
+      padding-top: 2rem;
+    }
+
+    .results-more[hidden] {
+      display: none;
+    }
+
+    .results-more button {
+      min-height: 44px;
+      padding: 0 1.5rem;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--rule-bright);
+      cursor: pointer;
+    }
+
+    .results-more button:hover {
+      border-color: var(--signal);
+    }
+
     /* Skills grid — layout only; card styling lives in PluginCard. */
     .skills-grid {
       display: grid;
@@ -281,6 +310,9 @@ const allTools = _rawCatalog.allowedToolsUsed;
         Loading remaining skills&hellip;
       </div>
     </div>
+    <div id="skills-more" class="results-more" hidden>
+      <button type="button" id="skills-more-btn">Show more</button>
+    </div>
   </div>
 
   <!-- Client-side search functionality using Fuse.js -->
@@ -295,6 +327,11 @@ const allTools = _rawCatalog.allowedToolsUsed;
 
     const grid = document.getElementById('skills-grid');
     const loadingMoreEl = document.getElementById('skills-loading-more');
+    const moreWrap = document.getElementById('skills-more');
+    const moreBtn = document.getElementById('skills-more-btn');
+    const RESULTS_PAGE = 60;
+    let currentSkills = [];
+    let renderedCount = 0;
 
     // Begin fetch immediately; append remaining cards + enable search when ready
     fetch('/data/skills-catalog.json')
@@ -317,8 +354,10 @@ const allTools = _rawCatalog.allowedToolsUsed;
         dataReady = true;
         // Remove the loading indicator
         if (loadingMoreEl) loadingMoreEl.remove();
-        // Render remaining skills beyond the server-rendered first page
-        appendRemainingSkills(allSkills.slice(24));
+        // The first 24 cards are server-rendered; continue paging from there.
+        currentSkills = allSkills;
+        renderedCount = Math.min(24, allSkills.length);
+        appendNextSkills();
         updateResultsCount(allSkills.length, allSkills.length);
       })
       .catch(err => {
@@ -342,7 +381,10 @@ const allTools = _rawCatalog.allowedToolsUsed;
       </a></div>`;
     }
 
-    function appendRemainingSkills(skills) {
+    function appendNextSkills() {
+      const skills = currentSkills.slice(renderedCount, renderedCount + RESULTS_PAGE);
+      renderedCount += skills.length;
+      moreWrap.hidden = renderedCount >= currentSkills.length;
       const frag = document.createDocumentFragment();
       skills.forEach(skill => {
         const wrapper = document.createElement('div');
@@ -350,7 +392,17 @@ const allTools = _rawCatalog.allowedToolsUsed;
         frag.appendChild(wrapper.firstChild);
       });
       grid.appendChild(frag);
+      return skills.length;
     }
+
+    moreBtn.addEventListener('click', () => {
+      const firstNew = renderedCount;
+      if (appendNextSkills() > 0) {
+        // Keyboard users continue from the first card that was just added.
+        const cards = grid.querySelectorAll('.pcard');
+        if (cards[firstNew]) cards[firstNew].focus();
+      }
+    });
 
     let activeFilters = {
       category: null,
@@ -382,6 +434,9 @@ const allTools = _rawCatalog.allowedToolsUsed;
 
     function renderSkills(skills) {
       if (skills.length === 0) {
+        currentSkills = [];
+        renderedCount = 0;
+        moreWrap.hidden = true;
         grid.innerHTML = `
           <div class="no-results" style="grid-column: 1 / -1;">
             <p>No skills found matching your filters.</p>
@@ -391,7 +446,10 @@ const allTools = _rawCatalog.allowedToolsUsed;
         return;
       }
 
-      grid.innerHTML = skills.map(skill => skillCardHtml(skill)).join('');
+      currentSkills = skills;
+      renderedCount = 0;
+      grid.innerHTML = '';
+      appendNextSkills();
     }
 
     function updateResultsCount(shown, total) {
