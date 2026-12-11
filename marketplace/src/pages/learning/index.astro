@@ -251,6 +251,16 @@ const notebooks = {
     </section>
 
     <!-- Getting Started -->
+    <section class="vendor-guides">
+      <div class="container">
+        <h2 class="section-title">Guides by vendor</h2>
+        <p class="vendor-guides-lead">
+          Working with a specific service? Each SaaS skill pack has its own guide: what the pack covers, the order to learn it in, and the install command.
+        </p>
+        <p><a class="vendor-guides-link" href="/learn/">Browse the SaaS skill pack guides</a></p>
+      </div>
+    </section>
+
     <section class="getting-started">
       <div class="container">
         <h2 class="section-title">Getting Started</h2>
@@ -665,5 +675,29 @@ const notebooks = {
     .checklist-number {
       font-size: 1rem;
     }
+  }
+
+  .vendor-guides {
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .vendor-guides-lead {
+    max-width: 60ch;
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .vendor-guides-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--rule-bright);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .vendor-guides-link:hover,
+  .vendor-guides-link:focus-visible {
+    border-color: var(--signal-edge);
   }
 </style>

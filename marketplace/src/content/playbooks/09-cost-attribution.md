@@ -2,8 +2,6 @@
 title: "Cost Attribution System"
 description: "Multi-dimensional cost tracking (team/project/user/workflow). Automatic tagging, chargeback models, budget enforcement, and usage analytics for AI operations."
 category: "Cost"
-wordCount: 5500
-readTime: 28
 featured: false
 order: 9
 tags: ["cost", "attribution", "chargeback", "budget", "analytics"]

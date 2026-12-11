@@ -44,13 +44,24 @@ try {
   process.exit(1);
 }
 
-// Extract slugs from the playbooks array in index.astro
-// Match: slug: '01-multi-agent-rate-limits',
-const slugMatches = indexContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g);
-const expectedSlugs = [...slugMatches].map(m => m[1]);
+// The index is built from the content collection, so the expected routes are
+// the published playbook files. A hand-written list in the index is refused:
+// that is how three playbooks went missing from it.
+if (!/getCollection\(['"]playbooks['"]\)/.test(indexContent)) {
+  console.error('❌ playbooks/index.astro does not build its list from the playbooks collection');
+  process.exit(1);
+}
+if (/slug:\s*['"]\d\d-/.test(indexContent)) {
+  console.error('❌ playbooks/index.astro hard-codes a playbook slug; list them from the collection');
+  process.exit(1);
+}
+const CONTENT_SOURCE_DIR = join(__dirname, '../src/content/playbooks');
+const expectedSlugs = existsSync(CONTENT_SOURCE_DIR)
+  ? readdirSync(CONTENT_SOURCE_DIR).filter(f => f.endsWith('.md')).map(f => basename(f, '.md')).sort()
+  : [];
 
 if (expectedSlugs.length === 0) {
-  console.error('❌ No playbook slugs found in index.astro');
+  console.error('❌ No playbooks found in src/content/playbooks');
   process.exit(1);
 }
 
@@ -138,6 +149,16 @@ if (checkDist) {
   }
 
   let distErrors = 0;
+
+  // Every published playbook must be linked from the built index.
+  const builtIndex = join(DIST_DIR, 'index.html');
+  const builtIndexHtml = existsSync(builtIndex) ? readFileSync(builtIndex, 'utf-8') : '';
+  for (const slug of expectedSlugs) {
+    if (!builtIndexHtml.includes(`href="/playbooks/${slug}/"`)) {
+      console.error(`   ❌ /playbooks/ does not link to ${slug}`);
+      distErrors++;
+    }
+  }
   const missingDist = [];
 
   for (const slug of expectedSlugs) {

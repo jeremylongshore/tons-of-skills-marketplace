@@ -48,8 +48,6 @@ const playbooksCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     category: z.string(),
-    wordCount: z.number().int().nonnegative().optional(),
-    readTime: z.number().int().nonnegative().optional(),
     featured: z.boolean().optional().default(false),
     order: z.number().int().nonnegative().optional(),
     tags: z.array(z.string()).optional().default([]),

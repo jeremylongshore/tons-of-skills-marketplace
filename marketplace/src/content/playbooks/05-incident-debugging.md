@@ -2,8 +2,6 @@
 title: "Incident Debugging Playbook"
 description: "SEV-1/2/3/4 incident response protocols. Log analysis, root cause investigation (5 Whys, Fishbone), postmortem templates, and on-call procedures."
 category: "Operations"
-wordCount: 5000
-readTime: 25
 featured: false
 order: 5
 tags: ["incident-response", "debugging", "postmortem", "log-analysis", "root-cause"]

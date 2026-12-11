@@ -2,8 +2,6 @@
 title: "Troubleshooting Guide"
 description: "Debug common Claude Code plugin issues. Skill activation failures, validation errors, build problems, and performance issues with step-by-step fixes."
 category: "Operations"
-wordCount: 2000
-readTime: 10
 featured: false
 order: 14
 tags: ["troubleshooting", "debugging", "errors", "fix", "support"]

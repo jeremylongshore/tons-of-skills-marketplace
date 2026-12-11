@@ -2,8 +2,6 @@
 title: "Multi-Agent Rate Limits"
 description: "Prevent API throttling in concurrent multi-agent systems. Token bucket algorithms, sliding windows, priority queues, and backpressure handling for Claude API rate limits."
 category: "Cost"
-wordCount: 2800
-readTime: 14
 featured: false
 order: 1
 tags: ["rate-limits", "multi-agent", "api", "throttling", "token-bucket"]
