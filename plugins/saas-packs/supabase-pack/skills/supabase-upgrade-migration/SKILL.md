@@ -7,7 +7,7 @@ description: "Upgrade Supabase SDK and CLI versions with breaking-change detecti
   , \"migrate supabase v2\", \"update supabase SDK\".\n"
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(npm list:*), Bash(pip show:*),
   Bash(git status:*), Bash(git diff:*)
-version: 1.55.0
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

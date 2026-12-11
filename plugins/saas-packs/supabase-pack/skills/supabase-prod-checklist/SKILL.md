@@ -8,7 +8,7 @@ description: |
   production", "supabase go-live", "supabase launch checklist", "supabase prod
   ready", "deploy supabase", "supabase production readiness".
 allowed-tools: Read, Grep, Glob, Write, Edit
-version: 1.55.0
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
