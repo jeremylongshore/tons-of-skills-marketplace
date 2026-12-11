@@ -814,6 +814,10 @@ statsItems.push({
     background: none;
     border: none;
     padding: 0.15rem;
+    min-width: 24px;
+    min-height: 24px;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
     color: var(--text-3, var(--brand-mid-gray));
     display: flex;
@@ -840,6 +844,9 @@ statsItems.push({
   }
 
   .gist-view-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     margin-left: auto;
     font-size: 0.78rem;
     color: var(--text-3, var(--brand-mid-gray));

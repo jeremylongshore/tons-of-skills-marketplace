@@ -98,6 +98,9 @@ const allCrumbs: Crumb[] = [{ label: 'Home', href: '/' }, ...crumbs];
   }
 
   .breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--text-3);
     text-decoration: none;
     transition: color var(--duration-fast, 200ms) var(--ease-out);

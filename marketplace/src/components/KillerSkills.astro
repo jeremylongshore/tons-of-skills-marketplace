@@ -189,7 +189,7 @@ const hasSkillCount = typeof skillCount === 'number' && skillCount > 0;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--primary);
+    color: var(--ink);
     background: var(--primary-tint);
     padding: 0.2rem 0.5rem;
     border-radius: 0;
@@ -205,8 +205,9 @@ const hasSkillCount = typeof skillCount === 'number' && skillCount > 0;
   .killer-cta-primary {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--primary);
-    text-decoration: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
     transition: letter-spacing var(--duration-fast), opacity var(--duration-fast);
   }
 

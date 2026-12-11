@@ -62,13 +62,16 @@ test.describe('page scripts', () => {
 
   test('community: contributor card expands and collapses', async ({ page }) => {
     await page.goto('/community/');
+    // The disclosure state lives on the card's header button, not the card:
+    // the card holds plugin links, so it must not itself be a control.
     const card = page.locator('.contributor-card').first();
+    const toggle = card.locator('.contributor-toggle');
     await card.scrollIntoViewIfNeeded();
-    const before = await card.getAttribute('aria-expanded');
+    const before = await toggle.getAttribute('aria-expanded');
     await card.locator('.contributor-name').click();
-    await expect(card).toHaveAttribute('aria-expanded', before === 'true' ? 'false' : 'true');
-    await card.press('Enter');
-    await expect(card).toHaveAttribute('aria-expanded', before === 'true' ? 'true' : 'false');
+    await expect(toggle).toHaveAttribute('aria-expanded', before === 'true' ? 'false' : 'true');
+    await toggle.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', before === 'true' ? 'true' : 'false');
   });
 
   test('collections: killer skill card opens its link', async ({ page, context }) => {
