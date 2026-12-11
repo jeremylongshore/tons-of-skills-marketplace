@@ -212,6 +212,35 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       }
     }
 
+    /* "Show more": the grid renders RESULTS_PAGE cards at a time. Rendering the
+       whole catalogue (3,000+ cards, ~24,000 elements, a 275,000px page) made
+       the page slow to settle and a screen-reader live region announce
+       thousands of cards. Search and filters still run over every item. */
+    .results-more {
+      display: flex;
+      justify-content: center;
+      padding-top: 2rem;
+    }
+
+    .results-more[hidden] {
+      display: none;
+    }
+
+    .results-more button {
+      min-height: 44px;
+      padding: 0 1.5rem;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--rule-bright);
+      cursor: pointer;
+    }
+
+    .results-more button:hover {
+      border-color: var(--signal);
+    }
+
     /* Keyboard navigation focus state */
     .pcard.keyboard-focused {
       outline: 2px solid var(--signal);
@@ -446,6 +475,9 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         <div style="font-size: 0.85rem; color: var(--text-3);">Fetching search index</div>
       </div>
     </div>
+    <div id="results-more" class="results-more" hidden>
+      <button type="button" id="results-more-btn">Show more</button>
+    </div>
   </div>
 
   <!-- Search & Filter Logic -->
@@ -455,6 +487,11 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
     const grid = document.getElementById('results-grid');
     const resultsInfo = document.getElementById('results-info');
     const loadingEl = document.getElementById('explore-loading');
+    const moreWrap = document.getElementById('results-more');
+    const moreBtn = document.getElementById('results-more-btn');
+    const RESULTS_PAGE = 60;
+    let currentItems = [];
+    let renderedCount = 0;
 
     // Search index is fetched lazily — not inlined into HTML.
     // Fetch begins immediately on page load but cards render once data arrives.
@@ -480,6 +517,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       })
       .catch(err => {
         console.error('Failed to load search index:', err);
+        moreWrap.hidden = true;
         if (loadingEl) loadingEl.innerHTML = '<div style="color: var(--brand-mid-gray)">Failed to load catalog. Please refresh.</div>';
       });
 
@@ -631,6 +669,9 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
 
     function renderResults(items) {
       if (items.length === 0) {
+        currentItems = [];
+        renderedCount = 0;
+        moreWrap.hidden = true;
         grid.innerHTML = `
           <div class="no-results">
             <h3>No results found</h3>
@@ -641,11 +682,32 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         return;
       }
 
-      // Render cards client-side (data not server-rendered to avoid 25 MB HTML payload)
-      grid.innerHTML = items.map(item => renderCard(item)).join('');
+      // Render cards client-side (data not server-rendered to avoid 25 MB HTML payload),
+      // one page at a time; "Show more" appends the next page.
+      currentItems = items;
+      renderedCount = 0;
+      grid.innerHTML = '';
+      renderMoreResults();
+    }
+
+    function renderMoreResults() {
+      const next = currentItems.slice(renderedCount, renderedCount + RESULTS_PAGE);
+      grid.insertAdjacentHTML('beforeend', next.map(item => renderCard(item)).join(''));
+      renderedCount += next.length;
+      moreWrap.hidden = renderedCount >= currentItems.length;
       attachCardListeners(grid);
       if (window.CompareManager) window.CompareManager.updateCardStates();
+      return next.length;
     }
+
+    moreBtn.addEventListener('click', () => {
+      const firstNew = renderedCount;
+      if (renderMoreResults() > 0) {
+        // Keyboard users continue from the first card that was just added.
+        const cards = grid.querySelectorAll('.pcard');
+        if (cards[firstNew]) cards[firstNew].focus();
+      }
+    });
 
     function updateResultsInfo(count) {
       resultsInfo.textContent = `Showing ${count} of ${allItems.length} items`;
