@@ -34,7 +34,7 @@ const allPlugins = manifest.plugins;
   <style>
     .cowork-hero {
       background: var(--panel);
-      color: white;
+      color: var(--ink);
       padding: 4rem 2rem 3rem;
       text-align: center;
     }
@@ -82,7 +82,7 @@ const allPlugins = manifest.plugins;
     /* Mega download banner */
     .mega-banner {
       background: var(--card);
-      border: 3px solid var(--brand-blue, #6a9bcc);
+      border: 3px solid var(--primary);
       border-radius: 0;
       padding: 2rem;
       max-width: 800px;
@@ -104,7 +104,7 @@ const allPlugins = manifest.plugins;
     }
 
     .mega-info p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0;
       font-size: 0.95rem;
     }
@@ -122,7 +122,7 @@ const allPlugins = manifest.plugins;
       font-size: 11px;
       font-weight: 500;
       font-family: var(--font-mono);
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
     }
 
     .mega-download-btn {
@@ -130,9 +130,9 @@ const allPlugins = manifest.plugins;
       align-items: center;
       gap: 0.5rem;
       padding: 1rem 2rem;
-      background: var(--brand-blue, #6a9bcc);
-      color: white;
-      border: none;
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--primary);
       border-radius: 0;
       font-size: 1rem;
       font-weight: 700;
@@ -145,7 +145,7 @@ const allPlugins = manifest.plugins;
     }
 
     .mega-download-btn:hover {
-      background: #4a7db0;
+      background: var(--signal-tint);
       transform: scale(1.03);
     }
 
@@ -164,7 +164,7 @@ const allPlugins = manifest.plugins;
     }
 
     .cowork-section-subtitle {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 2rem;
       font-size: 1rem;
     }
@@ -196,13 +196,13 @@ const allPlugins = manifest.plugins;
     }
 
     .security-list li {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-size: 0.9rem;
     }
 
     /* Setup guide */
     .setup-guide {
-      background: var(--brand-light, #f8f9fa);
+      background: var(--panel-2);
       border-radius: 0;
       padding: 2.5rem;
       margin-top: 2rem;
@@ -220,11 +220,11 @@ const allPlugins = manifest.plugins;
       padding: 1.5rem;
       background: var(--card);
       border-radius: 0;
-      border: 1px solid var(--brand-light-gray, #e5e7eb);
+      border: 1px solid var(--rule);
     }
 
     .step-number {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-weight: 500;
       font-size: 1.1rem;
       margin-bottom: 0.75rem;
@@ -239,10 +239,15 @@ const allPlugins = manifest.plugins;
     }
 
     .setup-step p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       font-size: 0.85rem;
       margin: 0;
       line-height: 1.5;
+    }
+
+    .setup-step p a {
+      color: var(--ink);
+      text-decoration-color: var(--primary);
     }
 
     /* Learning path */
@@ -261,7 +266,7 @@ const allPlugins = manifest.plugins;
     }
 
     .learning-path p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 1.5rem;
     }
 
@@ -277,8 +282,8 @@ const allPlugins = manifest.plugins;
       gap: 0.5rem;
       padding: 0.6rem 1.2rem;
       background: var(--card);
-      color: #92400e;
-      border: 2px solid #f59e0b;
+      color: var(--ink);
+      border: 2px solid var(--primary);
       border-radius: 0;
       text-decoration: none;
       font-weight: 600;
@@ -288,8 +293,8 @@ const allPlugins = manifest.plugins;
     }
 
     .learning-link:hover {
-      background: #f59e0b;
-      color: white;
+      background: var(--signal-tint);
+      color: var(--ink);
     }
 
     /* Individual plugin search */
@@ -301,7 +306,7 @@ const allPlugins = manifest.plugins;
       width: 100%;
       max-width: 500px;
       padding: 0.75rem 1rem 0.75rem 2.5rem;
-      border: 2px solid var(--brand-light-gray, #e5e7eb);
+      border: 2px solid var(--rule);
       border-radius: 0;
       font-size: 1rem;
       outline: none;
@@ -310,7 +315,7 @@ const allPlugins = manifest.plugins;
     }
 
     .plugin-search-input:focus {
-      border-color: #3b82f6;
+      border-color: var(--primary);
     }
 
     .plugin-list {
@@ -328,7 +333,7 @@ const allPlugins = manifest.plugins;
       justify-content: space-between;
       padding: 0.75rem 1rem;
       background: var(--card);
-      border: 1px solid var(--brand-light-gray, #e5e7eb);
+      border: 1px solid var(--rule);
       border-radius: 0;
       gap: 0.5rem;
     }
@@ -344,7 +349,7 @@ const allPlugins = manifest.plugins;
 
     .plugin-item-meta {
       font-size: 0.75rem;
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       white-space: nowrap;
     }
 
@@ -353,9 +358,9 @@ const allPlugins = manifest.plugins;
       align-items: center;
       gap: 0.25rem;
       padding: 0.3rem 0.6rem;
-      background: var(--brand-blue, #6a9bcc);
-      color: white;
-      border: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--primary);
       border-radius: 0;
       font-size: 0.75rem;
       font-weight: 600;
@@ -366,11 +371,11 @@ const allPlugins = manifest.plugins;
     }
 
     .plugin-dl-btn:hover {
-      background: #4a7db0;
+      background: var(--signal-tint);
     }
 
     .plugin-count-label {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       font-size: 0.85rem;
       margin-top: 0.5rem;
     }
@@ -423,7 +428,7 @@ const allPlugins = manifest.plugins;
       border-top: 1px solid var(--rule, var(--brand-light-gray));
       border-bottom: 1px solid var(--rule, var(--brand-light-gray));
       padding: 0.9rem 1.5rem;
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-size: 0.95rem;
       line-height: 1.5;
     }
@@ -445,13 +450,13 @@ const allPlugins = manifest.plugins;
     }
 
     .cowork-prereq a:hover {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
     }
 
     /* Official Cowork resources block */
     .official-resources {
       background: var(--surface-2);
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--rule-bright);
       border-radius: 0;
       padding: 1.75rem 2rem;
       max-width: 1200px;
@@ -466,7 +471,7 @@ const allPlugins = manifest.plugins;
     }
 
     .official-resources > p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 1rem;
       font-size: 0.95rem;
     }
@@ -485,13 +490,14 @@ const allPlugins = manifest.plugins;
     }
 
     .official-resources a {
-      color: #1e40af;
+      color: var(--ink);
       font-weight: 600;
       text-decoration: underline;
+      text-decoration-color: var(--primary);
     }
 
     .official-resources a:hover {
-      color: #1e3a8a;
+      color: var(--ink-2);
     }
   </style>
 

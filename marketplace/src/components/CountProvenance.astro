@@ -30,6 +30,9 @@ const definition = registry.cohorts[cohort];
 
   summary {
     cursor: pointer;
+    /* 24px target (WCAG 2.5.8) without leaving display: list-item, which
+       draws the disclosure marker. */
+    padding-block: 4px;
   }
 
   p {
