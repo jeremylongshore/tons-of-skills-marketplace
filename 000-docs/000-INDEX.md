@@ -5,7 +5,7 @@
 > **Generated — do not edit.** Stage newly filed documents, then run
 > `node scripts/generate-docs-index.mjs`.
 
-Covers the **tracked** documentation estate (280 files). Local-only working
+Covers the **tracked** documentation estate (282 files). Local-only working
 documents are counted in doc 720 but deliberately not listed here. The inventory excludes only this
 index and `000-docs/.gitignore`.
 
@@ -258,7 +258,9 @@ index and `000-docs/.gitignore`.
 - [832a-RA-DATA-discovery-baseline.json](832a-RA-DATA-discovery-baseline.json)
 - [833-RA-REPT-tonone-bundle-disposition.md](833-RA-REPT-tonone-bundle-disposition.md)
 - [833a-RA-DATA-tonone-bundle-evidence.json](833a-RA-DATA-tonone-bundle-evidence.json)
+- [834-RA-AUDT-supabase-warning-review.md](834-RA-AUDT-supabase-warning-review.md)
 - [834-RL-REPT-claude-code-plugins-release-v4.34.0.md](834-RL-REPT-claude-code-plugins-release-v4.34.0.md)
+- [834a-RA-DATA-supabase-warning-review.json](834a-RA-DATA-supabase-warning-review.json)
 - [835-RA-DATA-ci-baseline-2026-12-10.json](835-RA-DATA-ci-baseline-2026-12-10.json)
 - [837-DR-REFF-hook-and-memory-responsibility-register.md](837-DR-REFF-hook-and-memory-responsibility-register.md)
 - [839-RA-DATA-ci-metrics-2026-12-11.json](839-RA-DATA-ci-metrics-2026-12-11.json)

@@ -3273,11 +3273,8 @@
       ],
       "status": "measured",
       "values": {
-        "index_entries": 280,
-        "missing_from_index": [
-          "000-docs/834-RA-AUDT-supabase-warning-review.md",
-          "000-docs/834a-RA-DATA-supabase-warning-review.json"
-        ],
+        "index_entries": 282,
+        "missing_from_index": [],
         "target_equal": true,
         "tracked_documents": 282,
         "untracked_index_entries": []
