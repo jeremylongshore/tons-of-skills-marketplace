@@ -183,6 +183,18 @@
         "skills/cli-ux-tester/testing-checklist.md": "sha256:b6e1bde5dc0031e474f1a9da6de60afbca755ac32885be33ab8e2efe6a0eca4e"
       }
     },
+    "cocoindex-code": {
+      "repo": "cocoindex-io/cocoindex-code",
+      "resolved_ref": "a552c3975b6fe611b96f275959cf255320980f99",
+      "locked_at": "2026-12-11T01:11:45.419Z",
+      "files": {
+        "LICENSE": "sha256:5e8c0ba20456f84943cba547175e212962117b43ad1b20c877aa983429eb256c",
+        "README.md": "sha256:7be478b198b0a4b7b27b2ae8dd691214ec285568d97c90499533257299910258",
+        "skills/ccc/SKILL.md": "sha256:481b615dcb1d4c1f9309448c61f55ec076fdb940559f1ec6a6e75dfad8fe2958",
+        "skills/ccc/references/management.md": "sha256:0e7c6ee275181c36126d71243934c10c4dfd383501003dc24ada57713e2efa21",
+        "skills/ccc/references/settings.md": "sha256:2c0af1a098a3c15bb68196b6f938dd7e448e8c83adb89e3c569affb5c69714a7"
+      }
+    },
     "content-multiplier": {
       "repo": "localplugins/plugins",
       "resolved_ref": "b19c5e3225e49f95546d18afd0513e7facd5edfe",
