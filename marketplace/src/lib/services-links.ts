@@ -20,15 +20,20 @@ export type ServicesPlacement =
   | 'docs_end'
   | 'sponsor';
 
-/** Build an intentsolutions.io URL tagged as coming from this site. */
-export function servicesUrl(path: string, placement: ServicesPlacement): string {
+/**
+ * Build an intentsolutions.io URL tagged as coming from this site. `content`
+ * (utm_content) tells two links in the same placement apart.
+ */
+export function servicesUrl(path: string, placement: ServicesPlacement, content?: string): string {
   const url = new URL(path, SITE);
   url.searchParams.set('utm_source', 'tonsofskills');
   url.searchParams.set('utm_medium', placement);
   url.searchParams.set('utm_campaign', 'services');
+  if (content) url.searchParams.set('utm_content', content);
   return url.toString();
 }
 
 export const SERVICES_PATH = '/services/';
 export const CODING_AGENTS_PATH = '/services/ai-coding-agent-enablement/';
 export const REQUEST_PATH = '/contact/?door=outcome';
+export const ASSESSMENT_PATH = '/assessment/';
