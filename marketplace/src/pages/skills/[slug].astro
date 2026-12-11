@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import TeamsFit from '../../components/TeamsFit.astro';
+import InstallSteps from '../../components/InstallSteps.astro';
 import skillsCatalog from '../../data/skills-catalog.json';
 
 export async function getStaticPaths() {
@@ -23,7 +24,6 @@ const authorName = skill.author && typeof skill.author === 'string'
   ? skill.author.split('<')[0].trim()
   : 'Unknown';
 
-const installCommand = `/plugin install ${skill.parentPlugin.name}@claude-code-plugins-plus`;
 
 // Compatible platforms
 const compatibleWith: string[] = (skill as any).compatibleWith || [];
@@ -571,12 +571,12 @@ const cleanTools = (tools: string[]) =>
 
     <!-- 6. Installation -->
     <section class="section-box dark">
-      <h2 class="section-title">Installation</h2>
-      <p class="install-lead">This skill is included in the {skill.parentPlugin.name} plugin. Open Claude Code and run:</p>
-      <div class="install-box">
-        <code class="install-command">{installCommand}</code>
-        <button type="button" class="copy-btn" data-copy={installCommand}>Copy</button>
-      </div>
+      <InstallSteps
+        plugin={skill.parentPlugin.name}
+        source="skill_detail"
+        skill={skill.name}
+        heading={`Install (comes with the ${skill.parentPlugin.name} plugin)`}
+      />
     </section>
 
     <!-- 7. Skill Content (Markdown) -->
@@ -614,26 +614,4 @@ const cleanTools = (tools: string[]) =>
 
   </div>
 
-  <!-- Copy functionality -->
-  <script>
-    document.querySelectorAll<HTMLButtonElement>('.install-box .copy-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const text = btn.dataset.copy || '';
-        navigator.clipboard.writeText(text).then(() => {
-          btn.textContent = 'Copied';
-          btn.classList.add('copied');
-          if ((window as any).trackEvent) {
-            (window as any).trackEvent('install_copied', {
-              plugin_name: text.split(' ').pop() || '',
-              source: 'skill_detail'
-            });
-          }
-          setTimeout(() => {
-            btn.textContent = 'Copy';
-            btn.classList.remove('copied');
-          }, 2000);
-        });
-      });
-    });
-  </script>
 </BaseLayout>

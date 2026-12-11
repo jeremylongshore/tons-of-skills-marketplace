@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "8684b66bf80ffaec9649db2a432b1970de9fee1914967c2d4e6462f2a6b5e2cf"
+      "sha256": "76899805032148aa601735dd84e7a7b071a287087e8fd525f639ef834fccf278"
     },
     {
       "path": ".github/workflows/secret-scan.yml",

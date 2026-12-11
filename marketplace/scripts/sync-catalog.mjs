@@ -14,6 +14,7 @@ import {
   assertGeneratedContentCurrent,
 } from '../../scripts/check-generated-artifacts.mjs';
 import { normalizeDeadDomainValue } from '../../scripts/dead-domain-policy.mjs';
+import { installCommand } from '../src/lib/install.js';
 
 const require = createRequire(import.meta.url);
 const { publishedPlugins } = require('../../scripts/publication-policy.cjs');
@@ -208,7 +209,7 @@ export function renderCatalog(extendedCatalog, skillsCatalog) {
       hasSkills: skillCount > 0,
       skillCount,
       commandCount: plugin.commandCount,
-      installCommand: `/plugin install ${plugin.name}`,
+      installCommand: installCommand(plugin.name),
       sourcePath: plugin.sourcePath,
       isFeatured: plugin.isFeatured,
       author: plugin.author,

@@ -184,7 +184,7 @@ relatedPlaybooks: ["02-cost-caps", "07-compliance-audit"]
 <p># Install each plugin</p>
 <p>for plugin in $PLUGINS; do</p>
 <p>echo "Installing: $plugin"</p>
-<p>/plugin install $plugin</p>
+<p>claude plugin install "$plugin@claude-code-plugins-plus" --scope project</p>
 <p>done</p>
 
 <p># Verify installation</p>

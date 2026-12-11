@@ -2,6 +2,7 @@
 import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CollectionsGrid from '../components/CollectionsGrid.astro';
+import { installCommand } from '../lib/install.js';
 import KillerSkills from '../components/KillerSkills.astro';
 import JeremysStash from '../components/JeremysStash.astro';
 import StackBuilder from '../components/StackBuilder.astro';
@@ -266,7 +267,7 @@ const totalPluginsInCollections = collections.collections.reduce(
           <div class="step-content">
             <strong>Paste and run the commands</strong>
             Each plugin will be installed from the marketplace.
-            <code>/plugin install devops-automation-pack@claude-code-plugins-plus</code>
+            <code>{installCommand('devops-automation-pack')}</code>
           </div>
         </div>
       </div>

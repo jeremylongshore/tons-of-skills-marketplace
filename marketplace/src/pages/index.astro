@@ -23,6 +23,7 @@ import { dirname, join, parse } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountProvenance from '../components/CountProvenance.astro';
 import TeamsFit from '../components/TeamsFit.astro';
+import { addMarketplaceCommand } from '../lib/install.js';
 import heatCheck from '../data/heat-check.json';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -119,7 +120,7 @@ try {
 // NOT "corrected" to the canonical repo name — per CLAUDE.md it is hardcoded in
 // the CLI and hundreds of READMEs, GitHub 301s it, and renaming it is a breaking
 // API change.
-const INSTALL_CMD = '/plugin marketplace add jeremylongshore/claude-code-plugins';
+const INSTALL_CMD = addMarketplaceCommand();
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 

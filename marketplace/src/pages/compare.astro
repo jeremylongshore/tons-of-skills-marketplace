@@ -472,6 +472,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
   <script type="application/json" id="compare-ambiguous-data" set:html={JSON.stringify(comparisonLookup.ambiguous).replace(/</g, '\\u003c')} />
   <script>
   import { comparisonKey, resolveComparison, savedComparisonReferences } from '../lib/comparison.mjs';
+  import { MARKETPLACE_ID } from '../lib/install.js';
   (function () {
     const itemsMap = JSON.parse(document.getElementById('compare-items-data').textContent);
 
@@ -620,7 +621,9 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       }
 
       // Install command
-      const installCmd = `/plugin install ${item.name}@claude-code-plugins-plus`;
+      // A skill is installed by installing the plugin that carries it.
+      const installTarget = item.type === 'skill' && item.parentPlugin ? item.parentPlugin.name : item.name;
+      const installCmd = `/plugin install ${installTarget}@${MARKETPLACE_ID}`;
       installEl.innerHTML = `
         <div class="cell-install">
           <code class="install-code">${esc(installCmd)}</code>

@@ -1,5 +1,6 @@
 ---
-const MARKETPLACE_INSTALL = '/plugin marketplace add jeremylongshore/claude-code-plugins';
+import { addMarketplaceCommand } from '../lib/install.js';
+const MARKETPLACE_INSTALL = addMarketplaceCommand();
 const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
 ---
 

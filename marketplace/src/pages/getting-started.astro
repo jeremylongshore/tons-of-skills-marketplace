@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { addMarketplaceCommand, MARKETPLACE_ID } from '../lib/install.js';
 
 const title = 'Getting Started | Claude Code Plugins';
 const description = 'New to Claude Code plugins? Learn what plugins and skills are, install in 60 seconds, and start using AI-powered developer tools.';
@@ -43,14 +44,14 @@ const description = 'New to Claude Code plugins? Learn what plugins and skills a
             <div class="gs-code-block">
               <code>pnpm add -g @intentsolutionsio/ccpi</code>
             </div>
-            <p class="gs-note">Also works with npm, yarn, or bun. Then run <code>ccpi install &lt;plugin-name&gt;</code> to add plugins.</p>
+            <p class="gs-note">Also works with npm, yarn, or bun. Then run <code>ccpi install &lt;plugin-name&gt;</code>. It does not install anything itself: it prints the command to paste into Claude Code.</p>
           </div>
           <div class="gs-install-path">
             <div class="gs-path-label">Option B: Inside Claude Code</div>
             <div class="gs-code-block">
-              <code>/plugin marketplace add jeremylongshore/claude-code-plugins</code>
+              <code>{addMarketplaceCommand()}</code>
             </div>
-            <p class="gs-note">Adds the full marketplace. Then use <code>/plugin install &lt;name&gt;</code> to add individual plugins.</p>
+            <p class="gs-note">Adds this marketplace once. Then install any plugin with <code>/plugin install &lt;name&gt;@{MARKETPLACE_ID}</code>.</p>
           </div>
         </div>
       </section>

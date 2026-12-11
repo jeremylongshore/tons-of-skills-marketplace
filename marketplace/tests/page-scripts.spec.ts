@@ -26,10 +26,10 @@ test.describe('page scripts', () => {
     await page.goto('/skills/');
     const href = await page.locator('.skills-grid a[href^="/skills/"]').first().getAttribute('href');
     await page.goto(href!);
-    const btn = page.locator('.install-box .copy-btn[data-copy]').first();
+    const btn = page.locator('.install-steps .copy-btn[data-step="install"]');
     const text = await btn.getAttribute('data-copy');
-    expect(text).toMatch(/^\/plugin install \S+@\S+$/);
-    await expect(page.locator('.install-box .install-command').first()).toHaveText(text!);
+    expect(text).toMatch(/^\/plugin install \S+@claude-code-plugins-plus$/);
+    await expect(page.locator('.install-steps [data-install-primary]')).toHaveText(text!);
     await btn.click();
     await expect(btn).toHaveText('Copied');
     expect(await page.evaluate(() => (window as unknown as { __copied: string[] }).__copied)).toEqual([text]);
