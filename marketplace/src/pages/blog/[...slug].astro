@@ -177,7 +177,19 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
     background: var(--surface-3);
     padding: 0.15em 0.35em;
     border-radius: 0;
-    color: var(--primary);
+    /* --ink, not --primary: the light-theme accent (#be5300) is 4.34:1 on this
+       ground, under the 4.5:1 floor for text this size. */
+    color: var(--ink);
+  }
+  /* Code inside a highlighted block keeps the block's own (Shiki, dark)
+     background and colours. Without this, the inline-code rule above painted a
+     light --surface-3 bar behind every line in the light theme, leaving the
+     light token colours at 1.2-2.4:1. */
+  .prose :global(pre code) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
   }
   .prose :global(a) {
     color: var(--primary);
