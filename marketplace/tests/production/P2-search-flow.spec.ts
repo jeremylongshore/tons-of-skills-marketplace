@@ -18,17 +18,18 @@ async function waitForSearchIndex(page: Page): Promise<void> {
 const RESULTS_INFO_PATTERN = /Showing [\d,]+ of [\d,]+ items/;
 
 test.describe('P2: Search Flow', () => {
-  // Search is reached from the homepage through Browse since the #1152
-  // redesign removed the homepage search box.
-  test('Homepage Browse reaches a working explore search', async ({ page }) => {
+  // The homepage has led with a search box since 2026-12-11. Submitting it lands on Explore
+  // with the query applied.
+  test('Homepage search reaches explore with the query applied', async ({ page }) => {
     await page.goto('/');
 
+    await page.locator('#home-search-input').fill('security');
     await Promise.all([
-      page.waitForURL(/\/explore\/?$/),
-      page.locator('a.btn-browse').first().click(),
+      page.waitForURL(/\/explore\/\?q=security$/),
+      page.locator('button.home-search-submit').click(),
     ]);
 
-    await expect(page.locator('.hero-search-input').first()).toBeVisible();
+    await expect(page.locator('.hero-search-input').first()).toHaveValue('security');
   });
 
   test('Explore page search input is functional', async ({ page }) => {

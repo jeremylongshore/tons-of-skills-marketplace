@@ -15,7 +15,7 @@ test.describe('P6: Mobile Responsive', () => {
 
     // The homepage's one action and its path to search both fit on mobile
     await expect(page.locator('button.install-copy').first()).toBeVisible();
-    await expect(page.locator('a.btn-browse').first()).toBeVisible();
+    await expect(page.locator('#home-search-input')).toBeVisible();
 
     // No horizontal overflow
     const body = page.locator('body');
