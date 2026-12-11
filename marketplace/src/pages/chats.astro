@@ -62,7 +62,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         }
 
         .header-subtitle {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.875rem;
             color: var(--ink-2);
         }
@@ -118,7 +118,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             border: 1px solid var(--rule);
             background: var(--panel);
             color: var(--ink);
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.875rem;
         }
 
@@ -217,14 +217,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .event-icon :global(svg) { width: 18px; height: 18px; }
 
         .event-time {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.75rem;
             color: var(--ink-2);
             white-space: nowrap;
         }
 
         .event-details {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.875rem;
             color: var(--ink);
         }
@@ -247,7 +247,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         }
 
         .conversation-id {
-            font-family: 'Courier New', monospace;
+            font-family: var(--font-mono);
             font-size: 0.75rem;
             color: var(--ink-2);
             margin-top: 0.5rem;

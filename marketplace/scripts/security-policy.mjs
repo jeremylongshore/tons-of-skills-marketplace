@@ -28,8 +28,9 @@ export const CSP_DIRECTIVES = Object.freeze({
     'https://analytics.intentsolutions.io',
     'https://gettermscdn.com',
   ],
-  'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+  // Fonts are served from this site's own /fonts/, so no font host is allowed.
+  'style-src': ["'self'", "'unsafe-inline'"],
+  'font-src': ["'self'", 'data:'],
   'img-src': [
     "'self'",
     'data:',

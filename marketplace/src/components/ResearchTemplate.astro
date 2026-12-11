@@ -52,14 +52,12 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
           so all six /research/ pages fired a 404 for their stylesheet on every
           visit and rendered without the global styles they were written against.
           Astro bundles the import below instead, which cannot 404.
-       2. No webfont, so these pages rendered in a system font while the rest of
-          the site is JetBrains Mono (DESIGN.md § 3).
+       2. No webfont, so these pages rendered in a system font. The faces now
+          come from tokens.css and this site's own /fonts/ (DESIGN.md § 3).
        3. No analytics tag, so /research/ traffic was invisible in Umami — these
           pages were absent from the numbers any traffic decision was based on. -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <script defer src="https://analytics.intentsolutions.io/script.js" data-website-id="0cee47ed-bee5-48da-8fed-46b3d8a2ddd3" data-domains="tonsofskills.com,www.tonsofskills.com"></script>
 </head>
@@ -394,7 +392,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     }
 
     .research-content :global(code) {
-      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-family: var(--font-mono);
       font-size: 0.875em;
     }
 

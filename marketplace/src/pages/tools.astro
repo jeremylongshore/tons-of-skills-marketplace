@@ -15,13 +15,9 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Theme: follow the visitor's saved or preferred theme, as BaseLayout pages do -->
     <script is:inline src="/scripts/theme-init.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- This page does not use BaseLayout, so it loads its own font. Kept in
-         step with the system font (JetBrains Mono, DESIGN.md § 3) rather than
-         left on Inter, which would render this one route in a typeface that no
-         longer exists anywhere else on the site. -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <!-- This page does not use BaseLayout. Its fonts come from tokens.css and
+         this site's own /fonts/, as everywhere else (DESIGN.md § 3). -->
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->
     <meta property="og:title" content="CLI Tools | Claude Code Plugins" />
@@ -195,7 +191,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
         border: 1px solid var(--border);
         border-radius: 0;
         padding: 1rem;
-        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+        font-family: var(--font-mono);
         font-size: 0.9rem;
         position: relative;
         margin-top: 1.5rem;

@@ -20,6 +20,29 @@ function marketplaceSecurityHeaders() {
   };
 }
 
+// Scootch (design review notes) exists in `astro dev` only. The hook returns before touching
+// anything for `build` and `preview`, so production output is the same with or without the
+// package installed. Notes are written to .notes/ (ignored). The notes route has no login:
+// run the dev server bound to a private address, never a public one.
+function scootchDevOnly() {
+  return {
+    name: 'scootch-dev-only',
+    hooks: {
+      'astro:config:setup': async ({ command, injectScript, updateConfig }) => {
+        if (command !== 'dev') return;
+        const { default: scootchNotes } = await import('scootch/vite');
+        updateConfig({
+          vite: {
+            plugins: [scootchNotes()],
+            optimizeDeps: { include: ['react', 'react-dom/client', 'scootch'] },
+          },
+        });
+        injectScript('page', "import '/src/dev/scootch.js';");
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://tonsofskills.com',
@@ -57,6 +80,7 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   output: 'static',
+  integrations: [scootchDevOnly()],
   compressHTML: false, // Disabled: iOS Safari fails with lines > 5000 chars
   vite: {
     // Route-aware middleware keeps the development server strict while
