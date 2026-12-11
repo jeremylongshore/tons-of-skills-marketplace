@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The CI collector measures where run time goes and what a pull request costs.**
+  `scripts/ci/measure-ci-runs.mjs` now splits each sampled run into queue, setup and work time, and reports,
+  for pull requests merged in the window, validated heads per pull request, the wait between the last green
+  validation and the merge, and merges whose head never had a green validation run. Result for the 30 days to
+  2026-12-10 (`000-docs/839-RA-DATA-ci-metrics-2026-12-11.json`): setup is 41% of measured job time (median
+  533 s of setup against 795 s of work per run), the longest queue wait is 33 s at the median, half of the 56
+  merged pull requests needed one validated head (90th percentile 3), the median wait from green to merge was
+  40 s, and none merged without a green validation run on its head.
 - **The documentation check now catches two kinds of guide drift.** `validate:doc-fact-assertions` (run in the
   `doc-governance` job and by `pnpm run check:changed`) fails when a live guide cites, in backticks, a workflow
   file that is not tracked, and when the curated sources `CLAUDE.md` names differ from the `curated: true`
