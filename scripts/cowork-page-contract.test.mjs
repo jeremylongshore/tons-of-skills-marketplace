@@ -11,13 +11,14 @@ test('Cowork page has no invented totals or guessed download paths', () => {
   assert.doesNotMatch(page, /claude-code-plugins-all\.zip/);
   assert.doesNotMatch(page, /catch\s*\{/);
   assert.match(page, /manifest\.bundles\.length/);
-  assert.match(page, /Cowork-packaged skills/);
+  // Governed cohort label since the E1.6 count contracts (000-docs/764).
+  assert.match(page, /Cowork-package-local skills/);
 });
 
 test('Cowork grid consumes producer fields and has no loading fallback', () => {
   assert.doesNotMatch(grid, /Loading\.\.\./);
   assert.doesNotMatch(grid, /plugin\.skillCount|plugin\.commandCount/);
-  assert.match(grid, /plugin\.skills/);
+  assert.match(grid, /plugin\??\.skills/);
   assert.match(grid, /plugin\.commands/);
 });
 
