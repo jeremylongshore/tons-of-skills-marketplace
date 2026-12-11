@@ -32,13 +32,15 @@ function attribute(tag, name) {
   return match ? (match[1] ?? match[2]) : null;
 }
 
+// `&amp;` is decoded last. Decoding it first would turn `&amp;lt;` into `<` in two steps,
+// which is not what the document says.
 function decodeEntities(value) {
   return value
-    .replace(/&amp;/g, '&')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>');
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
 }
 
 /**

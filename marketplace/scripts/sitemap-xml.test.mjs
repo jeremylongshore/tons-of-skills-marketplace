@@ -40,6 +40,9 @@ test('readPageHead reads canonical, og:url, noindex and refresh in any attribute
   );
   assert.deepEqual(head, { canonical: 'https://x.test/a/?b=1&c=2', ogUrl: 'https://x.test/o/', noindex: true, redirect: true });
   assert.deepEqual(readPageHead('<head></head>'), { canonical: null, ogUrl: null, noindex: false, redirect: false });
+  // An escaped entity stays escaped once: `&amp;lt;` is the text `&lt;`, not `<`.
+  assert.equal(readPageHead('<head><link rel="canonical" href="https://x.test/a?q=&amp;lt;b&amp;amp;c"></head>').canonical, 'https://x.test/a?q=&lt;b&amp;c');
+  assert.deepEqual(sitemapLocations('<loc>https://x.test/a?q=&amp;lt;</loc>'), ['https://x.test/a?q=&lt;']);
 });
 
 test('a page is listed only when it is built and declares itself canonical', () => {
