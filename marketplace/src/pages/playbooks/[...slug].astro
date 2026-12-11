@@ -1,20 +1,25 @@
 ---
 import PlaybookTemplate from '../../components/PlaybookTemplate.astro';
 import { getCollection, render } from 'astro:content';
+import { countWords } from '../../lib/reading.js';
 
 export async function getStaticPaths() {
-  const playbooks = await getCollection('playbooks');
-  return playbooks.map((entry) => ({
+  const playbooks = (await getCollection('playbooks')).sort(
+    (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id),
+  );
+  const link = (entry) => (entry ? { slug: entry.id, title: entry.data.title } : null);
+  return playbooks.map((entry, index) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry, previous: link(playbooks[index - 1]), next: link(playbooks[index + 1]) },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, previous, next } = Astro.props;
 const { Content } = await render(entry);
-const { title, description, category, wordCount } = entry.data;
+const { title, description, category } = entry.data;
+const words = countWords(entry.body ?? '');
 ---
 
-<PlaybookTemplate title={title} description={description} category={category} wordCount={wordCount} slug={entry.id}>
+<PlaybookTemplate title={title} description={description} category={category} words={words} previous={previous} next={next}>
   <Content />
 </PlaybookTemplate>

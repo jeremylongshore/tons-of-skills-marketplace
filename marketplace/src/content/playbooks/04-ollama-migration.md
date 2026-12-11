@@ -2,8 +2,6 @@
 title: "Ollama Migration Guide"
 description: "Switch from OpenAI/Anthropic to self-hosted LLMs. Complete migration path: local setup, prompt translation, performance benchmarks, and cost analysis."
 category: "Infrastructure"
-wordCount: 4500
-readTime: 23
 featured: false
 order: 4
 tags: ["ollama", "self-hosted", "migration", "local-llm", "cost-savings"]

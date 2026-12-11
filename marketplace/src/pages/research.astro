@@ -17,7 +17,7 @@ const domains = [
   {
     id: 'plugin-architecture',
     name: 'Plugin Architecture',
-    tagline: 'Structural patterns across 270+ plugins and 23 categories',
+    tagline: 'Structural patterns across the plugin catalog',
     docs: [
       { slug: 'plugin-composition-patterns', title: 'Plugin Composition Patterns', subtitle: 'Single-skill, multi-skill, and hybrid — what works when', ready: true },
       { slug: null, title: 'SaaS Pack Architecture', subtitle: 'How supabase-pack and vercel-pack achieve coherent developer experience', ready: false },
@@ -76,7 +76,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
 <BaseLayout
   title="Research & Analysis | Claude Code Plugins"
-  description="Data-driven analysis across 1,500+ skills and 270+ plugins. Skill design patterns, plugin architecture, security models, performance benchmarks, and production deployment research."
+  description="Analysis of the plugin and skill catalog: skill design patterns, plugin architecture, security models, performance benchmarks, and production deployment research."
 >
   <div class="research-index">
     <!-- Hero Section -->

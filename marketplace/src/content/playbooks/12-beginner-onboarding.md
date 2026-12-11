@@ -2,8 +2,6 @@
 title: "Beginner Onboarding"
 description: "Complete getting-started guide: install plugins, run your first skill, customize your setup. From zero to productive in 15 minutes."
 category: "Getting Started"
-wordCount: 2200
-readTime: 11
 featured: true
 order: 12
 tags: ["onboarding", "getting-started", "installation", "beginner", "quickstart"]
@@ -49,7 +47,7 @@ claude</code></pre>
 
 <h3>The Tons of Skills Marketplace</h3>
 
-<p>The <a href="https://tonsofskills.com">Tons of Skills marketplace</a> hosts 346+ plugins with 1,900+ skills covering everything from code review to DevOps to SaaS integrations.</p>
+<p>The <a href="https://tonsofskills.com">Tons of Skills marketplace</a> hosts plugins and skills covering everything from code review to DevOps to SaaS integrations.</p>
 
 <h3>Install the Marketplace Plugin</h3>
 

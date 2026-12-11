@@ -2,8 +2,6 @@
 title: "Team Presets & Workflows"
 description: "Team standardization and collaboration. Plugin bundles, workflow templates, automated onboarding, and multi-layer configuration hierarchy (org/team/project/individual)."
 category: "Operations"
-wordCount: 5000
-readTime: 25
 featured: false
 order: 8
 tags: ["team", "presets", "workflows", "onboarding", "collaboration"]

@@ -18,8 +18,8 @@
     },
     {
       "id": "saas-packs",
-      "name": "SaaS Integrations (All 106)",
-      "description": "Complete bundle of all 106 SaaS packs - Stripe, Shopify, Vercel, Supabase, and more",
+      "name": "SaaS Integrations (all packs)",
+      "description": "Every SaaS pack in one download: Stripe, Shopify, Vercel, Supabase, and more",
       "color": "#F59E0B",
       "category": "saas-packs",
       "featured": true,

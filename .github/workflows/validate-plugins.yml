@@ -1368,18 +1368,9 @@ jobs:
         run: node marketplace/scripts/build-retired-path-redirects.mjs --check
 
       - name: Run marketplace regression tests
-        run: >-
-          node --test
-          marketplace/scripts/skill-redirects.test.mjs
-          marketplace/scripts/retired-path-redirects.test.mjs
-          marketplace/scripts/install-skill-redirects.test.mjs
-          marketplace/scripts/internal-link-utils.test.mjs
-          marketplace/scripts/relative-link-resolver.test.mjs
-          marketplace/scripts/validate-detail-page-links.test.mjs
-          marketplace/scripts/sitemap-xml.test.mjs
-          marketplace/scripts/search-projection.test.mjs
-          marketplace/scripts/catalog-state.test.mjs
-          marketplace/scripts/install-model.test.mjs
+        # The list lives in marketplace/package.json (test:scripts), so adding a
+        # test does not edit this pinned workflow.
+        run: npm --prefix marketplace run test:scripts
 
       - name: Smoke Test - Verify Build Output
         run: |

@@ -4,7 +4,6 @@ interface Props {
   description: string;
   domain: string;
   domainSlug: string;
-  wordCount: number;
 }
 
 // tokens.css FIRST, then global.css. Both are bundled by Astro into a hashed
@@ -22,9 +21,13 @@ interface Props {
 // <style>; this template does not use BaseLayout, so it has to ask for them.
 import '../styles/tokens.css';
 import '../styles/global.css';
+import { countWords, readingMinutes } from '../lib/reading.js';
 
-const { title, description, domain, domainSlug, wordCount } = Astro.props;
-const readTime = Math.round(wordCount / 200);
+const { title, description, domain, domainSlug } = Astro.props;
+// Length is measured from the article as rendered, never typed by hand.
+const articleHtml = await Astro.slots.render('default');
+const wordCount = countWords(articleHtml);
+const readTime = readingMinutes(wordCount);
 const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 ---
 
@@ -73,7 +76,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
           <h1 class="research-title">{title}</h1>
           <p class="research-description">{description}</p>
           <div class="research-meta">
-            <span class="meta-item">~{readTime} min read</span>
+            <span class="meta-item">{readTime} min read</span>
             <span class="meta-divider">&bull;</span>
             <span class="meta-item">{wordCount.toLocaleString()} words</span>
           </div>
@@ -102,7 +105,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
               <code>256db0b3eabc0669ffe75bc16f19053820c3e91c</code>. Values are historical evidence,
               not live corpus totals.
             </p>
-            <slot />
+            <Fragment set:html={articleHtml} />
 
             <!-- Cite This Block -->
             <div class="cite-block">

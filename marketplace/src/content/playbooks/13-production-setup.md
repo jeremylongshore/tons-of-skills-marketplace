@@ -2,8 +2,6 @@
 title: "Production Setup"
 description: "Deploy Claude Code plugins in production environments. CI/CD integration, validation gates, team configuration, and monitoring setup."
 category: "Operations"
-wordCount: 2500
-readTime: 13
 featured: true
 order: 13
 tags: ["production", "deployment", "ci-cd", "team", "configuration"]

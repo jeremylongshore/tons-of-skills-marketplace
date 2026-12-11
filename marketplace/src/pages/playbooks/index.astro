@@ -1,106 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-// Playbooks Index Page
-const playbooks = [
-  {
-    slug: '01-multi-agent-rate-limits',
-    title: 'Multi-Agent Rate Limits',
-    description: 'Prevent API throttling in concurrent multi-agent systems. Token bucket algorithms, sliding windows, priority queues, and backpressure handling for Claude API rate limits.',
-    category: 'Cost',
-    wordCount: 2800,
-    featured: false
-  },
-  {
-    slug: '02-cost-caps',
-    title: 'Cost Caps & Budget Management',
-    description: 'Hard budget controls for AI spending. Real-time spend tracking, automatic shutoffs, team quotas, and financial safeguards to prevent runaway costs.',
-    category: 'Cost',
-    wordCount: 3200,
-    featured: false
-  },
-  {
-    slug: '03-mcp-reliability',
-    title: 'MCP Server Reliability',
-    description: 'Self-healing MCP servers with circuit breakers, exponential backoff, health checks, and automatic recovery. Production-grade Model Context Protocol implementations.',
-    category: 'Infrastructure',
-    wordCount: 3500,
-    featured: true
-  },
-  {
-    slug: '04-ollama-migration',
-    title: 'Ollama Migration Guide',
-    description: 'Switch from OpenAI/Anthropic to self-hosted LLMs. Complete migration path: local setup, prompt translation, performance benchmarks, and cost analysis.',
-    category: 'Infrastructure',
-    wordCount: 4500,
-    featured: false
-  },
-  {
-    slug: '05-incident-debugging',
-    title: 'Incident Debugging Playbook',
-    description: 'SEV-1/2/3/4 incident response protocols. Log analysis, root cause investigation (5 Whys, Fishbone), postmortem templates, and on-call procedures.',
-    category: 'Operations',
-    wordCount: 5000,
-    featured: false
-  },
-  {
-    slug: '06-self-hosted-stack',
-    title: 'Self-Hosted Stack Setup',
-    description: 'Full infrastructure deployment with Docker/Kubernetes. Ollama, PostgreSQL, Redis, Prometheus, Grafana, Nginx - complete production stack with monitoring and backups.',
-    category: 'Infrastructure',
-    wordCount: 5500,
-    featured: true
-  },
-  {
-    slug: '07-compliance-audit',
-    title: 'Compliance & Audit Guide',
-    description: 'SOC 2, GDPR, HIPAA, PCI DSS implementation. Audit logging with immutable signatures, RBAC, data privacy (PII redaction), and regulatory compliance.',
-    category: 'Security',
-    wordCount: 6000,
-    featured: false
-  },
-  {
-    slug: '08-team-presets',
-    title: 'Team Presets & Workflows',
-    description: 'Team standardization and collaboration. Plugin bundles, workflow templates, automated onboarding, and multi-layer configuration hierarchy (org/team/project/individual).',
-    category: 'Operations',
-    wordCount: 5000,
-    featured: false
-  },
-  {
-    slug: '09-cost-attribution',
-    title: 'Cost Attribution System',
-    description: 'Multi-dimensional cost tracking (team/project/user/workflow). Automatic tagging, chargeback models, budget enforcement, and usage analytics for AI operations.',
-    category: 'Cost',
-    wordCount: 5500,
-    featured: true
-  },
-  {
-    slug: '10-progressive-enhancement',
-    title: 'Progressive Enhancement Patterns',
-    description: 'Safe AI feature rollout strategies. Feature flags (0% → 100%), A/B testing, canary deployments, graceful degradation, and automated rollback on failures.',
-    category: 'Operations',
-    wordCount: 5500,
-    featured: false
-  },
-  {
-    slug: '11-advanced-tool-use',
-    title: 'Advanced Tool Use',
-    description: 'Dynamic tool discovery, programmatic orchestration, and parameter guidance. Tool Search Tool (85% token reduction), Programmatic Tool Calling (37% efficiency gains), and Tool Use Examples (90% parameter accuracy). Enterprise-scale agent architecture.',
-    category: 'AI Architecture',
-    wordCount: 6500,
-    featured: true
-  }
-];
+import { getCollection } from 'astro:content';
+import { countWords, readingMinutes } from '../../lib/reading.js';
+
+// Built from the collection, so a published playbook cannot be missing here
+// and a length cannot be typed by hand.
+const playbooks = (await getCollection('playbooks'))
+  .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.id.localeCompare(b.id))
+  .map((entry) => ({
+    slug: entry.id,
+    title: entry.data.title,
+    description: entry.data.description,
+    category: entry.data.category,
+    featured: entry.data.featured,
+    minutes: readingMinutes(countWords(entry.body ?? '')),
+  }));
 
 const categories = Array.from(new Set(playbooks.map(p => p.category))).sort();
-const totalWords = playbooks.reduce((sum, p) => sum + p.wordCount, 0);
+const totalMinutes = playbooks.reduce((sum, p) => sum + p.minutes, 0);
 const featuredPlaybooks = playbooks.filter(p => p.featured);
 ---
 
 <BaseLayout
   title="Production Playbooks | Claude Code Plugins"
-  description="Comprehensive technical guides for building production-grade Claude Code plugin systems. 11 playbooks covering AI architecture, cost management, infrastructure, operations, and compliance."
+  description={`${playbooks.length} technical guides for running Claude Code plugins in production: cost, infrastructure, operations, security and getting started.`}
 >
   <div class="playbooks-index">
     <!-- Hero Section -->
@@ -111,7 +35,7 @@ const featuredPlaybooks = playbooks.filter(p => p.featured);
             <span>Production Playbooks</span>
           </h1>
           <p class="hero-subtitle">
-            Comprehensive technical guides for building production-grade Claude Code plugin systems. Each playbook provides deep implementation details, production-ready code examples, and real-world patterns learned from operating large-scale AI agent deployments.
+            Technical guides for running Claude Code plugins in production. Each one states its reading time, measured from the text.
           </p>
 
           <div class="hero-stats">
@@ -121,8 +45,8 @@ const featuredPlaybooks = playbooks.filter(p => p.featured);
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
-              <div class="stat-number">{Math.round(totalWords / 1000)}k</div>
-              <div class="stat-label">Words</div>
+              <div class="stat-number">{totalMinutes}</div>
+              <div class="stat-label">Minutes of reading</div>
             </div>
             <div class="stat-divider"></div>
             <div class="stat-item">
@@ -156,14 +80,14 @@ const featuredPlaybooks = playbooks.filter(p => p.featured);
           <h2 class="section-title">Featured Playbooks</h2>
           <div class="playbooks-grid featured-grid">
             {featuredPlaybooks.map(playbook => (
-              <a href={`/playbooks/${playbook.slug}`} class="playbook-card featured-card" data-category={playbook.category}>
+              <a href={`/playbooks/${playbook.slug}/`} class="playbook-card featured-card" data-category={playbook.category}>
                 <div class="card-header">
                   <span class="category-badge">{playbook.category}</span>
                 </div>
                 <h3 class="card-title">{playbook.title}</h3>
                 <p class="card-description">{playbook.description}</p>
                 <div class="card-meta">
-                  <span class="meta-item">~{Math.round(playbook.wordCount / 200)} min read</span>
+                  <span class="meta-item">{playbook.minutes} min read</span>
                 </div>
               </a>
             ))}
@@ -178,14 +102,14 @@ const featuredPlaybooks = playbooks.filter(p => p.featured);
         <h2 class="section-title">All Playbooks</h2>
         <div class="playbooks-grid">
           {playbooks.map(playbook => (
-            <a href={`/playbooks/${playbook.slug}`} class="playbook-card" data-category={playbook.category}>
+            <a href={`/playbooks/${playbook.slug}/`} class="playbook-card" data-category={playbook.category}>
               <div class="card-header">
                 <span class="category-badge">{playbook.category}</span>
               </div>
               <h3 class="card-title">{playbook.title}</h3>
               <p class="card-description">{playbook.description}</p>
               <div class="card-meta">
-                <span class="meta-item">~{Math.round(playbook.wordCount / 200)} min read</span>
+                <span class="meta-item">{playbook.minutes} min read</span>
               </div>
             </a>
           ))}
