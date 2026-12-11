@@ -122,7 +122,6 @@ const seo = {
       /* Import global styles */
       @import url('../styles/tokens.css');
       @import url('../styles/global.css');
-      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Lora:wght@400;500;600&display=swap');
 
       /* This page keeps its legacy --brand-* names, but they now resolve to the
          Data-Dense Pro tokens (tokens.css) so text sits on a surface that works in
@@ -147,7 +146,7 @@ const seo = {
 
       /* Anthropic theme for sponsor page */
       body {
-        font-family: 'Lora', Georgia, serif;
+        font-family: var(--font-body);
         background: var(--brand-light);
         color: var(--brand-dark);
       }

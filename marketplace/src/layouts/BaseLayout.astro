@@ -102,14 +102,11 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
     <!-- Unified Analytics Helper -->
     <script is:inline src="/scripts/analytics.js"></script>
 
-    <!-- Fonts: JetBrains Mono only — display, body and code all resolve to it.
-         See marketplace/DESIGN.md § 3 Typography. Weights 400/500 carry running
-         text, 700/800 carry display. Dropping the two Inter families makes this
-         a strictly SMALLER request than before despite the two added weights,
-         which is why the perf budget improves rather than tightens. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts are served by this site (public/fonts/, rules in tokens.css).
+         The two upright faces are on every first screen, so they are fetched
+         early; the italic loads when a page uses it. -->
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
     <style>
         @import '../styles/tokens.css';
@@ -406,7 +403,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         /* The fixed nav is 72px tall (64px on phones); main clears it. The
            "Built by" partner strip that used to sit here and carry this
            offset was removed on 2026-12-11: the company now appears in the
-           nav ("For teams"), the footer and at the end of pages where it is
+           nav ("Get help"), the footer and at the end of pages where it is
            relevant, not as chrome above every page. */
         main {
             padding-top: 72px;
@@ -529,7 +526,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         }
 
         /* Three equal link columns, then the Intent Solutions column sized to
-           its longest link so "AI coding agents for teams" never wraps. The old
+           its longest link so "AI readiness assessment" never wraps. The old
            `repeat(4, auto)` + space-between spaced the columns by their text
            width, so the gaps came out uneven (155/186/194px at 1440). */
         .footer-columns {
@@ -860,7 +857,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             <li><a href="/learning/" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
             <li><a href="/cowork/" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
             <li><a href="/community/" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
-            <li><a href={servicesUrl(CODING_AGENTS_PATH, 'nav_teams')} data-services-cta="nav_teams">For teams</a></li>
+            <li><a href={servicesUrl(SERVICES_PATH, 'nav_teams')} data-services-cta="nav_teams">Get help</a></li>
             <li><a href="/getting-started/" class="nav-cta">Get Started</a></li>
         </ul>
         </div>
@@ -925,7 +922,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                     <div class="footer-col">
                         <h5>Intent Solutions</h5>
                         <ul>
-                            <li><a href={servicesUrl(CODING_AGENTS_PATH, 'footer', 'teams')} data-services-cta="footer_teams">AI coding agents for teams</a></li>
+                            <li><a href={servicesUrl(CODING_AGENTS_PATH, 'footer', 'teams')} data-services-cta="footer_teams">AI coding agent setup</a></li>
                             <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">All services</a></li>
                             <li><a href={servicesUrl(ASSESSMENT_PATH, 'footer', 'assessment')} data-services-cta="footer_assessment">AI readiness assessment</a></li>
                             <li><a href="https://intentsolutions.io/about/#team">Our team</a></li>
