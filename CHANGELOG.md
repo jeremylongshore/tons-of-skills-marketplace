@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The documentation check now catches two kinds of guide drift.** `validate:doc-fact-assertions` (run in the
+  `doc-governance` job and by `pnpm run check:changed`) fails when a live guide cites, in backticks, a workflow
+  file that is not tracked, and when the curated sources `CLAUDE.md` names differ from the `curated: true`
+  entries in `sources.yaml`. Both happened on 2026-12-10 and were found by a person reading, not by a check.
+  To mention a file that was removed on purpose, name it without backticks.
+- **A frozen ten-question benchmark for agent context, with its baseline.** `scripts/context/benchmark/` holds
+  the questions and key, the prompt, the scorer instructions, the scores and the run recipe. Three sessions
+  with read, search and the shell scored 30 of 30, so no index is being built on accuracy grounds; the
+  summary says what the run did expose.
 - **One session-start pre-flight for both agent hosts.** `scripts/hooks/session-start.mjs` runs the local
   pre-flight checks for Claude Code and now for Codex too, which had none. It reports each check as passed,
   failed or could not run; the old inline hook printed "a plaintext credential sits on this box" for any
