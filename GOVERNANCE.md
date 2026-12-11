@@ -132,8 +132,7 @@ delegated as the roster fills:
   scanner are never waivable by anyone.
 - **Skill of the Week.** Editorial pick, rotated (below).
 - **Schema teaching.** Contributors self-serve instead of asking the Lead: the
-  [teaching doc](000-docs/704-DR-GUID-teaching-cicd-and-maintainers.md), the
-  in-repo MiniMax A-grade coach (advisory PR lane), and the
+  [teaching doc](000-docs/704-DR-GUID-teaching-cicd-and-maintainers.md) and the
   [submission standard](000-docs/700-DR-GUID-skill-submission-standard.md) answer
   "how do I get to A-grade" without a human in the loop.
 

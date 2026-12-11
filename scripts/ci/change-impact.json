@@ -425,7 +425,7 @@
     },
     {
       "id": "generated-projections",
-      "protects": "The tracked skill index, skill catalog and plugin catalog match their sources.",
+      "protects": "The tracked skill index, skill catalog, plugin catalog and search index match their sources.",
       "ci_job": "generated-content-drift",
       "when": ["plugins/**", ".claude-plugin/marketplace.extended.json", "marketplace/scripts/**"],
       "target": "repo",
