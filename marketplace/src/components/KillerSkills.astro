@@ -17,7 +17,7 @@ const hasSkillCount = typeof skillCount === 'number' && skillCount > 0;
   data-external={isExternal ? 'true' : 'false'}
 >
   {hasSkillCount && (
-    <p class="killer-skills" data-count-provenance="entity-local">{skillCount.toLocaleString()} entity-local skills</p>
+    <p class="killer-skills" data-count-provenance="entity-local">{skillCount.toLocaleString()} skills</p>
   )}
   <div class="killer-top">
     <span class="killer-category">{skill.category}</span>

@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CollectionsGrid from '../components/CollectionsGrid.astro';
 import KillerSkills from '../components/KillerSkills.astro';
@@ -219,6 +220,7 @@ const totalPluginsInCollections = collections.collections.reduce(
         <a href="/community">Meet the contributors</a>.
       </p>
       <KillerSkills />
+      <CountProvenance classification="entity-local" />
     </section>
 
     <section class="collections-section">

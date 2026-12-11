@@ -11,8 +11,9 @@ test('Cowork page has no invented totals or guessed download paths', () => {
   assert.doesNotMatch(page, /claude-code-plugins-all\.zip/);
   assert.doesNotMatch(page, /catch\s*\{/);
   assert.match(page, /manifest\.bundles\.length/);
-  // Governed cohort label since the E1.6 count contracts (000-docs/764).
-  assert.match(page, /Cowork-package-local skills/);
+  // Plain labels since 2026-12-11; the visible disclosure names the population.
+  assert.match(page, /<CountProvenance classification="cowork-package-local"/);
+  assert.match(page, /stat-label">Skills</);
 });
 
 test('Cowork grid consumes producer fields and has no loading fallback', () => {
