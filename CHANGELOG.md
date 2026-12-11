@@ -48,6 +48,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Commits are a little faster.** The lint-staged tasks now call `prettier` and `eslint` directly instead of
+  through the package runner. On the eight files of a recent pull request the lint step went from 6.5 s to 4.9 s
+  (three rounds each). Same tools, same versions.
+- **`CLAUDE.md` lists the knowledge-base subject keys** maintainers use for this repository, and the fixed header
+  a captured lesson carries.
 - **The plugin-test job no longer builds the whole site.** On an ordinary pull request `test (mcp-plugins)` ran
   the workspace-wide build, which rebuilt all 3,590 site pages that `marketplace-validation` builds and audits
   anyway. It now builds every workspace package except the site. The plugin and package builds took 13 s of
