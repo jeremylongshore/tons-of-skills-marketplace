@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DocsSidebar from './DocsSidebar.astro';
-import ServicesNote from './ServicesNote.astro';
-import { SERVICES_PATH } from '../lib/services-links';
+import TeamsFit from './TeamsFit.astro';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -84,12 +83,7 @@ const jsonLd = {
           <slot />
         </article>
 
-        <ServicesNote
-          placement="docs_end"
-          lead="Need a team to do this for you?"
-          label="See Intent Solutions services"
-          path={SERVICES_PATH}
-        />
+        <TeamsFit placement="docs_end" />
 
         <!-- Official Links Callout -->
         {officialLinks && officialLinks.length > 0 && (

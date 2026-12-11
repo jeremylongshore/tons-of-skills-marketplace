@@ -1,5 +1,5 @@
 ---
-import { servicesUrl, SERVICES_PATH, ASSESSMENT_PATH } from '../lib/services-links';
+import { servicesUrl, SERVICES_PATH, CODING_AGENTS_PATH, ASSESSMENT_PATH } from '../lib/services-links';
 interface Props {
   title: string;
   description?: string;
@@ -36,7 +36,6 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
 // unreachable — an earlier version of this line had one, with a comment about
 // trailingSlash that did not describe what it actually guarded against.
 // Removed rather than left as harmless-but-misleading.
-const isHome = currentPath === '/';
 ---
 
 <!DOCTYPE html>
@@ -297,8 +296,8 @@ const isHome = currentPath === '/';
             font-family: var(--font-body);
         }
 
-        /* Tighter gaps on mid widths keep the row on one line after the
-           "Hire us" link was added (it used to wrap from 1199px down). */
+        /* Tighter gaps on mid widths keep the row on one line. Cowork and the
+           Work Diary moved to the footer on 2026-12-11 so the row fits. */
         @media (min-width: 769px) and (max-width: 1199px) {
             .nav-links { gap: 1.25rem; }
         }
@@ -399,12 +398,14 @@ const isHome = currentPath === '/';
             height: 24px;
         }
 
-        /* The fixed navigation gets its space before the public partner band. */
-        .intent-partner { margin-top: 72px; }
-
         /* Main Content */
+        /* The fixed nav is 72px tall (64px on phones); main clears it. The
+           "Built by" partner strip that used to sit here and carry this
+           offset was removed on 2026-12-11: the company now appears in the
+           nav ("For teams"), the footer and at the end of pages where it is
+           relevant, not as chrome above every page. */
         main {
-            padding-top: 0;
+            padding-top: 72px;
             min-height: calc(100vh - 72px);
         }
 
@@ -566,43 +567,16 @@ const isHome = currentPath === '/';
             color: var(--ink);
         }
 
-        /* Badge + byline row, homepage only, above the legal line. */
-        .footer-badge-row {
-            display: flex;
-            align-items: center;
-            gap: var(--space-4);
-            padding: var(--space-5) 0;
-            border-top: 1px solid var(--border);
-            font-size: 0.85rem;
-            color: var(--text-2);
-            line-height: 1.5;
-        }
-
-        .footer-badge-link {
-            display: inline-block;
-            flex-shrink: 0;
-            /* Same hard offset as the install block — DESIGN.md § 6. */
-            box-shadow: var(--shadow-hard);
-            border: 1px solid var(--ink);
-            background: var(--panel);
-            padding: var(--space-2);
-            line-height: 0;
-        }
-
-        .footer-badge-img {
+        /* The official Select Services Partner artwork, shown once, in the
+           Intent Solutions column. It keeps its own colours (it is the
+           programme's artwork, not ours to recolour), at a size that reads as a
+           credential rather than a banner. */
+        .footer-partner-plate {
             display: block;
-            width: 64px;
-            height: 64px;
-        }
-
-        .footer-badge-text a {
-            color: var(--text);
-            text-decoration: none;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .footer-badge-text a:hover {
-            border-bottom-color: var(--signal);
+            width: 180px;
+            max-width: 100%;
+            height: auto;
+            margin-top: var(--space-4);
         }
 
         .footer-bottom {
@@ -610,12 +584,6 @@ const isHome = currentPath === '/';
             gap: var(--space-1);
             padding-top: var(--space-4);
             border-top: 1px solid var(--border);
-        }
-
-        /* Homepage: the badge row already draws the rule. */
-        .footer-badge-row + .footer-bottom {
-            border-top: 0;
-            padding-top: 0;
         }
 
         .footer-copyright,
@@ -729,7 +697,7 @@ const isHome = currentPath === '/';
             }
 
             main {
-                padding-top: 0;
+                padding-top: 64px;
             }
 
             .footer-columns {
@@ -762,7 +730,6 @@ const isHome = currentPath === '/';
             overflow: hidden;
         }
     </style>
-    <link rel="stylesheet" href="/assets/intent-partner.css" />
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -789,25 +756,13 @@ const isHome = currentPath === '/';
             <li><a href="/skills" aria-current={currentPath.startsWith('/skills') ? 'page' : undefined}>Skills</a></li>
             <li><a href="/docs" aria-current={currentPath.startsWith('/docs') ? 'page' : undefined}>Docs</a></li>
             <li><a href="/learning" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
-            <li><a href="/cowork" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
             <li><a href="/community" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
-            <li><a href="/blog" aria-current={currentPath.startsWith('/blog') ? 'page' : undefined}>Work Diary</a></li>
-            <li><a href={servicesUrl(SERVICES_PATH, 'nav')} data-services-cta="nav">Hire us</a></li>
+            <li><a href={servicesUrl(CODING_AGENTS_PATH, 'nav_teams')} data-services-cta="nav_teams">For teams</a></li>
             <li><a href="/getting-started" class="nav-cta">Get Started</a></li>
         </ul>
         </div>
     </nav>
 
-<!-- intent-partner:start -->
-<aside class="intent-partner" aria-label="Intent Solutions partner status" data-intent-partner>
-  <div class="intent-partner__inner">
-    <p class="intent-partner__owner">Built by <strong>Intent Solutions</strong></p>
-    <a class="intent-partner__link" href={servicesUrl(SERVICES_PATH, 'partner_strip')} data-services-cta="partner_strip" aria-label="Intent Solutions services, from a Select Services Partner in the Claude Partner Network">
-      <img class="intent-partner__image" src="/assets/claude-select-partner.svg" alt="Claude Partner Network: Select Services Partner" width="600" height="190" decoding="async" />
-    </a>
-  </div>
-</aside>
-<!-- intent-partner:end -->
 
     <!-- Main Content -->
     <main id="main-content" tabindex="-1">
@@ -847,6 +802,7 @@ const isHome = currentPath === '/';
                         <h5>Resources</h5>
                         <ul>
                             <li><a href="/docs">Docs</a></li>
+                            <li><a href="/blog">Work Diary</a></li>
                             <li><a href="/changelog">Changelog</a></li>
                             <li><a href="/collections">Collections</a></li>
                             <li><a href="/playbooks">Playbooks</a></li>
@@ -866,43 +822,23 @@ const isHome = currentPath === '/';
                     <div class="footer-col">
                         <h5>Intent Solutions</h5>
                         <ul>
-                            <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">Services</a></li>
+                            <li><a href={servicesUrl(CODING_AGENTS_PATH, 'footer', 'teams')} data-services-cta="footer_teams">AI coding agents for teams</a></li>
+                            <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">All services</a></li>
                             <li><a href={servicesUrl(ASSESSMENT_PATH, 'footer', 'assessment')} data-services-cta="footer_assessment">AI readiness assessment</a></li>
                             <li><a href="https://intentsolutions.io/about/#team">Our team</a></li>
                         </ul>
+                        <img
+                            class="footer-partner-plate"
+                            src="/assets/claude-select-partner.svg"
+                            alt="Select Services Partner in the Claude Partner Network"
+                            width="600"
+                            height="190"
+                            loading="lazy"
+                            decoding="async"
+                        />
                     </div>
                 </div>
             </div>
-
-            <!-- Partner badge + byline. Lives INSIDE the real footer rather than
-                 as a separate block above it — the homepage used to end with its
-                 own mini-footer and then the site footer, which read as two
-                 footers stacked. Homepage only, per the rebrand decision; flip
-                 `isHome` to `true` to show it site-wide. -->
-            {isHome && (
-                <div class="footer-badge-row">
-                    <a
-                        class="footer-badge-link"
-                        href="https://www.credly.com/badges/ddf22fb4-0aa6-46b3-a93b-0b45b509e471/public_url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <img
-                            class="footer-badge-img"
-                            src="/claude-partner-badge.png"
-                            width="64"
-                            height="64"
-                            loading="lazy"
-                            decoding="async"
-                            alt="Claude Partner Badge — Claude Code, issued by Anthropic to Jeremy Longshore."
-                        />
-                    </a>
-                    <span class="footer-badge-text">
-                        Built by <a href="https://jeremylongshore.com" target="_blank" rel="noopener noreferrer">Jeremy Longshore</a><br />
-                        <a href="https://intentsolutions.io" target="_blank" rel="noopener noreferrer">intent solutions io</a>
-                    </span>
-                </div>
-            )}
 
             <div class="footer-bottom">
                 <div class="footer-legal-row">

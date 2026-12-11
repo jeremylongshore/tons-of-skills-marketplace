@@ -215,7 +215,7 @@ Result grids use `grid-template-columns: repeat(auto-fill, minmax(320 px, 1 fr))
 - Level 0: `--bg`
 - Level 1: `--panel` on `--bg` (single 1 px `--rule` border)
 - Level 2: `--panel-2` on `--panel` (modal-on-card, dropdown menus)
-- Level 3 (rare): `box-shadow: var(--shadow-hard)` — `4 px 4 px 0 var(--ink)` — for true overlays and for the page's single signature element
+- Level 3 (rare): `box-shadow: var(--shadow-hard)` — `4 px 4 px 0 var(--ink)` — for true overlays and for the page's single signature element (on the homepage: the search box, since 2026-12-11)
 
 ### The hard offset shadow
 
@@ -352,6 +352,12 @@ Paste that block into any prompt that asks AI to render UI for this codebase.
 ---
 
 ## Changelog
+
+- **2026-12-11** — Find first; the company asks only after the content. Owner verdict on the live site: the top-of-page "hire us" treatment was wrong. A go-to-market review, a design review and outside research on open-source catalogues run by service companies (Spatie, thoughtbot, Tailwind, shadcn, Datasette) agreed.
+  1. **Homepage leads with search.** A plain GET form to `/explore/?q=` takes the single `--shadow-hard` (it was the install block's since 2026-08-02; that call is reversed on purpose). Topic shortcuts, then "Picks we run" (four plugins from `heat-check.json` that have pages), then the install command (flat, hairline), then one TeamsFit band. The count left the headline; it sits in one line under the search box, next to its cohort label (the count gate refuses unregistered counts, so the placeholder carries none).
+  2. **The "Built by Intent Solutions" strip and partner artwork are gone from every page.** `main` takes the fixed-nav offset again (72px; 64px on phones), as before PR #1657. The Select Services Partner artwork appears once, in the footer's Intent Solutions column, and on `/about/` with the personal Claude Partner Badge, which left the homepage footer.
+  3. **Nav:** Explore, Skills, Docs, Learn, Community, "For teams" (links to the AI coding agent enablement service), Get Started. Cowork and Work Diary moved to the footer.
+  4. **One end-of-content block, `TeamsFit`,** replaces `DetailCta` on plugin and skill pages and the services line on docs and blog pages: what Intent Solutions takes on, what is not a fit, "Request an outcome" (outlined, never filled) and the readiness assessment. Browse pages (`/explore/`, `/skills/`) carry no services button; `CrossProperty` keeps only its blog links. `Hero.astro` (unused, old yellow) and `DetailCta.astro` deleted; the plugin repository link moved beside the install box.
 
 - **2026-08-02** — Neobrutalist pass. The audit that triggered it: 516 `border-radius` declarations lived in `marketplace/src`, of which **391 (75 %) were hardcoded pixel values bypassing the token** and 332 were visibly rounded (≥ 4 px). The constitution already said squared corners since 2026-05-31; the components had simply never been made to obey it. So this pass is two-thirds enforcement of a brand that already existed and one-third three new decisions.
 

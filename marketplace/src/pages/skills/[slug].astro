@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import DetailCta from '../../components/DetailCta.astro';
+import TeamsFit from '../../components/TeamsFit.astro';
 import skillsCatalog from '../../data/skills-catalog.json';
 
 export async function getStaticPaths() {
@@ -583,8 +583,8 @@ const cleanTools = (tools: string[]) =>
       </div>
     </section>
 
-    <!-- 8. Bottom CTA -->
-    <DetailCta installCommand={installCommand} pluginName={skill.parentPlugin.name} />
+    <!-- 8. Team rollout (Intent Solutions), after the content. -->
+    <TeamsFit placement="detail_teams" />
 
     <!-- 9. Related Skills (6, with tool pills) -->
     {relatedSkills.length > 0 && (

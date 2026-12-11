@@ -1,6 +1,7 @@
 ---
 // Company narrative: https://startaitools.com/deployment-thesis/; preserve product-specific claims below.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { servicesUrl, CODING_AGENTS_PATH } from '../lib/services-links';
 import CountProvenance from '../components/CountProvenance.astro';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -74,6 +75,13 @@ const faq = [
       <p>Jeremy Longshore founded Intent Solutions in Gulf Shores, Alabama, and built Tons of Skills from his work on production AI systems and the Claude Code ecosystem. He develops the marketplace in public, including its skill conventions, validation system, catalog, and operating documentation.</p>
       <h3>Built by Intent Solutions</h3>
       <p>Tons of Skills distributes reusable agent capabilities as part of Intent Solutions’ connected engineering work. Its public contributors and maintainers work through <a href="https://github.com/jeremylongshore/tons-of-skills-marketplace" target="_blank" rel="noopener noreferrer">GitHub</a>, while the <a href="https://startaitools.com/deployment-thesis/">deployment method</a> connects the tools to evaluations, teaching, and customer operating capability at <a href="https://intentsolutions.io/about/">Intent Solutions</a>.</p>
+      <p>Intent Solutions is a model-agnostic applied AI engineering company and a Select Services Partner in the Claude Partner Network. It helps engineering teams run AI coding agents in production: <a href={servicesUrl(CODING_AGENTS_PATH, 'about')} data-services-cta="about">AI coding agents for teams</a>.</p>
+      <div class="about-credentials">
+        <img src="/assets/claude-select-partner.svg" alt="Select Services Partner in the Claude Partner Network" width="600" height="190" loading="lazy" decoding="async" class="about-partner" />
+        <a href="https://www.credly.com/badges/ddf22fb4-0aa6-46b3-a93b-0b45b509e471/public_url" target="_blank" rel="noopener noreferrer" class="about-credly">
+          <img src="/claude-partner-badge.png" width="64" height="64" loading="lazy" decoding="async" alt="Claude Partner Badge for Claude Code, issued by Anthropic to Jeremy Longshore" />
+        </a>
+      </div>
       <p class="network-links"><strong>Related properties:</strong> <a href="https://oma.intentsolutions.io/about/">OMA</a>, <a href="https://learn.intentsolutions.io/page/about-us">Learn</a>, <a href="https://demos.intentsolutions.io/about/">Demos</a>, <a href="https://startaitools.com/about/">Start AI Tools</a>, <a href="https://diagnosticpro.io/about/">DiagnosticPro</a>, and <a href="https://hustlestats.io/about/">HustleStats</a>.</p>
     </section>
 
@@ -115,6 +123,10 @@ const faq = [
 </BaseLayout>
 
 <style>
+  .about-credentials { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem; }
+  .about-partner { width: 220px; max-width: 100%; height: auto; display: block; }
+  .about-credly { display: inline-flex; line-height: 0; border: 1px solid var(--rule); padding: 0.5rem; }
+
   .about-page { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5) var(--space-10); }
   .about-hero { padding: clamp(3rem, 8vw, 7rem) 0 var(--space-10); border-bottom: 1px solid var(--rule); }
   h1 { max-width: 16ch; margin: var(--space-3) 0; font-size: var(--text-3xl); line-height: 1.05; }
