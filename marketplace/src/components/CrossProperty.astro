@@ -16,6 +16,7 @@
  * translateY(-1px) hover, no gradients, no box-shadow lift.
  */
 import { getCollection } from 'astro:content';
+import { servicesUrl, SERVICES_PATH } from '../lib/services-links';
 
 interface Props {
   /** How many recent posts to surface. */
@@ -71,7 +72,7 @@ const fmtDate = (d: string | Date) =>
         <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-    <a class="xprop__cta xprop__cta--ghost" href="https://intentsolutions.io/" rel="noopener">
+    <a class="xprop__cta xprop__cta--ghost" href={servicesUrl(SERVICES_PATH, 'cross_property')} data-services-cta="cross_property" rel="noopener">
       Work with Intent Solutions
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
