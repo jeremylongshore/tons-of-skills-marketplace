@@ -1,5 +1,5 @@
 181ad71536c6b751af173e89a4335812442b01c3c6b54c48b4b9303bab2c49cf  .github/workflows/actionlint.yml
-7f5a6ea5473a60d678c326ec8dc787e58ae9148570c778db80b65c452501d097  .github/workflows/auto-bump-on-pr.yml
+55bab58facc11ed1694e7c9c95b624882e82f1c5108680f4d3b996209ef685ed  .github/workflows/auto-bump-on-pr.yml
 3506baf9e67ad5ce0cce1faba1dd964db0af9bc4b9aef5c97d1b0b01b03cc412  .github/workflows/auto-bump-test.yml
 0f16b188d99eaa24da439b94d7f4a663cb4f24fec0601bf74ad51d54e72a3abe  .github/workflows/capture-marketplace-compliance-baseline.yml
 ea15a17c3286d8d06923aa4b7c8e2696320c2399d9a3d2cfc89bde20a7c17bbd  .github/workflows/certification-expiry.yml

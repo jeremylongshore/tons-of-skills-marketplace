@@ -77,6 +77,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Auto-bump works again on pull requests that change plugins.** Since 2026-12-01 the bump job read its
+  skip directive from a one-file sparse checkout of the base commit in the workspace root, then checked out the
+  pull request head into the same directory. Files equal in both commits stayed unwritten, so the job failed with
+  "Cannot find module scripts/auto-bump-changed-plugins.mjs" and the merge tool refused the pull request. The
+  base copy now goes in its own directory and is removed once read.
 - **The local generated-content check now covers the search index.** CI has checked the unified search
   projection for drift since 2026-08-17, but `pnpm run validate:generated-content` (which
   `pnpm run check:changed -- --slow` runs) never did, so a stale search index passed locally and failed in CI.
