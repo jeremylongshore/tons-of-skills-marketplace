@@ -1513,6 +1513,34 @@ sources:
       - '*.log'
       - '**/__pycache__/**'
 
+  # ============================================================
+  # cocomem (CocoIndex, cocoindex-io/cocomem)
+  # Skill only: skills/cocomem plus the repository README and LICENSE.
+  # Not mirrored: the root Claude Code plugin manifest, whose hooks run the
+  # cocomem command at session start and after compaction.
+  # ============================================================
+
+  - name: cocomem
+    description: 'Local full-text search over Claude Code, Codex, Gemini CLI, opencode and Cursor session logs: SQLite FTS5 over the logs already on disk, nothing uploaded; CLI and stdio MCP server. This entry mirrors the cocomem skill, which runs the cocomem CLI (uv tool install cocomem, then cocomem init).'
+    repo: cocoindex-io/cocomem
+    source_path: .
+    target_path: plugins/productivity/cocomem
+    author:
+      name: CocoIndex
+      github: cocoindex-io
+      email: hi@cocoindex.io
+    license: Apache-2.0
+    category: productivity
+    verified: false
+    include:
+      - '/skills/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - '/.git/**'
+      - '**/node_modules/**'
+      - '**/*.log'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)
