@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CoworkGrid from '../components/CoworkGrid.astro';
 
@@ -523,17 +524,18 @@ const allPlugins = manifest.plugins;
     <div class="cowork-hero-stats">
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{heroPluginCount.toLocaleString()}+</span>
-        <span class="stat-label">Cowork-package-local plugins</span>
+        <span class="stat-label">Plugins</span>
       </div>
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{heroSkillCount.toLocaleString()}+</span>
-        <span class="stat-label">Cowork-package-local skills</span>
+        <span class="stat-label">Skills</span>
       </div>
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{categoryPackCount.toLocaleString()}</span>
-        <span class="stat-label">Cowork-package-local category packs</span>
+        <span class="stat-label">Category packs</span>
       </div>
     </div>
+    <CountProvenance classification="cowork-package-local" />
   </section>
 
   <!-- Mega download banner -->
@@ -541,7 +543,7 @@ const allPlugins = manifest.plugins;
     <div class="mega-banner">
       <div class="mega-info">
         <h2>Download Everything</h2>
-        <p>All <span data-count-provenance="cowork-package-local">{megaPluginCount.toLocaleString()} Cowork-package-local plugins</span> and <span data-count-provenance="cowork-package-local">{megaSkillCount.toLocaleString()} Cowork-package-local skills</span> in one zip</p>
+        <p>All <span data-count-provenance="cowork-package-local">{megaPluginCount.toLocaleString()} plugins</span> and <span data-count-provenance="cowork-package-local">{megaSkillCount.toLocaleString()} skills</span> in one zip</p>
         <div class="mega-stats">
           {megaZip && <span class="mega-stat">{megaZip.sizeFormatted}</span>}
         </div>
@@ -594,7 +596,7 @@ const allPlugins = manifest.plugins;
         autocomplete="off"
         aria-label="Search plugins by name"
       />
-      <p class="plugin-count-label" id="plugin-count" data-count-provenance="cowork-package-local">Showing all {allPlugins.length.toLocaleString()} Cowork-package-local plugins</p>
+      <p class="plugin-count-label" id="plugin-count" data-count-provenance="cowork-package-local">Showing all {allPlugins.length.toLocaleString()} plugins</p>
 
       <div class="plugin-list" id="plugin-list">
         {allPlugins.map(plugin => (
@@ -721,8 +723,8 @@ const allPlugins = manifest.plugins;
 
         if (pluginCount) {
           pluginCount.textContent = query
-            ? `Showing ${visible.toLocaleString()} of ${items.length.toLocaleString()} Cowork-package-local plugins`
-            : `Showing all ${items.length.toLocaleString()} Cowork-package-local plugins`;
+            ? `Showing ${visible.toLocaleString()} of ${items.length.toLocaleString()} plugins`
+            : `Showing all ${items.length.toLocaleString()} plugins`;
         }
       });
     }

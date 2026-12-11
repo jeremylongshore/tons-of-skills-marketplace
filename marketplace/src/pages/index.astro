@@ -139,7 +139,7 @@ const topics: Array<[string, string]> = [
     ['MCP servers', 'mcp'],
     ['Code review', 'code review'],
 ];
-const pageDescription = `${fmt(totalSkills)} marketplace-visible agent skills across ${fmt(totalPlugins)} catalog plugins for AI coding agents. Free and open source.`;
+const pageDescription = `${fmt(totalSkills)} agent skills across ${fmt(totalPlugins)} catalog plugins for AI coding agents. Free and open source.`;
 ---
 
 <BaseLayout
@@ -202,7 +202,7 @@ const pageDescription = `${fmt(totalSkills)} marketplace-visible agent skills ac
         </form>
 
         <p class="home-counts">
-            {fmt(totalSkills)} marketplace-visible skills
+            {fmt(totalSkills)} skills
             <span class="home-meta-sep">·</span> {fmt(totalPlugins)} plugins
             <span class="home-meta-sep">·</span> {fmt(totalAgents)} agents
             {installsDisplay && (<><span class="home-meta-sep">·</span> {installsDisplay} installs</>)}

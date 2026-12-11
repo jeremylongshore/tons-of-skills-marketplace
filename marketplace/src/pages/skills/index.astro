@@ -24,7 +24,7 @@ const firstPageSkills = _rawCatalog.skills.slice(0, PAGE_SIZE).map((skill: any) 
 }));
 
 const pageTitle = 'Skills (Embedded in Plugins)';
-const pageDescription = `Browse ${_rawCatalog.count} marketplace-visible agent skills embedded in plugins across ${_rawCatalog.categories.length} categories`;
+const pageDescription = `Browse ${_rawCatalog.count} agent skills embedded in plugins across ${_rawCatalog.categories.length} categories`;
 
 const allTools = _rawCatalog.allowedToolsUsed;
 ---
@@ -235,7 +235,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
   <div class="skills-header">
     <div class="skills-header-content">
       <h1 class="skills-title">Skills Directory</h1>
-      <p class="skills-subtitle"><strong style="font-family: var(--font-mono); color: var(--primary);">{_rawCatalog.count}</strong> marketplace-visible skills across {_rawCatalog.categories.length} categories. Download plugins with <a href="/cowork" style="color: var(--primary); text-decoration: underline;">Cowork</a> or install via CLI.</p>
+      <p class="skills-subtitle"><strong style="font-family: var(--font-mono); color: var(--primary);">{_rawCatalog.count}</strong> skills across {_rawCatalog.categories.length} categories. Download plugins with <a href="/cowork" style="color: var(--primary); text-decoration: underline;">Cowork</a> or install via CLI.</p>
       <CountProvenance cohort="marketplace-visible" />
     </div>
   </div>
@@ -288,6 +288,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
           Clear Filters
         </button>
       </div>
+      <CountProvenance classification="query-result-local" class="count-provenance--start" />
     </div>
   </div>
 
@@ -455,7 +456,7 @@ const allTools = _rawCatalog.allowedToolsUsed;
     function updateResultsCount(shown, total) {
       const el = document.getElementById('results-count');
       if (el) {
-        el.innerHTML = `<span data-count-provenance="query-result-local">Showing ${shown} of ${total} query-result-local skills</span>`;
+        el.innerHTML = `<span data-count-provenance="query-result-local">Showing ${shown} of ${total} skills</span>`;
       }
     }
 

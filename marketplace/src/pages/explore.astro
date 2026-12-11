@@ -20,7 +20,7 @@ const _rawStats = JSON.parse(
 ).stats;
 
 const pageTitle = 'Explore Plugins & Skills';
-const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins and ${_rawStats.totalSkills} marketplace-visible skills in one place. Find exactly what you need with instant fuzzy search.`;
+const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins and ${_rawStats.totalSkills} agent skills in one place. Find exactly what you need with instant fuzzy search.`;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
@@ -398,7 +398,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       </div>
       <div class="hero-stat">
         <span>{_rawStats.totalSkills}</span>
-        Marketplace-visible skills
+        Skills
       </div>
       <div class="hero-stat">
         <span>{_rawStats.categories.length}</span>
@@ -478,6 +478,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
     <div id="results-more" class="results-more" hidden>
       <button type="button" id="results-more-btn">Show more</button>
     </div>
+    <CountProvenance classification="entity-local" class="count-provenance--start" />
   </div>
 
   <!-- Search & Filter Logic -->
@@ -641,7 +642,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         metaParts.push(`<span>Docs · ${escHtml(item.category)}</span>`);
       }
       if (item.skillCount > 0) {
-        metaParts.push(`<span data-count-provenance="entity-local">${item.skillCount} entity-local skills</span>`);
+        metaParts.push(`<span data-count-provenance="entity-local">${item.skillCount} skills</span>`);
       }
       const metaHtml = metaParts.length
         ? `<small>${metaParts.join(' · ')}</small>`

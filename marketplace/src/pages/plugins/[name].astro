@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../../components/CountProvenance.astro';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -130,7 +131,7 @@ statsItems.push({
           {hasComponentSkillCount && (
             <div class="stat-item">
               <span class="stat-value" data-count-provenance="plugin-local">{componentSkillCount.toLocaleString()}</span>
-              <span class="stat-label">plugin-local skills</span>
+              <span class="stat-label">Skills</span>
             </div>
           )}
           {statsItems.map((stat, i) => (
@@ -144,6 +145,7 @@ statsItems.push({
           ))}
         </div>
       )}
+      <CountProvenance classification="plugin-local" class="count-provenance--start" />
 
       <!-- 5. Installation -->
       <div class="section">
@@ -181,7 +183,7 @@ statsItems.push({
       {hasSkills ? (
         <div class="section skills-section">
           <div class="skills-header">
-            <h2>Skills ({pluginSkillCount.toLocaleString()}) <small data-count-provenance="plugin-local">plugin-local skills</small></h2>
+            <h2>Skills <small data-count-provenance="plugin-local">{pluginSkillCount.toLocaleString()} in this plugin</small></h2>
             {hasMultipleSkills && (
               <button class="expand-all-btn" id="expand-all-btn">Expand All</button>
             )}

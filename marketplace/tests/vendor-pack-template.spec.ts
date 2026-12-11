@@ -72,7 +72,7 @@ test('the hub reports actual per-pack ranges and Sentry uses the shared theme', 
     const low = Math.min(...counts);
     const high = Math.max(...counts);
     const label = low === high ? `${low}` : `${low}–${high}`;
-    expect(normalize(tiers[index])).toContain(`${label} vendor-pack-local skills per pack`);
+    expect(normalize(tiers[index])).toContain(`${label} skills per pack`);
   }
   await page.goto('/learn/sentry/');
   await expect(page.locator('.pack-hero')).toHaveClass(/vendor-default/);
@@ -99,17 +99,17 @@ test('every vendor route retains its own content and local count provenance', as
         `Complete ${vendor.name} integration covering ${vendor.description.toLowerCase()}.`,
       );
 
-      const tier = countOnly.has(vendor.id) ? '' : `${vendor.tier} - `;
+      const tier = countOnly.has(vendor.id) ? '' : ` · ${vendor.tier}`;
       const counts = page.locator('[data-count-provenance="vendor-pack-local"]');
       expect((await counts.allTextContents()).map(normalize)).toEqual([
-        `${tier}${vendor.skillCount} vendor-pack-local skills`,
+        `${vendor.skillCount} skills${tier}`,
         ...vendor.categories.map(
-          (category) => `${category.skills.length} vendor-pack-local skills`,
+          (category) => `${category.skills.length} skills`,
         ),
       ]);
       expect((await page.locator('.category-title').allTextContents()).map(normalize)).toEqual(
         vendor.categories.map(
-          (category) => `${category.name} ${category.skills.length} vendor-pack-local skills`,
+          (category) => `${category.name} ${category.skills.length} skills`,
         ),
       );
       expect((await page.locator('.skill-slot').allTextContents()).map(normalize)).toEqual(

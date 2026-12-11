@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../../components/CountProvenance.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import vendorPacks from '../../data/vendor-packs.json';
 
@@ -172,16 +173,18 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
     <div class="hero-stats">
       <div class="hero-stat">
         <span data-count-provenance="learning-hub-aggregate">{vendorPacks.vendors.length}</span>
-        learning-hub-aggregate vendor packs
+        vendor packs
       </div>
       <div class="hero-stat">
         <span data-count-provenance="learning-hub-aggregate">{vendorPacks.vendors.reduce((acc, v) => acc + v.skillCount, 0)}</span>
-        learning-hub-aggregate skills across packs
+        skills across packs
       </div>
     </div>
+    <CountProvenance classification="learning-hub-aggregate" />
   </section>
 
   <section class="vendors-section">
+    <CountProvenance classification="vendor-pack-local" />
     {tierOrder.map(tier => {
       const tierVendors = sortedVendors.filter(v => v.tier === tier);
       const tierInfo = vendorPacks.tiers[tier];
@@ -198,7 +201,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
               {tierInfo.badge}
             </span>
             <span class="tier-description">
-              <span data-count-provenance="vendor-pack-local">{tierCounts.label} vendor-pack-local skills per pack</span>
+              <span data-count-provenance="vendor-pack-local">{tierCounts.label} skills per pack</span>
             </span>
           </div>
 
@@ -210,7 +213,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
                 </div>
                 <p class="vendor-description">{vendor.description}</p>
                 <div class="vendor-meta">
-                  <span class="skill-count" data-count-provenance="vendor-pack-local">{vendor.skillCount} vendor-pack-local skills</span>
+                  <span class="skill-count" data-count-provenance="vendor-pack-local">{vendor.skillCount} skills</span>
                   <span class="install-hint">View Pack</span>
                 </div>
               </a>

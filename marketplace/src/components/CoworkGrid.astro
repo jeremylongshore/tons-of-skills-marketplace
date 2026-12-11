@@ -179,15 +179,15 @@ if (manifest?.plugins) {
 
         {bundle && (
           <div class="cowork-stats">
-            <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundle.pluginCount.toLocaleString()} Cowork-package-local plugins</span>
-            {hasBundleSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundleSkillCount.toLocaleString()} Cowork-package-local skills</span>}
+            <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundle.pluginCount.toLocaleString()} plugins</span>
+            {hasBundleSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundleSkillCount.toLocaleString()} skills</span>}
           </div>
         )}
 
         {plugin && (
           <div class="cowork-stats">
-            {hasPluginSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{pluginSkillCount.toLocaleString()} Cowork-package-local skills</span>}
-            {plugin.commands > 0 && <span class="cowork-stat" data-count-provenance="cowork-package-local">{plugin.commands.toLocaleString()} Cowork-package-local commands</span>}
+            {hasPluginSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{pluginSkillCount.toLocaleString()} skills</span>}
+            {plugin.commands > 0 && <span class="cowork-stat" data-count-provenance="cowork-package-local">{plugin.commands.toLocaleString()} commands</span>}
           </div>
         )}
 
