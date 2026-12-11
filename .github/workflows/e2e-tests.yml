@@ -1,7 +1,7 @@
 name: E2E Tests
 
 # Heavy tests — Playwright UI suite + production-e2e against tonsofskills.com.
-# Combined runtime ~14 min. Trigger policy is tiered:
+# The UI suite is sharded across three runners (~5-6 min wall clock, was ~14). Trigger policy is tiered:
 #
 #   1. Path-filtered PRs — only fire when the diff actually touches UI surface
 #      that could break visually. Catalog-only PRs, doc PRs, plugin-content
@@ -84,11 +84,23 @@ concurrency:
 jobs:
   # Playwright UI tests against a locally-built marketplace. PROOF GATE for
   # UI-touching PRs — catches breakage before it reaches production.
-  playwright-tests:
+  #
+  # Sharded across three runners (2026-12-11). The single-runner job took
+  # ~14 min, ~11 of them in one `playwright test` invocation at workers=1, and
+  # it was the critical path of every UI PR. Each shard runs a third of the
+  # same suite (all three projects, both browsers, retries unchanged) under
+  # the same workers=1 conditions as before, so the verification is identical;
+  # only the wall-clock changes. The a11y specs run inside the shards exactly
+  # once — the old separate "a11y baseline" step re-ran all of them a second
+  # time (~2 min) after the main run had already executed them.
+  playwright-shard:
+    name: playwright (shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
-    # Deploy-completion events are production-e2e's lane (tier 4); this job
-    # keeps its existing PR / push:main / dispatch triggers only.
     if: github.event_name != 'workflow_run'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
 
@@ -117,21 +129,10 @@ jobs:
           cd marketplace
           npm run build
 
-      - name: Run Playwright tests
+      - name: Run Playwright tests (shard ${{ matrix.shard }}/3)
         run: |
           cd marketplace
-          npx playwright test --reporter=html,github
-        env:
-          CI: true
-
-      # A11y smoke tests (issue #588) — gate-wired-but-non-blocking. The spec
-      # baselines the current violation count per page; cleanup is tracked
-      # separately under the a11y-cleanup-followup workstream. Run explicitly
-      # so the result shows up as its own CI step.
-      - name: Run a11y baseline tests
-        run: |
-          cd marketplace
-          npx playwright test tests/a11y/ --reporter=list
+          npx playwright test --shard=${{ matrix.shard }}/3 --reporter=html,github
         env:
           CI: true
 
@@ -139,7 +140,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: marketplace/playwright-report/
           retention-days: 30
 
@@ -147,7 +148,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-screenshots
+          name: test-screenshots-${{ matrix.shard }}
           path: marketplace/test-results/screenshots/
           retention-days: 30
 
@@ -155,9 +156,22 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: test-videos
+          name: test-videos-${{ matrix.shard }}
           path: marketplace/test-results/**/video.webm
           retention-days: 7
+
+  # Keeps the check name `playwright-tests` that the merge guard requires. It
+  # passes only when every shard passed; a failed, cancelled or skipped shard
+  # fails it.
+  playwright-tests:
+    runs-on: ubuntu-latest
+    needs: playwright-shard
+    if: always() && github.event_name != 'workflow_run'
+    steps:
+      - name: All Playwright shards passed
+        run: |
+          echo "shards: ${{ needs.playwright-shard.result }}"
+          test "${{ needs.playwright-shard.result }}" = "success"
 
   # Production E2E against live tonsofskills.com. No build needed — drives a
   # real browser against the deployed site. Useful for detecting deploy/CDN
