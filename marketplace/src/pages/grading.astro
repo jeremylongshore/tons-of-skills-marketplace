@@ -293,7 +293,7 @@ const GRADE_BANDS = [
           A short, focused skill with complete frontmatter, a tight Overview, numbered Instructions, an Output contract,
           and one supporting reference file. Notice how every element maps to a rubric line.
         </p>
-        <pre class="grading__code"><code>{`---
+        <pre class="grading__code" tabindex="0"><code>{`---
 name: ansible-playbook-creator
 description: |
   Generate production-ready Ansible playbooks. Use when automating server
@@ -356,7 +356,7 @@ Output: playbook with system role + nginx role + certbot role.
           A common shape we see in PRs that fail the prescreen: required fields present but description is weak, no
           references/, body is mostly prose with few numbered steps. Each delta below is one or more rubric points.
         </p>
-        <pre class="grading__code"><code>{`---
+        <pre class="grading__code" tabindex="0"><code>{`---
 name: AnsiblePlaybookGenerator   # ⚠ not kebab-case → Name Conventions -2
 description: I can generate Ansible playbooks for you.   # ⚠ first person + no "Use when" / no "Trigger with" → Discoverability -4, Desc Quality -2
 allowed-tools: "*"   # ⚠ wildcard, not scoped → ignored by rubric but Tier 2 production gate will flag
@@ -458,7 +458,7 @@ You can configure it with various options.`}</code></pre>
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--signal, var(--green-400));
+    color: var(--primary);
     margin: 0 0 0.5rem;
   }
   .grading__hero h1 {
@@ -547,7 +547,7 @@ You can configure it with various options.`}</code></pre>
   }
   .grading__cat-max {
     font-family: var(--font-mono);
-    color: var(--signal, var(--green-400));
+    color: var(--primary);
     font-size: 0.9rem;
   }
   .grading__cat-intent {
@@ -618,12 +618,12 @@ You can configure it with various options.`}</code></pre>
     transition: border-color 0.15s ease;
   }
   .grading__btn:hover {
-    border-color: var(--signal, var(--green-400));
+    border-color: var(--primary);
   }
   .grading__btn--primary {
     background: var(--signal, var(--green-400));
     color: #000;
-    border-color: var(--signal, var(--green-400));
+    border-color: var(--primary);
   }
   code {
     font-family: var(--font-mono);

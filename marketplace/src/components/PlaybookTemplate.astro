@@ -166,7 +166,7 @@ const minutes = readingMinutes(words);
 
     .playbook-layout {
       display: grid;
-      grid-template-columns: 250px 1fr;
+      grid-template-columns: 250px minmax(0, 1fr);
       gap: 3rem;
       align-items: start;
     }
@@ -184,7 +184,7 @@ const minutes = readingMinutes(words);
 
     .toc-nav { display: flex; flex-direction: column; gap: 0.5rem; }
 
-    .toc-nav a {
+    .toc-nav :global(a) {
       display: block;
       color: var(--text-2, var(--brand-mid-gray));
       font-size: 0.875rem;
@@ -193,20 +193,28 @@ const minutes = readingMinutes(words);
       transition: all var(--transition-fast, 150ms ease);
     }
 
-    .toc-nav a:hover {
+    .toc-nav :global(a:hover) {
       color: var(--primary);
       border-left-color: var(--primary);
       background: var(--primary-tint, oklch(67.242% 0.1308 38.76 / 0.05));
     }
 
-    .toc-nav a.active {
+    .toc-nav :global(a.active) {
       color: var(--primary);
       border-left-color: var(--primary);
       font-weight: 600;
     }
 
     /* Content typography */
-    .playbook-content { max-width: 800px; }
+    .playbook-content { max-width: 800px; min-width: 0; }
+
+    /* A table or long token must not make the page wider than the screen: cells wrap. */
+    .playbook-content :global(th),
+    .playbook-content :global(td),
+    .playbook-content :global(p),
+    .playbook-content :global(li) {
+      overflow-wrap: anywhere;
+    }
 
     .playbook-content :global(h2) {
       font-size: 2rem;
@@ -336,7 +344,7 @@ const minutes = readingMinutes(words);
 
     .footer-nav {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1.5rem;
       margin-bottom: 2rem;
     }
@@ -389,14 +397,14 @@ const minutes = readingMinutes(words);
 
     /* Responsive */
     @media (max-width: 1024px) {
-      .playbook-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .playbook-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .toc-sidebar { display: none; }
     }
 
     @media (max-width: 640px) {
       .playbook-header { padding: 1.5rem 0; }
       .playbook-main { padding: 2rem 0; }
-      .footer-nav { grid-template-columns: 1fr; }
+      .footer-nav { grid-template-columns: minmax(0, 1fr); }
       .nav-next { margin-left: 0; }
       .playbook-meta { flex-wrap: wrap; }
     }

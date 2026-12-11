@@ -47,6 +47,11 @@ test.describe('HTML preview structure', () => {
     const normalizedExpected = await page.evaluate((html) => {
       const template = document.createElement('template');
       template.innerHTML = html;
+      // The page makes scrollable code blocks keyboard-reachable (public/scripts/scroll-regions.js).
+      // Apply the same rule to the expected markup so the comparison stays exact.
+      for (const pre of template.content.querySelectorAll('pre:not([tabindex])')) {
+        pre.setAttribute('tabindex', '0');
+      }
       return template.innerHTML;
     }, expectedPreview);
     expect(previewHtml).toBe(normalizedExpected);
@@ -56,6 +61,11 @@ test.describe('HTML preview structure', () => {
     const normalizedSource = await page.evaluate((html) => {
       const template = document.createElement('template');
       template.innerHTML = html;
+      // The page makes scrollable code blocks keyboard-reachable (public/scripts/scroll-regions.js).
+      // Apply the same rule to the expected markup so the comparison stays exact.
+      for (const pre of template.content.querySelectorAll('pre:not([tabindex])')) {
+        pre.setAttribute('tabindex', '0');
+      }
       return template.innerHTML;
     }, candidate!.content);
     expect(fullHtml).toBe(normalizedSource);

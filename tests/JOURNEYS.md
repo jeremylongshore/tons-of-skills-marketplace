@@ -145,16 +145,16 @@ the iOS Safari >5000-char-line crash regression.
 
 **Persona:** Maya (Marketplace Consumer), a11y variant. Issue #588.
 
-| #   | Step                                | Coverage                                                                                                               |
-| --- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 1   | Land on `/` with screen reader      | `marketplace/tests/a11y/homepage.a11y.spec.ts` (axe-core, WCAG 2.0/2.1 A+AA)                                           |
-| 2   | Tab to hero search → focus visible  | `(uncovered)` — focus-management is part of axe's `focus-order-semantics` rule but not all keyboard journeys           |
-| 3   | Search submit redirects to /explore | a11y spec covers `/explore/` chrome (results-grid excluded; tracked by REQ-021)                                        |
-| 4   | Filter UI on /explore is accessible | a11y spec scans `/explore/` excluding `#results-grid` (the catalog cards themselves are covered by detail pages)       |
-| 5   | Plugin detail page is accessible    | a11y spec covers `/plugins/git-commit-smart/` as representative                                                        |
-| 6   | Skill detail page is accessible     | a11y spec covers `/skills/cursor-advanced-composer/` as representative                                                 |
-| 7   | Docs hub navigable by keyboard      | a11y spec covers `/docs/`                                                                                              |
-| 8   | Color-contrast meets WCAG AA        | Day-one baseline ceiling: 5 violations per page (currently passing at 1–3). `TODO(a11y-cleanup-followup)`: drive to 0. |
+| #   | Step                                | Coverage                                                                                                         |
+| --- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | Land on `/` with screen reader      | `marketplace/tests/a11y/axe-wcag22.spec.ts` (axe-core, WCAG 2.0/2.1/2.2 A+AA)                                    |
+| 2   | Tab to hero search → focus visible  | `(uncovered)` — focus-management is part of axe's `focus-order-semantics` rule but not all keyboard journeys     |
+| 3   | Search submit redirects to /explore | a11y spec covers `/explore/` chrome (results-grid excluded; tracked by REQ-021)                                  |
+| 4   | Filter UI on /explore is accessible | a11y spec scans `/explore/` excluding `#results-grid` (the catalog cards themselves are covered by detail pages) |
+| 5   | Plugin detail page is accessible    | a11y spec covers `/plugins/git-commit-smart/` as representative                                                  |
+| 6   | Skill detail page is accessible     | a11y spec covers `/skills/cursor-advanced-composer/` as representative                                           |
+| 7   | Docs hub navigable by keyboard      | a11y spec covers `/docs/`                                                                                        |
+| 8   | Color-contrast meets WCAG AA        | No allowance: zero violations per page in both themes, across every page family, since 2026-12-11.               |
 
 ---
 
