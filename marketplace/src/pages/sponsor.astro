@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicesNote from '../components/ServicesNote.astro';
+import { REQUEST_PATH } from '../lib/services-links';
 import CountProvenance from '../components/CountProvenance.astro';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -729,6 +731,12 @@ const seo = {
           <p style="margin-top: 1rem; color: var(--brand-mid-gray); font-size: 0.875rem;">
             jeremy@intentsolutions.io
           </p>
+          <ServicesNote
+            placement="sponsor"
+            lead="Need a custom build or consulting rather than a sponsorship?"
+            label="Request an outcome from Intent Solutions"
+            path={REQUEST_PATH}
+          />
         </div>
       </div>
     </section>
