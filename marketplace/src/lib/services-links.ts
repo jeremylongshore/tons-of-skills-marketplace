@@ -10,14 +10,13 @@
 const SITE = 'https://intentsolutions.io';
 
 export type ServicesPlacement =
-  | 'detail_cta'
-  | 'cross_property'
-  | 'nav'
-  | 'partner_strip'
+  | 'nav_teams'
   | 'footer'
-  | 'hero'
-  | 'blog_end'
+  | 'about'
+  | 'home_band'
+  | 'detail_teams'
   | 'docs_end'
+  | 'blog_end'
   | 'sponsor';
 
 /**

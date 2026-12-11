@@ -12,11 +12,14 @@
  * dual-published copy at /blog/, so the outbound link reinforces the original
  * rather than the syndicated duplicate.
  *
+ * No services button here (removed 2026-12-11): /explore/ and /skills/ are
+ * browse pages, and the company ask lives in the nav ("For teams"), the
+ * footer and the TeamsFit block after content on detail pages.
+ *
  * Styling follows marketplace/DESIGN.md: panel background, 1px --rule border,
  * translateY(-1px) hover, no gradients, no box-shadow lift.
  */
 import { getCollection } from 'astro:content';
-import { servicesUrl, SERVICES_PATH } from '../lib/services-links';
 
 interface Props {
   /** How many recent posts to surface. */
@@ -68,12 +71,6 @@ const fmtDate = (d: string | Date) =>
   <div class="xprop__actions">
     <a class="xprop__cta" href="https://startaitools.com/posts/" rel="noopener">
       Read the engineering blog
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <a class="xprop__cta xprop__cta--ghost" href={servicesUrl(SERVICES_PATH, 'cross_property')} data-services-cta="cross_property" rel="noopener">
-      Work with Intent Solutions
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -193,13 +190,6 @@ const fmtDate = (d: string | Date) =>
                 background-color var(--duration-fast, 120ms) var(--ease-out, ease);
   }
   .xprop__cta:hover { transform: translateY(-1px); }
-
-  .xprop__cta--ghost {
-    background: transparent;
-    color: var(--ink);
-    border-color: var(--rule);
-  }
-  .xprop__cta--ghost:hover { background: var(--signal-tint); border-color: var(--signal-edge); }
 
   @media (min-width: 48rem) {
     .xprop__posts { grid-template-columns: repeat(3, 1fr); }

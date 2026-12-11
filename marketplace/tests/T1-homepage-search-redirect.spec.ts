@@ -3,6 +3,9 @@ import { test, expect } from '@playwright/test';
 /**
  * T1: Homepage → search entry point
  *
+ * 2026-12-11: the homepage search is back as a GET form to /explore/?q=.
+ * The history below explains the earlier removal.
+ *
  * REWRITTEN 2026-08-02 (neobrutalist pass). The homepage used to carry a hero
  * search input (`#hero-search-input`) plus All/Plugins/Skills toggle buttons
  * whose only job was to bounce the visitor to /explore with a type filter. The
@@ -30,14 +33,17 @@ test.describe('Homepage search entry point', () => {
     await page.screenshot({ path: 'test-results/screenshots/T1-homepage-search.png' });
   });
 
-  test('homepage no longer carries its own search input', async ({ page }) => {
+  test('homepage search sends the query to /explore', async ({ page }) => {
+    // 2026-12-11: the homepage leads with search again (owner-approved
+    // reversal of the 2026-08-02 "install is the only action" call). It is a
+    // plain GET form, so it must work without any script.
     await page.goto('/');
-
-    // Guards the design decision rather than merely tolerating it: if a hero
-    // search is ever re-added to the homepage, this fails and forces the
-    // "one action per page" call to be made deliberately, not by drift.
-    await expect(page.locator('#hero-search-input')).toHaveCount(0);
-    await expect(page.locator('button.toggle-btn')).toHaveCount(0);
+    const input = page.locator('#home-search-input');
+    await expect(input).toBeVisible();
+    await input.fill('terraform');
+    await page.locator('.home-search-submit').click();
+    await expect(page).toHaveURL(/\/explore\/\?q=terraform/);
+    await expect(page.locator('#main-search')).toHaveValue('terraform');
   });
 
   test('should have navigation link to explore or skills', async ({ page }) => {

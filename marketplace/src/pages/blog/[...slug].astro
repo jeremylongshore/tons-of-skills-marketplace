@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServicesNote from '../../components/ServicesNote.astro';
-import { SERVICES_PATH } from '../../lib/services-links';
+import TeamsFit from '../../components/TeamsFit.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -58,12 +57,7 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
       <div class="prose">
         <Content />
       </div>
-      <ServicesNote
-        placement="blog_end"
-        lead="Need a team to do this for you?"
-        label="See Intent Solutions services"
-        path={SERVICES_PATH}
-      />
+      <TeamsFit placement="blog_end" />
     </div>
   </article>
 </BaseLayout>
