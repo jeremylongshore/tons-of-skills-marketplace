@@ -474,6 +474,19 @@ Nothing publishes without the `npm-production` approval.
   keywords (for example `Freshie`, `curated mirror`, `sync-external`, `ci-required`, `auto-bump`).
   Add to it with `brain_capture` then `brain_govern`. Outside contributors and hosted CI have no
   path to it and do not need one.
+- **Give every capture a subject key.** The knowledge base replaces an older memory only when a
+  new one declares the same subject, so a capture without one never retires anything. Keys are
+  `ccpi.<area>.<topic>`, lower case, with these areas: `ci`, `validator`, `sync`, `release`,
+  `freshie`, `site`, `governance`. In use on 2026-12-10: `ccpi.ci.hooks`, `ccpi.ci.python-tests`,
+  `ccpi.ci.required-checks`, `ccpi.ci.review-lanes`, `ccpi.freshie.authority`,
+  `ccpi.freshie.jrig-proofs`, `ccpi.freshie.runs`, `ccpi.governance.context-layer`,
+  `ccpi.governance.partner`, `ccpi.site.clutter`, `ccpi.sync.schedule`. Reuse a key when the new
+  memory is the current answer to the same question; make a new one otherwise.
+- **A captured lesson or decision carries a fixed header:** the repository, the revision it was
+  checked at, the sources read, what was wrong or undecided, the correction or decision, how it was
+  verified, and which older memory it supersedes. Check a memory's premise against the tree before
+  acting on it; on 2026-12-10, 16 of this repository's memories described things that had since
+  changed.
 - **Stored tracker notes (`bd remember`) are retired for new knowledge in this repository.** This
   overrides the `bd remember` line in the generated Beads block below, which `bd setup` rewrites.
 - **Nothing private goes in a tracker note, title or closure.** Tracker data is pushed to a ref on
