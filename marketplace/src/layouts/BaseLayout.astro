@@ -758,6 +758,63 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                 grid-template-columns: 1fr;
             }
 
+            /* With footer-accordion.js, each group is one 48px row that opens
+               its links, so the site map is four rows instead of a screenful.
+               Without the script these rules never apply and every link shows. */
+            .footer-columns:has(.is-collapsible) {
+                gap: 0;
+                border-top: 1px solid var(--border);
+            }
+
+            .footer-col.is-collapsible:not(:last-child) {
+                border-bottom: 1px solid var(--border);
+            }
+
+            .footer-col.is-collapsible h5 {
+                margin: 0;
+            }
+
+            .footer-col :global(.footer-toggle) {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                min-height: 48px;
+                padding: 0;
+                background: none;
+                border: 0;
+                color: var(--ink-2);
+                font: inherit;
+                letter-spacing: inherit;
+                text-transform: inherit;
+                cursor: pointer;
+            }
+
+            .footer-col :global(.footer-toggle:hover),
+            .footer-col :global(.footer-toggle:focus-visible) {
+                color: var(--ink);
+            }
+
+            .footer-col :global(.footer-toggle svg) {
+                transition: transform var(--duration-fast);
+            }
+
+            .footer-col :global(.footer-toggle[aria-expanded='true'] svg) {
+                transform: rotate(180deg);
+            }
+
+            .footer-col.is-collapsible:not(.is-open) ul {
+                display: none;
+            }
+
+            .footer-col.is-collapsible.is-open ul {
+                padding-bottom: var(--space-3);
+            }
+
+            .footer-col.is-collapsible .footer-partner-plate {
+                margin-block: var(--space-3);
+            }
+
             footer {
                 margin-top: var(--space-6);
             }
@@ -930,5 +987,8 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
 
     <!-- Mobile Menu Script -->
     <script is:inline src="/scripts/mobile-menu.js"></script>
+
+    <!-- Footer site map: one tappable row per group on phones -->
+    <script is:inline src="/scripts/footer-accordion.js"></script>
 </body>
 </html>
