@@ -286,7 +286,10 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             font-size: 1.2rem;
             letter-spacing: -0.01em;
             color: var(--ink);
+            white-space: nowrap;
         }
+
+        .logo { flex-shrink: 0; }
 
         .nav-links {
             display: flex;
@@ -296,14 +299,15 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             font-family: var(--font-body);
         }
 
-        /* Tighter gaps on mid widths keep the row on one line. Cowork and the
-           Work Diary moved to the footer on 2026-12-11 so the row fits. */
-        @media (min-width: 769px) and (max-width: 1199px) {
+        /* Tighter gaps on mid widths keep the row on one line. The Work Diary
+           moved to the footer on 2026-12-11 so the row fits. */
+        @media (min-width: 1024px) and (max-width: 1199px) {
             .nav-links { gap: 1.25rem; }
         }
 
         .nav-links a {
             color: var(--text-2);
+            white-space: nowrap;
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 500;
@@ -644,7 +648,11 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         }
 
         /* Mobile Styles */
-        @media (max-width: 768px) {
+        /* The full nav (eight items plus the wordmark) needs about 1,000px.
+           Below that the row used to crush: the wordmark wrapped to three
+           lines and links to two (seen live at ~876px, 2026-12-11). So the
+           hamburger drawer takes over from 1023px down, not 768px. */
+        @media (max-width: 1023px) {
             nav {
                 padding: 0.75rem 1.5rem;
             }
@@ -696,6 +704,9 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                 display: block;
             }
 
+        }
+
+        @media (max-width: 768px) {
             main {
                 padding-top: 64px;
             }
@@ -756,6 +767,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             <li><a href="/skills" aria-current={currentPath.startsWith('/skills') ? 'page' : undefined}>Skills</a></li>
             <li><a href="/docs" aria-current={currentPath.startsWith('/docs') ? 'page' : undefined}>Docs</a></li>
             <li><a href="/learning" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
+            <li><a href="/cowork" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
             <li><a href="/community" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
             <li><a href={servicesUrl(CODING_AGENTS_PATH, 'nav_teams')} data-services-cta="nav_teams">For teams</a></li>
             <li><a href="/getting-started" class="nav-cta">Get Started</a></li>
