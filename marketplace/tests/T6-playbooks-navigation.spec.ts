@@ -22,7 +22,7 @@ test.describe('Playbooks Navigation (Real-world Scenarios)', () => {
 
       // Find playbook cards/links
       const playbookLinks = page.locator('a[href*="/playbooks/"]').filter({
-        hasNot: page.locator('a[href="/playbooks"]') // Exclude self-link
+        hasNot: page.locator('a[href="/playbooks/"]') // Exclude self-link
       });
 
       const count = await playbookLinks.count();

@@ -48,7 +48,7 @@ The first draft of the new home sentence tried to do too much. It explained Fram
 
 The final sentence on the home is:
 
-> Read the builds, evaluations, failures, and operating lessons behind the work. [How the work connects](/deployment-thesis/) explains the relationship between engineering, Labs, Evals, Demos, Learn, reusable tools, and products.
+> Read the builds, evaluations, failures, and operating lessons behind the work. [How the work connects](https://startaitools.com/deployment-thesis/) explains the relationship between engineering, Labs, Evals, Demos, Learn, reusable tools, and products.
 
 Two sentences. One sentence points at the journal; the next sentence points at the canonical. The About page does the same, with two sentences pointing at the canonical from the FAQ block.
 

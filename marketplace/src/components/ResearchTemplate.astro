@@ -38,6 +38,11 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} | Research | Claude Code Plugins</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={currentUrl}>
+  <meta property="og:url" content={currentUrl}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="article">
 
   <!-- This template does NOT use BaseLayout, so everything below has to be
        declared here. Three things were missing, all found by auditing the built

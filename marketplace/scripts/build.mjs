@@ -37,3 +37,7 @@ run('cowork:receipt', 'node', [resolve(repoRoot, 'scripts/build-cowork-receipt.m
 run('data:copy', 'node', [resolve(__dirname, 'copy-public-data.mjs')]);
 
 run('astro build', 'astro', ['build']);
+
+// The sitemap lists the pages that were just built and declare themselves
+// canonical, so it runs last and reads dist/.
+run('sitemap:build', 'node', [resolve(__dirname, 'build-sitemap.mjs')]);
