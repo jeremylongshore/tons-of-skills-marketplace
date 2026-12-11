@@ -28,7 +28,7 @@ The aesthetic peers the site explicitly does NOT read against:
 - Tailwind UI marketing pages (uniform border-radius-md across every surface)
 - Generic SaaS template sites (purple/teal gradients, chart-illustration heroes)
 
-Dark theme is the canonical default. Light theme is a high-contrast off-white reskin using the same neon-yellow signal — yellow reads on white too; that's why it won the family pick.
+Dark theme is the canonical default. Light theme is a high-contrast off-white reskin of the same orange signal. On the light canvas `--primary` steps down to `--signal-deep` (`#be5300`), which is AA for large text and fills; small text on light surfaces uses `--ink`, with orange kept to underlines and borders (light `--primary` on `--panel-2` is 4.34:1). The neon-yellow signal this section used to name was retired; see the historical contrast budget below.
 
 ## 2. Palette
 
@@ -64,9 +64,10 @@ OKLCH structure preserved from prior system; values replaced wholesale. Token *n
 
 | Token | Value | Use |
 |---|---|---|
-| `--signal` | `#faff69` | THE single primary accent. Used like a highlighter. ONE primary CTA per page. |
-| `--signal-tint` | `#faff6914` | 8 % opacity wash for subtle backgrounds. |
-| `--signal-edge` | `#faff6940` | 25 % opacity for hover borders. |
+| `--signal` | `oklch(76.542% 0.1509 47.74)` ≈ `#ff9257` | THE single primary accent (orange). ONE primary CTA per page. Text on it is `--bg`. |
+| `--signal-deep` | `oklch(57.031% 0.1566 47.49)` ≈ `#be5300` | Light-theme `--primary`. Fills and large text on light; not small text on `--panel-2`. |
+| `--signal-tint` | `--signal` at 8 % | Wash for subtle backgrounds. |
+| `--signal-edge` | `--signal` at 25 % | Hover borders. |
 | `--alert` | `#ff3d6e` | Negative-space accent. Errors, destructive actions. Used sparingly. |
 | `--positive` | `#6dffa1` | Success states. Used sparingly. |
 | `--ink-link` | `#7dd3fc` (dark) / `#0284c7` (light) | Inline-link underline color. Distinct from `--signal`. |

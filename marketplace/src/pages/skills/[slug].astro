@@ -165,13 +165,15 @@ const cleanTools = (tools: string[]) =>
     .plugin-details h3 {
       font-size: 1.25rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--ink);
       margin-bottom: 0.5rem;
     }
 
     .plugin-details h3 a {
       color: inherit;
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 3px;
     }
 
     .plugin-details h3 a:hover {
@@ -199,7 +201,8 @@ const cleanTools = (tools: string[]) =>
       display: inline-block;
       padding: 0.6rem 1.25rem;
       background: var(--primary);
-      color: #0a0a0c;
+      /* --bg, not #0a0a0c: on light --primary (#be5300) near-black is 4.16:1. */
+      color: var(--bg);
       border-radius: var(--radius-md);
       text-decoration: none;
       font-family: var(--font-body);
@@ -208,8 +211,9 @@ const cleanTools = (tools: string[]) =>
       transition: all var(--duration-fast) var(--ease-out);
     }
 
+    /* Hover keeps the fill: --primary-dark under --bg text loses contrast. */
     .btn-primary:hover {
-      background: var(--primary-dark);
+      text-decoration: underline;
       transform: translateY(-2px);
     }
 

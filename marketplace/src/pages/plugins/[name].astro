@@ -837,7 +837,8 @@ statsItems.push({
     font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--primary);
+    /* --ink, not --primary: light --primary is 4.34:1 on this panel. */
+    color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
