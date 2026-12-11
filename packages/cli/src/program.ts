@@ -63,7 +63,10 @@ export function buildProgram() {
     .command('install [plugin]')
     .description('Install a plugin from the marketplace')
     .option('-y, --yes', 'Skip confirmation prompts')
-    .option('--global', 'Install globally for all projects')
+    .option(
+      '--global',
+      'Print the user-scope install command (all your projects) instead of project scope',
+    )
     .option('--all', 'Install ALL plugins from marketplace')
     .option('--skills', 'Install standalone skills (coming soon)')
     .option('--pack <name>', 'Install a plugin pack (devops, security, api, etc)')
