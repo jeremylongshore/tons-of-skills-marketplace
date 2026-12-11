@@ -238,8 +238,10 @@ jobs:
 
       # The Cowork archive cache may only return the bytes a fresh compression
       # would produce: same entries reuse, any changed path, mode or byte misses.
-      - name: Cowork archive cache returns only fresh-compression bytes
-        run: node --test scripts/build-cowork-zips-cache.test.mjs
+      # The Cowork page and grid must show the governed cohort labels and read the
+      # producer's fields, never invented totals or guessed download paths.
+      - name: Cowork archive cache and page contracts
+        run: node --test scripts/build-cowork-zips-cache.test.mjs scripts/cowork-page-contract.test.mjs
 
       # E4.13: a denylist (disallowed-tools) posture is enforced by the
       # Claude Code runtime only. This gate forbids silent-drop: a

@@ -3440,7 +3440,7 @@
           {
             "authority": [
               {
-                "line": 832,
+                "line": 834,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Enforce R1/R2/R3/R4 marketplace compliance ratchet"
               }
@@ -3459,7 +3459,7 @@
           {
             "authority": [
               {
-                "line": 974,
+                "line": 976,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3478,7 +3478,7 @@
           {
             "authority": [
               {
-                "line": 325,
+                "line": 327,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Sync CLI marketplace catalog"
               }
@@ -3497,7 +3497,7 @@
           {
             "authority": [
               {
-                "line": 551,
+                "line": 553,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Security scan - Informational sweep (non-blocking)"
               }
@@ -3516,7 +3516,7 @@
           {
             "authority": [
               {
-                "line": 600,
+                "line": 602,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # grep status 1 means no matches; operational errors must still fail."
               },
@@ -3540,7 +3540,7 @@
           {
             "authority": [
               {
-                "line": 1195,
+                "line": 1197,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3564,7 +3564,7 @@
           {
             "authority": [
               {
-                "line": 299,
+                "line": 301,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Validate agent frontmatter (first-party blocking, mirrors advisory)"
               },

@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "9cd14f86c89e11544f104458712c8802ba1014542d281d35040311e3a489b2a4"
+      "sha256": "60920aede92d5e4aad6ab814f13e195b2705c9f28d51f6c75e18aa55edfb7559"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -80,7 +80,7 @@
       "job": "validate",
       "step": 13,
       "step_name": "Enforce the safety ratchet",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "592009d8a7bc847feb3aa5b3cf192b99bd5dd9e91ac1e95296c0b444992a8cd2",
       "run_sha256": "0502a1eb56c0748cf95dd68637452811c09c4702d343a0334371517c8ca7ebf5",
       "anchor": {
@@ -120,7 +120,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 832,
+          "line": 834,
           "text": "      - name: Enforce R1/R2/R3/R4 marketplace compliance ratchet"
         }
       ],
@@ -146,7 +146,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 974,
+          "line": 976,
           "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
         }
       ],
@@ -158,7 +158,7 @@
       "job": "validate",
       "step": 35,
       "step_name": "Sync CLI marketplace catalog",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "f52645d81bb0c1c2056ef11c0894d8afb04102c45f02a02254de662d8522e80b",
       "run_sha256": "232568b2bef02489e07c3a26b204604fe9cc0fee0e6f014d7352615ee45dc606",
       "anchor": {
@@ -172,7 +172,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 325,
+          "line": 327,
           "text": "      - name: Sync CLI marketplace catalog"
         }
       ],
@@ -184,7 +184,7 @@
       "job": "validate",
       "step": 59,
       "step_name": "Security scan - Informational sweep (non-blocking)",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "b63dc39b057d39478a2ebfcf3a1448bc8f60f6d131dd634f9c628f258b3439c6",
       "run_sha256": "e30d8d8a76b7b725da343354b40414b821df1a9e2602de1177a3cc2baf79f417",
       "anchor": {
@@ -198,7 +198,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 551,
+          "line": 553,
           "text": "      - name: Security scan - Informational sweep (non-blocking)"
         }
       ],
@@ -210,7 +210,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -224,7 +224,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 600,
+          "line": 602,
           "text": "          # grep status 1 means no matches; operational errors must still fail."
         },
         {
@@ -255,7 +255,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 1195,
+          "line": 1197,
           "text": "          # Normalize only grep's no-match status, never a find traversal error."
         },
         {
@@ -272,7 +272,7 @@
       "job": "validate",
       "step": 32,
       "step_name": "Validate agent frontmatter (first-party blocking, mirrors advisory)",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "20c395500de29f6c0ee8800e2d4f385e1d971322795adc722b579c9202f45f73",
       "run_sha256": "af221de9b340cfb00591ea166672be670c2c2d43bf4095939e054b220e0ea24b",
       "anchor": {
@@ -286,7 +286,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 299,
+          "line": 301,
           "text": "      - name: Validate agent frontmatter (first-party blocking, mirrors advisory)"
         },
         {
@@ -303,7 +303,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -363,7 +363,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -383,7 +383,7 @@
       "job": "validate",
       "step": 60,
       "step_name": "Security scan - Dangerous patterns",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "f5fd097a53144ed494194db2e66dfa8901c57bdc96fbb1d2032eaaeec35508df",
       "run_sha256": "3c87e800ed132bd615a21e1bd6d8cbd229c3056b004f5295c89f3c14afe01fbb",
       "anchor": {
@@ -403,7 +403,7 @@
       "job": "validate",
       "step": 61,
       "step_name": "Security scan - Suspicious URLs",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "cf085d6c4bb286ac74f69520cace1e9c10a599199a2eed9e131753c239f6ec4d",
       "run_sha256": "75ad2f24c7cc506ce4f5f829ec854fc79a041831ba4e0df0fca782fde7752f07",
       "anchor": {
@@ -423,7 +423,7 @@
       "job": "validate",
       "step": 61,
       "step_name": "Security scan - Suspicious URLs",
-      "job_sha256": "40eabf0c568cec70c19ec13e8aa1c3c655c7f7989fbaedd9a3017d09b0440073",
+      "job_sha256": "59242554746dffc142cc1a0f8a7a00005d81a7b51d973bef6d274e2ca963749f",
       "step_sha256": "cf085d6c4bb286ac74f69520cace1e9c10a599199a2eed9e131753c239f6ec4d",
       "run_sha256": "75ad2f24c7cc506ce4f5f829ec854fc79a041831ba4e0df0fca782fde7752f07",
       "anchor": {
