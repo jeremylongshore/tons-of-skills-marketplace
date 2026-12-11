@@ -28,17 +28,6 @@ export function terminalInstallCommand(pluginName: string, scope: InstallScope):
   return `claude plugin install ${pluginName}@${MARKETPLACE_SLUG} --scope ${scope}`;
 }
 
-function printScopeNote(scope: InstallScope): void {
-  console.log(
-    chalk.gray(
-      `Scope ${scope}: ${scope === 'user' ? 'available in all your projects' : 'shared with everyone who works in this repository'}.`,
-    ),
-  );
-  console.log(
-    chalk.gray(`Inside Claude Code the same install is ${sessionInstallCommand('<name>')}.`),
-  );
-}
-
 export interface InstallOptions {
   yes?: boolean;
   global?: boolean;
@@ -213,7 +202,6 @@ async function installAllPlugins(paths: ClaudePaths, options: InstallOptions): P
     }
 
     console.log(chalk.gray('\n' + '━'.repeat(60)));
-    printScopeNote(scope);
     console.log(chalk.yellow('\nNote: This is a guided install - run each command in a terminal'));
     console.log(chalk.gray('━'.repeat(60) + '\n'));
   } catch (error) {
@@ -266,7 +254,6 @@ async function installPack(
   }
 
   console.log(chalk.gray('\n' + '━'.repeat(60)));
-  printScopeNote(scope);
   console.log(chalk.gray('Run these commands in a terminal to install the pack'));
   console.log(chalk.gray('━'.repeat(60) + '\n'));
 }
@@ -335,7 +322,6 @@ async function installByCategory(
       console.log(chalk.cyan(`  ${terminalInstallCommand(plugin.name, scope)}`));
     }
     console.log('');
-    printScopeNote(scope);
 
     console.log(chalk.gray('\n' + '━'.repeat(60)));
     console.log(chalk.gray('Run these commands in a terminal to install'));
@@ -453,14 +439,12 @@ async function guidePluginInstall(plugin: PluginMetadata, options: InstallOption
   const scope = scopeFor(options);
 
   console.log(chalk.cyan(`   ${sessionInstallCommand(plugin.name)}\n`));
-  console.log(chalk.gray('Or, from a terminal, with the scope chosen:\n'));
+  console.log(chalk.gray('Or in a terminal:\n'));
   console.log(chalk.cyan(`   ${terminalInstallCommand(plugin.name, scope)}\n`));
 
   console.log(chalk.gray('━'.repeat(60)));
-  console.log(chalk.gray('Scope (terminal form only):'));
-  console.log(chalk.gray('  --scope user    : available in all your projects'));
-  console.log(chalk.gray('  --scope project : shared with everyone who works in this repository'));
-  console.log(chalk.gray('  --scope local   : this repository, only for you'));
+  console.log(chalk.gray('--scope (terminal only):'));
+  console.log(chalk.gray('  user: all your projects. project: this repository, shared.'));
   console.log(chalk.gray('━'.repeat(60) + '\n'));
 
   console.log(chalk.bold('After Installation:\n'));
@@ -469,12 +453,7 @@ async function guidePluginInstall(plugin: PluginMetadata, options: InstallOption
       chalk.cyan(' /reload-plugins'),
   );
   console.log(chalk.gray('2. Check for slash commands with:') + chalk.cyan(' /help'));
-  console.log(
-    chalk.gray('3. See what is installed:') +
-      chalk.cyan(' /plugin') +
-      chalk.gray(' (Installed tab), or in a terminal:') +
-      chalk.cyan(' claude plugin list\n'),
-  );
+  console.log(chalk.gray('3. See what is installed:') + chalk.cyan(' claude plugin list\n'));
 
   if (plugin.category) {
     console.log(chalk.gray(`Category: ${plugin.category}\n`));
