@@ -12,7 +12,7 @@ description: 'Create and manage Vercel preview deployments for branches and pull
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(curl:*), Bash(git:*), Grep
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

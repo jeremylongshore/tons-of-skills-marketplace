@@ -40,7 +40,7 @@ The CLI ships with the `cad-dxf-agent` Python package. Check, install only if mi
 
 ```bash
 command -v cad-analyze >/dev/null 2>&1 || \
-  pip install "git+https://github.com/jeremylongshore/cad-ai-agent.git"
+  pip install "git+https://github.com/jeremylongshore/cad-ai-agent.git@f2b9cf3db195d68a572a86f34888f27d175513e7"
 ```
 
 ## Instructions

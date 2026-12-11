@@ -10,7 +10,9 @@ Use Node 22.12+ and pnpm 9.15.9+ for repository-level commands; `.node-version` 
 
 ```bash
 pnpm install
-./scripts/quick-test.sh                 # fast repository sanity check
+pnpm run check:changed                  # the local checks that apply to your diff (seconds)
+pnpm run check:changed -- --explain     # what would run and why
+./scripts/quick-test.sh --full          # install, build packages, lint, plus the slow checks
 pnpm test && pnpm typecheck && pnpm lint
 pnpm run verify                         # rewrite recorded plugin verification results
 pnpm run sync-marketplace               # regenerate catalog-derived files
@@ -20,7 +22,7 @@ cd marketplace && npx playwright test   # website end-to-end tests
 
 Do not hand-edit generated catalog artifacts. Run `pnpm run sync-marketplace` before committing catalog or plugin changes. Validate skill metadata with `python3 scripts/validate-skills-schema.py --marketplace --verbose`; use `python3 scripts/validate-unicode-hygiene.py` for changed skill content.
 
-When a change alters skill scores (plugin skill content or the validator), run `pnpm run verify` and commit the updated `.claude-plugin/marketplace.extended.json` with regenerated projections (`node scripts/regenerate-after-bump.mjs`). CI's `verify` job fails when a plugin's recorded score, grade, or badge no longer matches the validator. Same-repo plugin PRs get this commit automatically from the auto-bump workflow; fork and external-sync PRs need it by hand.
+When a change alters skill scores (plugin skill content or the validator), run `pnpm run verify` and commit the updated `.claude-plugin/marketplace.extended.json` with regenerated projections (stage your edits, then `node scripts/regenerate-after-bump.mjs --stage-written`, which stages only the files each generator wrote). CI's `verify` job fails when a plugin's recorded score, grade, or badge no longer matches the validator. Same-repo plugin PRs get this commit automatically from the auto-bump workflow; fork and external-sync PRs need it by hand.
 
 ## Style and Naming
 
@@ -29,6 +31,10 @@ Follow the existing file’s style; use Prettier for JavaScript, TypeScript, JSO
 ## Tests
 
 Add or update focused tests beside the affected package or in `tests/`; Python tests use `test_*.py` and TypeScript tests commonly use `*.test.ts`. Run the narrowest relevant test first, then the commands above. Changes to validators, schemas, or catalog generation require their targeted regression suite plus the marketplace schema validation.
+
+A workflow edit also moves three pinned records: `.harness-hash`, `scripts/ci-correctness-swallows.json` and the Epic 1 scorecard. Run `node scripts/refresh-ci-correctness-swallows.mjs` (it refuses if a reviewed step changed; read that step's diff before passing `--accept-site`), then the regeneration order in `CLAUDE.md` § Essential Commands. Prefer running a new script's unit test from `tests/ci/test_ci_node_script_suites.py` over adding a workflow step.
+
+In shell tests that run under `set -o pipefail`, never assert with `echo "$OUT" | grep -q PATTERN`. `grep -q` exits on its first match, the writer is killed by SIGPIPE, and the check fails for text that was present (measured: 5 false failures per 1,000 runs on 6 KB of output). Match with a here-string instead: `grep -q PATTERN <<<"$OUT"`.
 
 ## Commits and Pull Requests
 
@@ -71,6 +77,19 @@ bd prime                # Refresh Beads context
 
 **Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
 <!-- END BEADS CODEX SETUP -->
+
+## Where knowledge lives
+
+The generated block above mentions `bd remember`. In this repository stored tracker notes are
+retired for new knowledge; this section is the rule.
+
+- Task state lives in Beads (`bd`). Tracker data is pushed to a ref on the public remote, so
+  nothing private goes in a note, title or closure.
+- Decisions, lessons, conventions and architecture live in the maintainers' governed knowledge
+  base (`governed-brain` MCP server: `brain_search` first, then `brain_capture` and `brain_govern`
+  to add). Contributors do not need it; everything required to contribute is in tracked files.
+- Both agent hosts run one pre-flight at session start (`scripts/hooks/session-start.mjs`). Hooks
+  and memory owners are listed in `000-docs/837-DR-REFF-hook-and-memory-responsibility-register.md`.
 
 <!-- markdownlint-enable MD022 -->
 <!-- prettier-ignore-end -->

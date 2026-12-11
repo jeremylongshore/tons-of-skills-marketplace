@@ -159,7 +159,8 @@ export function uuidv7(nowMs: number, rand: Uint8Array): string {
 export interface EmitRow {
   readonly bundle: unknown;
   readonly canonicalBundle: string;
-  readonly gateResult: unknown;
+  /** Single-statement compatibility projection; omitted for grouped payloads. */
+  readonly gateResult?: unknown;
   readonly evidencePayload: EvidenceBundlePayload;
   readonly sourceSha: string;
 }
@@ -247,21 +248,30 @@ export function buildEvidenceBundle(
 }
 
 /** Build all rows from outcomes. */
-export function buildRows(outcomes: readonly GateOutcome[], ctx: EmitContext): EmitRow[] {
-  return outcomes.map((o) => {
-    const evidencePayload = buildEvidencePayload(buildGateResult(o, ctx));
-    // The redundant projection comes from the validated statement itself,
-    // so future kernel normalization cannot make the two fields disagree.
-    const gateResult = evidencePayload[0]!.predicate;
+export function buildRows(
+  outcomes: readonly GateOutcome[],
+  ctx: EmitContext,
+  batchSize = 1,
+): EmitRow[] {
+  if (!Number.isSafeInteger(batchSize) || batchSize < 1 || batchSize > 64)
+    throw new Error('evidence batch size must be an integer from 1 to 64');
+  const rows: EmitRow[] = [];
+  for (let i = 0; i < outcomes.length; i += batchSize) {
+    const evidencePayload = EvidenceBundlePayloadSchema.parse(
+      outcomes
+        .slice(i, i + batchSize)
+        .flatMap((o) => buildEvidencePayload(buildGateResult(o, ctx))),
+    );
     const bundle = buildEvidenceBundle(evidencePayload, ctx);
-    return {
+    rows.push({
       bundle,
       canonicalBundle: stableStringify(bundle),
-      gateResult,
       evidencePayload,
       sourceSha: ctx.sourceSha,
-    };
-  });
+      ...(evidencePayload.length === 1 ? { gateResult: evidencePayload[0]!.predicate } : {}),
+    });
+  }
+  return rows;
 }
 
 /** The manifest skeleton CI signs + assembles into the final report-manifest.json. */
@@ -311,7 +321,12 @@ export function writeEmit(
   const skeletonRows = rows.map((row, i) => {
     const bundleFile = `bundle-${i}.json`;
     writeFileSync(join(outDir, bundleFile), row.canonicalBundle, 'utf8');
-    writeFileSync(join(outDir, `gate-result-${i}.json`), stableStringify(row.gateResult), 'utf8');
+    const gateResults = row.evidencePayload.map((statement) => statement.predicate);
+    writeFileSync(
+      join(outDir, `gate-result-${i}.json`),
+      stableStringify(gateResults.length === 1 ? gateResults[0] : gateResults),
+      'utf8',
+    );
     writeFileSync(
       join(outDir, `evidence-payload-${i}.json`),
       stableStringify(row.evidencePayload),
@@ -319,7 +334,7 @@ export function writeEmit(
     );
     return {
       bundleFile,
-      gateResults: [row.gateResult],
+      gateResults,
       evidencePayload: row.evidencePayload,
       sourceSha: row.sourceSha,
     };
@@ -403,7 +418,7 @@ type CertificationArtifact = {
  * did not happen.
  */
 type PublicationArtifact = {
-  readonly channel: 'npm' | 'mcp-registry' | 'github-release';
+  readonly channel: 'npm' | 'mcp-registry' | 'github-release' | 'cowork-download';
   readonly name: string;
   readonly version?: string;
   readonly release_tag?: string;
@@ -411,6 +426,10 @@ type PublicationArtifact = {
   readonly package_name?: string;
   readonly sbom_digest?: string;
   readonly sbom_format?: 'CycloneDX';
+  readonly deployment_run_id?: string;
+  readonly deployment_run_attempt?: string;
+  readonly build_receipt_digest?: string;
+  readonly manifest_digest?: string;
 };
 
 type RequiredCheck = {
@@ -542,7 +561,9 @@ export function publicationOutcomes(report: unknown): GateOutcome[] {
       throw new Error(`publication ${index} must be an object`);
     }
     const publication = raw as PublicationArtifact;
-    if (!['npm', 'mcp-registry', 'github-release'].includes(publication.channel)) {
+    if (
+      !['npm', 'mcp-registry', 'github-release', 'cowork-download'].includes(publication.channel)
+    ) {
       throw new Error(`publication ${index} has an invalid channel`);
     }
     if (typeof publication.name !== 'string' || publication.name.length === 0) {
@@ -569,6 +590,41 @@ export function publicationOutcomes(report: unknown): GateOutcome[] {
     ) {
       throw new Error(`publication ${publication.name} has invalid artifact_digest`);
     }
+    if (publication.channel === 'cowork-download') {
+      if (
+        !/^(?:(?:plugins|bundles)\/[a-z0-9]+(?:-[a-z0-9]+)*\.zip|claude-code-plugins-all\.zip)$/.test(
+          publication.name,
+        )
+      )
+        throw new Error('invalid Cowork archive name');
+      const keys = [
+        'channel',
+        'name',
+        'version',
+        'artifact_digest',
+        'sbom_digest',
+        'sbom_format',
+        'deployment_run_id',
+        'deployment_run_attempt',
+        'build_receipt_digest',
+        'manifest_digest',
+      ];
+      if (
+        Object.keys(raw).length !== keys.length ||
+        keys.some((key) => !Object.hasOwn(raw, key)) ||
+        !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(
+          publication.version ?? '',
+        ) ||
+        !/^sha256:[a-f0-9]{64}$/.test(publication.artifact_digest ?? '') ||
+        typeof publication.deployment_run_id !== 'string' ||
+        !/^[1-9][0-9]*$/.test(publication.deployment_run_id) ||
+        typeof publication.deployment_run_attempt !== 'string' ||
+        !/^[1-9][0-9]*$/.test(publication.deployment_run_attempt) ||
+        !/^sha256:[a-f0-9]{64}$/.test(publication.build_receipt_digest ?? '') ||
+        !/^sha256:[a-f0-9]{64}$/.test(publication.manifest_digest ?? '')
+      )
+        throw new Error('invalid Cowork deployment facts');
+    }
     const fact = {
       channel: publication.channel,
       name: publication.name,
@@ -580,6 +636,14 @@ export function publicationOutcomes(report: unknown): GateOutcome[] {
         : { artifact_digest: publication.artifact_digest }),
       sbom_digest: publication.sbom_digest,
       sbom_format: publication.sbom_format,
+      ...(publication.channel !== 'cowork-download'
+        ? {}
+        : {
+            deployment_run_id: publication.deployment_run_id,
+            deployment_run_attempt: publication.deployment_run_attempt,
+            build_receipt_digest: publication.build_receipt_digest,
+            manifest_digest: publication.manifest_digest,
+          }),
     };
     return {
       gateName: `publication-${index + 1}`,
@@ -758,6 +822,7 @@ function parseArgs(argv: readonly string[]): {
   certificationOnly: boolean;
   publicationReport?: string;
   publicationOnly: boolean;
+  batchSize: number;
   requiredChecksReport?: string;
   workflowRef?: string;
   commitSha?: string;
@@ -769,6 +834,7 @@ function parseArgs(argv: readonly string[]): {
   let certificationOnly = false;
   let publicationReport: string | undefined;
   let publicationOnly = false;
+  let batchSize = 1;
   let requiredChecksReport: string | undefined;
   let workflowRef: string | undefined;
   let commitSha: string | undefined;
@@ -787,6 +853,12 @@ function parseArgs(argv: readonly string[]): {
       i++;
     } else if (argv[i] === '--certification-only') {
       certificationOnly = true;
+    } else if (argv[i] === '--batch-size') {
+      const value = argv[i + 1];
+      if (!value || !/^[1-9][0-9]*$/.test(value) || Number(value) > 64)
+        throw new Error('--batch-size requires an integer from 1 to 64');
+      batchSize = Number(value);
+      i++;
     } else if (argv[i] === '--publication-report') {
       publicationReport = argv[i + 1];
       if (!publicationReport) throw new Error('--publication-report requires a path');
@@ -818,8 +890,11 @@ function parseArgs(argv: readonly string[]): {
   if (certificationOnly && publicationOnly) {
     throw new Error('--certification-only and --publication-only cannot be combined');
   }
+  if (batchSize !== 1 && !publicationOnly)
+    throw new Error('--batch-size requires --publication-only');
   return {
     out,
+    batchSize,
     selfCheck: sc,
     ref,
     certificationReport,
@@ -853,7 +928,7 @@ function main(argv: readonly string[]): number {
   if (args.publicationReport) outcomes.push(...readPublicationReport(args.publicationReport));
   if (args.requiredChecksReport)
     outcomes.push(...readRequiredChecksReport(args.requiredChecksReport));
-  const rows = buildRows(outcomes, ctx);
+  const rows = buildRows(outcomes, ctx, args.batchSize);
   writeEmit(rows, args.ref, args.out, args.workflowRef);
   console.log(
     `emit-evidence OK: ${rows.length} kernel-valid gate-result/v1 row(s) written to ${args.out}\n` +

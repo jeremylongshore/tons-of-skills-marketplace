@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "source_name": "mnemos",
+  "observed_at": "2026-12-01T14:18:37.909Z",
+  "observed_repository_commit": "78d25fdce40dbc52c41174ebb8a9ac956aedf1b8",
+  "upstream": {
+    "repo": "polyxmedia/mnemos",
+    "source_path": ".",
+    "resolved_ref": "abcea3715899993c8988fd1162f934e2abb9d09c"
+  },
+  "mirror": {
+    "target_path": "plugins/community/mnemos",
+    "marker_path": "plugins/community/mnemos/.source.json",
+    "marker_sha256": "sha256:bb07c99262214d3f76d8fe86ae0925bf92fb857c4af02f0ac60ce9c982c19d26",
+    "content_sha256": "sha256:3cbb8edd740abc6f2e76023e669483e2712c11a7c435ccbd5a2842bbf28d6d13",
+    "files_count": 4
+  },
+  "authorship": {
+    "name": "Polyx Media",
+    "github": "polyxmedia"
+  },
+  "license": {
+    "declared_identifier": "MIT",
+    "observed_root_identifier": "MIT",
+    "upstream_path": "LICENSE",
+    "local_path": "plugins/community/mnemos/LICENSE",
+    "sha256": "sha256:c67322efb843fd3d60e3ea22985db62123693581e464a2c786414433b3b5d139",
+    "url": "https://github.com/polyxmedia/mnemos/blob/abcea3715899993c8988fd1162f934e2abb9d09c/LICENSE",
+    "applicability": "not_assessed"
+  },
+  "scope": {
+    "include": [
+      "/.claude-plugin/plugin.json",
+      "/.claude/skills/mnemos/SKILL.md",
+      "/README.md",
+      "/LICENSE"
+    ],
+    "exclude": [".git/**", "node_modules/**", "*.log"],
+    "locked_files_count": 4,
+    "lock_entry_sha256": "sha256:0d82964cbff6258e40f0d898ec8d7e28b932e8fde3518211ea4724df4816776a",
+    "snapshot_scope": "source_marker_files_bytes_and_paths"
+  },
+  "sync": {
+    "last_sync": "2026-10-01T05:34:08.728Z",
+    "locked_at": "2026-10-01T05:34:08.818Z"
+  },
+  "rights_review": "not_assessed"
+}

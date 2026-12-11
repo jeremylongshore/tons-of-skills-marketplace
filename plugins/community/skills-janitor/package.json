@@ -26,8 +26,5 @@
     ".claude-plugin",
     "skills",
     "scripts"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install skills-janitor\\\\n  or /plugin install skills-janitor@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

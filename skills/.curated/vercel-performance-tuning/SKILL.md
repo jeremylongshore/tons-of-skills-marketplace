@@ -13,7 +13,7 @@ description: 'Optimize Vercel deployment performance with caching, bundle optimi
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npx:*)
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

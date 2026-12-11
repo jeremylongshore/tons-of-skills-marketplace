@@ -1,9 +1,9 @@
 {
   "schema_version": "freshie-run-delta/v3",
   "run_id": 162,
-  "from_tag": "run-162",
-  "to_tag": "run-162.1",
-  "dolt_commit": "sofikb6mbhh23dj3sn1b46532g2h379m",
+  "from_tag": "run-162.1",
+  "to_tag": "run-162.2",
+  "dolt_commit": "s25steoken67j9anv0o8uhiimjcke1f6",
   "run_coherence": {
     "discovery_run_id": 162,
     "header_total_skills": 2730,
@@ -13,10 +13,10 @@
   },
   "grade_export": {
     "row_count": 3307,
-    "csv_sha256": "23f261df9c98d49aea79acdd8678154646b4ab23ff97bd45eba75efd41c06205",
+    "csv_sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
     "grade_counts": {
-      "A": 2868,
-      "B": 159,
+      "A": 2867,
+      "B": 160,
       "C": 122,
       "D": 154,
       "F": 4
@@ -39,7 +39,7 @@
   "schema_changes": [],
   "rows_added": 0,
   "rows_deleted": 0,
-  "rows_modified": 31,
+  "rows_modified": 62,
   "tables": [
     {
       "table": "plugin_compliance",
@@ -48,7 +48,7 @@
       "data_change": true,
       "rows_added": 0,
       "rows_deleted": 0,
-      "rows_modified": 1
+      "rows_modified": 2
     },
     {
       "table": "skill_compliance",
@@ -57,8 +57,14 @@
       "data_change": true,
       "rows_added": 0,
       "rows_deleted": 0,
-      "rows_modified": 30
+      "rows_modified": 60
     }
   ],
-  "grade_regressions": []
+  "grade_regressions": [
+    {
+      "skill_path": "plugins/saas-packs/supabase-pack/skills/supabase-debug-bundle",
+      "from_grade": "A",
+      "to_grade": "B"
+    }
+  ]
 }

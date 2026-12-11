@@ -13,7 +13,7 @@ description: 'Implement Vercel webhook handling with signature verification and 
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

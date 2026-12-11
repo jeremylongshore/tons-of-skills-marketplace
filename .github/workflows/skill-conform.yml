@@ -20,9 +20,12 @@ on:
 permissions:
   contents: read
 
+# Supersede stale pull-request runs, but never cancel a run on main. The
+# publish pre-flight requires this check to have succeeded on the exact commit
+# being published, so a cancelled main run blocks that commit's publish.
 concurrency:
   group: skill-conform-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   skill-conform:

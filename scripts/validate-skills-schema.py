@@ -1685,7 +1685,7 @@ def calculate_modifiers(path: Path, body: str, fm: dict) -> dict:
     if refs_dir.exists():
         orphan_refs = []
         for match in re.finditer(r"\[([^\]]*)\]\((references/[^)]+)\)", body):
-            ref_target = skill_dir / match.group(2)
+            ref_target = skill_dir / relative_link_file_target(match.group(2))
             if not ref_target.exists():
                 orphan_refs.append(match.group(2))
         if orphan_refs:
@@ -3565,6 +3565,11 @@ def validate_resource_files_exist(path: Path, body: str) -> Tuple[List[str], Lis
     return errors, warnings
 
 
+def relative_link_file_target(target: str) -> str:
+    """Remove the fragment for file checks; do not validate headings or decode URLs."""
+    return target.split("#", 1)[0]
+
+
 def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]]:
     """
     Validate that relative markdown links in SKILL.md point to existing files.
@@ -3594,7 +3599,8 @@ def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]
         if link_target.startswith(("#", "mailto:", "${")):
             continue
 
-        target_path = (skill_dir / link_target).resolve()
+        file_target = relative_link_file_target(link_target)
+        target_path = (skill_dir / file_target).resolve()
 
         # Ensure path doesn't escape skill directory
         try:
@@ -3606,7 +3612,7 @@ def validate_relative_links(path: Path, body: str) -> Tuple[List[str], List[str]
         if not target_path.exists():
             warnings.append(
                 f"[relative-link] Linked file not found: [{link_text}]({link_target}) "
-                f"(expected at {skill_dir.name}/{link_target})"
+                f"(expected at {skill_dir.name}/{file_target})"
             )
 
     return errors, warnings
@@ -4594,6 +4600,63 @@ def validate_skill(path: Path, tier: str = TIER_STANDARD) -> Dict[str, Any]:
         "description_length": len(description),
         "grade": grade_result,
     }
+
+
+# === PARALLEL SKILL VALIDATION (opt-in, same results) ===
+
+# The work list a forked worker inherits. Workers receive only an index, so
+# nothing but the result crosses the process boundary.
+_PARALLEL_WORK: Optional[Tuple[List[Path], str]] = None
+MAX_AUTO_JOBS = 4
+
+
+def _validate_skill_at(index: int) -> Dict[str, Any]:
+    paths, tier = _PARALLEL_WORK  # type: ignore[misc]
+    return validate_skill(paths[index], tier)
+
+
+def resolve_jobs(requested: int) -> int:
+    """Turn the --jobs value into a worker count. 0 means one per core, at most four."""
+    if requested < 0:
+        raise ValueError("--jobs must be 0 (automatic) or a positive integer")
+    if requested == 0:
+        return max(1, min(MAX_AUTO_JOBS, os.cpu_count() or 1))
+    return requested
+
+
+def iter_skill_results(paths: List[Path], tier: str, jobs: int = 1):
+    """Yield validate_skill(path, tier) for every path, in the order given.
+
+    jobs == 1 is the plain loop. With more jobs the same function runs in forked
+    worker processes and the results come back in input order, so every consumer
+    sees exactly what the plain loop would have produced: a skill's result depends
+    only on its own files, and a forked worker is a copy of this process (same
+    code, same hash seed). The plain loop is used whenever forking is not
+    available or this module cannot be found by name in a worker.
+    """
+    global _PARALLEL_WORK
+    module = sys.modules.get(__name__)
+    can_fork = jobs > 1 and len(paths) > 1 and getattr(module, "_validate_skill_at", None) is _validate_skill_at
+    if can_fork:
+        import multiprocessing
+
+        can_fork = "fork" in multiprocessing.get_all_start_methods()
+    if not can_fork:
+        for path in paths:
+            yield validate_skill(path, tier)
+        return
+
+    from concurrent.futures import ProcessPoolExecutor
+
+    _PARALLEL_WORK = (list(paths), tier)
+    try:
+        with ProcessPoolExecutor(
+            max_workers=min(jobs, len(paths)), mp_context=multiprocessing.get_context("fork")
+        ) as executor:
+            # A worker that dies raises BrokenProcessPool here; nothing is skipped silently.
+            yield from executor.map(_validate_skill_at, range(len(paths)), chunksize=8)
+    finally:
+        _PARALLEL_WORK = None
 
 
 # === MARKETPLACE COMPLIANCE BASELINE =========================================
@@ -5593,6 +5656,42 @@ def populate_compliance_db(
     conn.close()
 
 
+def collect_structural_metrics(repo_root: Path, jobs: int = 1) -> Dict[str, Any]:
+    """Project canonical structural findings without changing validation semantics."""
+    patterns = {
+        "missing_required_frontmatter": re.compile(
+            r"^\[frontmatter\] Missing required field: '([^']+)' \(marketplace\)$"
+        ),
+        "missing_required_sections": re.compile(r"^\[body\] Required section missing: '([^']+)'"),
+    }
+    metrics: Dict[str, Any] = {"schema_version": SCHEMA_VERSION}
+    for name in patterns:
+        for owner in ("first_party", "mirror"):
+            metrics[f"{owner}_{name}"] = []
+
+    skill_paths = find_skill_files(repo_root)
+    for skill_path, result in zip(skill_paths, iter_skill_results(skill_paths, TIER_MARKETPLACE, jobs)):
+        rel = skill_path.relative_to(repo_root).as_posix()
+        probe = skill_path.parent
+        owner = "first_party"
+        while probe != repo_root and probe != probe.parent:
+            if (probe / ".source.json").exists():
+                owner = "mirror"
+                break
+            probe = probe.parent
+        if result.get("fatal"):
+            raise RuntimeError(f"structural metrics incomplete for {rel}: {result['fatal']}")
+        for error in result.get("errors", []):
+            for name, pattern in patterns.items():
+                match = pattern.match(error)
+                if match:
+                    metrics[f"{owner}_{name}"].append(f"{rel}::{match.group(1)}")
+    for name in patterns:
+        for owner in ("first_party", "mirror"):
+            metrics[f"{owner}_{name}"].sort()
+    return metrics
+
+
 # === MAIN ===
 
 
@@ -5615,7 +5714,7 @@ def main() -> int:
         "--structural-metrics",
         action="store_true",
         help=(
-            "4.1.0 (E8.8): emit missing-required-frontmatter metrics as JSON and exit. "
+            "4.1.0 (E8.8/E8.9): emit missing-required-frontmatter and body-section metrics as JSON and exit. "
             "First-party and provenance-marked mirror records are reported separately so "
             "the remediation ratchet can fail closed without editing upstream-owned files."
         ),
@@ -5743,12 +5842,27 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help=(
+            "Worker processes for a whole-corpus skill run. 1 (the default) validates "
+            "skills one after another; 0 picks one per core, at most four. Results and "
+            "output are the same for any value."
+        ),
+    )
+    parser.add_argument(
         "path",
         nargs="?",
         default=None,
         help="Path to a single SKILL.md file to validate (optional)",
     )
     args, _unknown = parser.parse_known_args()
+    try:
+        jobs = resolve_jobs(args.jobs)
+    except ValueError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
     repo_root = args.repo_root.resolve()
     verbose = args.verbose
     machine_output = args.json or args.emit_baseline
@@ -6037,35 +6151,7 @@ def main() -> int:
         return 0
 
     if args.structural_metrics:
-
-        def _is_mirror(path: Path) -> bool:
-            probe = path.parent
-            while probe != repo_root and probe != probe.parent:
-                if (probe / ".source.json").exists():
-                    return True
-                probe = probe.parent
-            return False
-
-        missing_pattern = re.compile(r"^\[frontmatter\] Missing required field: '([^']+)' \(marketplace\)$")
-        first_party: List[str] = []
-        mirrors: List[str] = []
-        for skill_path in find_skill_files(repo_root):
-            rel = str(skill_path.relative_to(repo_root))
-            result = validate_skill(skill_path, TIER_MARKETPLACE)
-            for error in result.get("errors", []):
-                match = missing_pattern.match(error)
-                if not match:
-                    continue
-                member = f"{rel}::{match.group(1)}"
-                (mirrors if _is_mirror(skill_path) else first_party).append(member)
-        import json as _json
-
-        metrics = {
-            "schema_version": SCHEMA_VERSION,
-            "first_party_missing_required_frontmatter": sorted(first_party),
-            "mirror_missing_required_frontmatter": sorted(mirrors),
-        }
-        print(_json.dumps(metrics, indent=1))
+        print(json_module.dumps(collect_structural_metrics(repo_root, jobs), indent=1))
         return 0
 
     # Determine what to validate
@@ -6128,9 +6214,8 @@ def main() -> int:
     json_skill_results = []  # Collected for --json output
     baseline_findings: List[Tuple[str, str, str]] = []
 
-    for skill in skills:
+    for skill, result in zip(skills, iter_skill_results(skills, tier, jobs)):
         rel = skill.relative_to(repo_root)
-        result = validate_skill(skill, tier)
 
         if "fatal" in result:
             if not machine_output:

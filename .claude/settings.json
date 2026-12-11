@@ -24,7 +24,7 @@
       {
         "hooks": [
           {
-            "command": "node scripts/check-mcp-plaintext-creds.mjs --all-local || echo '\u26a0\ufe0f E4.14 PRE-FLIGHT FAILED: a plaintext MCP credential sits on this box \u2014 encrypt via .sops.env + scripts/sops-env before doing anything else.'",
+            "command": "node scripts/hooks/session-start.mjs --host claude || echo 'PRE-FLIGHT COULD NOT RUN (session-start): the hook script did not start. This is not a pass.'",
             "type": "command"
           }
         ],

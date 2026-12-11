@@ -39,6 +39,8 @@ import { dirname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { safeReadFile, safeWriteFileAtomic, splitSafeRelative } from './safe-fs.mjs';
+import { buildArchiveBom, inventoryFile } from './cowork-archive-sbom.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -46,8 +48,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(ROOT, 'marketplace', 'package.json'));
 const archiver = require('archiver');
 const { publishedPlugins } = require(join(ROOT, 'scripts', 'publication-policy.cjs'));
-const EXTENDED_JSON = join(ROOT, '.claude-plugin', 'marketplace.extended.json');
-const OUTPUT_DIR = join(ROOT, 'marketplace', 'public', 'downloads');
 const PLUGINS_DIR = join(ROOT, 'plugins');
 
 // Categories to skip (MCP plugins need node_modules, not suitable for zip)
@@ -168,97 +168,106 @@ export function isWithinPluginsDir(
 /**
  * Recursively add files from a directory to an archive, skipping symlinks.
  */
-function addDirToArchive(archive, dirPath, archivePrefix, archiveName) {
-  for (const entry of readdirSync(dirPath, { withFileTypes: true })) {
+function addDirToArchive(archive, dirPath, archivePrefix, archiveName, context) {
+  for (const entry of readdirSync(dirPath, { withFileTypes: true }).sort((a, b) =>
+    a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+  )) {
     if (!shouldInclude(entry.name)) continue;
     const fullPath = join(dirPath, entry.name);
-    const archivePath = archivePrefix ? `${archivePrefix}/${entry.name}` : entry.name;
-
-    // Skip symlinks to prevent directory traversal
-    try {
-      const stats = lstatSync(fullPath);
-      if (stats.isSymbolicLink()) continue;
-    } catch (err) {
-      console.warn(`  Warning: Could not stat ${fullPath}: ${err.message}`);
-      continue;
-    }
-
-    if (entry.isDirectory()) {
-      addDirToArchive(archive, fullPath, archivePath, archiveName);
-    } else if (entry.isFile()) {
-      archive.file(fullPath, { name: `${archiveName}/${archivePath}` });
+    const archivePath = `${archiveName}/${archivePrefix ? `${archivePrefix}/` : ''}${entry.name}`;
+    splitSafeRelative(archivePath);
+    const stats = lstatSync(fullPath);
+    if (stats.isSymbolicLink()) continue;
+    if (stats.isDirectory()) {
+      addDirToArchive(
+        archive,
+        fullPath,
+        archivePrefix ? `${archivePrefix}/${entry.name}` : entry.name,
+        archiveName,
+        context,
+      );
+    } else if (stats.isFile()) {
+      // Hash exactly the same buffer that is appended, rather than reopening a
+      // path later through archiver's lazy file queue. Ancestor links fail closed.
+      const { content } = safeReadFile(
+        context.readRoot,
+        nodePath.relative(context.readRoot, fullPath),
+        { maxBytes: 64 * 1024 * 1024 },
+      );
+      context.bytes += content.length;
+      if (context.files.length >= 100000 || context.bytes > 1024 * 1024 * 1024)
+        throw new Error('Cowork archive exceeds supported inventory limits');
+      context.files.push(inventoryFile(archivePath, content));
+      archive.append(content, {
+        name: archivePath,
+        date: new Date('1980-01-01T00:00:00Z'),
+        mode: stats.mode & 0o111 ? 0o100755 : 0o100644,
+      });
+    } else {
+      throw new Error('Cowork archive contains an unsupported filesystem entry');
     }
   }
 }
 
-/**
- * Create a zip from a directory, returning the output path.
- */
-async function zipDirectory(sourceDir, outputPath, archiveName) {
-  mkdirSync(dirname(outputPath), { recursive: true });
+async function zipDirectory(sourceDir, outputPath, archiveName, options) {
+  return zipMultipleDirs([{ sourceDir, archiveName }], outputPath, options);
+}
 
+/** Build a ZIP and an adjacent bill from the exact buffers written into it. */
+export async function zipMultipleDirs(entries, outputPath, { readRoot = ROOT, name, version }) {
+  mkdirSync(dirname(outputPath), { recursive: true });
   const output = createWriteStream(outputPath);
   const archive = archiver('zip', { zlib: { level: 6 } });
-
   const done = new Promise((res, rej) => {
     output.on('close', res);
     output.on('error', rej);
     archive.on('error', rej);
-    archive.on('warning', (err) => {
-      if (err.code !== 'ENOENT') rej(err);
-    });
+    archive.on('warning', rej);
   });
-
+  const context = { readRoot, files: [], bytes: 0 };
   archive.pipe(output);
-  addDirToArchive(archive, sourceDir, '', archiveName);
-
   try {
+    for (const { sourceDir, archiveName } of [...entries].sort((a, b) =>
+      a.archiveName < b.archiveName ? -1 : a.archiveName > b.archiveName ? 1 : 0,
+    )) {
+      splitSafeRelative(archiveName);
+      if (
+        archiveName.includes('/') ||
+        archiveName.includes('\\') ||
+        !lstatSync(sourceDir).isDirectory()
+      )
+        throw new Error('Invalid Cowork archive root');
+      addDirToArchive(archive, sourceDir, '', archiveName, context);
+    }
+    const checksumPaths = new Set(context.files.map((f) => f.path.toLowerCase()));
+    if (checksumPaths.size !== context.files.length)
+      throw new Error('Duplicate Cowork archive path');
     await archive.finalize();
     await done;
   } catch (err) {
+    archive.abort();
     output.destroy();
+    await done.catch(() => {});
     throw err;
   }
-
-  return outputPath;
+  const checksum = sha256File(outputPath);
+  const bom = buildArchiveBom({ name, version, checksum, files: context.files });
+  const content = `${JSON.stringify(bom)}\n`;
+  const sbomName = `${nodePath.basename(outputPath)}.cdx.json`;
+  safeWriteFileAtomic(dirname(outputPath), sbomName, content);
+  return {
+    format: 'CycloneDX',
+    specVersion: '1.6',
+    path: `/downloads/${name}.cdx.json`,
+    checksum: createHash('sha256').update(content).digest('hex'),
+    size: Buffer.byteLength(content),
+    files: context.files.length,
+  };
 }
 
-/**
- * Create a zip from multiple directories (for bundles).
- */
-async function zipMultipleDirs(entries, outputPath) {
-  mkdirSync(dirname(outputPath), { recursive: true });
-
-  const output = createWriteStream(outputPath);
-  const archive = archiver('zip', { zlib: { level: 6 } });
-
-  const done = new Promise((res, rej) => {
-    output.on('close', res);
-    output.on('error', rej);
-    archive.on('error', rej);
-    archive.on('warning', (err) => {
-      if (err.code !== 'ENOENT') rej(err);
-    });
-  });
-
-  archive.pipe(output);
-
-  for (const { sourceDir, archiveName } of entries) {
-    addDirToArchive(archive, sourceDir, '', archiveName);
-  }
-
-  try {
-    await archive.finalize();
-    await done;
-  } catch (err) {
-    output.destroy();
-    throw err;
-  }
-
-  return outputPath;
-}
-
-async function main() {
+export async function buildCoworkDownloads({ root = ROOT } = {}) {
+  const EXTENDED_JSON = join(root, '.claude-plugin', 'marketplace.extended.json');
+  const OUTPUT_DIR = join(root, 'marketplace', 'public', 'downloads');
   console.log('=== Building Cowork Download Zips ===\n');
 
   // Read catalog
@@ -297,10 +306,11 @@ async function main() {
   for (const plugin of plugins) {
     const { name, source, category } = plugin;
     if (!source) continue;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error('Invalid Cowork plugin name');
 
     // Resolve plugin directory with path traversal protection
-    const pluginDir = resolve(ROOT, source);
-    if (!isWithinPluginsDir(pluginDir)) {
+    const pluginDir = resolve(root, source);
+    if (!isWithinPluginsDir(pluginDir, { pluginsDir: join(root, 'plugins') })) {
       console.warn(`  SKIP: ${name} - path outside plugins directory: ${source}`);
       skippedCount++;
       continue;
@@ -315,6 +325,8 @@ async function main() {
     const dirParts = source.replace(/^\.?\/?plugins\//, '').split('/');
     const dirCategory = dirParts.length > 1 ? dirParts[0] : category || 'uncategorized';
 
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(dirCategory)) throw new Error('Invalid Cowork category');
+
     // Skip MCP plugins
     if (SKIP_CATEGORIES.has(dirCategory)) {
       console.log(`  SKIP (MCP): ${name}`);
@@ -326,7 +338,11 @@ async function main() {
     const zipPath = join(OUTPUT_DIR, 'plugins', zipName);
 
     try {
-      await zipDirectory(pluginDir, zipPath, name);
+      const sbom = await zipDirectory(pluginDir, zipPath, name, {
+        readRoot: root,
+        name: `plugins/${zipName}`,
+        version: manifest.version,
+      });
       const size = fileSize(zipPath);
       const checksum = sha256File(zipPath);
       const skills = countSkills(pluginDir);
@@ -341,6 +357,7 @@ async function main() {
         size,
         sizeFormatted: formatBytes(size),
         checksum,
+        sbom,
         skills,
         commands,
         agents,
@@ -373,7 +390,11 @@ async function main() {
     const bundlePath = join(OUTPUT_DIR, 'bundles', bundleName);
 
     try {
-      await zipMultipleDirs(entries, bundlePath);
+      const sbom = await zipMultipleDirs(entries, bundlePath, {
+        readRoot: root,
+        name: `bundles/${bundleName}`,
+        version: manifest.version,
+      });
       const size = fileSize(bundlePath);
       const checksum = sha256File(bundlePath);
 
@@ -389,6 +410,7 @@ async function main() {
         size,
         sizeFormatted: formatBytes(size),
         checksum,
+        sbom,
         pluginCount: entries.length,
         totalSkills,
       });
@@ -410,7 +432,11 @@ async function main() {
 
   const megaPath = join(OUTPUT_DIR, 'claude-code-plugins-all.zip');
   try {
-    await zipMultipleDirs(allEntries, megaPath);
+    const sbom = await zipMultipleDirs(allEntries, megaPath, {
+      readRoot: root,
+      name: 'claude-code-plugins-all.zip',
+      version: manifest.version,
+    });
     const size = fileSize(megaPath);
     const checksum = sha256File(megaPath);
     const totalSkills = manifest.plugins.reduce((sum, p) => sum + p.skills, 0);
@@ -421,6 +447,7 @@ async function main() {
       size,
       sizeFormatted: formatBytes(size),
       checksum,
+      sbom,
       pluginCount: allEntries.length,
       totalSkills,
     };
@@ -448,7 +475,7 @@ async function main() {
     plugins: manifest.plugins,
   };
 
-  const coworkManifestPath = join(ROOT, 'marketplace', 'src', 'data', 'cowork-manifest.json');
+  const coworkManifestPath = join(root, 'marketplace', 'src', 'data', 'cowork-manifest.json');
   mkdirSync(dirname(coworkManifestPath), { recursive: true });
   writeFileSync(coworkManifestPath, JSON.stringify(coworkManifest, null, 2));
   console.log(`Cowork manifest written to marketplace/src/data/cowork-manifest.json`);
@@ -465,12 +492,13 @@ async function main() {
     for (const f of failedBuilds) {
       console.error(`    - ${f.name}: ${f.error}`);
     }
-    process.exit(1);
+    throw new Error('Cowork archive build incomplete');
   }
+  return coworkManifest;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  main().catch((err) => {
+  buildCoworkDownloads().catch((err) => {
     console.error('Fatal error:', err);
     process.exit(1);
   });

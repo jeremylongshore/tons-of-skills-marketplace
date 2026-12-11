@@ -67,13 +67,13 @@
     },
     "box-cloud-filesystem": {
       "repo": "jeremylongshore/box-cloud-filesystem",
-      "resolved_ref": "e95343dc5b718f671b20064ff813af64ed0062d3",
-      "locked_at": "2026-10-01T05:13:23.940Z",
+      "resolved_ref": "2a794c2881fc6ca4763c46430ba46b9c021e8768",
+      "locked_at": "2026-12-10T12:29:25.301Z",
       "files": {
         ".claude-plugin/marketplace.json": "sha256:5d28c062230c93c5f69fa93096500a86d625f9f4d78a5214e760148badf18842",
         ".claude-plugin/plugin.json": "sha256:ec4f008acd03385f7c4d89f4218742ae5654a3da31cd9bad8bfac2d765e0d306",
         "LICENSE": "sha256:de159f8b7187122b900631b0440010b2855269d21c7ca4f76ab6f4a05dc385f2",
-        "README.md": "sha256:a70ee2d996fbdb0cf5b9fdeca9a7f89d36598788644d41138d0e70c08a77f3c0",
+        "README.md": "sha256:aae37156770e3f11a2e91479ac8eb0635064544fd5acbf084faf3130faf89e9c",
         "hooks/hooks.json": "sha256:8ae8aaf0f3abe4435dd3d5095a6cc0edf6d3677d27ac4e27200e854f7b7343b3",
         "scripts/box-init-workspace.sh": "sha256:6b35207f8c787ca04b9aa09adaa13e3c00f3e54bd9bb51f0f8d8e0d397a5f9c6",
         "scripts/box-sync-on-write.sh": "sha256:128c96dc351269b351931e792d5c0f1a93cc95e3afd44e510a807411d4cbefca",
@@ -432,14 +432,14 @@
     },
     "dolt-mcp-vcs": {
       "repo": "jeremylongshore/dolt-mcp-vcs-plugin",
-      "resolved_ref": "fe35723176f102bafdc7c5e3d4d119b1abeb68fd",
-      "locked_at": "2026-10-22T18:47:28.831Z",
+      "resolved_ref": "f6a714fb58cb7565ca6641f07535997b9994e231",
+      "locked_at": "2026-12-10T12:29:34.088Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:84a8d99079e0815d7af67f0ebbfc0d61718521e21907165bd9ca037101d97422",
-        ".claude-plugin/plugin.json": "sha256:a7fa6b88949373e817e81880df110fa135f0eaf98c9d174937b9b3f08b211ded",
+        ".claude-plugin/marketplace.json": "sha256:abf7e3bc134d4ac80db40a1ca69447c7dcd0b50ca61adab5cf6c17cbc81f3bf6",
+        ".claude-plugin/plugin.json": "sha256:fbadbad22f396943eb5e232259bb65b286c358fef058859e08f113c7e8d17e4a",
         ".mcp.json": "sha256:9471cefcd978dbc64531b374641151749f50f9411aee18d3f995d7ee05fbf8d4",
         "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "README.md": "sha256:bfaf9ff28237fe5b0a6d8bb51c993d23af3b40e6a13b1a484a8e2198f0ee07d5",
+        "README.md": "sha256:e10b962b95261eb683afc3c27567157e97296e20f6d48dabc82007f49c3f8789",
         "agents/bead-dependency-mapper.md": "sha256:56ccfd4f9b1cb072f9c72d810f3f55363836fc30f9c178a5a821f2a02418e582",
         "agents/bead-epic-auditor.md": "sha256:bc4adcb4bf69e12ab827fb04a6d18465fcea6659c964dc8e6ef0ad17dec15ac8",
         "agents/bead-recovery-specialist.md": "sha256:62f71d8cd9fa20721e621547e7a1fa4b231448603dd57a1cbf64e5bdb72ecf20",
@@ -461,7 +461,7 @@
         "scripts/reaper_endpoint.py": "sha256:b66fb186d01d4c52d3057c9a2bc7fa6179ba4866c92559f41e5c5615c6a7db56",
         "scripts/resolve-creds-ref.py": "sha256:3082992ed604103359022da661ab785c6934e4eab82f98a71b56221ff47d1b20",
         "scripts/server-health.sh": "sha256:dbf32f04e35ba321352d0b5082576e7615a705c15d58e5d0822479c30b4bbb85",
-        "scripts/sql_classifier.py": "sha256:e885c7668b4e758471866f038c2bf4e1b3db13f9b8d4832b95ca105bbca258df",
+        "scripts/sql_classifier.py": "sha256:ec85c1f8e34ebf68e1fc6787442647da29fe76ae0823eab5141b360848773bab",
         "skills/dolt-mcp-vcs/SKILL.md": "sha256:b2c475843bbdec8ba6f3560fc8f7d8cfa15db88754ad6f198e83732b626def48",
         "skills/dolt-mcp-vcs/eval.yaml": "sha256:a5bfe75a8d43cc48ae819854d7c4a63fe9b3640235d0a77920211ef11027c5c3",
         "skills/dolt-mcp-vcs/references/connection-descriptor-and-profiles.md": "sha256:f9d86828cb8e0cb14531d93e6253bc8104ccdfa5e473fd7fd22447aaab83c3f1",
@@ -471,13 +471,13 @@
     },
     "dvera": {
       "repo": "SuresoftTechnologies/dvera-plugin",
-      "resolved_ref": "92e1256bdcf4fb26f035e7933d990e921ca5b66c",
-      "locked_at": "2026-10-03T20:01:13.230Z",
+      "resolved_ref": "128b9cd82c621a5a744fec5ccf9e05955658f406",
+      "locked_at": "2026-12-10T12:30:13.079Z",
       "files": {
-        ".claude-plugin/marketplace.json": "sha256:ff298378f2818d49d2ddbafb4df3941b83f58fcac1b466173cdece194d1b9bdd",
-        ".claude-plugin/plugin.json": "sha256:e5bedf202a02fb4bdafdc91d98fc041fa0e0475b5aaba84daef8557b66bd72e9",
+        ".claude-plugin/marketplace.json": "sha256:c16d797be35ee9019f36bc0ec01245dab7182ceb16b325c0c38bacbb98a599b6",
+        ".claude-plugin/plugin.json": "sha256:548fbe3d1955e1d9196ed26518031c06f0aea28165374bb56253a46477997e88",
         "LICENSE": "sha256:61f23eb18302318a4090c52ed35f542ea8894ff2be45a1bc501819e8f77edc9a",
-        "README.md": "sha256:6be520abb75a514705318399b703cb011d7cfc49875f41e2bc8256d64897b40f",
+        "README.md": "sha256:365647f929601d6847913961a753d1f314eec5c8af4cfeab011beec2971acd29",
         "skills/ct-analysis-loop/SKILL.md": "sha256:d3a2c8ce50d2b5916b5c23cd212cbb47d741dddaa9e64bae37f3ffa8725a2ad6",
         "skills/ct-extract-macro/SKILL.md": "sha256:ac0e076765c89b4dd2e2ca046b845012039eff1ef0e24941b6e7759189473608",
         "skills/ct-init-project/SKILL.md": "sha256:3c06c74eef76c609bc724de837477e1cdfd3ef70c78ee64256ce11c55c46f01f",
@@ -818,13 +818,13 @@
     },
     "mnemos": {
       "repo": "polyxmedia/mnemos",
-      "resolved_ref": "abcea3715899993c8988fd1162f934e2abb9d09c",
-      "locked_at": "2026-10-01T05:34:08.818Z",
+      "resolved_ref": "2c126aa0e139815a50dcd24c55f278fa809a3f2e",
+      "locked_at": "2026-12-10T12:29:52.762Z",
       "files": {
         ".claude-plugin/plugin.json": "sha256:c2ddfda076f5ec377193585740e31da16c6f599376f7c73031d35e757f403ff7",
         ".claude/skills/mnemos/SKILL.md": "sha256:2b73060620c58a203d0c5c2f887ddfdb125761538d3c4434080a6870481ea993",
         "LICENSE": "sha256:c67322efb843fd3d60e3ea22985db62123693581e464a2c786414433b3b5d139",
-        "README.md": "sha256:6f9eafa932e8e668dff7b2cbe507e97c5c6d784190b094cc7c40f43b001b53a9"
+        "README.md": "sha256:8f92738864f4b41fa5dfe1021a0be9d7f60d74be9ec4c383dff0e0997d8a9efb"
       }
     },
     "obsidian-project-documentation": {
@@ -916,16 +916,16 @@
     },
     "pr-to-spec": {
       "repo": "jeremylongshore/pr-to-prompt",
-      "resolved_ref": "52c329d624b0bc5e82d6517121cd0d983ad15d24",
-      "locked_at": "2026-10-22T07:09:18.533Z",
+      "resolved_ref": "a497803e0ea47648b118120795fd3d94682d8dff",
+      "locked_at": "2026-12-10T12:29:26.823Z",
       "files": {
         ".claude-plugin/plugin.json": "sha256:0be6886973e78e06b70b9e6b799043ae9ef9d3bd1c4cfc5b8ecf589e06c3ad1b",
         ".claude/skills/pr-to-spec/SKILL.md": "sha256:3b5b3f486a7f2e5d7ceadc16e699bfb7bb6911d485764a048d91b65068a4be2e",
         ".claude/skills/pr-to-spec/references/cli-contract.md": "sha256:c4049415fa51cab0afec61590d694eca5000862a9c459455138d63ca89148357",
         ".mcp.json": "sha256:7bac3b60948ed472742c1fd91d8dad668a06774a8792d7828540d10f4e41c0f7",
         "LICENSE": "sha256:34b2d4ddc849022f69796f7951544e2a4e42a745ac30964e9c0926229c6babd2",
-        "README.md": "sha256:462738b904bf6d92c5c6a7cac3cba85f1c2f7db6ac21476b8b186bfdc021ab39",
-        "dist/mcp-bundle/index.js": "sha256:68bc70b3548fdcee87e8c5f442bc65a7db85219bda17bbd4abb5ce1e5b5275d2",
+        "README.md": "sha256:c4fc80717aca2a633145f1cd509c0a9958e9f7d9f7befecb1570f409bef356b9",
+        "dist/mcp-bundle/index.js": "sha256:a02a5e3ee9f7a7c54242e72681687fe3369a9c326c0770faaf1d94220cdd0df7",
         "dist/mcp-bundle/package.json": "sha256:3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a",
         "src/servers/pr-spec-analyzer.ts": "sha256:3e7d62ff9bcd954528082fecc6afbf6c352a2ecd7c70ebbbb7bafc84d6690b66"
       }
@@ -1076,8 +1076,8 @@
     },
     "skyvern": {
       "repo": "Skyvern-AI/skyvern",
-      "resolved_ref": "4a3ca3abccf831250f81b01f741b571564249bc4",
-      "locked_at": "2026-10-01T05:33:26.761Z",
+      "resolved_ref": "3f3cbce46226844408cac1fca0910ca139a8e774",
+      "locked_at": "2026-12-10T12:29:35.172Z",
       "files": {
         "LICENSE": "sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
         "SKILL.md": "sha256:6162d1691682d2dd83be0d6ef26a25da63caffff24c41817bb79491c2a9b88d5",
@@ -1102,7 +1102,7 @@
         "references/screenshots.md": "sha256:768d40f2cf5037d2aeed90d7e9669e678efad17493b16e34f3ce89a2fb64e1aa",
         "references/sessions.md": "sha256:d4c25af174a45a333027566be796dc826d3c216a908c9c303037c6dda55095c8",
         "references/status-lifecycle.md": "sha256:5e456b909f7e9ca53df169cd8595f4384fab02783c099a0dd66616cbe354cc0b",
-        "references/tool-map.md": "sha256:110eb17365b84cc18a6da26a9d32396b0346029c3f2d54671541a0cf333f8bc1"
+        "references/tool-map.md": "sha256:79c0f0851f42f93a03405dcccb122cfe9c86aa178240c7f028aac054f75feebd"
       }
     },
     "slack-channel": {
@@ -1730,13 +1730,13 @@
     },
     "x-bug-triage": {
       "repo": "jeremylongshore/x-bug-triage-plugin",
-      "resolved_ref": "06f262b4150e08df087649bf63df77160de0f6e0",
-      "locked_at": "2026-10-01T05:33:07.354Z",
+      "resolved_ref": "77b08d925f7c9fe031a4b8f0229c807bb7150610",
+      "locked_at": "2026-12-10T12:29:29.351Z",
       "files": {
-        ".claude-plugin/plugin.json": "sha256:9c76d79267e5cdb3b6d8a04a4d8703263f1a89d041bc12c9c22932999e91ad7b",
+        ".claude-plugin/plugin.json": "sha256:bd5313fd469aaca614102162a6b7ea8f14d8c3a5d646f006ad3380d59064204c",
         ".mcp.json": "sha256:09f1cc9f6f4802bf83c322dcb365c8749a3ebead8b189be4c2cdc151dc8c4d7b",
         "LICENSE": "sha256:32ef688a3e3c3b0c811cb5909788e1e4af711f2a672ee3a9941702e6603aa33b",
-        "README.md": "sha256:64fe009f1a6e28f599ed4072349dd0af924f08e65d84847000df90aa7313df38",
+        "README.md": "sha256:c34f4abed83643fff06aa8438a8d6a26ffbba4ef099a3672b153d9599eba8d38",
         "agents/bug-clusterer.md": "sha256:ed5c9f9590352c2f4da530910982473ece2c8bb5b93056c215e63fc9b585e036",
         "agents/owner-router.md": "sha256:ab6a0df7e9570c849cf6bcc799ce4430fc424225f8b8df6610c01b4cee1cce04",
         "agents/repo-scanner.md": "sha256:74dd0e4ae0195ad3e55b7ef2a5f54b541667bd7139c41e7f94f6844892f6ab84",
@@ -1789,7 +1789,7 @@
         "mcp/triage-server/server.ts": "sha256:7073bbb6934eba910c3001f2094f4f4c7720395f7dca6ef0cb00d185bc41d204",
         "mcp/triage-server/tsconfig.json": "sha256:2f3f045d573d9e9a34f3c87fbf3a0768d7c503a724f23db9827f7a02cae0206b",
         "mcp/triage-server/types.ts": "sha256:7157367177abd67032854a997716b8c272f79850b8b39255f7dd9706e860a4c3",
-        "package.json": "sha256:63a3ef0fefddde27f39cec57187af5e38dba3daaf18ab355cf2ea4a7dab46b9d",
+        "package.json": "sha256:255cfb3592b61a0608b5ff74d836d7f47f882af841ff1caf785924e44f02aa03",
         "scripts/backup.sh": "sha256:1b51be89db2c23d963fa22efecde1e400ff27c5b81b8263b05999f288d4c4b29",
         "scripts/cleanup.sh": "sha256:4bdb287cd437a44eff54513467aa77e42609a4f7c952a2cfe4491899f3a6fafb",
         "skills/bug-clustering/SKILL.md": "sha256:2e8151fd81adde4002c0a7f8e841934da428cbdc06d25a61050f4bf047a99f10",

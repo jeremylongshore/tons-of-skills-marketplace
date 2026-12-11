@@ -13,7 +13,7 @@ description: 'Optimize Hootsuite API performance with caching, batching, and con
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

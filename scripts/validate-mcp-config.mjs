@@ -66,8 +66,8 @@ const STRICT = args.includes('--strict');
 // E4.8 (blueprint 727): the fail-closed lane for the UNAMBIGUOUS classes only
 // — JSON parse failures, non-object server maps/entries, and a server entry
 // missing its transport-essential field (stdio ⇒ command; http/sse ⇒ url).
-// Schema-overlay findings (description/version/enabled/…) stay advisory under
-// the workflow step's REPORT-ONLY-UNTIL marker.
+// Schema-overlay findings (description/version/enabled/…) are printed and never
+// fail this lane; promoting them is the kernel cutover decision (DR-049).
 const GATE_UNAMBIGUOUS = args.includes('--gate-unambiguous');
 const JSON_OUT = args.includes('--json');
 

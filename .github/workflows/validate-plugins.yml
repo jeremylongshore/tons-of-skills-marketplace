@@ -282,35 +282,33 @@ jobs:
       - name: Enforce CI deadlines (no report-only rot)
         run: python3 scripts/check-ci-deadlines.py
 
-      # Agent-frontmatter validation — surfaces agent.md schema findings on every
-      # PR (previously ungated). REPORT-ONLY for now: the agent corpus is
-      # unbaselined (currently has pre-existing errors), so this reports without
-      # walling merges; flip to a blocking gate once the corpus is curated.
-      # 2026-11-01 renewal: 229 canonical agent errors (235 baseline); follow-up #1814.
-      # 2026-11-14 renewal (#1814), fresh count: 230 errors in 30 agent files,
-      # ALL in external mirrors (hyperflow 23, sugar 3, cli-ux-tester,
-      # pair-programmer, over-50s-health, obsidian-project-documentation,
-      # cli-power-skills). Zero first-party agent errors. Mirrors are never
-      # edited locally; #1862 resyncs hyperflow (upstream removed those 23),
-      # the rest need upstream fixes. Retire this marker when the count is 0.
-      # REPORT-ONLY-UNTIL: 2026-11-28 (agent errors are mirror-only; upstream fixes tracked in #1814)
-      - name: Validate agent frontmatter (report-only)
+      # Agent and plugin-manifest validation. First-party findings BLOCK; findings
+      # inside external mirrors (a directory carrying .source.json) are reported
+      # and never block, because a mirror is fixed upstream and cannot be edited
+      # here. scripts/ci/first_party_gate.py runs the validator unchanged,
+      # attributes every error to a file and fails closed if the validator's
+      # total cannot be reconciled. This replaced a dated report-only waiver that
+      # had been renewed three times while every remaining error sat in mirrors
+      # (2026-12: 230 errors in 31 mirrored files, 0 first-party). Upstream
+      # delivery of the mirror fixes is tracked in #1814.
+      - name: Validate agent frontmatter (first-party blocking, mirrors advisory)
         run: |
           python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
-          python3 scripts/validate-skills-schema.py --agents-only || true
+          python3 scripts/ci/first_party_gate.py agents
 
-      # .mcp.json validation, two lanes (E4.8, blueprint 727):
-      #   1. UNAMBIGUOUS classes block: JSON parse failures, non-object server
-      #      maps/entries, and a server missing its transport-essential field
-      #      (stdio ⇒ command; http/sse ⇒ url). Landed with zero baseline debt.
-      #   2. Everything else (the IS overlay: description/version/enabled/…)
-      #      stays advisory under the deadline below; full --strict promotion
-      #      remains the DR-049 soak checklist's call — never pass --strict here.
-      # REPORT-ONLY-UNTIL: 2026-11-17
-      - name: Validate .mcp.json configs (advisory + unambiguous gate)
-        run: |
-          node scripts/validate-mcp-config.mjs || true
-          node scripts/validate-mcp-config.mjs --gate-unambiguous
+      # .mcp.json validation (E4.8, blueprint 727). One invocation does both jobs:
+      #   1. It BLOCKS on the unambiguous classes: JSON parse failures, non-object
+      #      server maps or entries, and a server missing its transport-essential
+      #      field (stdio needs command; http/sse needs url).
+      #   2. It prints every kernel-overlay finding (description/version/enabled
+      #      and the kernel's transport/env fields) as a report and does not fail
+      #      on them. Whether those become blocking is the kernel cutover decision
+      #      (DR-049 conditions in CLAUDE.md), not a rolling date, so never pass
+      #      --strict here.
+      # The earlier second invocation (`... || true`) printed the same report and
+      # was removed; nothing in this step swallows an exit status.
+      - name: Validate .mcp.json configs (structural gate + overlay report)
+        run: node scripts/validate-mcp-config.mjs --gate-unambiguous
 
       # Design-tell gate (VibeCheck 25/100 regression guard, 2026-05-31).
       # Fails on chrome gradients, glassmorphism, purple/indigo/violet
@@ -685,14 +683,25 @@ jobs:
       # `npm audit` loop returned ENOLOCK for all 15 packages and inspected
       # nothing. `pnpm audit` reads the root lock, so this covers every
       # workspace member's production graph (MCP plugins, packs, packages).
-      # Measured 2026-11-14 after the follow-redirects override and the
-      # slack-channel resync: 0 high / 0 critical (2 low, 10 moderate).
       # A new high/critical advisory fails CI until it is fixed (override,
       # upgrade, or upstream mirror resync), which is the point: the old
       # report-only loop produced warnings no one could act on.
       # Non-workspace packages are covered by the changed-standalone audit below.
+      - name: Test workspace dependency inventory boundaries
+        run: node --test scripts/audit-workspace-dependencies.test.mjs
+
       - name: Audit workspace production dependencies (blocking)
-        run: pnpm audit --prod --audit-level=high
+        id: workspace-audit
+        run: node scripts/audit-workspace-dependencies.mjs --output "$RUNNER_TEMP/workspace-dependency-audit"
+
+      - name: Retain workspace dependency inventory evidence
+        if: ${{ always() && (steps.workspace-audit.outcome == 'success' || steps.workspace-audit.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.0
+        with:
+          name: workspace-dependency-audit-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/workspace-dependency-audit/
+          if-no-files-found: error
+          retention-days: 14
 
       # Non-workspace plugin packages are installed and tested in isolation by
       # the widened loop below, so the root lock cannot attest their dependency
@@ -929,7 +938,11 @@ jobs:
             # independent marketplace job still builds and audits the site.
             pnpm --filter './plugins/mcp/*...' build
           else
-            pnpm build
+            # Every workspace package except the site. marketplace-validation
+            # builds and audits the site on every pull request and is never
+            # skipped; building its 3,500+ pages here as well added about
+            # 37 s to this job and checked nothing new.
+            pnpm --filter '!./marketplace' build
           fi
           echo "✅ Build complete"
 
@@ -1095,24 +1108,26 @@ jobs:
             pip install -r requirements.txt
           fi
 
-          if [ "${CI_LANE:-}" != lightweight ]; then
-            # Preserve full-lane provisioning of plugin runtime dependencies.
-            find plugins/ -name "requirements.txt" | while read -r req; do
-              echo "Installing deps from $req"
-              pip install -r "$req" || true
-            done
-          fi
-
-          # Install the fixture dependency closure strictly in both lanes after
-          # runtime provisioning, which can change the installed packages.
+          # Every requirements file a test depends on is named here and
+          # installed strictly, in both lanes: a failed install fails the job.
+          # Plugins that ship no tests do not get their runtime dependencies
+          # installed; the suite never imported them.
           pip install \
             -r plugins/mcp/lumera-agent-memory/requirements.txt \
             -r plugins/security/penetration-tester/skills/performing-penetration-testing/scripts/requirements.txt \
             -r plugins/crypto/trading-strategy-backtester/requirements.txt \
-            -r plugins/crypto/crypto-news-aggregator/requirements.txt
+            -r plugins/crypto/crypto-news-aggregator/requirements.txt \
+            -r plugins/security/authentication-validator/skills/validating-authentication-implementations/scripts/requirements.txt
 
           # Install additional testing tools
           pip install pyyaml jsonschema
+
+          if [ "${CI_LANE:-}" != lightweight ]; then
+            # One full-lane test proves a request against the real BigQuery
+            # client when it is installed and skips when it is not
+            # (tests/test_ga4_export_collection.py). Install it on purpose.
+            pip install google-cloud-bigquery
+          fi
 
       - name: Install pinned Dolt for Freshie integration tests
         if: matrix.test-type == 'python-tests'
@@ -1203,7 +1218,9 @@ jobs:
             # Run pytest with coverage
             # This exact case already ran above with explicit no-skip/execution guards.
             # Keep all unique cases, while avoiding a second scratch publication cycle.
-            pytest -v -n 2 --dist=loadfile --durations=25 \
+            # Four workers: hosted runners for this public repository have
+            # four cores. Files stay on one worker each (--dist=loadfile).
+            pytest -v -n 4 --dist=loadfile --durations=25 \
               --deselect=tests/test_freshie_hermetic_cycle.py::HermeticFreshieCycleTests::test_full_cycle_uses_only_scratch_state_and_refuses_live_server \
               --cov=. --cov-report=term-missing --cov-report=xml || exit 1
             echo "✅ Python tests passed"
@@ -1258,43 +1275,18 @@ jobs:
           python3 scripts/validate-skills-schema.py --standard plugins/ai-ml/ai-ethics-validator/skills/validating-ai-ethics-and-fairness/SKILL.md || exit 1
           echo "✅ Single-skill validation passed"
 
-          # 4. ccpi validate backward compat
-          # TEMPORARY: non-blocking until the frontmatter cleanup campaign
-          # clears. Live count as of 2026-07-01: 317 errors of 672 frontmatter
-          # items (reproduce: `node packages/cli/dist/index.js validate --strict`,
-          # read the "Frontmatter Summary" line). Issue #604 (the original
-          # tracker) was CLOSED while 182 errors remained and the count has
-          # since GROWN to 317 — the campaign did NOT finish and this gate was
-          # never flipped. Re-tracked under #927.
-          #
-          # Re-measured after the 2026-10-01 reviewed drift relock
-          # (`ccpi validate --strict`, which prints two summaries):
-          #   Frontmatter Summary: 5 errors (down from 317), split brand-forge 4
-          #     and hyperflow 1. x-bug-triage's 4 cleared with its relock.
-          #   Skills Summary: 6 errors, all "description exceeds 1024 chars" or
-          #     unknown tool names: hermes-tweet 2, publishing-skills 2, aomi 1.
-          # Every remaining error is in an external mirror (a .source.json
-          # plugin). Mirrors are fixed upstream and never edited locally, so
-          # making this blocking now would fail every PR on mirror state no PR
-          # can change, and the date is extended. The 10 first-party errors
-          # were fixed in #1594.
-          #
-          # 2026-11-01 renewal: 3 skill and 6 frontmatter errors; #1814.
-          # Findings include owned authentication-validator content, so the
-          # previous mirror-only description above is historical, not current.
-          # 2026-11-14 renewal (#1814), fresh count: 3 skill + 6 frontmatter
-          # errors, ALL in external mirrors: hermes-tweet (undeclared tweet_*
-          # tools) and brand-forge (invalid YAML in two commands). Zero
-          # first-party errors. Upstream fixes tracked in #1814.
-          # REPORT-ONLY-UNTIL: 2026-11-28 (frontmatter --strict; mirror-only findings; #1814)
-          # The check-ci-deadlines job (above) FAILS the build once this date
-          # passes, so this mitigation cannot rot silently into a permanent
-          # bypass. Before the date: clear the errors and flip `|| true` →
-          # `|| exit 1` in one PR (the real fix), or extend the date with a
-          # documented reason. Flipping now would red-wall every PR (317 errors).
-          echo "Running ccpi validate (reporting mode until frontmatter cleanup — see #1814; current owned and mirror findings)..."
-          node packages/cli/dist/index.js validate --strict || true
-          echo "✅ ccpi validate complete (non-blocking; report-only until 2026-11-28 — see #1814 and check-ci-deadlines)"
+          # 4. ccpi validate --strict. First-party errors BLOCK; errors inside
+          # external mirrors (.source.json subtrees) are reported and never
+          # block, because mirrors are fixed upstream and cannot be edited here.
+          # scripts/ci/first_party_gate.py reads the CLI's JSON report,
+          # attributes each failing file by ownership and fails closed if the
+          # CLI's own counts do not reconcile. History: this ran as
+          # `validate --strict || true` from 2026-07 while the first-party
+          # backlog was cleared (317 errors down to 0 by 2026-12-01); the
+          # remaining errors are all in mirrors and are tracked in #1814.
+          echo "Running ccpi validate --strict (first-party blocking, mirrors advisory)..."
+          python3 scripts/ci/first_party_gate.py cli
+          echo "✅ ccpi validate: no first-party errors"
 
           echo "✅ All validation tests passed"
 
@@ -1993,6 +1985,11 @@ jobs:
       - name: Run gate test corpus
         run: node --test scripts/check-submission-docs.test.mjs
 
+      - name: Check installed authoring document templates
+        run: |
+          node --test scripts/sync-skill-doc-templates.test.mjs
+          node scripts/sync-skill-doc-templates.mjs --check
+
       - name: Check new plugins carry their tier's submission documents
         if: github.event_name == 'pull_request'
         env:
@@ -2013,6 +2010,9 @@ jobs:
   # still REPORTS success, so the ci-required aggregate never sees a skip.
   commit-scope-check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # read the live title
     steps:
       - uses: actions/checkout@v7
 
@@ -2030,7 +2030,24 @@ jobs:
               return;
             }
 
-            const title = (context.payload.pull_request?.title ?? '').trim();
+            // Read the title as it is now. A re-run reuses the event that
+            // created the run, so after a retitle the event still carries the
+            // rejected title and only a new push could turn this job green.
+            // If the read fails, the event's title is checked, as before.
+            let title = (context.payload.pull_request?.title ?? '').trim();
+            try {
+              const { data } = await github.rest.pulls.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.payload.pull_request.number,
+              });
+              title = (data.title ?? '').trim();
+              core.info('Title read live from the pull request.');
+            } catch (error) {
+              core.warning(
+                `Could not read the live title (${error.message}); checking the title from the event.`,
+              );
+            }
             core.info(`PR title: ${title}`);
 
             // type(scope)!: subject   — scope and ! optional. A literal ": "

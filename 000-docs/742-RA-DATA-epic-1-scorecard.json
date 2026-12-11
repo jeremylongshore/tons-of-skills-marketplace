@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2868,
-        "B": 159,
-        "C": 122,
+        "A": 2869,
+        "B": 161,
+        "C": 124,
         "D": 154,
         "F": 4
       },
-      "rows": 3307
+      "rows": 3312
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2807
+        "raw_tracked_plugin_skill_files": 2812
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 431,
+        "distinct_names": 432,
         "duplicate_names": [],
-        "entries": 431
+        "entries": 432
       }
     },
     "3": {
@@ -80,27 +80,27 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 773,
+          "fully_compliant_surfaces": 774,
           "terminal_denominator": {
             "agents": 366,
-            "files": 948,
+            "files": 949,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 582
+            "plugin_manifests": 583
           },
-          "validator_reported_mixed_denominator_percent": 81.5
+          "validator_reported_mixed_denominator_percent": 81.6
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2087,
+          "fully_compliant_surfaces": 2089,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4625,
+            "files": 4631,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 582,
-            "skills": 3307
+            "plugin_manifests": 583,
+            "skills": 3312
           },
-          "validated_plugin_manifests": 589,
+          "validated_plugin_manifests": 590,
           "validator_reported_mixed_denominator_percent": 45.1
         },
         "skill_rows": {
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2868,
-            "B": 159,
-            "C": 122,
+            "A": 2869,
+            "B": 161,
+            "C": 124,
             "D": 154,
             "F": 4
           },
-          "rows": 3307
+          "rows": 3312
         }
       }
     },
@@ -131,20 +131,20 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2868,
-          "B": 159,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.7,
-          "B": 4.8,
+          "A": 86.6,
+          "B": 4.9,
           "C": 3.7,
-          "D": 4.7,
+          "D": 4.6,
           "F": 0.1
         },
-        "rows": 3307
+        "rows": 3312
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3307
+        "skill_summary_rows": 3312
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3307,
+        "skill_rows": 3312,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "716e732fed464f2920379588f592d55cbeea2db525d9e3014a74b8b62aa6b197"
+        "validator_sha256": "4e957635988a0defad09a88166a4416ab6552f04d931185b2857aea66104376d"
       }
     },
     "8": {
@@ -238,7 +238,7 @@
       "values": {
         "agent_errors": 230,
         "agent_files": 366,
-        "reported_compliance_percent": 81.5,
+        "reported_compliance_percent": 81.6,
         "target_errors": 0,
         "target_percent_max": 100
       }
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3296,
+        "declared": 3301,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3307,
+        "rows": 3312,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 457,
+        "distinct_values": 462,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -1314,6 +1314,10 @@
           },
           {
             "count": 1,
+            "value": "Language-agnostic; requires git and standard Unix shell tools"
+          },
+          {
+            "count": 1,
             "value": "Live checks require a protected CI environment and a read-only QuickNode credential"
           },
           {
@@ -1934,6 +1938,10 @@
           },
           {
             "count": 1,
+            "value": "Requires git and the GitHub CLI (gh), authenticated"
+          },
+          {
+            "count": 1,
             "value": "Requires incident authority, approved read-only diagnostics, service ownership, and rollback access."
           },
           {
@@ -1951,6 +1959,10 @@
           {
             "count": 1,
             "value": "Requires locally pinned infrastructure tools; optional sandbox checks require an explicitly selected non-production kube context"
+          },
+          {
+            "count": 1,
+            "value": "Requires macOS with qlmanage, sips, and iconutil (all ship with macOS; no third-party install needed)."
           },
           {
             "count": 1,
@@ -2118,6 +2130,10 @@
           },
           {
             "count": 1,
+            "value": "Swift Package Manager projects on GitHub Actions (macOS runners)"
+          },
+          {
+            "count": 1,
             "value": "The live lane requires a protected environment and dedicated low-privilege test user; forked code must never receive secrets."
           },
           {
@@ -2143,6 +2159,10 @@
           {
             "count": 1,
             "value": "macOS (Apple Silicon), Linux (x64), and Windows (x64, under Git Bash). The Kobiton CLI is downloaded on install: the plugin pins a build version (skills/run-interactive-session/CLI_VERSION) and the install script fetches the matching platform build from public.kobiton.download, sha256-verified and cached under ~/.kobiton/cli/. Intel Macs are not supported (no macos-x64 build is published) - there, use run-automation-suite or drive-automation-session, or the Kobiton MCP tools directly. Requires local file access for the cached binary and ~/.kobiton/.credentials. Run /automate:setup once before first use to install the CLI wrapper and write credentials."
+          },
+          {
+            "count": 1,
+            "value": "macOS 12+; Xcode Command Line Tools (swift, codesign, xcrun); hdiutil (bundled with macOS)"
           }
         ]
       }
@@ -2492,11 +2512,11 @@
           },
           {
             "cohort": "graded",
-            "value": 3307
+            "value": 3312
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2716
+            "value": 2721
           }
         ],
         "distinct_numeric_answers": 5,
@@ -2583,6 +2603,7 @@
         "plugins/community/quit-sponsor/.source.json",
         "plugins/community/skillcrossroads/.source.json",
         "plugins/community/skills-janitor/.source.json",
+        "plugins/community/swift-ship/.source.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/design/brand-forge/.source.json",
         "plugins/design/uizze/.source.json",
@@ -2611,17 +2632,17 @@
       ],
       "status": "measured",
       "values": {
-        "mirrors_shipping_license_text": 39,
+        "mirrors_shipping_license_text": 40,
         "missing_license_text": [],
-        "provenance_marked_mirrors": 39,
-        "target_shipping_license_text": 39
+        "provenance_marked_mirrors": 40,
+        "target_shipping_license_text": 40
       }
     },
     "29": {
       "cohort": "provenance-marked mirrors",
       "dimension": "Mirror SKILL.md contradicting upstream license",
       "measured_proxy": {
-        "local_source_records_with_parseable_json": 39
+        "local_source_records_with_parseable_json": 40
       },
       "reason_code": "MISSING_PINNED_UPSTREAM_LICENSE_EVIDENCE",
       "reproduce": "pnpm run measure:e1 --row=29 --stdout",
@@ -2644,6 +2665,7 @@
         "plugins/community/quit-sponsor/.source.json",
         "plugins/community/skillcrossroads/.source.json",
         "plugins/community/skills-janitor/.source.json",
+        "plugins/community/swift-ship/.source.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/design/brand-forge/.source.json",
         "plugins/design/uizze/.source.json",
@@ -2709,6 +2731,8 @@
         "plugins/community/skillcrossroads/package.json",
         "plugins/community/skills-janitor/.source.json",
         "plugins/community/skills-janitor/package.json",
+        "plugins/community/swift-ship/.source.json",
+        "plugins/community/swift-ship/package.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/crypto/aomi/package.json",
         "plugins/design/brand-forge/.source.json",
@@ -2763,9 +2787,9 @@
       "status": "partial",
       "values": {
         "non_private": [],
-        "private_packages": 39,
-        "repository_package_mirrors": 39,
-        "scoped_packages": 35,
+        "private_packages": 40,
+        "repository_package_mirrors": 40,
+        "scoped_packages": 36,
         "target_publishable": 0
       }
     },
@@ -2805,6 +2829,8 @@
         "plugins/community/skillcrossroads/package.json",
         "plugins/community/skills-janitor/.source.json",
         "plugins/community/skills-janitor/package.json",
+        "plugins/community/swift-ship/.source.json",
+        "plugins/community/swift-ship/package.json",
         "plugins/crypto/aomi/.source.json",
         "plugins/crypto/aomi/package.json",
         "plugins/design/brand-forge/.source.json",
@@ -2942,10 +2968,10 @@
       ],
       "status": "measured",
       "values": {
-        "distinct_actions": 7,
+        "distinct_actions": 8,
         "mutable_uses": [],
         "target_mutable_uses": 0,
-        "total_uses": 45
+        "total_uses": 62
       }
     },
     "37": {
@@ -3056,7 +3082,6 @@
       ],
       "reproduce": "pnpm run measure:e1 --row=40 --stdout",
       "source": [
-        ".github/workflows/minimax-review.yml",
         ".github/workflows/pr-prescreen.yml",
         ".github/workflows/promote-curated.yml",
         ".github/workflows/validate-plugins.yml",
@@ -3068,23 +3093,6 @@
       "values": {
         "blocking_candidates": 1,
         "invocations": [
-          {
-            "blocking_candidate": false,
-            "job": "grade",
-            "kind": "unproven-reference",
-            "path": ".github/workflows/minimax-review.yml",
-            "reason_codes": [
-              "OUTSIDE_REQUIRED_WORKFLOW",
-              "UNPROVEN_UNFILTERED_PR_ADMISSION",
-              "NOT_REQUIRED_DEPENDENCY",
-              "UNPROVEN_CANONICAL_AGGREGATE",
-              "CONDITIONAL_OR_SUPPRESSED_JOB",
-              "UNPROVEN_ENFORCEMENT_CHECKOUT",
-              "UNPROVEN_FULL_CORPUS_COMMAND"
-            ],
-            "step": "Run the validator on changed skills",
-            "step_index": 2
-          },
           {
             "blocking_candidate": false,
             "job": "validate",
@@ -3111,10 +3119,11 @@
               "NOT_REQUIRED_DEPENDENCY",
               "UNPROVEN_CANONICAL_AGGREGATE",
               "CONDITIONAL_OR_SUPPRESSED_STEP",
+              "UNPROVEN_ENFORCEMENT_CHECKOUT",
               "UNPROVEN_FULL_CORPUS_COMMAND"
             ],
             "step": "Rebuild inventory + grades (optional)",
-            "step_index": 6
+            "step_index": 8
           },
           {
             "blocking_candidate": false,
@@ -3264,10 +3273,10 @@
       ],
       "status": "measured",
       "values": {
-        "index_entries": 278,
+        "index_entries": 280,
         "missing_from_index": [],
         "target_equal": true,
-        "tracked_documents": 278,
+        "tracked_documents": 280,
         "untracked_index_entries": []
       }
     },
@@ -3371,14 +3380,14 @@
       "status": "partial",
       "values": {
         "coverage": {
-          "conditional_envelopes": 44,
-          "containers": 242,
-          "containers_with_sites": 16,
+          "conditional_envelopes": 45,
+          "containers": 245,
+          "containers_with_sites": 14,
           "counts_overlap": true,
           "jobs": 28,
-          "opaque_actions": 74,
-          "run_containers": 168,
-          "unreviewed_run_containers": 152,
+          "opaque_actions": 75,
+          "run_containers": 170,
+          "unreviewed_run_containers": 156,
           "workflows": 3
         },
         "repository_unbounded_total": null,
@@ -3387,7 +3396,7 @@
           "authorized_control_flow": 9,
           "informational": 1,
           "unbounded_correctness": 0,
-          "unresolved": 13
+          "unresolved": 9
         },
         "sites": [
           {
@@ -3431,7 +3440,7 @@
           {
             "authority": [
               {
-                "line": 818,
+                "line": 827,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Enforce R1/R2/R3/R4 marketplace compliance ratchet"
               }
@@ -3450,7 +3459,7 @@
           {
             "authority": [
               {
-                "line": 956,
+                "line": 969,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3469,7 +3478,7 @@
           {
             "authority": [
               {
-                "line": 322,
+                "line": 320,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Sync CLI marketplace catalog"
               }
@@ -3488,7 +3497,7 @@
           {
             "authority": [
               {
-                "line": 548,
+                "line": 546,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Security scan - Informational sweep (non-blocking)"
               }
@@ -3507,7 +3516,7 @@
           {
             "authority": [
               {
-                "line": 597,
+                "line": 595,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # grep status 1 means no matches; operational errors must still fail."
               },
@@ -3531,7 +3540,7 @@
           {
             "authority": [
               {
-                "line": 1175,
+                "line": 1190,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3555,9 +3564,9 @@
           {
             "authority": [
               {
-                "line": 297,
+                "line": 294,
                 "path": ".github/workflows/validate-plugins.yml",
-                "text": "      - name: Validate agent frontmatter (report-only)"
+                "text": "      - name: Validate agent frontmatter (first-party blocking, mirrors advisory)"
               },
               {
                 "line": 68,
@@ -3568,50 +3577,12 @@
             "classification": "authorized_control_flow",
             "id": "agent-dependency-bootstrap",
             "job": "validate",
-            "observed_deadline": {
-              "date": "2026-11-28",
-              "expiry_adjudicated": false,
-              "source_line": 296
-            },
+            "observed_deadline": null,
             "owner": null,
             "promotion": null,
             "rationale": "A failed dependency import falls back to installation; installation failure remains blocking before the advisory validator. Extracted-step tests cover import success, successful and failed installs, and unchanged advisory validator errors.",
             "run_line": 1,
             "step": 31,
-            "workflow": ".github/workflows/validate-plugins.yml"
-          },
-          {
-            "authority": [],
-            "classification": "unresolved",
-            "id": "agent-advisory-validator",
-            "job": "validate",
-            "observed_deadline": {
-              "date": "2026-11-28",
-              "expiry_adjudicated": false,
-              "source_line": 296
-            },
-            "owner": null,
-            "promotion": null,
-            "rationale": "Advisory correctness validation has a date but lacks established current ownership and promotion authority.",
-            "run_line": 2,
-            "step": 31,
-            "workflow": ".github/workflows/validate-plugins.yml"
-          },
-          {
-            "authority": [],
-            "classification": "unresolved",
-            "id": "mcp-advisory-validator",
-            "job": "validate",
-            "observed_deadline": {
-              "date": "2026-11-17",
-              "expiry_adjudicated": false,
-              "source_line": 309
-            },
-            "owner": null,
-            "promotion": null,
-            "rationale": "The following unambiguous gate enforces only a subset; current advisory ownership is unresolved.",
-            "run_line": 1,
-            "step": 32,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3630,19 +3601,6 @@
           {
             "authority": [],
             "classification": "unresolved",
-            "id": "python-dependency-install",
-            "job": "test",
-            "observed_deadline": null,
-            "owner": null,
-            "promotion": null,
-            "rationale": "Full-lane optional runtime installation remains best-effort without case-specific failure authority; the three-file fixture dependency closure is installed strictly afterward in both lanes.",
-            "run_line": 14,
-            "step": 15,
-            "workflow": ".github/workflows/validate-plugins.yml"
-          },
-          {
-            "authority": [],
-            "classification": "unresolved",
             "id": "enterprise-validator-advisory",
             "job": "test",
             "observed_deadline": null,
@@ -3650,23 +3608,6 @@
             "promotion": null,
             "rationale": "Report versus gate role and bounds are unresolved; the later CLI marker does not apply.",
             "run_line": 11,
-            "step": 24,
-            "workflow": ".github/workflows/validate-plugins.yml"
-          },
-          {
-            "authority": [],
-            "classification": "unresolved",
-            "id": "cli-strict-advisory",
-            "job": "test",
-            "observed_deadline": {
-              "date": "2026-11-28",
-              "expiry_adjudicated": false,
-              "source_line": 1289
-            },
-            "owner": null,
-            "promotion": null,
-            "rationale": "The CLI marker and historical issue reference do not establish a current owner.",
-            "run_line": 54,
             "step": 24,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
@@ -3816,17 +3757,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "sofikb6mbhh23dj3sn1b46532g2h379m",
-        "header_total_skills": 2730,
-        "run_id": 162,
+        "dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "header_total_skills": 2736,
+        "run_id": 163,
         "skill_row_delta": 0,
-        "skill_rows": 2730,
+        "skill_rows": 2736,
         "target_skill_row_delta": 0
       }
     },
@@ -3837,32 +3778,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-162.json"
+        "freshie/reports/run-delta-163.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3307,
-        "export_dolt_commit": "sofikb6mbhh23dj3sn1b46532g2h379m",
-        "export_run_id": 162,
-        "grades_csv_rows": 3307,
-        "grades_csv_sha256": "23f261df9c98d49aea79acdd8678154646b4ab23ff97bd45eba75efd41c06205",
+        "compliance_rows": 3312,
+        "export_dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "export_run_id": 163,
+        "grades_csv_rows": 3312,
+        "grades_csv_sha256": "926f02ef6b35d7df464af632abbac739dd6edaa98a31859261c2c146a887be48",
         "histogram_grades": {
-          "A": 2868,
-          "B": 159,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3307,
+        "histogram_total": 3312,
         "immutable_grade_counts": {
-          "A": 2868,
-          "B": 159,
-          "C": 122,
+          "A": 2869,
+          "B": 161,
+          "C": 124,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "sofikb6mbhh23dj3sn1b46532g2h379m",
-        "inventory_run_id": 162,
+        "inventory_dolt_commit": "r12difcsgbvjtq32is7t0ga707upj0j5",
+        "inventory_run_id": 163,
         "target_lag_runs": 0
       }
     },
@@ -3872,7 +3813,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3886,7 +3827,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 162,
+        "current_run_id": 163,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3910,7 +3851,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-162.json",
+        "freshie/reports/run-delta-163.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -3979,7 +3920,36 @@
         "plugins/saas-packs/langfuse-pack/skills/langfuse-experiment-guardian/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-prompt-release-guardian/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-advanced-troubleshooting/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-architecture-variants/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-ci-integration/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-common-errors/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-cost-tuning/eval-spec.yaml",
         "plugins/saas-packs/sentry-pack/skills/sentry-data-handling/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-debug-bundle/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-deploy-integration/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-enterprise-rbac/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-error-capture/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-hello-world/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-incident-runbook/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-install-auth/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-known-pitfalls/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-load-scale/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-local-dev-loop/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-migration-deep-dive/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-multi-env-setup/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-observability/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-performance-tracing/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-performance-tuning/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-policy-guardrails/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-prod-checklist/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-rate-limits/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-reference-architecture/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-release-management/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-reliability-patterns/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-sdk-patterns/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-security-basics/eval-spec.yaml",
+        "plugins/saas-packs/sentry-pack/skills/sentry-upgrade-migration/eval-spec.yaml",
         "plugins/saas-packs/snowflake-pack/skills/snowflake-access-guardian/eval-spec.yaml",
         "plugins/saas-packs/snowflake-pack/skills/snowflake-cost-leak-hunter/eval-spec.yaml",
         "plugins/saas-packs/snowflake-pack/skills/snowflake-data-quality-sentinel/eval-spec.yaml",
@@ -4018,7 +3988,36 @@
         "skills/.curated/langfuse-prompt-release-guardian/eval-spec.yaml",
         "skills/.curated/langfuse-trace-ingestion-medic/eval-spec.yaml",
         "skills/.curated/production-upgrade/eval-spec.yaml",
+        "skills/.curated/sentry-advanced-troubleshooting/eval-spec.yaml",
+        "skills/.curated/sentry-architecture-variants/eval-spec.yaml",
+        "skills/.curated/sentry-ci-integration/eval-spec.yaml",
+        "skills/.curated/sentry-common-errors/eval-spec.yaml",
+        "skills/.curated/sentry-cost-tuning/eval-spec.yaml",
         "skills/.curated/sentry-data-handling/eval-spec.yaml",
+        "skills/.curated/sentry-debug-bundle/eval-spec.yaml",
+        "skills/.curated/sentry-deploy-integration/eval-spec.yaml",
+        "skills/.curated/sentry-enterprise-rbac/eval-spec.yaml",
+        "skills/.curated/sentry-error-capture/eval-spec.yaml",
+        "skills/.curated/sentry-hello-world/eval-spec.yaml",
+        "skills/.curated/sentry-incident-runbook/eval-spec.yaml",
+        "skills/.curated/sentry-install-auth/eval-spec.yaml",
+        "skills/.curated/sentry-known-pitfalls/eval-spec.yaml",
+        "skills/.curated/sentry-load-scale/eval-spec.yaml",
+        "skills/.curated/sentry-local-dev-loop/eval-spec.yaml",
+        "skills/.curated/sentry-migration-deep-dive/eval-spec.yaml",
+        "skills/.curated/sentry-multi-env-setup/eval-spec.yaml",
+        "skills/.curated/sentry-observability/eval-spec.yaml",
+        "skills/.curated/sentry-performance-tracing/eval-spec.yaml",
+        "skills/.curated/sentry-performance-tuning/eval-spec.yaml",
+        "skills/.curated/sentry-policy-guardrails/eval-spec.yaml",
+        "skills/.curated/sentry-prod-checklist/eval-spec.yaml",
+        "skills/.curated/sentry-rate-limits/eval-spec.yaml",
+        "skills/.curated/sentry-reference-architecture/eval-spec.yaml",
+        "skills/.curated/sentry-release-management/eval-spec.yaml",
+        "skills/.curated/sentry-reliability-patterns/eval-spec.yaml",
+        "skills/.curated/sentry-sdk-patterns/eval-spec.yaml",
+        "skills/.curated/sentry-security-basics/eval-spec.yaml",
+        "skills/.curated/sentry-upgrade-migration/eval-spec.yaml",
         "skills/.curated/skill-creator/eval-spec.yaml",
         "skills/.curated/snowflake-access-guardian/eval-spec.yaml",
         "skills/.curated/snowflake-cost-leak-hunter/eval-spec.yaml",
@@ -4035,11 +4034,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 1.71,
-        "curated_copies": 37,
-        "plugin_skill_rows": 2807,
-        "source_eval_specs": 48,
-        "tracked_eval_specs": 85
+        "adoption_percent": 2.74,
+        "curated_copies": 66,
+        "plugin_skill_rows": 2812,
+        "source_eval_specs": 77,
+        "tracked_eval_specs": 143
       }
     },
     "58": {

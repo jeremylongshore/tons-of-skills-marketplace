@@ -633,7 +633,13 @@ function writeTargetEvidence(source) {
     }
     targets.push(evidence);
   }
-  for (const match of source.matchAll(/([^\n;]+?)\.write_text\s*\(/g)) targets.push(match[1]);
+  // The pattern below retries from every character of a statement, so its cost
+  // grows with the square of the statement length. A source that never calls
+  // `.write_text` cannot match it; skipping the scan there changes no result and
+  // keeps minified bundles (single statements of a megabyte) from costing minutes.
+  if (source.includes('.write_text')) {
+    for (const match of source.matchAll(/([^\n;]+?)\.write_text\s*\(/g)) targets.push(match[1]);
+  }
   return targets;
 }
 
@@ -666,6 +672,15 @@ function generatedArtifacts(reader) {
   const workflows = reader.paths.filter((path) => path.startsWith('.github/workflows/'));
   const candidates = reader.paths.filter((path) => /^marketplace\/src\/data\/.*\.json$/.test(path));
   const artifacts = [];
+  // Each source's write targets depend only on its text, so they are extracted
+  // once and reused for every candidate artifact instead of once per pair.
+  const writeTargetsBySource = new Map();
+  const writeTargets = (sourcePath) => {
+    if (!writeTargetsBySource.has(sourcePath)) {
+      writeTargetsBySource.set(sourcePath, writeTargetEvidence(reader.text(sourcePath) ?? ''));
+    }
+    return writeTargetsBySource.get(sourcePath);
+  };
   for (const path of candidates) {
     const registration = artifactRegistration(path);
     if (
@@ -675,10 +690,9 @@ function generatedArtifacts(reader) {
       continue;
     }
     const basename = path.slice(path.lastIndexOf('/') + 1);
-    const producers = sources.filter((sourcePath) => {
-      const source = reader.text(sourcePath) ?? '';
-      return writeTargetEvidence(source).some((target) => targetNamesFile(target, basename));
-    });
+    const producers = sources.filter((sourcePath) =>
+      writeTargets(sourcePath).some((target) => targetNamesFile(target, basename)),
+    );
     if (producers.length === 0) continue;
     const legacyWiredCheckers = producers.filter((producer) => {
       const source = reader.text(producer) ?? '';
