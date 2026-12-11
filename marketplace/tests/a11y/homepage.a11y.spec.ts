@@ -32,7 +32,10 @@ const SAMPLE_SKILL_SLUG = 'cursor-advanced-composer';
 interface A11yPage {
   name: string;
   path: string;
-  // Day-one baseline ceiling. Lower over time. 0 means clean.
+  // Ceiling, lowered from 5 to 1 on 2026-12-11 after the legibility pass. The
+  // one rule left is color-contrast from the light-theme accent (#be5300 text
+  // and its black-on-orange button, 4.16-4.34:1); changing it is a palette
+  // decision the owner has not made. 0 means clean.
   // TODO(a11y-cleanup-followup): drive every entry below to 0
   baseline: number;
   // CSS selectors to exclude from the scan. Only used for pages where the
@@ -46,32 +49,32 @@ interface A11yPage {
 }
 
 const PAGES: A11yPage[] = [
-  { name: 'homepage', path: '/', baseline: 5 },
-  { name: 'plugins index', path: '/plugins/', baseline: 5 },
+  { name: 'homepage', path: '/', baseline: 1 },
+  { name: 'plugins index', path: '/plugins/', baseline: 1 },
   {
     name: 'skills index',
     path: '/skills/',
-    baseline: 5,
+    baseline: 1,
     exclude: ['#skills-grid'],
   },
   {
     name: 'explore',
     path: '/explore/',
-    baseline: 5,
+    baseline: 1,
     exclude: ['#results-grid'],
   },
-  { name: 'cowork', path: '/cowork/', baseline: 5 },
+  { name: 'cowork', path: '/cowork/', baseline: 1 },
   {
     name: `plugin detail (${SAMPLE_PLUGIN_SLUG})`,
     path: `/plugins/${SAMPLE_PLUGIN_SLUG}/`,
-    baseline: 5,
+    baseline: 1,
   },
   {
     name: `skill detail (${SAMPLE_SKILL_SLUG})`,
     path: `/skills/${SAMPLE_SKILL_SLUG}/`,
-    baseline: 5,
+    baseline: 1,
   },
-  { name: 'docs hub', path: '/docs/', baseline: 5 },
+  { name: 'docs hub', path: '/docs/', baseline: 1 },
 ];
 
 test.describe('A11y baseline (axe-core, WCAG 2.0/2.1 A+AA)', () => {

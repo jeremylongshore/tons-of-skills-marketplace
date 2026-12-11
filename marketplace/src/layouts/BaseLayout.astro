@@ -139,7 +139,7 @@ const isHome = currentPath === '/';
             /* Text aliases → ink scale */
             --text:   var(--ink);
             --text-2: var(--ink-2);
-            --text-3: var(--ink-3);
+            --text-3: var(--ink-2);  /* --ink-3 is under 4.5:1 on both canvases; keep it off text */
 
             /* Cards */
             --card:       var(--panel);
@@ -178,7 +178,7 @@ const isHome = currentPath === '/';
 
             --text:   var(--ink);
             --text-2: var(--ink-2);
-            --text-3: var(--ink-3);
+            --text-3: var(--ink-2);  /* --ink-3 is under 4.5:1 on both canvases; keep it off text */
 
             --card:       var(--panel);
             --card-hover: var(--panel-2);
@@ -415,7 +415,7 @@ const isHome = currentPath === '/';
             background: var(--surface);
             color: var(--text-2);
             margin-top: var(--space-10);
-            padding: var(--space-8) var(--space-6) var(--space-6);
+            padding: var(--space-8) var(--space-6) var(--space-5);
             border-top: 1px solid var(--border);
         }
 
@@ -424,32 +424,63 @@ const isHome = currentPath === '/';
             margin: 0 auto;
         }
 
-        .footer-signup-row {
-            margin-bottom: var(--space-6);
+        /* Brand + signup on the left, five short link groups on the right.
+           One block, one rule above the legal line: the old layout stacked a
+           centred signup band, a rule, four wide columns, a rule and a
+           three-part legal block that said "by Intent Solutions" twice. */
+        .footer-top {
+            display: grid;
+            grid-template-columns: minmax(260px, 1fr) minmax(0, 2.4fr);
+            gap: var(--space-8);
             padding-bottom: var(--space-6);
-            border-bottom: 1px solid var(--border);
-            text-align: center;
         }
 
-        .footer-signup-row h4 {
+        .footer-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ink);
+            margin: 0 0 var(--space-2);
+        }
+
+        .footer-blurb {
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--ink-2);
+            margin: 0 0 var(--space-5);
+            max-width: 34ch;
+        }
+
+        .footer-blurb a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-signup-form {
+            max-width: 360px;
+        }
+
+        .footer-signup-label {
+            display: block;
             color: var(--ink-2);
             font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             font-family: var(--font-mono);
-            margin-bottom: 0.75rem;
+            margin-bottom: var(--space-2);
         }
 
-        .footer-signup-form {
+        .footer-signup-fields {
             display: flex;
-            gap: 0.5rem;
-            max-width: 400px;
-            margin: 0 auto;
+            gap: var(--space-2);
         }
 
         .footer-signup-form input {
             flex: 1;
+            min-width: 0;
+            min-height: 44px;
             padding: 0.6rem 0.75rem;
             background: var(--surface-2);
             border: 1px solid var(--border);
@@ -461,7 +492,7 @@ const isHome = currentPath === '/';
             transition: border-color var(--duration-fast);
         }
 
-        .footer-signup-form input:focus {
+        .footer-signup-form input:focus-visible {
             border-color: var(--signal);
         }
 
@@ -469,8 +500,8 @@ const isHome = currentPath === '/';
             padding: 0.6rem 1rem;
             background: transparent;
             color: var(--ink);
-            border: 1px solid var(--rule);
-            border-radius: var(--radius-md);
+            border: 1px solid var(--rule-bright);
+            border-radius: 0;
             font-weight: 600;
             font-size: 0.85rem;
             min-height: 44px;
@@ -480,24 +511,23 @@ const isHome = currentPath === '/';
             white-space: nowrap;
         }
 
-        .footer-signup-form button:hover {
-            border-color: var(--rule-bright);
-            color: var(--ink);
+        .footer-signup-form button:hover,
+        .footer-signup-form button:focus-visible {
+            border-color: var(--signal-edge);
         }
 
         .footer-form-note {
-            margin-top: 0.5rem;
+            margin: var(--space-2) 0 0;
             font-size: 0.7rem;
-            color: var(--text-3);
+            color: var(--ink-2);
             font-family: var(--font-mono);
-            text-align: center;
         }
 
         .footer-columns {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-6);
-            margin-bottom: var(--space-6);
+            grid-template-columns: repeat(4, auto);
+            justify-content: space-between;
+            gap: var(--space-5) var(--space-6);
         }
 
         .footer-col h5 {
@@ -506,8 +536,8 @@ const isHome = currentPath === '/';
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: var(--text-3);
-            margin-bottom: var(--space-3);
+            color: var(--ink-2);
+            margin: 0 0 var(--space-3);
         }
 
         .footer-col ul {
@@ -517,26 +547,31 @@ const isHome = currentPath === '/';
         }
 
         .footer-col li {
-            margin-bottom: var(--space-2);
+            margin-bottom: var(--space-1);
         }
 
         .footer-col a {
-            color: var(--text-2);
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            color: var(--ink-2);
             text-decoration: none;
             font-size: 0.85rem;
+            line-height: 1.35;
             transition: color var(--duration-fast);
         }
 
-        .footer-col a:hover {
-            color: var(--text);
+        .footer-col a:hover,
+        .footer-col a:focus-visible {
+            color: var(--ink);
         }
 
-        /* Badge + byline row, sitting above the legal line inside the footer. */
+        /* Badge + byline row, homepage only, above the legal line. */
         .footer-badge-row {
             display: flex;
             align-items: center;
             gap: var(--space-4);
-            padding-top: var(--space-5);
+            padding: var(--space-5) 0;
             border-top: 1px solid var(--border);
             font-size: 0.85rem;
             color: var(--text-2);
@@ -546,8 +581,7 @@ const isHome = currentPath === '/';
         .footer-badge-link {
             display: inline-block;
             flex-shrink: 0;
-            /* Same hard offset as the install block — DESIGN.md § 6. The badge
-               reads as part of the page's language, not a pasted-on widget. */
+            /* Same hard offset as the install block — DESIGN.md § 6. */
             box-shadow: var(--shadow-hard);
             border: 1px solid var(--ink);
             background: var(--panel);
@@ -571,67 +605,74 @@ const isHome = currentPath === '/';
             border-bottom-color: var(--signal);
         }
 
-        /* Unchanged from before the badge row was introduced. An earlier
-           revision of this PR also added `margin-top: var(--space-5)` here; it
-           was removed because `.footer-columns` already carries
-           `margin-bottom: var(--space-6)` (32px) directly above, and adjacent
-           vertical margins collapse — the 24px was absorbed and did nothing on
-           every non-homepage page. Measured: the columns-to-footer-bottom gap is
-           32px with or without it. Keeping it would have been an unexplained
-           no-op in the diff. */
         .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: var(--space-5);
+            display: grid;
+            gap: var(--space-1);
+            padding-top: var(--space-4);
             border-top: 1px solid var(--border);
-            flex-wrap: wrap;
-            gap: var(--space-3);
         }
 
-        /* Homepage only. The badge row above already draws the separating rule,
-           so this drops the second one rather than doubling it, and supplies its
-           own spacing since there is no collapsing margin to inherit here. */
+        /* Homepage: the badge row already draws the rule. */
         .footer-badge-row + .footer-bottom {
             border-top: 0;
             padding-top: 0;
-            margin-top: var(--space-4);
         }
 
-        .footer-blurb {
-            font-size: 0.8rem;
-            line-height: 1.6;
-            color: var(--text-3);
-            max-width: 480px;
-        }
-
-        .footer-blurb a {
-            color: var(--text-2);
-            text-decoration: underline;
-        }
-
-        .footer-copyright {
-            font-size: 0.75rem;
-            color: var(--text-3);
-        }
-
-        .footer-copyright a {
-            color: var(--text-2);
-            text-decoration: none;
-        }
-
-        .footer-copyright a:hover {
-            color: var(--text);
-        }
-
-        /* Non-affiliation notice. Full-width last row of the footer on every
-           page; --text-2 rather than --text-3 so it meets AA in both themes. */
+        .footer-copyright,
         .footer-trademarks {
-            flex-basis: 100%;
             margin: 0;
             font-size: 0.75rem;
             line-height: 1.6;
-            color: var(--text-2);
+            color: var(--ink-2);
+        }
+
+        .footer-trademarks {
+            max-width: 90ch;
+        }
+
+        .footer-legal-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-2) var(--space-5);
+        }
+
+        .footer-legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 var(--space-4);
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-legal-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            font-size: 0.75rem;
+            color: var(--ink-2);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-legal-links a:hover,
+        .footer-legal-links a:focus-visible {
+            color: var(--ink);
+        }
+
+        @media (max-width: 1023px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: var(--space-6);
+            }
+
+            .footer-columns {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                justify-content: stretch;
+                gap: var(--space-5) var(--space-4);
+            }
         }
 
         /* Mobile Styles */
@@ -692,36 +733,19 @@ const isHome = currentPath === '/';
             }
 
             .footer-columns {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: var(--space-5) var(--space-4);
             }
 
-            /* Touch targets: DESIGN.md § 9 and the 44px floor. Footer links were
-               ~20px tall, well under it. Making them 44px costs height per row,
-               which is affordable ONLY because the grid stays 2-up below —
-               6 rows x 44px in the tallest column beats 18 rows stacked. */
+            /* Touch targets: DESIGN.md § 9 and the 44px floor. Affordable only
+               because the grid stays 2-up (see the note below). */
             .footer-col a {
                 display: flex;
-                align-items: center;
                 min-height: 44px;
             }
 
             .footer-col li {
                 margin-bottom: 0;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .footer-blurb {
-                max-width: 100%;
-            }
-
-            .footer-badge-row {
-                justify-content: center;
-                text-align: left;
             }
         }
 
@@ -793,57 +817,60 @@ const isHome = currentPath === '/';
     <!-- Footer -->
     <footer>
         <div class="footer-inner">
-            <div class="footer-signup-row">
-                <h4>Agent Skills in Your Inbox</h4>
-                <form data-signup-form="footer" class="footer-signup-form">
-                    <input type="email" name="email" placeholder="you@example.com" required />
-                    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
-                    <button type="submit">Subscribe</button>
-                </form>
-                <p class="footer-form-note">No spam, ever. Unsubscribe with one click.</p>
-            </div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <p class="footer-name">Tons of Skills</p>
+                    <p class="footer-blurb">Open-source plugins, agents and skills for AI coding agents, built by <a href="https://intentsolutions.io" target="_blank" rel="noopener noreferrer">Intent Solutions</a>.</p>
+                    <form data-signup-form="footer" class="footer-signup-form">
+                        <label class="footer-signup-label" for="footer-signup-email">Agent skills in your inbox</label>
+                        <div class="footer-signup-fields">
+                            <input id="footer-signup-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+                            <button type="submit">Subscribe</button>
+                        </div>
+                        <p class="footer-form-note">No spam, ever. Unsubscribe with one click.</p>
+                    </form>
+                </div>
 
-            <div class="footer-columns">
-                <div class="footer-col">
-                    <h5>Product</h5>
-                    <ul>
-                        <li><a href="/explore">Explore</a></li>
-                        <li><a href="/skills">Skills</a></li>
-                        <li><a href="/cowork">Cowork</a></li>
-                        <li><a href="/compare-marketplaces">Compare</a></li>
-                        <li><a href="/tools">Tools</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Resources</h5>
-                    <ul>
-                        <li><a href="/docs">Docs</a></li>
-                        <li><a href="/changelog">Changelog</a></li>
-                        <li><a href="/collections">Collections</a></li>
-                        <li><a href="/playbooks">Playbooks</a></li>
-                        <li><a href="/research">Research</a></li>
-                        <li><a href="/learning">Learning</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Company</h5>
-                    <ul>
-                        <li><a href="/about">About</a></li>
-                        <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">Services</a></li>
-                        <li><a href={servicesUrl(ASSESSMENT_PATH, 'footer', 'assessment')} data-services-cta="footer_assessment">AI readiness assessment</a></li>
-                        <li><a href="https://intentsolutions.io/about/#team">Our team</a></li>
-                        <li><a href="/community">Community</a></li>
-                        <li><a href="/community#hall-of-fame">Hall of Fame</a></li>
-                        <li><a href="https://github.com/jeremylongshore/claude-code-plugins" target="_blank">GitHub</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Legal</h5>
-                    <ul>
-                        <li><a href="/privacy">Privacy</a></li>
-                        <li><a href="/terms">Terms</a></li>
-                        <li><a href="/acceptable-use">Acceptable Use</a></li>
-                    </ul>
+                <div class="footer-columns">
+                    <div class="footer-col">
+                        <h5>Product</h5>
+                        <ul>
+                            <li><a href="/explore">Explore</a></li>
+                            <li><a href="/skills">Skills</a></li>
+                            <li><a href="/cowork">Cowork</a></li>
+                            <li><a href="/compare-marketplaces">Compare</a></li>
+                            <li><a href="/tools">Tools</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Resources</h5>
+                        <ul>
+                            <li><a href="/docs">Docs</a></li>
+                            <li><a href="/changelog">Changelog</a></li>
+                            <li><a href="/collections">Collections</a></li>
+                            <li><a href="/playbooks">Playbooks</a></li>
+                            <li><a href="/research">Research</a></li>
+                            <li><a href="/learning">Learning</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Community</h5>
+                        <ul>
+                            <li><a href="/about">About</a></li>
+                            <li><a href="/community">Community</a></li>
+                            <li><a href="/community#hall-of-fame">Hall of Fame</a></li>
+                            <li><a href="https://github.com/jeremylongshore/claude-code-plugins" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Intent Solutions</h5>
+                        <ul>
+                            <li><a href={servicesUrl(SERVICES_PATH, 'footer')} data-services-cta="footer">Services</a></li>
+                            <li><a href={servicesUrl(ASSESSMENT_PATH, 'footer', 'assessment')} data-services-cta="footer_assessment">AI readiness assessment</a></li>
+                            <li><a href="https://intentsolutions.io/about/#team">Our team</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -878,9 +905,15 @@ const isHome = currentPath === '/';
             )}
 
             <div class="footer-bottom">
-                <p class="footer-blurb">Tons of Skills by <a href="https://intentsolutions.io" target="_blank" rel="noopener noreferrer">Intent Solutions</a>. Open-source plugins, agents and skills for AI coding agents.</p>
-                <p class="footer-copyright">&copy; {new Date().getFullYear()} Tons of Skills | <a href="https://intentsolutions.io" target="_blank">Intent Solutions</a></p>
-                <p class="footer-trademarks">Tons of Skills is an independent marketplace operated by intentsolutions.io LLC, not an Anthropic product. Claude and Claude Code are trademarks of Anthropic. Plugin listings do not imply Anthropic&rsquo;s sponsorship or endorsement.</p>
+                <div class="footer-legal-row">
+                    <p class="footer-copyright">&copy; {new Date().getFullYear()} Tons of Skills, operated by intentsolutions.io LLC</p>
+                    <ul class="footer-legal-links" aria-label="Legal">
+                        <li><a href="/privacy">Privacy</a></li>
+                        <li><a href="/terms">Terms</a></li>
+                        <li><a href="/acceptable-use">Acceptable use</a></li>
+                    </ul>
+                </div>
+                <p class="footer-trademarks">Tons of Skills is an independent marketplace, not an Anthropic product. Claude and Claude Code are trademarks of Anthropic. Plugin listings do not imply Anthropic&rsquo;s sponsorship or endorsement.</p>
             </div>
         </div>
     </footer>
