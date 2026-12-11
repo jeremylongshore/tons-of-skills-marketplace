@@ -23,7 +23,7 @@ test.describe('Cowork Integration', () => {
 
       // DOM presence, not visibility: the nav collapses behind a toggle on
       // mobile, and the visible-nav case is asserted separately below.
-      const coworkLinks = page.locator('a[href="/cowork"]');
+      const coworkLinks = page.locator('a[href="/cowork/"]');
       expect(await coworkLinks.count()).toBeGreaterThan(0);
 
       await page.screenshot({
@@ -43,8 +43,8 @@ test.describe('Cowork Integration', () => {
     test('following the homepage link reaches a working /cowork grid', async ({ page }) => {
       await page.goto('/');
 
-      const href = await page.locator('a[href="/cowork"]').first().getAttribute('href');
-      expect(href).toBe('/cowork');
+      const href = await page.locator('a[href="/cowork/"]').first().getAttribute('href');
+      expect(href).toBe('/cowork/');
 
       await page.goto('/cowork');
       await expect(page).toHaveURL(/\/cowork/);
@@ -63,7 +63,7 @@ test.describe('Cowork Integration', () => {
 
       await page.goto('/');
 
-      const coworkNavLink = page.locator('nav a[href="/cowork"]');
+      const coworkNavLink = page.locator('nav a[href="/cowork/"]');
       await expect(coworkNavLink).toBeVisible();
     });
 
@@ -72,7 +72,7 @@ test.describe('Cowork Integration', () => {
 
       await page.goto('/');
 
-      const coworkNavLink = page.locator('nav a[href="/cowork"]');
+      const coworkNavLink = page.locator('nav a[href="/cowork/"]');
       if (!(await coworkNavLink.isVisible().catch(() => false))) {
         test.skip();
         return;
@@ -90,7 +90,7 @@ test.describe('Cowork Integration', () => {
       await page.goto('/');
 
       // Should have at least one link to /cowork somewhere on the page
-      const coworkLinks = page.locator('a[href="/cowork"]');
+      const coworkLinks = page.locator('a[href="/cowork/"]');
       const count = await coworkLinks.count();
       expect(count).toBeGreaterThanOrEqual(1);
     });

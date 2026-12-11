@@ -61,5 +61,5 @@ A separate PR in the curator/policy-engine/api path added a bounded human-escala
 
 ## Related Posts
 
-- [Reachability Is Not Freshness](/reachability-is-not-freshness/): a 200 status code is not a proof of currency, same as a 200 hit on a search is not a proof of current truth.
-- [The Primary Record Settles What a Derived One Assumed](/the-primary-record-settles-what-a-derived-one-assumed/): derived signals vs primary records; the rerank is a derived signal that should not silently override a primary lifecycle fact.
+- [Reachability Is Not Freshness](/blog/reachability-is-not-freshness/): a 200 status code is not a proof of currency, same as a 200 hit on a search is not a proof of current truth.
+- The Primary Record Settles What a Derived One Assumed (not yet published): derived signals vs primary records; the rerank is a derived signal that should not silently override a primary lifecycle fact.

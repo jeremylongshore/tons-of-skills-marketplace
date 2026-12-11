@@ -76,7 +76,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content={`https://tonsofskills.com${Astro.url.pathname}`}>
+    <meta property="og:url" content={canonicalUrl}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     <meta property="og:site_name" content="Tons of Skills">
@@ -854,14 +854,14 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             </svg>
         </button>
         <ul class="nav-links">
-            <li><a href="/explore" aria-current={currentPath.startsWith('/explore') ? 'page' : undefined}>Explore</a></li>
-            <li><a href="/skills" aria-current={currentPath.startsWith('/skills') ? 'page' : undefined}>Skills</a></li>
-            <li><a href="/docs" aria-current={currentPath.startsWith('/docs') ? 'page' : undefined}>Docs</a></li>
-            <li><a href="/learning" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
-            <li><a href="/cowork" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
-            <li><a href="/community" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
+            <li><a href="/explore/" aria-current={currentPath.startsWith('/explore') ? 'page' : undefined}>Explore</a></li>
+            <li><a href="/skills/" aria-current={currentPath.startsWith('/skills') ? 'page' : undefined}>Skills</a></li>
+            <li><a href="/docs/" aria-current={currentPath.startsWith('/docs') ? 'page' : undefined}>Docs</a></li>
+            <li><a href="/learning/" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
+            <li><a href="/cowork/" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
+            <li><a href="/community/" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
             <li><a href={servicesUrl(CODING_AGENTS_PATH, 'nav_teams')} data-services-cta="nav_teams">For teams</a></li>
-            <li><a href="/getting-started" class="nav-cta">Get Started</a></li>
+            <li><a href="/getting-started/" class="nav-cta">Get Started</a></li>
         </ul>
         </div>
     </nav>
@@ -894,31 +894,31 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                     <div class="footer-col">
                         <h5>Product</h5>
                         <ul>
-                            <li><a href="/explore">Explore</a></li>
-                            <li><a href="/skills">Skills</a></li>
-                            <li><a href="/cowork">Cowork</a></li>
-                            <li><a href="/compare-marketplaces">Compare</a></li>
-                            <li><a href="/tools">Tools</a></li>
+                            <li><a href="/explore/">Explore</a></li>
+                            <li><a href="/skills/">Skills</a></li>
+                            <li><a href="/cowork/">Cowork</a></li>
+                            <li><a href="/compare-marketplaces/">Compare</a></li>
+                            <li><a href="/tools/">Tools</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
                         <h5>Resources</h5>
                         <ul>
-                            <li><a href="/docs">Docs</a></li>
-                            <li><a href="/blog">Work Diary</a></li>
-                            <li><a href="/changelog">Changelog</a></li>
-                            <li><a href="/collections">Collections</a></li>
-                            <li><a href="/playbooks">Playbooks</a></li>
-                            <li><a href="/research">Research</a></li>
-                            <li><a href="/learning">Learning</a></li>
+                            <li><a href="/docs/">Docs</a></li>
+                            <li><a href="/blog/">Work Diary</a></li>
+                            <li><a href="/changelog/">Changelog</a></li>
+                            <li><a href="/collections/">Collections</a></li>
+                            <li><a href="/playbooks/">Playbooks</a></li>
+                            <li><a href="/research/">Research</a></li>
+                            <li><a href="/learning/">Learning</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
                         <h5>Community</h5>
                         <ul>
-                            <li><a href="/about">About</a></li>
-                            <li><a href="/community">Community</a></li>
-                            <li><a href="/community#hall-of-fame">Hall of Fame</a></li>
+                            <li><a href="/about/">About</a></li>
+                            <li><a href="/community/">Community</a></li>
+                            <li><a href="/community/#hall-of-fame">Hall of Fame</a></li>
                             <li><a href="https://github.com/jeremylongshore/claude-code-plugins" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                         </ul>
                     </div>
@@ -947,9 +947,9 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                 <div class="footer-legal-row">
                     <p class="footer-copyright">&copy; {new Date().getFullYear()} Tons of Skills, operated by intentsolutions.io LLC</p>
                     <ul class="footer-legal-links" aria-label="Legal">
-                        <li><a href="/privacy">Privacy</a></li>
-                        <li><a href="/terms">Terms</a></li>
-                        <li><a href="/acceptable-use">Acceptable use</a></li>
+                        <li><a href="/privacy/">Privacy</a></li>
+                        <li><a href="/terms/">Terms</a></li>
+                        <li><a href="/acceptable-use/">Acceptable use</a></li>
                     </ul>
                 </div>
                 <p class="footer-trademarks">Tons of Skills is an independent marketplace, not an Anthropic product. Claude and Claude Code are trademarks of Anthropic. Plugin listings do not imply Anthropic&rsquo;s sponsorship or endorsement.</p>
