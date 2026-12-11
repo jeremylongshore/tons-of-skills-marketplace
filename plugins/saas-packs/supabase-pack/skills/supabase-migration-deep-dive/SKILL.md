@@ -11,7 +11,7 @@ description: |
   downtime", "supabase rollback", "supabase db push", "supabase migration new".
 allowed-tools: Read, Write, Edit, Bash(npx supabase:*), Bash(supabase:*), Bash(psql:*),
   Grep, Glob
-version: 1.55.0
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

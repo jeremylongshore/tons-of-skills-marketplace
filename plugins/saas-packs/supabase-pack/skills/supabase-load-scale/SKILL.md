@@ -10,7 +10,7 @@ description: >-
   pooling", "supabase compute upgrade", "supabase CDN storage", "supabase edge
   function regions", "supabase partitioning", "supavisor", "supabase pool mode".
 allowed-tools: Read, Write, Edit, Bash(supabase:*), Bash(psql:*), Bash(curl:*), Grep
-version: 1.55.0
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -137,4 +137,4 @@ see [advanced scaling examples](references/advanced-examples.md).
 
 ## Next Steps
 
-For reliability patterns (circuit breakers, offline queues, graceful degradation), see `supabase-reliability-patterns`.
+Record the baseline and post-change latency, connection usage, replica lag, and estimated spend before deciding whether to retain a scaling change. Agree on rollback thresholds with the operator and confirm the workload still meets them under representative traffic. Use `supabase-reliability-patterns` for failure handling after the capacity decision is verified.
