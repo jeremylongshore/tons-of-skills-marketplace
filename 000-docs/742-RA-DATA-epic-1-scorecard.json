@@ -3119,10 +3119,11 @@
               "NOT_REQUIRED_DEPENDENCY",
               "UNPROVEN_CANONICAL_AGGREGATE",
               "CONDITIONAL_OR_SUPPRESSED_STEP",
+              "UNPROVEN_ENFORCEMENT_CHECKOUT",
               "UNPROVEN_FULL_CORPUS_COMMAND"
             ],
             "step": "Rebuild inventory + grades (optional)",
-            "step_index": 6
+            "step_index": 8
           },
           {
             "blocking_candidate": false,
