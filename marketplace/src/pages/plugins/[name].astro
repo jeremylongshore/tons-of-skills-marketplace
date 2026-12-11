@@ -472,7 +472,7 @@ statsItems.push({
     border: 1px solid var(--border, var(--brand-light-gray));
     border-radius: var(--radius-lg);
     margin-bottom: 1.5rem;
-    overflow-x: auto;
+    flex-wrap: wrap; /* wrap, not scroll: the last stat was clipped on phones */
     font-family: var(--font-mono);
   }
 
@@ -526,43 +526,50 @@ statsItems.push({
   }
 
   .install-box {
-    background: var(--brand-dark);
-    border-radius: var(--radius-md);
-    padding: 1rem 1.25rem;
-    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--rule-bright);
+    border-radius: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    font-family: var(--font-mono);
     font-size: 0.9rem;
-    position: relative;
     margin-bottom: 1rem;
   }
 
+  /* The command is what the visitor came for: full ink, never the accent at 25%. */
   .install-command {
-    color: var(--primary-light);
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
     user-select: all;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
   }
 
   .copy-btn {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.75rem;
-    background: oklch(100.000% 0 0 / 0.1);
-    border: 1px solid oklch(100.000% 0 0 / 0.2);
-    border-radius: var(--radius-sm);
-    padding: 0.4rem 0.8rem;
+    flex: none;
+    min-height: 44px;
+    min-width: 64px;
+    background: var(--panel-2);
+    border: 1px solid var(--rule-bright);
+    border-radius: 0;
+    padding: 0.5rem 0.9rem;
     font-size: 0.85rem;
-    color: white;
+    color: var(--ink);
     cursor: pointer;
-    transition: all var(--duration-fast) var(--ease-out);
+    transition: border-color var(--duration-fast) var(--ease-out);
     font-family: var(--font-body);
   }
 
-  .copy-btn:hover {
-    background: oklch(100.000% 0 0 / 0.2);
-    border-color: var(--primary);
+  .copy-btn:hover,
+  .copy-btn:focus-visible {
+    border-color: var(--signal-edge);
   }
 
   .copy-btn.copied {
-    background: var(--brand-green);
-    border-color: var(--brand-green);
+    border-color: var(--positive);
   }
 
   .tip {
@@ -636,11 +643,13 @@ statsItems.push({
   }
 
   .readme-content :global(pre) {
-    background: var(--brand-dark);
-    color: var(--brand-light, #f5f5f5);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
     padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    overflow-x: auto;
+    border-radius: 0;
+    white-space: pre-wrap; /* wrap, not scroll: no unfocusable scrolling region */
+    overflow-wrap: anywhere;
     margin-bottom: 0.75rem;
     font-size: 0.85rem;
   }

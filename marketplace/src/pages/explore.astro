@@ -397,7 +397,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         <button class="type-btn" data-author="community">Community</button>
       </div>
 
-      <select id="category-filter" class="filter-select">
+      <select id="category-filter" class="filter-select" aria-label="Filter by category">
         <option value="">All Categories</option>
         {_rawStats.categories.map(category => (
           <option value={category}>
@@ -406,21 +406,21 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         ))}
       </select>
 
-      <select id="keyword-filter" class="filter-select">
+      <select id="keyword-filter" class="filter-select" aria-label="Filter by keyword">
         <option value="">All Keywords</option>
         {(_rawStats.allKeywords || []).map(kw => (
           <option value={kw}>{kw.replace(/-/g, ' ')}</option>
         ))}
       </select>
 
-      <select id="tool-filter" class="filter-select">
+      <select id="tool-filter" class="filter-select" aria-label="Filter by tool">
         <option value="">All Tools</option>
         {_rawStats.skillTools.map(tool => (
           <option value={tool}>{tool}</option>
         ))}
       </select>
 
-      <select id="sort-filter" class="filter-select">
+      <select id="sort-filter" class="filter-select" aria-label="Sort results">
         <option value="relevance">Sort: Relevance</option>
         <option value="a-z">Sort: A → Z</option>
         <option value="z-a">Sort: Z → A</option>
