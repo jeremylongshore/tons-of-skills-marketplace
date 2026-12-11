@@ -108,7 +108,7 @@ test.describe('page scripts', () => {
   });
 
   for (const path of ['/explore/', '/skills/']) {
-    test(`${path} search works when the Fuse.js CDN is unavailable`, async ({ page }) => {
+    test(`${path} search works when a third-party CDN is unavailable`, async ({ page }) => {
       // Refuse the former runtime dependency before navigation: a CDN outage
       // must not prevent the page module from loading its same-origin index.
       await page.route('https://cdn.jsdelivr.net/**', (route) => route.abort('failed'));
@@ -121,9 +121,16 @@ test.describe('page scripts', () => {
       const search = page.locator(path === '/explore/' ? '#main-search' : '#search-input');
       const cards = page.locator(path === '/explore/' ? '.pcard' : '.skills-grid a[href^="/skills/"]');
       await expect(cards.first()).toBeVisible();
-      const before = await cards.count();
+      // The first page holds 60 cards before and after a broad query, so the
+      // proof that search ran is the result total, not the card count.
+      const info = page.locator(path === '/explore/' ? '#results-info' : '#results-count');
+      const total = (text: string) => Number((text.match(/of ([\d,]+)/)?.[1] ?? '0').replace(/,/g, ''));
+      const before = total((await info.textContent()) ?? '');
+      expect(before).toBeGreaterThan(0);
       await search.fill('kubernetes');
-      await expect.poll(async () => cards.count()).toBeLessThan(before);
+      const matched = (text: string) => Number((text.match(/Showing ([\d,]+)/)?.[1] ?? '0').replace(/,/g, ''));
+      await expect.poll(async () => matched((await info.textContent()) ?? '')).toBeLessThan(before);
+      expect(matched((await info.textContent()) ?? '')).toBeGreaterThan(0);
       expect(await cards.count()).toBeGreaterThan(0);
       expect(cdn).toEqual([]);
     });

@@ -6,18 +6,27 @@ import CountProvenance from '../components/CountProvenance.astro';
 import PluginCard from '../components/PluginCard.astro';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { buildExploreIndex } from '../../scripts/search-projection.mjs';
+import { PAGE_SIZE } from '../lib/catalog-state.js';
+import { renderCard } from '../lib/result-card.js';
 
 // PluginCard is imported for the side-effect of registering the global
-// `.pcard` stylesheet — the cards on this page are rendered client-side from
-// the unified-search-index, so we apply the class via JS-built HTML below.
+// `.pcard` stylesheet — the cards on this page are built by renderCard(), on
+// the server for the first page and in the browser after that.
 void PluginCard;
 
-// Read only the stats from the search index at build time — the full items array
-// (~2.5 MB JSON) is NOT inlined into HTML. It is fetched lazily at runtime from
-// /data/unified-search-index.json (copied to public/data/ during build).
-const _rawStats = JSON.parse(
+// The page renders the filter options and the first page of results at build
+// time from the canonical index. The browser downloads catalog data only when
+// a visitor searches, filters or asks for more: /data/explore-index.json, the
+// minified projection written by scripts/copy-public-data.mjs.
+const _rawIndex = JSON.parse(
   readFileSync(resolve(process.cwd(), 'src/data/unified-search-index.json'), 'utf-8')
-).stats;
+);
+const _rawStats = _rawIndex.stats;
+const exploreIndex = buildExploreIndex(_rawIndex);
+const { facets } = exploreIndex;
+const firstPageHtml = exploreIndex.items.slice(0, PAGE_SIZE).map(renderCard).join('');
+const fmt = (value: number) => value.toLocaleString('en-US');
 
 const pageTitle = 'Explore Plugins & Skills';
 const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins and ${_rawStats.totalSkills} agent skills in one place. Find exactly what you need with instant fuzzy search.`;
@@ -73,9 +82,30 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       
     }
 
-    .hero-search-input:focus {
-      outline: none;
-      
+    .hero-search-input:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .hero-search-label {
+      display: block;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .hero-search-input::placeholder {
@@ -112,7 +142,7 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       max-width: 1400px;
       margin: 0 auto;
       display: flex;
-      gap: 1.5rem;
+      gap: 1rem 1.25rem;
       align-items: center;
       flex-wrap: wrap;
     }
@@ -144,7 +174,19 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       
     }
 
+    /* Every control may shrink inside the wrapping row; a long option label
+       is cut with an ellipsis instead of widening the page. */
+    .filters-container > * {
+      min-width: 0;
+    }
+
     .filter-select {
+      min-width: 0;
+      max-width: min(100%, 15rem);
+      min-height: 44px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
       padding: 0.6rem 1rem;
       border: 1px solid var(--brand-light-gray);
       border-radius: 0;
@@ -156,9 +198,68 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       transition: border-color 0.2s;
     }
 
-    .filter-select:focus {
-      outline: none;
-      border-color: var(--primary);
+    .filter-select:focus-visible,
+    .type-btn:focus-visible,
+    .more-filters summary:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 2px;
+    }
+
+    .type-btn {
+      min-height: 44px;
+    }
+
+    /* Closed, the disclosure is one more control in the row. Open, it takes
+       the full row below so its controls have room. */
+    .more-filters[open] {
+      flex: 1 1 100%;
+      order: 10;
+    }
+
+    .more-filters summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .more-filters-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: center;
+      padding-top: 0.75rem;
+    }
+
+    .more-filters-body > * {
+      min-width: 0;
+    }
+
+    .results-note {
+      margin: 0 0 1.5rem;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--signal);
+      background: var(--surface-1);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .results-note[hidden] {
+      display: none;
+    }
+
+    .results-note button {
+      margin-left: 0.5rem;
+      min-height: 32px;
+      padding: 0 0.75rem;
+      font: inherit;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--rule-bright);
+      cursor: pointer;
     }
 
     .results-info {
@@ -170,9 +271,11 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
     .keyboard-hint {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      margin: 0.5rem 0 0;
       font-size: 0.75rem;
-      color: var(--text-3);
+      color: var(--text-2);
     }
 
     .keyboard-hint kbd {
@@ -241,6 +344,11 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       border-color: var(--signal);
     }
 
+    /* A card focused by keyboard must land clear of the pinned nav and filter bar. */
+    .results-grid :global(.pcard) {
+      scroll-margin-top: 14rem;
+    }
+
     /* Keyboard navigation focus state */
     .pcard.keyboard-focused {
       outline: 2px solid var(--signal);
@@ -298,8 +406,10 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
         padding-right: 2rem;
       }
 
+      /* Stacked controls are too tall to pin: a pinned bar would cover half
+         of a phone screen. */
       .filters-bar {
-        top: 70px;
+        position: static;
       }
 
       .filters-container {
@@ -320,8 +430,13 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
 
       .filter-select {
         width: 100%;
-        max-width: none;
+        max-width: 100%;
         min-width: 0;
+      }
+
+      .more-filters-body {
+        flex-direction: column;
+        align-items: stretch;
       }
 
       .results-info {
@@ -381,14 +496,21 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       Search the full catalog in one place.
     </p>
 
-    <div class="hero-search-box">
+    <div class="hero-search-box" role="search">
+      <label class="hero-search-label" for="main-search">Search plugins, skills and docs</label>
       <input
-        type="text"
+        type="search"
         id="main-search"
+        name="q"
         class="hero-search-input"
-        placeholder="Try: 'kubernetes deploy' or 'validate json' or 'terraform'"
+        placeholder="kubernetes deploy, validate json, terraform"
         autocomplete="off"
+        spellcheck="false"
+        aria-describedby="results-info"
       />
+      <p class="keyboard-hint">
+        <kbd>/</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> search <kbd>j</kbd> <kbd>k</kbd> move between results <kbd>Enter</kbd> open
+      </p>
     </div>
 
     <div class="hero-stats">
@@ -412,40 +534,18 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
   <!-- Filters Bar -->
   <div class="filters-bar">
     <div class="filters-container">
-      <div class="type-toggle">
-        <button class="type-btn active" data-type="all">All</button>
-        <button class="type-btn" data-type="plugin">Plugins</button>
-        <button class="type-btn" data-type="skill">Skills</button>
-        <button class="type-btn" data-type="docs">Docs</button>
-        <button class="type-btn" data-type="favorites" id="favorites-btn">Favorites</button>
-      </div>
-
-      <div class="type-toggle author-toggle">
-        <button class="type-btn active" data-author="all">All Authors</button>
-        <button class="type-btn" data-author="official">Official</button>
-        <button class="type-btn" data-author="community">Community</button>
+      <div class="type-toggle" role="group" aria-label="Show">
+        <button type="button" class="type-btn active" data-type="all" aria-pressed="true">All</button>
+        <button type="button" class="type-btn" data-type="plugin" aria-pressed="false">Plugins</button>
+        <button type="button" class="type-btn" data-type="skill" aria-pressed="false">Skills</button>
+        <button type="button" class="type-btn" data-type="docs" aria-pressed="false">Docs</button>
+        <button type="button" class="type-btn" data-type="favorites" id="favorites-btn" aria-pressed="false">Favorites</button>
       </div>
 
       <select id="category-filter" class="filter-select" aria-label="Filter by category">
-        <option value="">All Categories</option>
-        {_rawStats.categories.map(category => (
-          <option value={category}>
-            {category.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
-          </option>
-        ))}
-      </select>
-
-      <select id="keyword-filter" class="filter-select" aria-label="Filter by keyword">
-        <option value="">All Keywords</option>
-        {(_rawStats.allKeywords || []).map(kw => (
-          <option value={kw}>{kw.replace(/-/g, ' ')}</option>
-        ))}
-      </select>
-
-      <select id="tool-filter" class="filter-select" aria-label="Filter by tool">
-        <option value="">All Tools</option>
-        {_rawStats.skillTools.map(tool => (
-          <option value={tool}>{tool}</option>
+        <option value="">All categories</option>
+        {facets.categories.map((option) => (
+          <option value={option.value}>{option.label} ({fmt(option.count)})</option>
         ))}
       </select>
 
@@ -457,472 +557,76 @@ const pageDescription = `Search all ${_rawStats.totalPlugins} catalog plugins an
       </select>
 
       <span id="results-info" class="results-info">
-        Showing {_rawStats.totalItems} items
+        Showing {fmt(exploreIndex.counts.total)} of {fmt(exploreIndex.counts.total)} items
       </span>
 
-      <span class="keyboard-hint" title="Keyboard shortcuts: / search, j/k navigate, Enter open">
-        <kbd>/</kbd> <kbd>j</kbd><kbd>k</kbd> <kbd>↵</kbd>
-      </span>
+      <details class="more-filters" id="more-filters">
+        <summary>More filters</summary>
+        <div class="more-filters-body">
+          <div class="type-toggle author-toggle" role="group" aria-label="Author">
+            <button type="button" class="type-btn active" data-author="all" aria-pressed="true">All authors</button>
+            <button type="button" class="type-btn" data-author="official">Official</button>
+            <button type="button" class="type-btn" data-author="community">Community</button>
+          </div>
+
+          <select id="tool-filter" class="filter-select" aria-label="Filter skills by a tool they use">
+            <option value="">Any tool (skills)</option>
+            {facets.tools.map((option) => (
+              <option value={option.value}>{option.label} ({fmt(option.count)})</option>
+            ))}
+          </select>
+
+          <select id="keyword-filter" class="filter-select" aria-label="Filter by keyword">
+            <option value="">Any keyword</option>
+            {facets.keywords.map((option) => (
+              <option value={option.value}>{option.label} ({fmt(option.count)})</option>
+            ))}
+          </select>
+        </div>
+      </details>
     </div>
   </div>
 
-  <!-- Results Grid — populated by client-side JS after lazy fetch of /data/unified-search-index.json -->
+  <!-- Results: the first page is rendered here at build time; search, filters and
+       "Show more" load /data/explore-index.json and redraw the grid. -->
   <div class="results-section">
-    <div id="results-grid" class="results-grid" aria-live="polite" aria-busy="true">
-      <!-- Loading skeleton shown until search index fetches -->
-      <div id="explore-loading" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; color: var(--text-2);">
-        <div style="font-size: 1.1rem; margin-bottom: 0.5rem;">Loading catalog&hellip;</div>
-        <div style="font-size: 0.85rem; color: var(--text-3);">Fetching search index</div>
-      </div>
-    </div>
-    <div id="results-more" class="results-more" hidden>
+    <p id="results-status" class="sr-only" role="status"></p>
+    <p id="results-note" class="results-note" hidden></p>
+    <div id="results-grid" class="results-grid" aria-busy="false" data-total={exploreIndex.counts.total} set:html={firstPageHtml} />
+    <div id="results-more" class="results-more">
       <button type="button" id="results-more-btn">Show more</button>
     </div>
+    <noscript>
+      <p class="results-note">
+        Search and filters need JavaScript. Without it, browse
+        <a href="/plugins/">all plugins</a>, <a href="/skills/">all skills</a> or
+        <a href="/docs/">the docs</a>.
+      </p>
+    </noscript>
     <CountProvenance classification="entity-local" class="count-provenance--start" />
   </div>
 
   <!-- Search & Filter Logic -->
-  <script type="module">
-    import Fuse from 'fuse.js';
+  <script>
+    import { initCatalogBrowser } from '../lib/catalog-browser.js';
 
-    const grid = document.getElementById('results-grid');
-    const resultsInfo = document.getElementById('results-info');
-    const loadingEl = document.getElementById('explore-loading');
-    const moreWrap = document.getElementById('results-more');
-    const moreBtn = document.getElementById('results-more-btn');
-    const RESULTS_PAGE = 60;
-    let currentItems = [];
-    let renderedCount = 0;
-
-    // Search index is fetched lazily — not inlined into HTML.
-    // Fetch begins immediately on page load but cards render once data arrives.
-    let allItems = [];
-    let fuse = null;
-    let dataReady = false;
-
-    const indexPromise = fetch('/data/unified-search-index.json')
-      .then(r => r.json())
-      .then(data => {
-        allItems = data.items;
-        fuse = new Fuse(allItems, {
-          keys: ['name', 'description', 'category', 'keywords', 'searchText'],
-          threshold: 0.3,
-          includeScore: true
-        });
-        dataReady = true;
-        // Remove loading indicator
-        if (loadingEl) loadingEl.remove();
-        grid.setAttribute('aria-busy', 'false');
-        // Render initial view (respecting any pre-set URL params)
-        applyFilters();
-      })
-      .catch(err => {
-        console.error('Failed to load search index:', err);
-        moreWrap.hidden = true;
-        if (loadingEl) loadingEl.innerHTML = '<div style="color: var(--brand-mid-gray)">Failed to load catalog. Please refresh.</div>';
-      });
-
-    let activeFilters = {
-      type: 'all',
-      authorType: 'all',
-      category: null,
-      keyword: null,
-      tool: null,
-      search: '',
-      sort: 'relevance'
-    };
-
-    function applyFilters() {
-      // Don't attempt to render before the fetch completes
-      if (!dataReady) return;
-
-      let filtered = allItems;
-
-      // Apply search
-      if (activeFilters.search && fuse) {
-        const results = fuse.search(activeFilters.search);
-        filtered = results.map(r => r.item);
-      }
-
-      // Apply type filter
-      if (activeFilters.type === 'favorites') {
-        // Filter to only bookmarked items
-        const favorites = window.BookmarkManager ? window.BookmarkManager.getAll() : [];
-        filtered = filtered.filter(item => favorites.includes(item.id || item.name));
-      } else if (activeFilters.type !== 'all') {
-        filtered = filtered.filter(item => item.type === activeFilters.type);
-      }
-
-      // Apply author type filter
-      if (activeFilters.authorType !== 'all') {
-        filtered = filtered.filter(item => (item.authorType || 'official') === activeFilters.authorType);
-      }
-
-      // Apply category filter
-      if (activeFilters.category) {
-        filtered = filtered.filter(item => item.category === activeFilters.category);
-      }
-
-      // Apply keyword filter (plugins only)
-      if (activeFilters.keyword) {
-        filtered = filtered.filter(item =>
-          item.keywords && item.keywords.includes(activeFilters.keyword)
-        );
-      }
-
-      // Apply tool filter (skills only)
-      if (activeFilters.tool) {
-        filtered = filtered.filter(item =>
-          item.type === 'skill' && item.allowedTools && item.allowedTools.includes(activeFilters.tool)
-        );
-      }
-
-      // Apply sorting
-      if (activeFilters.sort !== 'relevance' || !activeFilters.search) {
-        filtered = [...filtered].sort((a, b) => {
-          const nameA = (a.displayName || a.name).toLowerCase();
-          const nameB = (b.displayName || b.name).toLowerCase();
-
-          switch (activeFilters.sort) {
-            case 'a-z':
-              return nameA.localeCompare(nameB);
-            case 'z-a':
-              return nameB.localeCompare(nameA);
-            case 'category':
-              const catCompare = a.category.localeCompare(b.category);
-              return catCompare !== 0 ? catCompare : nameA.localeCompare(nameB);
-            default:
-              return 0; // relevance - keep Fuse.js order
-          }
-        });
-      }
-
-      renderResults(filtered);
-      updateResultsInfo(filtered.length);
-      updateURL();
-    }
-
-    function updateURL() {
-      const params = new URLSearchParams();
-      if (activeFilters.search) params.set('q', activeFilters.search);
-      if (activeFilters.type !== 'all') params.set('type', activeFilters.type);
-      if (activeFilters.category) params.set('category', activeFilters.category);
-      if (activeFilters.keyword) params.set('keyword', activeFilters.keyword);
-      if (activeFilters.sort !== 'relevance') params.set('sort', activeFilters.sort);
-      const newURL = params.toString()
-        ? `${window.location.pathname}?${params.toString()}`
-        : window.location.pathname;
-      window.history.replaceState({}, '', newURL);
-    }
-
-    function escHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function renderCard(item) {
-      const id = escHtml(item.id || item.name);
-      const displayName = escHtml(item.type === 'plugin' && item.displayName ? item.displayName : item.name);
-      const href = item.type === 'plugin'
-        ? `/plugins/${escHtml(item.name)}/`
-        : item.type === 'docs'
-          ? escHtml(item.url || `/docs/${item.slug}/`)
-          : (item.parentPlugin ? `/cowork` : `/skills/${escHtml(item.slug)}/`);
-      const installName = item.type === 'plugin' ? item.name : (item.parentPlugin?.name || item.name);
-      // Docs are pages, not installables — no install command on their cards.
-      const installHtml = item.type === 'docs'
-        ? ''
-        : `<code>/plugin install ${escHtml(installName)}@claude-code-plugins-plus</code>`;
-
-      const metaParts = [];
-      if (item.type === 'skill' && item.parentPlugin) {
-        metaParts.push(`<span>Provided by ${escHtml(item.parentPlugin.name)}</span>`);
-      }
-      if (item.type === 'docs') {
-        metaParts.push(`<span>Docs · ${escHtml(item.category)}</span>`);
-      }
-      if (item.skillCount > 0) {
-        metaParts.push(`<span data-count-provenance="entity-local">${item.skillCount} skills</span>`);
-      }
-      const metaHtml = metaParts.length
-        ? `<small>${metaParts.join(' · ')}</small>`
-        : '';
-
-      return `<div
-          data-type="${escHtml(item.type)}"
-          data-category="${escHtml(item.category)}"
-          data-item-id="${id}"
-          data-item-name="${displayName}"
-          data-author-type="${escHtml(item.authorType || 'official')}">
-          <a class="pcard" href="${href}">
-            <h3>${displayName}</h3>
-            <p>${escHtml(item.description)}</p>
-            ${installHtml}
-            ${metaHtml}
-          </a>
-        </div>`;
-    }
-
-    function attachCardListeners(_container) {
-      // Cards are now plain links — bookmark/compare toggles moved off the
-      // cards (filter rail / detail page own them).
-    }
-
-    function renderResults(items) {
-      if (items.length === 0) {
-        currentItems = [];
-        renderedCount = 0;
-        moreWrap.hidden = true;
-        grid.innerHTML = `
-          <div class="no-results">
-            <h3>No results found</h3>
-            <p>Try adjusting your search or filters</p>
-            <button type="button" data-action="clear-all-filters">Clear All Filters</button>
-          </div>
-        `;
-        return;
-      }
-
-      // Render cards client-side (data not server-rendered to avoid 25 MB HTML payload),
-      // one page at a time; "Show more" appends the next page.
-      currentItems = items;
-      renderedCount = 0;
-      grid.innerHTML = '';
-      renderMoreResults();
-    }
-
-    function renderMoreResults() {
-      const next = currentItems.slice(renderedCount, renderedCount + RESULTS_PAGE);
-      grid.insertAdjacentHTML('beforeend', next.map(item => renderCard(item)).join(''));
-      renderedCount += next.length;
-      moreWrap.hidden = renderedCount >= currentItems.length;
-      attachCardListeners(grid);
-      if (window.CompareManager) window.CompareManager.updateCardStates();
-      return next.length;
-    }
-
-    moreBtn.addEventListener('click', () => {
-      const firstNew = renderedCount;
-      if (renderMoreResults() > 0) {
-        // Keyboard users continue from the first card that was just added.
-        const cards = grid.querySelectorAll('.pcard');
-        if (cards[firstNew]) cards[firstNew].focus();
-      }
-    });
-
-    function updateResultsInfo(count) {
-      resultsInfo.textContent = `Showing ${count} of ${allItems.length} items`;
-    }
-
-    // Event listeners
-    document.addEventListener('DOMContentLoaded', () => {
-      // Read URL params on page load (from homepage redirect)
-      const urlParams = new URLSearchParams(window.location.search);
-      const typeParam = urlParams.get('type');
-      const searchParam = urlParams.get('q');
-
-      if (typeParam && ['all', 'plugin', 'skill', 'docs'].includes(typeParam)) {
-        activeFilters.type = typeParam;
-        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-        const targetBtn = document.querySelector(`.type-btn[data-type="${typeParam}"]`);
-        if (targetBtn) targetBtn.classList.add('active');
-      }
-
-      if (searchParam) {
-        activeFilters.search = searchParam;
-        document.getElementById('main-search').value = searchParam;
-      }
-
-      // Apply filters if any params were set
-      if (typeParam || searchParam) {
-        applyFilters();
-      }
-
-      // Search input
-      let searchDebounceTimer = null;
-      document.getElementById('main-search').addEventListener('input', (e) => {
-        activeFilters.search = e.target.value;
-        applyFilters();
-
-        // Debounced search tracking (1s)
-        clearTimeout(searchDebounceTimer);
-        if (e.target.value.length >= 2) {
-          searchDebounceTimer = setTimeout(() => {
-            if (window.trackEvent) {
-              window.trackEvent('search', { query: e.target.value, source: 'explore' });
-            }
-          }, 1000);
-        }
-      });
-
-      // Type toggle buttons (only in the first toggle group, not author toggle)
-      document.querySelectorAll('.type-toggle:not(.author-toggle) .type-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          document.querySelectorAll('.type-toggle:not(.author-toggle) .type-btn').forEach(b => b.classList.remove('active'));
-          e.target.classList.add('active');
-          activeFilters.type = e.target.dataset.type;
-          applyFilters();
-          if (window.trackEvent) {
-            window.trackEvent('filter_applied', { filter_type: 'type', value: activeFilters.type });
-          }
-        });
-      });
-
-      // Author type toggle buttons
-      document.querySelectorAll('.author-toggle .type-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          document.querySelectorAll('.author-toggle .type-btn').forEach(b => b.classList.remove('active'));
-          e.target.classList.add('active');
-          activeFilters.authorType = e.target.dataset.author;
-          applyFilters();
-          if (window.trackEvent) {
-            window.trackEvent('filter_applied', { filter_type: 'author', value: activeFilters.authorType });
-          }
-        });
-      });
-
-      // Category filter
-      document.getElementById('category-filter').addEventListener('change', (e) => {
-        activeFilters.category = e.target.value || null;
-        applyFilters();
-        if (window.trackEvent && activeFilters.category) {
-          window.trackEvent('filter_applied', { filter_type: 'category', value: activeFilters.category });
-        }
-      });
-
-      // Keyword filter
-      document.getElementById('keyword-filter').addEventListener('change', (e) => {
-        activeFilters.keyword = e.target.value || null;
-        applyFilters();
-        if (window.trackEvent && activeFilters.keyword) {
-          window.trackEvent('filter_applied', { filter_type: 'keyword', value: activeFilters.keyword });
-        }
-      });
-
-      // Tool filter
-      document.getElementById('tool-filter').addEventListener('change', (e) => {
-        activeFilters.tool = e.target.value || null;
-        applyFilters();
-        if (window.trackEvent && activeFilters.tool) {
-          window.trackEvent('filter_applied', { filter_type: 'tool', value: activeFilters.tool });
-        }
-      });
-
-      // Sort filter
-      document.getElementById('sort-filter').addEventListener('change', (e) => {
-        activeFilters.sort = e.target.value;
-        applyFilters();
-        if (window.trackEvent) {
-          window.trackEvent('filter_applied', { filter_type: 'sort', value: activeFilters.sort });
-        }
-      });
-
-      // Read additional URL params (category, sort)
-      const categoryParam = urlParams.get('category');
-      const sortParam = urlParams.get('sort');
-
-      if (categoryParam) {
-        activeFilters.category = categoryParam;
-        document.getElementById('category-filter').value = categoryParam;
-      }
-
-      const keywordParam = urlParams.get('keyword');
-      if (keywordParam) {
-        activeFilters.keyword = keywordParam;
-        document.getElementById('keyword-filter').value = keywordParam;
-      }
-
-      if (sortParam && ['relevance', 'a-z', 'z-a', 'category'].includes(sortParam)) {
-        activeFilters.sort = sortParam;
-        document.getElementById('sort-filter').value = sortParam;
-      }
-
-      // Keyboard shortcuts
-      let focusedCardIndex = -1;
-
-      function updateCardFocus(newIndex) {
-        const cards = document.querySelectorAll('.pcard');
-        if (cards.length === 0) return;
-
-        if (focusedCardIndex >= 0 && focusedCardIndex < cards.length) {
-          cards[focusedCardIndex].classList.remove('keyboard-focused');
-        }
-
-        focusedCardIndex = Math.max(0, Math.min(newIndex, cards.length - 1));
-
-        const focusedCard = cards[focusedCardIndex];
-        focusedCard.classList.add('keyboard-focused');
-        focusedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      document.addEventListener('keydown', (e) => {
-        const inInput = ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName);
-
-        if (e.key === '/' && !inInput) {
-          e.preventDefault();
-          document.getElementById('main-search').focus();
-        }
-
-        if (e.key === 'Escape') {
-          if (document.activeElement.id === 'main-search') {
-            document.getElementById('main-search').blur();
-            if (activeFilters.search) {
-              activeFilters.search = '';
-              document.getElementById('main-search').value = '';
-              applyFilters();
-            }
-          }
-          const focusedCard = document.querySelector('.pcard.keyboard-focused');
-          if (focusedCard) {
-            focusedCard.classList.remove('keyboard-focused');
-            focusedCardIndex = -1;
-          }
-        }
-
-        if (!inInput) {
-          if (e.key === 'j' || e.key === 'ArrowDown') {
-            e.preventDefault();
-            updateCardFocus(focusedCardIndex + 1);
-          }
-          if (e.key === 'k' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            updateCardFocus(focusedCardIndex - 1);
-          }
-          if (e.key === 'Enter') {
-            const focusedCard = document.querySelector('.pcard.keyboard-focused');
-            if (focusedCard) {
-              e.preventDefault();
-              window.location.href = focusedCard.href;
-            }
-          }
-        }
-      });
-
-      // Clear all filters function
-      window.clearAllFilters = () => {
-        // authorType must be reset too: leaving it undefined filtered out every item.
-        activeFilters = { type: 'all', authorType: 'all', category: null, keyword: null, tool: null, search: '', sort: 'relevance' };
-        document.getElementById('main-search').value = '';
-        document.getElementById('category-filter').value = '';
-        document.getElementById('keyword-filter').value = '';
-        document.getElementById('tool-filter').value = '';
-        document.getElementById('sort-filter').value = 'relevance';
-        document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('.type-btn[data-type="all"]').classList.add('active');
-        document.querySelector('.author-toggle .type-btn[data-author="all"]')?.classList.add('active');
-        applyFilters();
-      };
-
-      // The no-results "Clear All Filters" button is rendered into the grid
-      // at runtime, so bind by delegation instead of an inline onclick.
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="clear-all-filters"]')) window.clearAllFilters();
-      });
-
-      // Listen for reapply-filters event (from BookmarkManager)
-      window.addEventListener('reapply-filters', () => {
-        applyFilters();
-      });
+    initCatalogBrowser({
+      grid: 'results-grid',
+      search: 'main-search',
+      info: 'results-info',
+      status: 'results-status',
+      note: 'results-note',
+      more: 'results-more',
+      moreButton: 'results-more-btn',
+      category: 'category-filter',
+      keyword: 'keyword-filter',
+      tool: 'tool-filter',
+      sort: 'sort-filter',
+      moreFilters: 'more-filters',
+      total: Number(document.getElementById('results-grid').dataset.total),
+      noun: 'items',
+      keyboard: true,
+      trackSource: 'explore',
     });
   </script>
 

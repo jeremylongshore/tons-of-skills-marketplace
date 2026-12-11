@@ -6,7 +6,9 @@ import {
   extractCategory,
   extractPluginName,
   normalizeDescription,
+  normalizeAllowedTools,
   normalizeListField,
+  splitToolEntry,
   repositoryRelativePath,
   resolveSkillVersion,
   resolveSkillDisplayName,
@@ -277,4 +279,32 @@ test('public display names support explicit overrides and safe defaults', () => 
   assert.equal(resolveSkillDisplayName({ name: 'other-skill' }), 'other-skill');
   assert.equal(resolveSkillDisplayName({ name: 'other-skill', metadata: { 'display-name': ' ' } }), 'other-skill');
   assert.throws(() => resolveSkillDisplayName({ name: 'other-skill', metadata: { 'display-name': 42 } }), TypeError);
+});
+
+test('splits a space-separated tool list into one entry per tool and keeps scoped spaces', () => {
+  assert.deepEqual(normalizeAllowedTools('Read Glob Grep Bash'), ['Read', 'Glob', 'Grep', 'Bash']);
+  assert.deepEqual(
+    normalizeAllowedTools(
+      'Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*)',
+    ),
+    [
+      'Bash(command -v plugin-scanner)',
+      'Bash(pipx install plugin-scanner==3.0.123)',
+      'Bash(plugin-scanner scan:*)',
+    ],
+  );
+  // Comma lists and YAML lists are unchanged, including a scope with a space.
+  assert.deepEqual(normalizeAllowedTools('Read, Write, Bash(git status:*)'), [
+    'Read',
+    'Write',
+    'Bash(git status:*)',
+  ]);
+  assert.deepEqual(normalizeAllowedTools(['Read', 'Bash(kubectl get:*)']), [
+    'Read',
+    'Bash(kubectl get:*)',
+  ]);
+  assert.deepEqual(normalizeAllowedTools(undefined), []);
+  assert.deepEqual(splitToolEntry('  Read\tGlob  '), ['Read', 'Glob']);
+  // An unbalanced scope must not swallow the rest of the list silently into nothing.
+  assert.deepEqual(splitToolEntry('Bash(git:* Read'), ['Bash(git:* Read']);
 });

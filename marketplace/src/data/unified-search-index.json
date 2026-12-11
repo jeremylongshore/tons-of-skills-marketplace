@@ -94,7 +94,7 @@
       "Bash(clickhouse-client:*)",
       "Bash(cmd:*)",
       "Bash(code-scan:*)",
-      "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)",
+      "Bash(command -v plugin-scanner)",
       "Bash(command:*)",
       "Bash(compliance-check:*)",
       "Bash(config-scan:*)",
@@ -174,7 +174,13 @@
       "Bash(hdiutil:*)",
       "Bash(head:*)",
       "Bash(helm:*)",
-      "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)",
+      "Bash(hol-guard approvals:*)",
+      "Bash(hol-guard bootstrap:*)",
+      "Bash(hol-guard detect:*)",
+      "Bash(hol-guard install:*)",
+      "Bash(hol-guard receipts:*)",
+      "Bash(hol-guard run:*)",
+      "Bash(hol-guard status:*)",
       "Bash(httpx*)",
       "Bash(hurl*)",
       "Bash(iac-check:*)",
@@ -240,7 +246,12 @@
       "Bash(pip3:*)",
       "Bash(pip:*)",
       "Bash(pipdeptree:*)",
+      "Bash(pipx install hol-guard==3.0.46)",
+      "Bash(pipx install plugin-scanner==3.0.123)",
       "Bash(pkill:*)",
+      "Bash(plugin-scanner lint:*)",
+      "Bash(plugin-scanner scan:*)",
+      "Bash(plugin-scanner verify:*)",
       "Bash(plutil:*)",
       "Bash(pnpm exec j-rig:*)",
       "Bash(pnpm:*)",
@@ -352,9 +363,6 @@
       "Glob",
       "Grep",
       "Read",
-      "Read Glob Grep Bash",
-      "Read Glob Grep Bash Edit Write",
-      "Read Glob Grep Bash WebSearch WebFetch",
       "Skill",
       "Task",
       "TodoWrite",
@@ -20485,7 +20493,12 @@
       "description": "Performs a deep review of the Claude Code plugin, skill, or sub-agent defined in the current project against official best practices. Documents findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit this plugin, review this skill, check this agent, or audit addon.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -20525,7 +20538,10 @@
       "description": "Audits the current project against the development standards defined in ~/.claude/CLAUDE.md. Documents non-compliant findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit against settings, audit standards, check standards compliance, or audit this project.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -41904,7 +41920,14 @@
       "description": "Protects local AI coding-agent workflows with HOL Guard pre-execution controls, approvals, receipts, and verification. Use when enabling Guard for a supported local harness, reviewing a Guard block, or validating protection before trusted tool execution. Trigger with \"hol guard\", \"protect this workspace\", \"review guard approvals\", or \"check guard status\".",
       "category": "security",
       "allowedTools": [
-        "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)"
+        "Bash(hol-guard status:*)",
+        "Bash(hol-guard detect:*)",
+        "Bash(hol-guard bootstrap:*)",
+        "Bash(hol-guard install:*)",
+        "Bash(hol-guard run:*)",
+        "Bash(hol-guard approvals:*)",
+        "Bash(hol-guard receipts:*)",
+        "Bash(pipx install hol-guard==3.0.46)"
       ],
       "compatibleWith": [],
       "version": "0.1.2",
@@ -43175,7 +43198,12 @@
       "description": "Analyses the current project across code quality, feature gaps, documentation, security, competitive landscape, and monetisation opportunities, then files prioritised GitHub issues. Use when the user says improve this, analyse this project, find improvements, or fill the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -58761,7 +58789,11 @@
       "description": "Scan AI agent skills, plugins, MCP servers, and agent tooling for prompt injection, unsafe commands, secret exposure, and supply-chain risks before installing or trusting them. Use when evaluating agent ecosystem content before installation, publication, or use. Trigger with \"scan this skill\", \"check this MCP server\", \"audit this agent plugin\", or \"verify this AI tool\".",
       "category": "security",
       "allowedTools": [
-        "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)"
+        "Bash(command -v plugin-scanner)",
+        "Bash(pipx install plugin-scanner==3.0.123)",
+        "Bash(plugin-scanner scan:*)",
+        "Bash(plugin-scanner lint:*)",
+        "Bash(plugin-scanner verify:*)"
       ],
       "compatibleWith": [],
       "version": "0.1.0",
@@ -63254,7 +63286,10 @@
       "description": "Reviews an open pull request against coding standards, security, and test coverage, then posts a structured review comment and either approves or requests changes. Use when the user says review this PR, check the PR, look at PR",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -71347,7 +71382,12 @@
       "description": "Validates all open GitHub issues, closes invalid ones with documentation, flags complex ones for planning discussion, then fixes and promotes remaining issues. Use when the user says triage issues, validate issues, fix issues, or work through the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash Edit Write"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "compatibleWith": [],
       "version": "1.0.0",

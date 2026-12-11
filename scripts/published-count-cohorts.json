@@ -102,22 +102,7 @@
       "expression": "_rawStats.totalSkills",
       "label": "Skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
-      "status": "enforced",
-      "deferredExpressions": [
-        {
-          "expression": "item.skillCount",
-          "classification": "entity-local",
-          "owner": "E1.6 follow-up",
-          "reason": "This client-rendered value counts skills attached to one search result, not the marketplace-visible corpus.",
-          "label": "skills",
-          "provenance": "data-count-provenance=\"entity-local\"",
-          "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"entity-local\">${item.skillCount} skills",
-          "sink": "metaParts.push",
-          "function": "renderCard",
-          "call": "renderCard"
-        }
-      ]
+      "status": "enforced"
     },
     {
       "path": "marketplace/src/pages/compare-marketplaces.astro",
@@ -141,7 +126,7 @@
       "path": "marketplace/src/pages/skills/index.astro",
       "classification": "live-global",
       "cohort": "marketplace-visible",
-      "expression": "_rawCatalog.count",
+      "expression": "skillCountText",
       "label": "skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced",

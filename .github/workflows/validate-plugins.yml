@@ -1377,6 +1377,8 @@ jobs:
           marketplace/scripts/relative-link-resolver.test.mjs
           marketplace/scripts/validate-detail-page-links.test.mjs
           marketplace/scripts/sitemap-xml.test.mjs
+          marketplace/scripts/search-projection.test.mjs
+          marketplace/scripts/catalog-state.test.mjs
 
       - name: Smoke Test - Verify Build Output
         run: |
