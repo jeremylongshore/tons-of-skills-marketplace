@@ -588,7 +588,7 @@ const cleanTools = (tools: string[]) =>
     </section>
 
     <!-- 8. Team rollout (Intent Solutions), after the content. -->
-    <TeamsFit placement="detail_teams" />
+    <TeamsFit placement="detail_teams" artifact={{ type: 'skill', slug: skill.slug, category: skill.parentPlugin?.category }} />
 
     <!-- 9. Related Skills (6, with tool pills) -->
     {relatedSkills.length > 0 && (

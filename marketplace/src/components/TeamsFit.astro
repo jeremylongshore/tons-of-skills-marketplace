@@ -25,33 +25,56 @@ import {
   CODING_AGENTS_PATH,
   REQUEST_PATH,
   ASSESSMENT_PATH,
+  contextFor,
+  servicePhrase,
+  servicePath,
+  type ArtifactInput,
   type ServicesPlacement,
 } from '../lib/services-links';
 
 interface Props {
   placement: ServicesPlacement;
+  /** The plugin, skill or post this block sits under. Picks the service it names. */
+  artifact?: ArtifactInput;
 }
 
-const { placement } = Astro.props;
+const { placement, artifact } = Astro.props;
 const headingId = `teams-fit-${placement}`;
+const context = contextFor(artifact);
+// A post has no catalog category, so it keeps the general wording and only carries its context.
+const matched = context && context.type !== 'post' ? context : null;
+// Analytics reads these two attributes; neither holds anything the visitor typed.
+const track = context
+  ? { 'data-services-service': context.service, 'data-services-artifact': context.type }
+  : {};
 ---
 
 <aside class="teams-fit" aria-labelledby={headingId}>
   <div class="teams-fit__inner">
   <h2 class="teams-fit__title" id={headingId}>Want AI doing real work for you?</h2>
-  <p class="teams-fit__body">
-    Intent Solutions builds it with you, whether you are one person, a small business or a
-    large engineering group:
-    <a href={servicesUrl(CODING_AGENTS_PATH, placement, 'service')} data-services-cta={`${placement}_service`}>AI coding agents set up in your own repositories</a>,
-    everyday work automated around the tools you already run, and software you own instead
-    of rent. <a href={servicesUrl(SERVICES_PATH, placement, 'services')} data-services-cta={`${placement}_services`}>See everything we take on</a>.
-  </p>
+  {matched ? (
+    <p class="teams-fit__body">
+      Intent Solutions builds it with you, whether you are one person, a small business or a
+      large engineering group. If this {matched.type} is one piece of a bigger job, the closest
+      work we take on is
+      <a href={servicesUrl(servicePath(matched.service), placement, 'service', matched)} data-services-cta={`${placement}_service`} {...track}>{servicePhrase(matched.service)}</a>.
+      <a href={servicesUrl(SERVICES_PATH, placement, 'services', context)} data-services-cta={`${placement}_services`} {...track}>See everything we take on</a>.
+    </p>
+  ) : (
+    <p class="teams-fit__body">
+      Intent Solutions builds it with you, whether you are one person, a small business or a
+      large engineering group:
+      <a href={servicesUrl(CODING_AGENTS_PATH, placement, 'service', context)} data-services-cta={`${placement}_service`} {...track}>AI coding agents set up in your own repositories</a>,
+      everyday work automated around the tools you already run, and software you own instead
+      of rent. <a href={servicesUrl(SERVICES_PATH, placement, 'services', context)} data-services-cta={`${placement}_services`} {...track}>See everything we take on</a>.
+    </p>
+  )}
   <p class="teams-fit__not">
     Not a fit: a bug in one plugin (<a href="https://github.com/jeremylongshore/tons-of-skills-marketplace/issues" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>) or a one-off script.
   </p>
   <div class="teams-fit__actions">
-    <a class="teams-fit__request" href={servicesUrl(REQUEST_PATH, placement, 'request')} data-services-cta={placement}>Request an outcome</a>
-    <a class="teams-fit__assess" href={servicesUrl(ASSESSMENT_PATH, placement, 'assessment')} data-services-cta={`${placement}_assessment`}>Take the 5-minute readiness assessment</a>
+    <a class="teams-fit__request" href={servicesUrl(REQUEST_PATH, placement, 'request', context)} data-services-cta={placement} {...track}>Request an outcome</a>
+    <a class="teams-fit__assess" href={servicesUrl(ASSESSMENT_PATH, placement, 'assessment', context)} data-services-cta={`${placement}_assessment`} {...track}>Take the 5-minute readiness assessment</a>
   </div>
   </div>
 </aside>

@@ -57,7 +57,7 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
       <div class="prose">
         <Content />
       </div>
-      <TeamsFit placement="blog_end" />
+      <TeamsFit placement="blog_end" artifact={{ type: 'post', slug: post.id }} />
     </div>
   </article>
 </BaseLayout>
