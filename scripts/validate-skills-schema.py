@@ -969,7 +969,11 @@ PLUGIN_COMPONENT_PATHS = {
     "evals": "evals",
     "settings": "settings.json",
 }
-RESERVED_MCP_SERVER_NAMES = frozenset({"widgets", "Claude Browser", "Claude Preview"})
+# code.claude.com/docs/en/mcp § Reserved names lists the built-in servers; `widgets`
+# comes from the changelog. Claude Code does not load a configured server that takes one.
+RESERVED_MCP_SERVER_NAMES = frozenset(
+    {"widgets", "workspace", "claude-in-chrome", "computer-use", "Claude Browser", "Claude Preview"}
+)
 RESERVED_SKILL_NAMES = frozenset({"computer-use"})
 RESERVED_SKILL_NAMESPACES = frozenset({"anthropic-skills"})
 MAX_COMPONENT_NAME_LENGTH = 256  # Claude Code v2.1.292

@@ -9947,24 +9947,28 @@
     {
       "name": "validate-plugin",
       "source": "./plugins/skill-enhancers/validate-plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
-      "version": "1.8.0",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
+      "version": "1.9.0",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "components": {
-        "skills": 1,
+        "skills": 5,
         "commands": 0,
         "agents": 0,
-        "total": 1
+        "total": 5
       },
       "verification": {
         "score": 97,
