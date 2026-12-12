@@ -74,7 +74,14 @@ const JSON_OUT = args.includes('--json');
 // Spec-currency notes (the 2026-12-12 validator amendment, record 000-docs/842). Advisory in
 // every mode: they never count as findings and never fail --strict or
 // --gate-unambiguous. The same two rules live in validate-skills-schema.py.
-const RESERVED_SERVER_NAMES = new Set(['widgets', 'Claude Browser', 'Claude Preview']);
+const RESERVED_SERVER_NAMES = new Set([
+  'widgets',
+  'workspace',
+  'claude-in-chrome',
+  'computer-use',
+  'Claude Browser',
+  'Claude Preview',
+]);
 
 function die(msg) {
   console.error(`[validate-mcp-config] HARNESS ERROR: ${msg}`);

@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/validate-plugin",
-  "version": "1.0.4",
-  "description": "Validates Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard",
+  "version": "1.0.5",
+  "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
   "keywords": [
     "validation",
     "plugin-development",

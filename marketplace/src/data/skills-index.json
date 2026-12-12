@@ -702,7 +702,7 @@
       "slug": "agent-creator",
       "name": "agent-creator",
       "description": "Create production-grade agent .md files aligned with the current Anthropic subagent contract. Also validates existing agents against the marketplace compliance rules. Use when building custom subagents, reviewing agent quality, or creating parallel agent architectures for orchestrator skills. Trigger with \"/agent-creator\", \"create an agent\", \"build a subagent\", or \"validate my agent\". Make sure to use this skill whenever creating agents/*.md files for plugins or standalone use.",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "category": "skill-enhancers",
       "parentPlugin": "skill-creator",
       "requires_env": [],
@@ -28194,7 +28194,7 @@
       "slug": "skill-creator",
       "name": "skill-creator",
       "description": "Create, validate, optimize or refresh Claude Code skills. Use when scaffolding a skill, grading an existing skill, or using forge/reforge for an API plugin. Trigger with \"/skill-creator\", \"create a skill\", or \"validate my skill\".",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "category": "skill-enhancers",
       "parentPlugin": "skill-creator",
       "requires_env": [],
@@ -30507,6 +30507,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "validate-agent",
+      "name": "validate-agent",
+      "description": "Validate a Claude Code subagent file against Anthropic's sub-agents specification and the Tons of Skills house rules for agents, and say which of the two each finding belongs to. Checks required and banned fields, value ranges, fields Claude Code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. Use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. Trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\".",
+      "version": "1.10.0",
+      "category": "skill-enhancers",
+      "parentPlugin": "validate-plugin",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "validate-consistency",
       "name": "validate-consistency",
       "description": "Universal document consistency auditor. Runs deterministic drift checks across docs, code, tests, and CI, resolves conflicts through a per-fact-class authority registry (sot-map.yaml), and produces reports that structurally separate deterministic findings from advisory LLM-judged findings. Each local run attempts disclosure-approved report and index writes in the caller’s separate Intent OS checkout; unavailable or rejected filing is reported as HELD. Use when checking documentation accuracy before a release, after major refactors, or when onboarding to a new codebase. Also invoked automatically by /release Phase 1.6. Trigger with \"/validate-consistency\", \"check consistency\", \"validate docs\", \"audit documentation\", \"doc drift check\".",
@@ -30519,10 +30531,46 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "validate-hook",
+      "name": "validate-hook",
+      "description": "Validate Claude Code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against Anthropic's hooks reference. Checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. Use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. Trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\".",
+      "version": "1.10.0",
+      "category": "skill-enhancers",
+      "parentPlugin": "validate-plugin",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "validate-marketplace",
+      "name": "validate-marketplace",
+      "description": "Validate a Claude Code marketplace catalog, the .claude-plugin/marketplace.json file, against Anthropic's marketplace reference. Checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. Use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. Trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\".",
+      "version": "1.10.0",
+      "category": "skill-enhancers",
+      "parentPlugin": "validate-plugin",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "validate-mcp",
+      "name": "validate-mcp",
+      "description": "Validate the MCP server configuration a Claude Code plugin or project declares, in a .mcp.json file or an inline mcpServers block, against Anthropic's MCP reference. Checks the transport type and its required fields, entries Claude Code would drop at load time, reserved server names, field types and credentials written in plain text. Use when reviewing a contributor's MCP configuration, auditing a plugin before release, or finding out why a server does not appear. Trigger with \"/validate-mcp\", \"validate this MCP config\", \"check .mcp.json\", \"why is my MCP server missing\".",
+      "version": "1.10.0",
+      "category": "skill-enhancers",
+      "parentPlugin": "validate-plugin",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "validate-plugin",
       "name": "validate-plugin",
-      "description": "Validate a Claude Code plugin directory against the official Anthropic spec and Intent Solutions enterprise standard. Runs structural validation (plugin.json fields, file references, permissions) and content validation (SKILL.md grading, command/agent frontmatter). Use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. Trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\".",
-      "version": "1.8.0",
+      "description": "Validate a Claude Code plugin directory and report two separate results: whether it passes Anthropic's plugin specification, and whether it meets the Tons of Skills marketplace tier. Runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. Use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. Trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\".",
+      "version": "1.10.0",
       "category": "skill-enhancers",
       "parentPlugin": "validate-plugin",
       "requires_env": [],
@@ -32655,7 +32703,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2721,
+  "count": 2725,
   "categories": [
     "ai-agency",
     "ai-ml",
