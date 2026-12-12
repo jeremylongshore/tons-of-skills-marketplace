@@ -71,6 +71,11 @@ const STRICT = args.includes('--strict');
 const GATE_UNAMBIGUOUS = args.includes('--gate-unambiguous');
 const JSON_OUT = args.includes('--json');
 
+// Spec-currency notes (the 2026-12-12 validator amendment, record 000-docs/842). Advisory in
+// every mode: they never count as findings and never fail --strict or
+// --gate-unambiguous. The same two rules live in validate-skills-schema.py.
+const RESERVED_SERVER_NAMES = new Set(['widgets', 'Claude Browser', 'Claude Preview']);
+
 function die(msg) {
   console.error(`[validate-mcp-config] HARNESS ERROR: ${msg}`);
   process.exit(1);
@@ -136,6 +141,7 @@ function main() {
   const findings = [];
 
   const unambiguous = []; // { file, server, source, errors: [...] }
+  const specNotes = []; // { file, server, note } — advisory, never a finding
   let filesScanned = 0;
   let serversValidated = 0;
   let serversPassed = 0;
@@ -173,6 +179,20 @@ function main() {
           error: 'server entry is not an object',
         });
         continue;
+      }
+      if (RESERVED_SERVER_NAMES.has(serverName)) {
+        specNotes.push({
+          file: relTo(file),
+          server: serverName,
+          note: 'server name is reserved by Claude Code',
+        });
+      }
+      if (config.type === 'sdk') {
+        specNotes.push({
+          file: relTo(file),
+          server: serverName,
+          note: '"type": "sdk" entries are skipped at load (Claude Code v2.1.274)',
+        });
       }
       const transport = config.type ?? config.transport ?? 'stdio';
       const essential = transport === 'http' || transport === 'sse' ? 'url' : 'command';
@@ -280,6 +300,7 @@ function main() {
       findings: findings.length,
     },
     findings,
+    specNotes,
     generatedAt: new Date().toISOString(),
   };
 
@@ -307,6 +328,7 @@ function main() {
     }
     if (findings.length === 0)
       console.log('  No findings — corpus conforms to the kernel contract.');
+    for (const n of specNotes) console.log(`  note ${n.file} [${n.server}] ${n.note}`);
     console.log('═══════════════════════════════════════════════════════════════');
     console.log(
       STRICT

@@ -1,0 +1,19 @@
+{
+  "name": "spec-currency-plugin",
+  "displayName": "Spec currency fixture",
+  "version": "1.0.0",
+  "description": "Fixture that carries every component and manifest key recognised in the 2026-12-12 validator amendment.",
+  "author": { "name": "Fixture Author" },
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "documentationUrl": "https://example.com/docs",
+  "supportUrl": "https://example.com/support",
+  "privacyPolicyUrl": "https://example.com/privacy",
+  "termsOfServiceUrl": "https://example.com/terms",
+  "engines": { "claude-code": ">=2.1.323" },
+  "network": { "hosts": ["api.example.com"] },
+  "optionalDependencies": [{ "name": "helper-plugin" }],
+  "commands": { "probe": { "content": "Report the fixture name." } },
+  "workflows": ["./workflows"],
+  "experimental": { "themes": "./themes", "monitors": "./monitors/monitors.json" }
+}
