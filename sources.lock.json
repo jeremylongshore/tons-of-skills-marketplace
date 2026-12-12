@@ -183,6 +183,16 @@
         "skills/cli-ux-tester/testing-checklist.md": "sha256:b6e1bde5dc0031e474f1a9da6de60afbca755ac32885be33ab8e2efe6a0eca4e"
       }
     },
+    "cocomem": {
+      "repo": "cocoindex-io/cocomem",
+      "resolved_ref": "67b1168d0148c94795534f9472e58097c9e0e808",
+      "locked_at": "2026-12-11T01:09:32.636Z",
+      "files": {
+        "LICENSE": "sha256:5e8c0ba20456f84943cba547175e212962117b43ad1b20c877aa983429eb256c",
+        "README.md": "sha256:d357c48e3345ddbc94f705e1b3677888651db92237f83bd2fb624a08bd495720",
+        "skills/cocomem/SKILL.md": "sha256:3db25e3eb5360089c1b5b4be246f5f97079fb3d8a05b0ca10a3155e10dfd0d1d"
+      }
+    },
     "content-multiplier": {
       "repo": "localplugins/plugins",
       "resolved_ref": "b19c5e3225e49f95546d18afd0513e7facd5edfe",
