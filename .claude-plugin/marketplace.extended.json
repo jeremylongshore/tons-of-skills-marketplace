@@ -11497,7 +11497,13 @@
       },
       "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
       "repository": "https://github.com/bitclick-solution/fiscal-odoo",
-      "license": "MIT"
+      "license": "MIT",
+      "verification": {
+        "score": 84,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-12T00:00:00.000Z"
+      }
     }
   ]
 }
