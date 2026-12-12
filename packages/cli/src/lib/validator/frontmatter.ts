@@ -220,10 +220,7 @@ function validateAgentFrontmatter(
     errors.push(...validateStringArray(frontmatter.tools, 'tools'));
   }
 
-  // Anthropic's sub-agents page accepts a comma-separated string or a list for
-  // both tool fields. The marketplace's list-only house rule for its own agents
-  // is enforced by scripts/validate-skills-schema.py, not by this public CLI.
-  if ('disallowedTools' in frontmatter && typeof frontmatter.disallowedTools !== 'string') {
+  if ('disallowedTools' in frontmatter) {
     errors.push(...validateStringArray(frontmatter.disallowedTools, 'disallowedTools'));
   }
 
@@ -302,17 +299,6 @@ function validateAgentFrontmatter(
 
   if ('initialPrompt' in frontmatter && typeof frontmatter.initialPrompt !== 'string') {
     errors.push("Field 'initialPrompt' must be a string");
-  }
-
-  if ('autoCompactWindow' in frontmatter) {
-    const window = frontmatter.autoCompactWindow;
-    if (typeof window !== 'number' || !Number.isInteger(window) || window < 100000) {
-      errors.push("Field 'autoCompactWindow' must be an integer token count of 100000 or more");
-    }
-  }
-
-  if ('omitClaudeMd' in frontmatter && typeof frontmatter.omitClaudeMd !== 'boolean') {
-    errors.push("Field 'omitClaudeMd' must be a boolean");
   }
 
   if ('experimental' in frontmatter) {

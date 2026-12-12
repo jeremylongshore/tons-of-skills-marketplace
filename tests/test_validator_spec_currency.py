@@ -66,7 +66,22 @@ def _plugin(tmp_path: Path, manifest: dict, files: dict | None = None) -> dict:
         target.write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
     manifest_path = root / ".claude-plugin" / "plugin.json"
     manifest_path.write_text(json.dumps({"name": "demo", **manifest}), encoding="utf-8")
-    return validator.validate_plugin_json(manifest_path)
+    result = validator.validate_plugin_json(manifest_path)
+    # Surface checks come back under their own key so that fail-closed readers of
+    # `warnings` (the PR pre-screen) do not treat an advisory as a manifest defect.
+    return {"errors": result["errors"], "warnings": result["warnings"] + result["advisories"]}
+
+
+def test_surface_advisories_stay_out_of_the_manifest_warnings(tmp_path):
+    root = tmp_path / "demo"
+    (root / ".claude-plugin").mkdir(parents=True)
+    (root / "hooks").mkdir()
+    (root / "hooks" / "hooks.json").write_text('{"PreToolUse": []}', encoding="utf-8")
+    manifest = root / ".claude-plugin" / "plugin.json"
+    manifest.write_text('{"name": "demo"}', encoding="utf-8")
+    result = validator.validate_plugin_json(manifest, strict=True)
+    assert result["errors"] == [] and result["warnings"] == []
+    assert len(result["advisories"]) == 1
 
 
 # --- 1. the baseline is a subset of the validator's tables ----------------------

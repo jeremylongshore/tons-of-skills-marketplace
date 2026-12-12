@@ -61,18 +61,6 @@ const VALID_TOOLS = new Set([
   'NotebookEdit',
   'AskUserQuestion',
   'Skill',
-  // Tools reference as captured 2026-12-12 (scripts/spec-baseline.json).
-  'ListAgents',
-  'ListPlugins',
-  'ListSkills',
-  'propose_skills',
-  'REPL',
-  'SearchPlugins',
-  'SearchSkills',
-  'SendFeedback',
-  'SubagentHandback',
-  'SuggestPluginInstall',
-  'SuggestSkills',
 ]);
 
 // Fields per Anthropic spec

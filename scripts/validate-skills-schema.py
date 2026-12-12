@@ -2401,10 +2401,14 @@ def validate_plugin_json(path: Path, strict: bool = False) -> Dict[str, Any]:
 
     # the 2026-12-12 amendment advisory checks. `.claude-plugin/plugin.json` sits one level
     # below the plugin root; a manifest anywhere else has no plugin directory.
+    # They are returned under their own key, never in `warnings`: the PR
+    # pre-screen reads errors + warnings of this function as fail-closed
+    # manifest findings, and an advisory about a hooks file is not one.
+    advisories: List[str] = []
     if path.parent.name == ".claude-plugin":
-        warnings.extend(check_plugin_surface(path.parent.parent, pj))
+        advisories = check_plugin_surface(path.parent.parent, pj)
 
-    return {"errors": errors, "warnings": warnings}
+    return {"errors": errors, "warnings": warnings, "advisories": advisories}
 
 
 _MCP_VERB_PREFIXES = (
@@ -5236,7 +5240,7 @@ def validate_plugin(plugin_dir: Path, tier: str = TIER_STANDARD, strict: bool = 
         pj_result = validate_plugin_json(plugin_json_path, strict=strict)
         for err in pj_result["errors"]:
             errors.append(f"[plugin.json] {err}")
-        for warn in pj_result["warnings"]:
+        for warn in pj_result["warnings"] + pj_result.get("advisories", []):
             warnings.append(f"[plugin.json] {warn}")
     else:
         warnings.append("[plugin.json] No .claude-plugin/plugin.json found")
@@ -6866,6 +6870,7 @@ def main() -> int:
     for pj_file in plugin_jsons:
         rel = pj_file.relative_to(repo_root)
         result = validate_plugin_json(pj_file, strict=args.strict)
+        result["warnings"] = result["warnings"] + result.get("advisories", [])
 
         if result["errors"]:
             if not machine_output:

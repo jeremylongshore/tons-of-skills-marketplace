@@ -197,7 +197,7 @@ Renumbering this amendment to 4.2.0 is an owner decision.
   audited from outside the repository is accepted. This narrows one error to
   first-party files under NON-NEGOTIABLE #7; the owner approved it in the plan of
   2026-12-12 (decision 2). No agent in the corpus used the string form, so no
-  count moved. `ccpi validate`, the public command, accepts both forms.
+  count moved.
 
 ### Added (advisory rules, warnings only)
 
@@ -223,6 +223,14 @@ reviewed. Counts are from the whole-corpus run of 2026-12-12.
 
 Whole-corpus totals before and after: 3,022 errors at marketplace tier and 230
 in the agent lane, both unchanged. Warning lines rose from 18,141 to 18,196.
+
+### Not included
+
+- `ccpi validate`, the public command, is unchanged. It still reports the eleven
+  new tools as unknown and rejects the string form of `disallowedTools`. Its
+  shipped bundle measures 39,964 bytes gzipped against a 40,000-byte budget, and
+  the tool list alone adds 67. Mirroring these tables there needs the budget
+  moved first, which is an owner decision.
 
 This is a spec-compliance update under NON-NEGOTIABLE #6. It changes no required
 field set and no tier boundary.
