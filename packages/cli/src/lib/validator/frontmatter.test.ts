@@ -79,6 +79,43 @@ describe('current subagent frontmatter', () => {
     );
   });
 
+  it('accepts the comma-string tool forms and the 2026-12 agent fields', async () => {
+    await withAgent(
+      [
+        'name: current-agent',
+        'description: Use when validating a current Claude Code subagent definition.',
+        'tools: Read, Grep',
+        'disallowedTools: Write, Edit',
+        'autoCompactWindow: 150000',
+        'omitClaudeMd: true',
+        '',
+      ].join('\n'),
+      async (file) => {
+        const result = await validateFrontmatterFile(file);
+        expect(result.errors).toEqual([]);
+      },
+    );
+  });
+
+  it('rejects an auto-compact window below the documented floor', async () => {
+    await withAgent(
+      [
+        'name: current-agent',
+        'description: Use when validating a current Claude Code subagent definition.',
+        'autoCompactWindow: 5000',
+        'omitClaudeMd: yes please',
+        '',
+      ].join('\n'),
+      async (file) => {
+        const result = await validateFrontmatterFile(file);
+        expect(result.errors).toContain(
+          "Field 'autoCompactWindow' must be an integer token count of 100000 or more",
+        );
+        expect(result.errors).toContain("Field 'omitClaudeMd' must be a boolean");
+      },
+    );
+  });
+
   it('rejects unsupported cache TTL values', async () => {
     await withAgent(
       [

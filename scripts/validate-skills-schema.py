@@ -46,6 +46,7 @@ Schema:  3.8.0  (see 000-docs/SCHEMA_CHANGELOG.md)
 
 import argparse
 import difflib
+import functools
 import hashlib
 import json as json_module
 import os
@@ -213,6 +214,20 @@ except ImportError:
 #                       5m|1h; accept permissionMode: manual and documented full
 #                       Claude model IDs. Required fields and tier semantics are
 #                       unchanged. Source: code.claude.com/docs/en/sub-agents.
+# 4.1.0 (2026-12-12 amendment) — spec currency, additive (record 000-docs/842, baseline
+#                       scripts/spec-baseline.json). Recognised as optional:
+#                       agent autoCompactWindow/omitClaudeMd; ten plugin.json
+#                       keys; eleven built-in tools; mcp__server__* and mcp__*
+#                       tool references; plugin.json `commands` as an object.
+#                       initialPrompt joins the fields ignored on plugin agents.
+#                       New advisory checks (warnings): hook event names, hook
+#                       handler keys, the hooks-file wrapper, reserved names,
+#                       size limits, removed tools, moved manifest keys.
+#                       House rule made explicit: agent disallowedTools as a
+#                       comma string is an error for first-party agents only.
+#                       Required fields and tier semantics are unchanged. The
+#                       version number stays 4.1.0: the compliance baseline pins
+#                       it and only an owner-dispatched capture may move it.
 # See 000-docs/SCHEMA_CHANGELOG.md.
 SCHEMA_VERSION = "4.1.0"
 
@@ -291,24 +306,34 @@ VALID_TOOLS = {
     "Glob",
     "Grep",
     "ListMcpResourcesTool",
+    "ListAgents",
+    "ListPlugins",
+    "ListSkills",
     "LSP",
     "Monitor",
     "NotebookEdit",
     "PowerShell",
+    "propose_skills",
     "PushNotification",
     "Read",
     "ReadMcpResourceTool",
     "RemoteTrigger",
+    "REPL",
     "ReportFindings",
     "ScheduleWakeup",
+    "SearchPlugins",
+    "SearchSkills",
+    "SendFeedback",
     "SendMessage",
     "SendUserFile",
     "ShareOnboardingGuide",
     "Skill",
+    "SubagentHandback",
+    "SuggestPluginInstall",
+    "SuggestSkills",
     "TaskCreate",
     "TaskGet",
     "TaskList",
-    "TaskOutput",
     "TaskStop",
     "TaskUpdate",
     "TodoWrite",
@@ -325,6 +350,12 @@ VALID_TOOLS = {
 # even though tool_use events use "Agent" (v2.1.63+ rename).
 LEGACY_TOOL_ALIASES = {
     "Task": "Agent",
+}
+
+# Tools Claude Code no longer provides. Well-formed, so never an error; the
+# entry does nothing and the warning says what replaced it (the 2026-12-12 amendment).
+REMOVED_TOOLS = {
+    "TaskOutput": "removed in Claude Code v2.1.277; read a background task's output file with Read",
 }
 
 # === Two-tier field definitions (Anthropic spec alignment, 2026-04-28) ===
@@ -627,7 +658,10 @@ AGENT_FIELDS = {
     # required-presence gate does not also force a mechanical re-typing of every
     # agent; an agent that pre-approves zero tools may declare an empty array.
     "tools": {"type": "string|array", "source": "anthropic"},
-    "disallowedTools": {"type": "array", "source": "anthropic"},
+    # Anthropic accepts a comma-separated string or a list. The house form is a
+    # list: validate_agent keeps the string an error for first-party agents and
+    # accepts it for mirrors and plugins audited from outside the repository.
+    "disallowedTools": {"type": "string|array", "source": "anthropic"},
     "skills": {"type": "array", "source": "anthropic"},
     # Current upstream form is a list whose entries are string references or
     # one-key inline server definitions. Accept an object too for compatibility
@@ -652,6 +686,9 @@ AGENT_FIELDS = {
         "valid": ["red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"],
     },
     "initialPrompt": {"type": "string", "source": "anthropic"},
+    # Claude Code v2.1.296 and v2.1.271 (the 2026-12-12 amendment).
+    "autoCompactWindow": {"type": "integer", "source": "anthropic"},
+    "omitClaudeMd": {"type": "boolean", "source": "anthropic"},
     # Added in Claude Code v2.1.248. Only cacheTtl is currently interpreted;
     # other keys are ignored by Claude Code and therefore surfaced as warnings.
     "experimental": {"type": "object", "source": "anthropic"},
@@ -705,7 +742,9 @@ AGENT_STANDALONE_ONLY_REQUIRED = {"hooks", "mcpServers", "permissionMode"}
 AGENT_UPGRADE_LEVERS = ("effort", "maxTurns", "memory", "isolation", "initialPrompt", "experimental")
 
 # Fields NOT supported in plugin agents (silently ignored by runtime)
-AGENT_PLUGIN_RESTRICTED = {"hooks", "mcpServers", "permissionMode"}
+# (code.claude.com/docs/en/plugins/components § Frontmatter fields in plugin
+# agents lists four; `initialPrompt` added in the 2026-12-12 amendment).
+AGENT_PLUGIN_RESTRICTED = {"hooks", "mcpServers", "permissionMode", "initialPrompt"}
 
 # Fields that are NOT in any canonical spec — ERROR if found.
 # Promoted from DEPRECATED_AGENT_FIELDS (warn) to ERROR on 2026-06-17 as part of the
@@ -758,7 +797,7 @@ PLUGIN_JSON_FIELDS = {
         "type": "object"
     },  # IS-overlay extension (kernel authoring/v2 plugin-manifest is-overlay) — adopted via the L2 kernel shadow (692-AA-AACR)
     # — Component paths —
-    "commands": {"type": "string|array"},
+    "commands": {"type": "string|array|object"},  # object map since the manifest reference of 2026-12
     "agents": {"type": "string|array"},
     "skills": {"type": "string|array"},
     "hooks": {"type": "string|array|object"},
@@ -770,9 +809,364 @@ PLUGIN_JSON_FIELDS = {
     "userConfig": {"type": "object"},  # GA — user-configurable values prompted at enable time
     "channels": {"type": "array"},  # GA — message-channel declarations bound to MCP servers
     "dependencies": {"type": "array"},  # GA — required plugins w/ optional semver constraints
+    # — the 2026-12-12 amendment: keys on the manifest reference as captured 2026-12-12 —
+    "optionalDependencies": {"type": "array"},  # v2.1.331 (changelog only; not yet on the reference page)
+    "engines": {"type": "object"},  # v2.1.323 — {"claude-code": "<semver range>"}
+    "network": {"type": "object"},  # v2.1.328 — {"hosts": [...]}; informational
+    "icon": {"type": "string"},
+    "documentationUrl": {"type": "string"},
+    "supportUrl": {"type": "string"},
+    "privacyPolicyUrl": {"type": "string"},
+    "termsOfServiceUrl": {"type": "string"},
+    "types": {"type": "string"},  # a mod's .d.ts file
+    "workflows": {"type": "string|array"},
     # — Experimental (schema may change between releases): experimental.{themes,monitors} —
     "experimental": {"type": "object"},
 }
+
+# === Spec-currency tables (4.1.0 amendment of 2026-12-12) ========================================================
+# Every name below is read from Anthropic's pages by
+# scripts/refresh-spec-snapshots.mjs and recorded in scripts/spec-baseline.json.
+# tests/test_validator_spec_currency.py fails when the baseline holds a name these
+# tables lack, so a refreshed baseline cannot drift from the validator silently.
+HOOK_EVENTS = frozenset(
+    {
+        "SessionStart",
+        "Setup",
+        "InstructionsLoaded",
+        "UserPromptSubmit",
+        "UserPromptExpansion",
+        "PreSkillShellCommand",
+        "MessageDisplay",
+        "PreToolUse",
+        "PermissionRequest",
+        "PostToolUse",
+        "PostToolUseFailure",
+        "PostToolBatch",
+        "PermissionDenied",
+        "Notification",
+        "SubagentStart",
+        "SubagentStop",
+        "TaskCreated",
+        "TaskCompleted",
+        "Stop",
+        "StopFailure",
+        "Interrupt",
+        "TeammateIdle",
+        "ConfigChange",
+        "CwdChanged",
+        "DirectoryAdded",
+        "FileChanged",
+        "WorktreeCreate",
+        "WorktreeRemove",
+        "PreCompact",
+        "PostCompact",
+        "PreModelSwitch",
+        "PostModelSwitch",
+        "SessionEnd",
+        "Elicitation",
+        "ElicitationResult",
+    }
+)
+HOOK_HANDLER_TYPES = frozenset({"command", "http", "mcp_tool", "prompt", "agent"})
+# The four handler tables of the hooks reference, plus `continueOnBlock`, which
+# the page documents in the prompt-hook section outside those tables.
+HOOK_HANDLER_FIELDS = frozenset(
+    {
+        "type",
+        "if",
+        "timeout",
+        "statusMessage",
+        "once",
+        "command",
+        "args",
+        "async",
+        "asyncRewake",
+        "shell",
+        "onFailure",
+        "url",
+        "headers",
+        "allowedEnvVars",
+        "server",
+        "tool",
+        "input",
+        "prompt",
+        "model",
+        "continueOnBlock",
+    }
+)
+MARKETPLACE_TOP_LEVEL_FIELDS = frozenset(
+    {
+        "name",
+        "owner",
+        "plugins",
+        "$schema",
+        "description",
+        "version",
+        "metadata",
+        "forceRemoveDeletedPlugins",
+        "allowCrossMarketplaceDependenciesOn",
+        "renames",
+    }
+)
+MARKETPLACE_ENTRY_FIELDS = frozenset(
+    {
+        "name",
+        "source",
+        "description",
+        "version",
+        "category",
+        "tags",
+        "strict",
+        "relevance",
+        "dependencies",
+        "engines",
+        "defaultEnabled",
+        "displayName",
+        "metadata",
+        "headers",
+        "headersHelper",
+    }
+)
+# plugin.json keys Anthropic documents that the pinned kernel plugin-manifest
+# schema does not carry yet. The kernel is fixed in its own repository, not
+# patched around here; tests/test_validate_plugin_json_ga_fields.py fails when
+# this set stops matching the real difference, so it cannot go stale.
+PLUGIN_JSON_AHEAD_OF_KERNEL = frozenset(
+    {
+        "documentationUrl",
+        "engines",
+        "icon",
+        "network",
+        "optionalDependencies",
+        "privacyPolicyUrl",
+        "supportUrl",
+        "termsOfServiceUrl",
+        "types",
+        "workflows",
+    }
+)
+# plugin.json keys that still load at the top level but belong under `experimental`.
+PLUGIN_JSON_MOVED_KEYS = {"monitors": "experimental.monitors", "themes": "experimental.themes"}
+# Manifest keys that REPLACE the default folder scan (manifest reference § "Each
+# component key either replaces its default location, adds to it, or merges").
+PLUGIN_JSON_REPLACES_DEFAULT = {
+    "commands": "commands",
+    "agents": "agents",
+    "outputStyles": "output-styles",
+    "workflows": "workflows",
+}
+# Component folders and files a plugin may carry beyond skills, agents and commands.
+PLUGIN_COMPONENT_PATHS = {
+    "hooks": "hooks/hooks.json",
+    "mcp": ".mcp.json",
+    "lsp": ".lsp.json",
+    "monitors": "monitors",
+    "output-styles": "output-styles",
+    "themes": "themes",
+    "workflows": "workflows",
+    "bin": "bin",
+    "evals": "evals",
+    "settings": "settings.json",
+}
+RESERVED_MCP_SERVER_NAMES = frozenset({"widgets", "Claude Browser", "Claude Preview"})
+RESERVED_SKILL_NAMES = frozenset({"computer-use"})
+RESERVED_SKILL_NAMESPACES = frozenset({"anthropic-skills"})
+MAX_COMPONENT_NAME_LENGTH = 256  # Claude Code v2.1.292
+MAX_FRONTMATTER_BYTES = 64 * 1024  # Claude Code v2.1.340
+MAX_AGENT_PRELOADED_SKILLS = 32  # Claude Code v2.1.295
+
+
+def is_first_party_path(path: Path) -> bool:
+    """True when ``path`` is repository-owned work.
+
+    False for a file inside an external mirror (a directory between it and the
+    repository root holds ``.source.json``) and for a file outside the
+    repository, which is how an outside plugin is audited. Same ownership rule
+    as scripts/ci/first_party_gate.py.
+    """
+    root = Path(__file__).resolve().parents[1]
+    try:
+        resolved = path.resolve()
+        resolved.relative_to(root)
+    except (OSError, ValueError):
+        return False
+    probe = resolved.parent
+    while True:
+        if (probe / ".source.json").exists():
+            return False
+        if probe == root or probe.parent == probe:
+            return True
+        probe = probe.parent
+
+
+def check_frontmatter_size(content: str, label: str) -> List[str]:
+    """Warn when a frontmatter block is over the size Claude Code will load."""
+    m = RE_FRONTMATTER.match(content)
+    if not m:
+        return []
+    size = len(m.group(1).encode("utf-8"))
+    if size > MAX_FRONTMATTER_BYTES:
+        return [
+            f"[{label}] frontmatter is {size} bytes; Claude Code does not load a file whose "
+            f"frontmatter is over {MAX_FRONTMATTER_BYTES} bytes (v2.1.340)"
+        ]
+    return []
+
+
+def check_hooks_config(config: Any, label: str, wrapped: bool) -> List[str]:
+    """Advisory checks on a hooks configuration (the 2026-12-12 amendment). Never errors.
+
+    ``wrapped`` is True for a hooks FILE, which must wrap the event map in a
+    top-level ``hooks`` key, and False for an inline manifest object, which is
+    the event map itself.
+    """
+    warnings: List[str] = []
+    if not isinstance(config, dict):
+        return [f"[hooks] {label}: must be a JSON object"]
+    events = config
+    if wrapped:
+        if not isinstance(config.get("hooks"), dict):
+            if any(key in HOOK_EVENTS for key in config):
+                return [
+                    f'[hooks] {label}: event map is not wrapped in a top-level "hooks" key; '
+                    "Claude Code fails to load a hooks file without it"
+                ]
+            return [f'[hooks] {label}: no top-level "hooks" object']
+        events = config["hooks"]
+    for event, groups in events.items():
+        if event not in HOOK_EVENTS:
+            near = difflib.get_close_matches(event, sorted(HOOK_EVENTS), n=1, cutoff=0.75)
+            hint = f" (did you mean '{near[0]}'?)" if near else ""
+            warnings.append(f"[hooks] {label}: '{event}' is not a documented hook event{hint}")
+        if not isinstance(groups, list):
+            continue
+        for group in groups:
+            handlers = group.get("hooks") if isinstance(group, dict) else None
+            if not isinstance(handlers, list):
+                continue
+            for handler in handlers:
+                if not isinstance(handler, dict):
+                    continue
+                kind = handler.get("type")
+                if kind is not None and kind not in HOOK_HANDLER_TYPES:
+                    warnings.append(f"[hooks] {label}: {event} handler type '{kind}' is not documented")
+                for key in sorted(set(handler) - HOOK_HANDLER_FIELDS):
+                    warnings.append(f"[hooks] {label}: {event} handler key '{key}' is not documented")
+                command = handler.get("command")
+                if isinstance(command, str) and "args" not in handler and "${user_config." in command:
+                    warnings.append(
+                        f"[hooks] {label}: {event} shell-form command uses ${{user_config.*}}, which Claude Code "
+                        "rejects (v2.1.207); use the exec form (`args`) or $CLAUDE_PLUGIN_OPTION_<KEY>"
+                    )
+    return warnings
+
+
+def check_mcp_servers(servers: Any, label: str) -> List[str]:
+    """Advisory checks on an MCP server map (the 2026-12-12 amendment). Never errors."""
+    warnings: List[str] = []
+    if not isinstance(servers, dict):
+        return warnings
+    for name, server in servers.items():
+        if name in RESERVED_MCP_SERVER_NAMES:
+            warnings.append(f"[mcp] {label}: server name '{name}' is reserved by Claude Code")
+        if isinstance(server, dict) and server.get("type") == "sdk":
+            warnings.append(
+                f'[mcp] {label}: server \'{name}\' has "type": "sdk", which Claude Code skips at load (v2.1.274)'
+            )
+    return warnings
+
+
+@functools.lru_cache(maxsize=1)
+def _marketplace_entry_versions() -> Dict[str, str]:
+    """Version each repository marketplace entry declares, keyed by resolved plugin directory."""
+    root = Path(__file__).resolve().parents[1]
+    catalog = _read_json(root / ".claude-plugin" / "marketplace.json")
+    versions: Dict[str, str] = {}
+    if isinstance(catalog, dict):
+        for entry in catalog.get("plugins") or []:
+            if (
+                isinstance(entry, dict)
+                and isinstance(entry.get("source"), str)
+                and isinstance(entry.get("version"), str)
+            ):
+                versions[str((root / entry["source"]).resolve())] = entry["version"]
+    return versions
+
+
+def _read_json(path: Path) -> Any:
+    try:
+        return json_module.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json_module.JSONDecodeError):
+        return None
+
+
+def check_plugin_surface(plugin_dir: Path, manifest: dict) -> List[str]:
+    """Advisory checks across a plugin's files beyond the manifest's own keys.
+
+    the 2026-12-12 amendment. Every finding is a warning. A file that does not parse is
+    left to the caller that already reports it.
+    """
+    warnings: List[str] = []
+
+    for key, target in PLUGIN_JSON_MOVED_KEYS.items():
+        if key in manifest:
+            warnings.append(f"Top-level '{key}' still loads but belongs under '{target}'")
+
+    for key, folder in PLUGIN_JSON_REPLACES_DEFAULT.items():
+        if key in manifest and (plugin_dir / folder).is_dir():
+            listed = manifest[key]
+            listed = listed if isinstance(listed, list) else [listed]
+            names = {str(v).strip("./").rstrip("/") for v in listed if isinstance(v, str)}
+            if folder not in names:
+                warnings.append(
+                    f"'{key}' replaces the default {folder}/ scan, so the {folder}/ folder is ignored; "
+                    f"list './{folder}' in '{key}' to keep it"
+                )
+
+    hooks_file = plugin_dir / "hooks" / "hooks.json"
+    if hooks_file.is_file():
+        config = _read_json(hooks_file)
+        if config is not None:
+            warnings.extend(check_hooks_config(config, "hooks/hooks.json", wrapped=True))
+    declared = manifest.get("hooks")
+    for item in declared if isinstance(declared, list) else [declared]:
+        if isinstance(item, dict):
+            warnings.extend(check_hooks_config(item, "plugin.json hooks", wrapped=False))
+        elif isinstance(item, str):
+            target = (plugin_dir / item).resolve()
+            if target.is_file() and target != hooks_file.resolve():
+                config = _read_json(target)
+                if config is not None:
+                    warnings.extend(check_hooks_config(config, item, wrapped=True))
+
+    mcp_file = plugin_dir / ".mcp.json"
+    if mcp_file.is_file():
+        config = _read_json(mcp_file)
+        if isinstance(config, dict):
+            servers = config.get("mcpServers") if isinstance(config.get("mcpServers"), dict) else config
+            warnings.extend(check_mcp_servers(servers, ".mcp.json"))
+    if isinstance(manifest.get("mcpServers"), dict):
+        warnings.extend(check_mcp_servers(manifest["mcpServers"], "plugin.json mcpServers"))
+
+    entry_version = _marketplace_entry_versions().get(str(plugin_dir.resolve()))
+    if entry_version and isinstance(manifest.get("version"), str) and manifest["version"] != entry_version:
+        warnings.append(
+            f"marketplace entry declares version '{entry_version}' but plugin.json says "
+            f"'{manifest['version']}'; at install time plugin.json wins"
+        )
+
+    settings = _read_json(plugin_dir / "settings.json") if (plugin_dir / "settings.json").is_file() else None
+    if isinstance(settings, dict) and "agent" in settings:
+        warnings.append("settings.json sets 'agent', which Claude Code deprecated for plugins (v2.1.323)")
+
+    return warnings
+
+
+def inventory_plugin_components(plugin_dir: Path) -> Dict[str, bool]:
+    """Which optional component folders and files a plugin carries (the 2026-12-12 amendment)."""
+    return {name: (plugin_dir / rel).exists() for name, rel in PLUGIN_COMPONENT_PATHS.items()}
+
 
 # Intent Solutions enterprise / marketplace standard: 8 required fields.
 # Missing any of these = ERROR at marketplace tier (TIER_MARKETPLACE).
@@ -987,6 +1381,7 @@ def kernel_shadow_report() -> Dict[str, Any]:
         plugin_block["fields_match"] = hand_pj == kpj
         plugin_block["stale_missing_from_hand_authored"] = sorted(kpj - hand_pj)
         plugin_block["only_in_hand_authored"] = sorted(hand_pj - kpj)
+        plugin_block["declared_ahead_of_kernel"] = sorted(PLUGIN_JSON_AHEAD_OF_KERNEL)
     else:
         plugin_block["note"] = pj_kernel["reason"]
     report["plugin_manifest"] = plugin_block
@@ -1851,6 +2246,7 @@ def validate_command(path: Path) -> Dict[str, Any]:
 
     errors: List[str] = []
     warnings: List[str] = []
+    warnings.extend(check_frontmatter_size(content, "command"))
 
     # Surface unevaluated shell substitutions in YAML values.
     errors.extend(check_yaml_shell_substitution(fm))
@@ -2003,6 +2399,11 @@ def validate_plugin_json(path: Path, strict: bool = False) -> Dict[str, Any]:
     if isinstance(pj.get("author"), dict) and "name" not in pj["author"]:
         errors.append("author object must have 'name' field")
 
+    # the 2026-12-12 amendment advisory checks. `.claude-plugin/plugin.json` sits one level
+    # below the plugin root; a manifest anywhere else has no plugin directory.
+    if path.parent.name == ".claude-plugin":
+        warnings.extend(check_plugin_surface(path.parent.parent, pj))
+
     return {"errors": errors, "warnings": warnings}
 
 
@@ -2144,6 +2545,7 @@ def validate_agent(path: Path) -> Dict[str, Any]:
 
     errors: List[str] = []
     warnings: List[str] = []
+    warnings.extend(check_frontmatter_size(content, "agent"))
 
     # Surface unevaluated shell substitutions in YAML values.
     errors.extend(check_yaml_shell_substitution(fm))
@@ -2214,8 +2616,18 @@ def validate_agent(path: Path) -> Dict[str, Any]:
         name = str(fm["name"]).strip()
         if not name:
             errors.append("[agent] 'name' must be non-empty")
+        elif ":" in name:
+            warnings.append(
+                f"[agent] 'name' contains ':', which is reserved for plugin namespacing; "
+                f"Claude Code rejects the file (v2.1.218): {name}"
+            )
         elif not re.match(r"^[a-z0-9]+(?:-[a-z0-9]+)*$", name):
             warnings.append(f"[agent] 'name' should be kebab-case: {name}")
+        if len(name) > MAX_COMPONENT_NAME_LENGTH:
+            warnings.append(
+                f"[agent] 'name' is {len(name)} characters; Claude Code rejects names over "
+                f"{MAX_COMPONENT_NAME_LENGTH} (v2.1.292)"
+            )
 
     if "description" in fm:
         desc = str(fm["description"]).strip()
@@ -2244,11 +2656,27 @@ def validate_agent(path: Path) -> Dict[str, Any]:
         for i, tool in enumerate(fm["disallowedTools"]):
             if not isinstance(tool, str):
                 errors.append(f"[agent] 'disallowedTools[{i}]' must be a string")
+    elif isinstance(fm.get("disallowedTools"), str) and is_first_party_path(path):
+        # House rule, not an Anthropic one: the spec also accepts a comma-separated
+        # string, so mirrors and plugins audited from outside the repository pass.
+        errors.append(
+            "[agent] 'disallowedTools' must be a list (house rule for first-party agents; "
+            "Anthropic's spec also accepts a comma-separated string)"
+        )
+
+    if "autoCompactWindow" in fm and isinstance(fm["autoCompactWindow"], int):
+        if fm["autoCompactWindow"] < 100000:
+            errors.append("[agent] 'autoCompactWindow' must be a token count of 100000 or more")
 
     if "skills" in fm and isinstance(fm["skills"], list):
         for i, skill in enumerate(fm["skills"]):
             if not isinstance(skill, str):
                 errors.append(f"[agent] 'skills[{i}]' must be a string")
+        if len(fm["skills"]) > MAX_AGENT_PRELOADED_SKILLS:
+            warnings.append(
+                f"[agent] 'skills' lists {len(fm['skills'])} skills; Claude Code preloads at most "
+                f"{MAX_AGENT_PRELOADED_SKILLS} (v2.1.295)"
+            )
 
     if "mcpServers" in fm and isinstance(fm["mcpServers"], list):
         for i, server in enumerate(fm["mcpServers"]):
@@ -2381,7 +2809,9 @@ def parse_allowed_tools(tools_value: Any) -> List[str]:
 RE_TOOL_BASE_IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 # MCP tool reference: mcp__<server> or mcp__<server>__<tool> (Claude Code
 # permission-rule form; appears in the corpus, e.g. mcp__database-explorer__query_database).
-RE_MCP_TOOL_REF = re.compile(r"^mcp__[A-Za-z0-9_-]+(?:__[A-Za-z0-9_-]+)?$")
+# the 2026-12-12 amendment: the server-wide forms `mcp__<server>__*` and `mcp__*` are
+# documented permission-rule syntax (Claude Code v2.1.178, v2.1.299).
+RE_MCP_TOOL_REF = re.compile(r"^mcp__(?:\*|[A-Za-z0-9_-]+(?:__(?:\*|[A-Za-z0-9_-]+))?)$")
 
 
 def validate_tool_permission(tool: str) -> Tuple[bool, str]:
@@ -2449,6 +2879,9 @@ def validate_tool_permission(tool: str) -> Tuple[bool, str]:
             f"Legacy tool alias '{base_tool}' in entry '{tool}' — prefer '{canonical}' "
             f"(Task was renamed to Agent in Claude Code v2.1.63; both still accepted)"
         )
+
+    if base_tool in REMOVED_TOOLS:
+        return True, f"Tool '{base_tool}' in entry '{tool}' was {REMOVED_TOOLS[base_tool]}"
 
     if base_tool not in VALID_TOOLS:
         suggestion = difflib.get_close_matches(base_tool, sorted(VALID_TOOLS), n=1, cutoff=0.75)
@@ -2526,6 +2959,17 @@ def validate_frontmatter(path: Path, fm: dict, tier: str = TIER_STANDARD) -> Tup
             # Length check
             if len(name) > 64:
                 errors.append("[frontmatter] 'name' exceeds 64 characters")
+            if name in RESERVED_SKILL_NAMES:
+                warnings.append(
+                    f"[frontmatter] 'name' '{name}' is reserved by Claude Code; a skill of that name can stop loading"
+                )
+            if path.parent.parent.name in RESERVED_SKILL_NAMESPACES or path.parent.parent.parent.name in (
+                RESERVED_SKILL_NAMESPACES
+            ):
+                warnings.append(
+                    "[frontmatter] skill sits in the reserved 'anthropic-skills' namespace; "
+                    "Claude Code does not load it (v2.1.282)"
+                )
 
             # Reserved words
             name_lower = name.lower()
@@ -4455,6 +4899,7 @@ def validate_skill(path: Path, tier: str = TIER_STANDARD) -> Dict[str, Any]:
 
     errors: List[str] = []
     warnings: List[str] = []
+    warnings.extend(check_frontmatter_size(content, "frontmatter"))
     infos: List[str] = []
 
     # Frontmatter size budget (local, per-file)
@@ -4876,6 +5321,13 @@ def validate_plugin(plugin_dir: Path, tier: str = TIER_STANDARD, strict: bool = 
 
     avg_score = sum(skill_scores) / len(skill_scores) if skill_scores else 0
 
+    components = inventory_plugin_components(plugin_dir)
+    present = sorted(name for name, found in components.items() if found)
+    if present:
+        infos.append(f"[plugin] also carries: {', '.join(present)}")
+    if components["bin"]:
+        infos.append("[plugin] bin/ holds executables; claude.ai refuses a plugin that has them")
+
     return {
         "errors": errors,
         "warnings": warnings,
@@ -4883,6 +5335,7 @@ def validate_plugin(plugin_dir: Path, tier: str = TIER_STANDARD, strict: bool = 
         "skill_count": len(skill_results),
         "agent_count": len(agent_results),
         "avg_skill_score": avg_score,
+        "components": components,
         "type": "plugin",
     }
 

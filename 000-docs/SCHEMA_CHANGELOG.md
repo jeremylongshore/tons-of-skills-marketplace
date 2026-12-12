@@ -150,6 +150,83 @@ compliance are welcome; structural changes to the IS rubric are not.
 
 ---
 
+## [4.1.0] — 2026-12-12 spec-currency amendment
+
+Brings the validator's tables level with Anthropic's pages as captured on
+2026-12-12. Source record:
+`000-docs/842-AT-ADEC-claude-code-platform-changelog-impact-2026-12.md` (every
+authoring change in Claude Code 2.1.137 to 2.1.346). Source of the names:
+`scripts/spec-baseline.json`, written by `scripts/refresh-spec-snapshots.mjs`.
+
+The version number stays 4.1.0. The marketplace compliance baseline pins
+`schema_version`, and only an owner-dispatched capture run from `main` may move
+that field, which cannot happen before the validator change is on `main`.
+Renumbering this amendment to 4.2.0 is an owner decision.
+
+### Added (recognised as optional)
+
+- Agent frontmatter: `autoCompactWindow` (integer, 100000 or more) and
+  `omitClaudeMd` (boolean).
+- `plugin.json`: `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`,
+  `termsOfServiceUrl`, `engines`, `network`, `types`, `workflows`,
+  `optionalDependencies`. `commands` may be an object map as well as a path or
+  list. These ten keys are ahead of the pinned kernel plugin-manifest schema and
+  are declared in `PLUGIN_JSON_AHEAD_OF_KERNEL`; a test fails when that set and
+  the real difference diverge.
+- Built-in tools: `ListAgents`, `ListPlugins`, `ListSkills`, `propose_skills`,
+  `REPL`, `SearchPlugins`, `SearchSkills`, `SendFeedback`, `SubagentHandback`,
+  `SuggestPluginInstall`, `SuggestSkills`.
+- Tool references `mcp__<server>__*` and `mcp__*`. These were reported as
+  malformed entries, an error at every tier, although both are documented
+  permission-rule forms.
+- Tables with no checks before: 35 hook events, 20 hook handler fields,
+  marketplace top-level and plugin-entry fields.
+- Plugin validation reports which optional components a plugin carries: hooks,
+  MCP, LSP, monitors, output styles, themes, workflows, `bin/`, evals, settings.
+
+### Changed
+
+- `initialPrompt` joins `hooks`, `mcpServers` and `permissionMode` as a field
+  Claude Code ignores on a plugin agent (warning, as for the other three).
+- `TaskOutput` moves from the valid tool list to `REMOVED_TOOLS`. An entry that
+  names it stays valid and now carries a warning that says what replaced it.
+- **Agent `disallowedTools` as a comma-separated string.** Anthropic's page
+  accepts a string or a list. The list stays the house form: a first-party agent
+  that uses the string is an error, and the message now says it is a house rule.
+  An agent inside an external mirror (a `.source.json` subtree) or in a plugin
+  audited from outside the repository is accepted. This narrows one error to
+  first-party files under NON-NEGOTIABLE #7; the owner approved it in the plan of
+  2026-12-12 (decision 2). No agent in the corpus used the string form, so no
+  count moved. `ccpi validate`, the public command, accepts both forms.
+
+### Added (advisory rules, warnings only)
+
+Each is a warning. None is promoted to an error until its corpus count has been
+reviewed. Counts are from the whole-corpus run of 2026-12-12.
+
+| Rule                                                               | Corpus count                                                                                 |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Hook handler key outside the documented set                        | 42 across 9 plugins (`description`, `blocking`, `enabled`, `continueOnError`, `environment`) |
+| Marketplace entry and `plugin.json` declare different versions     | 12                                                                                           |
+| Manifest key replaces a default folder that also exists            | 1                                                                                            |
+| Hooks file without the top-level `hooks` object                    | 0                                                                                            |
+| Hook event name outside the documented 35                          | 0                                                                                            |
+| Hook handler type outside the documented five                      | 0                                                                                            |
+| `${user_config.*}` in a shell-form hook command                    | 0                                                                                            |
+| Top-level `monitors` or `themes` in `plugin.json`                  | 0                                                                                            |
+| MCP server with `"type": "sdk"` or a reserved name                 | 0                                                                                            |
+| Plugin `settings.json` sets `agent`                                | 0                                                                                            |
+| Agent name containing `:`, or any name over 256 characters         | 0                                                                                            |
+| Agent `skills` list over 32 entries                                | 0                                                                                            |
+| Frontmatter block over 64 KB                                       | 0                                                                                            |
+| Skill named `computer-use`, or in the `anthropic-skills` namespace | 0                                                                                            |
+
+Whole-corpus totals before and after: 3,022 errors at marketplace tier and 230
+in the agent lane, both unchanged. Warning lines rose from 18,141 to 18,196.
+
+This is a spec-compliance update under NON-NEGOTIABLE #6. It changes no required
+field set and no tier boundary.
+
 ## [4.1.0] — 2026-09-09 compatibility amendment
 
 ### Added

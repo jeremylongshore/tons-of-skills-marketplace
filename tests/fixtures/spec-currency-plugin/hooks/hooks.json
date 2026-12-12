@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "PreSkillShellCommand": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/bin/check.js"],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check the edit: $ARGUMENTS",
+            "continueOnBlock": true,
+            "once": true
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "true",
+            "async": true,
+            "asyncRewake": false,
+            "shell": "bash",
+            "if": "Bash(git *)"
+          }
+        ]
+      }
+    ]
+  }
+}

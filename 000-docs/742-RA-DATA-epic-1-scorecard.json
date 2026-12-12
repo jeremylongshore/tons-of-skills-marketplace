@@ -80,18 +80,18 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 774,
+          "fully_compliant_surfaces": 753,
           "terminal_denominator": {
             "agents": 366,
             "files": 949,
             "label": "agents_plus_plugin_manifests",
             "plugin_manifests": 583
           },
-          "validator_reported_mixed_denominator_percent": 81.6
+          "validator_reported_mixed_denominator_percent": 79.3
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2089,
+          "fully_compliant_surfaces": 2068,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -100,8 +100,8 @@
             "plugin_manifests": 583,
             "skills": 3312
           },
-          "validated_plugin_manifests": 590,
-          "validator_reported_mixed_denominator_percent": 45.1
+          "validated_plugin_manifests": 591,
+          "validator_reported_mixed_denominator_percent": 44.7
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "4e957635988a0defad09a88166a4416ab6552f04d931185b2857aea66104376d"
+        "validator_sha256": "ffac03c01e58f59dc0f0f7a8615b47387f1c14e89980441f233d44f2fc895814"
       }
     },
     "8": {
@@ -238,7 +238,7 @@
       "values": {
         "agent_errors": 230,
         "agent_files": 366,
-        "reported_compliance_percent": 81.6,
+        "reported_compliance_percent": 79.3,
         "target_errors": 0,
         "target_percent_max": 100
       }
