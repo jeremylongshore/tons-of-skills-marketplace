@@ -1513,6 +1513,34 @@ sources:
       - '*.log'
       - '**/__pycache__/**'
 
+  # ============================================================
+  # CocoIndex Code (CocoIndex, cocoindex-io/cocoindex-code)
+  # Skill only: skills/ccc plus the repository README and LICENSE.
+  # Not mirrored: the root Claude Code plugin manifest (SessionStart hook,
+  # MCP server), the Python package, Docker files and tests.
+  # ============================================================
+
+  - name: cocoindex-code
+    description: "AST-based semantic code search for coding agents: tree-sitter chunks, embeddings in sqlite-vec from a local model or a cloud provider, incremental re-indexing; ccc CLI, agent skill and stdio MCP server. This entry mirrors the ccc skill, which runs the ccc CLI (uv tool install --upgrade 'cocoindex-code[full]')."
+    repo: cocoindex-io/cocoindex-code
+    source_path: .
+    target_path: plugins/productivity/cocoindex-code
+    author:
+      name: CocoIndex
+      github: cocoindex-io
+      email: hi@cocoindex.io
+    license: Apache-2.0
+    category: productivity
+    verified: false
+    include:
+      - '/skills/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - '/.git/**'
+      - '**/node_modules/**'
+      - '**/*.log'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)
