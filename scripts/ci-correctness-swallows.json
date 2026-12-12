@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "ebee3228f27934c7ac586a804ba456b23e15db6f830f4cbd2ef2e8b9f966fc7d"
+      "sha256": "a85a95963a965cb430cb7d4cbfea979bb60e8e78c9a08e920bfab2e030e880a6"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -22,7 +22,7 @@
     "authority": [
       {
         "path": "CLAUDE.md",
-        "line": 221,
+        "line": 223,
         "text": "## CI gate architecture — three required checks (rebuilt 2026-07; skill-conform added 2026-07-23)"
       },
       {
@@ -42,8 +42,8 @@
     "site_containers": 14,
     "workflows": 3,
     "jobs": 28,
-    "containers": 246,
-    "run_containers": 171,
+    "containers": 247,
+    "run_containers": 172,
     "opaque_actions": 75,
     "conditional_envelopes": 45
   },

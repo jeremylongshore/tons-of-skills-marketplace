@@ -121,6 +121,68 @@ export function schemaClaims({ claudeText, specText, changelogText }) {
   return claims;
 }
 
+/**
+ * The spec baseline (scripts/spec-baseline.json) is the dated record of the Anthropic
+ * documentation the validator's tables were last checked against. The guide states the
+ * date and three counts; each must equal the baseline or the validator's own table.
+ */
+/** The baseline records each fact as the list of names; a bare count is accepted too. */
+const size = (fact) => (Array.isArray(fact) ? fact.length : fact);
+
+export function baselineFacts(baselineText) {
+  const baseline = JSON.parse(baselineText);
+  const dates = baseline.surfaces.map((surface) => surface.captured).sort();
+  if (dates.length === 0) throw new Error('spec-baseline.json lists no surfaces');
+  return {
+    oldestCapture: dates[0],
+    hookEvents: size(baseline.facts.hookEvents),
+    pluginAgentIgnoredFields: size(baseline.facts.pluginAgentIgnoredFields),
+  };
+}
+
+/** Members of a `NAME = frozenset({...})` or `NAME = {...}` literal in the validator. */
+export function validatorSetSize(pyText, name) {
+  const m = pyText.match(
+    new RegExp(`^${name}(?::[^=\\n]+)?\\s*=\\s*(?:frozenset\\(\\s*)?\\{([^}]*)\\}`, 'm'),
+  );
+  if (!m) throw new Error(`validate-skills-schema.py: ${name} literal not found`);
+  return [...m[1].matchAll(/"([^"]+)"/g)].length;
+}
+
+export function documentedSpecClaims(claudeText) {
+  const date = claudeText.match(/spec baseline captured (\d{4}-\d{2}-\d{2})/);
+  const events = claudeText.match(/(\d+) documented hook events/);
+  const ignored = claudeText.match(/ignores (\w+) fields on plugin agents/);
+  const words = { three: 3, four: 4, five: 5, six: 6 };
+  return {
+    oldestCapture: date ? date[1] : null,
+    hookEvents: events ? Number(events[1]) : null,
+    pluginAgentIgnoredFields: ignored ? (words[ignored[1]] ?? Number(ignored[1])) : null,
+  };
+}
+
+export function compareSpecClaims(claims, baseline, validator) {
+  const problems = [];
+  for (const key of ['oldestCapture', 'hookEvents', 'pluginAgentIgnoredFields']) {
+    if (claims[key] === null || Number.isNaN(claims[key])) {
+      problems.push(`CLAUDE.md spec claim "${key}": claim surface not found — anchor moved`);
+    } else if (claims[key] !== baseline[key]) {
+      problems.push(
+        `CLAUDE.md states ${key} = ${claims[key]}, spec-baseline.json says ${baseline[key]}`,
+      );
+    }
+  }
+  if (baseline.hookEvents !== validator.hookEvents)
+    problems.push(
+      `spec-baseline.json records ${baseline.hookEvents} hook events, the validator's HOOK_EVENTS has ${validator.hookEvents}`,
+    );
+  if (baseline.pluginAgentIgnoredFields !== validator.pluginAgentIgnoredFields)
+    problems.push(
+      `spec-baseline.json records ${baseline.pluginAgentIgnoredFields} ignored plugin-agent fields, the validator's AGENT_PLUGIN_RESTRICTED has ${validator.pluginAgentIgnoredFields}`,
+    );
+  return problems;
+}
+
 /** Floors for the two citation forms (8 and 19 when written, 2026-12-10). */
 export const MIN_PREFIXED_CITATIONS = 3;
 export const MIN_BARE_CITATIONS = 8;
@@ -250,6 +312,22 @@ if (isMain) {
     violations.push(err.message);
   }
 
+  // Spec baseline: date and counts
+  try {
+    const pyText = read('scripts/validate-skills-schema.py');
+    const problems = compareSpecClaims(
+      documentedSpecClaims(read('CLAUDE.md')),
+      baselineFacts(read('scripts/spec-baseline.json')),
+      {
+        hookEvents: validatorSetSize(pyText, 'HOOK_EVENTS'),
+        pluginAgentIgnoredFields: validatorSetSize(pyText, 'AGENT_PLUGIN_RESTRICTED'),
+      },
+    );
+    for (const p of problems) violations.push(p);
+  } catch (err) {
+    violations.push(err.message);
+  }
+
   // Workflow files cited by the live guides
   let workflowCitations = 0;
   try {
@@ -295,6 +373,6 @@ if (isMain) {
     process.exit(1);
   }
   console.log(
-    `doc-fact-assertions: OK (ci-required prose == workflow; schema claims == SCHEMA_VERSION; ${workflowCitations} cited workflow files exist; curated list == sources.yaml)`,
+    `doc-fact-assertions: OK (ci-required prose == workflow; schema claims == SCHEMA_VERSION; spec-baseline date and counts == guide and validator; ${workflowCitations} cited workflow files exist; curated list == sources.yaml)`,
   );
 }

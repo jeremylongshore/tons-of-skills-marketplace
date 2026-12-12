@@ -2282,6 +2282,8 @@ jobs:
       # schema-version claim surface must equal the validator's SCHEMA_VERSION.
       - name: Assert documented ci-required contract and schema version equal the code
         run: pnpm run validate:doc-fact-assertions
+      - name: Fail when the Anthropic spec baseline is older than 120 days
+        run: pnpm run validate:spec-freshness
 
       # The root README is a governed landing contract (blueprint 727 § 6A):
       # frozen install slug verbatim, no bare integers outside generated
