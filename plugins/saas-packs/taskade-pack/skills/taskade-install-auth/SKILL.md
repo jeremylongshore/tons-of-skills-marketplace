@@ -38,7 +38,7 @@ Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuratio
 - OAuth 2.0 Authorization Code uses `https://www.taskade.com/oauth2/authorize` and `https://www.taskade.com/oauth2/token`.
 - The REST API v1 base is `https://www.taskade.com/api/v1` (resource style). The Action API v2 base is `https://www.taskade.com/api/v2` (beta, every operation a `POST` with an `ok` envelope). Plain API calls work on every plan.
 - The hosted Taskade MCP server is `https://www.taskade.com/mcp` (Streamable HTTP, OAuth 2.0 with PKCE and automatic client registration, or a personal access token as Bearer). It reaches workspaces on every plan, Free included, up to the daily MCP call limit of the plan.
-- The local package `@taskade/mcp-server` (version 1.0.1) reads the token from `TASKADE_API_KEY` and forwards to the hosted server by default. With `--legacy` it serves the REST tools of version 0.2 on every plan.
+- The local package `@taskade/mcp-server` reads the token from `TASKADE_API_KEY` and forwards to the hosted server by default. With `--legacy` it serves the REST tools of version 0.2 on every plan.
 
 ## Authentication
 
