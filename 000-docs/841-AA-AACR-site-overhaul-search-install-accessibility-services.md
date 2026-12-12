@@ -7,7 +7,8 @@
   implementation plan of the same date
 - **Tracking:** GitHub issue 1975
 - **Status:** written with the last marketplace pull request of the programme; items still open
-  are listed under "Not done"
+  are listed under "Not done", and what a second pull request closed on 2026-12-12 is under
+  "Follow-up"
 
 ## What this was
 
@@ -81,6 +82,61 @@ the first month of these events is the baseline.
   hand and is not part of the site.
 - Screen-reader review was automated scanning plus keyboard checks, not a session with assistive
   technology.
+
+## Follow-up, 2026-12-12
+
+A second pull request took four items off the list above and fixed two things found on the way.
+The list above is left as written on 2026-12-11.
+
+- **Search index size: target met for browsers that accept brotli.** The index is now stored by
+  column instead of as a list of objects, and the build writes two compressed copies beside it.
+  Nothing was removed from it. Measured on the build: 217.7 KB under brotli (target 250 KB) and
+  301.2 KB under gzip, against 338 KB transferred by the live site before the change. The smaller
+  number is what a visitor downloads only when the web server is set to send the pre-compressed
+  copies (`precompressed br gzip` on the site's file server, a host setting). Without that
+  setting the server compresses the file itself and the transfer is larger. The budgets are now
+  250 KB on the brotli copy and 330 KB on the gzip copy, and the check fails if either copy does
+  not decompress to the file it sits beside.
+- **Homepage example added.** Below the install command: one real plugin, the command that
+  installs it, the command it adds, and one sentence on what that does. It shows no output,
+  because output would be invented.
+- **Share image uses the site's own font.** The generator embeds the font file and refuses every
+  network request while it renders. The committed image was also out of date (3,068 skills; the
+  catalog has 2,721) and was regenerated.
+- **Lighthouse lab numbers recorded** (table below).
+- **Found on the way: skipped heading levels.** Lighthouse marked every page down for a heading
+  that skipped a level (footer column titles on every page; result cards on Explore and Skills;
+  cards on Learn; steps on Cowork). The accessibility test selects rules by WCAG tag and this
+  rule carries none, so it had passed. The headings are fixed and the rule is now in the test
+  with the same zero allowance.
+- **Found on the way: the header installer's check failed on the server.** It checked a copy of
+  the server configuration from a temporary directory, where another site's relative
+  `import` could not be found. The check now resolves relative imports against the real
+  configuration directory. Run in check mode against the live configuration on 2026-12-12: valid.
+
+### Lighthouse, live site, 2026-12-12
+
+Lighthouse 12.8.2 run from the development machine against https://tonsofskills.com, three runs
+per page per form, median shown. These are lab numbers from one machine, taken while it was also
+running builds and tests, which inflates blocking time. They were taken before this follow-up
+deployed, so the accessibility column still includes the heading finding above. None is a field
+measurement.
+
+| Page                                  | Form    | Performance | Accessibility | Best practices | SEO | Largest paint | Blocking time | Layout shift |
+| ------------------------------------- | ------- | ----------- | ------------- | -------------- | --- | ------------- | ------------- | ------------ |
+| `/`                                   | mobile  | 99          | 98            | 100            | 100 | 1.8 s         | 74 ms         | 0.000        |
+| `/explore/`                           | mobile  | 96          | 99            | 100            | 100 | 1.9 s         | 196 ms        | 0.000        |
+| `/skills/`                            | mobile  | 94          | 99            | 100            | 100 | 2.1 s         | 236 ms        | 0.000        |
+| `/plugins/git-commit-smart/`          | mobile  | 97          | 98            | 100            | 100 | 2.2 s         | 130 ms        | 0.000        |
+| `/docs/getting-started/installation/` | mobile  | 88          | 98            | 100            | 100 | 2.2 s         | 419 ms        | 0.000        |
+| `/`                                   | desktop | 100         | 98            | 100            | 100 | 0.6 s         | 0 ms          | 0.000        |
+| `/explore/`                           | desktop | 99          | 99            | 100            | 100 | 0.6 s         | 1 ms          | 0.000        |
+| `/skills/`                            | desktop | 100         | 99            | 100            | 100 | 0.6 s         | 0 ms          | 0.000        |
+| `/plugins/git-commit-smart/`          | desktop | 99          | 98            | 100            | 100 | 0.8 s         | 12 ms         | 0.000        |
+| `/docs/getting-started/installation/` | desktop | 100         | 98            | 100            | 100 | 0.6 s         | 13 ms         | 0.000        |
+
+Still not done after this follow-up: the per-surface visual redesign pass, the owner review round
+with the development-only review panel, and a screen-reader session with assistive technology.
 
 ## Decisions worth keeping
 

@@ -3,9 +3,12 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { brotliDecompressSync, gunzipSync } from 'node:zlib';
+import { unpackItems } from '../src/lib/index-columns.js';
 import {
   buildTimestamp,
   EXPLORE_INDEX_FILE,
+  EXPLORE_INDEX_SIDECARS,
   PROJECTED_FILES,
   projectPublicData,
   stampGeneratedAt,
@@ -116,11 +119,25 @@ test('projectPublicData stamps only the catalog and copies the search index byte
       JSON.parse(readFileSync(join(publicDataDir, 'skills-catalog.json'), 'utf8')).generatedAt,
       STAMP,
     );
-    assert.equal(logs.length, PROJECTED_FILES.length + 1);
+    assert.equal(logs.length, PROJECTED_FILES.length + 1 + EXPLORE_INDEX_SIDECARS.length);
     const exploreBytes = readFileSync(join(publicDataDir, EXPLORE_INDEX_FILE), 'utf8');
     // Minified: one line, newline-terminated.
     assert.equal(exploreBytes.trimEnd().includes('\n'), false);
-    assert.deepEqual(JSON.parse(exploreBytes).items, [
+    // The compressed copies must decode to exactly the bytes served uncompressed:
+    // a stale copy would give some visitors an older catalog.
+    assert.deepEqual(
+      EXPLORE_INDEX_SIDECARS.map((sidecar) => sidecar.suffix),
+      ['.br', '.gz'],
+    );
+    assert.equal(
+      brotliDecompressSync(readFileSync(join(publicDataDir, `${EXPLORE_INDEX_FILE}.br`))).toString(),
+      exploreBytes,
+    );
+    assert.equal(
+      gunzipSync(readFileSync(join(publicDataDir, `${EXPLORE_INDEX_FILE}.gz`))).toString(),
+      exploreBytes,
+    );
+    assert.deepEqual(unpackItems(JSON.parse(exploreBytes).items), [
       {
         type: 'skill',
         id: 'b-skill',

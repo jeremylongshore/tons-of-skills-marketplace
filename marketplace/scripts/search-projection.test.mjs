@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { gzipSync } from 'node:zlib';
+import { brotliCompressSync, gzipSync } from 'node:zlib';
+import { packItems, unpackItems } from '../src/lib/index-columns.js';
 import {
   buildExploreIndex,
   EXPLORE_INDEX_VERSION,
@@ -129,11 +130,39 @@ test('every filter option is short, selects at least one item, and no option rep
 test('the browser projection stays inside its size budget', () => {
   const bytes = renderExploreIndexBytes(unified);
   const gzipped = gzipSync(bytes, { level: 9 }).length;
+  const brotli = brotliCompressSync(bytes).length;
   const canonical = gzipSync(JSON.stringify(unified, null, 2), { level: 9 }).length;
-  // Measured 2026-12-11: 321,708 gzipped against 513,118 for the canonical
-  // index. The budget leaves room for catalog growth, not for a regression:
-  // re-adding searchText alone would put it over.
-  assert.ok(gzipped <= 380_000, `explore-index gzipped ${gzipped} bytes`);
+  // Measured 2026-12-12: 222,911 under brotli and 308,460 gzipped, against
+  // 513,118 gzipped for the canonical index. The design target is 250 KB over
+  // brotli, which every current browser accepts. The budgets leave room for
+  // catalog growth, not for a regression: re-adding searchText alone would put
+  // both over.
+  assert.ok(brotli <= 250 * 1024, `explore-index under brotli is ${brotli} bytes`);
+  assert.ok(gzipped <= 330 * 1024, `explore-index gzipped is ${gzipped} bytes`);
   assert.ok(gzipped <= canonical * 0.7, `explore-index ${gzipped} vs canonical ${canonical}`);
   assert.equal(bytes.includes('searchText'), false);
+});
+
+test('the column layout gives back exactly the items it was given', () => {
+  const index = buildExploreIndex(unified);
+  const served = JSON.parse(renderExploreIndexBytes(unified));
+  assert.equal(served.version, EXPLORE_INDEX_VERSION);
+  assert.deepEqual(served.facets, index.facets);
+  assert.deepEqual(served.counts, index.counts);
+  assert.equal(served.items.length, index.items.length);
+  const unpacked = unpackItems(served.items);
+  assert.deepEqual(unpacked, index.items);
+  // Same keys in the same order, so a result card renders the same markup.
+  assert.deepEqual(
+    unpacked.map((item) => Object.keys(item)),
+    index.items.map((item) => Object.keys(item)),
+  );
+  assert.deepEqual(unpackItems(packItems([])), []);
+  assert.throws(() => packItems([{ type: 'skill', id: 'a', grade: 'A' }]), /has no column/);
+  assert.throws(() => packItems([{ type: 'skill', id: 'a', url: null }]), /omitted, not empty/);
+  assert.throws(() => unpackItems([{ type: 'skill' }]), /not in column layout/);
+  assert.throws(
+    () => unpackItems({ length: 2, columns: { type: ['skill'] } }),
+    /wrong length/,
+  );
 });

@@ -346,6 +346,8 @@ const pageDescription = `Browse ${skillCountText} agent skills embedded in plugi
   <!-- Skills grid: the first page is rendered here at build time; search, filters
        and "Show more" load /data/explore-index.json and redraw the grid. -->
   <div class="skills-grid-section">
+    <!-- Cards are h3; this gives them a section to sit under. -->
+    <h2 class="sr-only">Skills</h2>
     <p id="results-status" class="sr-only" role="status"></p>
     <p id="results-note" class="results-note" hidden></p>
     <div id="skills-grid" class="skills-grid" aria-busy="false" data-total={skillCount} set:html={firstPageHtml} />

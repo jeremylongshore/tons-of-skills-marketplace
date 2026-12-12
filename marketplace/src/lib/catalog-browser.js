@@ -20,10 +20,11 @@ import {
   parseState,
   stateToQuery,
 } from './catalog-state.js';
+import { unpackItems } from './index-columns.js';
 import { renderCard } from './result-card.js';
 
 const INDEX_URL = '/data/explore-index.json';
-const INDEX_VERSION = 1;
+const INDEX_VERSION = 2;
 /** Typing counts as one history entry until the visitor pauses this long. */
 const TYPING_SESSION_MS = 1500;
 const ANNOUNCE_DELAY_MS = 600;
@@ -81,10 +82,9 @@ export function initCatalogBrowser(config) {
         .then(async ([response, library]) => {
           if (!response.ok) throw new Error(`catalog request failed: ${response.status}`);
           const index = await response.json();
-          if (index.version !== INDEX_VERSION || !Array.isArray(index.items)) {
-            throw new Error('catalog format not recognised');
-          }
-          allItems = fixedType ? index.items.filter((item) => item.type === fixedType) : index.items;
+          if (index.version !== INDEX_VERSION) throw new Error('catalog format not recognised');
+          const items = unpackItems(index.items);
+          allItems = fixedType ? items.filter((item) => item.type === fixedType) : items;
           search = createSearch(allItems, library.default);
         })
         .catch((error) => {

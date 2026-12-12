@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { brotliDecompressSync, gunzipSync, gzipSync } from 'node:zlib';
 
 const KB = 1024;
 
@@ -26,11 +26,49 @@ export const PAGE_BUDGETS = Object.freeze([
   { route: '/docs/getting-started/installation/', budget: 150 * KB, measured: '104.0 KB on 2026-12-11' },
 ]);
 
-// The search index is fetched on first interaction with search, not on page load. Its design
-// target is 250 KB and it is not there yet; this budget stops it growing while that work is open.
+// The search index is fetched on first interaction with search, not on page load. The build
+// writes two compressed copies beside it, and the budgets are on those files as they are: they
+// are the bytes a visitor downloads when the web server is set to send pre-compressed files.
+// The design target is 250 KB over brotli, which every current browser accepts; gzip is the
+// fallback for anything that does not.
 export const DATA_BUDGETS = Object.freeze([
-  { file: 'data/explore-index.json', budget: 340 * KB, measured: '314.2 KB on 2026-12-11' },
+  {
+    file: 'data/explore-index.json.br',
+    source: 'data/explore-index.json',
+    decode: brotliDecompressSync,
+    budget: 250 * KB,
+    measured: '217.7 KB on 2026-12-12',
+  },
+  {
+    file: 'data/explore-index.json.gz',
+    source: 'data/explore-index.json',
+    decode: gunzipSync,
+    budget: 330 * KB,
+    measured: '301.2 KB on 2026-12-12',
+  },
 ]);
+
+/**
+ * Weigh one pre-compressed file and confirm it decodes to its source, byte for byte. A copy
+ * that did not match would give some visitors an older catalog than others.
+ */
+export function weighPrecompressed(distDir, { file, source, decode }) {
+  const path = join(distDir, file);
+  const sourcePath = join(distDir, source);
+  if (!existsSync(path)) return { problem: `${file}: not in the built site` };
+  if (!existsSync(sourcePath)) return { problem: `${source}: not in the built site` };
+  const compressed = readFileSync(path);
+  let decoded;
+  try {
+    decoded = decode(compressed);
+  } catch (error) {
+    return { problem: `${file}: cannot be decompressed (${error.message})` };
+  }
+  if (!decoded.equals(readFileSync(sourcePath))) {
+    return { problem: `${file}: does not decompress to ${source}` };
+  }
+  return { bytes: compressed.length };
+}
 
 const ASSET = /<(?:script|link)\b[^>]*>/gi;
 
@@ -88,13 +126,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     );
     if (!report && total > budget) problems.push(`${route}: ${kb(total)} is over its ${kb(budget)} budget`);
   }
-  for (const { file, budget } of DATA_BUDGETS) {
-    const path = join(distDir, file);
-    if (!existsSync(path)) {
-      problems.push(`${file}: not in the built site`);
+  for (const entry of DATA_BUDGETS) {
+    const { file, budget } = entry;
+    const { bytes, problem } = weighPrecompressed(distDir, entry);
+    if (problem) {
+      problems.push(problem);
       continue;
     }
-    const bytes = gz(readFileSync(path));
     console.log(`page-weight: ${file.padEnd(40)} ${kb(bytes).padStart(9)} of ${kb(budget)}  (fetched after load)`);
     if (!report && bytes > budget) problems.push(`${file}: ${kb(bytes)} is over its ${kb(budget)} budget`);
   }

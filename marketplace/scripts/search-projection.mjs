@@ -6,8 +6,9 @@
  * Skills pages used to download it (Skills downloaded the 4.9 MB-gzipped full
  * skill catalog and threw the bodies away).
  *
- * Projection: `public/data/explore-index.json` (untracked, minified). It holds
- * only what a result card, a filter and the search engine read. Nothing here
+ * Projection: `public/data/explore-index.json` (untracked, minified, items
+ * stored by column: see `src/lib/index-columns.js`). It holds only what a
+ * result card, a filter and the search engine read. Nothing here
  * is a second source of truth: every value is copied or derived from the
  * canonical index, and `copy-public-data.mjs` rewrites the file on every build.
  *
@@ -15,11 +16,13 @@
  * visitor can pick and the values the projection carries cannot disagree.
  */
 
+import { ITEM_FIELDS, packItems } from '../src/lib/index-columns.js';
+
 /** A keyword becomes a filter option once this many plugins or docs carry it. */
 export const KEYWORD_FACET_FLOOR = 5;
 
 /** Bump when a field is renamed or removed; the browser checks it. */
-export const EXPLORE_INDEX_VERSION = 1;
+export const EXPLORE_INDEX_VERSION = 2;
 
 /**
  * Reduce one exact tool grant to the family a visitor filters by.
@@ -94,6 +97,9 @@ export function projectItem(item) {
   }
   if (item.type === 'docs') projected.url = item.url;
   if (Array.isArray(item.keywords) && item.keywords.length > 0) projected.keywords = item.keywords;
+  for (const key of Object.keys(projected)) {
+    if (!ITEM_FIELDS.includes(key)) throw new Error(`projected field "${key}" has no column`);
+  }
   return projected;
 }
 
@@ -135,7 +141,11 @@ export function buildExploreIndex(unifiedIndex) {
   };
 }
 
-/** Minified bytes of the projection, newline-terminated. */
+/**
+ * Minified bytes of the projection, newline-terminated. Items are written by
+ * column; the browser turns them back into objects with `unpackItems`.
+ */
 export function renderExploreIndexBytes(unifiedIndex) {
-  return `${JSON.stringify(buildExploreIndex(unifiedIndex))}\n`;
+  const index = buildExploreIndex(unifiedIndex);
+  return `${JSON.stringify({ ...index, items: packItems(index.items) })}\n`;
 }

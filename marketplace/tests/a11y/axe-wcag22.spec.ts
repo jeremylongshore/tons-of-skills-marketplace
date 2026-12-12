@@ -66,8 +66,15 @@ async function useTheme(page: Page, theme: (typeof THEMES)[number]) {
   }, theme);
 }
 
+// Best-practice rules held to the same zero. They are not WCAG success criteria, so the tags
+// above do not select them; each is here because a skipped heading level or similar was found
+// on the live site by another tool after the WCAG scan had passed.
+const EXTRA_RULES = ['heading-order'];
+
 async function expectNoViolations(page: Page, label: string) {
-  const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+  const extra = await new AxeBuilder({ page }).withRules(EXTRA_RULES).analyze();
+  const violations = [...wcag.violations, ...extra.violations];
   const summary = violations.map(
     (violation) =>
       `${violation.id} (${violation.nodes.length}): ${violation.nodes

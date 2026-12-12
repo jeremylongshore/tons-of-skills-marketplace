@@ -70,6 +70,43 @@ test('installer refuses ambiguous site anchors', () => {
   }
 });
 
+test('a relative file import elsewhere in the config still resolves during the check', () => {
+  // The candidate is checked from a temporary directory. A config that imports
+  // a neighbouring file by a relative name used to fail there, although the
+  // live config was valid, because the name resolved against the wrong directory.
+  const paths = fixture(
+    '(security-headers) {\n    header X-Test 1\n}\n' +
+      'example.invalid {\n    import security-headers\n}\n' +
+      'other.invalid {\n    import neighbour.caddy\n    import /abs/other.caddy arg\n}\n',
+  );
+  try {
+    writeFileSync(join(paths.directory, 'neighbour.caddy'), 'respond 204\n');
+    // Stand-in for Caddy: save the candidate it is asked to check.
+    const seen = join(paths.directory, 'seen');
+    writeFileSync(
+      join(paths.bin, 'caddy'),
+      `#!/usr/bin/env sh\n[ "$1" = "adapt" ] || exit 2\ncp "$3" "${seen}"\n`,
+    );
+    const mainBefore = readFileSync(paths.main, 'utf8');
+    const result = check(paths);
+    assert.equal(result.status, 0, result.stderr);
+    const candidate = readFileSync(seen, 'utf8');
+    assert.match(candidate, new RegExp(`import ${paths.directory}/neighbour\\.caddy\\n`));
+    assert.equal(existsSync(join(paths.directory, 'neighbour.caddy')), true);
+    // A named snippet and an absolute path are left as written.
+    assert.match(candidate, / {4}import security-headers\n/);
+    assert.match(candidate, /import \/abs\/other\.caddy arg\n/);
+    // The fragment import points at the candidate fragment, not the live one.
+    assert.equal(candidate.includes(`import ${paths.target}`), false);
+    assert.match(candidate, /import \S+\/fragment\.caddy\n/);
+    // A check changes nothing.
+    assert.equal(readFileSync(paths.main, 'utf8'), mainBefore);
+    assert.equal(existsSync(paths.target), false);
+  } finally {
+    rmSync(paths.directory, { recursive: true, force: true });
+  }
+});
+
 test('installer is idempotent when the exact import already exists', () => {
   const paths = fixture();
   try {

@@ -213,6 +213,9 @@ marketplace/public/cowork-build.json
 # Tracking it duplicated ~28.5MB and gave a second, silently-divergeable claimant
 # to a fact src/data/ already owns. Enforced by scripts/check-generated-artifacts.mjs.
 marketplace/public/data/*.json
+# Compressed copies of the explore index, written by the same build step.
+marketplace/public/data/*.json.br
+marketplace/public/data/*.json.gz
 # Epic 1.7: this build-only projection has no supported checkout-level
 # consumer. `npm run dev` regenerates readme-sections before Astro starts.
 # Tracking is rejected by
