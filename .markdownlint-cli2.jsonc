@@ -117,6 +117,7 @@
     "plugins/ai-agency/hyperflow/**",
     "plugins/ai-agency/tonone/**",
     "plugins/api-development/x-twitter-scraper/**",
+    "plugins/business-tools/fiscal-odoo/**",
     "plugins/community/ejentum-anti-deception/**",
     "plugins/community/ejentum-code/**",
     "plugins/community/ejentum-memory/**",
