@@ -9,7 +9,7 @@ description: |
   Trigger with "/validate-agent", "validate this agent", "check this agent file",
   "audit agent frontmatter".
 allowed-tools: Read, Glob, Bash(python3:*)
-version: 1.9.0
+version: 1.10.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code. Needs Python 3 with pyyaml and a checkout of the marketplace repository.

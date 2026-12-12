@@ -9,7 +9,7 @@ description: |
   out why a server does not appear. Trigger with "/validate-mcp", "validate this MCP config",
   "check .mcp.json", "why is my MCP server missing".
 allowed-tools: Read, Glob, Bash(jq:*), Bash(claude:*)
-version: 1.9.0
+version: 1.10.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code. Needs jq. The official check needs the claude CLI.

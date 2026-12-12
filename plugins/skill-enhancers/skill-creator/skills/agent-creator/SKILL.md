@@ -18,7 +18,7 @@ description: 'Create production-grade agent .md files aligned with the current A
   '
 allowed-tools: Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),AskUserQuestion,Agent
 argument-hint: "<create|validate> [agent path or requirements]"
-version: 5.25.0
+version: 5.26.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags:

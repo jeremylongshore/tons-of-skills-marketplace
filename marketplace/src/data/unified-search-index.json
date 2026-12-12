@@ -9880,7 +9880,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
@@ -13469,7 +13469,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -16330,7 +16330,7 @@
         "Agent"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -67589,7 +67589,7 @@
         "Bash(scripts/run-jrig-eval.sh:*)"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -72007,7 +72007,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.9.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
@@ -72052,7 +72052,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.9.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
@@ -72074,7 +72074,7 @@
         "Bash(claude:*)"
       ],
       "compatibleWith": [],
-      "version": "1.9.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
@@ -72095,7 +72095,7 @@
         "Bash(claude:*)"
       ],
       "compatibleWith": [],
-      "version": "1.9.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
@@ -72119,7 +72119,7 @@
         "Bash(pnpm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.9.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"

@@ -9,7 +9,7 @@ description: |
   marketplace. Trigger with "/validate-marketplace", "validate this marketplace.json",
   "audit this catalog", "check my marketplace".
 allowed-tools: Read, Glob, Skill, Bash(jq:*), Bash(claude:*)
-version: 1.9.0
+version: 1.10.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code. Needs jq. The official check needs the claude CLI.

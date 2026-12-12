@@ -9,7 +9,7 @@ description: |
   load. Trigger with "/validate-plugin", "validate this plugin", "audit this plugin",
   "is this plugin ready to merge".
 allowed-tools: Read, Glob, Skill, Bash(claude:*), Bash(python3:*), Bash(jq:*), Bash(pnpm:*)
-version: 1.9.0
+version: 1.10.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code. Needs Python 3 with pyyaml and jq. The official check needs the claude CLI.

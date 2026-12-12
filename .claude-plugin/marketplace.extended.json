@@ -6661,7 +6661,7 @@
       "name": "skill-creator",
       "source": "./plugins/skill-enhancers/skill-creator",
       "description": "Create and validate production-grade agent skills with 100-point marketplace grading. Supports creation workflows, eval-driven development, and auto-fix for spec compliance.",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "category": "skill-enhancers",
       "keywords": [
         "skill-creation",
@@ -9948,7 +9948,7 @@
       "name": "validate-plugin",
       "source": "./plugins/skill-enhancers/validate-plugin",
       "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "skill-enhancers",
       "keywords": [
         "validation",

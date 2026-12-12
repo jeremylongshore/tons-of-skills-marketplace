@@ -9,7 +9,7 @@ description: |
   Trigger with "/validate-hook", "validate this hook", "check hooks.json",
   "why does my hook not run".
 allowed-tools: Read, Glob, Bash(jq:*), Bash(python3:*)
-version: 1.9.0
+version: 1.10.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code. Needs jq and Python 3.
