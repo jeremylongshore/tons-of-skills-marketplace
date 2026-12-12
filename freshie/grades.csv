@@ -310,6 +310,12 @@ plugins/business-tools/excel-analyst-pro/skills/excel-dcf-modeler,A,94
 plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler,A,96
 plugins/business-tools/excel-analyst-pro/skills/excel-pivot-wizard,A,97
 plugins/business-tools/excel-analyst-pro/skills/excel-variance-analyzer,A,95
+plugins/business-tools/fiscal-odoo/skills/fiscal-cierre,B,83
+plugins/business-tools/fiscal-odoo/skills/fiscal-conciliacion,B,88
+plugins/business-tools/fiscal-odoo/skills/fiscal-facturas,B,87
+plugins/business-tools/fiscal-odoo/skills/fiscal-modelos,C,78
+plugins/business-tools/fiscal-odoo/skills/fiscal-odoo,B,81
+plugins/business-tools/fiscal-odoo/skills/fiscal-perfil,B,89
 plugins/business-tools/general-legal-assistant/skills/agreement-generator,A,98
 plugins/business-tools/general-legal-assistant/skills/compliance-audit,A,95
 plugins/business-tools/general-legal-assistant/skills/contract-compare,A,98

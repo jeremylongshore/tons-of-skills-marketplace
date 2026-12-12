@@ -530,6 +530,31 @@
         "SKILL.md": "sha256:63c9097bb5a14671187c972dea699aace97ba4916d38bbc679fc13ed7bcf5c9f"
       }
     },
+    "fiscal-odoo": {
+      "repo": "bitclick-solution/fiscal-odoo",
+      "resolved_ref": "bda725830304d7c68aee8b3c8d91e26e60cb476c",
+      "locked_at": "2026-12-10T10:18:08.034Z",
+      "files": {
+        ".claude-plugin/icon.png": "sha256:e426e428c77a77c80adad00877fc8f3a7940efd85ea16e5ec3d328b20a60e8f8",
+        ".claude-plugin/plugin.json": "sha256:e0b0b945487a9aa3a12d22ad05c552eafc90bb125e1bff80fa1b2333b64fa9ad",
+        "LICENSE": "sha256:d787983be5df1b8d159fa1c4440f987c2130d9434e59237b5f1080ea33d84326",
+        "README.md": "sha256:37053ebd5d067def2c316f033fc1ae964ce4d36ce6e01adcdde165bf3996dbbb",
+        "data/normativa.json": "sha256:60f481bd7a5b63705bdb56b0c5293f6a99af085c36b922898fb7aed3dff73242",
+        "data/tratamiento.json": "sha256:11cea84bc0a605af1ed28ffb52b316f17f8e4dcab7b03fc975c92b65b84ad067",
+        "skills/fiscal-cierre/SKILL.md": "sha256:a2a9d476e94610399f345386df059e63d0198e4806362a316e81d5e6efc67552",
+        "skills/fiscal-conciliacion/SKILL.md": "sha256:3f1c9553edbbeaa7d39c1958120f2a2180dfd14a91eb112b706eb147feb01c6c",
+        "skills/fiscal-conciliacion/references/extracto-csv.md": "sha256:17e4719d852872cbdc20ae3e4f6864a4af88016c8ec5a3ec2a57b0ef5c96ede6",
+        "skills/fiscal-facturas/SKILL.md": "sha256:3351475e7b2b17a199918fe224fafb663d7d2b2ebcb0ae5f99183f04cd3e2205",
+        "skills/fiscal-facturas/references/cuentas-pgc.md": "sha256:1e29e4dac3564054e6d7a63162eaec2ab60312b5b2bbc479fbeeacf773bb201d",
+        "skills/fiscal-facturas/references/tratamiento.md": "sha256:cc3c77e8523e2ae6fc85472695e8b5d62405d97c47cfd43e5f8c7011248b26f8",
+        "skills/fiscal-facturas/references/validez-factura.md": "sha256:abff757647fd65adda5cec7ca22f2caf42e0a209e042591cfac8f26d2282f563",
+        "skills/fiscal-modelos/SKILL.md": "sha256:588d66a2d1df9b51938674fa6ba87bf7a29579622bb783df18532f94f7da74ea",
+        "skills/fiscal-odoo/SKILL.md": "sha256:3e9cc3499fd771446a7322ff2e49c2ee77a0bcb76cc496f3c12a1ff75cc723f6",
+        "skills/fiscal-perfil/SKILL.md": "sha256:7f50ed3dadcec8b284bd5bfb5fe8ee47a92b74b544217ef5ed176e1119fec089",
+        "skills/fiscal-perfil/references/esquema-perfil.md": "sha256:defb8817ae3a3d5b213a3f3db7c2a2aa1ffca316cbfb18a10a46573d8d726f40",
+        "templates/perfil.ejemplo.json": "sha256:f09d5830e315e2fd1daf81ade7e77ed862d27486c6c5a8993903d717c114a467"
+      }
+    },
     "governed-second-brain": {
       "repo": "jeremylongshore/bobs-big-brain-plugin",
       "resolved_ref": "52f1962c00949dd5d9fbb1903af8f7f02cd5f5df",

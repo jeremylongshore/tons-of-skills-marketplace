@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "97d84ad379c451626e6d3be0db83e2a867ca8b023ca1ddfbdb98eed02f21654f",
-    "artifact_count": 3316
+    "sha256": "bd96300f4ec7bef318e42680ad6f5a70a3d32fc2c02ec1c9e2a5d7324aac329c",
+    "artifact_count": 3322
   },
   "rule_order": [
     "G0",
@@ -24,7 +24,7 @@
     "CERTIFY-PENDING-EVIDENCE": 2937,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 1,
-    "QUARANTINE": 378
+    "QUARANTINE": 384
   },
   "artifacts": [
     {
@@ -6190,6 +6190,72 @@
       "gate": "G7",
       "reason_codes": [
         "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-cierre/SKILL.md",
+      "grade": "B",
+      "score": 83,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-conciliacion/SKILL.md",
+      "grade": "B",
+      "score": 88,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-facturas/SKILL.md",
+      "grade": "B",
+      "score": 87,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-modelos/SKILL.md",
+      "grade": "C",
+      "score": 78,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-odoo/SKILL.md",
+      "grade": "B",
+      "score": 81,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-perfil/SKILL.md",
+      "grade": "B",
+      "score": 89,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
       ]
     },
     {

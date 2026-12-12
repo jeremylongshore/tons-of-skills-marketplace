@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 429,
-    "totalSkills": 2725,
+    "totalPlugins": 430,
+    "totalSkills": 2731,
     "totalCommands": 82,
-    "pluginsWithSkills": 395,
+    "pluginsWithSkills": 396,
     "byCategory": {
       "productivity": 28,
       "security": 28,
@@ -23,7 +23,7 @@
       "crypto": 27,
       "skill-enhancers": 10,
       "database": 26,
-      "business-tools": 4,
+      "business-tools": 5,
       "community": 20,
       "examples": 5,
       "saas-packs": 96,
@@ -11634,6 +11634,39 @@
       "isFeatured": false,
       "author": {
         "name": "chsistrying"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "displayName": "fiscal odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "hasSkills": true,
+      "skillCount": 6,
+      "commandCount": 0,
+      "installCommand": "/plugin install fiscal-odoo@claude-code-plugins-plus",
+      "sourcePath": "./plugins/business-tools/fiscal-odoo",
+      "isFeatured": false,
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
       },
       "type": "instruction-plugin"
     }

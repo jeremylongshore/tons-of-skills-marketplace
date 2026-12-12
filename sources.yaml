@@ -1513,6 +1513,34 @@ sources:
       - '*.log'
       - '**/__pycache__/**'
 
+  # ============================================================
+  # Fiscalidad española para Odoo (Bitclick Solutions)
+  # https://github.com/bitclick-solution/fiscal-odoo
+  # ============================================================
+
+  - name: fiscal-odoo
+    description: Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts
+    repo: bitclick-solution/fiscal-odoo
+    source_path: plugins/fiscal-odoo
+    target_path: plugins/business-tools/fiscal-odoo
+    author:
+      name: Bitclick Solutions
+      github: bitclick-solution
+      email: info@bitclick.solutions
+    license: MIT
+    category: business-tools
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/.claude-plugin/icon.png'
+      - '/README.md'
+      - '/LICENSE'
+      - '/skills/**'
+      - '/data/**'
+      - '/templates/**'
+    exclude:
+      - '.git/**'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)

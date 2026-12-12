@@ -23,12 +23,12 @@
       "error_total": 2791,
       "grade_distribution": {
         "A": 2874,
-        "B": 160,
-        "C": 124,
+        "B": 165,
+        "C": 125,
         "D": 154,
         "F": 4
       },
-      "rows": 3316
+      "rows": 3322
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2816
+        "raw_tracked_plugin_skill_files": 2822
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 432,
+        "distinct_names": 433,
         "duplicate_names": [],
-        "entries": 432
+        "entries": 433
       }
     },
     "3": {
@@ -80,27 +80,27 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 753,
+          "fully_compliant_surfaces": 754,
           "terminal_denominator": {
             "agents": 366,
-            "files": 949,
+            "files": 950,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 583
+            "plugin_manifests": 584
           },
-          "validator_reported_mixed_denominator_percent": 79.3
+          "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2068,
+          "fully_compliant_surfaces": 2069,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4635,
+            "files": 4642,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 583,
-            "skills": 3316
+            "plugin_manifests": 584,
+            "skills": 3322
           },
-          "validated_plugin_manifests": 591,
+          "validated_plugin_manifests": 592,
           "validator_reported_mixed_denominator_percent": 44.6
         },
         "skill_rows": {
@@ -113,12 +113,12 @@
           "error_total": 2791,
           "grade_distribution": {
             "A": 2874,
-            "B": 160,
-            "C": 124,
+            "B": 165,
+            "C": 125,
             "D": 154,
             "F": 4
           },
-          "rows": 3316
+          "rows": 3322
         }
       }
     },
@@ -132,19 +132,19 @@
         "average_score": 92.2,
         "grade_distribution": {
           "A": 2874,
-          "B": 160,
-          "C": 124,
+          "B": 165,
+          "C": 125,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.7,
-          "B": 4.8,
-          "C": 3.7,
+          "A": 86.5,
+          "B": 5,
+          "C": 3.8,
           "D": 4.6,
           "F": 0.1
         },
-        "rows": 3316
+        "rows": 3322
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3316
+        "skill_summary_rows": 3322
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3316,
+        "skill_rows": 3322,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -238,7 +238,7 @@
       "values": {
         "agent_errors": 230,
         "agent_files": 366,
-        "reported_compliance_percent": 79.3,
+        "reported_compliance_percent": 79.4,
         "target_errors": 0,
         "target_percent_max": 100
       }
@@ -251,7 +251,7 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "candidate_count": 34,
+        "candidate_count": 35,
         "mismatch_count": 0,
         "mismatch_paths": []
       }
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3305,
+        "declared": 3311,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3316,
+        "rows": 3322,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 466,
+        "distinct_values": 467,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -371,6 +371,10 @@
           {
             "count": 1,
             "value": "Claude Code, Codex, OpenCode, Antigravity (needs gh CLI + git remote); Desktop/web via pasted issue text (lossy)"
+          },
+          {
+            "count": 6,
+            "value": "Claude Code. Odoo 16 a 19, Community con OCA o Enterprise, con la localización española (l10n_es). Para leer Odoo y crear borradores necesita un servidor MCP de Odoo; sin él, trabaja con los documentos que aporte el usuario."
           },
           {
             "count": 1,
@@ -2528,11 +2532,11 @@
           },
           {
             "cohort": "graded",
-            "value": 3316
+            "value": 3322
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2725
+            "value": 2731
           }
         ],
         "distinct_numeric_answers": 5,
@@ -2593,10 +2597,10 @@
       "source": ["sources.lock.json", "sources.yaml"],
       "status": "measured",
       "values": {
-        "lock_keys": 45,
+        "lock_keys": 46,
         "lock_only": [],
         "target_equal": true,
-        "yaml_keys": 45,
+        "yaml_keys": 46,
         "yaml_only": []
       }
     },
@@ -2608,6 +2612,7 @@
         "plugins/ai-agency/hyperflow/.source.json",
         "plugins/ai-agency/tonone/.source.json",
         "plugins/api-development/x-twitter-scraper/.source.json",
+        "plugins/business-tools/fiscal-odoo/.source.json",
         "plugins/community/ejentum-anti-deception/.source.json",
         "plugins/community/ejentum-code/.source.json",
         "plugins/community/ejentum-memory/.source.json",
@@ -2648,17 +2653,17 @@
       ],
       "status": "measured",
       "values": {
-        "mirrors_shipping_license_text": 40,
+        "mirrors_shipping_license_text": 41,
         "missing_license_text": [],
-        "provenance_marked_mirrors": 40,
-        "target_shipping_license_text": 40
+        "provenance_marked_mirrors": 41,
+        "target_shipping_license_text": 41
       }
     },
     "29": {
       "cohort": "provenance-marked mirrors",
       "dimension": "Mirror SKILL.md contradicting upstream license",
       "measured_proxy": {
-        "local_source_records_with_parseable_json": 40
+        "local_source_records_with_parseable_json": 41
       },
       "reason_code": "MISSING_PINNED_UPSTREAM_LICENSE_EVIDENCE",
       "reproduce": "pnpm run measure:e1 --row=29 --stdout",
@@ -2670,6 +2675,7 @@
         "plugins/ai-agency/hyperflow/.source.json",
         "plugins/ai-agency/tonone/.source.json",
         "plugins/api-development/x-twitter-scraper/.source.json",
+        "plugins/business-tools/fiscal-odoo/.source.json",
         "plugins/community/ejentum-anti-deception/.source.json",
         "plugins/community/ejentum-code/.source.json",
         "plugins/community/ejentum-memory/.source.json",
@@ -2725,6 +2731,8 @@
         "plugins/ai-agency/tonone/package.json",
         "plugins/api-development/x-twitter-scraper/.source.json",
         "plugins/api-development/x-twitter-scraper/package.json",
+        "plugins/business-tools/fiscal-odoo/.source.json",
+        "plugins/business-tools/fiscal-odoo/package.json",
         "plugins/community/ejentum-anti-deception/.source.json",
         "plugins/community/ejentum-anti-deception/package.json",
         "plugins/community/ejentum-code/.source.json",
@@ -2803,9 +2811,9 @@
       "status": "partial",
       "values": {
         "non_private": [],
-        "private_packages": 40,
-        "repository_package_mirrors": 40,
-        "scoped_packages": 36,
+        "private_packages": 41,
+        "repository_package_mirrors": 41,
+        "scoped_packages": 37,
         "target_publishable": 0
       }
     },
@@ -2823,6 +2831,8 @@
         "plugins/ai-agency/tonone/package.json",
         "plugins/api-development/x-twitter-scraper/.source.json",
         "plugins/api-development/x-twitter-scraper/package.json",
+        "plugins/business-tools/fiscal-odoo/.source.json",
+        "plugins/business-tools/fiscal-odoo/package.json",
         "plugins/community/ejentum-anti-deception/.source.json",
         "plugins/community/ejentum-anti-deception/package.json",
         "plugins/community/ejentum-code/.source.json",
@@ -3773,17 +3783,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-165.json",
+        "freshie/reports/run-delta-166.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
-        "header_total_skills": 2739,
-        "run_id": 165,
+        "dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
+        "header_total_skills": 2745,
+        "run_id": 166,
         "skill_row_delta": 0,
-        "skill_rows": 2739,
+        "skill_rows": 2745,
         "target_skill_row_delta": 0
       }
     },
@@ -3794,32 +3804,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-165.json"
+        "freshie/reports/run-delta-166.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3316,
-        "export_dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
-        "export_run_id": 165,
-        "grades_csv_rows": 3316,
-        "grades_csv_sha256": "97d84ad379c451626e6d3be0db83e2a867ca8b023ca1ddfbdb98eed02f21654f",
+        "compliance_rows": 3322,
+        "export_dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
+        "export_run_id": 166,
+        "grades_csv_rows": 3322,
+        "grades_csv_sha256": "bd96300f4ec7bef318e42680ad6f5a70a3d32fc2c02ec1c9e2a5d7324aac329c",
         "histogram_grades": {
           "A": 2874,
-          "B": 160,
-          "C": 124,
+          "B": 165,
+          "C": 125,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3316,
+        "histogram_total": 3322,
         "immutable_grade_counts": {
           "A": 2874,
-          "B": 160,
-          "C": 124,
+          "B": 165,
+          "C": 125,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
-        "inventory_run_id": 165,
+        "inventory_dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
+        "inventory_run_id": 166,
         "target_lag_runs": 0
       }
     },
@@ -3829,7 +3839,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-165.json",
+        "freshie/reports/run-delta-166.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3843,7 +3853,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 165,
+        "current_run_id": 166,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3867,7 +3877,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-165.json",
+        "freshie/reports/run-delta-166.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4052,7 +4062,7 @@
       "values": {
         "adoption_percent": 2.73,
         "curated_copies": 66,
-        "plugin_skill_rows": 2816,
+        "plugin_skill_rows": 2822,
         "source_eval_specs": 77,
         "tracked_eval_specs": 143
       }

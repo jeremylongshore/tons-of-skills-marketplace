@@ -11470,6 +11470,40 @@
         "badge": "silver",
         "lastValidated": "2026-12-10T00:00:00.000Z"
       }
+    },
+    {
+      "name": "fiscal-odoo",
+      "source": "./plugins/business-tools/fiscal-odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
+      "repository": "https://github.com/bitclick-solution/fiscal-odoo",
+      "license": "MIT",
+      "verification": {
+        "score": 84,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-12T00:00:00.000Z"
+      }
     }
   ]
 }

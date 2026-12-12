@@ -1,0 +1,102 @@
+{
+  "version": "0.1.0",
+  "aviso": "Datos normativos con fuente primaria y fecha de verificación. Si han pasado más de caducidad_dias desde verificado_el, avisa al usuario y comprueba la fuente antes de usar el dato.",
+  "caducidad_dias": 90,
+  "datos": [
+    {
+      "clave": "iva.tipo_general",
+      "valor": 21,
+      "unidad": "%",
+      "fuente": "Ley 37/1992 del IVA, art. 90.Uno",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a90",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "iva.tipo_reducido",
+      "valor": 10,
+      "unidad": "%",
+      "fuente": "Ley 37/1992 del IVA, art. 91.Uno",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a91",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "iva.tipo_superreducido",
+      "valor": 4,
+      "unidad": "%",
+      "fuente": "Ley 37/1992 del IVA, art. 91.Dos",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a91",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "iva.plazo_ejercicio_deduccion",
+      "valor": "4 años desde el nacimiento del derecho a deducir",
+      "fuente": "Ley 37/1992 del IVA, art. 99.Tres",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740#a99",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "irpf.retencion_actividades_profesionales",
+      "valor": 15,
+      "unidad": "%",
+      "fuente": "Reglamento del IRPF (RD 439/2007), art. 101.5.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a101",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "irpf.retencion_profesionales_inicio_actividad",
+      "valor": 7,
+      "unidad": "%",
+      "condicion": "Periodo impositivo de inicio de la actividad profesional y los dos siguientes, si no hubo actividad profesional el año anterior al inicio",
+      "fuente": "Reglamento del IRPF (RD 439/2007), art. 101.5.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a101",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "modelo303.plazo",
+      "valor": "Del 1 al 20 de abril, julio y octubre para el 1T, 2T y 3T; del 1 al 30 de enero para el 4T. Con domiciliación bancaria el plazo termina antes: compruébalo en el calendario del contribuyente.",
+      "fuente": "Reglamento del IVA (RD 1624/1992), art. 71.4",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1992-28925#a71",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "modelo111.plazo",
+      "valor": "Veinte primeros días naturales del mes siguiente a cada trimestre; mensual para grandes empresas",
+      "fuente": "Reglamento del IRPF (RD 439/2007), art. 108.1",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820#a108",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "modelo347.umbral",
+      "valor": 3005.06,
+      "unidad": "EUR por tercero y año natural",
+      "fuente": "Reglamento general de gestión e inspección tributaria (RD 1065/2007), arts. 31 a 35",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-15984#a31",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "factura_simplificada.limite_general",
+      "valor": 400,
+      "unidad": "EUR, IVA incluido",
+      "fuente": "Reglamento de facturación (RD 1619/2012), art. 4.1.a",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a4",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "factura_simplificada.limite_sectores",
+      "valor": 3000,
+      "unidad": "EUR, IVA incluido",
+      "condicion": "Ventas al por menor, hostelería, transporte de personas, aparcamientos, peajes y otros supuestos del art. 4.2",
+      "fuente": "Reglamento de facturación (RD 1619/2012), art. 4.2",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696#a4",
+      "verificado_el": "2026-12-04"
+    },
+    {
+      "clave": "verifactu.plazo_adaptacion",
+      "valor": null,
+      "nota": "El texto consolidado del RD 1007/2023 liga la adaptación de los sistemas de facturación al plazo de la letra b) del apartado 1 de la disposición final cuarta del RD 238/2026, de 25 de marzo (factura electrónica obligatoria entre empresarios y profesionales). No cites una fecha sin comprobarla en la fuente.",
+      "fuente": "RD 1007/2023, texto consolidado",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840",
+      "verificado_el": "2026-12-04"
+    }
+  ]
+}

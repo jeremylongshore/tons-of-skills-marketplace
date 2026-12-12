@@ -11895,6 +11895,78 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "fiscal-cierre",
+      "name": "fiscal-cierre",
+      "description": "Recorre la lista de comprobación del cierre de un trimestre en Odoo para una empresa española: facturas del periodo registradas y sin borradores, banco conciliado, retenciones, saldos de IVA, modelos 303, 111 y 349 preparados y documentos guardados. Úsala cuando el usuario pida cerrar el trimestre, revisar si está todo antes de presentar o preparar la documentación para el gestor.",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "fiscal-conciliacion",
+      "name": "fiscal-conciliacion",
+      "description": "Importa extractos bancarios en Odoo (Norma 43, CSV o Excel) y concilia cada movimiento con pagos, facturas o cuentas del PGC; resuelve gastos sin factura, pagos de socios, comisiones, devoluciones y diferencias de cambio, y verifica saldos al terminar. Úsala cuando el usuario pida conciliar el banco, importar un extracto, cuadrar el saldo o resolver errores de conciliación en Odoo.",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "fiscal-facturas",
+      "name": "fiscal-facturas",
+      "description": "Registra en Odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el PDF o el XML, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (IVA 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de IRPF) y la cuenta del PGC, cuadra los importes y crea la factura. Úsala cuando el usuario pida registrar, revisar o corregir una factura en Odoo, o pregunte qué IVA o qué retención lleva una factura.",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "fiscal-modelos",
+      "name": "fiscal-modelos",
+      "description": "Prepara, cuadra y contabiliza los modelos 303 (IVA), 111 (retenciones de IRPF) y 349 (operaciones intracomunitarias) de una empresa española con los datos de Odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con Odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. Úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de IVA o de IVA que no se dedujo.",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "description": "Contabilidad y fiscalidad española en Odoo 16 a 19 (Community con OCA o Enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en Odoo. Úsala siempre que el usuario hable de IVA, retenciones de IRPF, inversión del sujeto pasivo, registrar una factura en Odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo».",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "fiscal-perfil",
+      "name": "fiscal-perfil",
+      "description": "Crea o revisa el perfil fiscal y contable de una empresa en Odoo para el plugin Fiscalidad española para Odoo: identifica diarios, cuentas del PGC, impuestos y posiciones fiscales de la localización española por su nombre técnico, y guarda el resultado en un fichero local. Úsala al empezar con una empresa nueva, cuando falte el perfil o cuando el usuario diga «configura mi empresa», «perfil fiscal» o «/fiscal-odoo perfil».",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "parentPlugin": "fiscal-odoo",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "flexport-ci-integration",
       "name": "flexport-ci-integration",
       "description": "Gate Flexport integrations in CI with credential-free contract tests and an optional protected read-only smoke lane. Use when adding REST, MCP, webhook, version, or mutation safety checks. Trigger with: \"test Flexport in CI\", \"Flexport contract tests\", \"secure Flexport CI\".",
@@ -32703,7 +32775,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2725,
+  "count": 2731,
   "categories": [
     "ai-agency",
     "ai-ml",
