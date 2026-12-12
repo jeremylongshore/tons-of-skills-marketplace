@@ -2776,7 +2776,11 @@ plugins/skill-enhancers/research-to-deploy/skills/research-to-deploy,A,100
 plugins/skill-enhancers/search-to-slack/skills/search-to-slack,A,92
 plugins/skill-enhancers/skill-creator/skills/agent-creator,A,94
 plugins/skill-enhancers/skill-creator/skills/skill-creator,A,93
-plugins/skill-enhancers/validate-plugin/skills/validate-plugin,A,97
+plugins/skill-enhancers/validate-plugin/skills/validate-agent,A,94
+plugins/skill-enhancers/validate-plugin/skills/validate-hook,A,91
+plugins/skill-enhancers/validate-plugin/skills/validate-marketplace,A,92
+plugins/skill-enhancers/validate-plugin/skills/validate-mcp,A,92
+plugins/skill-enhancers/validate-plugin/skills/validate-plugin,A,93
 plugins/skill-enhancers/web-to-github-issue/skills/creating-github-issues-from-web-research,A,96
 plugins/skill-enhancers/zero-tech-debt/skills/zero-tech-debt,A,99
 plugins/testing/accessibility-test-scanner/skills/scanning-accessibility,A,98

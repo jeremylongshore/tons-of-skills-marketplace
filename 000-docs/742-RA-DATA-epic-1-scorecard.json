@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2870,
+        "A": 2874,
         "B": 160,
         "C": 124,
         "D": 154,
         "F": 4
       },
-      "rows": 3312
+      "rows": 3316
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2812
+        "raw_tracked_plugin_skill_files": 2816
       }
     },
     "2": {
@@ -95,13 +95,13 @@
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4631,
+            "files": 4635,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 583,
-            "skills": 3312
+            "skills": 3316
           },
           "validated_plugin_manifests": 591,
-          "validator_reported_mixed_denominator_percent": 44.7
+          "validator_reported_mixed_denominator_percent": 44.6
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2870,
+            "A": 2874,
             "B": 160,
             "C": 124,
             "D": 154,
             "F": 4
           },
-          "rows": 3312
+          "rows": 3316
         }
       }
     },
@@ -131,7 +131,7 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2870,
+          "A": 2874,
           "B": 160,
           "C": 124,
           "D": 154,
@@ -144,7 +144,7 @@
           "D": 4.6,
           "F": 0.1
         },
-        "rows": 3312
+        "rows": 3316
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3312
+        "skill_summary_rows": 3316
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3312,
+        "skill_rows": 3316,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "9b2026a479a04b3bd510fc9df290f28c09e32f9d4f2ae705a1216840df72948c"
+        "validator_sha256": "90ecb6357caf2a435a27561895827cd53800e666295b629a2f9c66e022d43350"
       }
     },
     "8": {
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3301,
+        "declared": 3305,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3312,
+        "rows": 3316,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 462,
+        "distinct_values": 466,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -417,7 +417,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2033,
+            "count": 2032,
             "value": "Designed for Claude Code"
           },
           {
@@ -455,6 +455,22 @@
           {
             "count": 1,
             "value": "Designed for Claude Code, Codex, Cursor, and GitHub Copilot; works in any agent that can read project files and fetch a URL."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Needs Python 3 with pyyaml and a checkout of the marketplace repository."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Needs Python 3 with pyyaml and jq. The official check needs the claude CLI."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Needs jq and Python 3."
+          },
+          {
+            "count": 2,
+            "value": "Designed for Claude Code. Needs jq. The official check needs the claude CLI."
           },
           {
             "count": 1,
@@ -2500,7 +2516,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2426
+            "value": 2430
           },
           {
             "cohort": "curriculum",
@@ -2508,15 +2524,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2434
+            "value": 2438
           },
           {
             "cohort": "graded",
-            "value": 3312
+            "value": 3316
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2721
+            "value": 2725
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3757,17 +3773,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-164.json",
+        "freshie/reports/run-delta-165.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "0p2d42ehr3m373ookn6ibc0lcu15fmg4",
-        "header_total_skills": 2736,
-        "run_id": 164,
+        "dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
+        "header_total_skills": 2739,
+        "run_id": 165,
         "skill_row_delta": 0,
-        "skill_rows": 2736,
+        "skill_rows": 2739,
         "target_skill_row_delta": 0
       }
     },
@@ -3778,32 +3794,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-164.json"
+        "freshie/reports/run-delta-165.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3312,
-        "export_dolt_commit": "0p2d42ehr3m373ookn6ibc0lcu15fmg4",
-        "export_run_id": 164,
-        "grades_csv_rows": 3312,
-        "grades_csv_sha256": "c049418a6f99c3a3f19b55bfe7a9910467ecd346a3de41f24f4afa1c3cf1835f",
+        "compliance_rows": 3316,
+        "export_dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
+        "export_run_id": 165,
+        "grades_csv_rows": 3316,
+        "grades_csv_sha256": "97d84ad379c451626e6d3be0db83e2a867ca8b023ca1ddfbdb98eed02f21654f",
         "histogram_grades": {
-          "A": 2870,
+          "A": 2874,
           "B": 160,
           "C": 124,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3312,
+        "histogram_total": 3316,
         "immutable_grade_counts": {
-          "A": 2870,
+          "A": 2874,
           "B": 160,
           "C": 124,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "0p2d42ehr3m373ookn6ibc0lcu15fmg4",
-        "inventory_run_id": 164,
+        "inventory_dolt_commit": "em2qeern7gd93a5vdev8liud6egtgglk",
+        "inventory_run_id": 165,
         "target_lag_runs": 0
       }
     },
@@ -3813,7 +3829,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-164.json",
+        "freshie/reports/run-delta-165.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3827,7 +3843,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 164,
+        "current_run_id": 165,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3851,7 +3867,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-164.json",
+        "freshie/reports/run-delta-165.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4034,9 +4050,9 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 2.74,
+        "adoption_percent": 2.73,
         "curated_copies": 66,
-        "plugin_skill_rows": 2812,
+        "plugin_skill_rows": 2816,
         "source_eval_specs": 77,
         "tracked_eval_specs": 143
       }

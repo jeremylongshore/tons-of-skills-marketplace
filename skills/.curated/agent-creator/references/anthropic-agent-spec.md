@@ -24,8 +24,12 @@ Only `name` and `description` are required.
 | `isolation` | No | `worktree` — run in temporary git worktree |
 | `color` | No | Display color: `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `cyan` |
 | `initialPrompt` | No | Auto-submitted as first user turn when running as main agent via `--agent` |
+| `autoCompactWindow` | No | Token count at which the subagent compacts its context; an integer of 100000 or more |
+| `omitClaudeMd` | No | Set to `true` to start the subagent without the project instruction files |
 
-Total: 16 fields in Anthropic's public supported-frontmatter table.
+Total: 18 fields in Anthropic's public supported-frontmatter table (read 2026-12-12). `tools` and
+`disallowedTools` each accept a comma-separated string or a YAML list; the marketplace house form
+is the list.
 
 ## Runtime Experimental Extension
 
@@ -59,6 +63,7 @@ Claude Code ignores these fields on plugin agents (`plugins/*/agents/*.md`):
 - `hooks` — ignored when loading from plugin
 - `mcpServers` — ignored when loading from plugin
 - `permissionMode` — ignored when loading from plugin
+- `initialPrompt` — ignored when loading from plugin
 
 These are standalone-only features. If needed, copy the agent to `.claude/agents/` or `~/.claude/agents/`.
 

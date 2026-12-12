@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 429,
-    "totalSkills": 2721,
+    "totalSkills": 2725,
     "totalCommands": 82,
     "pluginsWithSkills": 395,
     "byCategory": {
@@ -10270,17 +10270,21 @@
       "slug": "validate-plugin",
       "name": "validate-plugin",
       "displayName": "validate plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
-      "version": "1.8.0",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
+      "version": "1.9.0",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "hasSkills": true,
-      "skillCount": 1,
+      "skillCount": 5,
       "commandCount": 0,
       "installCommand": "/plugin install validate-plugin@claude-code-plugins-plus",
       "sourcePath": "./plugins/skill-enhancers/validate-plugin",

@@ -6,9 +6,9 @@
   },
   "stats": {
     "totalPlugins": 429,
-    "totalSkills": 2721,
+    "totalSkills": 2725,
     "totalDocs": 25,
-    "totalItems": 3175,
+    "totalItems": 3179,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -13452,28 +13452,32 @@
       "slug": "validate-plugin",
       "name": "validate-plugin",
       "displayName": "validate plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 1,
-      "verificationScore": 97,
+      "skillCount": 5,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "validate plugin validate claude code plugin structure against official anthropic spec and intent solutions enterprise standard with 100-point grading. skill-enhancers validation plugin-development quality-assurance linting"
+      "searchText": "validate plugin audit a claude code plugin and each of its parts (agents, hooks, mcp servers, marketplace catalog) and report two separate results: valid by anthropic's spec, and meets the tons of skills marketplace tier. skill-enhancers validation plugin-development quality-assurance linting hooks mcp agents marketplace"
     },
     {
       "type": "plugin",
@@ -71992,6 +71996,26 @@
     },
     {
       "type": "skill",
+      "id": "validate-agent",
+      "slug": "validate-agent",
+      "name": "validate-agent",
+      "description": "Validate a Claude Code subagent file against Anthropic's sub-agents specification and the Tons of Skills house rules for agents, and say which of the two each finding belongs to. Checks required and banned fields, value ranges, fields Claude Code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. Use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. Trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(python3:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.9.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-agent validate a claude code subagent file against anthropic's sub-agents specification and the tons of skills house rules for agents, and say which of the two each finding belongs to. checks required and banned fields, value ranges, fields claude code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\". skill-enhancers read glob bash(python3:*) "
+    },
+    {
+      "type": "skill",
       "id": "validate-consistency",
       "slug": "validate-consistency",
       "name": "validate-consistency",
@@ -72016,26 +72040,91 @@
     },
     {
       "type": "skill",
-      "id": "validate-plugin",
-      "slug": "validate-plugin",
-      "name": "validate-plugin",
-      "description": "Validate a Claude Code plugin directory against the official Anthropic spec and Intent Solutions enterprise standard. Runs structural validation (plugin.json fields, file references, permissions) and content validation (SKILL.md grading, command/agent frontmatter). Use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. Trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\".",
+      "id": "validate-hook",
+      "slug": "validate-hook",
+      "name": "validate-hook",
+      "description": "Validate Claude Code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against Anthropic's hooks reference. Checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. Use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. Trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\".",
       "category": "skill-enhancers",
       "allowedTools": [
         "Read",
-        "Bash(python3:*)",
-        "Bash(jq:*)",
-        "Bash(chmod:*)",
         "Glob",
-        "Grep"
+        "Bash(jq:*)",
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.8.0",
+      "version": "1.9.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
       },
-      "searchText": "validate-plugin validate a claude code plugin directory against the official anthropic spec and intent solutions enterprise standard. runs structural validation (plugin.json fields, file references, permissions) and content validation (skill.md grading, command/agent frontmatter). use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\". skill-enhancers read bash(python3:*) bash(jq:*) bash(chmod:*) glob grep "
+      "searchText": "validate-hook validate claude code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against anthropic's hooks reference. checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\". skill-enhancers read glob bash(jq:*) bash(python3:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-marketplace",
+      "slug": "validate-marketplace",
+      "name": "validate-marketplace",
+      "description": "Validate a Claude Code marketplace catalog, the .claude-plugin/marketplace.json file, against Anthropic's marketplace reference. Checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. Use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. Trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.9.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-marketplace validate a claude code marketplace catalog, the .claude-plugin/marketplace.json file, against anthropic's marketplace reference. checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\". skill-enhancers read glob skill bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-mcp",
+      "slug": "validate-mcp",
+      "name": "validate-mcp",
+      "description": "Validate the MCP server configuration a Claude Code plugin or project declares, in a .mcp.json file or an inline mcpServers block, against Anthropic's MCP reference. Checks the transport type and its required fields, entries Claude Code would drop at load time, reserved server names, field types and credentials written in plain text. Use when reviewing a contributor's MCP configuration, auditing a plugin before release, or finding out why a server does not appear. Trigger with \"/validate-mcp\", \"validate this MCP config\", \"check .mcp.json\", \"why is my MCP server missing\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.9.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-mcp validate the mcp server configuration a claude code plugin or project declares, in a .mcp.json file or an inline mcpservers block, against anthropic's mcp reference. checks the transport type and its required fields, entries claude code would drop at load time, reserved server names, field types and credentials written in plain text. use when reviewing a contributor's mcp configuration, auditing a plugin before release, or finding out why a server does not appear. trigger with \"/validate-mcp\", \"validate this mcp config\", \"check .mcp.json\", \"why is my mcp server missing\". skill-enhancers read glob bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-plugin",
+      "slug": "validate-plugin",
+      "name": "validate-plugin",
+      "description": "Validate a Claude Code plugin directory and report two separate results: whether it passes Anthropic's plugin specification, and whether it meets the Tons of Skills marketplace tier. Runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. Use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. Trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(claude:*)",
+        "Bash(python3:*)",
+        "Bash(jq:*)",
+        "Bash(pnpm:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.9.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-plugin validate a claude code plugin directory and report two separate results: whether it passes anthropic's plugin specification, and whether it meets the tons of skills marketplace tier. runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\". skill-enhancers read glob skill bash(claude:*) bash(python3:*) bash(jq:*) bash(pnpm:*) "
     },
     {
       "type": "skill",
