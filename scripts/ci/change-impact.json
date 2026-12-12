@@ -196,7 +196,8 @@
         ".github/workflows/validate-plugins.yml",
         "000-docs/SCHEMA_CHANGELOG.md",
         "scripts/validate-skills-schema.py",
-        "scripts/check-doc-fact-assertions.mjs"
+        "scripts/check-doc-fact-assertions.mjs",
+        "scripts/spec-baseline.json"
       ],
       "target": "repo",
       "tier": "fast",

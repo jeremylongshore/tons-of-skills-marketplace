@@ -17,6 +17,10 @@ import {
   LIVE_GUIDES,
   actualCiRequiredNeeds,
   actualCuratedSources,
+  baselineFacts,
+  compareSpecClaims,
+  documentedSpecClaims,
+  validatorSetSize,
   citedWorkflowFiles,
   compareCiRequired,
   compareCurated,
@@ -199,6 +203,7 @@ test('the checker goes red when a guide cites a deleted workflow or drops a cura
     '.github/workflows/validate-plugins.yml',
     'scripts/check-doc-fact-assertions.mjs',
     'scripts/validate-skills-schema.py',
+    'scripts/spec-baseline.json',
     '000-docs/6767-b-SPEC-DR-STND-claude-skills-standard.md',
     '000-docs/SCHEMA_CHANGELOG.md',
   ];
@@ -248,4 +253,72 @@ test('the checker goes red when a guide cites a deleted workflow or drops a cura
   result = run();
   assert.equal(result.status, 1);
   assert.match(result.stderr, /curated source missing from CLAUDE\.md: publishing-skills/);
+});
+
+const BASELINE = JSON.stringify({
+  surfaces: [
+    { id: 'hooks', captured: '2026-12-12' },
+    { id: 'mcp', captured: '2026-11-30' },
+  ],
+  facts: { hookEvents: ['A', 'B', 'C'], pluginAgentIgnoredFields: 4 },
+});
+const GUIDE =
+  'The spec baseline captured 2026-11-30 lists 3 documented hook events. Claude Code ignores four fields on plugin agents.';
+
+test('baseline facts take the oldest capture date', () => {
+  assert.deepEqual(baselineFacts(BASELINE), {
+    oldestCapture: '2026-11-30',
+    hookEvents: 3,
+    pluginAgentIgnoredFields: 4,
+  });
+});
+
+test('validator set literals are counted in both spellings', () => {
+  const py = 'A = frozenset(\n    {\n        "x",\n        "y",\n    }\n)\nB = {"p", "q", "r"}\n';
+  assert.equal(validatorSetSize(py, 'A'), 2);
+  assert.equal(validatorSetSize(py, 'B'), 3);
+  assert.throws(() => validatorSetSize(py, 'C'), /literal not found/);
+});
+
+test('matching spec claims produce no problem', () => {
+  const problems = compareSpecClaims(documentedSpecClaims(GUIDE), baselineFacts(BASELINE), {
+    hookEvents: 3,
+    pluginAgentIgnoredFields: 4,
+  });
+  assert.deepEqual(problems, []);
+});
+
+test('a stale date, a wrong count and a validator that moved are each reported', () => {
+  const stale = GUIDE.replace('2026-11-30', '2026-05-08').replace('3 documented', '30 documented');
+  const problems = compareSpecClaims(documentedSpecClaims(stale), baselineFacts(BASELINE), {
+    hookEvents: 5,
+    pluginAgentIgnoredFields: 3,
+  });
+  assert.equal(problems.length, 4);
+  assert.match(problems[0], /oldestCapture = 2026-05-08, spec-baseline.json says 2026-11-30/);
+  assert.match(problems[1], /hookEvents = 30/);
+  assert.match(problems[2], /HOOK_EVENTS has 5/);
+  assert.match(problems[3], /AGENT_PLUGIN_RESTRICTED has 3/);
+});
+
+test('a guide with no spec claims is reported, never passed', () => {
+  const problems = compareSpecClaims(documentedSpecClaims('nothing'), baselineFacts(BASELINE), {
+    hookEvents: 3,
+    pluginAgentIgnoredFields: 4,
+  });
+  assert.equal(problems.length, 3);
+  assert.match(problems[0], /anchor moved/);
+});
+
+test('the live repository satisfies the spec-baseline assertions', () => {
+  const py = readFileSync(join(REPO_ROOT, 'scripts/validate-skills-schema.py'), 'utf8');
+  const problems = compareSpecClaims(
+    documentedSpecClaims(readFileSync(join(REPO_ROOT, 'CLAUDE.md'), 'utf8')),
+    baselineFacts(readFileSync(join(REPO_ROOT, 'scripts/spec-baseline.json'), 'utf8')),
+    {
+      hookEvents: validatorSetSize(py, 'HOOK_EVENTS'),
+      pluginAgentIgnoredFields: validatorSetSize(py, 'AGENT_PLUGIN_RESTRICTED'),
+    },
+  );
+  assert.deepEqual(problems, []);
 });
