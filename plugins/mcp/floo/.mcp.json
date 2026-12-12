@@ -1,0 +1,1 @@
+{"mcpServers":{"floo":{"headers":{"Authorization":"Bearer ${FLOO_KEY}"},"type":"http","url":"https://api.getfloo.com/mcp"}}}
