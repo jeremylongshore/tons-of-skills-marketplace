@@ -5,7 +5,7 @@
 > **Generated — do not edit.** Stage newly filed documents, then run
 > `node scripts/generate-docs-index.mjs`.
 
-Covers the **tracked** documentation estate (284 files). Local-only working
+Covers the **tracked** documentation estate (286 files). Local-only working
 documents are counted in doc 720 but deliberately not listed here. The inventory excludes only this
 index and `000-docs/.gitignore`.
 
@@ -266,6 +266,8 @@ index and `000-docs/.gitignore`.
 - [839-RA-DATA-ci-metrics-2026-12-11.json](839-RA-DATA-ci-metrics-2026-12-11.json)
 - [840-AA-AACR-plain-count-labels-with-visible-disclosure.md](840-AA-AACR-plain-count-labels-with-visible-disclosure.md)
 - [841-AA-AACR-site-overhaul-search-install-accessibility-services.md](841-AA-AACR-site-overhaul-search-install-accessibility-services.md)
+- [842-AT-ADEC-claude-code-platform-changelog-impact-2026-12.md](842-AT-ADEC-claude-code-platform-changelog-impact-2026-12.md)
+- [842a-RA-DATA-claude-code-authoring-changes-2-1-137-to-2-1-346.json](842a-RA-DATA-claude-code-authoring-changes-2-1-137-to-2-1-346.json)
 - [20260131-RL-REPT-claude-code-plugins-v4.14.0.md](20260131-RL-REPT-claude-code-plugins-v4.14.0.md)
 - [6767-a-SPEC-DR-STND-claude-code-plugins-standard.md](6767-a-SPEC-DR-STND-claude-code-plugins-standard.md)
 - [6767-b-SPEC-DR-STND-claude-skills-standard.md](6767-b-SPEC-DR-STND-claude-skills-standard.md)

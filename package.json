@@ -32,6 +32,7 @@
     "validate:jrig-db-boundary": "node --test scripts/check-jrig-db-boundary.test.mjs && node scripts/check-jrig-db-boundary.mjs",
     "validate:changelog-coverage": "node --test scripts/check-changelog-coverage.test.mjs && node scripts/check-changelog-coverage.mjs",
     "validate:stats-freshness": "node --test scripts/check-stats-freshness.test.mjs scripts/fetch-npm-stats.test.mjs && node scripts/check-stats-freshness.mjs --report",
+    "validate:spec-freshness": "node --test scripts/refresh-spec-snapshots.test.mjs && node scripts/refresh-spec-snapshots.mjs",
     "validate:sources-lock-parity": "node --test scripts/check-sources-lock-parity.test.mjs && node scripts/check-sources-lock-parity.mjs",
     "validate:mirror-licenses": "node scripts/check-mirror-licenses.mjs",
     "validate:mirror-file-ownership": "node --test scripts/check-mirror-file-ownership.test.mjs && node scripts/check-mirror-file-ownership.mjs",
