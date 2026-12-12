@@ -196,3 +196,25 @@ test('rollback reloads Caddy only when the restored config validates', () => {
   assert.equal(bad.status, 70);
   assert.match(bad.stderr, /CRITICAL: .* does not validate; NOT reloading Caddy/);
 });
+
+test('after a successful install only the newest backups of the target are kept', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'skill-redirect-prune-'));
+  const target = join(directory, 'tonsofskills-redirects.caddy');
+  writeFileSync(target, 'live\n');
+  const stamps = Array.from({ length: 14 }, (_, i) => `202612${String(i + 1).padStart(2, '0')}T000000Z`);
+  for (const stamp of stamps) writeFileSync(`${target}.bak.${stamp}`, stamp);
+  // Look-alikes that are not this installer's backups must survive.
+  const strangers = [`${target}.bak.manual`, `${target}.bak-2026-09-04`, join(directory, 'Caddyfile.bak.20261201T000000Z')];
+  for (const path of strangers) writeFileSync(path, 'keep');
+  const script = `
+    set -euo pipefail
+    eval "$(sed -n '/^prune_backups()/,/^}/p' '${installer}')"
+    TARGET='${target}' REDIRECT_BACKUP_KEEP=3 prune_backups
+  `;
+  const result = spawnSync('bash', ['-c', script], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const left = stamps.filter((stamp) => existsSync(`${target}.bak.${stamp}`));
+  assert.deepEqual(left, stamps.slice(-3));
+  for (const path of [target, ...strangers]) assert.equal(existsSync(path), true, path);
+  rmSync(directory, { recursive: true, force: true });
+});

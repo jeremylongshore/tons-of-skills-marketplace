@@ -49,7 +49,7 @@ if (manifest?.plugins) {
 
   .cowork-card {
     background: var(--card);
-    border: 2px solid var(--brand-light-gray, #e5e7eb);
+    border: 2px solid var(--rule);
     border-radius: 0;
     padding: 1.5rem;
     text-decoration: none;
@@ -80,7 +80,7 @@ if (manifest?.plugins) {
   }
 
   .cowork-description {
-    color: var(--brand-mid-gray, #6b7280);
+    color: var(--ink-2);
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
@@ -94,12 +94,12 @@ if (manifest?.plugins) {
   }
 
   .cowork-stat {
-    background: var(--brand-light, #f8f9fa);
+    background: var(--panel-2);
     padding: 0.2rem 0.6rem;
     border-radius: 0;
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--brand-mid-gray, #6b7280);
+    color: var(--ink-2);
   }
 
   .cowork-footer {
@@ -107,7 +107,7 @@ if (manifest?.plugins) {
     justify-content: space-between;
     align-items: center;
     padding-top: 0.75rem;
-    border-top: 1px solid var(--brand-light-gray, #e5e7eb);
+    border-top: 1px solid var(--rule);
     margin-top: auto;
   }
 
@@ -116,9 +116,9 @@ if (manifest?.plugins) {
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 1rem;
-    background: var(--primary);
-    color: #0a0a0c;
-    border: none;
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--primary);
     border-radius: 0;
     font-size: 0.85rem;
     font-weight: 600;
@@ -129,7 +129,7 @@ if (manifest?.plugins) {
   }
 
   .download-btn:hover {
-    background: var(--primary-dark);
+    background: var(--signal-tint);
     transform: scale(1.02);
   }
 
@@ -179,15 +179,15 @@ if (manifest?.plugins) {
 
         {bundle && (
           <div class="cowork-stats">
-            <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundle.pluginCount.toLocaleString()} Cowork-package-local plugins</span>
-            {hasBundleSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundleSkillCount.toLocaleString()} Cowork-package-local skills</span>}
+            <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundle.pluginCount.toLocaleString()} plugins</span>
+            {hasBundleSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{bundleSkillCount.toLocaleString()} skills</span>}
           </div>
         )}
 
         {plugin && (
           <div class="cowork-stats">
-            {hasPluginSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{pluginSkillCount.toLocaleString()} Cowork-package-local skills</span>}
-            {plugin.commands > 0 && <span class="cowork-stat" data-count-provenance="cowork-package-local">{plugin.commands.toLocaleString()} Cowork-package-local commands</span>}
+            {hasPluginSkills && <span class="cowork-stat" data-count-provenance="cowork-package-local">{pluginSkillCount.toLocaleString()} skills</span>}
+            {plugin.commands > 0 && <span class="cowork-stat" data-count-provenance="cowork-package-local">{plugin.commands.toLocaleString()} commands</span>}
           </div>
         )}
 
@@ -220,7 +220,7 @@ if (manifest?.plugins) {
 
     const toast = document.createElement('div');
     toast.textContent = 'Downloading ' + category + ' pack...';
-    toast.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#1a1a1a;color:white;padding:1rem 1.5rem;border-radius: 0;font-size:0.9rem;z-index:1000;animation:coworkFade 2.5s ease-in-out;';
+    toast.style.cssText = 'position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:1rem 1.5rem;border-radius: 0;font-size:0.9rem;z-index:1000;animation:coworkFade 2.5s ease-in-out;';
     document.body.appendChild(toast);
     setTimeout(function() { toast.remove(); }, 2500);
 

@@ -207,12 +207,12 @@ CI runs the following checks on every PR:
 - **Marketplace build and route validation** -- The Astro site must build successfully with all plugin routes resolving.
 - **Frontmatter validation** -- Commands, agents, and skills must have valid YAML frontmatter.
 - **Submission docs** -- A PR adding a new plugin must include the docs for its tier (`check-submission-docs`; see "What a submission must include" above).
-- **PR title convention** -- Because we squash-merge, your PR title becomes the commit that lands on `main`, so `commit-scope-check` lints it as a Conventional Commit: `type(scope): subject`. Allowed types and scopes live in [`.github/.commit-rules.json`](.commit-rules.json) (the scopes are the maintainer areas from [GOVERNANCE.md](../GOVERNANCE.md)). Scope is optional — `docs: fix a typo` is fine — but a scope you do use must be a registered area (or you add it to that file in the same PR).
+- **PR title convention** -- Because we squash-merge, your PR title becomes the commit that lands on `main`, so `commit-scope-check` lints it as a Conventional Commit: `type(scope): subject`. Allowed types and scopes live in [`.github/.commit-rules.json`](.commit-rules.json) (the scopes are the maintainer areas from [GOVERNANCE.md](../GOVERNANCE.md)). Scope is optional — `docs: fix a typo` is fine — but a scope you do use must be a registered area (or you add it to that file in the same PR). If the title check fails, correct the title and re-run the failed job; it reads the current title, so no new push is needed.
 - **CODEOWNERS drift** -- If you set a plugin's optional `maintainer` field in `marketplace.extended.json`, run `node scripts/generate-codeowners.mjs` so the per-plugin owner block stays in sync (`codeowners-drift`).
 
 Marketplace-UI PRs additionally run Playwright E2E tests (chromium, webkit, mobile viewports) — but those are path-filtered to the `marketplace/` UI surface and advisory (they also run on every push to `main`), so don't expect them on a plugin or docs PR.
 
-Run the marketplace-tier validator on your plugin plus `./scripts/quick-test.sh` locally to catch the most common issues before pushing. quick-test is a fast sanity check, not the full CI suite — catalog-sync drift, unicode hygiene, markdownlint, the synced-content scanner, and the submission-docs gate only run in CI.
+Run `pnpm run check:changed` before pushing. It runs the checks that apply to the files you changed (the marketplace-tier validator on each changed skill, unicode hygiene, markdownlint, formatting, lint and more), names the CI job each one corresponds to, and exits non-zero if any fails. `pnpm run check:changed -- --explain` shows what would run and why. It is not the full CI suite: the supply-chain scanner, the site build, the full test suites and the submission-docs gate only run in CI, and the command lists which of those your change will meet. To check your pull request title before opening it: `pnpm run check:changed -- --title "feat(scope): subject"`.
 
 The pre-push hook also runs focused, read-only checks: actionlint for changed workflows,
 matching Node/Python CI unit suites, and typechecking for affected first-party packages.
@@ -230,8 +230,8 @@ unavailable comparison evidence and scheduled scans retain full link coverage.
 ### What happens when you open the PR
 
 1. GitHub runs the CI gate. Three checks are required: **`ci-required`** (aggregates every gate job in `validate-plugins.yml`), **`gitleaks`** (secret scan) and **`skill-conform`** (its own workflow, run over the whole skill corpus). **Those three are the gate**: your PR is mergeable once they're green.
-2. **Greptile** (the repo's AI reviewer) posts inline comments. Treat its findings like any review: address them, or reply if you think it got something wrong and a human will weigh in. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
-3. A maintainer gets a Slack ping and follows up.
+2. No automated reviewer posts on pull requests at the moment, and the pre-screen's status and comment are switched off, so the check results are your feedback: open a failed job to see what it wants. If an AI review does appear, treat it like any review: address it, or reply if you think it got something wrong. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
+3. A maintainer reads the pull request and follows up there.
 4. Push fixes; the required checks re-run on each push.
 5. Once the required checks pass and any review threads are resolved, a maintainer reviews and merges.
 

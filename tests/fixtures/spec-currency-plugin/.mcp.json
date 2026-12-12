@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fixture-server": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/server.js"],
+      "alwaysLoad": false
+    }
+  }
+}

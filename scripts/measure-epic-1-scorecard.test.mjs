@@ -352,6 +352,41 @@ test('writer discovery matches exact basenames instead of catalog suffixes', (t)
   );
 });
 
+test('a Python producer that writes with write_text is still discovered', (t) => {
+  const base = fixture(t);
+  put(base.root, 'marketplace/src/data/beta.json', '{}');
+  put(
+    base.root,
+    'scripts/generate-beta.py',
+    "from pathlib import Path\nPath('marketplace/src/data/beta.json').write_text('{}')\n",
+  );
+  base.paths.push('marketplace/src/data/beta.json', 'scripts/generate-beta.py');
+
+  const artifacts = buildExtendedScorecardRows(input(base))[22].values.artifacts;
+  assert.deepEqual(
+    artifacts.find((entry) => entry.path === 'marketplace/src/data/beta.json')?.producers,
+    ['scripts/generate-beta.py'],
+  );
+});
+
+test('a long single-statement source does not change the result or stall the measurement', (t) => {
+  const plain = buildExtendedScorecardRows(input(fixture(t)))[22].values.artifacts;
+
+  // A minified bundle: one statement, no line break, no semicolon, no write call.
+  // Scanning it for Python write targets used to take time that grew with the
+  // square of its length, on every candidate artifact.
+  const base = fixture(t);
+  put(base.root, 'scripts/vendor/bundle.min.mjs', `export default [${'0,'.repeat(150_000)}0]\n`);
+  base.paths.push('scripts/vendor/bundle.min.mjs');
+  const started = process.hrtime.bigint();
+  const withBundle = buildExtendedScorecardRows(input(base))[22].values.artifacts;
+  const seconds = Number(process.hrtime.bigint() - started) / 1e9;
+
+  assert.deepEqual(withBundle, plain);
+  // Unguarded, this input takes minutes; the bound is loose enough for a loaded runner.
+  assert.ok(seconds < 20, `took ${seconds.toFixed(1)}s`);
+});
+
 test('counts only producer-integrated workflow checks as artifact drift gates', (t) => {
   const base = fixture(t);
   put(

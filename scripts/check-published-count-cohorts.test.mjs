@@ -1174,12 +1174,18 @@ test('shared vendor contracts reject added route counts and missing or duplicate
   const routePath = 'marketplace/src/pages/learn/apollo/index.astro';
   const component = fs.readFileSync(path.join(repositoryRoot, componentPath), 'utf8');
   const adapter = fs.readFileSync(path.join(repositoryRoot, routePath), 'utf8');
+  const liveClassifications = JSON.parse(
+    fs.readFileSync(path.join(repositoryRoot, 'scripts/published-count-cohorts.json'), 'utf8'),
+  ).classifications;
   const fixture = (componentSource = component, routeSource = adapter) =>
-    makeFixture({
-      deferredGroups: [group],
-      files: { [componentPath]: componentSource, [routePath]: routeSource },
-    });
-  equal(check(fixture()).allow, true);
+    withClassifications(
+      makeFixture({
+        deferredGroups: [group],
+        files: { [componentPath]: componentSource, [routePath]: routeSource },
+      }),
+      liveClassifications,
+    );
+  equal(check(fixture()).allow, true, JSON.stringify(check(fixture()).findings));
 
   const localCount = fixture(component, `${adapter}\n<p>{vendor.skillCount} skills</p>\n`);
   equal(findingCode(check(localCount)), 'UNREGISTERED_PUBLIC_COUNT');
@@ -1210,4 +1216,214 @@ test('learning hub separates aggregate and vendor-pack-local claims', () => {
   );
   equal(group.claims.filter((claim) => claim.classification === 'vendor-pack-local').length, 2);
   equal(check(repositoryRoot).allow, true);
+});
+
+// Owner decision 2026-12-11: plain visible labels ("2,411 skills") are allowed only
+// when the count keeps its cohort tag and a visible "What does this count?"
+// disclosure naming the cohort sits beside it. Labels that name the cohort keep
+// working unchanged.
+function withClassifications(root, classifications) {
+  const registryPath = path.join(root, 'scripts/published-count-cohorts.json');
+  const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));
+  registry.classifications = classifications;
+  fs.writeFileSync(registryPath, `${JSON.stringify(registry, null, 2)}\n`);
+  return root;
+}
+
+const localEntity = {
+  'local-entity': {
+    label: 'local-entity',
+    description: 'Skills inside one plugin.',
+    command: 'node scripts/check-published-count-cohorts.mjs --json',
+  },
+};
+
+test('a plain enforced label passes only with the cohort disclosure beside the count', () => {
+  const plain = enforcedSurface({ label: 'skills' });
+  const beside = makeFixture({
+    surfaces: [plain],
+    source: validSource().replace(' marketplace-visible skills', ' skills'),
+  });
+  equal(check(beside).allow, true);
+
+  const far = makeFixture({
+    surfaces: [plain],
+    source: [
+      '---',
+      'const totalSkills = 3068;',
+      '---',
+      '<strong>{fmt(totalSkills)}</strong> skills',
+      ...Array.from({ length: 13 }, () => '<p>Unrelated copy</p>'),
+      '<CountProvenance cohort="marketplace-visible" />',
+      '',
+    ].join('\n'),
+  });
+  equal(findingCode(check(far)), 'COHORT_DISCLOSURE_NOT_BESIDE_COUNT');
+
+  // A repeat far from the disclosure passes when it names the cohort inline.
+  const namedRepeat = makeFixture({
+    surfaces: [plain],
+    source: [
+      '---',
+      'const totalSkills = 3068;',
+      '---',
+      '<strong>{fmt(totalSkills)}</strong> skills',
+      '<CountProvenance cohort="marketplace-visible" />',
+      ...Array.from({ length: 13 }, () => '<p>Unrelated copy</p>'),
+      '<p>All {fmt(totalSkills)} marketplace-visible skills are free.</p>',
+      '',
+    ].join('\n'),
+  });
+  equal(check(namedRepeat).allow, true);
+
+  const notADisclosure = makeFixture({
+    surfaces: [
+      enforcedSurface({
+        label: 'skills',
+        provenance: '<span data-cohort="marketplace-visible" />',
+      }),
+    ],
+    source: validSource()
+      .replace(' marketplace-visible skills', ' skills')
+      .replace(
+        '<CountProvenance cohort="marketplace-visible" />',
+        '<span data-cohort="marketplace-visible" />',
+      ),
+  });
+  equal(findingCode(check(notADisclosure)), 'COHORT_LABEL_MISMATCH');
+
+  const commentedDisclosure = makeFixture({
+    surfaces: [plain],
+    source: validSource()
+      .replace(' marketplace-visible skills', ' skills')
+      .replace(
+        '<CountProvenance cohort="marketplace-visible" />',
+        '<!-- <CountProvenance cohort="marketplace-visible" /> -->',
+      ),
+  });
+  equal(findingCode(check(commentedDisclosure)), 'INVALID_PROVENANCE_COUNT');
+});
+
+test('a plain local label needs a registered classification and a rendered disclosure', () => {
+  const claim = {
+    path: 'marketplace/src/pages/group-claim.astro',
+    expression: 'catalog.count',
+    classification: 'local-entity',
+    owner: 'E1.6 follow-up',
+    reason: 'The count belongs to one local entity.',
+    label: 'skills',
+    provenance: 'data-count-provenance="local-entity"',
+    command: 'node scripts/check-published-count-cohorts.mjs --json',
+    contract: '<span data-count-provenance="local-entity">{catalog.count} skills</span>',
+    sink: 'rendered',
+    function: 'Astro',
+    call: 'Astro',
+  };
+  const group = {
+    classification: 'local-entity',
+    owner: 'E1.6',
+    reason: 'Fixture.',
+    claims: [claim],
+  };
+  const counted = '<span data-count-provenance="local-entity">{catalog.count} skills</span>\n';
+  const disclosed = `${counted}<CountProvenance classification="local-entity" class="left" />\n`;
+
+  const unregistered = makeFixture({ deferredGroups: [group], files: { [claim.path]: disclosed } });
+  equal(findingCode(check(unregistered)), 'LOCAL_LABEL_MISMATCH');
+
+  const ok = withClassifications(
+    makeFixture({ deferredGroups: [group], files: { [claim.path]: disclosed } }),
+    localEntity,
+  );
+  equal(check(ok).allow, true);
+
+  const undisclosed = withClassifications(
+    makeFixture({ deferredGroups: [group], files: { [claim.path]: counted } }),
+    localEntity,
+  );
+  equal(findingCode(check(undisclosed)), 'LOCAL_LABEL_UNDISCLOSED');
+
+  const scriptOnly = withClassifications(
+    makeFixture({
+      deferredGroups: [group],
+      files: {
+        [claim.path]: `${counted}<script>const x = '<CountProvenance classification="local-entity" />';</script>\n`,
+      },
+    }),
+    localEntity,
+  );
+  equal(findingCode(check(scriptOnly)), 'LOCAL_LABEL_UNDISCLOSED');
+
+  const pageWithDisclosedBy = withClassifications(
+    makeFixture({
+      deferredGroups: [
+        { ...group, claims: [{ ...claim, disclosedBy: ['marketplace/src/pages/index.astro'] }] },
+      ],
+      files: { [claim.path]: counted },
+    }),
+    localEntity,
+  );
+  equal(findingCode(check(pageWithDisclosedBy)), 'INVALID_LOCAL_DISCLOSURE');
+});
+
+test('a component with a plain local label is covered by every page that renders it', () => {
+  const componentPath = 'marketplace/src/components/Card.astro';
+  const pageA = 'marketplace/src/pages/a.astro';
+  const pageB = 'marketplace/src/pages/b.astro';
+  const claim = {
+    path: componentPath,
+    expression: 'skillCount.toLocaleString()',
+    classification: 'local-entity',
+    owner: 'E1.6 follow-up',
+    reason: 'One plugin card.',
+    label: 'skills',
+    provenance: 'data-count-provenance="local-entity"',
+    command: 'node scripts/check-published-count-cohorts.mjs --json',
+    contract:
+      '<span data-count-provenance="local-entity">{skillCount.toLocaleString()} skills</span>',
+    sink: 'rendered',
+    function: 'Astro',
+    call: 'Astro',
+    disclosedBy: [pageA, pageB],
+  };
+  const group = {
+    classification: 'local-entity',
+    owner: 'E1.6',
+    reason: 'Fixture.',
+    claims: [claim],
+  };
+  const card =
+    '<span data-count-provenance="local-entity">{skillCount.toLocaleString()} skills</span>\n';
+  const page = '<Card />\n<CountProvenance classification="local-entity" />\n';
+  const fixture = (files) =>
+    withClassifications(
+      makeFixture({ deferredGroups: [group], files: { [componentPath]: card, ...files } }),
+      localEntity,
+    );
+
+  equal(check(fixture({ [pageA]: page, [pageB]: page })).allow, true);
+  equal(
+    findingCode(check(fixture({ [pageA]: page, [pageB]: '<Card />\n' }))),
+    'LOCAL_DISCLOSURE_MISSING',
+  );
+  equal(
+    findingCode(
+      check(
+        fixture({ [pageA]: page, [pageB]: page, 'marketplace/src/pages/c.astro': '<Card />\n' }),
+      ),
+    ),
+    'LOCAL_DISCLOSURE_NOT_COVERED',
+  );
+});
+
+test('registered classifications fail closed on contradiction', () => {
+  const root = makeFixture();
+  withClassifications(root, { graded: { ...localEntity['local-entity'], label: 'graded' } });
+  equal(findingCode(check(root)), 'INVALID_CLASSIFICATION');
+  withClassifications(root, { 'local-entity': { ...localEntity['local-entity'], label: 'other' } });
+  equal(findingCode(check(root)), 'INVALID_CLASSIFICATION');
+  withClassifications(root, {
+    'local-entity': { ...localEntity['local-entity'], command: 'true' },
+  });
+  equal(findingCode(check(root)), 'INVALID_CLASSIFICATION');
 });

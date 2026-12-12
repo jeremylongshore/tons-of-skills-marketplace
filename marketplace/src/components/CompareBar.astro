@@ -68,7 +68,7 @@
   }
 
   .compare-count {
-    background: var(--brand-light);
+    background: var(--panel-2);
     color: var(--primary);
     padding: 0.25rem 0.75rem;
     border-radius: 0;
@@ -88,7 +88,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    background: var(--brand-light);
+    background: var(--panel-2);
     padding: 0.5rem 0.75rem;
     border-radius: 0;
     font-size: 0.9rem;
@@ -106,7 +106,7 @@
   .compare-item-type {
     font-size: 0.7rem;
     text-transform: uppercase;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     padding: 0.15rem 0.4rem;
     background: var(--card);
     border-radius: 0;
@@ -148,8 +148,8 @@
 
   .compare-btn.secondary {
     background: var(--card);
-    border: 1px solid var(--brand-light-gray);
-    color: var(--brand-dark);
+    border: 1px solid var(--rule);
+    color: var(--ink);
   }
 
   .compare-btn.secondary:hover {
@@ -160,11 +160,11 @@
   .compare-btn.primary {
     background: var(--primary);
     border: none;
-    color: #0a0a0c;
+    color: var(--bg);
   }
 
   .compare-btn.primary:hover:not(.disabled) {
-    background: var(--primary-dark);
+    text-decoration: underline;
   }
 
   .compare-btn.primary.disabled {
@@ -357,8 +357,8 @@
         bottom: 6rem;
         left: 50%;
         transform: translateX(-50%);
-        background: #1a1a1a;
-        color: white;
+        background: var(--ink);
+        color: var(--bg);
         padding: 0.75rem 1.25rem;
         border-radius: 0;
         font-size: 0.9rem;

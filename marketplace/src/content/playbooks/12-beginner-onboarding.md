@@ -2,8 +2,6 @@
 title: "Beginner Onboarding"
 description: "Complete getting-started guide: install plugins, run your first skill, customize your setup. From zero to productive in 15 minutes."
 category: "Getting Started"
-wordCount: 2200
-readTime: 11
 featured: true
 order: 12
 tags: ["onboarding", "getting-started", "installation", "beginner", "quickstart"]
@@ -49,7 +47,7 @@ claude</code></pre>
 
 <h3>The Tons of Skills Marketplace</h3>
 
-<p>The <a href="https://tonsofskills.com">Tons of Skills marketplace</a> hosts 346+ plugins with 1,900+ skills covering everything from code review to DevOps to SaaS integrations.</p>
+<p>The <a href="https://tonsofskills.com">Tons of Skills marketplace</a> hosts plugins and skills covering everything from code review to DevOps to SaaS integrations.</p>
 
 <h3>Install the Marketplace Plugin</h3>
 
@@ -177,8 +175,8 @@ claude</code></pre>
 
 <h3>Install the Supabase Pack</h3>
 
-<pre><code class="language-bash"># Install a SaaS pack
-/plugin marketplace add jeremylongshore/claude-code-plugins --path plugins/saas-packs/supabase-pack</code></pre>
+<pre><code class="language-bash"># Install a SaaS pack (after adding the marketplace above)
+/plugin install supabase-pack@claude-code-plugins-plus</code></pre>
 
 <p>Once installed, you get instant access to Supabase-specific skills:</p>
 
@@ -243,11 +241,11 @@ model: haiku     # Fastest, for simple lookups</code></pre>
 
 <p>Install individual plugins for specific needs:</p>
 
-<pre><code class="language-bash"># Install a specific plugin by path
-/plugin marketplace add jeremylongshore/claude-code-plugins --path plugins/ai-ml/vertex-ai-validator
+<pre><code class="language-bash"># Install one plugin by name
+/plugin install git-commit-smart@claude-code-plugins-plus
 
-# Install from a different repository
-/plugin add github-username/plugin-repo</code></pre>
+# Add a different marketplace, then install from it
+/plugin marketplace add github-username/plugin-repo</code></pre>
 
 <h3>Project-Level Configuration</h3>
 
@@ -300,11 +298,15 @@ model: haiku     # Fastest, for simple lookups</code></pre>
 <td>List all active skills</td>
 </tr>
 <tr>
-<td><code>/plugins</code></td>
-<td>List installed plugins</td>
+<td><code>/plugin</code></td>
+<td>Open the plugin panel (Installed tab lists yours)</td>
 </tr>
 <tr>
 <td><code>/plugin marketplace add ...</code></td>
+<td>Add a marketplace (once)</td>
+</tr>
+<tr>
+<td><code>/plugin install name@claude-code-plugins-plus</code></td>
 <td>Install a plugin</td>
 </tr>
 </tbody>

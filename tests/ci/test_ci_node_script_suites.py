@@ -1,8 +1,9 @@
 """Run CI-tooling Node unit suites in the Python CI lane.
 
-These suites test read-only tooling that CI speed and CI-register changes
-depend on: the run-cost baseline collector and the swallows-register refresh
-tool. They run here rather than as workflow steps because the Python test job
+These suites test tooling that CI speed and CI-register changes depend on:
+the run-cost baseline collector, the swallows-register refresh tool, the
+changed-scope local check runner with its path policy, and the commit-subject
+rules shared by the local hook and the pull request title check. They run here rather than as workflow steps because the Python test job
 already installs the root Node dependencies, and every added workflow step has
 to be re-bound in the register the second suite maintains.
 """
@@ -15,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SUITES = (
     "scripts/ci/measure-ci-runs.test.mjs",
     "scripts/refresh-ci-correctness-swallows.test.mjs",
+    "scripts/ci/check-changed.test.mjs",
+    "scripts/ci/commit-rules.test.mjs",
 )
 
 

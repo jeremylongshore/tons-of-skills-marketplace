@@ -18,7 +18,7 @@ description: 'Create production-grade agent .md files aligned with the current A
   '
 allowed-tools: Read,Write,Edit,Glob,Grep,Bash(python:*),Bash(python3:*),AskUserQuestion,Agent
 argument-hint: "<create|validate> [agent path or requirements]"
-version: 5.25.0
+version: 5.26.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags:
@@ -108,6 +108,7 @@ Use known requirements; use AskUserQuestion only for missing decisions:
 - `hooks` — NOT supported in plugin agents (use plugin-level hooks)
 - `mcpServers` — NOT supported in plugin agents
 - `permissionMode` — standalone only, NOT plugin agents
+- `initialPrompt` — ignored on plugin agents; it only applies to an agent run as the main session agent
 
 ### Step 2: Plan the Agent
 
@@ -248,7 +249,7 @@ standalone agents; upstream-minimum examples do not satisfy this overlay.
 | `description` present | 20-1536 chars under the IS contract; concise and selection-specific |
 | No invalid fields | None of: capabilities, expertise_level, activation_priority, type, category, compatible-with, when_to_use |
 | No skill-only fields | No `allowed-tools`, no kebab-case `disallowed-tools` (agents use `tools` / camelCase `disallowedTools`) |
-| Plugin restrictions | No hooks/mcpServers/permissionMode if plugin agent |
+| Plugin restrictions | No hooks/mcpServers/permissionMode/initialPrompt if plugin agent |
 | Body has Role section | Clear domain + boundaries |
 | Body has Process section | Numbered steps |
 | Body has Output Format | Concrete schema example |
@@ -387,6 +388,7 @@ actionable).
 | Description < 20 chars | Below minimum | Expand to describe agent's specific specialty |
 | `permissionMode` in plugin agent | Standalone-only field used in plugin context | Remove — only valid in `~/.claude/agents/` |
 | `hooks` in plugin agent | Plugin agents can't have hooks | Move to plugin-level `hooks/hooks.json` |
+| `initialPrompt` in plugin agent | Claude Code ignores it on plugin agents | Remove it, or ship the agent as a standalone agent |
 | Body has no Process section | Agent lacks step-by-step methodology | Add numbered steps under `## Process` |
 | Body over 300 lines | Too long for agent context | Extract reference material to companion skill |
 

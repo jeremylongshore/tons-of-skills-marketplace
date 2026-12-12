@@ -28,6 +28,45 @@ test.describe('site-wide scripts', () => {
     await expect(nav).toHaveClass(/scrolled/);
   });
 
+  test('footer-accordion folds the site map into one row per group on phones', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'the footer groups are plain columns on wider screens');
+    await page.goto('/');
+    const toggles = page.locator('footer .footer-toggle');
+    await expect(toggles).toHaveCount(4);
+    await expect(page.locator('footer .footer-col a:visible')).toHaveCount(0);
+    const resources = toggles.nth(1);
+    await expect(resources).toHaveAttribute('aria-expanded', 'false');
+    await resources.click();
+    await expect(resources).toHaveAttribute('aria-expanded', 'true');
+    const panel = page.locator(`#${await resources.getAttribute('aria-controls')}`);
+    await expect(panel.locator('a')).toHaveCount(7);
+    await expect(panel.locator('a').first()).toBeVisible();
+    await resources.click();
+    await expect(panel).toBeHidden();
+  });
+
+  test('footer-accordion leaves desktop columns and no-script phones fully visible', async ({
+    page,
+    isMobile,
+    browser,
+  }) => {
+    test.skip(isMobile, 'checks the desktop layout');
+    await page.goto('/');
+    await expect(page.locator('footer .footer-toggle')).toHaveCount(0);
+    await expect(page.locator('footer .footer-col a:visible')).toHaveCount(20);
+    const noScript = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    });
+    const phone = await noScript.newPage();
+    await phone.goto(page.url());
+    await expect(phone.locator('footer .footer-col a:visible')).toHaveCount(20);
+    await noScript.close();
+  });
+
   test('mobile-menu opens and closes the nav links', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'the menu toggle is only visible on mobile');
     await page.goto('/');

@@ -17,6 +17,7 @@
  *     is a refusal.
  *
  * Default is a dry run that prints what would change. --write saves it.
+ * --check is the dry run with exit 1 when anything is stale, for use as a gate.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -165,8 +166,10 @@ function main() {
   const args = process.argv.slice(2);
   const acceptSites = [];
   let write = false;
+  let check = false;
   for (let i = 0; i < args.length; i += 1) {
     if (args[i] === '--write') write = true;
+    else if (args[i] === '--check') check = true;
     else if (args[i] === '--accept-site' && args[i + 1]) acceptSites.push(args[++i]);
     else throw new RefreshRefusal(`unknown argument: ${args[i]}`);
   }
@@ -186,6 +189,7 @@ function main() {
     console.log(`swallows-register: wrote ${changes.length} re-bound value(s)`);
   } else {
     console.log(`swallows-register: ${changes.length} value(s) would change; rerun with --write`);
+    if (check) process.exit(1);
   }
 }
 

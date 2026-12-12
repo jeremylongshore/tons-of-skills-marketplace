@@ -9,16 +9,122 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **The CI collector measures where run time goes and what a pull request costs.**
+  `scripts/ci/measure-ci-runs.mjs` now splits each sampled run into queue, setup and work time, and reports,
+  for pull requests merged in the window, validated heads per pull request, the wait between the last green
+  validation and the merge, and merges whose head never had a green validation run. Result for the 30 days to
+  2026-12-10 (`000-docs/839-RA-DATA-ci-metrics-2026-12-11.json`): setup is 41% of measured job time (median
+  533 s of setup against 795 s of work per run), the longest queue wait is 33 s at the median, half of the 56
+  merged pull requests needed one validated head (90th percentile 3), the median wait from green to merge was
+  40 s, and none merged without a green validation run on its head.
+- **The documentation check now catches two kinds of guide drift.** `validate:doc-fact-assertions` (run in the
+  `doc-governance` job and by `pnpm run check:changed`) fails when a live guide cites, in backticks, a workflow
+  file that is not tracked, and when the curated sources `CLAUDE.md` names differ from the `curated: true`
+  entries in `sources.yaml`. Both happened on 2026-12-10 and were found by a person reading, not by a check.
+  To mention a file that was removed on purpose, name it without backticks.
+- **A frozen ten-question benchmark for agent context, with its baseline.** `scripts/context/benchmark/` holds
+  the questions and key, the prompt, the scorer instructions, the scores and the run recipe. Three sessions
+  with read, search and the shell scored 30 of 30, so no index is being built on accuracy grounds; the
+  summary says what the run did expose.
+- **One session-start pre-flight for both agent hosts.** `scripts/hooks/session-start.mjs` runs the local
+  pre-flight checks for Claude Code and now for Codex too, which had none. It reports each check as passed,
+  failed or could not run; the old inline hook printed "a plaintext credential sits on this box" for any
+  non-zero exit, including a check that never ran. It never blocks a session; the commit hook still does.
+- **A register of hooks and memory ownership** (`000-docs/837`): every session and git hook with its owner,
+  time budget and failure mode, and which system owns each kind of knowledge. Stored tracker notes are
+  retired for new knowledge; `CLAUDE.md` and `AGENTS.md` say where it goes instead.
+- **`node scripts/regenerate-after-bump.mjs --stage-written`**, for regenerating projections in a working
+  checkout. After each generator it stages exactly the files that generator created, changed or deleted, so
+  the generators that read the Git index (the curated mirror, the Epic 1 scorecard) see current inputs and
+  no untracked scratch file is swept in. It refuses to start while tracked files have unstaged changes and
+  lists them. `--stage`, which stages the whole tree, is unchanged and stays the mode for CI's disposable
+  checkout.
+- `swift-ship` (five skills for packaging and releasing Swift and macOS apps, by chsistrying) is mirrored into the catalog (#1932).
+- `pnpm run check:changed` gains two checks that previously failed only in CI: the pinned list of mirror package manifests (fast), and the marketplace compliance ratchet (with `--slow`, on a committed tree).
 - `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
 
+- `pnpm run check:changed` runs only the local checks that apply to the files you changed, and says why. `scripts/ci/change-impact.json` holds the path-to-check policy; each check names the CI job that owns the same assertion. It exits 0 only when every applicable check ran and passed, 1 on a failure, and 2 when a check could not run. A failure prints the requirement, the command to reproduce it and the fix. `--explain` lists what would run without running it; `--slow` adds the checks that take minutes; `--title` checks a pull request title.
 - `scripts/refresh-ci-correctness-swallows.mjs` re-binds the CI swallows register after a workflow or `CLAUDE.md` edit. It recomputes position (workflow hash, job hashes, step indexes, line numbers, step counts) and refuses to touch content: a reviewed step that changed needs `--accept-site <id>`, and a changed aggregate policy is always refused. Before this, any inserted workflow line meant refreshing those values by hand.
 
 ### Changed
 
+- **Commits are a little faster.** The lint-staged tasks now call `prettier` and `eslint` directly instead of
+  through the package runner. On the eight files of a recent pull request the lint step went from 6.5 s to 4.9 s
+  (three rounds each). Same tools, same versions.
+- **`CLAUDE.md` lists the knowledge-base subject keys** maintainers use for this repository, and the fixed header
+  a captured lesson carries.
+- **The plugin-test job no longer builds the whole site.** On an ordinary pull request `test (mcp-plugins)` ran
+  the workspace-wide build, which rebuilt all 3,590 site pages that `marketplace-validation` builds and audits
+  anyway. It now builds every workspace package except the site. The plugin and package builds took 13 s of
+  that 50-second step; the rest was the duplicate. A new test fails if the site job ever becomes skippable.
+- **The curated-mirror refresh reads the Git index once per run.** `freshie/scripts/promote-to-curated.py`
+  used to start one `git ls-files` process for each of about 2,400 promoted skills. A build or a drift
+  check now lists the index once and answers each skill from memory; the selection, the copied files and
+  the manifest are unchanged. Measured on the dev box: `--check` 69 s to 6 s, full rebuild 108 s to 46 s.
+- **Whole-corpus validator runs use the runner's cores.** `scripts/validate-skills-schema.py` takes a new
+  `--jobs N` flag: `1` (the default) validates skills one after another exactly as before, `0` uses one
+  worker process per core up to four. Rules, tiers, grading and output are untouched: stdout, stderr and
+  the exit code are byte-identical for any job count on the full 3,312-skill corpus in JSON, text, verbose
+  and structural-metrics modes, and `tests/test_validator_parallel_jobs.py` holds that. The four
+  whole-corpus callers (evidence collector, disposition ledger, structural ratchet, verification
+  pipeline) pass `--jobs 0`. Measured on the dev box: one skills pass 52 s to 21 s; structural ratchet
+  72 s to 25 s; ledger check 66 s to 43 s; verification check 42 s to 23 s.
+- The Python test job installs only the requirements files its tests depend on, and installs them strictly. It used to install every `requirements.txt` under `plugins/` with failures ignored (169 packages, including the Google Cloud SDKs, about 55 seconds on each pull request), and one pinned test dependency arrived only through that ignored step. The BigQuery client one test exercises is now installed by name. One entry leaves the register of unresolved CI failure-swallowing sites.
+- The Epic 1 scorecard (`pnpm run measure:e1` and its `--check`) runs in about 90 seconds, down from about 175. One pattern that looks for Python write targets took time that grew with the square of a statement's length and ran once per source file per generated artifact; it now runs once per source and only on files that call `.write_text`. The scorecard is byte-identical.
+- `./scripts/quick-test.sh` now runs the changed-scope checks by default and fails when one fails. It used to install, build the whole workspace including the site, and print lint and validation failures as warnings. `--full` installs, builds the packages without the site, lints, then runs every applicable check including the slow ones. Logs go to a new directory per run instead of fixed names in `/tmp`.
+- The local commit hook applies the type, scope and subject-length rules from `.github/.commit-rules.json`, the same rules CI applies to the pull request title. It used to accept scopes that CI then rejected, and it rejected the `content` type that CI allows.
 - The Python test job runs on four workers instead of two, matching the four cores of the hosted runners.
 
 ### Fixed
 
+- **Auto-bump works again on pull requests that change plugins.** Since 2026-12-01 the bump job read its
+  skip directive from a one-file sparse checkout of the base commit in the workspace root, then checked out the
+  pull request head into the same directory. Files equal in both commits stayed unwritten, so the job failed with
+  "Cannot find module scripts/auto-bump-changed-plugins.mjs" and the merge tool refused the pull request. The
+  base copy now goes in its own directory and is removed once read.
+- **The local generated-content check now covers the search index.** CI has checked the unified search
+  projection for drift since 2026-08-17, but `pnpm run validate:generated-content` (which
+  `pnpm run check:changed -- --slow` runs) never did, so a stale search index passed locally and failed in CI.
+  The local command now runs the same projection checks as the `generated-content-drift` job, and a test fails
+  if the two lists ever differ.
+- **Guides corrected where the repository had moved on.** `CLAUDE.md`: no automated reviewer posts here now
+  (Greptile's last review was 2026-08-26; the MiniMax workflow file was removed), four sources are frozen with
+  `curated: true`, 45 sources are registered and 40 directories carry a mirror marker. `CONTRIBUTING.md` no
+  longer promises an AI review or a Slack ping. `GOVERNANCE.md` no longer names a MiniMax coach lane.
+  `RELEASING.md` now shows tag, release, then npm publish, and says `packages/` is not released by this pipeline.
+- **Scheduled jobs name a bad bot token.** The daily stats refresh, the weekly curated-mirror refresh and the
+  weekly external sync push a branch and open a pull request with `BOT_PR_TOKEN`. An expired token used to fail
+  the stats job at checkout with a generic authentication error, and the other two fell back to the built-in
+  token, whose pull requests start no required checks and can never merge. All three now run
+  `scripts/ci/bot-token-preflight.sh` first: a missing, expired or revoked token fails the job by name with the
+  fix, and none falls back. It cannot tell whether a valid token has enough permissions. Auto-bump on pull
+  requests is unchanged.
+- **A failed title check recovers when you fix the title and re-run the job.** The check read the title from
+  the event that created the run, and a re-run reuses that event, so a corrected title was never seen without a
+  new push. It now reads the live title, and falls back to the event's title if that read fails.
+- **`skill-conform` no longer cancels its own run on `main`.** A newer push cancelled the run in progress. The
+  publish pre-flight needs that check to have succeeded on the exact commit, so a cancelled run blocked that
+  commit's publish (1 of the last 100 runs on `main`). Pull-request runs are still superseded.
+- **A package whose publish run never ran is no longer lost.** The automatic publisher compared each commit
+  with its parent, so a version bump was proposed once, by the run for its own commit. If that run was
+  cancelled, replaced or never approved, no later run looked again. It now compares with a fixed floor commit
+  (`scripts/ci/publish-window.json`) and leaves out versions that already carry a release tag or are already
+  on npm, so a bump stays a candidate until it is released. A version that was tagged but never reached npm,
+  and a package renamed since the floor, are reported as warnings for a person to handle. Versions last changed before the floor (181 packages bumped between August
+  and October 2026 and never published) are deliberately not picked up; releasing them is an owner decision
+  through the manual publish-all workflow. The run's summary page now lists what one approval will publish.
+- **Pull-request runs no longer cancel a queued publish.** The publish workflow started for every completion
+  of `Validate Plugins`, including pull-request runs that it then refused. Each of those starts cancelled the
+  publish run already queued behind the `npm-production` approval (86 of the last 100 runs were cancelled with
+  no job started). It now starts only for completions on `main`. A newer push to `main` still replaces the
+  queued run; that part is tracked separately.
+- **A required Python test no longer fails on a busy runner.** `tests/test_standalone_dependency_checker.py` gave the
+  checker a 0.2-second tool deadline in all seven of its outcomes, so a fake tool that took longer than that
+  to start was killed before it recorded its call, and the test failed on code nobody had changed (seen on
+  #1940). Only the timeout outcome now uses a short deadline. Under twelve competing busy processes the test
+  failed 8 of 8 runs before and 0 of 8 after.
+- `pnpm run check:changed` no longer fails on files inside an external mirror that CI does not grade that way. The marketplace validator and shellcheck now skip mirrored files and say where CI grades them instead, and ruff honours the exclude list in `ruff.toml`. On the six-source relock (#1934) the old behaviour reported four failures that CI did not have.
+- The external sync no longer appends a second catalog row for a source registered with capital letters. The lookup used the registered name while rows are written in lower case, so relocking `Claudebase` added a duplicate `claudebase` row (#1934).
 - `vercel-pack` no longer teaches the deprecated `@vercel/kv` package; its Redis examples use Upstash Redis (#1878, thanks @CahidArda). The same change corrects a `hootsuite-pack` example.
 - `vercel-pack` uses Vercel's current product names and links: Global Config (formerly Edge Config), Routing Middleware (formerly Edge Middleware), and Marketplace Redis and Postgres in place of the discontinued Vercel KV and Vercel Postgres (#1926).
 - `contributing-clanker`'s bundled test suites no longer report a wrong verdict at random. They checked gate output with `echo "$OUT" | grep -q` under `pipefail`; when `grep -q` matched early and exited, `echo` was killed by SIGPIPE and the check read as "gate did not run". On 6 KB of output that was 5 false failures per 1,000 runs. The suites now match with here-strings, and a test blocks the pattern from returning.

@@ -158,6 +158,8 @@ function validateRows(root, gradeRows) {
       '--marketplace',
       '--skills-only',
       '--json',
+      '--jobs',
+      '0',
       '--repo-root',
       root,
     ],

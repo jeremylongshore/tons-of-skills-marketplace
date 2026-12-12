@@ -163,6 +163,27 @@ test('canonical generated content command executes parser security suites exactl
     /node marketplace\/scripts\/discover-skills\.mjs --level=full --check/,
   );
   assert.match(GENERATED_CONTENT_COMMAND, /node marketplace\/scripts\/sync-catalog\.mjs --check/);
+  assert.match(
+    GENERATED_CONTENT_COMMAND,
+    /node marketplace\/scripts\/generate-unified-search\.mjs --check/,
+  );
+});
+
+test('the local command runs every projection check the required workflow job runs', () => {
+  // CI gained the search-projection check in 2026-08 and the local command did
+  // not, so a stale search index passed locally and failed in CI for four
+  // months. Compare the two instead of listing checks twice.
+  const projectionChecks = (command) =>
+    [...command.matchAll(/node marketplace\/scripts\/[\w.-]+\.mjs(?: --[\w=-]+)* --check/g)]
+      .map((match) => match[0])
+      .sort();
+  const inWorkflow = projectionChecks(workflowRunScript('generated-content-drift'));
+  const local = projectionChecks(GENERATED_CONTENT_COMMAND);
+  assert.ok(
+    inWorkflow.length >= 3,
+    `expected at least 3 projection checks, found ${inWorkflow.length}`,
+  );
+  assert.deepEqual(local, inWorkflow);
 });
 
 test(

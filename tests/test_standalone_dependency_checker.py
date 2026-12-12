@@ -298,7 +298,7 @@ def test_every_backend_reports_observed_outcome(sandbox, backend, binary, manife
         case = {"code": 1, "stdout": json.dumps(clean)}
         expected = 2
     elif outcome == "timeout":
-        case = {"sleep": 2}
+        case = {"sleep": 60}
         expected = 2
     elif outcome == "missing":
         (root / "bin" / binary).unlink()
@@ -306,7 +306,11 @@ def test_every_backend_reports_observed_outcome(sandbox, backend, binary, manife
             (root / "bin" / "bundler-audit").unlink()
         expected = 2
     env["CHECKER_FIXTURE_TOOLS"] = json.dumps({binary: case})
-    result = invoke(sandbox, "dependency_check.sh", "--tool", backend, "--format", "json", "--timeout", "0.2")
+    # Only the timeout outcome is about the deadline. The others get one they cannot reach: the
+    # fake tools are Python scripts, and on a busy runner starting one can take longer than a
+    # short deadline, which then looks like the outcome under test (exit 2, no recorded call).
+    deadline = "2" if outcome == "timeout" else "120"
+    result = invoke(sandbox, "dependency_check.sh", "--tool", backend, "--format", "json", "--timeout", deadline)
     assert result.returncode == expected, result.stdout + result.stderr
     report = json.loads(result.stdout)
     assert report["complete"] is (expected != 2)

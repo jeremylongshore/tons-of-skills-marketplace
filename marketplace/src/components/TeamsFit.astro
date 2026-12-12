@@ -1,0 +1,202 @@
+---
+/**
+ * TeamsFit — the one place a content page asks about Intent Solutions work.
+ *
+ * It sits AFTER the content (plugin, skill, docs and blog pages), never above
+ * it: the visitor came for the skill, so the page answers that first. Decided
+ * 2026-12-11 after a GTM review, a design review and outside research on how
+ * open-source catalogues run by service companies place the ask (Spatie,
+ * thoughtbot, Tailwind, shadcn). The pattern that recurred is a short block
+ * after the content that says plainly what the company takes on and what it
+ * does not, so it filters rather than hooks.
+ *
+ * It speaks to anyone who wants AI doing real work, not only to engineering
+ * teams (owner, 2026-12-11: "we are for anyone and everyone who wants AI").
+ * It names what Intent Solutions builds in plain terms and links the coding
+ * agent service and the full list. The block is outlined, not signal-filled:
+ * the page's one filled action stays the install.
+ *
+ * Copy rules: no prices, packages, response times or customer counts; never
+ * claim authorship of a third-party plugin.
+ */
+import {
+  servicesUrl,
+  SERVICES_PATH,
+  CODING_AGENTS_PATH,
+  REQUEST_PATH,
+  ASSESSMENT_PATH,
+  contextFor,
+  servicePhrase,
+  servicePath,
+  type ArtifactInput,
+  type ServicesPlacement,
+} from '../lib/services-links';
+
+interface Props {
+  placement: ServicesPlacement;
+  /** The plugin, skill or post this block sits under. Picks the service it names. */
+  artifact?: ArtifactInput;
+}
+
+const { placement, artifact } = Astro.props;
+const headingId = `teams-fit-${placement}`;
+const context = contextFor(artifact);
+// A post has no catalog category, so it keeps the general wording and only carries its context.
+const matched = context && context.type !== 'post' ? context : null;
+// Analytics reads these two attributes; neither holds anything the visitor typed.
+const track = context
+  ? { 'data-services-service': context.service, 'data-services-artifact': context.type }
+  : {};
+---
+
+<aside class="teams-fit" aria-labelledby={headingId}>
+  <div class="teams-fit__inner">
+  <h2 class="teams-fit__title" id={headingId}>Want AI doing real work for you?</h2>
+  {matched ? (
+    <p class="teams-fit__body">
+      Intent Solutions builds it with you, whether you are one person, a small business or a
+      large engineering group. If this {matched.type} is one piece of a bigger job, the closest
+      work we take on is
+      <a href={servicesUrl(servicePath(matched.service), placement, 'service', matched)} data-services-cta={`${placement}_service`} {...track}>{servicePhrase(matched.service)}</a>.
+      <a href={servicesUrl(SERVICES_PATH, placement, 'services', context)} data-services-cta={`${placement}_services`} {...track}>See everything we take on</a>.
+    </p>
+  ) : (
+    <p class="teams-fit__body">
+      Intent Solutions builds it with you, whether you are one person, a small business or a
+      large engineering group:
+      <a href={servicesUrl(CODING_AGENTS_PATH, placement, 'service', context)} data-services-cta={`${placement}_service`} {...track}>AI coding agents set up in your own repositories</a>,
+      everyday work automated around the tools you already run, and software you own instead
+      of rent. <a href={servicesUrl(SERVICES_PATH, placement, 'services', context)} data-services-cta={`${placement}_services`} {...track}>See everything we take on</a>.
+    </p>
+  )}
+  <p class="teams-fit__not">
+    Not a fit: a bug in one plugin (<a href="https://github.com/jeremylongshore/tons-of-skills-marketplace/issues" target="_blank" rel="noopener noreferrer">open a GitHub issue</a>) or a one-off script.
+  </p>
+  <div class="teams-fit__actions">
+    <a class="teams-fit__request" href={servicesUrl(REQUEST_PATH, placement, 'request', context)} data-services-cta={placement} {...track}>Request an outcome</a>
+    <a class="teams-fit__assess" href={servicesUrl(ASSESSMENT_PATH, placement, 'assessment', context)} data-services-cta={`${placement}_assessment`} {...track}>Take the 5-minute readiness assessment</a>
+  </div>
+  </div>
+</aside>
+
+<style>
+  /* A size container. Capped at 48rem by default (content pages); a page
+     that lets it span a wider column (the homepage) gets the wide layout:
+     the copy keeps its 62ch measure on the left and the two actions stack in
+     a right-hand column, instead of hugging the left beside empty space. */
+  .teams-fit {
+    container-type: inline-size;
+    max-width: 48rem;
+    margin: var(--space-10, 2.5rem) 0 0;
+    padding: var(--space-6, 1.5rem);
+    border: 1px solid var(--rule);
+    background: var(--panel);
+    text-align: left;
+  }
+
+  .teams-fit__title {
+    margin: 0 0 var(--space-3, 0.75rem);
+    font-family: var(--font-display);
+    font-size: var(--text-lg, 1.125rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .teams-fit__body,
+  .teams-fit__not {
+    margin: 0 0 var(--space-3, 0.75rem);
+    max-width: 62ch;
+    font-size: var(--text-sm, 0.9rem);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .teams-fit__not {
+    margin-bottom: var(--space-5, 1.25rem);
+  }
+
+  .teams-fit a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .teams-fit a:hover,
+  .teams-fit a:focus-visible {
+    color: var(--primary);
+  }
+
+  .teams-fit__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3, 0.75rem) var(--space-5, 1.25rem);
+  }
+
+  @container (min-width: 50rem) {
+    .teams-fit__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 62ch) auto;
+      justify-content: space-between;
+      column-gap: var(--space-8, 3rem);
+      align-items: center;
+    }
+
+    .teams-fit__title,
+    .teams-fit__body,
+    .teams-fit__not {
+      grid-column: 1;
+    }
+
+    .teams-fit__not {
+      margin-bottom: 0;
+    }
+
+    .teams-fit__actions {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+
+    .teams-fit a.teams-fit__request,
+    .teams-fit a.teams-fit__assess {
+      justify-content: center;
+    }
+  }
+
+  .teams-fit a.teams-fit__request {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-5, 1.25rem);
+    border: 1px solid var(--rule-bright);
+    font-size: var(--text-sm, 0.9rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .teams-fit a.teams-fit__request:hover,
+  .teams-fit a.teams-fit__request:focus-visible {
+    border-color: var(--signal);
+    background: var(--signal-tint);
+    color: var(--ink);
+  }
+
+  .teams-fit a.teams-fit__assess {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-sm, 0.9rem);
+  }
+
+  .teams-fit a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+</style>

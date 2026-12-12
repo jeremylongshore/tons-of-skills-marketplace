@@ -26,7 +26,7 @@ if (limit) {
 
   .collection-card {
     background: var(--card);
-    border: 2px solid var(--brand-light-gray);
+    border: 2px solid var(--rule);
     border-radius: 0;
     padding: 1.5rem;
     text-decoration: none;
@@ -58,7 +58,7 @@ if (limit) {
   }
 
   .collection-description {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-size: 0.95rem;
     line-height: 1.5;
     margin: 0;
@@ -72,8 +72,8 @@ if (limit) {
   }
 
   .plugin-count {
-    background: var(--brand-light);
-    color: var(--primary);
+    background: var(--panel-2);
+    color: var(--ink);
     padding: 0.25rem 0.75rem;
     border-radius: 0;
     font-size: 0.8rem;
@@ -86,7 +86,7 @@ if (limit) {
     gap: 0.5rem;
     padding: 0.5rem 1rem;
     background: var(--primary);
-    color: #0a0a0c;
+    color: var(--bg);
     border: none;
     border-radius: 0;
     font-size: 0.85rem;
@@ -97,7 +97,7 @@ if (limit) {
   }
 
   .install-btn:hover {
-    background: var(--primary-dark);
+    text-decoration: underline;
   }
 
   .collection-footer {
@@ -105,7 +105,7 @@ if (limit) {
     justify-content: space-between;
     align-items: center;
     padding-top: 1rem;
-    border-top: 1px solid var(--brand-light-gray);
+    border-top: 1px solid var(--rule);
   }
 
   @media (max-width: 768px) {
@@ -138,10 +138,12 @@ if (limit) {
 </div>
 
 <script>
+  import { installCommand } from '../lib/install.js';
+
   function copyInstallCommand(plugins) {
     const pluginList = plugins.split(',');
     const command = pluginList.map(p =>
-      `/plugin install ${p}@claude-code-plugins-plus`
+      installCommand(p)
     ).join('\n');
 
     navigator.clipboard.writeText(command).then(() => {
@@ -154,8 +156,8 @@ if (limit) {
         bottom: 2rem;
         left: 50%;
         transform: translateX(-50%);
-        background: #1a1a1a;
-        color: white;
+        background: var(--ink);
+        color: var(--bg);
         padding: 1rem 1.5rem;
         border-radius: 0;
         font-size: 0.9rem;

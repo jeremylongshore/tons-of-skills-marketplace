@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../../components/CountProvenance.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import vendorPacks from '../../data/vendor-packs.json';
 
@@ -111,10 +112,17 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
       margin-bottom: 1rem;
     }
 
+    /* h2: the cards sit directly under the page title. Size and weight are
+       set here so the level does not change how they look. */
     .vendor-name {
       font-size: 1.25rem;
       font-weight: 600;
       margin: 0;
+    }
+
+    .coming-soon-title {
+      font-size: 1.17rem;
+      font-weight: 600;
     }
 
     .vendor-description {
@@ -140,7 +148,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
     .install-hint {
       font-size: 0.8rem;
       color: var(--brand-mid-gray);
-      font-family: monospace;
+      font-family: var(--font-mono);
     }
 
     .coming-soon {
@@ -172,16 +180,18 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
     <div class="hero-stats">
       <div class="hero-stat">
         <span data-count-provenance="learning-hub-aggregate">{vendorPacks.vendors.length}</span>
-        learning-hub-aggregate vendor packs
+        vendor packs
       </div>
       <div class="hero-stat">
         <span data-count-provenance="learning-hub-aggregate">{vendorPacks.vendors.reduce((acc, v) => acc + v.skillCount, 0)}</span>
-        learning-hub-aggregate skills across packs
+        skills across packs
       </div>
     </div>
+    <CountProvenance classification="learning-hub-aggregate" />
   </section>
 
   <section class="vendors-section">
+    <CountProvenance classification="vendor-pack-local" />
     {tierOrder.map(tier => {
       const tierVendors = sortedVendors.filter(v => v.tier === tier);
       const tierInfo = vendorPacks.tiers[tier];
@@ -198,7 +208,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
               {tierInfo.badge}
             </span>
             <span class="tier-description">
-              <span data-count-provenance="vendor-pack-local">{tierCounts.label} vendor-pack-local skills per pack</span>
+              <span data-count-provenance="vendor-pack-local">{tierCounts.label} skills per pack</span>
             </span>
           </div>
 
@@ -206,11 +216,11 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
             {tierVendors.map(vendor => (
               <a href={`/learn/${vendor.id}/`} class="vendor-card">
                 <div class="vendor-header">
-                  <h3 class="vendor-name">{vendor.name}</h3>
+                  <h2 class="vendor-name">{vendor.name}</h2>
                 </div>
                 <p class="vendor-description">{vendor.description}</p>
                 <div class="vendor-meta">
-                  <span class="skill-count" data-count-provenance="vendor-pack-local">{vendor.skillCount} vendor-pack-local skills</span>
+                  <span class="skill-count" data-count-provenance="vendor-pack-local">{vendor.skillCount} skills</span>
                   <span class="install-hint">View Pack</span>
                 </div>
               </a>
@@ -221,7 +231,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
     })}
 
     <div class="coming-soon">
-      <h3>More Packs Coming Soon</h3>
+      <h2 class="coming-soon-title">More Packs Coming Soon</h2>
       <p>We're building packs for 50 vendors.</p>
     </div>
   </section>

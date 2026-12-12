@@ -78,9 +78,14 @@ jobs:
       # Body inspection uses the immutable base parser and the built-in token,
       # without persisting credentials. A non-release PR can therefore opt out
       # even when the separate write credential is unavailable or invalid.
+      # It goes in its own directory: a sparse checkout in the workspace root
+      # leaves files that are equal in base and head flagged skip-worktree, so
+      # the writer checkout below would not write them (it lost
+      # scripts/auto-bump-changed-plugins.mjs that way from 2026-12-01).
       - name: Checkout immutable base for body inspection
         uses: actions/checkout@v7
         with:
+          path: .bump-directive
           ref: ${{ github.event.pull_request.base.sha }}
           token: ${{ github.token }}
           persist-credentials: false
@@ -95,7 +100,10 @@ jobs:
 
       - name: Read standalone body skip directive
         id: directive
-        run: node scripts/auto-bump-directive.mjs
+        # Remove the base copy once read, so `git add -A` below cannot stage it.
+        run: |
+          node .bump-directive/scripts/auto-bump-directive.mjs
+          rm -rf -- .bump-directive
 
       - name: Checkout PR head with full history
         if: success() && steps.directive.outputs.skip == 'false'

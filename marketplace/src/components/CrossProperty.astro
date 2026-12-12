@@ -12,6 +12,10 @@
  * dual-published copy at /blog/, so the outbound link reinforces the original
  * rather than the syndicated duplicate.
  *
+ * No services button here (removed 2026-12-11): /explore/ and /skills/ are
+ * browse pages, and the company ask lives in the nav ("Get help"), the
+ * footer and the TeamsFit block after content on detail pages.
+ *
  * Styling follows marketplace/DESIGN.md: panel background, 1px --rule border,
  * translateY(-1px) hover, no gradients, no box-shadow lift.
  */
@@ -71,12 +75,6 @@ const fmtDate = (d: string | Date) =>
         <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
-    <a class="xprop__cta xprop__cta--ghost" href="https://intentsolutions.io/" rel="noopener">
-      Work with Intent Solutions
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
   </div>
 </section>
 
@@ -98,7 +96,7 @@ const fmtDate = (d: string | Date) =>
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--signal);
+    color: var(--primary); /* --signal in dark, --signal-deep on light (DESIGN.md light-theme rule) */
     margin: 0 0 var(--space-2, 0.5rem);
   }
 
@@ -113,13 +111,12 @@ const fmtDate = (d: string | Date) =>
   .xprop__lede {
     font-size: var(--text-base);
     line-height: var(--text-line-height, 1.6);
-    color: var(--ink);
-    opacity: 0.78;
+    color: var(--ink-2);
     margin: 0;
   }
 
   .xprop__inline {
-    color: var(--signal);
+    color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -154,8 +151,7 @@ const fmtDate = (d: string | Date) =>
   .xprop__post-date {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--ink);
-    opacity: 0.55;
+    color: var(--ink-2);
   }
 
   .xprop__post-title {
@@ -194,13 +190,6 @@ const fmtDate = (d: string | Date) =>
                 background-color var(--duration-fast, 120ms) var(--ease-out, ease);
   }
   .xprop__cta:hover { transform: translateY(-1px); }
-
-  .xprop__cta--ghost {
-    background: transparent;
-    color: var(--ink);
-    border-color: var(--rule);
-  }
-  .xprop__cta--ghost:hover { background: var(--signal-tint); border-color: var(--signal-edge); }
 
   @media (min-width: 48rem) {
     .xprop__posts { grid-template-columns: repeat(3, 1fr); }

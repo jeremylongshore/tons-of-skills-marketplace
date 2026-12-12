@@ -27,7 +27,7 @@ const sha = (items) => createHash('sha256').update(items.join('\n')).digest('hex
 function collectMetrics() {
   const output = execFileSync(
     'python3',
-    ['scripts/validate-skills-schema.py', '--structural-metrics'],
+    ['scripts/validate-skills-schema.py', '--structural-metrics', '--jobs', '0'],
     { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
   );
   return JSON.parse(output);

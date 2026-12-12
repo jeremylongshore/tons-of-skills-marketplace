@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountProvenance from '../components/CountProvenance.astro';
+import { MARKETPLACE_ID } from '../lib/install.js';
 import searchIndex from '../data/unified-search-index.json';
 
 const stats = searchIndex.stats;
 
 const title = "Claude Code Plugin Marketplaces Compared — Tons of Skills vs Alternatives";
-const description = `Compare Claude Code plugin marketplaces side-by-side. ${stats.totalPlugins} catalog plugins, ${stats.totalSkills.toLocaleString()} marketplace-visible skills, ${stats.categories.length} categories — all open source. See how Tons of Skills stacks up.`;
+const description = `Compare Claude Code plugin marketplaces side-by-side. ${stats.totalPlugins} catalog plugins, ${stats.totalSkills.toLocaleString()} agent skills, ${stats.categories.length} categories — all open source. See how Tons of Skills stacks up.`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -43,7 +44,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
         </div>
         <div class="stat">
           <span class="stat-num">{stats.totalSkills.toLocaleString()}</span>
-          <span class="stat-lbl">Marketplace-visible Agent Skills</span>
+          <span class="stat-lbl">Agent Skills</span>
         </div>
         <div class="stat">
           <span class="stat-num">{stats.totalAgents}</span>
@@ -63,7 +64,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
       <h2>Feature Comparison</h2>
       <p class="section-desc">How Tons of Skills compares to other Claude Code plugin sources.</p>
 
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Marketplace comparison table">
         <table>
           <thead>
             <tr>
@@ -170,11 +171,11 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
       <div class="diff-grid">
         <div class="diff-card">
           <h3>Instant Discovery</h3>
-          <p>Fuzzy search across {stats.totalPlugins} catalog plugins and {stats.totalSkills.toLocaleString()} marketplace-visible skills. Filter by category, keyword, or tool type. No README scrolling.</p>
+          <p>Fuzzy search across every catalog plugin and skill. Filter by category, keyword, or tool type. No README scrolling.</p>
         </div>
         <div class="diff-card">
           <h3>CLI-First Install</h3>
-          <p>Install any plugin with <code>/plugin install name@claude-code-plugins-plus</code> or use the <code>ccpi</code> CLI. Copy the command right from the explore page.</p>
+          <p>Install any plugin with <code>/plugin install name@{MARKETPLACE_ID}</code> or use the <code>ccpi</code> CLI. Copy the command right from the explore page.</p>
         </div>
         <div class="diff-card">
           <h3>Quality Validated</h3>
@@ -218,11 +219,11 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
         </div>
         <div class="faq-item">
           <h3>How do I install plugins from Tons of Skills?</h3>
-          <p>Use the CLI command <code>/plugin install pluginname@claude-code-plugins-plus</code> directly in Claude Code, or use the <code>ccpi</code> npm package for batch installs and management.</p>
+          <p>Use the CLI command <code>/plugin install name@{MARKETPLACE_ID}</code> directly in Claude Code, or use the <code>ccpi</code> npm package for batch installs and management.</p>
         </div>
         <div class="faq-item">
           <h3>Is Tons of Skills free?</h3>
-          <p>Yes, 100% free and open source under the MIT license. All {stats.totalPlugins} catalog plugins and {stats.totalSkills.toLocaleString()} marketplace-visible skills are available at no cost. The entire codebase is on GitHub.</p>
+          <p>Yes, 100% free and open source under the MIT license. Every catalog plugin and skill is available at no cost. The entire codebase is on GitHub.</p>
         </div>
         <div class="faq-item">
           <h3>How is this different from awesome-claude-code lists?</h3>
@@ -243,7 +244,7 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
   <section class="cta-section">
     <div class="cta-inner">
       <h2>Ready to Speed Up Your Claude Code?</h2>
-      <p>Browse {stats.totalPlugins} catalog plugins and {stats.totalSkills.toLocaleString()} marketplace-visible skills. Install in seconds.</p>
+      <p>Browse every catalog plugin and skill. Install in seconds.</p>
       <div class="cta-buttons">
         <a href="/explore" class="cta-primary">Explore Plugins</a>
         <a href="/getting-started" class="cta-secondary">Getting Started Guide</a>
@@ -366,15 +367,16 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
   tr:hover { background: var(--surface-2); }
 
   .highlight {
-    background: oklch(77.785% 0.1605 81.33 / 0.06);
+    background: var(--signal-tint);
   }
   th.highlight {
-    color: var(--primary);
-    background: oklch(77.785% 0.1605 81.33 / 0.1);
+    color: var(--ink);
+    background: var(--signal-tint);
+    border-bottom: 2px solid var(--primary);
   }
 
-  .yes { color: var(--positive); font-weight: 600; }
-  .no { color: var(--text-3); }
+  .yes { color: var(--ink); font-weight: 700; }
+  .no { color: var(--ink-2); }
   code {
     font-family: var(--font-mono);
     font-size: 0.85em;
@@ -466,10 +468,12 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
     line-height: 1.7;
   }
   .faq-item a {
-    color: var(--primary);
-    text-decoration: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 2px;
   }
-  .faq-item a:hover { text-decoration: underline; }
+  .faq-item a:hover { color: var(--ink-2); }
 
   /* CTA */
   .cta-section {
@@ -500,8 +504,8 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
   .cta-primary {
     display: inline-block;
     padding: 0.85rem 2rem;
-    background: var(--red);
-    color: white;
+    background: var(--primary);
+    color: var(--bg);
     font-weight: 600;
     border-radius: 0;
     text-decoration: none;
@@ -509,8 +513,8 @@ const description = `Compare Claude Code plugin marketplaces side-by-side. ${sta
     transition: all 0.2s;
   }
   .cta-primary:hover {
-    background: #a50d33;
-    transform: translateY(-2px);
+    background: var(--ink);
+    transform: translateY(-1px);
   }
   .cta-secondary {
     display: inline-block;
