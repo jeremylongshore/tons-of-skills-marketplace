@@ -23,7 +23,7 @@ import { dirname, join, parse } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CountProvenance from '../components/CountProvenance.astro';
 import TeamsFit from '../components/TeamsFit.astro';
-import { addMarketplaceCommand } from '../lib/install.js';
+import { addMarketplaceCommand, installCommand } from '../lib/install.js';
 import heatCheck from '../data/heat-check.json';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -131,6 +131,16 @@ const pluginSlugs = new Set(
 );
 const picks = heatCheck.plugins.filter((p) => pluginSlugs.has(p.slug)).slice(0, 4);
 
+// One worked example below the install command: a real plugin and the two
+// things a visitor types after adding the marketplace. It is an illustration of
+// the steps, labelled as one; it shows no output, because output would be made
+// up. Dropped from the page if the plugin ever leaves the catalog.
+const EXAMPLE_PLUGIN = 'git-commit-smart';
+const EXAMPLE_COMMAND = '/commit-smart';
+const example = pluginSlugs.has(EXAMPLE_PLUGIN)
+    ? { slug: EXAMPLE_PLUGIN, install: installCommand(EXAMPLE_PLUGIN), run: EXAMPLE_COMMAND }
+    : null;
+
 // Topic shortcuts: plain searches on /explore/, which reads `q` on load.
 const topics: Array<[string, string]> = [
     ['Security', 'security'],
@@ -237,6 +247,33 @@ const pageDescription = `${fmt(totalSkills)} agent skills across ${fmt(totalPlug
                 other harnesses are listed once their integration evidence exists.
             </p>
         </section>
+
+        {example && (
+            <section class="home-example" aria-labelledby="home-example-heading">
+                <h2 id="home-example-heading" class="home-section-label">Example: one plugin, start to finish</h2>
+                <ol class="home-steps">
+                    <li>
+                        <span class="home-step-text">Install a plugin. This one writes commit messages.</span>
+                        <code class="home-step-cmd">{example.install}</code>
+                    </li>
+                    <li>
+                        <span class="home-step-text">Stage your changes with git, then run its command.</span>
+                        <code class="home-step-cmd">{example.run}</code>
+                    </li>
+                    <li>
+                        <span class="home-step-text">
+                            It reads the staged changes and proposes a commit message in the
+                            <code>type(scope): description</code> form for you to accept or change.
+                        </span>
+                    </li>
+                </ol>
+                <p class="home-note">
+                    An illustration of the steps, typed inside Claude Code. The
+                    <a href={`/plugins/${example.slug}/`}>{example.slug} page</a> lists
+                    the tools it asks for before you install it.
+                </p>
+            </section>
+        )}
 
         {picks.length > 0 && (
             <section class="home-picks" aria-labelledby="home-picks-heading">
@@ -514,6 +551,74 @@ const pageDescription = `${fmt(totalSkills)} agent skills across ${fmt(totalPlug
             border-color: var(--positive);
         }
 
+        /* ── Worked example: numbered steps, flat ── */
+        .home-example {
+            margin-top: var(--space-10);
+            max-width: 48rem;
+        }
+
+        .home-steps {
+            list-style: none;
+            counter-reset: home-step;
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .home-steps li {
+            counter-increment: home-step;
+            display: grid;
+            grid-template-columns: 2rem minmax(0, 1fr);
+            column-gap: var(--space-3);
+            row-gap: var(--space-2);
+            padding: var(--space-4) 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .home-steps li::before {
+            content: counter(home-step);
+            grid-row: 1 / span 2;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--ink-2);
+        }
+
+        .home-step-text {
+            grid-column: 2;
+            font-size: var(--text-base);
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+        .home-step-text code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+        }
+
+        .home-step-cmd {
+            grid-column: 2;
+            justify-self: start;
+            max-width: 100%;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            color: var(--ink);
+            background: var(--panel);
+            border: 1px solid var(--rule);
+            padding: var(--space-2) var(--space-3);
+            overflow-wrap: anywhere;
+        }
+
+        .home-note a {
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .home-note a:hover {
+            color: var(--primary);
+        }
+
         .home-note {
             font-size: var(--text-sm);
             line-height: 1.5;
@@ -591,7 +696,8 @@ const pageDescription = `${fmt(totalSkills)} agent skills across ${fmt(totalPlug
 
         @media (max-width: 768px) {
             /* On a phone nobody pastes into Claude Code, so the picks come
-               before the install block; the company band stays last. */
+               before the install block and the example that follows from it;
+               the company band stays last. */
             .home {
                 display: flex;
                 flex-direction: column;
@@ -600,7 +706,8 @@ const pageDescription = `${fmt(totalSkills)} agent skills across ${fmt(totalPlug
 
             .home-picks { order: 1; }
             .home-install { order: 2; }
-            .home > :global(.teams-fit) { order: 3; }
+            .home-example { order: 3; }
+            .home > :global(.teams-fit) { order: 4; }
 
             .home-headline {
                 font-size: var(--text-2xl);

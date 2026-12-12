@@ -5,8 +5,8 @@
   "source": "marketplace/src/data/unified-search-index.json",
   "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
   "label": "marketplace-visible skills",
-  "skills": 3068,
-  "plugins": 467,
+  "skills": 2721,
+  "plugins": 429,
   "width": 1200,
   "height": 630
 }

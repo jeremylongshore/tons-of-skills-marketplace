@@ -9,7 +9,7 @@
     var groups = [];
 
     columns.forEach(function (col, index) {
-        var heading = col.querySelector('h5');
+        var heading = col.querySelector('.footer-heading');
         var panel = col.querySelector('ul');
         if (!heading || !panel) return;
         var label = heading.textContent.trim();

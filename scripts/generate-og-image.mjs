@@ -53,6 +53,16 @@ const INDEX = join(ROOT, 'marketplace', 'src', 'data', 'unified-search-index.jso
 const EXPECTED_W = 1200;
 const EXPECTED_H = 630;
 const META = join(ROOT, 'marketplace', 'public', 'og-image.meta.json');
+// The card is set in the site's own copy of the font. The page is rendered from
+// a string with no address of its own, so the font is embedded in the page; it
+// makes no network request at all.
+const FONT = join(ROOT, 'marketplace', 'public', 'fonts', 'jetbrains-mono-latin-wght-normal.woff2');
+
+/** The @font-face rule for the card, with the font file embedded. */
+export function fontFaceCss(fontPath = FONT) {
+  const data = readFileSync(fontPath).toString('base64');
+  return `@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:block;src:url(data:font/woff2;base64,${data}) format('woff2')}`;
+}
 const REGEN = 'Run: node scripts/generate-og-image.mjs';
 // Published count label: marketplace-visible skills (see the rendered card).
 export const COUNT_COHORT = 'marketplace-visible';
@@ -171,7 +181,7 @@ async function checkImage() {
   console.log(`og-image: valid (${size.w}x${size.h}, ${(buf.length / 1024).toFixed(0)} KB)`);
 }
 
-export function buildHtml(contract) {
+export function buildHtml(contract, { fontCss = fontFaceCss() } = {}) {
   const fmt = (n) => n.toLocaleString('en-US');
   const headline = `${fmt(contract.skills)} SKILLS FOR<br/>CLAUDE CODE.`;
   const sub = `${fmt(contract.plugins)} plugins · agents · skills — free and open source`;
@@ -179,8 +189,8 @@ export function buildHtml(contract) {
   const reproduction = contract.command;
 
   return `<!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+  ${fontCss}
   *{margin:0;padding:0;box-sizing:border-box}
   body{width:1200px;height:630px;background:oklch(14.574% 0.0043 285.86);
        font-family:'JetBrains Mono',monospace;color:oklch(96.743% 0.0013 286.38);
@@ -232,10 +242,16 @@ async function generateImage() {
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   });
-  await page.setContent(buildHtml(contract), { waitUntil: 'networkidle' });
-  // Give the webfont a beat to swap in; otherwise the card can render in the
-  // fallback monospace, which is legible but off-brand.
-  await page.waitForTimeout(1200);
+  // The card must not depend on any other server: refuse every request.
+  await page.route('**/*', (route) => route.abort());
+  await page.setContent(buildHtml(contract), { waitUntil: 'load' });
+  // Wait until the embedded font is ready; otherwise the card can render in
+  // the fallback monospace, which is legible but off-brand.
+  // Passed as text because it runs in the page, not in Node.
+  const fontReady = await page.evaluate(
+    `document.fonts.ready.then(() => document.fonts.check("800 76px 'JetBrains Mono'"))`,
+  );
+  if (!fontReady) throw new Error('the card font did not load');
   mkdirSync(dirname(OUT), { recursive: true });
   const buf = await page.screenshot({ type: 'png' });
   await browser.close();

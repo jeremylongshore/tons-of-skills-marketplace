@@ -112,10 +112,17 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
       margin-bottom: 1rem;
     }
 
+    /* h2: the cards sit directly under the page title. Size and weight are
+       set here so the level does not change how they look. */
     .vendor-name {
       font-size: 1.25rem;
       font-weight: 600;
       margin: 0;
+    }
+
+    .coming-soon-title {
+      font-size: 1.17rem;
+      font-weight: 600;
     }
 
     .vendor-description {
@@ -209,7 +216,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
             {tierVendors.map(vendor => (
               <a href={`/learn/${vendor.id}/`} class="vendor-card">
                 <div class="vendor-header">
-                  <h3 class="vendor-name">{vendor.name}</h3>
+                  <h2 class="vendor-name">{vendor.name}</h2>
                 </div>
                 <p class="vendor-description">{vendor.description}</p>
                 <div class="vendor-meta">
@@ -224,7 +231,7 @@ const sortedVendors = [...vendorPacks.vendors].sort((a, b) => {
     })}
 
     <div class="coming-soon">
-      <h3>More Packs Coming Soon</h3>
+      <h2 class="coming-soon-title">More Packs Coming Soon</h2>
       <p>We're building packs for 50 vendors.</p>
     </div>
   </section>

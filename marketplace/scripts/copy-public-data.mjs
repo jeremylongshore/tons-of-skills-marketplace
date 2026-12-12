@@ -36,6 +36,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { brotliCompressSync, constants as zlib, gzipSync } from 'node:zlib';
 import { renderExploreIndexBytes } from './search-projection.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -48,6 +49,25 @@ export const TIMESTAMPED_FILES = new Set(['skills-catalog.json']);
  */
 export const EXPLORE_INDEX_FILE = 'explore-index.json';
 export const EXPLORE_INDEX_SOURCE = 'unified-search-index.json';
+/**
+ * Compressed copies written beside the explore index. A web server set to
+ * serve pre-compressed files sends these as they are, at the strongest
+ * setting, in place of compressing the JSON again on every request at a weaker
+ * one. A server that is not set up for it ignores them and nothing breaks.
+ */
+export const EXPLORE_INDEX_SIDECARS = Object.freeze([
+  {
+    suffix: '.br',
+    compress: (bytes) =>
+      brotliCompressSync(bytes, {
+        params: {
+          [zlib.BROTLI_PARAM_QUALITY]: zlib.BROTLI_MAX_QUALITY,
+          [zlib.BROTLI_PARAM_SIZE_HINT]: bytes.length,
+        },
+      }),
+  },
+  { suffix: '.gz', compress: (bytes) => gzipSync(bytes, { level: 9 }) },
+]);
 
 /** Resolve the build time, honoring SOURCE_DATE_EPOCH for reproducible builds. */
 export function buildTimestamp(env = process.env, now = () => new Date()) {
@@ -109,6 +129,12 @@ export function projectPublicData({
   log(
     `[data:copy] ${EXPLORE_INDEX_SOURCE} → public/data/${EXPLORE_INDEX_FILE} (${Buffer.byteLength(exploreBytes)} bytes, derived)`,
   );
+  const exploreBuffer = Buffer.from(exploreBytes);
+  for (const { suffix, compress } of EXPLORE_INDEX_SIDECARS) {
+    const compressed = compress(exploreBuffer);
+    writeFileSync(resolve(publicDataDir, `${EXPLORE_INDEX_FILE}${suffix}`), compressed);
+    log(`[data:copy] public/data/${EXPLORE_INDEX_FILE}${suffix} (${compressed.length} bytes)`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
