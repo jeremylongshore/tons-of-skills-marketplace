@@ -4,20 +4,21 @@
 
 ### Aggressive Sampling
 
+Trace sampling and error sampling are separate. Check the installed callback
+contract and parent decision handling; these examples do not promise invoice
+savings or complete trace coverage.
+
 ```typescript
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // Low sample rate in production
-  tracesSampleRate: 0.01, // 1%
-
-  // Or dynamic sampling
+  // Dynamic sampling example; do not add a second rate as an assumed fallback.
   tracesSampler: (ctx) => {
     // Never trace health checks
-    if (ctx.transactionContext.name.includes('health')) return 0;
+    if (ctx.name?.includes('health')) return 0;
 
     // Very low rate for common endpoints
-    if (ctx.transactionContext.name.includes('/api/')) return 0.001;
+    if (ctx.name?.includes('/api/')) return 0.001;
 
     return 0.01;
   },
@@ -28,7 +29,7 @@ Sentry.init({
 
 ```typescript
 tracesSampler: (ctx) => {
-  const name = ctx.transactionContext.name;
+  const name = ctx.name ?? '';
 
   // Skip static assets
   if (/\.(js|css|png|jpg|svg)$/.test(name)) return 0;

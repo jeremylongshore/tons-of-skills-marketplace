@@ -1,5 +1,9 @@
 # Production Configuration Template
 
+Illustrative configuration only. Check the installed SDK/framework contract,
+collection controls, approved filtering/loss decisions and synthetic evidence
+before adoption. The legacy PII flag below does not cover every producer.
+
 ## Production Configuration Template
 
 ```typescript
@@ -28,10 +32,8 @@ Sentry.init({
     'Network request failed',
   ],
 
-  // Performance
-  integrations: [
-    new Sentry.Integrations.Http({ tracing: true }),
-  ],
+  // Review supported/default integrations for this exact SDK version.
+  // Do not copy legacy class-based integration constructors into a newer SDK.
 });
 
 export default Sentry;

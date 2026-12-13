@@ -13,8 +13,9 @@
 **Resolution:**
 
 1. Check commit associated with release
-2. Rollback if critical
-3. Hotfix if minor
+2. Treat timing and suspect commits as hypotheses; check competing causes
+3. If approved, roll back through the actual deployment system or deploy a reviewed hotfix
+4. Verify the running artifact and observed recovery; Sentry deploy markers and issue status do not change application code
 
 ### Pattern 2: Third-Party Service Failure
 
@@ -58,5 +59,5 @@
 
 1. Check resource metrics
 2. Identify memory leaks
-3. Scale horizontally
+3. Propose bounded capacity changes with cost/impact/rollback evidence and owner approval
 4. Optimize resource usage

@@ -1,5 +1,9 @@
 # Incident Severity Classification
 
+Illustrative thresholds only. Use the organization's approved policy, actual
+environment/impact, observation window and traffic/session coverage. Sampling,
+missing users or unavailable evidence must not become a measured zero impact.
+
 ## Incident Severity Classification
 
 ### P0 - Critical

@@ -1,139 +1,31 @@
-# Timeout Handling
+# Transport and Shutdown Boundaries
 
-## Custom Transport with Retry Logic
+Prefer the installed SDK's documented transport and lifecycle behavior. The
+former custom retry sketch returned an invented success-like response after
+failure and did not implement its promised offline queue. It is withdrawn; no
+`makeRetryTransport` or shutdown module is shipped by this reference.
 
-```typescript
-// lib/sentry-transport.ts — resilient transport with exponential backoff
-import * as Sentry from '@sentry/node';
+## Transport Changes
 
-export function makeRetryTransport(
-  options: Sentry.NodeTransportOptions,
-): Sentry.Transport {
-  const baseTransport = Sentry.makeNodeTransport(options);
+Inspect the exact SDK transport contract before proposing an adapter. Preserve
+native buffering/category cooldown and distinguish a filtered event, a rejected
+queue entry, a send failure and remote acceptance. Bound attempts, concurrency,
+deadline and data retention; do not wrap native retries with an unbounded second
+loop. Never return a fabricated status or log a raw envelope/exception as recovery.
 
-  return {
-    send: async (envelope) => {
-      const maxRetries = 3;
-      let lastError: unknown;
+## Lifecycle Review
 
-      for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        try {
-          return await baseTransport.send(envelope);
-        } catch (error) {
-          lastError = error;
-          if (attempt < maxRetries) {
-            // Exponential backoff: 1s, 2s, 4s (capped at 5s)
-            const delay = Math.min(1000 * Math.pow(2, attempt - 1), 5000);
-            await new Promise((r) => setTimeout(r, delay));
-          }
-        }
-      }
+Map the application's actual termination deadline and leave time for cleanup.
+Use the documented `flush`/`close` contract and an explicit bounded budget;
+completion is a local observation, not a universal ingestion receipt. Check short
+lived/serverless handlers and long-running services separately. Do not replace
+existing signal handlers or invent a successful process exit while application
+cleanup has failed.
 
-      // All retries exhausted — queue for offline replay
-      console.error('[Sentry Transport] All retries failed:', lastError);
-      return { statusCode: 0 };
-    },
-    flush: (timeout) => baseTransport.flush(timeout),
-  };
-}
+## Fixture Acceptance
 
-// Usage in init:
-// initSentrySafe(dsn, { transport: makeRetryTransport });
-```
-
-## Capture with Timeout Wrapper
-
-```typescript
-async function captureWithTimeout(
-  error: Error,
-  timeoutMs = 5000,
-): Promise<string | null> {
-  return new Promise((resolve) => {
-    const timeout = setTimeout(() => {
-      console.warn('[Sentry] Capture timed out');
-      resolve(null);
-    }, timeoutMs);
-
-    const eventId = Sentry.captureException(error);
-
-    Sentry.flush(timeoutMs - 100).finally(() => {
-      clearTimeout(timeout);
-      resolve(eventId);
-    });
-  });
-}
-```
-
-## Graceful Shutdown with Sentry.close()
-
-```typescript
-// lib/sentry-shutdown.ts
-import * as Sentry from '@sentry/node';
-
-const FLUSH_TIMEOUT_MS = 2000; // 2 seconds before giving up on flush
-
-export function registerShutdownHandlers(
-  cleanupFn?: () => Promise<void>,
-): void {
-  const shutdown = async (signal: string) => {
-    console.log(`[Shutdown] ${signal} received — flushing Sentry events`);
-
-    // 1. Flush pending Sentry events with timeout
-    try {
-      const flushed = await Sentry.close(FLUSH_TIMEOUT_MS);
-      console.log(`[Shutdown] Sentry flush: ${flushed ? 'complete' : 'timed out'}`);
-    } catch (error) {
-      console.error('[Shutdown] Sentry flush error:', error);
-    }
-
-    // 2. Run application-specific cleanup
-    if (cleanupFn) {
-      try {
-        await cleanupFn();
-      } catch (error) {
-        console.error('[Shutdown] Cleanup error:', error);
-      }
-    }
-
-    process.exit(0);
-  };
-
-  process.on('SIGTERM', () => shutdown('SIGTERM'));
-  process.on('SIGINT', () => shutdown('SIGINT'));
-
-  // Last-resort handler — capture, flush, exit
-  process.on('uncaughtException', async (error) => {
-    console.error('[Fatal] Uncaught exception:', error);
-    Sentry.captureException(error);
-    try {
-      await Sentry.close(FLUSH_TIMEOUT_MS);
-    } catch { /* swallow — process is dying anyway */ }
-    process.exit(1);
-  });
-
-  process.on('unhandledRejection', (reason) => {
-    const error = reason instanceof Error ? reason : new Error(String(reason));
-    console.error('[Fatal] Unhandled rejection:', error);
-    Sentry.captureException(error);
-  });
-}
-```
-
-## Python Graceful Shutdown
-
-```python
-import atexit
-import sentry_sdk
-
-def _shutdown_flush():
-    """atexit handler — flush pending events before interpreter exits."""
-    try:
-        sentry_sdk.flush(timeout=2)
-    except Exception:
-        pass
-
-atexit.register(_shutdown_flush)
-```
-
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io)*
+Use an inert transport and synthetic clocks to test timeout, rejection,
+applicable cooldown, concurrent shutdown, cleanup failure and budget exhaustion.
+Record retained/dropped/unknown work explicitly. A two-second example budget is
+not proof it is sufficient for a real network or workload. No actual SDK runtime,
+account, network, production uptime or lossless-delivery test is claimed here.
