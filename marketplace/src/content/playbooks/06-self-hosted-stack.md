@@ -2,8 +2,6 @@
 title: "Self-Hosted Stack Setup"
 description: "Full infrastructure deployment with Docker/Kubernetes. Ollama, PostgreSQL, Redis, Prometheus, Grafana, Nginx - complete production stack with monitoring and backups."
 category: "Infrastructure"
-wordCount: 5500
-readTime: 28
 featured: false
 order: 6
 tags: ["self-hosted", "docker", "kubernetes", "monitoring", "infrastructure"]

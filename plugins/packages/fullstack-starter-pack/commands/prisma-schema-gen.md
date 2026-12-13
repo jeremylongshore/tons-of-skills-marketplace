@@ -59,12 +59,12 @@ Generates complete Prisma schema files from natural language descriptions, inclu
 // This is your Prisma schema file
 
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -164,9 +164,12 @@ npx prisma migrate dev --name init
 ### **Example Queries (TypeScript)**
 
 ```typescript
-import { PrismaClient } from '@prisma/client'
+import 'dotenv/config'
+import { PrismaClient } from './generated/prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
 
-const prisma = new PrismaClient()
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })
 
 // Create user
 async function createUser() {
@@ -493,12 +496,13 @@ model Task {
 
 ## Database Support
 
+Prisma 7 reads the connection URL from the config file that `prisma init` creates (`datasource.url`), so the `datasource` block only names the provider.
+
 **PostgreSQL:**
 
 ```prisma
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 // PostgreSQL-specific types
@@ -514,7 +518,6 @@ model Example {
 ```prisma
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
 }
 ```
 
@@ -523,8 +526,9 @@ datasource db {
 ```prisma
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
 }
+
+// .env: DATABASE_URL="file:./dev.db"
 ```
 
 **MongoDB:**
@@ -532,7 +536,6 @@ datasource db {
 ```prisma
 datasource db {
   provider = "mongodb"
-  url      = env("DATABASE_URL")
 }
 
 model User {
@@ -548,8 +551,9 @@ model User {
 **1. Install Prisma:**
 
 ```bash
-npm install @prisma/client
-npm install -D prisma
+# This command targets Prisma 7, so pin the major version
+npm install @prisma/client@7 @prisma/adapter-pg dotenv
+npm install -D prisma@7
 ```
 
 **2. Initialize Prisma:**
@@ -578,9 +582,15 @@ npx prisma generate
 **6. Use in code:**
 
 ```typescript
-import { PrismaClient } from '@prisma/client'
-const prisma = new PrismaClient()
+import 'dotenv/config'
+import { PrismaClient } from './generated/prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
+
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })
 ```
+
+`@prisma/adapter-pg` is the PostgreSQL driver adapter. Other databases use their own adapter package: https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/database-drivers
 
 ---
 

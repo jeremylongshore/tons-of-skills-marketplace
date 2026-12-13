@@ -32,6 +32,43 @@
       "resolver": "scripts/corpus-resolver.mjs"
     }
   },
+  "classifications": {
+    "entity-local": {
+      "label": "entity-local",
+      "description": "Skills attached to the one plugin, skill or highlighted entity on this card, not the whole marketplace.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "query-result-local": {
+      "label": "query-result-local",
+      "description": "Skills matching your current search and filters, out of the total that search covers. It changes as you type.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "cowork-package-local": {
+      "label": "cowork-package-local",
+      "description": "What is inside the Cowork downloads, read from the generated Cowork manifest: the plugins, skills or category packs in one zip or bundle, not the whole marketplace.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "contributor-local": {
+      "label": "contributor-local",
+      "description": "Plugins attributed to this one contributor.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "plugin-local": {
+      "label": "plugin-local",
+      "description": "Skills that belong to this one plugin.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "vendor-pack-local": {
+      "label": "vendor-pack-local",
+      "description": "Skills in one vendor learning pack (or one category of it), not the whole marketplace.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    },
+    "learning-hub-aggregate": {
+      "label": "learning-hub-aggregate",
+      "description": "Totals across all vendor learning packs on this hub: how many packs, and how many skills they hold together.",
+      "command": "node scripts/check-published-count-cohorts.mjs --json"
+    }
+  },
   "discovery": {
     "roots": ["marketplace/src/pages", "marketplace/src/components"],
     "extension": ".astro",
@@ -45,7 +82,7 @@
       "classification": "live-global",
       "cohort": "marketplace-visible",
       "expression": "fmt(totalSkills)",
-      "label": "marketplace-visible",
+      "label": "skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced"
     },
@@ -54,7 +91,7 @@
       "classification": "live-global",
       "cohort": "marketplace-visible",
       "expression": "fmt(totalSkills)",
-      "label": "marketplace-visible",
+      "label": "skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced"
     },
@@ -63,31 +100,16 @@
       "classification": "live-global",
       "cohort": "marketplace-visible",
       "expression": "_rawStats.totalSkills",
-      "label": "marketplace-visible",
+      "label": "Skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
-      "status": "enforced",
-      "deferredExpressions": [
-        {
-          "expression": "item.skillCount",
-          "classification": "entity-local",
-          "owner": "E1.6 follow-up",
-          "reason": "This client-rendered value counts skills attached to one search result, not the marketplace-visible corpus.",
-          "label": "entity-local skills",
-          "provenance": "data-count-provenance=\"entity-local\"",
-          "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"entity-local\">${item.skillCount} entity-local skills",
-          "sink": "metaParts.push",
-          "function": "renderCard",
-          "call": "renderCard"
-        }
-      ]
+      "status": "enforced"
     },
     {
       "path": "marketplace/src/pages/compare-marketplaces.astro",
       "classification": "live-global",
       "cohort": "marketplace-visible",
       "expression": "stats.totalSkills.toLocaleString()",
-      "label": "marketplace-visible",
+      "label": "Skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced"
     },
@@ -96,7 +118,7 @@
       "classification": "live-global",
       "cohort": "marketplace-visible",
       "expression": "totalSkills.toLocaleString('en-US')",
-      "label": "Marketplace-visible",
+      "label": "Skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced"
     },
@@ -104,8 +126,8 @@
       "path": "marketplace/src/pages/skills/index.astro",
       "classification": "live-global",
       "cohort": "marketplace-visible",
-      "expression": "_rawCatalog.count",
-      "label": "marketplace-visible",
+      "expression": "skillCountText",
+      "label": "skills",
       "provenance": "<CountProvenance cohort=\"marketplace-visible\" />",
       "status": "enforced",
       "deferredExpressions": [
@@ -114,10 +136,10 @@
           "classification": "query-result-local",
           "owner": "E1.6 follow-up",
           "reason": "This client-rendered value is the current filtered result count, not a stable corpus cohort.",
-          "label": "query-result-local skills",
+          "label": "skills",
           "provenance": "query-result-local",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span data-count-provenance=\"query-result-local\">Showing ${shown} of ${total} query-result-local skills</span>",
+          "contract": "<span data-count-provenance=\"query-result-local\">Showing ${shown} of ${total} skills</span>",
           "sink": "el.innerHTML",
           "function": "updateResultsCount",
           "call": "updateResultsCount"
@@ -127,10 +149,10 @@
           "classification": "query-result-local",
           "owner": "E1.6 follow-up",
           "reason": "This client-rendered value is the current query total paired with the filtered result count, not an independently governed corpus cohort.",
-          "label": "query-result-local skills",
+          "label": "skills",
           "provenance": "query-result-local",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span data-count-provenance=\"query-result-local\">Showing ${shown} of ${total} query-result-local skills</span>",
+          "contract": "<span data-count-provenance=\"query-result-local\">Showing ${shown} of ${total} skills</span>",
           "sink": "el.innerHTML",
           "function": "updateResultsCount",
           "call": "updateResultsCount"
@@ -163,13 +185,14 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The category bundle card reports plugins inside one downloadable Cowork bundle.",
-          "label": "Cowork-package-local plugins",
+          "label": "plugins",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">{bundle.pluginCount.toLocaleString()} Cowork-package-local plugins",
+          "contract": "data-count-provenance=\"cowork-package-local\">{bundle.pluginCount.toLocaleString()} plugins",
           "sink": "rendered",
           "function": "Astro",
-          "call": "Astro"
+          "call": "Astro",
+          "disclosedBy": ["marketplace/src/pages/cowork.astro"]
         },
         {
           "path": "marketplace/src/components/CoworkGrid.astro",
@@ -177,13 +200,14 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The category bundle card reports skills inside one downloadable Cowork bundle.",
-          "label": "Cowork-package-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">{bundleSkillCount.toLocaleString()} Cowork-package-local skills",
+          "contract": "data-count-provenance=\"cowork-package-local\">{bundleSkillCount.toLocaleString()} skills",
           "sink": "rendered",
           "function": "Astro",
-          "call": "Astro"
+          "call": "Astro",
+          "disclosedBy": ["marketplace/src/pages/cowork.astro"]
         },
         {
           "path": "marketplace/src/components/CoworkGrid.astro",
@@ -191,13 +215,14 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The individual Cowork package card reports skills inside one downloadable plugin package.",
-          "label": "Cowork-package-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">{pluginSkillCount.toLocaleString()} Cowork-package-local skills",
+          "contract": "data-count-provenance=\"cowork-package-local\">{pluginSkillCount.toLocaleString()} skills",
           "sink": "rendered",
           "function": "Astro",
-          "call": "Astro"
+          "call": "Astro",
+          "disclosedBy": ["marketplace/src/pages/cowork.astro"]
         },
         {
           "path": "marketplace/src/pages/cowork.astro",
@@ -205,10 +230,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The Cowork landing hero reports the generated downloadable-plugin population.",
-          "label": "Cowork-package-local plugins",
+          "label": "Plugins",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{heroPluginCount.toLocaleString()}+</span>\n        <span class=\"stat-label\">Cowork-package-local plugins",
+          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{heroPluginCount.toLocaleString()}+</span>\n        <span class=\"stat-label\">Plugins",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -219,10 +244,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The Cowork landing hero reports the generated downloadable-skill population.",
-          "label": "Cowork-package-local skills",
+          "label": "Skills",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{heroSkillCount.toLocaleString()}+</span>\n        <span class=\"stat-label\">Cowork-package-local skills",
+          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{heroSkillCount.toLocaleString()}+</span>\n        <span class=\"stat-label\">Skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -233,10 +258,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The Cowork landing hero reports the generated category-bundle population.",
-          "label": "Cowork-package-local category packs",
+          "label": "Category packs",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{categoryPackCount.toLocaleString()}</span>\n        <span class=\"stat-label\">Cowork-package-local category packs",
+          "contract": "<span class=\"stat-number\" data-count-provenance=\"cowork-package-local\">{categoryPackCount.toLocaleString()}</span>\n        <span class=\"stat-label\">Category packs",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -247,10 +272,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The mega-download banner reports the generated plugin population inside the archive.",
-          "label": "Cowork-package-local plugins",
+          "label": "plugins",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">{megaPluginCount.toLocaleString()} Cowork-package-local plugins</span>",
+          "contract": "data-count-provenance=\"cowork-package-local\">{megaPluginCount.toLocaleString()} plugins</span>",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -261,10 +286,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The mega-download banner reports the generated skill population inside the archive.",
-          "label": "Cowork-package-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">{megaSkillCount.toLocaleString()} Cowork-package-local skills</span>",
+          "contract": "data-count-provenance=\"cowork-package-local\">{megaSkillCount.toLocaleString()} skills</span>",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -275,10 +300,10 @@
           "classification": "cowork-package-local",
           "owner": "E1.6 follow-up",
           "reason": "The individual-download search summary reports the generated plugin package population.",
-          "label": "Cowork-package-local plugins",
+          "label": "Plugins",
           "provenance": "data-count-provenance=\"cowork-package-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"cowork-package-local\">Showing all {allPlugins.length.toLocaleString()} Cowork-package-local plugins",
+          "contract": "data-count-provenance=\"cowork-package-local\">Showing all {allPlugins.length.toLocaleString()} plugins",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -297,13 +322,14 @@
           "classification": "entity-local",
           "owner": "E1.6 follow-up",
           "reason": "The spotlight card reports the skill count attached to one highlighted entity.",
-          "label": "entity-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"entity-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"entity-local\">{skillCount.toLocaleString()} entity-local skills",
+          "contract": "data-count-provenance=\"entity-local\">{skillCount.toLocaleString()} skills",
           "sink": "rendered",
           "function": "Astro",
-          "call": "Astro"
+          "call": "Astro",
+          "disclosedBy": ["marketplace/src/pages/collections.astro"]
         },
         {
           "path": "marketplace/src/components/PluginCard.astro",
@@ -325,10 +351,10 @@
           "classification": "entity-local",
           "owner": "E1.6 follow-up",
           "reason": "The hall-of-fame card reports the skill count attached to one spotlight entity.",
-          "label": "entity-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"entity-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span class=\"hof-skills\" data-count-provenance=\"entity-local\">{itemSkillCount.toLocaleString()} entity-local skills",
+          "contract": "<span class=\"hof-skills\" data-count-provenance=\"entity-local\">{itemSkillCount.toLocaleString()} skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -339,10 +365,10 @@
           "classification": "contributor-local",
           "owner": "E1.6 follow-up",
           "reason": "The contributor card reports plugins attributed to one contributor, not a corpus-wide skill cohort.",
-          "label": "contributor-local plugin",
+          "label": "plugin",
           "provenance": "data-count-provenance=\"contributor-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"contributor-local\">{contributorPluginCount.toLocaleString()} contributor-local plugin",
+          "contract": "data-count-provenance=\"contributor-local\">{contributorPluginCount.toLocaleString()} plugin",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -353,10 +379,10 @@
           "classification": "plugin-local",
           "owner": "E1.6 follow-up",
           "reason": "The plugin detail page reports skills belonging to one plugin, not the marketplace corpus.",
-          "label": "plugin-local skills",
+          "label": "in this plugin",
           "provenance": "data-count-provenance=\"plugin-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "Skills ({pluginSkillCount.toLocaleString()}) <small data-count-provenance=\"plugin-local\">plugin-local skills",
+          "contract": "Skills <small data-count-provenance=\"plugin-local\">{pluginSkillCount.toLocaleString()} in this plugin",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -367,10 +393,10 @@
           "classification": "plugin-local",
           "owner": "E1.6 follow-up",
           "reason": "The plugin catalog metadata reports skills attached to one plugin when the detail page has no global skills list for that plugin.",
-          "label": "plugin-local skills",
+          "label": "Skills",
           "provenance": "data-count-provenance=\"plugin-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "<span class=\"stat-value\" data-count-provenance=\"plugin-local\">{componentSkillCount.toLocaleString()}</span>\n              <span class=\"stat-label\">plugin-local skills",
+          "contract": "<span class=\"stat-value\" data-count-provenance=\"plugin-local\">{componentSkillCount.toLocaleString()}</span>\n              <span class=\"stat-label\">Skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -389,10 +415,10 @@
           "classification": "vendor-pack-local",
           "owner": "E1.6 follow-up",
           "reason": "The vendor page reports the skills in one vendor-specific learning pack.",
-          "label": "vendor-pack-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"vendor-pack-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"vendor-pack-local\">{badgeMode === \"tier-and-count\" && `${vendor.tier} - `}{vendor.skillCount} vendor-pack-local skills",
+          "contract": "data-count-provenance=\"vendor-pack-local\">{vendor.skillCount} skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -403,10 +429,10 @@
           "classification": "vendor-pack-local",
           "owner": "E1.6 follow-up",
           "reason": "The category badge reports the skills in one category of one vendor-specific learning pack.",
-          "label": "vendor-pack-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"vendor-pack-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"vendor-pack-local\">{category.skills.length} vendor-pack-local skills",
+          "contract": "data-count-provenance=\"vendor-pack-local\">{category.skills.length} skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -425,10 +451,10 @@
           "classification": "learning-hub-aggregate",
           "owner": "E1.6 follow-up",
           "reason": "The learning hub reports the number of vendor packs represented in its aggregate landing page.",
-          "label": "learning-hub-aggregate vendor packs",
+          "label": "vendor packs",
           "provenance": "data-count-provenance=\"learning-hub-aggregate\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"learning-hub-aggregate\">{vendorPacks.vendors.length}</span>\n        learning-hub-aggregate vendor packs",
+          "contract": "data-count-provenance=\"learning-hub-aggregate\">{vendorPacks.vendors.length}</span>\n        vendor packs",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -439,10 +465,10 @@
           "classification": "learning-hub-aggregate",
           "owner": "E1.6 follow-up",
           "reason": "The learning hub reports the aggregate skills represented across all vendor packs.",
-          "label": "learning-hub-aggregate skills across packs",
+          "label": "skills across packs",
           "provenance": "data-count-provenance=\"learning-hub-aggregate\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"learning-hub-aggregate\">{vendorPacks.vendors.reduce((acc, v) => acc + v.skillCount, 0)}</span>\n        learning-hub-aggregate skills across packs",
+          "contract": "data-count-provenance=\"learning-hub-aggregate\">{vendorPacks.vendors.reduce((acc, v) => acc + v.skillCount, 0)}</span>\n        skills across packs",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -453,10 +479,10 @@
           "classification": "vendor-pack-local",
           "owner": "E1.6 follow-up",
           "reason": "Each tier summary reports the skills per vendor-specific pack.",
-          "label": "vendor-pack-local skills per pack",
+          "label": "skills per pack",
           "provenance": "data-count-provenance=\"vendor-pack-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"vendor-pack-local\">{tierCounts.label} vendor-pack-local skills per pack",
+          "contract": "data-count-provenance=\"vendor-pack-local\">{tierCounts.label} skills per pack",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"
@@ -467,10 +493,10 @@
           "classification": "vendor-pack-local",
           "owner": "E1.6 follow-up",
           "reason": "Each vendor card reports the skills in one vendor-specific learning pack.",
-          "label": "vendor-pack-local skills",
+          "label": "skills",
           "provenance": "data-count-provenance=\"vendor-pack-local\"",
           "command": "node scripts/check-published-count-cohorts.mjs --json",
-          "contract": "data-count-provenance=\"vendor-pack-local\">{vendor.skillCount} vendor-pack-local skills",
+          "contract": "data-count-provenance=\"vendor-pack-local\">{vendor.skillCount} skills",
           "sink": "rendered",
           "function": "Astro",
           "call": "Astro"

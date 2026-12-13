@@ -28,8 +28,5 @@
     "README.md",
     ".claude-plugin",
     "agents"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install pair-programmer\\\\n  or /plugin install pair-programmer@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

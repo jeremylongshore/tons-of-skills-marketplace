@@ -28,7 +28,7 @@ Validates Claude Code plugin structure, JSON schemas, frontmatter format, securi
 - Read access to the target plugin directory and repository-level `.claude-plugin/marketplace.extended.json`
 - `jq` installed for JSON validation (`jq empty <file>`)
 - `grep` and `find` available on PATH for pattern scanning
-- `./scripts/validate-all-plugins.sh` available at the repository root
+- `python3 scripts/validate-skills-schema.py --marketplace` available at the repository root
 
 ## Instructions
 
@@ -80,8 +80,8 @@ A structured validation report containing:
 ## Examples
 
 **Validate a specific plugin:**
-Trigger: "Validate the skills-powerkit plugin."
-Process: Run all 10 validation checks against `plugins/community/skills-powerkit/`. Identify 2 failures (script permissions, version mismatch). Provide fix commands: `chmod +x scripts/*.sh` and version update instruction. Report overall: FAILED (see [`references/examples.md`](references/examples.md)).
+Trigger: "Validate the jeremy-plugin-tool plugin."
+Process: Run all 10 validation checks against `plugins/examples/jeremy-plugin-tool/`. Identify 2 failures (script permissions, version mismatch). Provide fix commands: `chmod +x scripts/*.sh` and version update instruction. Report overall: FAILED (see [`references/examples.md`](references/examples.md)).
 
 **Pre-commit readiness check:**
 Trigger: "Check if my plugin is ready to commit."
@@ -89,7 +89,7 @@ Process: Detect the plugin from working directory context. Run comprehensive val
 
 **Debug CI failures:**
 Trigger: "Why is my plugin failing CI?"
-Process: Run the same validation checks that CI executes (`validate-all-plugins.sh`). Identify the exact failure (e.g., disallowed field in `plugin.json`). Provide the fix command and verify the fix resolves the issue.
+Process: Run the same validation checks that CI executes (`validate-skills-schema.py`). Identify the exact failure (e.g., disallowed field in `plugin.json`). Provide the fix command and verify the fix resolves the issue.
 
 ## Resources
 

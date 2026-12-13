@@ -105,12 +105,14 @@ export function inspectMirrorOwnership({ entries, read, sources, baseline }) {
         if (
           pkg.private !== true ||
           !isRepositoryGeneratedTrackingManifest(pkg, root) ||
-          Object.keys(pkg.scripts ?? {}).some((name) => name !== 'postinstall') ||
+          Object.keys(pkg.scripts ?? {}).length > 0 ||
           ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].some(
             (key) => Object.keys(pkg[key] ?? {}).length > 0,
           )
         )
-          report.violations.push(`${file}: unowned package must be a private tracking manifest`);
+          report.violations.push(
+            `${file}: unowned package must be a private tracking manifest with no scripts`,
+          );
         else report.engine++;
       } else {
         const prior = retained.get(file);

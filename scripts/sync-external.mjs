@@ -742,7 +742,10 @@ export function ensureCatalogEntry(
   source,
   { root = ROOT_DIR, catalogFile = CATALOG_FILE, dryRun = options.dryRun } = {},
 ) {
-  const existing = catalogEntry(source.name, catalogFile, root);
+  // Entries are written with a lower-case name (see below), so the lookup
+  // must use the same form. Looking up the registered name as written made a
+  // source registered with capitals gain a duplicate entry on every relock.
+  const existing = catalogEntry(source.name.toLowerCase(), catalogFile, root);
   const publishable = assertCatalogPublicationParity(source, existing);
   if (existing) {
     return false; // already present, no action

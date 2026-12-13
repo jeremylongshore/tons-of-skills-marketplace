@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { validatePublicationBom } from './publication-sbom-contract.mjs';
 
 // Package URL per the purl spec's npm type: a scope is the namespace segment
 // and its "@" is percent-encoded (pkg:npm/%40scope/name@1.0.0). Each segment
@@ -48,11 +49,19 @@ export function buildBom(tree) {
           : {}),
       });
     }
+    if (typeof node.resolved === 'string') {
+      const component = components.get(ref);
+      const urls = new Set([
+        ...(component.externalReferences ?? []).map((entry) => entry.url),
+        node.resolved,
+      ]);
+      component.externalReferences = [...urls].sort().map((url) => ({ type: 'distribution', url }));
+    }
     const children = Object.entries(node.dependencies ?? {});
     const childRefs = children
       .map(([childName, child]) => purl(child.name ?? childName, child.version))
       .sort();
-    dependencies.set(ref, childRefs);
+    dependencies.set(ref, [...new Set([...(dependencies.get(ref) ?? []), ...childRefs])].sort());
     for (const [childName, child] of children) visit(child, childName);
     return ref;
   };
@@ -79,10 +88,12 @@ export function buildBom(tree) {
         purl: rootRef,
       },
     },
-    components: [...components.values()].sort((a, b) => a['bom-ref'].localeCompare(b['bom-ref'])),
+    components: [...components.values()].sort((a, b) =>
+      a['bom-ref'] < b['bom-ref'] ? -1 : a['bom-ref'] > b['bom-ref'] ? 1 : 0,
+    ),
     dependencies: [...dependencies.entries()]
       .map(([ref, dependsOn]) => ({ ref, ...(dependsOn.length ? { dependsOn } : {}) }))
-      .sort((a, b) => a.ref.localeCompare(b.ref)),
+      .sort((a, b) => (a.ref < b.ref ? -1 : a.ref > b.ref ? 1 : 0)),
   };
 }
 
@@ -100,7 +111,7 @@ export function main(argv = process.argv.slice(2)) {
   const out = resolve(argv[outFlag + 1]);
   const workspace = relative(process.cwd(), dirname(manifest));
   if (workspace.startsWith('..')) throw new Error('package must be inside this repository');
-  JSON.parse(readFileSync(manifest, 'utf8'));
+  const packageJson = JSON.parse(readFileSync(manifest, 'utf8'));
   const result = spawnSync(
     'pnpm',
     [
@@ -115,14 +126,25 @@ export function main(argv = process.argv.slice(2)) {
     {
       cwd: process.cwd(),
       encoding: 'utf8',
+      maxBuffer: 16 * 1024 * 1024,
     },
   );
-  if (result.status !== 0)
-    throw new Error(`pnpm dependency graph failed: ${result.stderr || result.stdout}`);
+  if (result.status !== 0) throw new Error('pnpm dependency graph failed; no SBOM was generated');
   const trees = JSON.parse(result.stdout);
   if (!Array.isArray(trees) || trees.length !== 1)
     throw new Error('pnpm returned an ambiguous dependency graph');
-  const rendered = `${JSON.stringify(buildBom(trees[0]), null, 2)}\n`;
+  if (
+    trees[0].name !== packageJson.name ||
+    trees[0].version !== packageJson.version ||
+    Object.keys(packageJson.dependencies ?? {}).some(
+      (name) => !Object.hasOwn(trees[0].dependencies ?? {}, name),
+    )
+  ) {
+    throw new Error(
+      'pnpm graph does not cover the declared production package; install its frozen dependencies first',
+    );
+  }
+  const rendered = `${JSON.stringify(validatePublicationBom(buildBom(trees[0])), null, 2)}\n`;
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, rendered);
   const digest = `sha256:${createHash('sha256').update(rendered).digest('hex')}`;
@@ -133,8 +155,8 @@ export function main(argv = process.argv.slice(2)) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     main();
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
+  } catch {
+    console.error('publication-sbom: generation failed; no SBOM was attested');
     process.exitCode = 1;
   }
 }

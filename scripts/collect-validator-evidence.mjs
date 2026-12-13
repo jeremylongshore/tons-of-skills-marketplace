@@ -4,9 +4,15 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
+// `--jobs 0` spreads the per-skill work over worker processes. The validator's
+// output is the same for any job count; tests/test_validator_parallel_jobs.py holds that.
+const JOBS = ['--jobs', '0'];
 export const VALIDATOR_PASSES = [
-  ['skills', ['scripts/validate-skills-schema.py', '--marketplace', '--skills-only', '--json']],
-  ['marketplace', ['scripts/validate-skills-schema.py', '--marketplace']],
+  [
+    'skills',
+    ['scripts/validate-skills-schema.py', '--marketplace', '--skills-only', '--json', ...JOBS],
+  ],
+  ['marketplace', ['scripts/validate-skills-schema.py', '--marketplace', ...JOBS]],
   ['agents', ['scripts/validate-skills-schema.py', '--standard', '--agents-only']],
 ];
 

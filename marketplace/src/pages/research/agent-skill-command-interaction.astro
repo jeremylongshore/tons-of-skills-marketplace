@@ -6,7 +6,6 @@ import ResearchTemplate from '../../components/ResearchTemplate.astro';
   description="The three content types in every plugin and how they coordinate at runtime. Patterns from 315 plugins."
   domain="Multi-Agent Orchestration"
   domainSlug="orchestration"
-  wordCount={3400}
 >
 
   <p>
@@ -78,7 +77,7 @@ import ResearchTemplate from '../../components/ResearchTemplate.astro';
 
   <p>Here's what a typical skill's frontmatter looks like:</p>
 
-  <pre><code>---
+  <pre tabindex="0"><code>---
 name: commit-message-writer
 description: |
   Use this skill when writing or improving git commit messages.
@@ -163,7 +162,7 @@ author: Your Name &lt;you@example.com&gt;
 
   <p>Command files look structurally similar to SKILL.md files:</p>
 
-  <pre><code>---
+  <pre tabindex="0"><code>---
 name: review-pr
 description: Comprehensive pull request review with security and performance checks
 allowed-tools: Read, Bash(git:*), Glob, Grep
@@ -212,7 +211,7 @@ allowed-tools: Read, Bash(git:*), Glob, Grep
     Agent definitions specify their own capabilities:
   </p>
 
-  <pre><code>---
+  <pre tabindex="0"><code>---
 name: security-reviewer
 description: Specialized agent for security analysis of code changes.
   Called when a PR review or code analysis identifies security-relevant

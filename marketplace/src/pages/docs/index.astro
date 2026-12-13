@@ -86,8 +86,8 @@ const jsonLd = {
     <section class="hub-footer-cta">
       <div class="hub-container">
         <p class="hub-count-note">
-          <span data-count-provenance="historical-copy"><a href="/explore">Browse 418 plugins</a> — historical-copy plugins; legacy wording, not a live total.</span>
-          <span data-count-provenance="historical-copy"><a href="/skills">Search 2,834 skills</a> — historical-copy skills; legacy wording, not a live total.</span>
+          <a href="/explore/">Browse every plugin</a>
+          <a href="/skills/">Search every skill</a>
         </p>
       </div>
     </section>
@@ -137,7 +137,7 @@ const jsonLd = {
 
     .hub-cta-primary {
       background: var(--primary);
-      color: #0a0a0c;
+      color: var(--bg);
       padding: 0.65rem 1.5rem;
       border-radius: 0;
       font-weight: 650;
@@ -147,7 +147,7 @@ const jsonLd = {
     }
 
     .hub-cta-primary:hover {
-      opacity: 0.9;
+      text-decoration: underline;
       transform: translateY(-1px);
     }
 
@@ -256,9 +256,10 @@ const jsonLd = {
     }
 
     .hub-footer-cta a {
-      color: var(--primary);
+      color: var(--ink);
       font-weight: 600;
       text-decoration: underline;
+      text-decoration-color: var(--primary);
       text-underline-offset: 2px;
     }
 

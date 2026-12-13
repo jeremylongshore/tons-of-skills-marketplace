@@ -11,7 +11,16 @@ on:
     branches: [main]
     paths:
       - 'marketplace/**'
+      - '.claude-plugin/marketplace.extended.json'
+      - 'plugins/**'
+      - 'scripts/build-cowork-zips.mjs'
+      - 'scripts/cowork-archive-sbom.mjs'
+      - 'scripts/build-cowork-receipt.mjs'
+      - 'scripts/validate-cowork-sboms.mjs'
+      - 'scripts/safe-fs.mjs'
+      - 'scripts/publication-policy.cjs'
       - '.github/workflows/deploy-vps.yml'
+      - '.github/workflows/emit-evidence.yml'
   workflow_dispatch: {}
 
 permissions:

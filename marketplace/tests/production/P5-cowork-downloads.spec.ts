@@ -52,11 +52,12 @@ test.describe('P5: Cowork Downloads', () => {
 
     await searchInput.fill('security');
 
-    // The label reads "Showing all N Cowork-package-local plugins" until the
-    // filter runs, then "Showing X of N Cowork-package-local plugins". Counts
+    // The label reads "Showing all N plugins" until the filter runs, then
+    // "Showing X of N plugins" (the page's cowork-package-local disclosure
+    // says what they count). Counts
     // use toLocaleString, so they may carry thousands separators.
     const countLabel = page.locator('#plugin-count');
-    const filtered = /Showing ([\d,]+) of ([\d,]+) Cowork-package-local plugins/;
+    const filtered = /Showing ([\d,]+) of ([\d,]+) plugins/;
     await expect(countLabel).toContainText(filtered);
     const [, shown, total] = (await countLabel.textContent())!.match(filtered)!;
     const toNumber = (value: string) => Number(value.replaceAll(',', ''));

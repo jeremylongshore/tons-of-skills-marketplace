@@ -1,5 +1,6 @@
 ---
-const MARKETPLACE_INSTALL = '/plugin marketplace add jeremylongshore/claude-code-plugins';
+import { addMarketplaceCommand } from '../lib/install.js';
+const MARKETPLACE_INSTALL = addMarketplaceCommand();
 const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
 ---
 
@@ -10,33 +11,36 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CLI Tools | Claude Code Plugins</title>
     <meta name="description" content="Professional CLI tools for Claude Code plugin management: Doctor diagnostics, Analytics dashboard, and Chats mobile monitor." />
+    <link rel="canonical" href="https://tonsofskills.com/tools/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- This page does not use BaseLayout, so it loads its own font. Kept in
-         step with the system font (JetBrains Mono, DESIGN.md § 3) rather than
-         left on Inter, which would render this one route in a typeface that no
-         longer exists anywhere else on the site. -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <!-- Theme: follow the visitor's saved or preferred theme, as BaseLayout pages do -->
+    <script is:inline src="/scripts/theme-init.js"></script>
+    <!-- This page does not use BaseLayout. Its fonts come from tokens.css and
+         this site's own /fonts/, as everywhere else (DESIGN.md § 3). -->
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->
     <meta property="og:title" content="CLI Tools | Claude Code Plugins" />
     <meta property="og:description" content="Professional CLI tools for Claude Code plugin management" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://tonsofskills.com/tools" />
+    <meta property="og:url" content="https://tonsofskills.com/tools/" />
 
     <style>
+      @import '../styles/tokens.css';
+
+      /* This page does not use BaseLayout. Its local names resolve to the
+         Data-Dense Pro tokens (tokens.css), so it follows the light and dark
+         themes like every other route instead of a private green palette. */
       :root {
-        --bg: #0a0a0a;
-        --surface: #111;
-        --surface-elevated: #1a1a1a;
-        --border: #222;
-        --text: #e5e5e5;
-        --text-muted: #a3a3a3;
-        --accent: #10b981;
-        --accent-hover: #059669;
-        --blue: #3b82f6;
-        --orange: #f59e0b;
+        --surface: var(--panel);
+        --surface-elevated: var(--panel-2);
+        --border: var(--rule);
+        --text: var(--ink);
+        --text-muted: var(--ink-2);
+        --accent: var(--primary);
+        --accent-hover: var(--signal-deep);
+        --blue: var(--ink-link);
+        --orange: var(--warning);
         --radius: 0;
       }
 
@@ -63,7 +67,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        color: var(--accent);
+        color: var(--ink);
         text-decoration: none;
         margin-bottom: 2rem;
         font-size: 0.95rem;
@@ -187,14 +191,14 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
         border: 1px solid var(--border);
         border-radius: 0;
         padding: 1rem;
-        font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+        font-family: var(--font-mono);
         font-size: 0.9rem;
         position: relative;
         margin-top: 1.5rem;
       }
 
       .install-command {
-        color: var(--accent);
+        color: var(--ink);
         user-select: all;
       }
 
@@ -220,7 +224,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
       .copy-btn.copied {
         background: var(--accent);
         border-color: var(--accent);
-        color: var(--ink);
+        color: var(--bg);
       }
 
       .quick-start {
@@ -251,7 +255,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
         width: 32px;
         height: 32px;
         background: var(--accent);
-        color: var(--ink);
+        color: var(--bg);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -307,7 +311,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
 
       .btn-primary {
         background: var(--accent);
-        color: var(--ink);
+        color: var(--bg);
       }
 
       .btn-primary:hover {
@@ -414,7 +418,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
           </ul>
 
           <div class="install-box">
-            <code class="install-command" style="opacity: 0.5;">npx @claude-code-plugins/ccp analytics</code>
+            <code class="install-command" style="color: var(--ink-2);">npx @claude-code-plugins/ccp analytics</code>
             <button class="copy-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Soon</button>
           </div>
         </div>
@@ -442,7 +446,7 @@ const CLI_INSTALL = 'npx @claude-code-plugins/ccp doctor';
           </ul>
 
           <div class="install-box">
-            <code class="install-command" style="opacity: 0.5;">npx @claude-code-plugins/ccp chats</code>
+            <code class="install-command" style="color: var(--ink-2);">npx @claude-code-plugins/ccp chats</code>
             <button class="copy-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Soon</button>
           </div>
         </div>

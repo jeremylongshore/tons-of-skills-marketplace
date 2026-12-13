@@ -2,8 +2,6 @@
 title: "Progressive Enhancement Patterns"
 description: "Safe AI feature rollout strategies. Feature flags (0% → 100%), A/B testing, canary deployments, graceful degradation, and automated rollback on failures."
 category: "Operations"
-wordCount: 5500
-readTime: 28
 featured: false
 order: 10
 tags: ["feature-flags", "a-b-testing", "canary", "rollout", "degradation"]

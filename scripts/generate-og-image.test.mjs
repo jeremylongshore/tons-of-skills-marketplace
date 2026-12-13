@@ -47,6 +47,17 @@ test('social-card contract labels the embedded counts with their cohort and comm
   match(html, /node scripts\/corpus-resolver\.mjs --cohort marketplace-visible --json/);
 });
 
+test('the card embeds its font and names no other server', () => {
+  const contract = buildCountContract({ totalSkills: 3068, totalPlugins: 467 });
+  const html = buildHtml(contract);
+  match(html, /@font-face\{font-family:'JetBrains Mono'/);
+  match(html, /src:url\(data:font\/woff2;base64,[A-Za-z0-9+/=]{1000,}\) format\('woff2'\)/);
+  equal(/https?:\/\//.test(html), false);
+  equal(/<link\b/.test(html), false);
+  // A caller can swap the font rule; nothing else in the page changes.
+  equal(buildHtml(contract, { fontCss: '' }).includes('@font-face'), false);
+});
+
 test('social-card source stats are read from valid integer totals', async () => {
   const index = await indexFixture({ totalSkills: 9, totalPlugins: 3 });
   deepEqual(readIndexStats(index), { totalSkills: 9, totalPlugins: 3 });

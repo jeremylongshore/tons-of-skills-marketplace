@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TeamsFit from '../../components/TeamsFit.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -56,6 +57,7 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
       <div class="prose">
         <Content />
       </div>
+      <TeamsFit placement="blog_end" artifact={{ type: 'post', slug: post.id }} />
     </div>
   </article>
 </BaseLayout>
@@ -96,7 +98,8 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
     font-size: 0.7rem;
     padding: 0.2rem 0.6rem;
     background: oklch(54.489% 0.2115 16.96 / 0.15);
-    color: var(--red);
+    color: var(--ink);
+    border: 1px solid var(--red);
     border-radius: 0;
     font-weight: 600;
     text-transform: uppercase;
@@ -174,14 +177,38 @@ const dateFormatted = new Date(post.data.date).toLocaleDateString('en-US', {
     background: var(--surface-3);
     padding: 0.15em 0.35em;
     border-radius: 0;
-    color: var(--primary);
+    /* --ink, not --primary: the light-theme accent (#be5300) is 4.34:1 on this
+       ground, under the 4.5:1 floor for text this size. */
+    color: var(--ink);
   }
+  /* Code inside a highlighted block keeps the block's own (Shiki, dark)
+     background and colours. Without this, the inline-code rule above painted a
+     light --surface-3 bar behind every line in the light theme, leaving the
+     light token colours at 1.2-2.4:1. */
+  /* Shiki's github-dark comment colour (#6A737D) is 3.04:1 on its #24292e block.
+     Shiki writes it inline, so only an !important rule can lift it; scoped to that
+     one colour so every other token keeps the theme's palette. */
+  .prose :global(.astro-code span[style*="#6A737D" i]) {
+    /* The code block is dark in both themes, so use a grey that is light in both
+       (--neutral-300 is ~87% L in each), dimmed so comments stay quieter than code. */
+    color: color-mix(in oklch, var(--neutral-300) 78%, transparent) !important;
+  }
+  .prose :global(pre code) {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+  /* Links read as text with an orange underline: light --primary (#be5300) is
+     4.34:1 on this ground, under the 4.5:1 floor for body-size text. */
   .prose :global(a) {
-    color: var(--primary);
-    text-decoration: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 3px;
   }
   .prose :global(a:hover) {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
   @media (max-width: 768px) {

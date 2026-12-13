@@ -14,7 +14,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Playbooks Navigation (Real-world Scenarios)', () => {
 
   test.describe('Playbooks Index', () => {
-    test('should display playbooks index with all 11 playbooks', async ({ page }) => {
+    test('should list every published playbook, with a measured reading time', async ({ page }) => {
       await page.goto('/playbooks');
 
       // Verify page loaded (not 404)
@@ -22,12 +22,21 @@ test.describe('Playbooks Navigation (Real-world Scenarios)', () => {
 
       // Find playbook cards/links
       const playbookLinks = page.locator('a[href*="/playbooks/"]').filter({
-        hasNot: page.locator('a[href="/playbooks"]') // Exclude self-link
+        hasNot: page.locator('a[href="/playbooks/"]') // Exclude self-link
       });
 
-      // Should have at least 10 playbooks (we have 11)
       const count = await playbookLinks.count();
-      expect(count).toBeGreaterThanOrEqual(10);
+      expect(count).toBeGreaterThanOrEqual(14);
+
+      // The index is built from the collection: the three playbooks the old
+      // hand-written list left out are present, each exactly once in the full list.
+      const all = page.locator('.playbooks-section .playbook-card');
+      await expect(all).toHaveCount(Number(await page.locator('.hero-stats .stat-number').first().textContent()));
+      for (const slug of ['12-beginner-onboarding', '13-production-setup', '14-troubleshooting']) {
+        await expect(page.locator(`.playbooks-section a[href="/playbooks/${slug}/"]`)).toHaveCount(1);
+      }
+      // The short introduction reads as two minutes, not the 33 it used to claim.
+      await expect(page.locator('.playbooks-section a[href="/playbooks/11-advanced-tool-use/"] .meta-item')).toHaveText('2 min read');
 
       // Screenshot
       await page.screenshot({

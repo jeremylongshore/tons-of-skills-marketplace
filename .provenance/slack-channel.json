@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source_name": "slack-channel",
+  "observed_at": "2026-12-01T14:18:37.909Z",
+  "observed_repository_commit": "78d25fdce40dbc52c41174ebb8a9ac956aedf1b8",
+  "upstream": {
+    "repo": "jeremylongshore/claude-code-slack-channel",
+    "source_path": ".",
+    "resolved_ref": "c4abc2c393729020f1c01838284363b46d60b8a6"
+  },
+  "mirror": {
+    "target_path": "plugins/mcp/slack-channel",
+    "marker_path": "plugins/mcp/slack-channel/.source.json",
+    "marker_sha256": "sha256:4ba488ecbe199e51c04fb7ec242dcc8b5d4d09c2b6a3505771066a7b1df56a52",
+    "content_sha256": "sha256:d271ee3eccb3dad9b333511ff8843a6f35ce000f1411cae446e56fd5d411e542",
+    "files_count": 67
+  },
+  "authorship": {
+    "name": "Jeremy Longshore",
+    "github": "jeremylongshore"
+  },
+  "license": {
+    "declared_identifier": "MIT",
+    "observed_root_identifier": "Apache-2.0",
+    "upstream_path": "LICENSE",
+    "local_path": "plugins/mcp/slack-channel/LICENSE",
+    "sha256": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://github.com/jeremylongshore/claude-code-slack-channel/blob/c4abc2c393729020f1c01838284363b46d60b8a6/LICENSE",
+    "applicability": "not_assessed"
+  },
+  "scope": {
+    "include": [
+      "**/.claude-plugin/**",
+      "**/.mcp.json",
+      "**/*.ts",
+      "**/features/**",
+      "/package.json",
+      "/biome.json",
+      "/.gitignore",
+      "**/tsconfig.json",
+      "**/.npmrc",
+      "**/skills/**",
+      "**/ACCESS.md",
+      "**/README.md",
+      "/LICENSE",
+      "/.audit-harness/LICENSE"
+    ],
+    "exclude": ["**/.beads/**", "node_modules/**", ".git/**", "*.log"],
+    "locked_files_count": 67,
+    "lock_entry_sha256": "sha256:b14e53a96b390a75d9f5f5afa185cd91ad8b3dafafc011257535157bda0641a5",
+    "snapshot_scope": "source_marker_files_bytes_and_paths"
+  },
+  "sync": {
+    "last_sync": "2026-11-14T04:20:39.967Z",
+    "locked_at": "2026-11-14T04:20:39.990Z"
+  },
+  "rights_review": "not_assessed"
+}

@@ -73,8 +73,10 @@ Usage
 from __future__ import annotations
 
 import argparse
+import bisect
 import codecs
 import csv
+import functools
 import hashlib
 import importlib.util
 import io
@@ -630,6 +632,46 @@ def _is_binary(path: Path) -> bool:
     return False
 
 
+# One build or one drift check asks for the tracked files of every promoted skill. Inside
+# such a run the Git index is listed once and each skill is answered from memory, instead of
+# starting one git process per skill. Neither run writes the index, so the listing cannot go
+# stale within it. A direct call outside a run still lists just the directory asked for.
+_RUN_LISTING: Optional[List[str]] = None  # sorted repository-relative paths, read on first use
+_RUN_LISTING_ACTIVE = False
+
+
+def _list_index(skill_dir: Path, pathspec: Optional[str]) -> List[str]:
+    """Paths in the Git index, limited to a pathspec when one is given."""
+    command = ["git", "ls-files", "-z"] + (["--", pathspec] if pathspec is not None else [])
+    try:
+        out = subprocess.run(
+            command,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ContentInspectionError(f"cannot enumerate tracked files below {skill_dir}: {exc}") from exc
+    return [p for p in out.split("\0") if p]
+
+
+def _one_index_listing_per_run(function):
+    """Run a build or a drift check with a single shared listing of the Git index."""
+
+    @functools.wraps(function)
+    def run(*args, **kwargs):
+        global _RUN_LISTING, _RUN_LISTING_ACTIVE
+        previous = (_RUN_LISTING, _RUN_LISTING_ACTIVE)
+        _RUN_LISTING, _RUN_LISTING_ACTIVE = None, True
+        try:
+            return function(*args, **kwargs)
+        finally:
+            _RUN_LISTING, _RUN_LISTING_ACTIVE = previous
+
+    return run
+
+
 def tracked_files(skill_dir: Path) -> List[str]:
     """Relative paths of the git-tracked, MIRRORABLE files under a skill dir, sorted. Uses the
     committed tree so local == CI. Empty list means nothing tracked (skip).
@@ -640,18 +682,17 @@ def tracked_files(skill_dir: Path) -> List[str]:
     The SOURCE plugin remains unchanged; only the generated text index omits valid binaries.
     Filtering here rather than at the call sites is load-bearing: both the build copy loop and
     the drift checker read this function, so they cannot disagree about mirror eligibility."""
-    try:
-        out = subprocess.run(
-            ["git", "ls-files", "-z", "--", str(skill_dir.relative_to(ROOT))],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise ContentInspectionError(f"cannot enumerate tracked files below {skill_dir}: {exc}") from exc
-    rel_to_root = [p for p in out.split("\0") if p]
+    global _RUN_LISTING
     base = skill_dir.relative_to(ROOT).as_posix()
+    if _RUN_LISTING_ACTIVE:
+        if _RUN_LISTING is None:
+            _RUN_LISTING = sorted(_list_index(skill_dir, None))
+        # Every path below base sorts between "base/" and "base0" ("0" follows "/").
+        low = bisect.bisect_left(_RUN_LISTING, base + "/")
+        high = bisect.bisect_left(_RUN_LISTING, base + "0")
+        rel_to_root = _RUN_LISTING[low:high]
+    else:
+        rel_to_root = _list_index(skill_dir, str(skill_dir.relative_to(ROOT)))
     files = [p[len(base) + 1 :] for p in rel_to_root if p.startswith(base + "/")]
     return sorted(f for f in files if not _is_binary(skill_dir / f))
 
@@ -699,6 +740,7 @@ def _load_existing_manifest() -> Optional[Dict]:
     return manifest
 
 
+@_one_index_listing_per_run
 def build(
     validate: bool = True,
     quiet: bool = False,
@@ -919,6 +961,7 @@ def _files_equal(a: Path, b: Path) -> bool:
         return False
 
 
+@_one_index_listing_per_run
 def check(quiet: bool = False) -> int:
     """Verify skills/.curated/ is a faithful, complete mirror of its recorded sources.
 

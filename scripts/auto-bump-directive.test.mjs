@@ -96,6 +96,9 @@ test('body inspection precedes and guards the write-token checkout', () => {
   assert.equal(readOnly.step.with['fetch-depth'], 1);
   assert.equal(readOnly.step.with['sparse-checkout'], '/scripts/auto-bump-directive.mjs');
   assert.equal(readOnly.step.with['sparse-checkout-cone-mode'], false);
+  // The sparse base copy must not share the writer's directory (see below).
+  assert.equal(readOnly.step.with.path, '.bump-directive');
+  assert.equal(writer.step.with.path, undefined);
   assert.equal(writer.step.if, "success() && steps.directive.outputs.skip == 'false'");
   assert.equal(writer.step.with.ref, '${{ github.head_ref }}');
   assert.equal(writer.step.with.token, '${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}');
@@ -192,27 +195,46 @@ function withWorkflowReader(run) {
       '${{ github.head_ref }}': head,
     };
     assert.ok(refs[first.with.ref], 'fixture must understand the actual first checkout ref');
-    if (first.with['sparse-checkout']) {
-      git('sparse-checkout', 'set', '--no-cone', first.with['sparse-checkout']);
-    }
-    git('checkout', '--detach', refs[first.with.ref]);
-    if (first.with['sparse-checkout'])
-      assert.equal(existsSync(path.join(repo, 'unrelated.txt')), false);
+    // Lay the first checkout out the way actions/checkout does: a separate
+    // clone in `with.path` under the workspace, sparse, at the selected ref.
+    // Done before every read, because the reader removes it afterwards.
+    const workspace = path.join(root, 'workspace');
+    const target = path.join(workspace, first.with.path ?? '.');
+    const layOutFirstCheckout = () => {
+      rmSync(workspace, { recursive: true, force: true });
+      mkdirSync(workspace, { recursive: true });
+      const clone = spawnSync('git', ['clone', '--quiet', '--no-checkout', repo, target], {
+        env,
+        encoding: 'utf8',
+      });
+      assert.equal(clone.status, 0, clone.stderr);
+      const inTarget = (...args) => {
+        const result = spawnSync('git', args, { cwd: target, env, encoding: 'utf8' });
+        assert.equal(result.status, 0, result.stderr);
+      };
+      if (first.with['sparse-checkout']) {
+        inTarget('sparse-checkout', 'set', '--no-cone', first.with['sparse-checkout']);
+      }
+      inTarget('checkout', '--quiet', '--detach', refs[first.with.ref]);
+      if (first.with['sparse-checkout'])
+        assert.equal(existsSync(path.join(target, 'unrelated.txt')), false);
+    };
     const reader = workflow.jobs.bump.steps.find((step) => step.id === 'directive');
     const execute = (eventText) => {
+      layOutFirstCheckout();
       writeFileSync(env.GITHUB_EVENT_PATH, eventText);
       writeFileSync(env.GITHUB_OUTPUT, '');
       return spawnSync(
         '/bin/bash',
         ['--noprofile', '--norc', '-euo', 'pipefail', '-c', reader.run],
         {
-          cwd: repo,
+          cwd: workspace,
           env,
           encoding: 'utf8',
         },
       );
     };
-    run({ execute, env });
+    run({ execute, env, workspace, first });
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -241,5 +263,13 @@ test('workflow reader failures cannot emit an authorization for the writer', () 
       assert.equal(readFileSync(env.GITHUB_OUTPUT, 'utf8'), '');
       assert.equal(existsSync(env.PR_PARSER_MARKER), false);
     }
+  });
+});
+
+test('the reader removes the base copy so the writer checkout and staging see only the head', () => {
+  withWorkflowReader(({ execute, workspace, first }) => {
+    const result = execute(JSON.stringify({ pull_request: { body: 'release' } }));
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(existsSync(path.join(workspace, first.with.path)), false);
   });
 });

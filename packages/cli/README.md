@@ -135,7 +135,7 @@ Install a plugin from the marketplace.
 **Options:**
 
 - `-y, --yes` - Skip confirmation prompts
-- `--global` - Install globally for all projects (default: project-local if in a project)
+- `--global` - Print the user-scope command (`--scope user`, all your projects). Default: project scope (`--scope project`)
 
 **Example:**
 

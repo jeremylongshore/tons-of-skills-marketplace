@@ -1,11 +1,16 @@
 ---
+import CountProvenance from '../../components/CountProvenance.astro';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
-import DetailCta from '../../components/DetailCta.astro';
+import TeamsFit from '../../components/TeamsFit.astro';
 import PluginCard from '../../components/PluginCard.astro';
+import InstallSteps from '../../components/InstallSteps.astro';
+import PluginFacts from '../../components/PluginFacts.astro';
+import { installCommand as installCommandFor } from '../../lib/install.js';
+import { pluginFacts } from '../../lib/plugin-facts';
 import skillsCatalog from '../../data/skills-catalog.json';
 import readmeSections from '../../data/readme-sections.json';
 import { truncateHtml } from '../../../scripts/truncate-html.mjs';
@@ -25,8 +30,6 @@ export async function getStaticPaths() {
 
 const { plugin } = Astro.props;
 
-const MARKETPLACE_SLUG = 'claude-code-plugins-plus';
-const installCommand = `/plugin install ${plugin.name}@${MARKETPLACE_SLUG}`;
 
 const readme = (readmeSections as any)[plugin.name] || null;
 
@@ -63,6 +66,7 @@ const cleanTools = (tools: string[]) =>
 
 const isSaasPack = plugin.category === 'saas-packs';
 const pluginSkillCount = pluginSkills.length;
+const facts = pluginFacts(plugin, pluginSkills);
 const hasSkills = pluginSkillCount > 0;
 const hasMultipleSkills = pluginSkillCount > 1;
 const componentSkillCount = plugin.components?.skills;
@@ -73,7 +77,6 @@ const statsItems: Array<{ label: string; value: string }> = [];
 if (plugin.components?.commands) statsItems.push({ label: 'Commands', value: String(plugin.components.commands) });
 if (plugin.components?.agents) statsItems.push({ label: 'Agents', value: String(plugin.components.agents) });
 if (plugin.mcpTools) statsItems.push({ label: 'MCP Tools', value: String(plugin.mcpTools) });
-statsItems.push({ label: 'License', value: plugin.license || 'MIT' });
 
 // Declared adapters (blueprint 727 E3.12). The registered adapter set is the
 // canonical contract's enum (schemas/canonical/v0) — a harness appears here
@@ -130,7 +133,7 @@ statsItems.push({
           {hasComponentSkillCount && (
             <div class="stat-item">
               <span class="stat-value" data-count-provenance="plugin-local">{componentSkillCount.toLocaleString()}</span>
-              <span class="stat-label">plugin-local skills</span>
+              <span class="stat-label">Skills</span>
             </div>
           )}
           {statsItems.map((stat, i) => (
@@ -144,19 +147,16 @@ statsItems.push({
           ))}
         </div>
       )}
+      <CountProvenance classification="plugin-local" class="count-provenance--start" />
 
-      <!-- 5. Installation -->
-      <div class="section">
-        <h2>Installation</h2>
-        <p class="section-hint">Open Claude Code and run this command:</p>
-        <div class="install-box">
-          <code class="install-command">{installCommand}</code>
-          <button class="copy-btn" id="copy-btn">Copy</button>
-        </div>
-        <p class="tip">
-          Use <code>--global</code> to install for all projects, or <code>--project</code> for current project only.
-        </p>
-      </div>
+      <!-- 5. Facts, then installation -->
+      <PluginFacts facts={facts} />
+      <InstallSteps
+        plugin={plugin.name}
+        source="plugin_detail"
+        skill={pluginSkills[0] ? cleanName(pluginSkills[0].name) : undefined}
+        sourceUrl={facts.sourceUrl ?? undefined}
+      />
 
       <!-- 6. Overview / What It Does (from README) -->
       {readme?.overview && (
@@ -178,7 +178,7 @@ statsItems.push({
       {hasSkills ? (
         <div class="section skills-section">
           <div class="skills-header">
-            <h2>Skills ({pluginSkillCount.toLocaleString()}) <small data-count-provenance="plugin-local">plugin-local skills</small></h2>
+            <h2>Skills <small data-count-provenance="plugin-local">{pluginSkillCount.toLocaleString()} in this plugin</small></h2>
             {hasMultipleSkills && (
               <button class="expand-all-btn" id="expand-all-btn">Expand All</button>
             )}
@@ -249,8 +249,9 @@ statsItems.push({
         </div>
       )}
 
-      <!-- 12. Bottom CTA -->
-      <DetailCta installCommand={installCommand} pluginName={plugin.name} repositoryUrl={plugin.repository} />
+      <!-- 12. Team rollout (Intent Solutions), after the content. The install
+           box above is the page's action; this only asks the team question. -->
+      <TeamsFit placement="detail_teams" artifact={{ type: 'plugin', slug: plugin.name, category: plugin.category }} />
 
       <!-- 13. Related Plugins -->
       {relatedPlugins.length > 0 && (
@@ -261,7 +262,7 @@ statsItems.push({
               <PluginCard
                 name={related.name}
                 description={related.description}
-                installCommand={`/plugin install ${related.name}@claude-code-plugins-plus`}
+                installCommand={installCommandFor(related.name)}
                 href={`/plugins/${related.name}`}
               />
             ))}
@@ -284,31 +285,6 @@ statsItems.push({
   </div>
 
   <script>
-    const copyBtn = document.getElementById('copy-btn');
-    const installCommand = document.querySelector('.install-command');
-
-    if (copyBtn && installCommand) {
-      copyBtn.addEventListener('click', async () => {
-        const text = installCommand.textContent || '';
-        await navigator.clipboard.writeText(text);
-
-        copyBtn.textContent = 'Copied!';
-        copyBtn.classList.add('copied');
-
-        if (window.trackEvent) {
-          window.trackEvent('install_copied', {
-            plugin_name: text.split(' ').pop() || '',
-            source: 'plugin_detail'
-          });
-        }
-
-        setTimeout(() => {
-          copyBtn.textContent = 'Copy';
-          copyBtn.classList.remove('copied');
-        }, 2000);
-      });
-    }
-
     // Gist expand/collapse
     document.querySelectorAll('.gist-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -442,7 +418,7 @@ statsItems.push({
   .badge.featured {
     background: var(--primary);
     border-color: var(--primary);
-    color: #0a0a0c;
+    color: var(--bg);
   }
 
   /* NOI tagline — outcome-speak subtitle (6–10 words) under plugin name */
@@ -472,7 +448,7 @@ statsItems.push({
     border: 1px solid var(--border, var(--brand-light-gray));
     border-radius: var(--radius-lg);
     margin-bottom: 1.5rem;
-    overflow-x: auto;
+    flex-wrap: wrap; /* wrap, not scroll: the last stat was clipped on phones */
     font-family: var(--font-mono);
   }
 
@@ -526,48 +502,68 @@ statsItems.push({
   }
 
   .install-box {
-    background: var(--brand-dark);
-    border-radius: var(--radius-md);
-    padding: 1rem 1.25rem;
-    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--rule-bright);
+    border-radius: 0;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    font-family: var(--font-mono);
     font-size: 0.9rem;
-    position: relative;
     margin-bottom: 1rem;
   }
 
+  /* The command is what the visitor came for: full ink, never the accent at 25%. */
   .install-command {
-    color: var(--primary-light);
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
     user-select: all;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
   }
 
   .copy-btn {
-    position: absolute;
-    top: 0.65rem;
-    right: 0.75rem;
-    background: oklch(100.000% 0 0 / 0.1);
-    border: 1px solid oklch(100.000% 0 0 / 0.2);
-    border-radius: var(--radius-sm);
-    padding: 0.4rem 0.8rem;
+    flex: none;
+    min-height: 44px;
+    min-width: 64px;
+    background: var(--panel-2);
+    border: 1px solid var(--rule-bright);
+    border-radius: 0;
+    padding: 0.5rem 0.9rem;
     font-size: 0.85rem;
-    color: white;
+    color: var(--ink);
     cursor: pointer;
-    transition: all var(--duration-fast) var(--ease-out);
+    transition: border-color var(--duration-fast) var(--ease-out);
     font-family: var(--font-body);
   }
 
-  .copy-btn:hover {
-    background: oklch(100.000% 0 0 / 0.2);
-    border-color: var(--primary);
+  .copy-btn:hover,
+  .copy-btn:focus-visible {
+    border-color: var(--signal-edge);
   }
 
   .copy-btn.copied {
-    background: var(--brand-green);
-    border-color: var(--brand-green);
+    border-color: var(--positive);
   }
 
   .tip {
     color: var(--text-2, var(--brand-mid-gray));
     font-size: 0.9rem;
+  }
+
+  .tip .source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tip .source-link:hover {
+    color: var(--primary);
   }
 
   .tip code {
@@ -636,11 +632,13 @@ statsItems.push({
   }
 
   .readme-content :global(pre) {
-    background: var(--brand-dark);
-    color: var(--brand-light, #f5f5f5);
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
     padding: 0.75rem 1rem;
-    border-radius: var(--radius-sm);
-    overflow-x: auto;
+    border-radius: 0;
+    white-space: pre-wrap; /* wrap, not scroll: no unfocusable scrolling region */
+    overflow-wrap: anywhere;
     margin-bottom: 0.75rem;
     font-size: 0.85rem;
   }
@@ -788,6 +786,10 @@ statsItems.push({
     background: none;
     border: none;
     padding: 0.15rem;
+    min-width: 24px;
+    min-height: 24px;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
     color: var(--text-3, var(--brand-mid-gray));
     display: flex;
@@ -807,13 +809,17 @@ statsItems.push({
     font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--primary);
+    /* --ink, not --primary: light --primary is 4.34:1 on this panel. */
+    color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .gist-view-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     margin-left: auto;
     font-size: 0.78rem;
     color: var(--text-3, var(--brand-mid-gray));

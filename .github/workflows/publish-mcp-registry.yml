@@ -30,6 +30,7 @@ permissions:
 
 jobs:
   publish:
+    name: 'Publish MCP: ${{ matrix.server }}'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -90,10 +91,14 @@ jobs:
   prepare-publication-evidence:
     name: Record exactly the completed MCP publication selection
     needs: publish
-    if: ${{ inputs.dry_run != true }}
+    if: ${{ always() && inputs.dry_run != true }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       publication_report: ${{ steps.report.outputs.publication_report }}
+      sbom_artifact_id: ${{ steps.sbom-files.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
@@ -105,26 +110,35 @@ jobs:
       - id: report
         env:
           SELECTION: ${{ inputs.server || 'all' }}
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_HEAD: ${{ github.sha }}
         run: |
           set -euo pipefail
-          case "$SELECTION" in
-            all)
-              servers='["project-health-auditor","conversational-api-debugger","domain-memory-agent","ai-experiment-logger","design-to-code","lumera-agent-memory","workflow-orchestrator"]'
-              ;;
-            project-health-auditor|conversational-api-debugger|domain-memory-agent|ai-experiment-logger|design-to-code|lumera-agent-memory|workflow-orchestrator)
-              servers=$(jq -cn --arg server "$SELECTION" '[$server]')
-              ;;
-            *) echo "::error::unknown MCP publication selection: $SELECTION"; exit 1 ;;
-          esac
-          jq -cn --argjson servers "$servers" \
-            '$servers | map({channel:"mcp-registry", name:., package_path:("plugins/mcp/" + .)})' > /tmp/completed-publications.json
-          node scripts/build-publication-report.mjs --completed /tmp/completed-publications.json --out /tmp/publication-report.json --sbom-dir /tmp/publication-sboms
-          echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs?per_page=100" > /tmp/mcp-publication-jobs.json
+          node scripts/completed-mcp-publications.mjs \
+            --jobs /tmp/mcp-publication-jobs.json --run-id "$GITHUB_RUN_ID" \
+            --attempt "$GITHUB_RUN_ATTEMPT" --head-sha "$WORKFLOW_HEAD" --selection "$SELECTION" \
+            > /tmp/completed-publications.json
+          if [ "$(jq length /tmp/completed-publications.json)" -gt 0 ]; then
+            node scripts/build-publication-report.mjs --completed /tmp/completed-publications.json --out /tmp/publication-report.json --sbom-dir /tmp/publication-sboms
+            echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Hand off completed publication SBOM bytes
+        id: sbom-files
+        if: ${{ always() && steps.report.outputs.publication_report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publication-sboms/*.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
 
   emit-publication-evidence:
     name: Emit signed evidence for every completed MCP publication
     needs: prepare-publication-evidence
-    if: ${{ needs.prepare-publication-evidence.result == 'success' }}
+    if: ${{ always() && needs.prepare-publication-evidence.outputs.publication_report != '' && needs.prepare-publication-evidence.outputs.sbom_artifact_id != '' }}
     uses: ./.github/workflows/emit-publication-evidence.yml
     permissions:
       actions: read
@@ -134,3 +148,4 @@ jobs:
     with:
       source_sha: ${{ github.sha }}
       publication_report: ${{ needs.prepare-publication-evidence.outputs.publication_report }}
+      sbom_artifact_id: ${{ needs.prepare-publication-evidence.outputs.sbom_artifact_id }}

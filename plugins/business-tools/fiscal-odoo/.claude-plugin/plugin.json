@@ -1,0 +1,27 @@
+{
+  "name": "fiscal-odoo",
+  "version": "1.0.6",
+  "description": "Contabilidad e impuestos de empresas españolas en Odoo: registro de facturas con su caso fiscal, conciliación bancaria, preparación y cuadre de los modelos 303, 111 y 349, y cierre del trimestre. Funciona sin conexión a Odoo, con un servidor MCP de solo lectura o con uno que crea borradores.",
+  "author": {
+    "name": "Bitclick",
+    "url": "https://github.com/bitclick-solution"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
+  "repository": "https://github.com/bitclick-solution/fiscal-odoo",
+  "privacyPolicyUrl": "https://github.com/bitclick-solution/fiscal-odoo/blob/main/plugins/fiscal-odoo/README.md#privacidad",
+  "keywords": [
+    "odoo",
+    "contabilidad",
+    "fiscalidad",
+    "iva",
+    "irpf",
+    "modelo-303",
+    "modelo-111",
+    "modelo-349",
+    "conciliacion-bancaria",
+    "pgc",
+    "espana",
+    "mcp"
+  ]
+}

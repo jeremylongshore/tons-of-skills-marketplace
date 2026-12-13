@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicesNote from '../components/ServicesNote.astro';
+import { REQUEST_PATH } from '../lib/services-links';
 import CountProvenance from '../components/CountProvenance.astro';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -10,7 +12,7 @@ const totalSkills = searchIndex.stats.totalSkills;
 const seo = {
   title: "Sponsor Claude Code Plugins - Custom AI Skills & Plugin Development",
   description: "Partner with us for custom Claude Code Skills and plugin development. Enterprise-grade automations tailored to your workflow. Email for details.",
-  canonical: "https://tonsofskills.com/sponsor",
+  canonical: "https://tonsofskills.com/sponsor/",
   keywords: "Claude Code skills sponsor, Claude Skills development, GitHub Sponsors, AI developer tools, open source sponsorship, Claude AI Skills, premium automations, developer automation, AI tools marketplace",
   ogImage: "https://tonsofskills.com/images/sponsor-og-image.png",
   twitterImage: "https://tonsofskills.com/images/sponsor-twitter-card.png",
@@ -67,6 +69,9 @@ const seo = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Theme: follow the visitor's saved or preferred theme, as BaseLayout pages do -->
+    <script is:inline src="/scripts/theme-init.js"></script>
+
     <!-- Schema.org JSON-LD Markup -->
     <script type="application/ld+json">
       {
@@ -115,32 +120,33 @@ const seo = {
 
     <style>
       /* Import global styles */
+      @import url('../styles/tokens.css');
       @import url('../styles/global.css');
-      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Lora:wght@400;500;600&display=swap');
 
-      /* CSS Variables for Anthropic Brand Colors */
+      /* This page keeps its legacy --brand-* names, but they now resolve to the
+         Data-Dense Pro tokens (tokens.css) so text sits on a surface that works in
+         both themes. The old foreign palette (#faf9f5 / #b0aea5 / #d97757) is gone.
+         Unlike the global aliases, --brand-dark is TEXT and --brand-light is a
+         SURFACE here, which is how every rule below uses them. */
       :root {
-        /* Main Colors */
-        --brand-dark: #141413;
-        --brand-light: #faf9f5;
-        --brand-mid-gray: #b0aea5;
-        --brand-light-gray: #e8e6dc;
+        --brand-dark: var(--ink);
+        --brand-light: var(--panel);
+        --brand-mid-gray: var(--ink-2);
+        --brand-light-gray: var(--rule);
 
-        /* Accent Colors */
-        --brand-orange: #d97757;
-        --brand-blue: #6a9bcc;
-        --brand-green: #788c5d;
+        --brand-orange: var(--primary);
+        --brand-blue: var(--ink-link);
+        --brand-green: var(--positive);
 
-        /* Derived Colors */
-        --brand-orange-dark: #c45e3e;
-        --brand-orange-light: #e8937a;
+        --brand-orange-dark: var(--signal-deep);
+        --brand-orange-light: var(--signal-edge);
 
-        --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-smooth: var(--ease-out);
       }
 
       /* Anthropic theme for sponsor page */
       body {
-        font-family: 'Lora', Georgia, serif;
+        font-family: var(--font-body);
         background: var(--brand-light);
         color: var(--brand-dark);
       }
@@ -575,7 +581,7 @@ const seo = {
       .success-industry {
         font-size: 0.75rem;
         font-weight: 700;
-        color: var(--brand-orange);
+        color: var(--ink-2);
         margin-bottom: 0.5rem;
       }
 
@@ -588,7 +594,7 @@ const seo = {
 
       .success-result {
         font-weight: 600;
-        color: var(--brand-green);
+        color: var(--ink);
         margin-bottom: 0.5rem;
       }
 
@@ -660,7 +666,7 @@ const seo = {
           </div>
           <div class="stat-item">
             <div class="stat-number">{totalSkills.toLocaleString('en-US')}</div>
-            <div class="stat-label">Marketplace-visible AI Skills</div>
+            <div class="stat-label">AI Skills</div>
           </div>
           <div class="stat-item">
             <div class="stat-number">100%</div>
@@ -729,6 +735,12 @@ const seo = {
           <p style="margin-top: 1rem; color: var(--brand-mid-gray); font-size: 0.875rem;">
             jeremy@intentsolutions.io
           </p>
+          <ServicesNote
+            placement="sponsor"
+            lead="Need a custom build or consulting rather than a sponsorship?"
+            label="Request an outcome from Intent Solutions"
+            path={REQUEST_PATH}
+          />
         </div>
       </div>
     </section>
@@ -768,7 +780,7 @@ const seo = {
     <footer style="background: var(--brand-light-gray); border-top: 1px solid var(--brand-light-gray); padding: 2rem 1rem; text-align: center;">
       <div class="container">
         <p style="margin: 0 0 1rem 0; color: var(--brand-mid-gray);">
-          <a href="/" style="color: var(--brand-orange); text-decoration: none; font-weight: 600;">← Back to Marketplace</a>
+          <a href="/" style="color: var(--ink); text-decoration: none; font-weight: 600;">← Back to Marketplace</a>
         </p>
         <p style="margin: 0; color: var(--brand-mid-gray); font-size: 0.875rem;">
           © 2026 Claude Code Plugins. Open Source under MIT License.

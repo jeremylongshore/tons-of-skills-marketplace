@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import DetailCta from '../../components/DetailCta.astro';
+import TeamsFit from '../../components/TeamsFit.astro';
+import InstallSteps from '../../components/InstallSteps.astro';
 import skillsCatalog from '../../data/skills-catalog.json';
 
 export async function getStaticPaths() {
@@ -23,7 +24,6 @@ const authorName = skill.author && typeof skill.author === 'string'
   ? skill.author.split('<')[0].trim()
   : 'Unknown';
 
-const installCommand = `/plugin install ${skill.parentPlugin.name}@claude-code-plugins-plus`;
 
 // Compatible platforms
 const compatibleWith: string[] = (skill as any).compatibleWith || [];
@@ -122,8 +122,8 @@ const cleanTools = (tools: string[]) =>
     }
 
     .section-box.dark {
-      background: var(--brand-dark);
-      border-color: var(--brand-dark);
+      background: var(--panel);
+      border-color: var(--rule);
     }
 
     .section-title {
@@ -135,7 +135,7 @@ const cleanTools = (tools: string[]) =>
     }
 
     .section-box.dark .section-title {
-      color: var(--brand-light);
+      color: var(--ink);
     }
 
     .tools-grid {
@@ -165,13 +165,15 @@ const cleanTools = (tools: string[]) =>
     .plugin-details h3 {
       font-size: 1.25rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--ink);
       margin-bottom: 0.5rem;
     }
 
     .plugin-details h3 a {
       color: inherit;
-      text-decoration: none;
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-underline-offset: 3px;
     }
 
     .plugin-details h3 a:hover {
@@ -199,7 +201,8 @@ const cleanTools = (tools: string[]) =>
       display: inline-block;
       padding: 0.6rem 1.25rem;
       background: var(--primary);
-      color: #0a0a0c;
+      /* --bg, not #0a0a0c: on light --primary (#be5300) near-black is 4.16:1. */
+      color: var(--bg);
       border-radius: var(--radius-md);
       text-decoration: none;
       font-family: var(--font-body);
@@ -208,27 +211,60 @@ const cleanTools = (tools: string[]) =>
       transition: all var(--duration-fast) var(--ease-out);
     }
 
+    /* Hover keeps the fill: --primary-dark under --bg text loses contrast. */
     .btn-primary:hover {
-      background: var(--primary-dark);
+      text-decoration: underline;
       transform: translateY(-2px);
     }
 
-    .install-command {
-      margin: 0;
-      padding: 1rem 1.25rem;
-      background: oklch(100.000% 0 0 / 0.08);
-      border-radius: var(--radius-md);
+    .install-lead {
+      margin: 0 0 0.75rem;
       font-size: 0.9rem;
-      color: var(--primary-light);
-      overflow-x: auto;
-      cursor: pointer;
-      font-family: 'SF Mono', 'Fira Code', monospace;
+      line-height: 1.6;
+      color: var(--ink-2);
     }
 
-    .install-note {
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
-      color: var(--text-2, var(--brand-mid-gray));
+    .install-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--rule-bright);
+      padding: 0.5rem 0.5rem 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    /* The command is what the visitor came for: full ink, never the accent at 25%. */
+    .install-command {
+      flex: 1;
+      min-width: 0;
+      color: var(--ink);
+      user-select: all;
+      overflow-wrap: anywhere;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      flex: none;
+      min-height: 44px;
+      min-width: 64px;
+      background: var(--panel-2);
+      border: 1px solid var(--rule-bright);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--ink);
+      cursor: pointer;
+      font-family: var(--font-body);
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      border-color: var(--signal-edge);
+    }
+
+    .copy-btn.copied {
+      border-color: var(--positive);
     }
 
     .skill-content-section {
@@ -250,101 +286,92 @@ const cleanTools = (tools: string[]) =>
       line-height: 1.8;
 
     }
-
-    .skill-content h1 {
+    .skill-content :global(h1) {
       font-size: 1.75rem;
       font-weight: 700;
       color: var(--text, var(--brand-dark));
       margin-top: 2rem;
       margin-bottom: 0.75rem;
     }
-
-    .skill-content h2 {
+    .skill-content :global(h2) {
       font-size: 1.4rem;
       font-weight: 700;
       color: var(--text, var(--brand-dark));
       margin-top: 1.5rem;
       margin-bottom: 0.5rem;
     }
-
-    .skill-content h3 {
+    .skill-content :global(h3) {
       font-size: 1.15rem;
       font-weight: 600;
       color: var(--text, var(--brand-dark));
       margin-top: 1rem;
       margin-bottom: 0.5rem;
     }
-
-    .skill-content p {
+    .skill-content :global(p) {
       color: var(--text, var(--brand-dark));
       margin-bottom: 1rem;
     }
-
-    .skill-content ul, .skill-content ol {
+    .skill-content :global(ul), .skill-content :global(ol) {
       margin-bottom: 1rem;
       padding-left: 1.5rem;
     }
-
-    .skill-content li {
+    .skill-content :global(li) {
       color: var(--text, var(--brand-dark));
       margin-bottom: 0.5rem;
     }
-
-    .skill-content code {
+    .skill-content :global(code) {
       background: var(--surface-3, var(--brand-light-gray));
       padding: 0.15rem 0.5rem;
       border-radius: var(--radius-sm);
       font-size: 0.85rem;
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      color: var(--primary-dark);
+      font-family: var(--font-mono);
+      color: var(--ink);
     }
-
-    .skill-content pre {
-      background: var(--brand-dark);
-      color: var(--brand-light);
+    .skill-content :global(pre) {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--rule);
       padding: 1rem 1.25rem;
       border-radius: var(--radius-md);
-      overflow-x: auto;
+      /* Wrap rather than scroll: a scrolling region needs keyboard focus, and
+         adding tabindex would alter the rendered skill (T10 requires it
+         byte-for-byte equal to its source). */
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       margin-bottom: 1rem;
     }
-
-    .skill-content pre code {
+    .skill-content :global(pre code) {
       background: transparent;
-      color: var(--brand-light);
+      color: var(--ink);
       padding: 0;
     }
-
-    .skill-content blockquote {
+    .skill-content :global(blockquote) {
       border-left: 4px solid var(--primary);
       padding-left: 1rem;
       font-style: italic;
       color: var(--text-2, var(--brand-mid-gray));
       margin-bottom: 1rem;
     }
-
-    .skill-content a {
-      color: var(--primary);
+    .skill-content :global(a) {
+      color: var(--ink);
+      text-underline-offset: 3px;
       text-decoration: underline;
     }
-
-    .skill-content a:hover {
-      text-decoration: none;
+    .skill-content :global(a:hover) {
+      color: var(--primary);
     }
-
-    .skill-content table {
+    .skill-content :global(table) {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 1rem;
       font-size: 0.875rem;
-      overflow-x: auto;
-      display: block;
+      table-layout: fixed;
+      overflow-wrap: anywhere;
     }
-
-    .skill-content thead {
+    .skill-content :global(thead) {
       background: var(--surface-3, var(--brand-light-gray));
     }
-
-    .skill-content th {
+    .skill-content :global(th) {
       padding: 0.6rem 0.85rem;
       text-align: left;
       font-weight: 600;
@@ -352,29 +379,24 @@ const cleanTools = (tools: string[]) =>
       border-bottom: 2px solid var(--border, var(--brand-light-gray));
       white-space: nowrap;
     }
-
-    .skill-content td {
+    .skill-content :global(td) {
       padding: 0.5rem 0.85rem;
       border-bottom: 1px solid var(--border, var(--brand-light-gray));
       color: var(--text, var(--brand-dark));
       vertical-align: top;
     }
-
-    .skill-content tbody tr:hover {
+    .skill-content :global(tbody tr:hover) {
       background: var(--surface-2, oklch(0.000% 0 0 / 0.02));
     }
-
-    .skill-content hr {
+    .skill-content :global(hr) {
       border: none;
       border-top: 1px solid var(--border, var(--brand-light-gray));
       margin: 1.5rem 0;
     }
-
-    .skill-content pre {
+    .skill-content :global(pre) {
       position: relative;
     }
-
-    .skill-content pre[data-lang]::before {
+    .skill-content :global(pre[data-lang]::before) {
       content: attr(data-lang);
       position: absolute;
       top: 0;
@@ -385,7 +407,6 @@ const cleanTools = (tools: string[]) =>
       text-transform: uppercase;
       letter-spacing: 0.04em;
       font-family: var(--font-mono);
-      opacity: 0.6;
     }
 
     .related-skills-section {
@@ -550,10 +571,12 @@ const cleanTools = (tools: string[]) =>
 
     <!-- 6. Installation -->
     <section class="section-box dark">
-      <h2 class="section-title">Installation</h2>
-      <p class="install-note" style="color: var(--brand-light-gray); margin-bottom: 0.75rem;">This skill is included in the {skill.parentPlugin.name} plugin:</p>
-      <pre class="install-command" data-copy={installCommand}><code>{installCommand}</code></pre>
-      <p class="install-note">Click to copy</p>
+      <InstallSteps
+        plugin={skill.parentPlugin.name}
+        source="skill_detail"
+        skill={skill.name}
+        heading={`Install (comes with the ${skill.parentPlugin.name} plugin)`}
+      />
     </section>
 
     <!-- 7. Skill Content (Markdown) -->
@@ -564,8 +587,8 @@ const cleanTools = (tools: string[]) =>
       </div>
     </section>
 
-    <!-- 8. Bottom CTA -->
-    <DetailCta installCommand={installCommand} pluginName={skill.parentPlugin.name} />
+    <!-- 8. Team rollout (Intent Solutions), after the content. -->
+    <TeamsFit placement="detail_teams" artifact={{ type: 'skill', slug: skill.slug, category: skill.parentPlugin?.category }} />
 
     <!-- 9. Related Skills (6, with tool pills) -->
     {relatedSkills.length > 0 && (
@@ -591,21 +614,4 @@ const cleanTools = (tools: string[]) =>
 
   </div>
 
-  <!-- Copy functionality -->
-  <script>
-    document.querySelectorAll('.install-command').forEach(el => {
-      el.addEventListener('click', function() {
-        const text = this.dataset.copy || this.textContent;
-        navigator.clipboard.writeText(text).then(() => {
-          const originalText = this.textContent;
-          this.textContent = 'Copied to clipboard!';
-          this.style.color = 'var(--brand-green)';
-          setTimeout(() => {
-            this.textContent = originalText;
-            this.style.color = '';
-          }, 2000);
-        });
-      });
-    });
-  </script>
 </BaseLayout>

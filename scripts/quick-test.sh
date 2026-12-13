@@ -1,78 +1,65 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Local verification, in two sizes.
+#
+#   ./scripts/quick-test.sh            checks that apply to what you changed (seconds)
+#   ./scripts/quick-test.sh --explain  what would run for your change, and why
+#   ./scripts/quick-test.sh --full     install, build the packages (not the site), lint,
+#                                      then every applicable check including the slow ones
+#
+# Anything after the first form is passed to `pnpm run check:changed`
+# (scripts/ci/check-changed.mjs), which decides what applies from
+# scripts/ci/change-impact.json.
+#
+# This script exits non-zero when a check fails. It does not downgrade a
+# failure to a warning, and it does not run the whole-corpus validator: the
+# corpus carries known, ratcheted debt, so a raw corpus run fails on a clean
+# checkout and tells you nothing about your change. CI holds that debt with
+# ratchets; the --full path runs the same ratchets.
 
-# Quick Test Runner
-# Fast validation for development workflow
-# Faster alternative to full test suite
+set -euo pipefail
 
-set -e
+cd "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 
-# Colors
-GREEN='\033[0;32m'
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-BLUE='\033[0;34m'
-NC='\033[0m'
-
-echo -e "${BLUE}Quick Test Suite${NC}"
-echo "================"
-echo ""
-
-# Test 1: Check the repository runtime before installing dependencies.
-echo -e "${BLUE}Checking Node.js runtime...${NC}"
 node scripts/check-node-version.mjs
-echo -e "${GREEN}✓ Node.js runtime ready${NC}"
-echo ""
 
-# Test 2: Check tools
-echo -e "${BLUE}Checking tools...${NC}"
-if ! command -v pnpm > /dev/null; then
-  echo -e "${YELLOW}pnpm not found. Install it with: corepack enable pnpm${NC}"
-  echo "See: https://pnpm.io/installation"
+if [ "${1:-}" != "--full" ]; then
+  exec node scripts/ci/check-changed.mjs "$@"
+fi
+shift
+
+if ! command -v pnpm >/dev/null; then
+  echo "pnpm not found. Install it with: corepack enable pnpm (https://pnpm.io/installation)" >&2
   exit 1
 fi
-echo -e "${GREEN}✓ Tools ready${NC}"
-echo ""
 
-# Test 3: Install dependencies
-echo -e "${BLUE}Installing dependencies...${NC}"
-pnpm install --frozen-lockfile > /dev/null 2>&1
-echo -e "${GREEN}✓ Dependencies installed${NC}"
-echo ""
+# One directory per run, so two sessions never overwrite each other's logs.
+logs="$(mktemp -d "${TMPDIR:-/tmp}/quick-test.XXXXXX")"
+failed=0
 
-# Test 4: Build
-echo -e "${BLUE}Building packages...${NC}"
-if pnpm build > /tmp/quick-test-build.log 2>&1; then
-    echo -e "${GREEN}✓ Build successful${NC}"
-else
-    echo -e "${RED}✗ Build failed${NC}"
-    tail -20 /tmp/quick-test-build.log
-    exit 1
+step() {
+  local name="$1"
+  shift
+  local started=$SECONDS
+  if "$@" >"$logs/$name.log" 2>&1; then
+    printf 'PASS %4ss %s\n' "$((SECONDS - started))" "$name"
+  else
+    printf 'FAIL %4ss %s\n' "$((SECONDS - started))" "$name"
+    echo "  Reproduce: $*"
+    echo "  Full output: $logs/$name.log"
+    tail -n 20 "$logs/$name.log" | sed 's/^/  | /'
+    failed=1
+  fi
+}
+
+step install pnpm install --frozen-lockfile
+# The site build takes minutes and has its own CI job; build everything else.
+step build pnpm --filter '!marketplace' build
+step lint pnpm lint
+
+if [ "$failed" -ne 0 ]; then
+  echo
+  echo "FAILED before the changed-scope checks ran. Logs: $logs"
+  exit 1
 fi
-echo ""
 
-# Test 5: Lint
-echo -e "${BLUE}Linting...${NC}"
-if pnpm lint > /tmp/quick-test-lint.log 2>&1; then
-    echo -e "${GREEN}✓ Lint passed${NC}"
-else
-    echo -e "${YELLOW}⚠ Lint warnings${NC}"
-    tail -5 /tmp/quick-test-lint.log
-fi
-echo ""
-
-# Test 6: Validation
-echo -e "${BLUE}Validating plugins...${NC}"
-if python3 scripts/validate-skills-schema.py > /tmp/quick-test-validate.log 2>&1; then
-    echo -e "${GREEN}✓ Validation passed${NC}"
-else
-    echo -e "${YELLOW}⚠ Validation warnings${NC}"
-    tail -5 /tmp/quick-test-validate.log
-fi
-echo ""
-
-echo -e "${BLUE}Quick tests complete!${NC}"
-echo ""
-echo "Logs:"
-echo "  Build:      /tmp/quick-test-build.log"
-echo "  Lint:       /tmp/quick-test-lint.log"
-echo "  Validation: /tmp/quick-test-validate.log"
+node scripts/ci/check-changed.mjs --slow "$@"

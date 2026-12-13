@@ -93,8 +93,38 @@ Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 PY
 
 cp -- "$SOURCE" "$TMP_DIR/fragment.caddy"
-sed "s|$(printf '%s' "$TARGET" | sed 's/[&/]/\\&/g')|$TMP_DIR/fragment.caddy|" \
-  "$TMP_DIR/Caddyfile" > "$TMP_DIR/Caddyfile.candidate"
+# The candidate is checked from a temporary directory, and Caddy resolves a
+# relative `import some-file.caddy` against the directory of the file that
+# names it. Point the fragment import at the candidate fragment, and every
+# other relative file import back at the live config directory, so the check
+# reads the same files the live config does. The file that gets installed
+# ($TMP_DIR/Caddyfile) keeps its imports exactly as written.
+python3 - "$TMP_DIR/Caddyfile" "$TMP_DIR/Caddyfile.candidate" "$TARGET" \
+  "$TMP_DIR/fragment.caddy" "$(cd -- "$(dirname -- "$MAIN_CONFIG")" && pwd)" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+source, output, target, fragment, config_dir = sys.argv[1:]
+lines = Path(source).read_text(encoding="utf-8").splitlines()
+snippets = {
+    match.group(1)
+    for line in lines
+    if (match := re.match(r"\s*\(([^)\s]+)\)\s*\{", line))
+}
+rewritten = []
+for line in lines:
+    match = re.match(r"(\s*import\s+)(\S+)(.*)$", line)
+    if match:
+        lead, name, rest = match.groups()
+        if name == target:
+            name = fragment
+        elif name not in snippets and not name.startswith("/"):
+            name = f"{config_dir}/{name}"
+        line = f"{lead}{name}{rest}"
+    rewritten.append(line)
+Path(output).write_text("\n".join(rewritten) + "\n", encoding="utf-8")
+PY
 caddy adapt --config "$TMP_DIR/Caddyfile.candidate" >/dev/null
 
 if [[ $CHECK_ONLY -eq 1 ]]; then

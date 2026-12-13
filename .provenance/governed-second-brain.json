@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_name": "governed-second-brain",
+  "observed_at": "2026-12-01T14:18:37.909Z",
+  "observed_repository_commit": "78d25fdce40dbc52c41174ebb8a9ac956aedf1b8",
+  "upstream": {
+    "repo": "jeremylongshore/bobs-big-brain-plugin",
+    "source_path": ".",
+    "resolved_ref": "52f1962c00949dd5d9fbb1903af8f7f02cd5f5df"
+  },
+  "mirror": {
+    "target_path": "plugins/mcp/governed-second-brain",
+    "marker_path": "plugins/mcp/governed-second-brain/.source.json",
+    "marker_sha256": "sha256:539564df227ada24dd172e9b32bb0afa8509d6b17e686c227b9c6abee60130eb",
+    "content_sha256": "sha256:b026d8d0fcdacbff90bf7c750f35099549766b0b32c5b05ced254143f3211cb9",
+    "files_count": 13
+  },
+  "authorship": {
+    "name": "Jeremy Longshore",
+    "github": "jeremylongshore"
+  },
+  "license": {
+    "declared_identifier": "Apache-2.0",
+    "observed_root_identifier": "Apache-2.0",
+    "upstream_path": "LICENSE",
+    "local_path": "plugins/mcp/governed-second-brain/LICENSE",
+    "sha256": "sha256:393f9b0a3ffff1e35d5243049719ec982d0663713542fd417b64a7df4c04a361",
+    "url": "https://github.com/jeremylongshore/bobs-big-brain-plugin/blob/52f1962c00949dd5d9fbb1903af8f7f02cd5f5df/LICENSE",
+    "applicability": "not_assessed"
+  },
+  "scope": {
+    "include": [
+      "/.claude-plugin/**",
+      "/.mcp.json",
+      "/skills/**",
+      "/plugin-runtime/**",
+      "/README.md",
+      "/LICENSE"
+    ],
+    "exclude": ["node_modules/**", ".git/**", "*.log"],
+    "locked_files_count": 13,
+    "lock_entry_sha256": "sha256:e664c87f058da5f83fc5c237461828e3030d4ce6889f29e577a012b31ac889e0",
+    "snapshot_scope": "source_marker_files_bytes_and_paths"
+  },
+  "sync": {
+    "last_sync": "2026-10-05T02:12:31.613Z",
+    "locked_at": "2026-10-05T02:12:31.649Z"
+  },
+  "rights_review": "not_assessed"
+}

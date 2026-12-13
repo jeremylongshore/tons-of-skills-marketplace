@@ -30,3 +30,6 @@ playwright-report/
 production-test-results/
 production-e2e-report/
 playwright/.cache/
+
+# Scootch design-review notes (development only)
+.notes/

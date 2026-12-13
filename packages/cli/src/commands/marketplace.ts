@@ -80,7 +80,9 @@ function showMarketplaceSetupGuide(): void {
   console.log(chalk.cyan('   npx @intentsolutionsio/ccpi marketplace --verify\n'));
 
   console.log(chalk.gray('━'.repeat(60)));
-  console.log(chalk.gray('💡 This gives you access to 258 plugins!'));
+  console.log(
+    chalk.gray('This gives you access to every plugin listed at https://tonsofskills.com'),
+  );
   console.log(chalk.gray('━'.repeat(60) + '\n'));
 
   showMarketplaceInfo(false);

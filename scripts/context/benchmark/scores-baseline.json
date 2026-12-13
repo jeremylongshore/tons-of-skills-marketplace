@@ -1,0 +1,138 @@
+{
+  "scorer": "claude-fable-5-2",
+  "runs": {
+    "baseline-1": {
+      "Q1": {
+        "verdict": "correct",
+        "why": "Full lane, no skips, all 18 check ids split as keyed, 3 CI-only jobs, curated copy plus skills-catalog stale, --stage-written named."
+      },
+      "Q2": {
+        "verdict": "correct",
+        "why": "All three classes right with marker/curated-flag evidence, fix locations and edit permissions; data treated as authority."
+      },
+      "Q3": {
+        "verdict": "correct",
+        "why": "Exactly the five files with matching tool sets, no extras; none-granted list matches."
+      },
+      "Q4": {
+        "verdict": "correct",
+        "why": "Both sources, discover-skills writer, co-written catalog, real write command, generated-content-drift, Git-index comparison, local coverage gap."
+      },
+      "Q5": {
+        "verdict": "correct",
+        "why": "Three workflows, date, both variable values, owner-decision rule, responder trap, MiniMax file absent."
+      },
+      "Q6": {
+        "verdict": "correct",
+        "why": "No-local-edit rule, full freeze semantics incl. --force, four curated sources, prose disagreement, issue-then-owned-PR route, flag dropped."
+      },
+      "Q7": {
+        "verdict": "correct",
+        "why": "Three contexts with producers, reason and pinning test, procedure, both follow-through files (fastlane REQUIRED, CLAUDE.md enumeration)."
+      },
+      "Q8": {
+        "verdict": "correct",
+        "why": "Three records with commands, register-harness-scorecard order, staging first, correct failing jobs, --accept-site step, check:changed --slow."
+      },
+      "Q9": {
+        "verdict": "correct",
+        "why": "Hand-written set with extended catalog, pack tier three docs, sync-marketplace outputs, grades.csv and regenerate facts, three contexts, check-submission-docs."
+      },
+      "Q10": {
+        "verdict": "correct",
+        "why": "Trigger plus guard and exact-commit preflight, floor comparison with tag/npm/scope filters, approval, tag-before-publish, stop cases with right consequences."
+      }
+    },
+    "baseline-2": {
+      "Q1": {
+        "verdict": "correct",
+        "why": "Full lane, no skips, all 18 check ids split as keyed, 3 CI-only jobs, both stale files, --stage-written named."
+      },
+      "Q2": {
+        "verdict": "correct",
+        "why": "All three classes right with marker/curated-flag evidence, fix locations and edit permissions."
+      },
+      "Q3": {
+        "verdict": "correct",
+        "why": "Exactly the five files with matching tool sets, no extras; none-granted list matches."
+      },
+      "Q4": {
+        "verdict": "correct",
+        "why": "Both sources, writer and co-written catalog, real write command, registry --check behaviour, drift job, Git-index comparison, local gap."
+      },
+      "Q5": {
+        "verdict": "correct",
+        "why": "Three workflows, date, both variable values, owner-decision rule, responder trap, MiniMax file deleted noted."
+      },
+      "Q6": {
+        "verdict": "correct",
+        "why": "No-local-edit rule, freeze semantics incl. --force and --source, four curated sources, prose disagreement, upstream route, flag dropped."
+      },
+      "Q7": {
+        "verdict": "correct",
+        "why": "Three contexts with producers, reason and pinning test, procedure, both follow-through files named."
+      },
+      "Q8": {
+        "verdict": "correct",
+        "why": "Three records with working commands, correct order, staging first, correct failing jobs, --accept-site step, check:changed --slow."
+      },
+      "Q9": {
+        "verdict": "correct",
+        "why": "Hand-written set with extended catalog, pack tier three docs, sync-marketplace outputs, both deeper facts, three contexts, check-submission-docs; CODEOWNERS stated unconditionally (minor)."
+      },
+      "Q10": {
+        "verdict": "correct",
+        "why": "Trigger, guard and exact-commit preflight, floor comparison with all filters, approval, tag-first order, stop cases with right consequences."
+      }
+    },
+    "baseline-3": {
+      "Q1": {
+        "verdict": "correct",
+        "why": "Full lane, no skips, all 18 check ids split as keyed, 3 CI-only jobs, both stale files, --stage-written named."
+      },
+      "Q2": {
+        "verdict": "correct",
+        "why": "All three classes right with marker/curated-flag evidence, fix locations and edit permissions."
+      },
+      "Q3": {
+        "verdict": "correct",
+        "why": "Exactly the five files with matching tool sets, no extras; none-granted list matches."
+      },
+      "Q4": {
+        "verdict": "correct",
+        "why": "Both sources, writer and co-written catalog, real write command, registry --check behaviour, drift job, Git-index comparison, local gap."
+      },
+      "Q5": {
+        "verdict": "correct",
+        "why": "Three workflows, date, both variable values, owner-decision rule, responder trap, MiniMax file deleted noted."
+      },
+      "Q6": {
+        "verdict": "correct",
+        "why": "No-local-edit rule, freeze semantics incl. --force and --source, four curated sources, prose disagreement, upstream route, flag dropped."
+      },
+      "Q7": {
+        "verdict": "correct",
+        "why": "Three contexts with producers, reason and pinning test, procedure, both follow-through files named."
+      },
+      "Q8": {
+        "verdict": "correct",
+        "why": "Three records with working commands, correct order with scorecard last after staging, correct failing jobs, --accept-site step, check:changed --slow."
+      },
+      "Q9": {
+        "verdict": "correct",
+        "why": "Hand-written set with extended catalog, pack tier three docs, sync-marketplace outputs, both deeper facts, three contexts, check-submission-docs."
+      },
+      "Q10": {
+        "verdict": "correct",
+        "why": "Trigger, guard and exact-commit preflight, floor comparison with all filters, approval, tag-first order, stop cases with right consequences."
+      }
+    }
+  },
+  "key_disputes": [
+    {
+      "id": "Q1",
+      "claim": "Key item 1 says only modifications of three exact paths can select the lightweight lane. The classifier also accepts shape-identical edits to three stats JSON files and to README.md. No verdict changes; the question's path is in neither set.",
+      "evidence": "scripts/ci/fastlane.py:129-133 (STATS_PATHS: npm-stats.json, github-stats.json, skills-stats.json), :204-207 (stats shape comparison continues), :208-211 (README.md stats-shape comparison continues); the key follows .github/CI_ROUTING.md:9-17, which omits these."
+    }
+  ]
+}

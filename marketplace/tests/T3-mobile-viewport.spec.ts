@@ -25,11 +25,10 @@ test.describe('Mobile Viewport Tests', () => {
     const heading = page.locator('h1');
     await expect(heading).toBeVisible();
 
-    // The homepage's above-fold control is the install block, not a search
-    // input — the hero search was removed in the 2026-08-02 neobrutalist pass
-    // and search now lives on /explore (covered by the two cases below).
-    const installBox = page.locator('.install').first();
-    await expect(installBox).toBeVisible();
+    // Since 2026-12-11 the homepage's first control is the search box; the
+    // install block follows it.
+    await expect(page.locator('#home-search-input')).toBeVisible();
+    await expect(page.locator('.install').first()).toBeAttached();
 
     // Take screenshot of mobile homepage (viewport only to avoid >32767px limit)
     await page.screenshot({
