@@ -65,7 +65,8 @@ The catalog mirrors ~57 external sources by default; the guard is _mirror-by-def
 - Flag secrets, tokens, API keys, or unsafe install payloads (`curl | bash`, unpinned installs) in any
   synced content. **Never reproduce a suspected secret in a comment — name only its location and the
   remediation.** `scan-synced-content` blocks REFUSE patterns; a `sources.yaml`-only change is a
-  waivable CHALLENGE, not a free pass.
+  CHALLENGE, not a free pass. Outside submissions get no scanner waivers: their PR must carry
+  the mirrored files, and every CHALLENGE is fixed upstream.
 
 ## Grading, freshie, and Dolt integrity
 

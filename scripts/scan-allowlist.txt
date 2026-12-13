@@ -81,6 +81,9 @@ plugins/skill-enhancers/agent-systems-toolkit/skills/production-upgrade/scripts/
 # changes. Do NOT leave a standing line here — after its PR merges it is inert
 # (the diff-added check ignores it) and only misleads. Each sources PR that needs
 # the sign-off adds its own `sources.yaml:sources-change-unscanned  <reason>`.
+# Outside contributors never get this line, or any other waiver (owner,
+# 2026-12-12): their source PR carries the mirrored files and fixes every
+# CHALLENGE upstream. Only maintainer edits with nothing to scan use it.
 # (The spent one-shot lines for skills-janitor / walkie-talkie / localplugins /
 # quit-sponsor were removed 2026-07-14 per this rule — their vet evidence lives
 # in git history and the intake PRs #1020/#1030 that added them.)

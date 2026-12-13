@@ -1308,10 +1308,11 @@ function main() {
   // F6/F7 — trust-surface change with nothing to scan must not pass silently.
   // In --changed-only mode we scope to plugins/**, so a root sources.yaml /
   // sources.lock.json edit (adding or repointing an upstream source) scans zero
-  // files and would go green. The mirrored content of the new source is scanned
-  // at sync time, but a human must still confirm the source is vetted + pinned —
-  // so emit a waivable CHALLENGE (fails the gate loudly; a reviewer clears it with
-  // a `sources.yaml:sources-change-unscanned  <reason>` line in scan-allowlist.txt).
+  // files and would go green, so emit a CHALLENGE. An outside source PR clears it
+  // by carrying its mirrored files (then this branch never runs); it is never
+  // waived (owner, 2026-12-12). A maintainer edit with nothing to scan, such as
+  // removing a source, may add a one-shot `sources.yaml:sources-change-unscanned
+  // <reason>` line to scan-allowlist.txt in the same PR.
   if (opts.changedOnly && scanned === 0) {
     const trustFiles = changedFiles(opts.base || 'origin/main').filter(
       (r) => r === 'sources.yaml' || r === 'sources.yml' || r === 'sources.lock.json',
@@ -1322,8 +1323,9 @@ function main() {
         grade: GRADE.CHALLENGE,
         line: 1,
         label:
-          'source-list change with no mirrored content in this diff — the changed source is ' +
-          'scanned at sync time; confirm it is vetted and pinned in sources.lock.json',
+          'source-list change with no mirrored content in this diff — commit the files that ' +
+          '`node scripts/sync-external.mjs --source=<name>` writes so they are scanned here ' +
+          '(outside submissions are never waived)',
         snippet: trustFiles.join(', ').slice(0, 100),
         file: trustFiles[0],
       };
