@@ -5,7 +5,7 @@
   "workflows": [
     {
       "path": ".github/workflows/validate-plugins.yml",
-      "sha256": "a85a95963a965cb430cb7d4cbfea979bb60e8e78c9a08e920bfab2e030e880a6"
+      "sha256": "1d4e7f0123b689b04d04e6e3ba541dd970889c5aa2b493aa134d5e9e4fd6585f"
     },
     {
       "path": ".github/workflows/secret-scan.yml",
@@ -42,10 +42,10 @@
     "site_containers": 14,
     "workflows": 3,
     "jobs": 28,
-    "containers": 247,
-    "run_containers": 172,
+    "containers": 248,
+    "run_containers": 173,
     "opaque_actions": 75,
-    "conditional_envelopes": 45
+    "conditional_envelopes": 46
   },
   "sites": [
     {
@@ -130,9 +130,9 @@
       "id": "test-status-accumulator",
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
-      "step": 10,
+      "step": 11,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
+      "job_sha256": "c2d1980291528431a72b497546f26207d91a691563682fb03383d94d914c2d5d",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {
@@ -146,7 +146,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 976,
+          "line": 981,
           "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
         }
       ],
@@ -239,9 +239,9 @@
       "id": "python-test-discovery",
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
-      "step": 18,
+      "step": 19,
       "step_name": "Run Python tests",
-      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
+      "job_sha256": "c2d1980291528431a72b497546f26207d91a691563682fb03383d94d914c2d5d",
       "step_sha256": "0cc693db247a7338c5fb2d4ab84d72952e9217849ff537db3597467b45f2cf40",
       "run_sha256": "87053b5f175784d663b871a7e2f21e3a6dec13909901c5f360022ee7e332148e",
       "anchor": {
@@ -255,7 +255,7 @@
       "authority": [
         {
           "path": ".github/workflows/validate-plugins.yml",
-          "line": 1197,
+          "line": 1202,
           "text": "          # Normalize only grep's no-match status, never a find traversal error."
         },
         {
@@ -321,9 +321,9 @@
       "id": "enterprise-validator-advisory",
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
-      "step": 24,
+      "step": 25,
       "step_name": "Run validation with universal validator",
-      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
+      "job_sha256": "c2d1980291528431a72b497546f26207d91a691563682fb03383d94d914c2d5d",
       "step_sha256": "2f101f645dd3af261abdb10f0214c0793fd0600edc08f4dbd2e05974674635bc",
       "run_sha256": "0db8ba7d156ee5b5464eefe5d733e0f455a3636916cd23691f634cd1dbb0ee41",
       "anchor": {
@@ -441,9 +441,9 @@
       "id": "package-test-script-discovery",
       "workflow": ".github/workflows/validate-plugins.yml",
       "job": "test",
-      "step": 10,
+      "step": 11,
       "step_name": "Run plugin tests (widened loop — every package.json with a test script)",
-      "job_sha256": "882b6dc4110b99c7a15a159604d12e53d76244f1adc38b198fb79cb139523cd7",
+      "job_sha256": "c2d1980291528431a72b497546f26207d91a691563682fb03383d94d914c2d5d",
       "step_sha256": "0ac28de29e09eb0f0b736008710581a9ab2173436a633854e26406731b38a094",
       "run_sha256": "3bd48cb4ba12e8204b3fdb5085ddf3004be616077636e15c50fafef569483d55",
       "anchor": {

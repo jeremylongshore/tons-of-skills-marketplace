@@ -70,6 +70,22 @@ class PersistenceTests(unittest.TestCase):
         self.assertTrue(self.index.read_text().startswith(self.before))
         self.assertIn(Path(result["path"]).name, self.index.read_text())
 
+    def test_receipt_heading_follows_exactly_one_blank_line(self):
+        # A doubled blank line fails markdownlint MD012 in the filing repo, and the body
+        # digest covers it, so the record cannot be fixed after it is written.
+        for repairs in ([], [{"summary": "Updated README version", "evidence": "fixture-proof"}]):
+            with self.subTest(repairs=bool(repairs)):
+                with tempfile.TemporaryDirectory(prefix="consistency-sink-blank-") as tmp:
+                    root = Path(tmp)
+                    (root / ".git").mkdir()
+                    (root / "000-docs").mkdir()
+                    (root / "000-docs/000-INDEX.md").write_text(self.before)
+                    with self.approved():
+                        result = SINK.persist(root, payload(repairs=repairs), AT, audited_root=self.audited)
+                    text = (root / result["path"]).read_text()
+                    self.assertNotIn("\n\n\n", text)
+                    self.assertIn("\n\n## Disclosure receipt\n", text)
+
     def test_identical_retry_never_overwrites_or_adds_an_index_entry(self):
         with self.approved():
             result = SINK.persist(self.root, payload(), AT, audited_root=self.audited)

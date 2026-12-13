@@ -1815,7 +1815,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -72191,7 +72191,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.30.0",
+      "version": "3.31.0",
       "parentPlugin": {
         "name": "000-jeremy-content-consistency-validator",
         "category": "productivity"

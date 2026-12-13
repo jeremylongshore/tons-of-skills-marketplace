@@ -22,8 +22,8 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2874,
-        "B": 165,
+        "A": 2875,
+        "B": 164,
         "C": 125,
         "D": 154,
         "F": 4
@@ -112,8 +112,8 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2874,
-            "B": 165,
+            "A": 2875,
+            "B": 164,
             "C": 125,
             "D": 154,
             "F": 4
@@ -131,15 +131,15 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2874,
-          "B": 165,
+          "A": 2875,
+          "B": 164,
           "C": 125,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
           "A": 86.5,
-          "B": 5,
+          "B": 4.9,
           "C": 3.8,
           "D": 4.6,
           "F": 0.1
@@ -3406,14 +3406,14 @@
       "status": "partial",
       "values": {
         "coverage": {
-          "conditional_envelopes": 45,
-          "containers": 247,
+          "conditional_envelopes": 46,
+          "containers": 248,
           "containers_with_sites": 14,
           "counts_overlap": true,
           "jobs": 28,
           "opaque_actions": 75,
-          "run_containers": 172,
-          "unreviewed_run_containers": 158,
+          "run_containers": 173,
+          "unreviewed_run_containers": 159,
           "workflows": 3
         },
         "repository_unbounded_total": null,
@@ -3485,7 +3485,7 @@
           {
             "authority": [
               {
-                "line": 976,
+                "line": 981,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "      - name: Run plugin tests (widened loop — every package.json with a test script)"
               }
@@ -3498,7 +3498,7 @@
             "promotion": null,
             "rationale": "Test failure is accumulated and propagated by the final fail check in this bound run body.",
             "run_line": 74,
-            "step": 10,
+            "step": 11,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3566,7 +3566,7 @@
           {
             "authority": [
               {
-                "line": 1197,
+                "line": 1202,
                 "path": ".github/workflows/validate-plugins.yml",
                 "text": "          # Normalize only grep's no-match status, never a find traversal error."
               },
@@ -3584,7 +3584,7 @@
             "promotion": null,
             "rationale": "Only grep's no-match status 1 is normalized; find traversal and exclusion-filter failures remain blocking under pipefail, including partial discovery output. Extracted-workflow tests preserve pytest arguments and failures.",
             "run_line": 25,
-            "step": 18,
+            "step": 19,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3634,7 +3634,7 @@
             "promotion": null,
             "rationale": "Report versus gate role and bounds are unresolved; the later CLI marker does not apply.",
             "run_line": 11,
-            "step": 24,
+            "step": 25,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3712,7 +3712,7 @@
             "promotion": null,
             "rationale": "Only grep's no-match status 1 selects no-test/Python/test:ci branches; operational errors in all four queries terminate before package commands. Remaining discovery-policy disposition is unresolved.",
             "run_line": 31,
-            "step": 10,
+            "step": 11,
             "workflow": ".github/workflows/validate-plugins.yml"
           },
           {
@@ -3783,15 +3783,15 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-166.json",
+        "freshie/reports/run-delta-167.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
+        "dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
         "header_total_skills": 2745,
-        "run_id": 166,
+        "run_id": 167,
         "skill_row_delta": 0,
         "skill_rows": 2745,
         "target_skill_row_delta": 0
@@ -3804,32 +3804,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-166.json"
+        "freshie/reports/run-delta-167.json"
       ],
       "status": "target_met",
       "values": {
         "compliance_rows": 3322,
-        "export_dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
-        "export_run_id": 166,
+        "export_dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
+        "export_run_id": 167,
         "grades_csv_rows": 3322,
-        "grades_csv_sha256": "bd96300f4ec7bef318e42680ad6f5a70a3d32fc2c02ec1c9e2a5d7324aac329c",
+        "grades_csv_sha256": "55c675f4fb6f28e1a3e09f07eda86042b6ea254d055fb0beb32f8beb80f7e8ea",
         "histogram_grades": {
-          "A": 2874,
-          "B": 165,
+          "A": 2875,
+          "B": 164,
           "C": 125,
           "D": 154,
           "F": 4
         },
         "histogram_total": 3322,
         "immutable_grade_counts": {
-          "A": 2874,
-          "B": 165,
+          "A": 2875,
+          "B": 164,
           "C": 125,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "eicqj2hnv58sl2re58vlna3leufdj2o5",
-        "inventory_run_id": 166,
+        "inventory_dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
+        "inventory_run_id": 167,
         "target_lag_runs": 0
       }
     },
@@ -3839,7 +3839,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-166.json",
+        "freshie/reports/run-delta-167.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3853,7 +3853,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 166,
+        "current_run_id": 167,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3877,7 +3877,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-166.json",
+        "freshie/reports/run-delta-167.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"

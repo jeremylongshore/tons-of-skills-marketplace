@@ -130,7 +130,7 @@ Best when you maintain the plugin in your own repo and want updates to flow to t
 **Steps:**
 
 1. Make sure your plugin in your own repo has at minimum a `SKILL.md` and a `README.md` at a known path.
-2. Open a PR against this repo that adds a single entry to [`sources.yaml`](../sources.yaml) with the metadata. Example:
+2. Add a single entry to [`sources.yaml`](../sources.yaml) with the metadata. Example:
 
    ```yaml
    - name: my-plugin
@@ -154,11 +154,20 @@ Best when you maintain the plugin in your own repo and want updates to flow to t
        - '.git/**'
    ```
 
-3. After your `sources.yaml` PR merges, the next weekly sync (Mondays 06:00 UTC) pulls your latest content into `plugins/<category>/<name>/` and opens an automated PR. Once that PR merges, your plugin is live on the site.
-4. For an immediate first sync (instead of waiting for Monday), a maintainer can trigger the workflow manually via `gh workflow run sync-external.yml`.
-5. Every subsequent push you make to your own repo gets picked up by the next weekly sync — no further action on your end.
+3. In the same branch, mirror your files and regenerate the catalog, then commit everything they write:
 
-Every listed source is vetted per the [external-source vetting playbook](../000-docs/699-DR-GUID-external-source-vetting-playbook.md) and pinned via `sources.lock.json`, and synced content is gated by the payload scanner (`scripts/scan-synced-content.mjs`) before the sync PR lands.
+   ```bash
+   node scripts/sync-external.mjs --source=my-plugin   # mirror files, .source.json, catalog entry, lock entry
+   node scripts/sync-lint-ignores.mjs                  # exclude the mirror from our linters
+   pnpm run sync-marketplace                           # marketplace.json, package.json, README
+   ```
+
+   **Your pull request must carry the mirrored files.** The payload scanner (`scripts/scan-synced-content.mjs`) reads only what is in the diff. A pull request that changes only `sources.yaml` gives it nothing to read and fails, and we do not waive that for outside submissions. A maintainer then grades the new skills and updates the test counts before merging.
+
+4. Fix what the scanner and validator report in **your** repository, then rerun step 3. We do not grant scanner waivers for outside plugins. The common fixes: a remote MCP server is documented as a `claude mcp add` command instead of being bundled in `.mcp.json`; skills do not grant `WebFetch` or `WebSearch`; credentials are passed in as parameters rather than read from the environment beside a network call.
+5. Once your pull request merges, your plugin is live on the site, and every later push to your repo is picked up by the weekly sync (Mondays 06:00 UTC), which opens an automated PR that a human reviews.
+
+Every listed source is vetted per the [external-source vetting playbook](../000-docs/699-DR-GUID-external-source-vetting-playbook.md) at its newest upstream commit and pinned via `sources.lock.json`.
 
 **What `verified:` and `curated:` mean for you as an author.** These two flags are separate and independent:
 
@@ -258,9 +267,8 @@ Fork PRs stall in a few known ways — none of them mean your PR is being ignore
 
 If you maintain a plugin in your own repository and want it included in the marketplace, see **Path B** under [Adding a Plugin](#adding-a-plugin) above. Quick summary:
 
-- Open a PR adding your plugin's metadata to [`sources.yaml`](../sources.yaml).
-- The weekly sync (Mondays 06:00 UTC, `.github/workflows/sync-external.yml`) pulls your latest content into `plugins/<category>/<name>/` and opens an automated PR that a human reviews before it lands.
-- For an immediate sync after your `sources.yaml` PR merges, a maintainer can trigger the workflow on demand with `gh workflow run sync-external.yml`.
+- Open a PR adding your plugin's metadata to [`sources.yaml`](../sources.yaml) **together with the mirrored files** that `node scripts/sync-external.mjs --source=<name>` writes. A `sources.yaml`-only PR fails the payload scanner and is not waived.
+- After it merges, the weekly sync (Mondays 06:00 UTC, `.github/workflows/sync-external.yml`) pulls your later pushes into `plugins/<category>/<name>/` and opens an automated PR that a human reviews before it lands.
 
 **The contract in one line:** your repo is the source of truth, we mirror your files rather than edit them, we never silently overwrite content you curate (a `curated: true` source is frozen and skipped by the sync), and if we'd like your plugin at our A-grade bar we ask first via a friendly issue and then a PR you own and merge upstream.
 
