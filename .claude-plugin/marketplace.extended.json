@@ -11509,7 +11509,7 @@
       "name": "publora",
       "source": "./plugins/mcp/publora",
       "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
-      "version": "1.0.7",
+      "version": "1.0.10",
       "category": "mcp",
       "keywords": [
         "publora",

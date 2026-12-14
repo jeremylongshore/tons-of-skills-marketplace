@@ -5,7 +5,7 @@ allowed-tools: mcp__plugin_publora_publora__account_context, mcp__plugin_publora
 version: 1.0.5
 author: Publora <support@publora.com>
 license: MIT
-compatibility: Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key), added with `claude mcp add --transport http publora https://mcp.publora.com/mcp` if its tools are not available yet. Requires a Publora account with the target social account connected; the free Starter plan includes MCP access.
+compatibility: Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key); if its tools are not available yet, add it with the command claude mcp add --transport http publora https://mcp.publora.com/mcp. Requires a Publora account with the target social account connected; the free Starter plan includes MCP access.
 tags:
 - publora
 - linkedin

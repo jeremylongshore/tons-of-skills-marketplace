@@ -1,7 +1,7 @@
 {
   "name": "publora",
   "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram from Claude Code through the Publora MCP server, with 9 platform skills.",
-  "version": "1.0.8",
+  "version": "1.0.10",
   "author": {
     "name": "Publora",
     "email": "support@publora.com",
