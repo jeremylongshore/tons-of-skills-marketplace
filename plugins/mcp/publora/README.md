@@ -40,7 +40,7 @@ Headless machine? Create an API key at [app.publora.com/dashboard/api](https://a
 | `telegram-post` | Channel and group posts through a bot |
 | `social-post` | YouTube, Facebook Pages and Mastodon |
 
-Posts are created as drafts unless you ask for a time or to publish now. The skills ask Claude to show you the final text and target account before scheduling or publishing. Only read-only Publora tools are pre-approved in `allowed-tools`, so Claude Code asks for your permission before any create, update, delete or engagement call.
+Posts are created as drafts unless you ask for a time or to publish now. The skills ask Claude to show you the final text and target account before scheduling or publishing. Only read-only Publora tools are pre-approved in `allowed-tools` (under both the plugin's server name and a server you added yourself as `publora`), so Claude Code asks for your permission before any create, update, delete or engagement call.
 
 ## What the plugin touches
 
