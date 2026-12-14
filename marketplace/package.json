@@ -15,23 +15,27 @@
     "validate:playbooks": "node scripts/validate-playbook-routes.mjs",
     "validate:internal-links": "node scripts/validate-internal-links.mjs",
     "validate:detail-links": "node scripts/validate-detail-page-links.mjs",
-    "validate": "node --test scripts/skill-redirects.test.mjs scripts/retired-path-redirects.test.mjs scripts/install-skill-redirects.test.mjs scripts/internal-link-utils.test.mjs scripts/relative-link-resolver.test.mjs scripts/validate-detail-page-links.test.mjs scripts/sitemap-xml.test.mjs && node scripts/validate-playbook-routes.mjs && node scripts/validate-routes.mjs",
+    "test:scripts": "node --test scripts/skill-redirects.test.mjs scripts/retired-path-redirects.test.mjs scripts/install-skill-redirects.test.mjs scripts/internal-link-utils.test.mjs scripts/relative-link-resolver.test.mjs scripts/validate-detail-page-links.test.mjs scripts/sitemap-xml.test.mjs scripts/search-projection.test.mjs scripts/catalog-state.test.mjs scripts/install-model.test.mjs scripts/site-content.test.mjs scripts/site-fonts.test.mjs scripts/check-dev-tools-absent.test.mjs scripts/check-page-weight.test.mjs scripts/services-match.test.mjs",
+    "validate": "npm run test:scripts && node scripts/validate-playbook-routes.mjs && node scripts/validate-routes.mjs",
     "verify:redirects:production": "node scripts/verify-skill-redirects-production.mjs",
-    "validate:dist": "node scripts/validate-playbook-routes.mjs --dist && node scripts/validate-internal-links.mjs && node scripts/validate-detail-page-links.mjs",
+    "validate:dist": "node scripts/validate-playbook-routes.mjs --dist && node scripts/build-sitemap.mjs --check && node scripts/validate-internal-links.mjs && node scripts/validate-detail-page-links.mjs && node scripts/check-dev-tools-absent.mjs && node scripts/check-page-weight.mjs",
     "test:a11y": "npx playwright test tests/a11y/",
     "test:production": "npx playwright test --config=playwright.production.config.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
     "astro": "7.3.3",
-    "fuse.js": "^7.3.0",
+    "minisearch": "7.2.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
     "@playwright/test": "^1.60.0",
     "archiver": "^7.0.1",
-    "axe-core": "^4.11.4"
+    "axe-core": "^4.11.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "scootch": "1.0.0"
   },
   "overrides": {
     "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",

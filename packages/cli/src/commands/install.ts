@@ -8,6 +8,26 @@ import type { ClaudePaths } from '../utils/paths.js';
 import type { PluginMetadata } from '../types.js';
 import { MARKETPLACE_REPO, MARKETPLACE_SLUG, CATALOG_URL } from '../utils/constants.js';
 
+/** Claude Code's own scope names. This CLI's `--global` flag means user scope. */
+export type InstallScope = 'user' | 'project';
+
+export function scopeFor(options: { global?: boolean }): InstallScope {
+  return options.global ? 'user' : 'project';
+}
+
+/** Typed inside a Claude Code session. It takes no scope flag. */
+export function sessionInstallCommand(pluginName: string): string {
+  return `/plugin install ${pluginName}@${MARKETPLACE_SLUG}`;
+}
+
+/**
+ * Typed in a terminal. This is the form that takes a scope. Claude Code has no
+ * `--global` or `--project` flag; earlier versions of this CLI printed both.
+ */
+export function terminalInstallCommand(pluginName: string, scope: InstallScope): string {
+  return `claude plugin install ${pluginName}@${MARKETPLACE_SLUG} --scope ${scope}`;
+}
+
 export interface InstallOptions {
   yes?: boolean;
   global?: boolean;
@@ -160,7 +180,7 @@ async function installAllPlugins(paths: ClaudePaths, options: InstallOptions): P
     spinner.succeed(`Found ${plugins.length} plugins`);
 
     console.log(chalk.yellow(`\nThis will install ALL ${plugins.length} plugins.\n`));
-    console.log(chalk.gray('Run these commands in Claude Code:\n'));
+    console.log(chalk.gray('Run these commands in a terminal:\n'));
 
     const byCategory: Record<string, PluginMetadata[]> = {};
     for (const plugin of plugins) {
@@ -171,18 +191,18 @@ async function installAllPlugins(paths: ClaudePaths, options: InstallOptions): P
       byCategory[cat].push(plugin);
     }
 
-    const scope = options.global ? '--global' : '--project';
+    const scope = scopeFor(options);
 
     // Show commands grouped by category
     for (const [category, categoryPlugins] of Object.entries(byCategory)) {
       console.log(chalk.bold.blue(`\n${category} (${categoryPlugins.length}):`));
       for (const plugin of categoryPlugins) {
-        console.log(chalk.cyan(`  /plugin install ${plugin.name}@${MARKETPLACE_SLUG} ${scope}`));
+        console.log(chalk.cyan(`  ${terminalInstallCommand(plugin.name, scope)}`));
       }
     }
 
     console.log(chalk.gray('\n' + '━'.repeat(60)));
-    console.log(chalk.yellow('\nNote: This is a guided install - run each command in Claude Code'));
+    console.log(chalk.yellow('\nNote: This is a guided install - run each command in a terminal'));
     console.log(chalk.gray('━'.repeat(60) + '\n'));
   } catch (error) {
     spinner.fail('Failed to fetch catalog');
@@ -227,14 +247,14 @@ async function installPack(
 
   console.log(chalk.gray(`This pack includes ${packPlugins.length} plugins:\n`));
 
-  const scope = options.global ? '--global' : '--project';
+  const scope = scopeFor(options);
 
   for (const pluginName of packPlugins) {
-    console.log(chalk.cyan(`  /plugin install ${pluginName}@${MARKETPLACE_SLUG} ${scope}`));
+    console.log(chalk.cyan(`  ${terminalInstallCommand(pluginName, scope)}`));
   }
 
   console.log(chalk.gray('\n' + '━'.repeat(60)));
-  console.log(chalk.gray('Run these commands in Claude Code to install the pack'));
+  console.log(chalk.gray('Run these commands in a terminal to install the pack'));
   console.log(chalk.gray('━'.repeat(60) + '\n'));
 }
 
@@ -295,15 +315,16 @@ async function installByCategory(
 
     spinner.succeed(`Found ${plugins.length} plugins in ${effective}`);
 
-    const scope = options.global ? '--global' : '--project';
+    const scope = scopeFor(options);
 
-    console.log(chalk.gray('\nRun these commands in Claude Code:\n'));
+    console.log(chalk.gray('\nRun these commands in a terminal:\n'));
     for (const plugin of plugins) {
-      console.log(chalk.cyan(`  /plugin install ${plugin.name}@${MARKETPLACE_SLUG} ${scope}`));
+      console.log(chalk.cyan(`  ${terminalInstallCommand(plugin.name, scope)}`));
     }
+    console.log('');
 
     console.log(chalk.gray('\n' + '━'.repeat(60)));
-    console.log(chalk.gray('Run these commands in Claude Code to install'));
+    console.log(chalk.gray('Run these commands in a terminal to install'));
     console.log(chalk.gray('━'.repeat(60) + '\n'));
   } catch (error) {
     spinner.fail('Failed to fetch catalog');
@@ -391,9 +412,7 @@ async function guideMarketplaceSetup(): Promise<void> {
   console.log(chalk.gray('Open Claude Code and run this command:\n'));
   console.log(chalk.cyan(`   /plugin marketplace add ${MARKETPLACE_REPO}\n`));
 
-  console.log(
-    chalk.gray('This will add access to all 259 plugins from https://tonsofskills.com\n'),
-  );
+  console.log(chalk.gray('This adds access to every plugin listed at https://tonsofskills.com\n'));
 
   console.log(chalk.bold('After adding the marketplace:\n'));
   console.log(chalk.gray('Run this command again to install your plugin:\n'));
@@ -417,21 +436,24 @@ async function guidePluginInstall(plugin: PluginMetadata, options: InstallOption
   console.log(chalk.bold('Installation Command:\n'));
   console.log(chalk.gray('Open Claude Code and run:\n'));
 
-  const scope = options.global ? '--global' : '--project';
-  const installCmd = `/plugin install ${plugin.name}@${MARKETPLACE_SLUG} ${scope}`;
+  const scope = scopeFor(options);
 
-  console.log(chalk.cyan(`   ${installCmd}\n`));
+  console.log(chalk.cyan(`   ${sessionInstallCommand(plugin.name)}\n`));
+  console.log(chalk.gray('Or in a terminal:\n'));
+  console.log(chalk.cyan(`   ${terminalInstallCommand(plugin.name, scope)}\n`));
 
   console.log(chalk.gray('━'.repeat(60)));
-  console.log(chalk.gray('Scope explanation:'));
-  console.log(chalk.gray('  --global  : Available in all projects'));
-  console.log(chalk.gray('  --project : Only available in current project'));
+  console.log(chalk.gray('--scope (terminal only):'));
+  console.log(chalk.gray('  user: all your projects. project: this repository, shared.'));
   console.log(chalk.gray('━'.repeat(60) + '\n'));
 
   console.log(chalk.bold('After Installation:\n'));
-  console.log(chalk.gray('1. Plugin will be immediately available in Claude Code'));
+  console.log(
+    chalk.gray('1. In a session that is already open, load it with:') +
+      chalk.cyan(' /reload-plugins'),
+  );
   console.log(chalk.gray('2. Check for slash commands with:') + chalk.cyan(' /help'));
-  console.log(chalk.gray('3. View plugin details:') + chalk.cyan(' /plugin list\n'));
+  console.log(chalk.gray('3. See what is installed:') + chalk.cyan(' claude plugin list\n'));
 
   if (plugin.category) {
     console.log(chalk.gray(`Category: ${plugin.category}\n`));

@@ -12,14 +12,15 @@ Ask for the SKILL.md path or detect from context. Common locations:
 ### Step V2: Run Validator
 
 ```bash
+# Run these from the root of the marketplace repository.
 # Standard tier (Anthropic spec exactly: name + description required)
-python3 ~/000-projects/claude-code-plugins/scripts/validate-skills-schema.py {path}/SKILL.md
+python3 scripts/validate-skills-schema.py {path}/SKILL.md
 
 # Marketplace tier (100-point rubric, all eight marketplace fields required)
-python3 ~/000-projects/claude-code-plugins/scripts/validate-skills-schema.py --marketplace {path}/SKILL.md
+python3 scripts/validate-skills-schema.py --marketplace {path}/SKILL.md
 
 # Deep evaluation (10 dimensions, badges, Elo ranking)
-python3 ~/000-projects/claude-code-plugins/scripts/validate-skills-schema.py --deep {path}/SKILL.md
+python3 scripts/validate-skills-schema.py --deep {path}/SKILL.md
 
 # Deterministic package check (run from the marketplace root; use an absolute target)
 pnpm exec j-rig check "/absolute/path/to/skill-directory" --json

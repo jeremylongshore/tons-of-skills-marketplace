@@ -57,6 +57,20 @@ rollback_on_error() {
   cleanup
   exit "$status"
 }
+# Keep only the newest REDIRECT_BACKUP_KEEP timestamped backups of TARGET. Every deploy writes
+# one, and nothing removed them: by 2026-12-11 /etc/caddy held 198 of them (intent-os D239
+# census). Only exact "<TARGET>.bak.<UTC stamp>" names are considered; anything else is left
+# alone. Runs after a successful reload, and a pruning problem never fails the deploy.
+prune_backups() {
+  local keep=${REDIRECT_BACKUP_KEEP:-10} old
+  [[ $keep =~ ^[0-9]+$ ]] && (( keep >= 1 )) || keep=10
+  find "$(dirname -- "$TARGET")" -maxdepth 1 -type f \
+       -name "$(basename -- "$TARGET").bak.[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]T[0-9][0-9][0-9][0-9][0-9][0-9]Z" \
+       -printf '%f\n' 2>/dev/null | sort | head -n "-$keep" | while IFS= read -r old; do
+    rm -f -- "$(dirname -- "$TARGET")/$old" || true
+  done
+  return 0
+}
 trap cleanup EXIT
 trap rollback_on_error ERR
 
@@ -159,5 +173,6 @@ sudo -n -u caddy caddy validate --config "$MAIN_CONFIG" >/dev/null
 systemctl reload caddy
 INSTALLED=0
 trap - ERR
+prune_backups
 
 echo "install-skill-redirects: installed=$(sha256sum "$TARGET" | awk '{print $1}') backup=$BACKUP"

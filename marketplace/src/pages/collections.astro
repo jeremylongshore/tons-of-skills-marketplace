@@ -1,6 +1,8 @@
 ---
+import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CollectionsGrid from '../components/CollectionsGrid.astro';
+import { installCommand } from '../lib/install.js';
 import KillerSkills from '../components/KillerSkills.astro';
 import JeremysStash from '../components/JeremysStash.astro';
 import StackBuilder from '../components/StackBuilder.astro';
@@ -37,7 +39,7 @@ const totalPluginsInCollections = collections.collections.reduce(
 
     .page-description {
       font-size: 1.1rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       max-width: 600px;
       margin: 0 auto 2rem;
       line-height: 1.6;
@@ -64,7 +66,7 @@ const totalPluginsInCollections = collections.collections.reduce(
 
     .stat-label {
       font-size: 0.9rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
     }
 
     .collections-section {
@@ -93,11 +95,12 @@ const totalPluginsInCollections = collections.collections.reduce(
     }
 
     .section-lede a {
-      color: var(--ink-link);
+      color: var(--ink);
+      text-decoration-color: var(--primary);
     }
 
     .install-guide {
-      background: var(--brand-light);
+      background: var(--panel-2);
       border-radius: 0;
       padding: 2rem;
       margin-top: 4rem;
@@ -109,7 +112,7 @@ const totalPluginsInCollections = collections.collections.reduce(
     }
 
     .install-guide p {
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       margin: 0 0 1rem;
       line-height: 1.6;
     }
@@ -130,7 +133,7 @@ const totalPluginsInCollections = collections.collections.reduce(
       font-family: var(--font-mono);
       font-weight: 500;
       font-size: 0.9rem;
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       flex-shrink: 0;
     }
 
@@ -145,7 +148,7 @@ const totalPluginsInCollections = collections.collections.reduce(
 
     .step-content code {
       background: var(--card);
-      border: 1px solid var(--brand-light-gray);
+      border: 1px solid var(--rule);
       padding: 0.5rem 0.75rem;
       border-radius: 0;
       display: block;
@@ -218,6 +221,7 @@ const totalPluginsInCollections = collections.collections.reduce(
         <a href="/community">Meet the contributors</a>.
       </p>
       <KillerSkills />
+      <CountProvenance classification="entity-local" />
     </section>
 
     <section class="collections-section">
@@ -263,7 +267,7 @@ const totalPluginsInCollections = collections.collections.reduce(
           <div class="step-content">
             <strong>Paste and run the commands</strong>
             Each plugin will be installed from the marketplace.
-            <code>/plugin install devops-automation-pack@claude-code-plugins-plus</code>
+            <code>{installCommand('devops-automation-pack')}</code>
           </div>
         </div>
       </div>

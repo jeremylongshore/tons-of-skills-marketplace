@@ -1,256 +1,151 @@
-# Step-by-Step Commands
+# Scoped inspection and change commands
 
-The full SQL, TypeScript, and CLI commands for each checklist step in
-`SKILL.md`. SKILL.md keeps the intro + checklist for every step; this file
-holds the deep code so the workflow reads cleanly and you drill in per step.
+Use the target, cost and approval boundary in SKILL.md. The examples below are
+operator guidance, not authorization to contact an account. Keep secrets in the
+approved credential store; do not paste connection passwords or tokens into
+commands, reports or screenshots. Use the installed, pinned CLI rather than
+allowing `npx` to download an unreviewed version.
 
-## Step 1: Enforce Row Level Security on ALL Tables
+## Step 1: Catalog inspection
+
+In an explicitly approved read-only SQL session, inventory the selected schema:
 
 ```sql
--- Audit: find tables WITHOUT RLS enabled
--- This query MUST return zero rows before going live
 SELECT schemaname, tablename, rowsecurity
 FROM pg_tables
-WHERE schemaname = 'public' AND rowsecurity = false;
-```
+WHERE schemaname = 'public'
+ORDER BY tablename;
 
-```sql
--- Enable RLS on a table
-ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
-
--- Create a basic read policy (authenticated users see own rows)
-CREATE POLICY "Users can view own profile"
-  ON public.profiles
-  FOR SELECT
-  USING (auth.uid() = user_id);
-
--- Create an insert policy
-CREATE POLICY "Users can insert own profile"
-  ON public.profiles
-  FOR INSERT
-  WITH CHECK (auth.uid() = user_id);
-
--- Create an update policy
-CREATE POLICY "Users can update own profile"
-  ON public.profiles
-  FOR UPDATE
-  USING (auth.uid() = user_id)
-  WITH CHECK (auth.uid() = user_id);
-```
-
-## Step 2: Enforce Key Separation — Anon vs Service Role
-
-```typescript
-// Client-side — ONLY use anon key
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!  // Safe for browsers
-);
-```
-
-```typescript
-// Server-side only — service_role key (API routes, webhooks, cron jobs)
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseAdmin = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!,  // NEVER expose to client
-  { auth: { autoRefreshToken: false, persistSession: false } }
-);
-```
-
-## Step 3: Configure Connection Pooling (Supavisor)
-
-```
-# Direct connection (migrations, admin tasks only)
-postgresql://postgres:[PASSWORD]@db.[REF].supabase.co:5432/postgres
-
-# Pooled connection via Supavisor (application code — USE THIS)
-# Port 6543 = Supavisor pooler (vs 5432 direct)
-postgresql://postgres.[REF]:[PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres
-```
-
-```typescript
-// For serverless environments — use pooled connection
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_ANON_KEY!,
-  {
-    db: { schema: 'public' },
-    // Supavisor handles pooling at port 6543 (the transaction-mode pooler);
-    // no need to configure pgBouncer settings in the client
-  }
-);
-```
-
-## Step 9: Review Monitoring Dashboards
-
-```typescript
-// Health check endpoint — deploy this to your application
-import { createClient } from '@supabase/supabase-js';
-
-const supabase = createClient(
-  process.env.SUPABASE_URL!,
-  process.env.SUPABASE_ANON_KEY!
-);
-
-export async function GET() {
-  const start = Date.now();
-  const { data, error } = await supabase
-    .from('_health_check')  // Create a small table for this
-    .select('id')
-    .limit(1);
-
-  const latency = Date.now() - start;
-
-  return Response.json({
-    status: error ? 'unhealthy' : 'healthy',
-    latency_ms: latency,
-    timestamp: new Date().toISOString(),
-    supabase_reachable: !error,
-  }, { status: error ? 503 : 200 });
-}
-```
-
-## Step 10: Deploy Edge Functions with Proper Env Vars
-
-```bash
-# Set secrets for Edge Functions
-npx supabase secrets set STRIPE_SECRET_KEY=sk_live_...
-npx supabase secrets set RESEND_API_KEY=re_...
-
-# List current secrets
-npx supabase secrets list
-
-# Deploy all Edge Functions
-npx supabase functions deploy
-
-# Deploy a specific function
-npx supabase functions deploy process-webhook
-```
-
-```typescript
-// supabase/functions/process-webhook/index.ts
-import { createClient } from '@supabase/supabase-js';
-
-Deno.serve(async (req) => {
-  const supabase = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!  // Available automatically
-  );
-
-  const body = await req.json();
-  // Process webhook payload...
-
-  return new Response(JSON.stringify({ received: true }), {
-    headers: { 'Content-Type': 'application/json' },
-  });
-});
-```
-
-## Step 11: Verify Storage Bucket Policies
-
-```sql
--- Check storage bucket configurations
-SELECT id, name, public, file_size_limit, allowed_mime_types
-FROM storage.buckets;
-
--- Check existing storage policies
-SELECT policyname, tablename, cmd, qual
+SELECT schemaname, tablename, policyname, roles, cmd, qual, with_check
 FROM pg_policies
-WHERE schemaname = 'storage';
+WHERE schemaname = 'public'
+ORDER BY tablename, policyname;
 ```
 
-```sql
--- Example: Allow authenticated users to upload to their own folder
-CREATE POLICY "Users can upload own files"
-  ON storage.objects
-  FOR INSERT
-  WITH CHECK (
-    bucket_id = 'avatars'
-    AND auth.uid()::text = (storage.foldername(name))[1]
-  );
+This covers public tables and policies, not every exposed schema, view, function,
+grant or effective role. Expand the approved inventory to the project's actual
+Data API schemas. Review catalog output privately; policy expressions may contain
+sensitive literals. Test authorization as ordinary identities, not the SQL owner.
 
--- Example: Allow public read access to a bucket
-CREATE POLICY "Public read access"
-  ON storage.objects
-  FOR SELECT
-  USING (bucket_id = 'public-assets');
-```
+## Step 2: Identity boundaries
 
-## Step 12: Add Database Indexes on Frequently Queried Columns
+Use a public project key for browser initialization. A server request client must
+preserve the verified user's session, including request-scoped cookie handling.
+Admin clients are separate dependencies of explicitly authorized administrative
+operations; no automatic fallback from a denied user query is permitted.
 
-```sql
--- Find missing indexes on foreign keys
-SELECT
-  tc.table_name, kcu.column_name,
-  CASE WHEN i.indexname IS NULL THEN '** MISSING INDEX **' ELSE i.indexname END AS index_status
-FROM information_schema.table_constraints tc
-JOIN information_schema.key_column_usage kcu
-  ON tc.constraint_name = kcu.constraint_name
-LEFT JOIN pg_indexes i
-  ON i.tablename = tc.table_name
-  AND i.indexdef LIKE '%' || kcu.column_name || '%'
-WHERE tc.constraint_type = 'FOREIGN KEY'
-  AND tc.table_schema = 'public';
+Inspect built artifacts with a redacting secret scanner. Filename-only searches
+can locate suspected configuration, but neither a clean grep nor a server-only
+filename establishes an authorization boundary.
 
--- Find slow queries (requires pg_stat_statements extension)
-CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+## Step 3: Connection selection
 
-SELECT query, calls, mean_exec_time::numeric(10,2) AS avg_ms,
-       total_exec_time::numeric(10,2) AS total_ms
-FROM pg_stat_statements
-ORDER BY mean_exec_time DESC
-LIMIT 10;
+| Workload | Connection decision |
+| --- | --- |
+| Supabase JS Data API | HTTPS project URL and intended user identity; no PostgreSQL URI |
+| Long-lived SQL service | Direct or session mode according to network support and session needs |
+| Transient/serverless SQL driver | Consider transaction mode with compatible driver settings |
+| Migration/administration | Approved direct or documented compatible session connection |
 
--- Check table bloat (dead tuples from updates/deletes)
-SELECT relname, n_live_tup, n_dead_tup,
-       round(n_dead_tup::numeric / greatest(n_live_tup, 1) * 100, 1) AS dead_pct
-FROM pg_stat_user_tables
-WHERE n_dead_tup > 1000
-ORDER BY n_dead_tup DESC;
-```
+The host and mode matter together. Direct and shared-session connections commonly
+use port 5432; transaction poolers use port 6543. Do not invent the host from a
+region or substitute a SQL URI into `createClient`. Check prepared-statement,
+LISTEN/NOTIFY and other session requirements for the selected pooler/driver.
 
-```sql
--- Create indexes on commonly filtered columns
-CREATE INDEX idx_profiles_user_id ON public.profiles(user_id);
-CREATE INDEX idx_orders_created_at ON public.orders(created_at DESC);
-CREATE INDEX idx_posts_status ON public.posts(status) WHERE status = 'published';  -- Partial index
+Source: [current connection-mode documentation](https://supabase.com/docs/guides/database/connecting-to-postgres).
 
--- Set query timeout for the authenticated role
-ALTER ROLE authenticated SET statement_timeout = '10s';
-```
+## Steps 4–8: Recovery, network, domains, Auth and limits
 
-## Step 13: Apply Migrations with `npx supabase db push`
+Collect dated project evidence for the checklist. A backup restore is a change,
+not an inspection: use an isolated approved target and a separately reviewed plan.
+PITR, custom domains and capacity changes are conditional features with their own
+cost decisions. Do not change plan tiers to make a checklist pass.
+
+Use project-specific settings and official endpoint limits. Network restrictions
+on SQL connections do not replace Data API authentication, RLS or application
+controls. Verify Auth redirects and delivery without exposing tokens or user data.
+
+## Step 9: Readiness and monitoring
+
+Use the bounded helper in [examples.md](examples.md). The expected sentinel,
+identity and route-access policy must already be approved. Record readiness for
+that one query separately from Auth, Storage, Realtime and application journeys.
+A public service-status page or successful CLI version command proves none of them.
+
+## Step 10: Function deployment
+
+Prepare a named function and tested handler at the approved source revision.
+Confirm the exact project and handler configuration before execution. If the
+operator has explicitly approved this deployment, the CLI v3 form is:
 
 ```bash
-# Generate a migration from local changes
-npx supabase db diff --use-migra -f add_indexes
-
-# Apply migrations to production (linked project)
-npx supabase db push
-
-# Verify migration history
-npx supabase migration list
-
-# If a migration fails, create a rollback
-npx supabase migration new rollback_bad_change
+: "${APPROVED_PROJECT_REF:?Set the reviewed project reference}"
+./node_modules/.bin/supabase functions deploy process-webhook --remote="$APPROVED_PROJECT_REF"
 ```
 
-## Step 14: Pre-Launch Final Verification
+`APPROVED_PROJECT_REF` must be supplied from the reviewed plan; it is not a secret
+or an invitation to infer a target. Deployment is a remote mutation and can incur
+usage costs. Do not run this as a readiness probe or deploy every function blindly.
+
+Set secrets through the provider dashboard or an approved temporary env file
+outside the repository, with owner-only permissions and cleanup on success/failure.
+The CLI supports `secrets set --env-file` with the named project. Never place
+`NAME=secret-value` arguments in a command or enable shell tracing around secrets.
+Do not display the env file or add it to an archive. See the
+[secrets guide](https://supabase.com/docs/guides/functions/secrets).
+
+## Step 11: Storage inspection
+
+In the approved read-only SQL session:
+
+```sql
+SELECT id, name, public, file_size_limit, allowed_mime_types
+FROM storage.buckets ORDER BY id;
+SELECT policyname, roles, cmd, qual, with_check
+FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects'
+ORDER BY policyname;
+```
+
+Review effective grants and object access through the application as well. These
+queries do not prove signed-URL, public-download or overwrite behavior.
+
+## Step 12: Performance evidence
+
+Use representative staging query plans and measured latency. Catalog index-name
+substring matching cannot prove an index covers a query. Dead-tuple counts alone
+cannot establish physical bloat or justify a universal vacuum threshold.
+`EXPLAIN ANALYZE` actually executes the query; obtain separate approval where it
+can write, invoke side effects or consume significant resources. Do not enable
+extensions, terminate backends or change role-wide settings during inspection.
+
+## Step 13: Migrations
+
+Create/review local migrations and verify the installed CLI's documented flags.
+For an already linked, explicitly verified target, a remote `db push --dry-run` previews
+pending migrations; it still contacts that target and is not an offline SQL
+validator. Test migration replay only in an approved disposable local/staging DB.
 
 ```bash
-# Verify RLS status one final time
-npx supabase inspect db table-sizes --linked
-
-# Check that the project is linked to production
-npx supabase status
-
-# Verify connection string works
-npx supabase db ping --linked
+# Remote read-only planning, only after target/contact approval:
+./node_modules/.bin/supabase migration list --remote
+./node_modules/.bin/supabase db push --remote --dry-run
 ```
 
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io) | [jeremylongshore.com](https://jeremylongshore.com)*
+These planning commands use the CLI v3 `--remote` form; inspect the locked CLI
+version and its help rather than mixing flags across releases. Review the output
+privately and compare it to the intended release. Stop if the
+linked project cannot be independently confirmed. Apply without `--dry-run` only
+after the exact migration plan receives production-change approval. A reset is
+destructive; it is never a prerequisite to inspecting production readiness.
+
+Use `supabase-upgrade-migration` for atomic generation of local TypeScript types;
+direct shell redirection can truncate a good file when generation fails.
+
+## Step 14: Final evidence
+
+Check deployed revision, actual application journeys, identity boundaries, alerts,
+restore receipts and approved residual risks. `supabase status` describes the local
+stack and can expose local credentials. `inspect db table-sizes` reports sizes,
+not RLS enforcement. Neither establishes production readiness or target identity.
+Use documented project-specific connection checks rather than an invented
+`supabase db ping --linked` command.

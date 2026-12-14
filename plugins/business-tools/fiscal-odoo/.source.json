@@ -1,0 +1,35 @@
+{
+  "synced_from": {
+    "repo": "bitclick-solution/fiscal-odoo",
+    "path": "plugins/fiscal-odoo",
+    "branch": "main"
+  },
+  "last_sync": "2026-12-12T19:46:43.027Z",
+  "author": {
+    "name": "Bitclick Solutions",
+    "github": "bitclick-solution",
+    "email": "info@bitclick.solutions"
+  },
+  "license": "MIT",
+  "files_synced": 18,
+  "files": [
+    ".claude-plugin/icon.png",
+    ".claude-plugin/plugin.json",
+    "LICENSE",
+    "README.md",
+    "data/normativa.json",
+    "data/tratamiento.json",
+    "skills/fiscal-cierre/SKILL.md",
+    "skills/fiscal-conciliacion/SKILL.md",
+    "skills/fiscal-conciliacion/references/extracto-csv.md",
+    "skills/fiscal-facturas/SKILL.md",
+    "skills/fiscal-facturas/references/cuentas-pgc.md",
+    "skills/fiscal-facturas/references/tratamiento.md",
+    "skills/fiscal-facturas/references/validez-factura.md",
+    "skills/fiscal-modelos/SKILL.md",
+    "skills/fiscal-odoo/SKILL.md",
+    "skills/fiscal-perfil/SKILL.md",
+    "skills/fiscal-perfil/references/esquema-perfil.md",
+    "templates/perfil.ejemplo.json"
+  ]
+}

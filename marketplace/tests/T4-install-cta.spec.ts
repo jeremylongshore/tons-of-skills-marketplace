@@ -119,7 +119,7 @@ test.describe('Install CTA Tests', () => {
     // Cowork moved off the homepage body in the 2026-08-02 pass; the nav is now
     // the route to it. On mobile the nav collapses behind a toggle, so fall back
     // to direct navigation there rather than asserting a hidden element.
-    const coworkNavLink = page.locator('nav a[href="/cowork"]').first();
+    const coworkNavLink = page.locator('nav a[href="/cowork/"]').first();
 
     if (await coworkNavLink.isVisible()) {
       await coworkNavLink.click();

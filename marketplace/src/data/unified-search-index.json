@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 430,
+    "totalSkills": 2731,
     "totalDocs": 25,
-    "totalItems": 3169,
+    "totalItems": 3186,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -94,7 +94,7 @@
       "Bash(clickhouse-client:*)",
       "Bash(cmd:*)",
       "Bash(code-scan:*)",
-      "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)",
+      "Bash(command -v plugin-scanner)",
       "Bash(command:*)",
       "Bash(compliance-check:*)",
       "Bash(config-scan:*)",
@@ -127,10 +127,12 @@
       "Bash(duckdb*)",
       "Bash(duckdb:*)",
       "Bash(echo:*)",
+      "Bash(env:*)",
       "Bash(export:*)",
       "Bash(fd:*)",
       "Bash(ffmpeg:*)",
       "Bash(ffprobe:*)",
+      "Bash(file:*)",
       "Bash(find:*)",
       "Bash(flake8:*)",
       "Bash(fly:*)",
@@ -138,10 +140,28 @@
       "Bash(gcloud:*)",
       "Bash(general:*)",
       "Bash(gh *)",
+      "Bash(gh api:*)",
+      "Bash(gh auth:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh release view:*)",
+      "Bash(gh run:*)",
       "Bash(gh*)",
       "Bash(gh:*)",
       "Bash(gherkin-lint:*)",
       "Bash(git *)",
+      "Bash(git add:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git log:*)",
+      "Bash(git push:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git status:*)",
+      "Bash(git switch:*)",
+      "Bash(git tag:*)",
       "Bash(git-cliff*)",
       "Bash(git:*)",
       "Bash(go:*)",
@@ -151,12 +171,20 @@
       "Bash(grep:*)",
       "Bash(gron*)",
       "Bash(gzip:*)",
+      "Bash(hdiutil:*)",
       "Bash(head:*)",
       "Bash(helm:*)",
-      "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)",
+      "Bash(hol-guard approvals:*)",
+      "Bash(hol-guard bootstrap:*)",
+      "Bash(hol-guard detect:*)",
+      "Bash(hol-guard install:*)",
+      "Bash(hol-guard receipts:*)",
+      "Bash(hol-guard run:*)",
+      "Bash(hol-guard status:*)",
       "Bash(httpx*)",
       "Bash(hurl*)",
       "Bash(iac-check:*)",
+      "Bash(iconutil:*)",
       "Bash(identify:*)",
       "Bash(inkscape:*)",
       "Bash(install:*)",
@@ -195,28 +223,37 @@
       "Bash(network-trace:*)",
       "Bash(nginx:*)",
       "Bash(ngrok:*)",
+      "Bash(node --version:*)",
       "Bash(node*)",
       "Bash(node:*)",
+      "Bash(npm list:*)",
       "Bash(npm:*)",
       "Bash(npx playwright:*)",
       "Bash(npx supabase:*)",
       "Bash(npx:*)",
-      "Bash(npx:supabase)",
       "Bash(nvidia-smi -q:*)",
       "Bash(oci:*)",
       "Bash(ogr2ogr:*)",
       "Bash(ogrinfo:*)",
       "Bash(open:*)",
       "Bash(openssl:*)",
+      "Bash(pdftotext:*)",
       "Bash(performance:*)",
       "Bash(pg_dump:*)",
       "Bash(pgrep:*)",
       "Bash(ping:*)",
+      "Bash(pip show:*)",
       "Bash(pip-audit:*)",
       "Bash(pip3:*)",
       "Bash(pip:*)",
       "Bash(pipdeptree:*)",
+      "Bash(pipx install hol-guard==3.0.46)",
+      "Bash(pipx install plugin-scanner==3.0.123)",
       "Bash(pkill:*)",
+      "Bash(plugin-scanner lint:*)",
+      "Bash(plugin-scanner scan:*)",
+      "Bash(plugin-scanner verify:*)",
+      "Bash(plutil:*)",
       "Bash(pnpm exec j-rig:*)",
       "Bash(pnpm:*)",
       "Bash(profiling:*)",
@@ -236,6 +273,7 @@
       "Bash(python:*launch_tracker*)",
       "Bash(python:*mempool*)",
       "Bash(python:*whale*)",
+      "Bash(qlmanage:*)",
       "Bash(qn:*)",
       "Bash(radon:*)",
       "Bash(redis-cli:*)",
@@ -259,6 +297,7 @@
       "Bash(sha256sum:*)",
       "Bash(shellcheck*)",
       "Bash(shopify:*)",
+      "Bash(sips:*)",
       "Bash(sops*)",
       "Bash(sops:*)",
       "Bash(sort:*)",
@@ -268,6 +307,7 @@
       "Bash(ssh:*)",
       "Bash(supabase:*)",
       "Bash(sw_vers:*)",
+      "Bash(swift:*)",
       "Bash(system:*)",
       "Bash(system_profiler:*)",
       "Bash(tar:*)",
@@ -313,6 +353,7 @@
       "Bash(wc:*)",
       "Bash(webpack:*)",
       "Bash(wslview:*)",
+      "Bash(xattr:*)",
       "Bash(xdg-open:*)",
       "Bash(xsv*)",
       "Bash(yarn:*)",
@@ -323,9 +364,6 @@
       "Glob",
       "Grep",
       "Read",
-      "Read Glob Grep Bash",
-      "Read Glob Grep Bash Edit Write",
-      "Read Glob Grep Bash WebSearch WebFetch",
       "Skill",
       "Task",
       "TodoWrite",
@@ -649,6 +687,7 @@
       "compliance",
       "component-generation",
       "composer",
+      "conciliacion-bancaria",
       "concurrency",
       "config",
       "configuration",
@@ -657,6 +696,7 @@
       "construction",
       "consulting",
       "consumer-driven",
+      "contabilidad",
       "contabo",
       "contacts",
       "containerized-agents",
@@ -821,6 +861,7 @@
       "error-handling",
       "error-monitoring",
       "errors",
+      "espana",
       "espresso",
       "ethereum",
       "etherscan",
@@ -883,6 +924,7 @@
       "firefly",
       "firestore",
       "firewall",
+      "fiscalidad",
       "fitness",
       "fixtures",
       "flash-loans",
@@ -1012,11 +1054,13 @@
       "investment",
       "investment-banking",
       "ios",
+      "irpf",
       "isolation",
       "issue-operations",
       "issue-tracking",
       "istio",
       "itinerary",
+      "iva",
       "ivr",
       "jamstack",
       "jenkins",
@@ -1148,6 +1192,9 @@
       "model-garden",
       "model-operations",
       "model-selection",
+      "modelo-111",
+      "modelo-303",
+      "modelo-349",
       "models",
       "modernization",
       "modules",
@@ -1192,6 +1239,7 @@
       "observability",
       "observations",
       "obsidian",
+      "odoo",
       "oidc",
       "ollama",
       "on-chain",
@@ -1255,6 +1303,7 @@
       "persistent-memory",
       "persona",
       "pgbackrest",
+      "pgc",
       "phone-agents",
       "photoshop-api",
       "pi",
@@ -1737,8 +1786,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 46,
-    "communityContributors": 36
+    "communityPlugins": 48,
+    "communityContributors": 38
   },
   "items": [
     {
@@ -1766,7 +1815,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -9843,7 +9892,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
@@ -10177,7 +10226,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.55.0",
+      "version": "1.56.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -13415,28 +13464,32 @@
       "slug": "validate-plugin",
       "name": "validate-plugin",
       "displayName": "validate plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.8.0",
+      "version": "1.10.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 1,
-      "verificationScore": 97,
+      "skillCount": 5,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "validate plugin validate claude code plugin structure against official anthropic spec and intent solutions enterprise standard with 100-point grading. skill-enhancers validation plugin-development quality-assurance linting"
+      "searchText": "validate plugin audit a claude code plugin and each of its parts (agents, hooks, mcp servers, marketplace catalog) and report two separate results: valid by anthropic's spec, and meets the tons of skills marketplace tier. skill-enhancers validation plugin-development quality-assurance linting hooks mcp agents marketplace"
     },
     {
       "type": "plugin",
@@ -14942,6 +14995,66 @@
       "searchText": "hol guard local pre-execution security controls and pre-install scanning for ai agent tools, packages, skills, plugins, and mcp servers. security hol-guard ai-security agent-security plugin-security mcp-security supply-chain-security"
     },
     {
+      "type": "plugin",
+      "id": "swift-ship",
+      "slug": "swift-ship",
+      "name": "swift-ship",
+      "displayName": "swift ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "category": "community",
+      "keywords": [],
+      "author": {
+        "name": "chsistrying"
+      },
+      "authorType": "community",
+      "version": "1.1.0",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 5,
+      "verificationScore": 85,
+      "verificationGrade": "B",
+      "verificationBadge": "silver",
+      "searchText": "swift ship five agent skills for shipping swift/macos apps — .icns icons, .app/dmg packaging, ci portability traps, oss readiness audit, release flow community "
+    },
+    {
+      "type": "plugin",
+      "id": "fiscal-odoo",
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "displayName": "fiscal odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "authorType": "community",
+      "version": "1.0.6",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 6,
+      "verificationScore": 84,
+      "verificationGrade": "B",
+      "verificationBadge": "silver",
+      "searchText": "fiscal odoo spanish accounting and tax in odoo - invoices with the right vat and withholding, bank reconciliation and models 303, 111 and 349, always as drafts business-tools odoo contabilidad fiscalidad iva irpf modelo-303 modelo-111 modelo-349 conciliacion-bancaria pgc espana mcp"
+    },
+    {
       "type": "skill",
       "id": "coreweave-gpu-cost-leak-hunter",
       "slug": "coreweave-gpu-cost-leak-hunter",
@@ -16266,7 +16379,7 @@
         "Agent"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -20433,7 +20546,12 @@
       "description": "Performs a deep review of the Claude Code plugin, skill, or sub-agent defined in the current project against official best practices. Documents findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit this plugin, review this skill, check this agent, or audit addon.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -20473,7 +20591,10 @@
       "description": "Audits the current project against the development standards defined in ~/.claude/CLAUDE.md. Documents non-compliant findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit against settings, audit standards, check standards compliance, or audit this project.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -36992,6 +37113,118 @@
     },
     {
       "type": "skill",
+      "id": "fiscal-cierre",
+      "slug": "fiscal-cierre",
+      "name": "fiscal-cierre",
+      "description": "Recorre la lista de comprobación del cierre de un trimestre en Odoo para una empresa española: facturas del periodo registradas y sin borradores, banco conciliado, retenciones, saldos de IVA, modelos 303, 111 y 349 preparados y documentos guardados. Úsala cuando el usuario pida cerrar el trimestre, revisar si está todo antes de presentar o preparar la documentación para el gestor.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-cierre recorre la lista de comprobación del cierre de un trimestre en odoo para una empresa española: facturas del periodo registradas y sin borradores, banco conciliado, retenciones, saldos de iva, modelos 303, 111 y 349 preparados y documentos guardados. úsala cuando el usuario pida cerrar el trimestre, revisar si está todo antes de presentar o preparar la documentación para el gestor. business-tools read glob "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-conciliacion",
+      "slug": "fiscal-conciliacion",
+      "name": "fiscal-conciliacion",
+      "description": "Importa extractos bancarios en Odoo (Norma 43, CSV o Excel) y concilia cada movimiento con pagos, facturas o cuentas del PGC; resuelve gastos sin factura, pagos de socios, comisiones, devoluciones y diferencias de cambio, y verifica saldos al terminar. Úsala cuando el usuario pida conciliar el banco, importar un extracto, cuadrar el saldo o resolver errores de conciliación en Odoo.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-conciliacion importa extractos bancarios en odoo (norma 43, csv o excel) y concilia cada movimiento con pagos, facturas o cuentas del pgc; resuelve gastos sin factura, pagos de socios, comisiones, devoluciones y diferencias de cambio, y verifica saldos al terminar. úsala cuando el usuario pida conciliar el banco, importar un extracto, cuadrar el saldo o resolver errores de conciliación en odoo. business-tools read "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-facturas",
+      "slug": "fiscal-facturas",
+      "name": "fiscal-facturas",
+      "description": "Registra en Odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el PDF o el XML, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (IVA 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de IRPF) y la cuenta del PGC, cuadra los importes y crea la factura. Úsala cuando el usuario pida registrar, revisar o corregir una factura en Odoo, o pregunte qué IVA o qué retención lleva una factura.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Bash(pdftotext:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-facturas registra en odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el pdf o el xml, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (iva 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de irpf) y la cuenta del pgc, cuadra los importes y crea la factura. úsala cuando el usuario pida registrar, revisar o corregir una factura en odoo, o pregunte qué iva o qué retención lleva una factura. business-tools read bash(pdftotext:*) "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-modelos",
+      "slug": "fiscal-modelos",
+      "name": "fiscal-modelos",
+      "description": "Prepara, cuadra y contabiliza los modelos 303 (IVA), 111 (retenciones de IRPF) y 349 (operaciones intracomunitarias) de una empresa española con los datos de Odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con Odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. Úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de IVA o de IVA que no se dedujo.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-modelos prepara, cuadra y contabiliza los modelos 303 (iva), 111 (retenciones de irpf) y 349 (operaciones intracomunitarias) de una empresa española con los datos de odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de iva o de iva que no se dedujo. business-tools read "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-odoo",
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "description": "Contabilidad y fiscalidad española en Odoo 16 a 19 (Community con OCA o Enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en Odoo. Úsala siempre que el usuario hable de IVA, retenciones de IRPF, inversión del sujeto pasivo, registrar una factura en Odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo».",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-odoo contabilidad y fiscalidad española en odoo 16 a 19 (community con oca o enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en odoo. úsala siempre que el usuario hable de iva, retenciones de irpf, inversión del sujeto pasivo, registrar una factura en odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo». business-tools read glob "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-perfil",
+      "slug": "fiscal-perfil",
+      "name": "fiscal-perfil",
+      "description": "Crea o revisa el perfil fiscal y contable de una empresa en Odoo para el plugin Fiscalidad española para Odoo: identifica diarios, cuentas del PGC, impuestos y posiciones fiscales de la localización española por su nombre técnico, y guarda el resultado en un fichero local. Úsala al empezar con una empresa nueva, cuando falte el perfil o cuando el usuario diga «configura mi empresa», «perfil fiscal» o «/fiscal-odoo perfil».",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-perfil crea o revisa el perfil fiscal y contable de una empresa en odoo para el plugin fiscalidad española para odoo: identifica diarios, cuentas del pgc, impuestos y posiciones fiscales de la localización española por su nombre técnico, y guarda el resultado en un fichero local. úsala al empezar con una empresa nueva, cuando falte el perfil o cuando el usuario diga «configura mi empresa», «perfil fiscal» o «/fiscal-odoo perfil». business-tools read glob "
+    },
+    {
+      "type": "skill",
       "id": "flexport-ci-integration",
       "slug": "flexport-ci-integration",
       "name": "flexport-ci-integration",
@@ -41852,7 +42085,14 @@
       "description": "Protects local AI coding-agent workflows with HOL Guard pre-execution controls, approvals, receipts, and verification. Use when enabling Guard for a supported local harness, reviewing a Guard block, or validating protection before trusted tool execution. Trigger with \"hol guard\", \"protect this workspace\", \"review guard approvals\", or \"check guard status\".",
       "category": "security",
       "allowedTools": [
-        "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)"
+        "Bash(hol-guard status:*)",
+        "Bash(hol-guard detect:*)",
+        "Bash(hol-guard bootstrap:*)",
+        "Bash(hol-guard install:*)",
+        "Bash(hol-guard run:*)",
+        "Bash(hol-guard approvals:*)",
+        "Bash(hol-guard receipts:*)",
+        "Bash(pipx install hol-guard==3.0.46)"
       ],
       "compatibleWith": [],
       "version": "0.1.2",
@@ -43123,7 +43363,12 @@
       "description": "Analyses the current project across code quality, feature gaps, documentation, security, competitive landscape, and monetisation opportunities, then files prioritised GitHub issues. Use when the user says improve this, analyse this project, find improvements, or fill the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -49951,6 +50196,29 @@
         "category": "ai-agency"
       },
       "searchText": "lumen-recon analytics reconnaissance — scan existing event tracking, metric definitions, dashboards, and analytics configuration to understand what is currently being measured. use when asked to \"what are we tracking\", \"audit our analytics\", \"what metrics exist\", \"analytics inventory\", or before designing new metrics or instrumentation. ai-agency read bash glob grep webfetch websearch askuserquestion "
+    },
+    {
+      "type": "skill",
+      "id": "macos-app-icon",
+      "slug": "macos-app-icon",
+      "name": "macos-app-icon",
+      "description": "Generates a complete macOS .icns app icon file from a single source image (SVG or PNG at least 1024px). Use when asked to create/build/generate a macOS app icon, .icns file, AppIcon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an Xcode project or app bundle. Also covers menu bar / status bar icon requirements (separate from .icns). Trigger with \"/macos-app-icon\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(qlmanage:*)",
+        "Bash(sips:*)",
+        "Bash(iconutil:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "macos-app-icon generates a complete macos .icns app icon file from a single source image (svg or png at least 1024px). use when asked to create/build/generate a macos app icon, .icns file, appicon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an xcode project or app bundle. also covers menu bar / status bar icon requirements (separate from .icns). trigger with \"/macos-app-icon\". community read write bash(qlmanage:*) bash(sips:*) bash(iconutil:*) bash(file:*) "
     },
     {
       "type": "skill",
@@ -57113,6 +57381,31 @@
     },
     {
       "type": "skill",
+      "id": "oss-readiness-audit",
+      "slug": "oss-readiness-audit",
+      "name": "oss-readiness-audit",
+      "description": "Systematic pre-publish audit for a project about to go public on GitHub (open source release or portfolio piece). Use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to GitHub first time\", \"portfolio repo review\", \"is this repo ready for GitHub\", \"can I make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. Walks a checklist covering git repo scope, .gitignore coverage, secrets/PII sweep, LICENSE, README completeness, misleading naming, internal process docs, doc consistency, and CI — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. Language-agnostic across Swift, Node, Python, Rust, Go, etc. Trigger with \"/oss-readiness-audit\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash(git:*)",
+        "Bash(grep:*)",
+        "Bash(find:*)",
+        "Bash(du:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "oss-readiness-audit systematic pre-publish audit for a project about to go public on github (open source release or portfolio piece). use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to github first time\", \"portfolio repo review\", \"is this repo ready for github\", \"can i make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. walks a checklist covering git repo scope, .gitignore coverage, secrets/pii sweep, license, readme completeness, misleading naming, internal process docs, doc consistency, and ci — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. language-agnostic across swift, node, python, rust, go, etc. trigger with \"/oss-readiness-audit\". community read glob grep bash(git:*) bash(grep:*) bash(find:*) bash(du:*) bash(file:*) "
+    },
+    {
+      "type": "skill",
       "id": "overnight-development",
       "slug": "overnight-development",
       "name": "overnight-development",
@@ -58661,7 +58954,11 @@
       "description": "Scan AI agent skills, plugins, MCP servers, and agent tooling for prompt injection, unsafe commands, secret exposure, and supply-chain risks before installing or trusting them. Use when evaluating agent ecosystem content before installation, publication, or use. Trigger with \"scan this skill\", \"check this MCP server\", \"audit this agent plugin\", or \"verify this AI tool\".",
       "category": "security",
       "allowedTools": [
-        "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)"
+        "Bash(command -v plugin-scanner)",
+        "Bash(pipx install plugin-scanner==3.0.123)",
+        "Bash(plugin-scanner scan:*)",
+        "Bash(plugin-scanner lint:*)",
+        "Bash(plugin-scanner verify:*)"
       ],
       "compatibleWith": [],
       "version": "0.1.0",
@@ -63154,7 +63451,10 @@
       "description": "Reviews an open pull request against coding standards, security, and test coverage, then posts a structured review comment and either approves or requests changes. Use when the user says review this PR, check the PR, look at PR",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -65938,8 +66238,7 @@
         "Write",
         "Edit",
         "Grep",
-        "Bash(grep:*)",
-        "Bash(curl:*)"
+        "Bash(grep:*)"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65947,7 +66246,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) bash(curl:*) "
+      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) "
     },
     {
       "type": "skill",
@@ -67450,7 +67749,7 @@
         "Bash(scripts/run-jrig-eval.sh:*)"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -68735,7 +69034,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68758,7 +69057,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68781,7 +69080,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68801,7 +69100,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68823,7 +69122,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68845,7 +69144,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68870,7 +69169,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68882,25 +69181,22 @@
       "id": "supabase-debug-bundle",
       "slug": "supabase-debug-bundle",
       "name": "supabase-debug-bundle",
-      "description": "Collect Supabase diagnostic info for troubleshooting and support tickets. Use when debugging connection failures, auth issues, Realtime drops, Storage errors, RLS misconfigurations, or preparing a support escalation. Trigger: \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\".",
+      "description": "Collect Supabase diagnostic info for troubleshooting and support tickets. Use when debugging connection failures, auth issues, Realtime drops, Storage errors, RLS misconfigurations, or preparing a support escalation. Trigger with \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Bash(npx:*)",
-        "Bash(node:*)",
-        "Bash(curl:*)",
-        "Bash(supabase:*)",
-        "Bash(tar:*)",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash(node --version:*)",
+        "Bash(npm list:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-debug-bundle collect supabase diagnostic info for troubleshooting and support tickets. use when debugging connection failures, auth issues, realtime drops, storage errors, rls misconfigurations, or preparing a support escalation. trigger: \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\". saas-packs read bash(npx:*) bash(node:*) bash(curl:*) bash(supabase:*) bash(tar:*) grep glob "
+      "searchText": "supabase-debug-bundle collect supabase diagnostic info for troubleshooting and support tickets. use when debugging connection failures, auth issues, realtime drops, storage errors, rls misconfigurations, or preparing a support escalation. trigger with \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\". saas-packs read grep glob bash(node --version:*) bash(npm list:*) "
     },
     {
       "type": "skill",
@@ -68913,17 +69209,17 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npx:supabase)",
+        "Bash(npx supabase:*)",
         "Bash(supabase:*)",
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-deploy-integration deploy and manage supabase projects in production. covers database migrations, edge functions deployment, secrets management, zero-downtime rollouts, blue/green branching, rollback procedures, and post-deploy health checks. use when deploying supabase to production, running migrations, deploying edge functions, managing secrets, or implementing zero-downtime deployments. trigger: \"deploy supabase\", \"supabase migration push\", \"deploy edge function\", \"supabase rollback\", \"supabase blue green\", \"supabase health check\". saas-packs read write edit bash(npx:supabase) bash(supabase:*) bash(curl:*) "
+      "searchText": "supabase-deploy-integration deploy and manage supabase projects in production. covers database migrations, edge functions deployment, secrets management, zero-downtime rollouts, blue/green branching, rollback procedures, and post-deploy health checks. use when deploying supabase to production, running migrations, deploying edge functions, managing secrets, or implementing zero-downtime deployments. trigger: \"deploy supabase\", \"supabase migration push\", \"deploy edge function\", \"supabase rollback\", \"supabase blue green\", \"supabase health check\". saas-packs read write edit bash(npx supabase:*) bash(supabase:*) bash(curl:*) "
     },
     {
       "type": "skill",
@@ -68941,7 +69237,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68964,7 +69260,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68987,7 +69283,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69014,7 +69310,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69033,7 +69329,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69057,7 +69353,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69082,7 +69378,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69107,7 +69403,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69130,7 +69426,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69153,7 +69449,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69171,17 +69467,17 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npx:supabase)",
+        "Bash(npx supabase:*)",
         "Bash(supabase:*)",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-performance-tuning optimize supabase query performance with indexes, explain analyze, connection pooling, column selection, pagination, rpc functions, materialized views, and diagnostics. use when queries are slow, connections are exhausted, response payloads are bloated, or when preparing a supabase project for production-scale traffic. trigger with phrases like \"supabase performance\", \"supabase slow queries\", \"optimize supabase\", \"supabase index\", \"supabase connection pool\", \"supabase pagination\", \"supabase explain analyze\". saas-packs read write edit bash(npx:supabase) bash(supabase:*) grep "
+      "searchText": "supabase-performance-tuning optimize supabase query performance with indexes, explain analyze, connection pooling, column selection, pagination, rpc functions, materialized views, and diagnostics. use when queries are slow, connections are exhausted, response payloads are bloated, or when preparing a supabase project for production-scale traffic. trigger with phrases like \"supabase performance\", \"supabase slow queries\", \"optimize supabase\", \"supabase index\", \"supabase connection pool\", \"supabase pagination\", \"supabase explain analyze\". saas-packs read write edit bash(npx supabase:*) bash(supabase:*) grep "
     },
     {
       "type": "skill",
@@ -69200,7 +69496,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69216,19 +69512,18 @@
       "category": "saas-packs",
       "allowedTools": [
         "Read",
+        "Grep",
+        "Glob",
         "Write",
-        "Edit",
-        "Bash(npx supabase:*)",
-        "Bash(curl:*)",
-        "Grep"
+        "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-prod-checklist execute a supabase production deployment checklist covering rls, key hygiene, connection pooling, backups, monitoring, edge functions, and storage policies. use when deploying to production, preparing for launch, or auditing a live supabase project for security and performance gaps. trigger with \"supabase production\", \"supabase go-live\", \"supabase launch checklist\", \"supabase prod ready\", \"deploy supabase\", \"supabase production readiness\". saas-packs read write edit bash(npx supabase:*) bash(curl:*) grep "
+      "searchText": "supabase-prod-checklist execute a supabase production deployment checklist covering rls, key hygiene, connection pooling, backups, monitoring, edge functions, and storage policies. use when deploying to production, preparing for launch, or auditing a live supabase project for security and performance gaps. trigger with \"supabase production\", \"supabase go-live\", \"supabase launch checklist\", \"supabase prod ready\", \"deploy supabase\", \"supabase production readiness\". saas-packs read grep glob write edit "
     },
     {
       "type": "skill",
@@ -69247,7 +69542,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69272,7 +69567,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69295,7 +69590,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69316,7 +69611,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69337,7 +69632,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69360,7 +69655,7 @@
         "Bash(npx supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69378,21 +69673,20 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(pip:*)",
-        "Bash(supabase:*)",
-        "Bash(git:*)",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash(npm list:*)",
+        "Bash(pip show:*)",
+        "Bash(git status:*)",
+        "Bash(git diff:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-upgrade-migration upgrade supabase sdk and cli versions with breaking-change detection and automated code migration. use when upgrading @supabase/supabase-js (v1→v2 or minor bumps), migrating auth/realtime/storage apis, or updating the supabase cli. trigger with phrases like \"upgrade supabase\", \"supabase breaking changes\", \"migrate supabase v2\", \"update supabase sdk\". saas-packs read write edit bash(npm:*) bash(npx:*) bash(pip:*) bash(supabase:*) bash(git:*) grep glob "
+      "searchText": "supabase-upgrade-migration upgrade supabase sdk and cli versions with breaking-change detection and automated code migration. use when upgrading @supabase/supabase-js (v1→v2 or minor bumps), migrating auth/realtime/storage apis, or updating the supabase cli. trigger with phrases like \"upgrade supabase\", \"supabase breaking changes\", \"migrate supabase v2\", \"update supabase sdk\". saas-packs read write edit grep glob bash(npm list:*) bash(pip show:*) bash(git status:*) bash(git diff:*) "
     },
     {
       "type": "skill",
@@ -69408,7 +69702,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.56.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69599,6 +69893,95 @@
         "category": "ai-agency"
       },
       "searchText": "surge-retention retention diagnosis + intervention plan — analyze the retention curve, identify the primary drop-off point, and produce a specific intervention plan with expected impact. use when asked to \"improve retention\", \"why are users churning\", \"build a retention playbook\", \"reduce churn\", \"win-back campaign\", or \"users aren't coming back\". ai-agency read write edit bash glob grep webfetch websearch task todowrite askuserquestion "
+    },
+    {
+      "type": "skill",
+      "id": "swift-ci-portability",
+      "slug": "swift-ci-portability",
+      "name": "swift-ci-portability",
+      "description": "Sets up GitHub Actions CI for Swift Package Manager projects (minimal macOS build+test workflow, Xcode/macOS version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent Swift bugs that pass locally but fail on CI (JSONDecoder ISO8601 fractional seconds, NumberFormatter locale grouping, Date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, Bundle.module resource paths, Decimal/Double formatting). Use when asked for \"swift CI\", \"GitHub Actions swift test\", when \"tests pass locally but fail on CI\", or when debugging \"locale\" or \"Foundation differences\" between macOS/Xcode versions. Trigger with \"/swift-ci-portability\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(swift:*)",
+        "Bash(mkdir:*)",
+        "Bash(cp:*)",
+        "Bash(env:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-ci-portability sets up github actions ci for swift package manager projects (minimal macos build+test workflow, xcode/macos version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent swift bugs that pass locally but fail on ci (jsondecoder iso8601 fractional seconds, numberformatter locale grouping, date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, bundle.module resource paths, decimal/double formatting). use when asked for \"swift ci\", \"github actions swift test\", when \"tests pass locally but fail on ci\", or when debugging \"locale\" or \"foundation differences\" between macos/xcode versions. trigger with \"/swift-ci-portability\". community read write edit bash(swift:*) bash(mkdir:*) bash(cp:*) bash(env:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swift-release-flow",
+      "slug": "swift-release-flow",
+      "name": "swift-release-flow",
+      "description": "Drives a clean, end-to-end release of a macOS/Swift app hosted on GitHub — preflight checks, version bump, CHANGELOG update, DMG build, git tag, and GitHub release. Use when asked to cut a release, publish a version, ship a new build, create a GitHub release DMG, or tag and release a macOS app. Trigger with \"/swift-release-flow\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(git status:*)",
+        "Bash(git rev-parse:*)",
+        "Bash(git fetch:*)",
+        "Bash(git log:*)",
+        "Bash(git branch:*)",
+        "Bash(git switch:*)",
+        "Bash(git add:*)",
+        "Bash(git commit:*)",
+        "Bash(git tag:*)",
+        "Bash(git push:*)",
+        "Bash(gh auth:*)",
+        "Bash(gh run:*)",
+        "Bash(gh api:*)",
+        "Bash(gh pr:*)",
+        "Bash(gh release create:*)",
+        "Bash(gh release view:*)",
+        "Bash(gh release delete:*)",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(grep:*)",
+        "Bash(ls:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-release-flow drives a clean, end-to-end release of a macos/swift app hosted on github — preflight checks, version bump, changelog update, dmg build, git tag, and github release. use when asked to cut a release, publish a version, ship a new build, create a github release dmg, or tag and release a macos app. trigger with \"/swift-release-flow\". community read write edit bash(git status:*) bash(git rev-parse:*) bash(git fetch:*) bash(git log:*) bash(git branch:*) bash(git switch:*) bash(git add:*) bash(git commit:*) bash(git tag:*) bash(git push:*) bash(gh auth:*) bash(gh run:*) bash(gh api:*) bash(gh pr:*) bash(gh release create:*) bash(gh release view:*) bash(gh release delete:*) bash(swift:*) bash(hdiutil:*) bash(grep:*) bash(ls:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swiftpm-app-bundle",
+      "slug": "swiftpm-app-bundle",
+      "name": "swiftpm-app-bundle",
+      "description": "Package a Swift Package Manager (SwiftPM) executable target — an AppKit or SwiftUI app built without an Xcode project — into a distributable macOS .app bundle and an unsigned .dmg. Use when the user wants to package .app, build a DMG, turn a SwiftPM executable to app bundle, prepare a menu bar app distribution, ship a Swift command-line/GUI target as a double-clickable Mac app, or asks about Info.plist / .icns / LSUIElement / codesign / notarization for a package-based (no .xcodeproj) macOS app. Trigger with \"/swiftpm-app-bundle\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(chmod:*)",
+        "Bash(xattr:*)",
+        "Bash(plutil:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swiftpm-app-bundle package a swift package manager (swiftpm) executable target — an appkit or swiftui app built without an xcode project — into a distributable macos .app bundle and an unsigned .dmg. use when the user wants to package .app, build a dmg, turn a swiftpm executable to app bundle, prepare a menu bar app distribution, ship a swift command-line/gui target as a double-clickable mac app, or asks about info.plist / .icns / lsuielement / codesign / notarization for a package-based (no .xcodeproj) macos app. trigger with \"/swiftpm-app-bundle\". community read write bash(swift:*) bash(hdiutil:*) bash(chmod:*) bash(xattr:*) bash(plutil:*) "
     },
     {
       "type": "skill",
@@ -71163,7 +71546,12 @@
       "description": "Validates all open GitHub issues, closes invalid ones with documentation, flags complex ones for planning discussion, then fixes and promotes remaining issues. Use when the user says triage issues, validate issues, fix issues, or work through the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash Edit Write"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -71768,6 +72156,26 @@
     },
     {
       "type": "skill",
+      "id": "validate-agent",
+      "slug": "validate-agent",
+      "name": "validate-agent",
+      "description": "Validate a Claude Code subagent file against Anthropic's sub-agents specification and the Tons of Skills house rules for agents, and say which of the two each finding belongs to. Checks required and banned fields, value ranges, fields Claude Code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. Use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. Trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(python3:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-agent validate a claude code subagent file against anthropic's sub-agents specification and the tons of skills house rules for agents, and say which of the two each finding belongs to. checks required and banned fields, value ranges, fields claude code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\". skill-enhancers read glob bash(python3:*) "
+    },
+    {
+      "type": "skill",
       "id": "validate-consistency",
       "slug": "validate-consistency",
       "name": "validate-consistency",
@@ -71783,7 +72191,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.30.0",
+      "version": "3.31.0",
       "parentPlugin": {
         "name": "000-jeremy-content-consistency-validator",
         "category": "productivity"
@@ -71792,26 +72200,91 @@
     },
     {
       "type": "skill",
-      "id": "validate-plugin",
-      "slug": "validate-plugin",
-      "name": "validate-plugin",
-      "description": "Validate a Claude Code plugin directory against the official Anthropic spec and Intent Solutions enterprise standard. Runs structural validation (plugin.json fields, file references, permissions) and content validation (SKILL.md grading, command/agent frontmatter). Use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. Trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\".",
+      "id": "validate-hook",
+      "slug": "validate-hook",
+      "name": "validate-hook",
+      "description": "Validate Claude Code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against Anthropic's hooks reference. Checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. Use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. Trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\".",
       "category": "skill-enhancers",
       "allowedTools": [
         "Read",
-        "Bash(python3:*)",
-        "Bash(jq:*)",
-        "Bash(chmod:*)",
         "Glob",
-        "Grep"
+        "Bash(jq:*)",
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.8.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
       },
-      "searchText": "validate-plugin validate a claude code plugin directory against the official anthropic spec and intent solutions enterprise standard. runs structural validation (plugin.json fields, file references, permissions) and content validation (skill.md grading, command/agent frontmatter). use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\". skill-enhancers read bash(python3:*) bash(jq:*) bash(chmod:*) glob grep "
+      "searchText": "validate-hook validate claude code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against anthropic's hooks reference. checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\". skill-enhancers read glob bash(jq:*) bash(python3:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-marketplace",
+      "slug": "validate-marketplace",
+      "name": "validate-marketplace",
+      "description": "Validate a Claude Code marketplace catalog, the .claude-plugin/marketplace.json file, against Anthropic's marketplace reference. Checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. Use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. Trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-marketplace validate a claude code marketplace catalog, the .claude-plugin/marketplace.json file, against anthropic's marketplace reference. checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\". skill-enhancers read glob skill bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-mcp",
+      "slug": "validate-mcp",
+      "name": "validate-mcp",
+      "description": "Validate the MCP server configuration a Claude Code plugin or project declares, in a .mcp.json file or an inline mcpServers block, against Anthropic's MCP reference. Checks the transport type and its required fields, entries Claude Code would drop at load time, reserved server names, field types and credentials written in plain text. Use when reviewing a contributor's MCP configuration, auditing a plugin before release, or finding out why a server does not appear. Trigger with \"/validate-mcp\", \"validate this MCP config\", \"check .mcp.json\", \"why is my MCP server missing\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-mcp validate the mcp server configuration a claude code plugin or project declares, in a .mcp.json file or an inline mcpservers block, against anthropic's mcp reference. checks the transport type and its required fields, entries claude code would drop at load time, reserved server names, field types and credentials written in plain text. use when reviewing a contributor's mcp configuration, auditing a plugin before release, or finding out why a server does not appear. trigger with \"/validate-mcp\", \"validate this mcp config\", \"check .mcp.json\", \"why is my mcp server missing\". skill-enhancers read glob bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-plugin",
+      "slug": "validate-plugin",
+      "name": "validate-plugin",
+      "description": "Validate a Claude Code plugin directory and report two separate results: whether it passes Anthropic's plugin specification, and whether it meets the Tons of Skills marketplace tier. Runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. Use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. Trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(claude:*)",
+        "Bash(python3:*)",
+        "Bash(jq:*)",
+        "Bash(pnpm:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-plugin validate a claude code plugin directory and report two separate results: whether it passes anthropic's plugin specification, and whether it meets the tons of skills marketplace tier. runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\". skill-enhancers read glob skill bash(claude:*) bash(python3:*) bash(jq:*) bash(pnpm:*) "
     },
     {
       "type": "skill",

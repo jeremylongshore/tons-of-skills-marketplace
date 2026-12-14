@@ -2,8 +2,6 @@
 title: "MCP Server Reliability"
 description: "Self-healing MCP servers with circuit breakers, exponential backoff, health checks, and automatic recovery. Production-grade Model Context Protocol implementations."
 category: "Infrastructure"
-wordCount: 3500
-readTime: 18
 featured: false
 order: 3
 tags: ["mcp", "reliability", "circuit-breaker", "health-checks", "self-healing"]
@@ -23,7 +21,7 @@ relatedPlaybooks: ["01-multi-agent-rate-limits", "02-cost-caps"]
 
 <p><strong>Claude Code Plugins Marketplace</strong>:</p>
 <ul>
-<li>6 MCP servers (2% of 258 plugins)</li>
+<li>A small minority of plugins ship an MCP server</li>
 <li>Examples: <code>project-health-auditor</code>, <code>conversational-api-debugger</code></li>
 <li>Transport: stdio (standard input/output)</li>
 </ul>
@@ -1028,7 +1026,7 @@ ws.onmessage = (event) =&gt; {
 
 <h3>Plugins with MCP Servers</h3>
 
-<p>From this marketplace (258 plugins):</p>
+<p>From this marketplace:</p>
 <ul>
 <li><code>project-health-auditor</code> - Codebase scanning with health checks</li>
 <li><code>conversational-api-debugger</code> - API testing with circuit breakers</li>

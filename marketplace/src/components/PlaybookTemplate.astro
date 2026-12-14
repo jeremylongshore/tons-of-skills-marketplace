@@ -4,37 +4,25 @@
 // theme system, and SEO — same pattern as DocsTemplate.astro.
 import BaseLayout from '../layouts/BaseLayout.astro';
 
+import { readingMinutes } from '../lib/reading.js';
+
+interface PlaybookLink {
+  slug: string;
+  title: string;
+}
+
 interface Props {
   title: string;
   description: string;
   category: string;
-  wordCount: number;
-  slug: string;
+  /** Words in the published body, counted at build time. */
+  words: number;
+  previous: PlaybookLink | null;
+  next: PlaybookLink | null;
 }
 
-const { title, description, category, wordCount, slug } = Astro.props;
-
-// Navigation data for prev/next
-const playbooks = [
-  { slug: '01-multi-agent-rate-limits', title: 'Multi-Agent Rate Limits' },
-  { slug: '02-cost-caps', title: 'Cost Caps & Budget Management' },
-  { slug: '03-mcp-reliability', title: 'MCP Server Reliability' },
-  { slug: '04-ollama-migration', title: 'Ollama Migration Guide' },
-  { slug: '05-incident-debugging', title: 'Incident Debugging Playbook' },
-  { slug: '06-self-hosted-stack', title: 'Self-Hosted Stack Setup' },
-  { slug: '07-compliance-audit', title: 'Compliance & Audit Guide' },
-  { slug: '08-team-presets', title: 'Team Presets & Workflows' },
-  { slug: '09-cost-attribution', title: 'Cost Attribution System' },
-  { slug: '10-progressive-enhancement', title: 'Progressive Enhancement Patterns' },
-  { slug: '11-advanced-tool-use', title: 'Advanced Tool Use' },
-  { slug: '12-beginner-onboarding', title: 'Beginner Onboarding' },
-  { slug: '13-production-setup', title: 'Production Setup' },
-  { slug: '14-troubleshooting', title: 'Troubleshooting' }
-];
-
-const currentIndex = playbooks.findIndex(p => p.slug === slug);
-const prevPlaybook = currentIndex > 0 ? playbooks[currentIndex - 1] : null;
-const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentIndex + 1] : null;
+const { title, description, category, words, previous: prevPlaybook, next: nextPlaybook } = Astro.props;
+const minutes = readingMinutes(words);
 ---
 
 <BaseLayout title={`${title} | Production Playbooks`} description={description}>
@@ -54,7 +42,7 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
           <h1 class="playbook-title">{title}</h1>
           <p class="playbook-description">{description}</p>
           <div class="playbook-meta">
-            <span class="meta-item">~{Math.round(wordCount / 200)} min read</span>
+            <span class="meta-item" data-reading-words={words}>{minutes} min read</span>
           </div>
         </div>
       </div>
@@ -83,13 +71,13 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
       <div class="container">
         <div class="footer-nav">
           {prevPlaybook && (
-            <a href={`/playbooks/${prevPlaybook.slug}`} class="nav-link nav-prev">
+            <a href={`/playbooks/${prevPlaybook.slug}/`} class="nav-link nav-prev">
               <span class="nav-label">Previous</span>
               <span class="nav-title">{prevPlaybook.title}</span>
             </a>
           )}
           {nextPlaybook && (
-            <a href={`/playbooks/${nextPlaybook.slug}`} class="nav-link nav-next">
+            <a href={`/playbooks/${nextPlaybook.slug}/`} class="nav-link nav-next">
               <span class="nav-label">Next</span>
               <span class="nav-title">{nextPlaybook.title}</span>
             </a>
@@ -178,7 +166,7 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
 
     .playbook-layout {
       display: grid;
-      grid-template-columns: 250px 1fr;
+      grid-template-columns: 250px minmax(0, 1fr);
       gap: 3rem;
       align-items: start;
     }
@@ -196,7 +184,7 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
 
     .toc-nav { display: flex; flex-direction: column; gap: 0.5rem; }
 
-    .toc-nav a {
+    .toc-nav :global(a) {
       display: block;
       color: var(--text-2, var(--brand-mid-gray));
       font-size: 0.875rem;
@@ -205,20 +193,28 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
       transition: all var(--transition-fast, 150ms ease);
     }
 
-    .toc-nav a:hover {
+    .toc-nav :global(a:hover) {
       color: var(--primary);
       border-left-color: var(--primary);
       background: var(--primary-tint, oklch(67.242% 0.1308 38.76 / 0.05));
     }
 
-    .toc-nav a.active {
+    .toc-nav :global(a.active) {
       color: var(--primary);
       border-left-color: var(--primary);
       font-weight: 600;
     }
 
     /* Content typography */
-    .playbook-content { max-width: 800px; }
+    .playbook-content { max-width: 800px; min-width: 0; }
+
+    /* A table or long token must not make the page wider than the screen: cells wrap. */
+    .playbook-content :global(th),
+    .playbook-content :global(td),
+    .playbook-content :global(p),
+    .playbook-content :global(li) {
+      overflow-wrap: anywhere;
+    }
 
     .playbook-content :global(h2) {
       font-size: 2rem;
@@ -311,7 +307,7 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
     }
 
     .playbook-content :global(code) {
-      font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+      font-family: var(--font-mono);
       font-size: 0.875em;
     }
 
@@ -348,7 +344,7 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
 
     .footer-nav {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1.5rem;
       margin-bottom: 2rem;
     }
@@ -401,14 +397,14 @@ const nextPlaybook = currentIndex < playbooks.length - 1 ? playbooks[currentInde
 
     /* Responsive */
     @media (max-width: 1024px) {
-      .playbook-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .playbook-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .toc-sidebar { display: none; }
     }
 
     @media (max-width: 640px) {
       .playbook-header { padding: 1.5rem 0; }
       .playbook-main { padding: 2rem 0; }
-      .footer-nav { grid-template-columns: 1fr; }
+      .footer-nav { grid-template-columns: minmax(0, 1fr); }
       .nav-next { margin-left: 0; }
       .playbook-meta { flex-wrap: wrap; }
     }

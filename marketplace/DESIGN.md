@@ -1,357 +1,282 @@
 # DESIGN.md — Tons of Skills
 
-> Design constitution for the tonsofskills.com marketplace. Source of truth for visual treatment. Authoritative — when this document and any component disagree, the component is wrong.
+> The design authority for tonsofskills.com. When this document and a component disagree, the component is wrong. Sections 1 to 9 describe the system as it is now; the changelog at the end records how it got here and is history, not instruction.
 
-**Family:** Data-Dense Pro (Bloomberg-terminal-for-AI-tools). Source: [`rohitg00/awesome-claude-design/design-md/data-dense/`](https://github.com/rohitg00/awesome-claude-design/tree/main/design-md/data-dense).
+**Family:** Data-Dense Pro. A serious catalogue for people who work in a terminal: dense, square, one accent, no decoration.
 
-**Locked 2026-05-06.** Family is not up for re-bikeshedding mid-execution. If something doesn't work, fix the application, not the family.
-
-**Format:** 9-section [VoltAgent DESIGN.md spec](https://github.com/VoltAgent/awesome-design-md) + Anti-Slop "Reject" section from rohitg00.
+**Rewritten 2026-12-11** as one consistent authority. Earlier text named a yellow accent and an all-monospace type system in some sections and an orange accent in others; those contradictions are gone.
 
 ---
 
 ## 1. Theme
 
-A serious analytics product, not a developer side project. Near-black canvas. A single signal accent used like a highlighter, sparingly. Square corners — every corner. Monospace throughout. Hairline rules instead of card-fill chrome, with one hard offset shadow per page reserved for the element that page exists to make you act on. Tabular numerals. Editorial restraint over ornament.
+A working catalogue, not a landing page. The visitor arrives with a task, and the page's job is to get them to the right skill or plugin and show them exactly how to install it.
 
-The aesthetic peers the site reads against:
+- Near-black canvas in the dark theme; high-contrast off-white in the light theme. Both are first class. The site follows the visitor's saved or system preference.
+- One accent: signal orange. It marks the single most important action on a page and nothing else.
+- Square corners everywhere.
+- Hairline rules separate things. Shadows do not, with one rationed exception (§ 6).
+- Two typefaces with separate jobs: a sans for language, a mono for anything a person copies or compares (§ 3).
+- Facts, not badges. Pages state source, licence, version, tools requested and what validation checked. The site shows no grade, score or self-awarded quality mark.
 
-- Linear (linear.app) — single accent, dense type, no decoration
-- Vercel (vercel.com) — restrained dark canvas, mono accents
-- Bloomberg Terminal — the data-density end-state. We don't go all the way there, but we point at it.
-- Stripe Atlas / Stripe docs — confident editorial tone, hairline rules
-
-The aesthetic peers the site explicitly does NOT read against:
-
-- Shadcn-default starter sites (rounded cards, slate-500 everywhere, lucide icons)
-- AI-generated landing pages (gradient blobs, glassmorphism, tilted cards)
-- Tailwind UI marketing pages (uniform border-radius-md across every surface)
-- Generic SaaS template sites (purple/teal gradients, chart-illustration heroes)
-
-Dark theme is the canonical default. Light theme is a high-contrast off-white reskin using the same neon-yellow signal — yellow reads on white too; that's why it won the family pick.
+Sites this one should sit comfortably beside: Linear, Vercel, Stripe's documentation, the GitHub repository page. Sites it should never resemble: a rounded-card starter template, a gradient-and-glass AI landing page.
 
 ## 2. Palette
 
-OKLCH structure preserved from prior system; values replaced wholesale. Token *names* (`--primary`, `--neutral-900`, `--card-featured-radius`, etc.) survive — components reference tokens, never raw values.
+Colours are OKLCH and live in `src/styles/tokens.css`. Components reference tokens, never raw values (the repository's `scripts/lint-design-tokens.mjs` enforces it). Hex values below are the sRGB equivalents, for reading only.
 
-### Canvas + structure (dark, default)
+### Surfaces and text
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#0a0a0c` | Page canvas. Near-black, never pure black. |
-| `--panel` | `#181818` | Cards, modals, raised surfaces. |
-| `--panel-2` | `#1f1f23` | Hover/active state on panels. |
-| `--rule` | `#2a2a2e` | 1 px hairlines (replaces card-border-as-divider). |
-| `--rule-bright` | `#3a3a3f` | Hover state on rules. |
-| `--ink` | `#f4f4f5` | Primary text. |
-| `--ink-2` | `#a1a1aa` | Secondary text. |
-| `--ink-3` | `#71717a` | Tertiary / muted text. |
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--bg` | `#0a0a0c` | `#fafaf9` | Page canvas. |
+| `--panel` | `#181818` | `#ffffff` | Cards, raised surfaces. |
+| `--panel-2` | `#1f1f23` | `#f5f5f4` | Hover and active state on panels; code blocks. |
+| `--rule` | `#2a2a2e` | `#e5e5e3` | 1 px hairlines between pieces of content. Decorative. |
+| `--rule-bright` | `#3a3a3f` | `#d4d4d2` | Hairline hover state. Decorative. |
+| `--rule-control` | `#71717a` | `#71717a` | The boundary of an input, select, checkbox or unfilled button. |
+| `--ink` | `#f4f4f5` | `#0a0a0c` | Primary text. |
+| `--ink-2` | `#a1a1aa` | `#52525b` | Secondary text. |
+| `--ink-3` | `#71717a` | `#71717a` | Separators, disabled states. Not running text. |
 
-### Canvas + structure (light)
+### Accent and states
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#fafaf9` | Page canvas. High-contrast off-white. |
-| `--panel` | `#ffffff` | Cards. |
-| `--panel-2` | `#f5f5f4` | Hover state. |
-| `--rule` | `#e5e5e3` | 1 px hairlines. |
-| `--rule-bright` | `#d4d4d2` | Hover state. |
-| `--ink` | `#0a0a0c` | Primary text. |
-| `--ink-2` | `#52525b` | Secondary text. |
-| `--ink-3` | `#71717a` | Tertiary / muted text. |
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `--signal` | `#ff9257` | `#ff9257` | The accent as a fill. Text on it is near-black. |
+| `--signal-deep` | `#b44c00` | `#b44c00` | The accent where it must read against a light surface. |
+| `--primary` | `--signal` | `--signal-deep` | What components reference for "the accent" in either theme. |
+| `--focus-ring` | `--signal` | `--signal-deep` | Keyboard focus outline, 2 px, offset 2 px. |
+| `--ink-link` | `#7dd3fc` | `#0369a1` | Inline links in prose. |
+| `--alert` | `#ff3d6e` | `#b9133d` | Errors and destructive actions only. |
+| `--positive` | `#6dffa1` | `#15803d` | Success states only. |
 
-### Accents (both themes)
+Older alias names (`--surface`, `--text`, `--border`, `--brand-*`) still resolve to these tokens so existing components keep working. New code uses the names above.
 
-| Token | Value | Use |
-|---|---|---|
-| `--signal` | `#faff69` | THE single primary accent. Used like a highlighter. ONE primary CTA per page. |
-| `--signal-tint` | `#faff6914` | 8 % opacity wash for subtle backgrounds. |
-| `--signal-edge` | `#faff6940` | 25 % opacity for hover borders. |
-| `--alert` | `#ff3d6e` | Negative-space accent. Errors, destructive actions. Used sparingly. |
-| `--positive` | `#6dffa1` | Success states. Used sparingly. |
-| `--ink-link` | `#7dd3fc` (dark) / `#0284c7` (light) | Inline-link underline color. Distinct from `--signal`. |
+### Contrast, measured 2026-12-11
 
-### Contrast budget — measured 2026-08-02
+Computed from the token values with the WCAG 2 relative-luminance formula. The lowest ratio across `--bg`, `--panel` and `--panel-2` is the one shown.
 
-The table below it predates the accent's move to signal orange and quotes the
-retired `#faff69` values. These are the numbers actually measured on the built
-site (canvas pixel sampling, WCAG 2.x relative-luminance formula), dark theme:
-
-| Pair | Ratio | Verdict |
-|---|---|---|
-| `--signal` on `--bg` | **8.95:1** | AAA. Safe for the version line, prompt marker and focus ring. |
-| `--signal` on `--panel` | 8.03:1 | AAA. |
-| near-black `#0a0a0c` on `--signal` | 8.95:1 | AAA. The primary-button pairing from § 4. |
-| `--ink` on `--bg` | 18.00:1 | AAA. |
-| `--ink` on `--panel` | 16.15:1 | AAA. |
-| `--ink-2` on `--bg` | 7.72:1 | AAA. **Use this for secondary running text.** |
-| `--ink-3` on `--bg` | **4.09:1** | **Fails AA (4.5:1) at normal size.** Decorative only — separators, disabled states. Never body or meta text. |
-
-The `--ink-3` finding is the one to carry forward: it is the token most likely to
-be reached for by reflex when something should look quiet, and at normal size it
-is not accessible. Reach for `--ink-2` and let the smaller size do the work.
-
-### Contrast budget (historical — retired yellow accent)
-
-- `#faff69` on `#0a0a0c` — measured 17.4:1. Passes WCAG AAA for normal + large text.
-- `#f4f4f5` on `#0a0a0c` — 15.8:1. AAA.
-- `#a1a1aa` on `#0a0a0c` — 7.4:1. AAA for normal text.
-- `#7dd3fc` on `#0a0a0c` — 9.6:1. AAA. Passes 4.5:1 AA at 14 px.
-- `#faff69` on `#fafaf9` — 1.6:1. **Fails AA for text.** Light-theme rule: `#faff69` is decorative-only on light bg; ANY signal-on-light text uses `#a3a302` or higher.
+| Pair | Dark | Light | Verdict |
+|---|---|---|---|
+| `--ink` on any surface | 14.94 | 18.13 | AAA. |
+| `--ink-2` on any surface | 6.41 | 7.09 | AA at every size. Use for secondary running text. |
+| `--ink-3` on any surface | 3.40 | 4.43 | Fails AA for normal text. Separators, disabled states and control boundaries only. |
+| `--primary` as text | 7.43 | 4.83 | Passes in both themes on every surface. Light: 5.04 on `--bg`, 5.27 on `--panel`, 4.83 on `--panel-2`. |
+| near-black on a `--signal` fill | 8.95 | 8.95 | AAA. The primary button. |
+| `--ink-link` on any surface | 9.85 | 5.44 | AA. The light value was `#0284c7` (3.75) until this date. |
+| `--focus-ring` against any surface | 7.43 | 4.83 | Above the 3:1 floor for a focus indicator. Raw `--signal` on the light canvas is 2.2 and is not used for the ring. |
+| `--rule-control` against any surface | 3.40 | 4.43 | Above the 3:1 floor for a control boundary. |
+| `--alert` / `--positive` as text | 4.81 / 12.88 | 5.98 / 4.60 | Lowest value across surfaces. The light theme has its own darker pair; the dark-theme pair is 3.4 and 1.2 on white. |
+| `--rule`, `--rule-bright` | 1.15 to 1.75 | 1.16 to 1.48 | Decorative only. Never the sole boundary of a control. |
 
 ## 3. Typography
 
-**Mono is the primary typeface, not an accent.** Inter and Inter Tight are removed from the system.
+Two faces. Each has one job.
 
-| Role | Font | Weights loaded | Notes |
-|---|---|---|---|
-| Display | **JetBrains Mono** | 700, 800 | h1, h2, hero. Letter-spacing `-0.02 em` at display sizes; mono is already wide, so tightening is corrective, not stylistic. |
-| Body | **JetBrains Mono** | 400, 500 | All running text. |
-| Mono | **JetBrains Mono** | 400, 500 | Code, labels, stats, badges. Same face — there is no longer a distinction to make. |
+| Face | Job | Where |
+|---|---|---|
+| **IBM Plex Sans** | Language: anything read as a sentence or a label. | Headings, body copy, navigation, buttons, descriptions, form labels, prose. |
+| **JetBrains Mono** | Things copied or compared character by character. | Commands, code, slugs and identifiers, keyboard keys, and metadata set as a table or readout. |
 
-Loaded as a single Google Fonts request:
+Why two: the site's users read long documentation and playbooks, where a proportional face is faster to read, and copy exact commands, where a monospace face prevents mistakes. Set entirely in mono, long posts were hard to read; that was the open risk the previous version of this section recorded, and reading the rendered pages settled it. Plex was drawn as the companion to a monospace and keeps the engineered character.
 
+### Tokens
+
+```css
+--font-sans:    'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, …, sans-serif;
+--font-display: var(--font-sans);
+--font-body:    var(--font-sans);
+--font-mono:    'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, …, monospace;
 ```
-https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap
-```
 
-This is a **smaller** request than the three-family version it replaces, despite adding two weights — dropping Inter Tight and Inter removes two families outright. The perf budget improves.
+Components use `var(--font-display)`, `var(--font-body)` or `var(--font-mono)`. No component names a font family.
 
-Components reference `var(--font-display)` / `var(--font-body)` / `var(--font-mono)`, never a literal family name. All three resolve to JetBrains Mono; `--font-sans` is retained as a token name and also resolves mono, so nothing referencing it needed editing. Fallback chains degrade to platform monospace, never to a sans — a font-load failure changes the texture but not the character of the page.
+### Loading
 
-### Why one face
+Both families are served from this site (`public/fonts/`, Latin subsets of the variable fonts, SIL Open Font License 1.1, provenance and hashes in `public/fonts/README.md`). The site makes no request to a font host, and the Content-Security-Policy allows none. The two upright files are preloaded; the italic loads when a page uses it. `font-display: swap` with metric-matched fallback faces keeps the swap from moving the layout.
 
-A marketplace for command-line tooling that renders its own install command in mono and everything else in a humanist sans is describing a terminal in a voice that isn't one. One face removes the seam. It also removes a whole category of decision — "is this label display or body?" stops being a question when the answer is always the same face at a different weight.
+### Weights
 
-`font-feature-settings: 'tnum' 1` is set globally on `body`. JetBrains Mono is tabular by construction, so this is belt-and-braces rather than load-bearing, but it costs nothing and survives a fallback to a proportional-digit monospace.
+| Use | Face | Weight |
+|---|---|---|
+| Page and section headings | Plex Sans | 600 or 700 |
+| Body, descriptions | Plex Sans | 400 |
+| Emphasis, navigation, buttons, labels | Plex Sans | 500 or 600 |
+| Code, commands, metadata | JetBrains Mono | 400 or 500 |
+| Small uppercase section labels | Plex Sans | 600, letter-spacing 0.08 em |
 
-### The readability caveat (open, decide from the rendered page)
+Nothing below 400. Plex Sans stops at 700; a declared 800 renders as 700.
 
-176 long-form blog posts run through this system. Mono at body size across 2,000-word prose is the one place this choice could genuinely hurt. **If it reads badly, scope mono to chrome and restore a sans for `.prose` only** — that is a permitted, pre-authorised exception to "one face", not a re-litigation of the family. Decide it by reading a rendered post, not in advance.
+### Scale
 
-### Type scale (fluid, `clamp()`)
+| Token | Range | Use |
+|---|---|---|
+| `--text-xs` | 12 to 12.8 px | Labels, tags. |
+| `--text-sm` | 12.8 to 14 px | Card meta. |
+| `--text-base` | 15.2 to 16.8 px | Body. |
+| `--text-lg` | 18.4 to 21.6 px | Card titles. |
+| `--text-xl` | 24 to 32 px | Section headings. |
+| `--text-2xl` | 32 to 48 px | Page headings. |
+| `--text-3xl` | 40 to 64 px | Homepage heading. |
+| `--text-4xl` | 48 to 80 px | Reserved. |
 
-| Token | Min | Max | Notes |
-|---|---|---|---|
-| `--text-xs` | 12 px | 12.8 px | Labels, badges. |
-| `--text-sm` | 13 px | 14 px | Card meta. |
-| `--text-base` | 15 px | 16.8 px | Body. |
-| `--text-lg` | 18 px | 21.6 px | Card titles. |
-| `--text-xl` | 24 px | 32 px | Section h2. |
-| `--text-2xl` | 32 px | 48 px | Page h1. |
-| `--text-3xl` | 40 px | 64 px | Hero h1. |
-| `--text-4xl` | 48 px | 80 px | Marketing hero only. |
-
-Body line-height is `1.55` (Inter at 16 px ideal). Display line-height is `1.05` (Inter Tight tight). Mono line-height is `1.45`.
+Line height: 1.55 for body, 1.1 for headings, 1.45 for code. Long-form prose keeps lines to about 70 characters. Figures are tabular (`font-variant-numeric: tabular-nums` on `body`).
 
 ## 4. Components
 
-### Buttons (primary, secondary, ghost, link)
+### Buttons
 
 | Tier | Background | Border | Text | When |
 |---|---|---|---|---|
-| **Primary** | `--signal` (`#faff69`) | none | `#0a0a0c` | ONE per page. The single conversion action. |
-| **Secondary** | transparent | `1 px solid --rule` | `--ink` | All other actions. Hover: border becomes `--rule-bright`. |
-| **Ghost** | transparent | none | `--ink-2` | Tertiary, in-context actions. Hover: text becomes `--ink`. |
-| **Link** | n/a | n/a | `--ink-link` | Inline links in body copy. Underline default; offset 2 px. |
+| **Primary** | `--primary` | none | `--bg` | One per page: the action the page exists for. |
+| **Secondary** | transparent | 1 px `--rule-control` | `--ink` | Every other action. |
+| **Ghost** | transparent | none | `--ink-2`, `--ink` on hover | Tertiary actions in context. |
+| **Link** | n/a | n/a | `--ink-link`, underlined | Inline links in prose. |
 
-Buttons are **never** `box-shadow`'d. Never gradient-filled. Never have a colored hover-background that isn't `--signal-tint` or `--rule`.
+No shadow, no gradient. Links to Intent Solutions services are outlined (secondary), never filled: the catalogue's own action stays the primary one.
 
-### Cards (3 tiers — preserved from prior system)
+### Cards
 
-| Tier | Padding | Radius | Border | Use |
-|---|---|---|---|---|
-| **Compact** | 16 px | 0 | `1 px solid --rule` on hover only | Search results, dense grids. |
-| **Standard** | 24 px | 0 | `1 px solid --rule` always | Plugin/skill detail cards. |
-| **Featured** | 32 px | 0 | `1 px solid --rule` always; `--signal-edge` on hover | Hall of fame, killer-skill spotlight. |
+| Tier | Padding | Border | Use |
+|---|---|---|---|
+| **Compact** | 16 px | 1 px `--rule` on hover | Search results, dense grids. |
+| **Standard** | 24 px | 1 px `--rule` | Plugin and skill cards. |
+| **Featured** | 32 px | 1 px `--rule`, `--signal-edge` on hover | Curated picks. |
 
-The three tiers now differ by **padding and border behaviour only** — radius is 0 everywhere. The tier tokens (`--card-compact-radius` etc.) survive as names so the components referencing them inherited the change without edits; they are no longer a scale.
+Cards are solid `--panel`. Hover is a border change, at most `translateY(-1px)`. Cards never carry a shadow.
 
-Cards are panels (`--panel`), not gradients. Hover state: `transform: translateY(-1 px)` (subtle), border tints to `--signal-edge` if it's a clickable hero card; otherwise border stays `--rule`. NEVER `box-shadow` lift on hover — that's the tell of an AI-generated layout.
+### Install block
+
+One component, `InstallSteps.astro`, with command text from `src/lib/install.js`. Numbered steps: add the marketplace once, install this artifact, check it, remove it. Each step says where it is typed (a Claude Code session or a terminal). Commands are mono on `--panel-2` with a copy button. No page builds an install command by hand.
+
+### Facts strip
+
+Plugin and skill pages state version, licence, who maintains it, what it installs, the tools its skills ask for, and a link to the source. Plain labelled values. No grade, score, tier or "verified" mark appears anywhere on the site.
 
 ### Tables
 
-Hairline rules only. No alternating row stripes. Header-separator + bottom rule, nothing else. Tabular numerals (already global). Right-align numeric columns.
+Hairline rules only, no stripes. Numeric columns right-aligned, mono.
 
-### Inputs
+### Inputs and selects
 
-Bottom-rule input style: 1 px `--rule` bottom-border, transparent bg, no rounded corners, focus state turns the bottom rule `--signal`. Never the boxed-input shadow + border-radius treatment.
+A visible label for every control. The boundary is 1 px `--rule-control`; focus shows the `--focus-ring` outline. Controls are at least 44 px tall on touch layouts and never wider than their container.
 
-### Badges + tags
+### Tags
 
-Mono font. 11 px. Border `1 px solid --rule`. Padding `2 px 8 px`. No background fill in the default state. Active/selected: bg `--signal-tint`, border `--signal-edge`, text `--ink`.
-
-### Partner bar
-
-Static row, no marquee. Hosts a `partners.json` config; renders 3-up at desktop, 2-up at mobile. When fewer than 5 entries, **never** loop on infinite scroll. Each partner: just the wordmark or logo lockup, no badge chrome around it. Hover: opacity 100 → 70.
+Mono, `--text-xs`, 1 px `--rule` border, no fill. Selected: `--signal-tint` fill, `--signal-edge` border, `--ink` text.
 
 ## 5. Layout
 
-### Breakpoint scale
-
-| Token | Min width | Use |
+| Token | Min width | Columns |
 |---|---|---|
-| `--breakpoint-mobile` | 0 px | 1-column. |
-| `--breakpoint-tablet` | 1024 px | 2-column. **Newly introduced.** Was missing before; 768 px → 1280 px jumped from 1-column to 3-column. |
-| `--breakpoint-desktop` | 1280 px | 3-column. |
-| `--breakpoint-wide` | 1536 px | 4-column for explore-page result grid only. |
+| `--breakpoint-mobile` | 0 | 1 |
+| `--breakpoint-tablet` | 1024 px | 2 |
+| `--breakpoint-desktop` | 1280 px | 3 |
+| `--breakpoint-wide` | 1536 px | 4, Explore results only |
 
-### Spacing — 4 px grid (preserved)
+Spacing is a 4 px grid, `--space-1` (4 px) to `--space-12` (96 px). One container: `max-width: 1280px`, centred, `--space-5` side padding. Prose columns are narrower (about 70 characters).
 
-`--space-1` (4 px) through `--space-12` (96 px). Padding pairs: hero `5 rem / 3.5 rem / 2 rem` (desktop / tablet / mobile). Section vertical: `var(--space-10)` desktop, `var(--space-6)` mobile.
+Grid children that hold text use `minmax(0, 1fr)` and `min-width: 0`, so a long slug or option truncates with an ellipsis and never pushes the page sideways. No page scrolls horizontally at any width from 320 px up.
 
-### Container
+## 6. Depth and motion
 
-Single canonical container `max-width: 1280 px; margin: 0 auto; padding: 0 var(--space-5);`. Hero may bleed full-bleed; everything else respects the container.
+Depth is a hairline first.
 
-### Grid
+- Level 0: `--bg`.
+- Level 1: `--panel` on `--bg`, 1 px `--rule`.
+- Level 2: `--panel-2` on `--panel` (menus, code inside cards).
+- Level 3: `box-shadow: var(--shadow-hard)`, which is `4px 4px 0 var(--ink)`. Blur radius 0.
 
-Result grids use `grid-template-columns: repeat(auto-fill, minmax(320 px, 1 fr));` at desktop. At 1024 px (tablet): forced 2-column. At 768 px and below: forced 1-column.
+**One hard shadow per page**, on the element that page exists to make you use. On the homepage that is the search box. A page with no single such element has none. Blurred shadows are not used anywhere.
 
-## 6. Depth + motion
-
-**Depth is rule-based first, and where a shadow is genuinely needed it is a hard offset. Blur is banned.**
-
-- Level 0: `--bg`
-- Level 1: `--panel` on `--bg` (single 1 px `--rule` border)
-- Level 2: `--panel-2` on `--panel` (modal-on-card, dropdown menus)
-- Level 3 (rare): `box-shadow: var(--shadow-hard)` — `4 px 4 px 0 var(--ink)` — for true overlays and for the page's single signature element
-
-### The hard offset shadow
-
-```css
---shadow-hard:        4px 4px 0 var(--ink);
---shadow-hard-signal: 4px 4px 0 var(--signal);
-```
-
-**Blur radius is 0 by construction.** This is not the drop-shadow this document has always rejected — a blurred shadow simulates a soft light source and a floating surface, which is the AI-landing-page tell. A hard offset simulates nothing: it is a solid rectangle of ink displaced down-and-right, the way a printed card sits on a page under a hard light. It reads as physical, not as depth-of-field.
-
-The distinction is enforceable and worth stating precisely, because it is the difference between §8's banned row and this one:
-
-| | Blur radius | Verdict |
-|---|---|---|
-| `0 8px 24px rgba(0,0,0,.4)` | 24 px | **Banned.** Soft, floating, generic. |
-| `4px 4px 0 var(--ink)` | 0 | **The system.** Hard, printed, deliberate. |
-
-**Rationing is the point.** A hard shadow on every card is neobrutalist wallpaper and reads exactly as cheap as a drop-shadow stack. It goes on **one element per page** — the element that page exists to make you act on. On the homepage that is the install block, plus the partner badge in the footer, which carries the same treatment specifically so it reads as part of the language rather than a pasted-on third-party widget.
-
-Cards still do NOT use shadows of any kind. Hover lift is `transform: translateY(-1 px)` only.
-
-### Motion
-
-| Duration | When |
-|---|---|
-| 100 ms | Hover state, button press feedback. |
-| 200 ms | Card expand, accordion. |
-| 300 ms | Modal open / close. |
-| 0 ms | When `prefers-reduced-motion: reduce`. Already wired in `tokens.css`. |
-
-Easing: `cubic-bezier(0.25, 1, 0.5, 1)` (`--ease-out`) for almost everything. `cubic-bezier(0.65, 0, 0.35, 1)` (`--ease-in-out`) for two-way animations.
-
-No bouncy springs. No scale-up-on-hover on whole cards.
+Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for overlays, 0 ms under `prefers-reduced-motion: reduce` (wired in `tokens.css`). Easing is `--ease-out`. No springs, no scaling whole cards.
 
 ## 7. Do
 
-- **One signal accent per page.** `#faff69` highlights the single primary CTA + the page's hero stat. That's it.
-- **Hairlines do the work shadows used to do.** A 1 px `--rule` border separates panels; it doesn't need a drop-shadow to feel detached.
-- **Tabular numerals always.** Set on `body`. Never override.
-- **Mono for stats, codes, IDs, version numbers.** Never mono for body copy.
-- **Card titles are display font, not body font.** Inter Tight 600.
-- **Section headings have hairline rules under them.** Single 1 px `--rule` under h2 with `--space-3` margin-bottom.
-- **Stat readouts use mono + tabular.** "1,537 skills" reads as `1,537` in JetBrains Mono.
-- **Light theme is high-contrast off-white, not pure white.** `#fafaf9` canvas. Pure white is gallery-print; we're a terminal.
-- **Test every change at 3 viewports.** 1440 / 1024 / 375 px.
+- Use the accent once per page, on the primary action.
+- Separate with hairlines.
+- Set language in the sans and anything copied or compared in the mono.
+- Keep figures tabular; right-align numeric columns.
+- State facts with their source. If a count is shown, it comes from generated data and carries its cohort label.
+- Give every control a visible label, a 3:1 boundary and a visible focus ring.
+- Check both themes, and widths 320, 390, 768, 1024, 1366, 1440 and 1920 px.
 
-## 8. Don't (Anti-Slop Reject Table)
-
-These are the AI-generated-layout fingerprints. Reject on sight.
+## 8. Don't
 
 | Reject | Why |
 |---|---|
-| Gradient backgrounds (`linear-gradient(...)` on cards or sections) | Tell of a generic Tailwind starter. Use solid `--panel`. |
-| Glassmorphism (`backdrop-filter: blur()` on cards or modals) | Default-aesthetic AI sludge. Solid panels with hairline rules. |
-| **Any non-zero `border-radius`** | The corner is square. Not "small radius by tier" — zero. The only exception is a genuine circle (`50%` on an avatar, a status dot, a numbered step badge), which is a shape, not a corner treatment. Use `var(--radius-*)`, which is `0`; a hardcoded pixel value is how the last drift happened. |
-| **Blurred** shadows (`shadow-lg`, `0 8px 24px …`, any non-zero blur radius) | A soft shadow simulates a floating surface under a diffuse light — the single most reliable AI-landing-page fingerprint. Elevation is `var(--shadow-hard)` (blur radius 0) or a hairline rule. See § 6 for the exact test. |
-| A hard shadow on *every* card | Correct device, wrong dosage — that is neobrutalist wallpaper and reads as cheaply as the drop-shadow stack it replaced. One shadowed element per page. |
-| Lucide / Heroicons next to every label | Decorative noise. Use icons only when they replace a word, not when they decorate one. |
-| Slate-500 (or any gray) as body text on slate-900 bg | Low contrast. Use the OKLCH ink scale (`--ink`, `--ink-2`, `--ink-3`). |
-| Multiple accent colors (purple + teal + orange "from the brand palette") | We have ONE accent: `#faff69`. Plus `--alert` and `--positive` for semantic states only. |
-| Hover state = scale-up on whole card (`hover:scale-105`) | Mobile-touch breaks it; on desktop it reads as cheap. Use `translateY(-1 px)`. |
-| Decorative gradient blobs / SVG ornament behind hero | The data IS the hero. Show the data. |
-| Center-aligned body copy in long-form sections | Editorial copy reads left-aligned. Center-align is for marketing-page heroes only. |
-| Font-weight 300 anywhere | Inter at 300 looks washed out on dark backgrounds. Minimum body weight: 400. |
-| `text-gray-400 dark:text-gray-300` style theming | Use semantic tokens (`--ink-2`), not raw gray. |
-| Reaching for a radius "just on this one pill" | Superseded by the non-zero-radius row above. There is no tier to pick — it is 0. |
-| `border-2` or thicker on cards | Default-aesthetic. We use `1 px` everywhere. |
-| Generic stock illustrations (undraw.co, illlustrations.co) | We don't ship illustrations. Type and tabular data ARE the illustration. |
-| Soft pastel "AI" gradient on hero text (`bg-gradient-to-r from-purple-500 to-pink-500`) | The single most identifying mark of AI-generated landing pages. Hero text is solid `--ink` with `--signal` underline accent. |
+| Gradients on cards, sections or text | Generic template fingerprint. Use solid tokens. |
+| Glass effects (`backdrop-filter: blur`) | Same. Solid panels with hairlines. |
+| Any non-zero `border-radius` | Corners are square. The only exception is a true circle (`50%` on an avatar, status dot or step number). |
+| Blurred shadows | Elevation is a hairline or the one hard shadow (§ 6). |
+| A hard shadow on more than one element per page | Right device, wrong dose. |
+| A second accent colour | One accent. `--alert` and `--positive` are states, not accents. |
+| Grades, scores, tiers, "verified" or "production-ready" marks | The site states facts and lets the reader judge. |
+| A font family named in a component | Use the tokens. |
+| A request to a third-party font host | Fonts are served here. |
+| Mono for paragraphs; sans for commands | Each face has its job (§ 3). |
+| `--ink-3` for running text; `--rule` as a control's only boundary | Both fail contrast (§ 2). |
+| Icons beside every label | Use an icon only where it replaces a word. |
+| `hover:scale` on whole cards | Reads cheap on desktop and breaks on touch. |
+| Centre-aligned long-form copy | Prose is left-aligned. |
+| Font weight below 400 | Washes out on the dark canvas. |
+| Stock illustration, decorative blobs | Type and data are the illustration. |
+| Raw hex, rgb or hsl in a component | OKLCH tokens only. |
+| Hand-typed totals or install commands | Counts and commands come from generated data and the shared library. |
 
 ## 9. Mobile
 
-Mobile is a first-class workstream, not a desktop afterthought.
+- 0 to 768 px: one column, hero padding 2 rem.
+- 768 to 1024 px: one column with wider padding.
+- 1024 to 1280 px: two columns.
+- 1280 px and up: three.
 
-### Breakpoints (re-stated for emphasis)
+Every interactive element is at least 44 × 44 px on touch layouts; nothing interactive is smaller than 24 × 24 px at any width.
 
-- 0 → 768 px: 1-column. Hero padding 2 rem. Card grid forced 1-column.
-- 768 → 1024 px: 1-column with wider hero. **NOT** the cramped mobile layout — paddings step up here.
-- 1024 → 1280 px: 2-column. Hero padding 3.5 rem. **Newly introduced; was previously absent.**
-- 1280 + : 3-column desktop.
+On Explore, filters collapse behind one "More filters" control on narrow screens. Search inputs set `inputmode="search"` and `enterkeyhint="search"`.
 
-### Touch targets
+A card on a phone shows its title and a one-line description. Other metadata sits behind a tap. No horizontal scroll; body copy never below `--text-sm`.
 
-Every interactive element ≥ 44 × 44 px on mobile. This is the Apple HIG floor; Material says 48, we're meeting Apple's cutoff. Audit list the Mobile Specialist owns:
-
-- `.partner-link` — must hit 44 × 44 even when wordmark is shorter
-- `.nav-cta` — already pad-button-size, verify
-- `.copy-btn` (install command) — currently undersized, fix
-- `.filter-chip` — currently 32 × 28, must grow to 44 × 32 minimum
-- `.sort-select` — verify dropdown trigger surface
-
-### Filter rail (the explore-page sticky-bar problem)
-
-The current `position: sticky; top: 80 px` filter rail consumes ~25 % of vertical viewport on phones. **Fix**: at viewports < 768 px, collapse the filter rail into a chip-row sheet. Tap a "Filters" chip to open a bottom sheet (or full-screen modal). On scroll, the sticky un-sticks below 100 px (filter goes away after first scroll, returns when user scrolls back up).
-
-### Mobile performance budget (separate from desktop)
-
-- First-load transferred bytes (HTML + render-blocking assets, gzipped) ≤ 250 KB on `/explore` and `/skills`
-- Largest Contentful Paint ≤ 2.5 s on Slow 3G (1.6 Mbps simulated)
-- Lighthouse mobile-performance score ≥ 80
-
-Enforced by `node scripts/check-performance.mjs --mobile`.
-
-### Mobile search input UX
-
-- `inputmode="search"` and `enterkeyhint="search"` so iOS shows the search-key label.
-- Sticky search bar on scroll-up only — not always-on. (Always-on fights thumb reach.)
-
-### Card reflow on mobile
-
-Each card on mobile shows: title + grade + 1-line description. Remaining metadata (author, version, install command, last-updated) collapses behind a tap-to-expand row. No horizontal scroll. No font-size reduction below `--text-sm` on body copy.
+Performance: the gzipped HTML of `/explore/` and `/skills/` stays under 250 KB each (`node scripts/check-performance.mjs --mobile`). Whole-site budgets live in the same script's `BUDGETS`, which is the authority for the numbers.
 
 ---
 
-## Agent prompt guide
-
-When using AI to generate or edit components for this site:
+## Prompt block for agents
 
 ```
-Use the design system in marketplace/DESIGN.md. Specifically:
-- Single accent #faff69 used sparingly (one primary CTA per page).
-- Solid panel #181818 on dark / #ffffff on light, separated by 1px hairline rules in #2a2a2e (dark) / #e5e5e3 (light).
-- JetBrains Mono for EVERYTHING — display (700/800), body (400/500), code. No sans anywhere. Reference var(--font-display) / var(--font-body) / var(--font-mono), never a literal family name.
-- border-radius is 0. Always. The only exception is 50% on a genuine circle.
-- No gradients. No glassmorphism. No BLURRED shadows anywhere. Elevation is var(--shadow-hard) — 4px 4px 0, blur radius 0 — on ONE element per page; cards get hairline rules and translateY(-1px), never a shadow.
-- Hairline rules instead of card-bg fills.
-- Single signal accent #faff69 — never multi-accent.
-- Reject the Anti-Slop fingerprints in DESIGN.md § 8.
-- Reference design tokens via var(--token-name); never raw hex.
+Follow marketplace/DESIGN.md. In short:
+- One accent, signal orange, via var(--primary); one primary action per page.
+- Solid panels separated by 1px hairlines (var(--rule)). Controls use var(--rule-control).
+- IBM Plex Sans for language via var(--font-body) / var(--font-display); JetBrains Mono for commands,
+  code, identifiers and tabular metadata via var(--font-mono). Never name a font family.
+- border-radius is 0, except 50% on a true circle.
+- No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page.
+- No grades, scores or verification badges. State facts with their source.
+- Colours are OKLCH tokens from src/styles/tokens.css; never raw hex.
+- Every control has a visible label, a 3:1 boundary and a var(--focus-ring) outline.
+- Works in both themes and from 320px wide with no horizontal scroll.
 ```
-
-Paste that block into any prompt that asks AI to render UI for this codebase.
 
 ---
 
 ## Changelog
+
+Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-11** — One authority, two typefaces, fonts served here.
+  1. **Typography.** IBM Plex Sans carries language; JetBrains Mono carries commands, code and metadata. This uses the exception the 2026-08-02 entry pre-authorised (restore a sans if long-form mono read badly) and extends it to headings and interface text so the page has one reading voice. `--font-display`, `--font-body` and `--font-sans` resolve to Plex; `--font-mono` is unchanged, so components needed no edits.
+  2. **Fonts are self-hosted.** Three woff2 files in `public/fonts/` (about 136 KB together), with licence texts and hashes. The Google Fonts links in `BaseLayout`, `ResearchTemplate` and `tools`, and the Poppins and Lora import on `sponsor` (also used by `chats`), are removed. The Content-Security-Policy no longer allows `fonts.googleapis.com` or `fonts.gstatic.com`.
+  3. **This document was rewritten.** Sections 1 to 9 no longer name the retired yellow accent, Inter, or an all-mono system, and no longer disagree about the homepage's shadowed element (it is the search box). The card-on-mobile rule no longer mentions a grade.
+  4. **Contrast re-measured in both themes** (§ 2). Three fixes: the light-theme inline link colour moved from `#0284c7` (3.75:1 on `--panel-2`) to `#0369a1` (5.44:1); the focus ring has its own token, `--focus-ring`, because raw signal orange is 2.2:1 on the light canvas; and `--rule-control` exists for control boundaries, because hairline `--rule` is below 3:1.
+  5. **Second pass, same day, when the axe gate went to zero allowances.** `--signal-deep` darkened from `#be5300` to `#b44c00` so the light-theme accent passes as text on all three surfaces (it was 4.35 on `--panel-2`); the light theme got its own `--alert` and `--positive`; per-vendor colours were removed from the learn pages (one accent); form controls moved to the `--rule-control` boundary. Scrollable code blocks and tables are keyboard-reachable.
+
+- **2026-12-11** — Secondary pages read the semantic tokens the right way round. Cowork, research, skill-enhancers, learning, playbooks, collections, compare, changelog, community, docs, chats, sponsor and tools had used `--brand-light` as a card background and `--brand-dark` as text, which on the dark canvas drew a light page with dark text, or white text on the orange hero. Each rule now names the token it means. Text on an orange fill is `--bg`; small orange text and light-theme links on light surfaces are `--ink` with a `--primary` underline. Sponsor and tools import `tokens.css` and follow the saved theme. Community contributor cards toggle through a real `<button aria-expanded>` instead of an interactive wrapper around links. Standalone controls are at least 24px tall on phones (WCAG 2.5.8). Token values are unchanged. Axe (wcag2a/aa) is at zero on 16 pages in both themes at 1440 and 390.
+- **2026-12-11** — Find first; the company asks only after the content. Owner verdict on the live site: the top-of-page "hire us" treatment was wrong. A go-to-market review, a design review and outside research on open-source catalogues run by service companies (Spatie, thoughtbot, Tailwind, shadcn, Datasette) agreed.
+  1. **Homepage leads with search.** A plain GET form to `/explore/?q=` takes the single `--shadow-hard` (it was the install block's since 2026-08-02; that call is reversed on purpose). Topic shortcuts, then "Picks we run" (four plugins from `heat-check.json` that have pages), then the install command (flat, hairline), then one TeamsFit band. The count left the headline; it sits in one line under the search box, next to its cohort label (the count gate refuses unregistered counts, so the placeholder carries none).
+  2. **The "Built by Intent Solutions" strip and partner artwork are gone from every page.** `main` takes the fixed-nav offset again (72px; 64px on phones), as before PR #1657. The Select Services Partner artwork appears once, in the footer's Intent Solutions column, and on `/about/` with the personal Claude Partner Badge, which left the homepage footer.
+  3. **Nav:** Explore, Skills, Docs, Learn, Cowork, Community, "For teams" (links to the AI coding agent enablement service), Get Started. Work Diary moved to the footer.
+  4. **One end-of-content block, `TeamsFit`,** replaces `DetailCta` on plugin and skill pages and the services line on docs and blog pages: what Intent Solutions takes on, what is not a fit, "Request an outcome" (outlined, never filled) and the readiness assessment. Browse pages (`/explore/`, `/skills/`) carry no services button; `CrossProperty` keeps only its blog links. `Hero.astro` (unused, old yellow) and `DetailCta.astro` deleted; the plugin repository link moved beside the install box.
 
 - **2026-08-02** — Neobrutalist pass. The audit that triggered it: 516 `border-radius` declarations lived in `marketplace/src`, of which **391 (75 %) were hardcoded pixel values bypassing the token** and 332 were visibly rounded (≥ 4 px). The constitution already said squared corners since 2026-05-31; the components had simply never been made to obey it. So this pass is two-thirds enforcement of a brand that already existed and one-third three new decisions.
 

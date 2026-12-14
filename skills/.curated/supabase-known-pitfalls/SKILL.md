@@ -11,7 +11,7 @@ description: |
   "supabase pitfalls", "supabase code review", "supabase gotchas",
   "supabase debugging", "what not to do supabase", "supabase common errors".
 allowed-tools: Read, Grep
-version: 1.55.0
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -37,6 +37,10 @@ This SKILL.md carries the full pitfall table plus one representative fix per cat
 - Access to a Supabase project codebase for review
 - `@supabase/supabase-js` v2+ installed
 - Basic understanding of Row Level Security (RLS)
+
+## Authentication
+
+This is a read-only source review: no live authentication, access token, database password, or service-role credential is required. Read the code and configuration variable names without displaying secret values. For optional runtime verification, request the target environment and permission first, then use an ordinary test user's Supabase Auth session with a publishable API key (or legacy `anon` key). Do not use a secret or `service_role` key to demonstrate that RLS works, because privileged access can bypass it. See [API key types](https://supabase.com/docs/guides/getting-started/api-keys).
 
 ## Instructions
 

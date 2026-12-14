@@ -30,7 +30,7 @@
       "name": "000-jeremy-content-consistency-validator",
       "source": "./plugins/productivity/000-jeremy-content-consistency-validator",
       "description": "Consistency audit across docs, code, tests and CI with per-fact authority and advisory-only LLM findings. Audit probes are instructed to leave project inputs unchanged; each local run attempts disclosure-approved report and index writes in a separate Intent OS checkout, reporting held filing explicitly. Invoked by /release Phase 1.6.",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "category": "productivity",
       "maintainer": "@jeremylongshore",
       "keywords": [
@@ -6661,7 +6661,7 @@
       "name": "skill-creator",
       "source": "./plugins/skill-enhancers/skill-creator",
       "description": "Create and validate production-grade agent skills with 100-point marketplace grading. Supports creation workflows, eval-driven development, and auto-fix for spec compliance.",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "category": "skill-enhancers",
       "keywords": [
         "skill-creation",
@@ -6977,7 +6977,7 @@
       "name": "supabase-pack",
       "source": "./plugins/saas-packs/supabase-pack",
       "description": "Complete Supabase integration skill pack with 30 skills covering authentication, database, storage, realtime, edge functions, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.55.0",
+      "version": "1.56.0",
       "category": "saas-packs",
       "keywords": [
         "supabase",
@@ -9947,30 +9947,34 @@
     {
       "name": "validate-plugin",
       "source": "./plugins/skill-enhancers/validate-plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
-      "version": "1.8.0",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
+      "version": "1.10.0",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "components": {
-        "skills": 1,
+        "skills": 5,
         "commands": 0,
         "agents": 0,
-        "total": 1
+        "total": 5
       },
       "verification": {
-        "score": 97,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-12T00:00:00.000Z"
       }
     },
     {
@@ -10604,7 +10608,7 @@
         "score": 70,
         "grade": "C",
         "badge": "bronze",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-10T00:00:00.000Z"
       }
     },
     {
@@ -11448,6 +11452,57 @@
         "grade": "A",
         "badge": "gold",
         "lastValidated": "2026-10-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "swift-ship",
+      "source": "./plugins/community/swift-ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "version": "1.1.0",
+      "category": "community",
+      "author": {
+        "name": "chsistrying"
+      },
+      "license": "MIT",
+      "verification": {
+        "score": 85,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-10T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "fiscal-odoo",
+      "source": "./plugins/business-tools/fiscal-odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
+      "repository": "https://github.com/bitclick-solution/fiscal-odoo",
+      "license": "MIT",
+      "verification": {
+        "score": 84,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-12T00:00:00.000Z"
       }
     }
   ]

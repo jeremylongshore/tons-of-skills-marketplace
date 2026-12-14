@@ -84,9 +84,13 @@ def test_known_bare_tools_are_valid_with_no_message():
         assert msg == "", (tool, msg)
 
 
-def test_valid_tools_is_the_canonical_43_from_tools_reference():
-    # code.claude.com/docs/en/tools-reference (captured 2026-07-23).
-    assert len(validator.VALID_TOOLS) == 43
+def test_valid_tools_is_the_canonical_53_from_tools_reference():
+    # code.claude.com/docs/en/tools-reference (captured 2026-12-12, recorded in
+    # scripts/spec-baseline.json): 54 names, of which TaskOutput is documented as
+    # removed and lives in REMOVED_TOOLS instead.
+    assert len(validator.VALID_TOOLS) == 53
+    assert "TaskOutput" not in validator.VALID_TOOLS
+    assert "TaskOutput" in validator.REMOVED_TOOLS
     assert "Agent" in validator.VALID_TOOLS
     assert "Task" not in validator.VALID_TOOLS  # retired alias, see LEGACY_TOOL_ALIASES
     assert "Workflow" in validator.VALID_TOOLS

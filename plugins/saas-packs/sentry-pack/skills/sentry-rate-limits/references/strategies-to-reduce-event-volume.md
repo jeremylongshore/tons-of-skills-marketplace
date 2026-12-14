@@ -4,16 +4,21 @@
 
 ### 1. Error Sampling
 
+This example samples nonfatal events in the hook only. It leaves SDK error
+sampling at 1.0 so a fatal event is not randomly discarded before this hook.
+Earlier filters and downstream failures can still drop it; this is not a
+delivery guarantee. Obtain an explicit coverage/loss decision before adoption.
+
 ```typescript
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // Sample 10% of errors
-  sampleRate: 0.1,
+  // No earlier random error sampling.
+  sampleRate: 1.0,
 
   // Or use dynamic sampling
   beforeSend(event, hint) {
-    // Always send critical errors
+    // Keep eligible fatal events at this hook; do not claim forced ingestion.
     if (event.level === 'fatal') return event;
 
     // Sample other errors
@@ -29,19 +34,16 @@ Sentry.init({
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  // Sample 5% of transactions
-  tracesSampleRate: 0.05,
-
-  // Or dynamic sampling
+  // Dynamic trace example; check installed SDK callback semantics.
   tracesSampler: (ctx) => {
-    // Always trace errors
-    if (ctx.parentSampled) return true;
+    // Parent trace sampling is not a signal that an error occurred.
+    if (typeof ctx.parentSampled === 'boolean') return ctx.parentSampled;
 
     // Skip health checks
-    if (ctx.transactionContext.name.includes('health')) return 0;
+    if (ctx.name?.includes('health')) return 0;
 
     // Lower rate for high-volume endpoints
-    if (ctx.transactionContext.name.includes('/api/')) return 0.01;
+    if (ctx.name?.includes('/api/')) return 0.01;
 
     return 0.1;
   },
@@ -80,18 +82,17 @@ Sentry.init({
 
 ### 4. Deduplication
 
+Fingerprinting controls grouping, not captured/billed event count. Any SDK
+dedupe integration must be checked against the installed platform/version.
+
 ```typescript
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
 
-  integrations: [
-    new Sentry.Integrations.Dedupe(),
-  ],
-
   // Custom fingerprinting for grouping
   beforeSend(event) {
     if (event.exception?.values?.[0]?.type === 'NetworkError') {
-      event.fingerprint = ['network-error', event.request?.url];
+      event.fingerprint = ['network-error'];
     }
     return event;
   },

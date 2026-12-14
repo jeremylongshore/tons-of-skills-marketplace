@@ -1,5 +1,10 @@
 # Pre-Deployment Checklist
 
+Record PASS/FAIL/UNKNOWN from actual scoped evidence. Configuration examples
+require an installed-version review and synthetic transport tests; account,
+deployment and notification changes need exact owner authorization. A local
+capture ID, upload listing or flush result is not production-readiness proof.
+
 ## Pre-Deployment Checklist
 
 ### 1. Configuration
@@ -15,7 +20,7 @@ Sentry.init({
   environment: 'production',
   release: `${APP_NAME}@${APP_VERSION}`,
   tracesSampleRate: 0.1, // 10% in production
-  sampleRate: 1.0, // Capture all errors
+  sampleRate: 1.0, // No random error sampling; other drops remain possible
 });
 ```
 
@@ -32,7 +37,7 @@ npm run build
 # Upload source maps
 export SENTRY_ORG=your-org
 export SENTRY_PROJECT=your-project
-export SENTRY_AUTH_TOKEN=your-token
+: "${SENTRY_AUTH_TOKEN:?Load through the approved secret store}"
 export VERSION=$(git rev-parse --short HEAD)
 
 sentry-cli releases new $VERSION
@@ -43,7 +48,7 @@ sentry-cli releases finalize $VERSION
 ### 3. Security
 
 - [ ] DSN in environment variables (not hardcoded)
-- [ ] `sendDefaultPii: false` in production
+- [ ] Installed-version collection controls and every enabled producer reviewed; a legacy flag is not universal privacy coverage
 - [ ] Data scrubbing configured
 - [ ] Debug mode disabled
 
@@ -64,11 +69,10 @@ Sentry.init({
 ```typescript
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
-  tracesSampleRate: 0.1,
   tracesSampler: (ctx) => {
-    // Always trace critical transactions
-    if (ctx.transactionContext.name.includes('checkout')) return 1.0;
-    if (ctx.transactionContext.name.includes('payment')) return 1.0;
+    // Illustrative decisions for eligible traces, not an ingestion guarantee.
+    if (ctx.name?.includes('checkout')) return 1.0;
+    if (ctx.name?.includes('payment')) return 1.0;
     return 0.1;
   },
 });

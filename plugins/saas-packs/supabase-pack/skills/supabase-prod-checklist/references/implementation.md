@@ -1,113 +1,62 @@
-# Implementation Guide
+# Readiness implementation and evidence
 
-## Pre-Deployment Configuration
+## Configuration inventory
 
-### Step 1: Environment Variable Setup
+Record names, purpose, source and runtime exposure of configuration, never secret
+values. For example:
 
-```bash
-# Required environment variables for production
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...   # Safe for client-side
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=eyJ...        # Server-side ONLY
-DATABASE_URL=postgresql://postgres.[REF]:[PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres  # Pooled
-```
+| Configuration | Boundary |
+| --- | --- |
+| Public project URL and publishable/anon key | Browser configuration; authorization still depends on grants, RLS and user session |
+| Request session | Verified per request with the reviewed framework/SSR integration; never a global cross-user client |
+| Admin credential | Server secret store, isolated to explicitly authorized administrative operations |
+| SQL connection secret | Only SQL-driver workloads that require it; actual host/mode/TLS reviewed separately |
+| Provider webhook credential | Verified against the provider's documented raw-payload/signature contract |
 
-- [ ] Production API keys stored in deployment platform secrets (Vercel, Netlify, etc.)
-- [ ] Environment variables set in deployment platform (not in `.env` files committed to git)
-- [ ] API key scopes are minimal (least privilege)
-- [ ] `.env` and `.env.local` in `.gitignore`
+A service-role credential is not required merely because code runs on the server.
+Do not invent per-endpoint scopes for a legacy project key. Choose actual roles,
+operations and identity checks appropriate to the boundary.
 
-### Step 2: Code Quality Verification
+Keep credential-bearing `.env` files outside version control, artifacts and support
+bundles. Use a redacting scanner over source and built output. Filename-only
+searches help locate candidates without printing matching values; a negative grep
+is not proof that minified or renamed secrets are absent.
 
-```bash
-# Verify no hardcoded credentials
-grep -r "eyJ" src/ --include="*.ts" --include="*.tsx" --include="*.js"
-# Should return zero results
+## Local and staging checks
 
-# Verify service_role key not in client bundle
-grep -r "service_role\|SERVICE_ROLE" src/ --include="*.ts" --include="*.tsx"
-# Should only appear in server-side files (app/api/, lib/supabase/server.ts)
+Inspect the project's scripts before running the existing test, typecheck and lint
+commands. Confirm that test configuration points to fixtures or an approved staging
+target. Migration replay/reset requires an explicitly identified disposable database;
+never inherit a production target through an environment variable or CLI link.
 
-# Run test suite
-npm test
-npm run typecheck
-npm run lint
-```
+Exercise permitted and rejected user journeys, including forged owner/tenant
+identifiers, failed migrations, empty readiness results, timeouts and failed webhook
+persistence. Use the helper in [examples.md](examples.md) for a bounded sentinel
+check, and keep its limited scope visible in the release evidence.
 
-- [ ] All tests passing
-- [ ] No hardcoded credentials in source code
-- [ ] Error handling covers Supabase error types (see errors.md)
-- [ ] Retry logic with exponential backoff for transient failures
-- [ ] Logging is production-appropriate (no PII, no secrets)
+## Release record
 
-### Step 3: Database Configuration
+For each of the 14 checklist sections, record:
 
-```sql
--- Set statement timeout for authenticated role (prevent runaway queries)
-ALTER ROLE authenticated SET statement_timeout = '10s';
+1. Target/environment and immutable source or deployed revision.
+2. Requirement and expected result; optional features need a reasoned applicability decision.
+3. Evidence location, observation time and identity/permission boundary, without credentials.
+4. Status: verified, blocked, or not applicable; never substitute unknown for passed.
+5. Owner, next action and expiry/recheck condition.
 
--- Enable required extensions
-CREATE EXTENSION IF NOT EXISTS pg_stat_statements;  -- Query monitoring
-CREATE EXTENSION IF NOT EXISTS pgcrypto;             -- Encryption functions
-CREATE EXTENSION IF NOT EXISTS pg_trgm;              -- Text search (if needed)
+For each proposed mutation, additionally record the exact resources, reviewed diff,
+expected cost and duration, explicit approval, verification and rollback/teardown
+procedure. A successful CLI exit alone does not demonstrate application correctness.
+No deployment or billable feature is implied by completing this document.
 
--- Verify RLS on all public tables (must return zero rows)
-SELECT schemaname, tablename, rowsecurity
-FROM pg_tables
-WHERE schemaname = 'public' AND rowsecurity = false;
-```
+## Post-deployment verification
 
-### Step 4: Infrastructure Setup
+After an authorized deployment, compare the actual revision to the approved one.
+Check scoped readiness, Auth and application journeys, Storage and Realtime where
+used, error/latency budgets, alert delivery and recovery readiness. Choose the
+observation duration from expected traffic and risk; there is no universal latency
+threshold or soak duration that certifies every project.
 
-- [ ] Health check endpoint deployed (see examples.md)
-- [ ] Monitoring/alerting configured (error rates, latency, pool usage)
-- [ ] Custom domain configured and DNS verified
-- [ ] Network restrictions applied (IP allowlist)
-- [ ] SSL enforcement enabled
-
-### Step 5: Migration Verification
-
-```bash
-# Verify migrations are clean
-npx supabase db reset           # Reset local DB and replay all migrations
-npx supabase migration list     # Compare local vs remote migration history
-npx supabase db diff --use-migra # Check for schema drift
-
-# Apply to production
-npx supabase db push
-```
-
-- [ ] All schema changes captured in `supabase/migrations/`
-- [ ] Migrations replay cleanly on a fresh database
-- [ ] No schema drift between local and remote
-- [ ] Rollback migration prepared for risky changes
-
-### Step 6: Deploy with Verification
-
-```bash
-# Pre-flight checks
-curl -sf https://status.supabase.com/api/v2/status.json | jq '.status'
-npx supabase db ping --linked
-
-# Deploy application
-# (Platform-specific: Vercel, Netlify, etc.)
-
-# Post-deploy verification
-curl -sf https://your-app.com/api/health | jq '.'
-# Expected: { "status": "healthy", "latency_ms": <50, ... }
-```
-
-### Step 7: Post-Launch Monitoring (First 24 Hours)
-
-| Check | Frequency | Where |
-|-------|-----------|-------|
-| Health check response | Every 5 min | Uptime monitor (UptimeRobot, Better Stack) |
-| API error rate | Hourly | Dashboard > Logs > API |
-| Query performance | Every 4 hours | Dashboard > Database > Performance |
-| Connection pool usage | Every 2 hours | Dashboard > Database > Connections |
-| Auth success rate | Every 4 hours | Dashboard > Auth > Logs |
-| Storage bandwidth | Daily | Dashboard > Storage |
-
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io) | [jeremylongshore.com](https://jeremylongshore.com)*
+Do not change permissions to force a test to pass. On failure, stop further rollout,
+record sanitized partial results, and invoke the approved rollback or forward-repair
+plan. Reconcile external side effects separately from database restoration.

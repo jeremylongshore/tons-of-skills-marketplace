@@ -1,5 +1,10 @@
 # Incident Communication Template
 
+Keep these as sanitized drafts until sending is explicitly authorized. Use the
+organization's escalation policy and cadence; the times below are illustrations.
+Do not report recovery from a Sentry marker, resolved issue or missing events
+alone. Cite observed recovery and keep unresolved impact/coverage explicit.
+
 ## Incident Communication Template
 
 ### Initial Alert (5 minutes)

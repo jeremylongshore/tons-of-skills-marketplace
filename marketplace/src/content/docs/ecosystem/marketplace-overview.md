@@ -44,7 +44,7 @@ Inspect the plugin's README, runtime prerequisites, provenance, and included com
 Use the native marketplace workflow for Claude Code plugins:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install api-test-automation@claude-code-plugins-plus --scope project
 ```
 

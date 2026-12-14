@@ -1,0 +1,71 @@
+name: Official plugin validator (advisory)
+
+# Runs Anthropic's own `claude plugin validate` over the plugins a pull request touches,
+# and over every plugin once a week. ADVISORY: the official validator's rules change with
+# each Claude Code release, so this workflow is never a required check and must not be
+# added to ci-required's needs. The blocking authority is scripts/validate-skills-schema.py.
+#
+# No secrets and a read-only token: the job installs a pinned CLI and reads plugin files.
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/**'
+      - 'scripts/ci/official-plugin-validate.mjs'
+      - '.github/workflows/official-plugin-validate.yml'
+  schedule:
+    - cron: '41 8 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-plugin-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Bump deliberately, after reading what the new release's validator checks.
+  CLAUDE_CODE_VERSION: '2.1.346'
+
+jobs:
+  official-plugin-validate:
+    name: official-plugin-validate (advisory, non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Unit-test the runner script
+        run: node --test scripts/ci/official-plugin-validate.test.mjs
+
+      - name: Install the pinned Claude Code CLI outside the checkout
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/claude-cli"
+          cd "$RUNNER_TEMP/claude-cli"
+          npm install --ignore-scripts --no-audit --no-fund --prefix . "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          # The package fetches its platform binary in its own install step; run only that one.
+          node node_modules/@anthropic-ai/claude-code/install.cjs
+          ./node_modules/.bin/claude --version
+
+      - name: Run the official validator (advisory)
+        continue-on-error: true
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          CLAUDE="$RUNNER_TEMP/claude-cli/node_modules/.bin/claude"
+          if [ -n "${BASE_REF:-}" ]; then
+            node scripts/ci/official-plugin-validate.mjs --claude "$CLAUDE" --base "$BASE_REF" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node scripts/ci/official-plugin-validate.mjs --claude "$CLAUDE" --all | tee -a "$GITHUB_STEP_SUMMARY"
+          fi

@@ -63,7 +63,7 @@ ccpi install api-test-automation
 The helper currently prints legacy native scope flags. Do not copy those flags as authoritative current Claude syntax. The native route is:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install api-test-automation@claude-code-plugins-plus --scope project
 ```
 

@@ -5,29 +5,31 @@ import { test, expect, type Page } from '@playwright/test';
  */
 
 /**
- * The explore page bundles Fuse.js locally and fetches the same-origin
- * /data/unified-search-index.json before any result can render. When the index is ready the
- * page sets #results-grid aria-busy="false" and removes #explore-loading —
- * wait on that deterministic signal instead of sleeping.
+ * The explore page renders its first page of results at build time and loads
+ * the same-origin /data/explore-index.json plus its search engine on the
+ * first interaction. The grid carries aria-busy="true" only while that load
+ * is in flight, so aria-busy="false" is the deterministic "ready" signal.
  */
 async function waitForSearchIndex(page: Page): Promise<void> {
   await page.locator('#results-grid[aria-busy="false"]').waitFor({ timeout: 20_000 });
 }
 
-const RESULTS_INFO_PATTERN = /Showing \d+ of \d+/;
+// A search narrows the list, so the shown count is below the total.
+const RESULTS_INFO_PATTERN = /Showing [\d,]+ of [\d,]+ items/;
 
 test.describe('P2: Search Flow', () => {
-  // Search is reached from the homepage through Browse since the #1152
-  // redesign removed the homepage search box.
-  test('Homepage Browse reaches a working explore search', async ({ page }) => {
+  // The homepage has led with a search box since 2026-12-11. Submitting it lands on Explore
+  // with the query applied.
+  test('Homepage search reaches explore with the query applied', async ({ page }) => {
     await page.goto('/');
 
+    await page.locator('#home-search-input').fill('security');
     await Promise.all([
-      page.waitForURL(/\/explore\/?$/),
-      page.locator('a.btn-browse').first().click(),
+      page.waitForURL(/\/explore\/\?q=security$/),
+      page.locator('button.home-search-submit').click(),
     ]);
 
-    await expect(page.locator('.hero-search-input').first()).toBeVisible();
+    await expect(page.locator('.hero-search-input').first()).toHaveValue('security');
   });
 
   test('Explore page search input is functional', async ({ page }) => {

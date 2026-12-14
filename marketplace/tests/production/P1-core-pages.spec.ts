@@ -48,11 +48,12 @@ test.describe('P1: Core Pages Smoke Tests', () => {
     );
   });
 
-  test('Homepage Browse link leads to the explore page', async ({ page }) => {
+  // The homepage has led with a search box since 2026-12-11; the Browse button it replaced is gone.
+  test('Homepage search box submits to the explore page', async ({ page }) => {
     await page.goto('/');
-    const browse = page.locator('a.btn-browse').first();
-    await expect(browse).toBeVisible();
-    await expect(browse).toHaveAttribute('href', /^\/explore\/?$/);
+    await expect(page.locator('#home-search-input')).toBeVisible();
+    await expect(page.locator('form.home-search')).toHaveAttribute('action', /^\/explore\/?$/);
+    await expect(page.locator('nav a[href="/explore/"]').first()).toBeAttached();
   });
 
   test('Navigation bar is present on all pages', async ({ page }) => {

@@ -17,7 +17,7 @@ const domains = [
   {
     id: 'plugin-architecture',
     name: 'Plugin Architecture',
-    tagline: 'Structural patterns across 270+ plugins and 23 categories',
+    tagline: 'Structural patterns across the plugin catalog',
     docs: [
       { slug: 'plugin-composition-patterns', title: 'Plugin Composition Patterns', subtitle: 'Single-skill, multi-skill, and hybrid — what works when', ready: true },
       { slug: null, title: 'SaaS Pack Architecture', subtitle: 'How supabase-pack and vercel-pack achieve coherent developer experience', ready: false },
@@ -76,7 +76,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
 <BaseLayout
   title="Research & Analysis | Claude Code Plugins"
-  description="Data-driven analysis across 1,500+ skills and 270+ plugins. Skill design patterns, plugin architecture, security models, performance benchmarks, and production deployment research."
+  description="Analysis of the plugin and skill catalog: skill design patterns, plugin architecture, security models, performance benchmarks, and production deployment research."
 >
   <div class="research-index">
     <!-- Hero Section -->
@@ -162,8 +162,8 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
   <style>
     .research-index {
       min-height: 100vh;
-      background: var(--brand-light);
-      color: var(--brand-dark);
+      background: var(--bg);
+      color: var(--ink);
     }
 
     .research-snapshot-note {
@@ -171,8 +171,8 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
       margin: 1.5rem auto 0;
       padding: 0.75rem 1rem;
       border-left: 3px solid var(--brand-green);
-      background: var(--brand-light-gray);
-      color: var(--brand-dark);
+      background: var(--panel-2);
+      color: var(--ink);
       font-size: 0.875rem;
     }
 
@@ -188,7 +188,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
       position: relative;
       overflow: hidden;
       background: var(--panel);
-      color: white;
+      color: var(--ink);
     }
 
     .hero-content {
@@ -201,15 +201,15 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
     .hero-badge {
       display: inline-block;
-      background: oklch(100.000% 0 0 / 0.15);
-      color: white;
+      background: var(--panel-2);
+      color: var(--ink);
       padding: 0.5rem 1rem;
       border-radius: 0;
       font-size: 0.875rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      border: 1px solid oklch(100.000% 0 0 / 0.25);
+      border: 1px solid var(--rule-bright);
       margin-bottom: 1.5rem;
       font-family: var(--font-body);
     }
@@ -225,7 +225,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
     .hero-subtitle {
       font-size: clamp(1rem, 2vw, 1.25rem);
-      color: oklch(100.000% 0 0 / 0.9);
+      color: var(--ink-2);
       margin-bottom: 2.5rem;
       line-height: 1.6;
       max-width: 800px;
@@ -249,7 +249,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     .stat-number {
       font-size: 2.5rem;
       font-weight: 900;
-      color: white;
+      color: var(--ink);
       line-height: 1;
       margin-bottom: 0.5rem;
       font-family: var(--font-body);
@@ -257,7 +257,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
     .stat-label {
       font-size: 0.875rem;
-      color: oklch(100.000% 0 0 / 0.8);
+      color: var(--ink-2);
       font-weight: 600;
       font-family: var(--font-body);
     }
@@ -265,7 +265,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     .stat-divider {
       width: 1px;
       height: 3rem;
-      background: oklch(100.000% 0 0 / 0.3);
+      background: var(--rule-bright);
     }
 
     /* Domains Section */
@@ -302,7 +302,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     .domain-name {
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--brand-dark);
+      color: var(--ink);
       font-family: var(--font-body);
     }
 
@@ -319,7 +319,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
 
     .domain-tagline {
       font-size: 0.9375rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       line-height: 1.5;
       margin-bottom: 1.25rem;
     }
@@ -357,7 +357,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
       display: block;
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-bottom: 0.25rem;
       font-family: var(--font-body);
     }
@@ -365,14 +365,14 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     .doc-link .doc-subtitle {
       display: block;
       font-size: 0.8125rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       line-height: 1.4;
     }
 
     .doc-placeholder {
       padding: 0.75rem 1rem;
-      background: var(--brand-light);
-      border: 1px solid var(--brand-light-gray);
+      background: var(--panel-2);
+      border: 1px solid var(--rule);
       border-radius: 0;
       position: relative;
     }
@@ -381,7 +381,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
       display: block;
       font-size: 0.9375rem;
       font-weight: 600;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       margin-bottom: 0.25rem;
       font-family: var(--font-body);
     }
@@ -389,7 +389,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     .doc-placeholder .doc-subtitle {
       display: block;
       font-size: 0.8125rem;
-      color: var(--brand-light-gray);
+      color: var(--ink-2);
       line-height: 1.4;
     }
 
@@ -397,7 +397,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
       display: inline-block;
       font-size: 0.6875rem;
       font-weight: 600;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-top: 0.375rem;
@@ -411,7 +411,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     }
 
     .back-link {
-      color: var(--brand-green);
+      color: var(--ink);
       font-weight: 600;
       font-size: 1rem;
       transition: color 0.15s ease;
@@ -419,7 +419,7 @@ const readyDocs = domains.reduce((sum, d) => sum + d.docs.filter(doc => doc.read
     }
 
     .back-link:hover {
-      color: #4a6741;
+      color: var(--ink-2);
     }
 
     /* Responsive Design */

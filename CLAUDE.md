@@ -28,8 +28,13 @@ Full protocol (loaded by every session under `/home/jeremy`): `/home/jeremy/CLAU
 # Before ANY commit — regenerates marketplace.json, plugin package.jsons, README TOC
 pnpm run sync-marketplace
 
-# Quick sanity check (~30s)
-./scripts/quick-test.sh
+# Local checks for what you changed (seconds). Decided by scripts/ci/change-impact.json.
+# Exit 0 = every applicable check ran and passed; 1 = a check failed; 2 = a check could not run.
+pnpm run check:changed                          # same as ./scripts/quick-test.sh
+pnpm run check:changed -- --explain             # what would run and why; runs nothing
+pnpm run check:changed -- --slow                # add the checks that take minutes (scorecard, curated mirror, ratchets)
+pnpm run check:changed -- --title "fix(ci): …"  # also check a pull request title against .github/.commit-rules.json
+./scripts/quick-test.sh --full                  # install + build packages (not the site) + lint + all of the above
 
 # Build & test
 pnpm install && pnpm build
@@ -38,9 +43,16 @@ pnpm lint
 pnpm run verify                   # Rewrite recorded plugin verification results (score/grade/badge)
 node scripts/run-verification-pipeline.mjs --check   # What CI's `verify` job runs: fails on drift, writes nothing
 
+# Regenerate every projection after a skill, catalog or validator change. Stage your own edits
+# first: it stages only the files each generator wrote, and refuses while tracked files have
+# unstaged changes. (--stage is for CI's disposable checkout: it stages the whole tree.)
+node scripts/regenerate-after-bump.mjs --stage-written   # about 3.5 minutes
+node scripts/regenerate-after-bump.mjs --check           # verify every projection, writes nothing
+
 # Validator (schema 4.1.0 — see 000-docs/SCHEMA_CHANGELOG.md)
 python3 scripts/validate-skills-schema.py --verbose
 python3 scripts/validate-skills-schema.py --marketplace --verbose
+python3 scripts/validate-skills-schema.py --marketplace --jobs 0   # same output, about 3x faster on a whole-corpus run
 python3 scripts/validate-skills-schema.py --marketplace --populate-db freshie/inventory.sqlite
 python3 scripts/validate-skills-schema.py --agents-only --verbose   # agents only (kernel-strict gate)
 
@@ -111,17 +123,17 @@ CI fails if any derived file is out of sync. Never hand-edit auto-generated file
 
 ## Marketplace Build Pipeline
 
-`npm run build` in `marketplace/` runs 8 sequential steps via `scripts/build.mjs`: discover-skills → extract-readme-sections → sync-catalog → generate-unified-search → build-cowork-zips → validate-cowork-manifest → copy-public-data → astro build. `readme-sections.json` is an untracked build projection; `npm run dev` regenerates the README projection before Astro starts. Marketplace pages do not publish a JRig verification badge: behavioral-eval results remain governed evidence in Freshie until a retained-evidence class and a separately reviewed public projection exist.
+`npm run build` in `marketplace/` runs 11 sequential steps via `scripts/build.mjs`: discover-skills → extract-readme-sections → sync-catalog → generate-unified-search → build-cowork-zips → validate-cowork-manifest → validate-cowork-sboms → build-cowork-receipt → copy-public-data → astro build → build-sitemap (writes `dist/sitemap.xml` from the built pages). `readme-sections.json` is an untracked build projection; `npm run dev` regenerates the README projection before Astro starts. Marketplace pages do not publish a JRig verification badge: behavioral-eval results remain governed evidence in Freshie until a retained-evidence class and a separately reviewed public projection exist.
 
 `discover-skills.mjs` emits two artifacts (schema 3.4.0+): `skills-index.json` (L0, ~97 KB gzipped, metadata only — for trigger-match / browse) and `skills-catalog.json` (L1, ~5.5 MB gzipped, full body HTML). Both carry top-level `schemaVersion` + `level` fields. CLI flag `--level=metadata|full|file` (default `full`).
 
-`pnpm run validate:generated-content` regenerates the L0 index, L1 full catalog, and plugin catalog
-in memory and byte-compares all three with the Git index. The check is non-mutating and
-network-free. The plugin catalog renderer reads only the canonical extended catalog and L1 skill
-projection; its tracked output is never an input. The unified search projection remains tracked
-but is not yet covered by this command; blueprint E1.8 owns its separately reviewed determinism
-repair and gate expansion. External statistics are E1.10 snapshots, and `spotlights.json` is
-canonical editorial data, not deterministic build output.
+`pnpm run validate:generated-content` regenerates the L0 index, L1 full catalog, plugin catalog
+and unified search index in memory and byte-compares all four with the Git index. The check is
+non-mutating and network-free, and it runs the same projection checks as the
+`generated-content-drift` CI job (a test pins that the two lists are equal). The plugin catalog
+renderer reads only the canonical extended catalog and L1 skill projection; its tracked output is
+never an input. External statistics are E1.10 snapshots, and `spotlights.json` is canonical
+editorial data, not deterministic build output.
 
 **Gotcha:** `compressHTML` is disabled in `astro.config.mjs` — iOS Safari fails on lines > 5000 chars. CI enforces this.
 
@@ -147,13 +159,13 @@ Performance budgets (CI-enforced; authority is `scripts/check-performance.mjs` `
 
 Adopted model: **mirror by default · upstream improvements · never clobber.** Decision record: `000-docs/694-AT-DECR-external-sync-mirror-by-default-model.md`; pipeline audit + hardening: `000-docs/691-AT-AUDT-sync-external-pipeline-audit-and-hardening.md`.
 
-**Scale first — external is a minority augment, not the core.** 437 entries in `marketplace.extended.json` (the `measure:e1` catalog-entry cohort is measured separately — regenerate with `pnpm run measure:e1` rather than quoting a number from here), but only 37 are externally synced (31 third-party sources + 6 of Jeremy's own repos, per `sources.yaml`; the mirror plugins are the 37 dirs carrying a `.source.json`). The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
+**Scale first — external is a minority augment, not the core.** Of the entries in `marketplace.extended.json`, only about one in ten is externally synced. No count is quoted here because nothing would keep it true: count registered sources in `sources.yaml`, count mirror directories with `git ls-files '*/.source.json' | wc -l`, and regenerate the catalog-entry cohort with `pnpm run measure:e1`. The overwhelming majority is in-repo Intent Solutions work. The sync is a curated side-channel, not the marketplace — treat external contributors as a respected minority augment, never the center of gravity.
 
 **How sync works.** `sources.yaml` registers each external source. `.github/workflows/sync-external.yml` runs weekly (Mondays 06:00 UTC) and on demand (`workflow_dispatch` / `repository_dispatch`), invoking `scripts/sync-external.mjs` to mirror a source's files into `plugins/` and open an automated PR. A human reviews every auto-PR — historically ~1 in 10 sync PRs merges. The contributor's own repo is the source of truth; we do NOT locally edit a pure-mirror plugin.
 
 **Mirror vs curate.** Default is a pure mirror — the upstream repo governs, and improvements flow by upstreaming (see below), so the mirror becomes A-grade naturally with nothing to revert. Only when we deliberately harden a plugin past its upstream do we mark it `curated:` and freeze it.
 
-**Never-clobber guard (`curated:` freeze).** A source with `curated: true` in `sources.yaml` is FROZEN: `sync-external.mjs` logs `Curated — mirror frozen`, writes no files (no clone, no overwrite, no orphan-prune), and only keeps the catalog entry current — so even a `--force` sync can never revert our edits. `tonone`, `servicegraph`, and `schedule-after-usage-reset` carry `curated: true` today; `hyperflow` does NOT — it is the completed off-ramp example (its frontmatter hardening merged upstream, so the flag was dropped in #1008). This guard exists because a prior `--force` run reverted ~100 A-graded agents back to 3-field upstream stubs — the ~18.9k-line deletion that motivated the whole model. Note `curated:` (we hardened it locally) and `verified:` (a maintainer vetted quality/trust) are orthogonal: all three curated sources are `curated: true` but `verified: false`, an honest state and exactly why the two flags are separate.
+**Never-clobber guard (`curated:` freeze).** A source with `curated: true` in `sources.yaml` is FROZEN: `sync-external.mjs` logs `Curated — mirror frozen`, writes no files (no clone, no overwrite, no orphan-prune), and only keeps the catalog entry current — so even a `--force` sync can never revert our edits. `tonone`, `publishing-skills`, `servicegraph`, and `schedule-after-usage-reset` carry `curated: true` today (the data in `sources.yaml` is the authority, not this sentence); `hyperflow` does NOT — it is the completed off-ramp example (its frontmatter hardening merged upstream, so the flag was dropped in #1008). This guard exists because a prior `--force` run reverted ~100 A-graded agents back to 3-field upstream stubs — the ~18.9k-line deletion that motivated the whole model. Note `curated:` (we hardened it locally) and `verified:` (a maintainer vetted quality/trust) are orthogonal: all four curated sources are `curated: true` but `verified: false`, an honest state and exactly why the two flags are separate.
 
 **Pileup auto-close (≤1 open sync PR).** `sync-external.yml` runs a "Close superseded sync PRs" step before Create-PR: it closes older open `automation/sync-external-*` PRs (with `--delete-branch`), keeping at most one open sync PR. The safe unique-per-run-branch model (from the 691 audit, which fixed an earlier shared-branch clobber) is preserved — this only prunes the pileup that model produced.
 
@@ -197,6 +209,8 @@ Beyond the 8 required fields, schema 3.5.0+ adds optional visibility-gating fiel
 
 **Agents use `disallowedTools` (camelCase denylist).** Skills use `allowed-tools` (allowlist) AND optionally `disallowed-tools` (kebab-case denylist, schema 3.7.0+). The two field names are intentionally different — do NOT use camelCase on skills or kebab-case on agents; the validator rejects either mismatch. Agent-only fields: `effort`, `maxTurns`.
 
+**Spec baseline and the two results.** The validator's tables (hook events, handler fields, manifest, marketplace and agent fields) were last checked against Anthropic's documentation in the spec baseline captured 2026-12-12 (`scripts/spec-baseline.json`: page, capture date and content hash per surface; record `000-docs/843`). It lists 35 documented hook events, and Claude Code ignores four fields on plugin agents (`hooks`, `mcpServers`, `permissionMode`, `initialPrompt`). `pnpm run validate:spec-freshness` warns when a surface is 90 days old and fails at 120; it runs in the `doc-governance` job, so a stale baseline blocks merges until `node scripts/refresh-spec-snapshots.mjs --refresh` is run and the changes are read. Everything Anthropic adds lands as recognised optional surface: an unknown key, an undocumented hook event or a field ignored on plugin agents is a warning, never an error. A plugin can therefore pass Anthropic's specification and still sit below the marketplace tier; the validator skills (`/validate-plugin` and its four siblings in `plugins/skill-enhancers/validate-plugin`) report those as two separate results and call a marketplace-only finding a house rule, not an invalid plugin. `tools` and `disallowedTools` written as a comma-separated string are valid by Anthropic's specification and accepted in mirrors and outside plugins; first-party agents must use the list form.
+
 **Agent gate is kernel-strict (schema 3.10.0, NOT tier-gated).** Every authored agent must carry the kernel-floor 8 (`name, description, tools, model, color, version, author, tags`) plus the enterprise live set (`disallowedTools`, `skills`, `background`; + `hooks`, `mcpServers`, `permissionMode` on standalone agents) — all **errors** at every tier. Banned fields (`capabilities`, `expertise_level`, `activation_priority`, `type`, `category`, `compatible-with`, `when_to_use`) are errors; `fable` is an accepted model. **Corpus status (measured 2026-08-11, doc 721):** the advisory `--agents-only` lane recorded a baseline of **253 errors** across the agent corpus — the earlier "all agents A-grade" claim is retired until the lane is re-baselined clean; treat A-grade as the bar, not the current state. Re-measured 2026-12-06: 230 errors, all in 31 mirrored files and none first-party, so the lane now blocks first-party errors through the first-party gate (see § CI gate architecture) while mirror errors stay advisory. **Schema 3.11.0** added a body-vs-allowlist check: an agent whose body invokes `mcp__server__tool` not in its `tools` allowlist is an error (it would runtime-block). Validate with `--agents-only`.
 
 ### Optional frontmatter (schema 3.5.0 / 3.6.0 / 3.7.0 — all default to off)
@@ -225,19 +239,19 @@ Beyond the 8 required fields, schema 3.5.0+ adds optional visibility-gating fiel
 3. A job in the aggregate's `needs:` may only skip when the classifier and aggregate policy explicitly allow it. Missing results and unexpected skips fail the aggregate.
 4. The five split lint workflows (`lint-markdown/python/shell/typescript/skill-codeblocks.yml`) were retired 2026-07; their identically-named jobs live in `validate-plugins.yml`. Do not re-split them. `tests/ci/test_path_routing.py` pins this invariant.
 
-**Supply-chain gate:** `scan-synced-content` (the REFUSE/CHALLENGE/FLAG scanner over `plugins/**`, `scripts/scan-synced-content.mjs`) blocks via the aggregate. A `sources.yaml`-only PR scans zero files and deliberately fails with a **waivable** `sources-change-unscanned` CHALLENGE — a reviewer clears it with a `sources.yaml:sources-change-unscanned  <reason>` line in `scripts/scan-allowlist.txt` after confirming the source is vetted and pinned in `sources.lock.json`. REFUSE is never waivable.
+**Supply-chain gate:** `scan-synced-content` (the REFUSE/CHALLENGE/FLAG scanner over `plugins/**`, `scripts/scan-synced-content.mjs`) blocks via the aggregate. A `sources.yaml`-only PR scans zero files and deliberately fails with a `sources-change-unscanned` CHALLENGE. **Outside contributors get no scanner waivers (owner, 2026-12-12):** their source PR must carry the mirrored files from `node scripts/sync-external.mjs --source=<name>`, vetted at the newest upstream commit, and every CHALLENGE is fixed upstream. The one-shot `sources.yaml:sources-change-unscanned  <reason>` line in `scripts/scan-allowlist.txt` remains only for maintainer source-list edits with no content to scan, such as removing a source. REFUSE is never waivable.
 
 **Submission-docs intake gate:** `check-submission-docs` (`scripts/check-submission-docs.mjs`) blocks via the aggregate. A PR that adds a NEW plugin directory (its `.claude-plugin/plugin.json` is an added file in the diff) must ship the tiered submission documents per the matrix in `templates/skill-docs/README.md` (micro → `docs/PRD.md`; standard → + `docs/ADR.md`; pack, 2+ skills → + `docs/ONE-PAGER.md`; `CFO-ONE-PAGER.md` stays review-enforced — "money is the pitch" isn't deterministic). External mirror plugins (dir contains `.source.json`) are exempt — their docs live upstream. A PR adding no new plugin passes clean INSIDE the script (the designed skip), so the job always reports. Standard: `000-docs/700-DR-GUID-skill-submission-standard.md`.
 
 **First-party gates over mixed corpora (block on owned files, report mirrors):** agent and plugin-manifest frontmatter (`validate-skills-schema.py --agents-only`) and `ccpi validate --strict` both run through `scripts/ci/first_party_gate.py`. An error in a first-party file fails the job. An error inside an external mirror (a `.source.json` subtree) is printed and never blocks, because mirrors are fixed upstream and cannot be edited here. The gate fails closed when the validator's own totals cannot be reconciled with the files it lists. These replaced three dated report-only waivers on 2026-12-06; do not put `|| true` back around either validator. Upstream delivery of the mirror fixes is tracked in #1814.
 
-**Advisory lanes (report, never block — never promote into the required set from a side PR):** the two kernel lanes (next section); the `.mcp.json` kernel-overlay report (`scripts/validate-mcp-config.mjs --gate-unambiguous` blocks the structural classes and prints the overlay findings; never `--strict` — that promotion belongs to the DR-049 soak checklist); CodeQL (advisory by policy: first-party alerts are triaged, alerts inside mirrors are fixed upstream or dismissed as third-party; PR trigger scoped to `packages/**` + `marketplace/src/**` so it adds no fan-out to plugin PRs); and the PR pre-screen (below).
+**Advisory lanes (report, never block — never promote into the required set from a side PR):** the two kernel lanes (next section); the official plugin validator (`.github/workflows/official-plugin-validate.yml` runs Anthropic's `claude plugin validate`, pinned to one Claude Code release, over the plugins a pull request touches and over every plugin weekly; its rules change with each release, so it reports first-party and mirror results apart and never gates); the `.mcp.json` kernel-overlay report (`scripts/validate-mcp-config.mjs --gate-unambiguous` blocks the structural classes and prints the overlay findings; never `--strict` — that promotion belongs to the DR-049 soak checklist); CodeQL (advisory by policy: first-party alerts are triaged, alerts inside mirrors are fixed upstream or dismissed as third-party; PR trigger scoped to `packages/**` + `marketplace/src/**` so it adds no fan-out to plugin PRs); and the PR pre-screen (below).
 
-### AI review — Greptile is active and advisory; CI is the only merge gate
+### AI review — no reviewer is posting; CI is the only merge gate
 
-**As of 2026-07-23 Greptile is active through the GitHub App and has reviewed recent CCPI PRs.** Its version-controlled policy lives under `.greptile/`; treat its findings as advisory semantic-review input, not a merge signal. Gemini Code Assist consumer product is **sunset** (bot posts a sunset notice only; `.gemini/config.yaml` has `code_review.disable: true`). Fully removing Apps is a UI/admin action. MiniMax review (`minimax-review.yml`, `MINIMAX_API_KEY` + `ENABLE_MINIMAX_REVIEW`) is wired but off: see the next paragraph.
+**No automated reviewer posts on pull requests here today (checked 2026-12-10).** Greptile's policy is still version-controlled under `.greptile/`, but its last review on this repository was 2026-08-26 (pull request 1322). If a Greptile review does appear, read it before merging and treat it as advisory semantic-review input, not a merge signal. Gemini Code Assist is **sunset** (`.gemini/config.yaml` has `code_review.disable: true`). MiniMax review is retired across the estate: its workflow file was removed from this repository on 2026-12-10 and must not be added back without a new owner decision; the `ENABLE_MINIMAX_REVIEW` variable is still set to `false`. Fully removing Apps is a UI/admin action.
 
-**Three workflows are switched off in repository settings (since 2026-10-27) and stay off:** MiniMax Code Review (`minimax-review.yml`), PR Pre-screen Respond (`pr-prescreen-respond.yml`) and Skill Eval Advisory (`skill-eval-advisory.yml`). Their kill-switch variables agree: `ENABLE_MINIMAX_REVIEW=false`, `ENABLE_SKILL_EVAL=false`. All three are advisory, so nothing that gates a merge changed. Do not describe MiniMax as reviewing pull requests in this repository, and do not re-enable any of the three as a side effect of other work; turning one back on is an owner decision. Check the live state with `gh api repos/jeremylongshore/tons-of-skills-marketplace/actions/workflows --jq '.workflows[]|select(.state!="active")|.name'`.
+**Two workflows are switched off in repository settings (since 2026-10-27) and stay off:** PR Pre-screen Respond (`pr-prescreen-respond.yml`) and Skill Eval Advisory (`skill-eval-advisory.yml`); `ENABLE_SKILL_EVAL=false`. Both are advisory, so nothing that gates a merge changed. Do not re-enable either as a side effect of other work; turning one back on is an owner decision. Check the live state with `gh api repos/jeremylongshore/tons-of-skills-marketplace/actions/workflows --jq '.workflows[]|select(.state!="active")|.name'`.
 
 **Operationally: never block a merge waiting for an AI review.** Required contexts are **`ci-required` + `gitleaks` + `skill-conform`**.
 
@@ -254,7 +268,9 @@ Two workflows. `pr-prescreen.yml` (`pull_request`, one job `validate`, no secret
 > `000-docs/727` § 11 (indexed by `STANDARDS.md § Canonical documents`). The sections below are
 > operational guidance that NAMES its authorities — where this file and an owner disagree, the
 > owner wins, and the doc-governance assertions (`validate:doc-fact-assertions`) pin the facts
-> most prone to drift.
+> most prone to drift: the gate-job list, the schema version, every workflow file the live guides
+> cite in backticks (it must exist; name a removed file without backticks), and the curated-source
+> list (it must equal `sources.yaml`).
 
 Two things grade frontmatter in this repo today, and the relationship between them is the load-bearing context to preserve.
 
@@ -321,6 +337,16 @@ A recent cleanup removed 74 dead duplicate `validation.sh` stubs, collapsed prev
 ### auto-bump posture for contributors
 
 `.github/workflows/auto-bump-on-pr.yml` auto-bumps changed plugins' patch versions on PRs (only on `plugins/**` / `packages/**` changes). For a docs-only or otherwise non-release PR, put **`[skip auto-bump]`** in the PR title, or on its own line in the body outside prose, quotes, comments, and code examples, so the auto-bumper steps aside. Minor/major bumps stay a deliberate human choice — hand-edit the version in the same PR. It stays on `pull_request` (not `pull_request_target`) by design — the bump needs a write token, which must never be handed to fork code; fork PRs are skipped cleanly, and a first-time fork contributor's queued "Approve and run" entry just no-ops when approved.
+
+### Bot token for scheduled jobs
+
+Three scheduled workflows push a branch and open a pull request with the `BOT_PR_TOKEN` secret:
+`update-npm-stats.yml`, `promote-curated.yml` and `sync-external.yml`. Each runs
+`scripts/ci/bot-token-preflight.sh` first and has no fallback to the built-in token (a pull request
+opened with that token starts no required checks). A missing, expired or revoked token fails the job
+by name and says what to create. The check cannot tell whether a valid token has enough permissions.
+`auto-bump-on-pr.yml` still falls back; changing that is an owner decision, because no required check
+verifies that a plugin change carries its version bump.
 
 ## Adding a New Plugin
 
@@ -430,6 +456,46 @@ Key tables: `skill_compliance` (scores, grades, JRig columns) and `forge_proofs`
 ## npm Publish Pipeline
 
 Patch version bumps happen automatically on PR (via `auto-bump-on-pr.yml`). For minor/major bumps, hand-edit the version in the same PR. Merge to main triggers publish + tag + GitHub Release via `publish-changed-packages.yml`. See `RELEASING.md` for the full operator flow.
+
+A publish run picks up every first-party package whose version differs from the floor commit in
+`scripts/ci/publish-window.json`, has no release tag yet and is not already on npm, so a run that is
+cancelled or never approved loses nothing. Versions last changed before the floor are never picked up automatically;
+that backlog is released only through the manual publish-all workflow, which is the owner's call.
+Nothing publishes without the `npm-production` approval.
+
+## Where knowledge lives (one owner per kind)
+
+| Kind of knowledge                                     | Owner                                                                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Task state, dependencies, closures and their evidence | Beads (`bd`)                                                                             |
+| Decisions, lessons, conventions, architecture         | The maintainers' governed knowledge base (`governed-brain` MCP server). Maintainers only |
+| What anyone needs in order to change this repository  | This file, `AGENTS.md`, `000-docs/`                                                      |
+| How to work with the owner                            | The agent host's own session memory, outside the repository                              |
+
+- **Search the knowledge base before re-deriving a decision**: `brain_search` with one or two strong
+  keywords (for example `Freshie`, `curated mirror`, `sync-external`, `ci-required`, `auto-bump`).
+  Add to it with `brain_capture` then `brain_govern`. Outside contributors and hosted CI have no
+  path to it and do not need one.
+- **Give every capture a subject key.** The knowledge base replaces an older memory only when a
+  new one declares the same subject, so a capture without one never retires anything. Keys are
+  `ccpi.<area>.<topic>`, lower case, with these areas: `ci`, `validator`, `sync`, `release`,
+  `freshie`, `site`, `governance`. In use on 2026-12-10: `ccpi.ci.hooks`, `ccpi.ci.python-tests`,
+  `ccpi.ci.required-checks`, `ccpi.ci.review-lanes`, `ccpi.freshie.authority`,
+  `ccpi.freshie.jrig-proofs`, `ccpi.freshie.runs`, `ccpi.governance.context-layer`,
+  `ccpi.governance.partner`, `ccpi.site.clutter`, `ccpi.sync.schedule`. Reuse a key when the new
+  memory is the current answer to the same question; make a new one otherwise.
+- **A captured lesson or decision carries a fixed header:** the repository, the revision it was
+  checked at, the sources read, what was wrong or undecided, the correction or decision, how it was
+  verified, and which older memory it supersedes. Check a memory's premise against the tree before
+  acting on it; on 2026-12-10, 16 of this repository's memories described things that had since
+  changed.
+- **Stored tracker notes (`bd remember`) are retired for new knowledge in this repository.** This
+  overrides the `bd remember` line in the generated Beads block below, which `bd setup` rewrites.
+- **Nothing private goes in a tracker note, title or closure.** Tracker data is pushed to a ref on
+  the public remote.
+- Both agent hosts run one pre-flight at session start, `scripts/hooks/session-start.mjs`. Every
+  session and git hook, with its owner, time budget and failure mode, is listed in
+  `000-docs/837-DR-REFF-hook-and-memory-responsibility-register.md`.
 
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
 

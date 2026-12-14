@@ -32,9 +32,12 @@ if grep -rq "ingest\.sentry\.io" --include="*.ts" --include="*.js" src/; then
 fi
 ```
 
-## Pitfall 2: Setting `sampleRate: 1.0` in Production
+## Pitfall 2: Unreviewed Trace Volume
 
-100% sampling sends every trace to Sentry. At 500K requests/day, that is ~$371/month in overage charges.
+Error `sampleRate` and trace sampling are different controls. A 1.0 error rate
+does not trace every request. Review `tracesSampleRate`/`tracesSampler`, actual
+category rates, parent-context handling and useful coverage before changing
+volume. No fixed monthly invoice follows from request count alone.
 
 ```typescript
 // WRONG — 100% of everything

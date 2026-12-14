@@ -130,7 +130,7 @@ Best when you maintain the plugin in your own repo and want updates to flow to t
 **Steps:**
 
 1. Make sure your plugin in your own repo has at minimum a `SKILL.md` and a `README.md` at a known path.
-2. Open a PR against this repo that adds a single entry to [`sources.yaml`](../sources.yaml) with the metadata. Example:
+2. Add a single entry to [`sources.yaml`](../sources.yaml) with the metadata. Example:
 
    ```yaml
    - name: my-plugin
@@ -154,11 +154,20 @@ Best when you maintain the plugin in your own repo and want updates to flow to t
        - '.git/**'
    ```
 
-3. After your `sources.yaml` PR merges, the next weekly sync (Mondays 06:00 UTC) pulls your latest content into `plugins/<category>/<name>/` and opens an automated PR. Once that PR merges, your plugin is live on the site.
-4. For an immediate first sync (instead of waiting for Monday), a maintainer can trigger the workflow manually via `gh workflow run sync-external.yml`.
-5. Every subsequent push you make to your own repo gets picked up by the next weekly sync — no further action on your end.
+3. In the same branch, mirror your files and regenerate the catalog, then commit everything they write:
 
-Every listed source is vetted per the [external-source vetting playbook](../000-docs/699-DR-GUID-external-source-vetting-playbook.md) and pinned via `sources.lock.json`, and synced content is gated by the payload scanner (`scripts/scan-synced-content.mjs`) before the sync PR lands.
+   ```bash
+   node scripts/sync-external.mjs --source=my-plugin   # mirror files, .source.json, catalog entry, lock entry
+   node scripts/sync-lint-ignores.mjs                  # exclude the mirror from our linters
+   pnpm run sync-marketplace                           # marketplace.json, package.json, README
+   ```
+
+   **Your pull request must carry the mirrored files.** The payload scanner (`scripts/scan-synced-content.mjs`) reads only what is in the diff. A pull request that changes only `sources.yaml` gives it nothing to read and fails, and we do not waive that for outside submissions. A maintainer then grades the new skills and updates the test counts before merging.
+
+4. Fix what the scanner and validator report in **your** repository, then rerun step 3. We do not grant scanner waivers for outside plugins. The common fixes: a remote MCP server is documented as a `claude mcp add` command instead of being bundled in `.mcp.json`; skills do not grant `WebFetch` or `WebSearch`; credentials are passed in as parameters rather than read from the environment beside a network call.
+5. Once your pull request merges, your plugin is live on the site, and every later push to your repo is picked up by the weekly sync (Mondays 06:00 UTC), which opens an automated PR that a human reviews.
+
+Every listed source is vetted per the [external-source vetting playbook](../000-docs/699-DR-GUID-external-source-vetting-playbook.md) at its newest upstream commit and pinned via `sources.lock.json`.
 
 **What `verified:` and `curated:` mean for you as an author.** These two flags are separate and independent:
 
@@ -207,12 +216,12 @@ CI runs the following checks on every PR:
 - **Marketplace build and route validation** -- The Astro site must build successfully with all plugin routes resolving.
 - **Frontmatter validation** -- Commands, agents, and skills must have valid YAML frontmatter.
 - **Submission docs** -- A PR adding a new plugin must include the docs for its tier (`check-submission-docs`; see "What a submission must include" above).
-- **PR title convention** -- Because we squash-merge, your PR title becomes the commit that lands on `main`, so `commit-scope-check` lints it as a Conventional Commit: `type(scope): subject`. Allowed types and scopes live in [`.github/.commit-rules.json`](.commit-rules.json) (the scopes are the maintainer areas from [GOVERNANCE.md](../GOVERNANCE.md)). Scope is optional — `docs: fix a typo` is fine — but a scope you do use must be a registered area (or you add it to that file in the same PR).
+- **PR title convention** -- Because we squash-merge, your PR title becomes the commit that lands on `main`, so `commit-scope-check` lints it as a Conventional Commit: `type(scope): subject`. Allowed types and scopes live in [`.github/.commit-rules.json`](.commit-rules.json) (the scopes are the maintainer areas from [GOVERNANCE.md](../GOVERNANCE.md)). Scope is optional — `docs: fix a typo` is fine — but a scope you do use must be a registered area (or you add it to that file in the same PR). If the title check fails, correct the title and re-run the failed job; it reads the current title, so no new push is needed.
 - **CODEOWNERS drift** -- If you set a plugin's optional `maintainer` field in `marketplace.extended.json`, run `node scripts/generate-codeowners.mjs` so the per-plugin owner block stays in sync (`codeowners-drift`).
 
 Marketplace-UI PRs additionally run Playwright E2E tests (chromium, webkit, mobile viewports) — but those are path-filtered to the `marketplace/` UI surface and advisory (they also run on every push to `main`), so don't expect them on a plugin or docs PR.
 
-Run the marketplace-tier validator on your plugin plus `./scripts/quick-test.sh` locally to catch the most common issues before pushing. quick-test is a fast sanity check, not the full CI suite — catalog-sync drift, unicode hygiene, markdownlint, the synced-content scanner, and the submission-docs gate only run in CI.
+Run `pnpm run check:changed` before pushing. It runs the checks that apply to the files you changed (the marketplace-tier validator on each changed skill, unicode hygiene, markdownlint, formatting, lint and more), names the CI job each one corresponds to, and exits non-zero if any fails. `pnpm run check:changed -- --explain` shows what would run and why. It is not the full CI suite: the supply-chain scanner, the site build, the full test suites and the submission-docs gate only run in CI, and the command lists which of those your change will meet. To check your pull request title before opening it: `pnpm run check:changed -- --title "feat(scope): subject"`.
 
 The pre-push hook also runs focused, read-only checks: actionlint for changed workflows,
 matching Node/Python CI unit suites, and typechecking for affected first-party packages.
@@ -230,8 +239,8 @@ unavailable comparison evidence and scheduled scans retain full link coverage.
 ### What happens when you open the PR
 
 1. GitHub runs the CI gate. Three checks are required: **`ci-required`** (aggregates every gate job in `validate-plugins.yml`), **`gitleaks`** (secret scan) and **`skill-conform`** (its own workflow, run over the whole skill corpus). **Those three are the gate**: your PR is mergeable once they're green.
-2. **Greptile** (the repo's AI reviewer) posts inline comments. Treat its findings like any review: address them, or reply if you think it got something wrong and a human will weigh in. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
-3. A maintainer gets a Slack ping and follows up.
+2. No automated reviewer posts on pull requests at the moment, and the pre-screen's status and comment are switched off, so the check results are your feedback: open a failed job to see what it wants. If an AI review does appear, treat it like any review: address it, or reply if you think it got something wrong. If you've installed your own Codex connector on your fork it may also comment — that's contributor-side, not repo-controlled, so maintainers don't act on it.
+3. A maintainer reads the pull request and follows up there.
 4. Push fixes; the required checks re-run on each push.
 5. Once the required checks pass and any review threads are resolved, a maintainer reviews and merges.
 
@@ -258,9 +267,8 @@ Fork PRs stall in a few known ways — none of them mean your PR is being ignore
 
 If you maintain a plugin in your own repository and want it included in the marketplace, see **Path B** under [Adding a Plugin](#adding-a-plugin) above. Quick summary:
 
-- Open a PR adding your plugin's metadata to [`sources.yaml`](../sources.yaml).
-- The weekly sync (Mondays 06:00 UTC, `.github/workflows/sync-external.yml`) pulls your latest content into `plugins/<category>/<name>/` and opens an automated PR that a human reviews before it lands.
-- For an immediate sync after your `sources.yaml` PR merges, a maintainer can trigger the workflow on demand with `gh workflow run sync-external.yml`.
+- Open a PR adding your plugin's metadata to [`sources.yaml`](../sources.yaml) **together with the mirrored files** that `node scripts/sync-external.mjs --source=<name>` writes. A `sources.yaml`-only PR fails the payload scanner and is not waived.
+- After it merges, the weekly sync (Mondays 06:00 UTC, `.github/workflows/sync-external.yml`) pulls your later pushes into `plugins/<category>/<name>/` and opens an automated PR that a human reviews before it lands.
 
 **The contract in one line:** your repo is the source of truth, we mirror your files rather than edit them, we never silently overwrite content you curate (a `curated: true` source is frozen and skipped by the sync), and if we'd like your plugin at our A-grade bar we ask first via a friendly issue and then a PR you own and merge upstream.
 

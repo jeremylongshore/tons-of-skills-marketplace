@@ -1,63 +1,45 @@
-# Error Handling Reference
+# Production error triage
 
-## Production Error Catalog
+Preserve the endpoint, operation, sanitized code, release revision and correlation
+identifier. Do not print raw errors, query details, payloads, session tokens or
+credentials. A status code is a starting point, not proof of a single cause.
 
-| Error | HTTP Status | Cause | Solution |
-|-------|------------|-------|----------|
-| `403 Forbidden` | 403 | RLS enabled but no policies created | Add SELECT/INSERT/UPDATE/DELETE policies for each role |
-| `429 Too Many Requests` | 429 | Plan rate limit exceeded | Upgrade plan or implement client-side exponential backoff |
-| Connection timeout | — | Direct connection in serverless | Switch to pooled connection string (Supavisor port 6543) |
-| `PGRST301` permission denied | 401 | Service role key used where anon expected | Verify client uses anon key for client-side, service_role for server only |
-| Auth emails not delivered | — | Default SMTP rate-limited (4/hour free) | Configure custom SMTP: SendGrid, Resend, or Postmark |
-| Edge Function cold start | — | First invocation after idle period | Pre-warm with scheduled pings or accept ~200ms delay |
-| Storage upload fails | 400/403 | Missing bucket policy or size limit exceeded | Add INSERT policy on `storage.objects` and check `file_size_limit` |
-| Slow queries | — | Missing indexes on filter/join columns | Run Performance Advisor, add indexes per foreign keys and WHERE clauses |
-| Migration conflicts | — | Manual Dashboard edits diverged from files | Run `npx supabase db diff` to capture drift, commit as migration |
-| Realtime disconnects | — | Concurrent connection limit exceeded per tier | Reduce subscriptions or upgrade plan tier |
+| Signal | Interpretation and next action |
+| --- | --- |
+| SQLSTATE `42501` | Insufficient privilege: inspect identity, grants and policies; never add admin credentials or `security definer` to bypass the denial |
+| `PGRST301` | JWT cannot be decoded or is invalid: verify project/session configuration through the appropriate Auth workflow |
+| `PGRST116` / HTTP 406 | Singular response had zero or multiple rows; neither is successful readiness evidence |
+| `23505` | Unique constraint conflict: inspect intended idempotency/conflict semantics before considering an upsert |
+| `23503` | Foreign key conflict: review referenced identity and ordering; do not insert an unapproved parent just to silence it |
+| `57014` | Query canceled, potentially by a timeout or operator: inspect the actual cause before retrying |
+| HTTP 429 | Endpoint-specific throttling or capacity pressure: inspect documented retry signals and workload budgets |
+| Connection timeout | Inspect host, network/TLS, selected pool mode and saturation; a port substitution is not a diagnosis |
+| Auth email delivery failure | Check the actual provider, delivery logs and configured Auth limits; do not infer a quota from plan name |
+| Storage denial | Check identity, object path, bucket exposure, operation-specific policies and configured file constraints |
+| Migration drift | Compare recorded history, reviewed files and actual schema; do not automatically repair history or apply generated SQL |
+| Readiness unavailable | Preserve the failed signal; inspect the approved sentinel/identity without creating a table or changing privileges |
 
-## Alert Thresholds
+## Alerts and retries
 
-| Alert | Condition | Severity | Action |
-|-------|-----------|----------|--------|
-| API Down | 5xx errors > 10/min | P1 — Critical | Check Supabase status page, verify Edge Functions, check DB connections |
-| High Latency | p99 > 5000ms | P2 — Warning | Run Performance Advisor, check missing indexes, verify connection pooling |
-| Rate Limited | 429 errors > 5/min | P2 — Warning | Implement backoff, consider plan upgrade, audit request patterns |
-| Auth Failures | 401/403 errors spike | P1 — Critical | Check RLS policies, verify JWT expiry, audit auth provider settings |
-| Pool Exhaustion | Active connections > 80% pool | P1 — Critical | Switch to Supavisor pooled connection, reduce direct connections |
-| Storage Quota | Usage > 80% of plan limit | P3 — Info | Clean unused files, upgrade plan, implement lifecycle policies |
+Choose alert thresholds from the application's SLOs, traffic and recovery targets.
+Record the owner, window, denominator, severity, action and tested notification
+route. A fixed error count per minute has different meaning at different traffic
+levels. Monitor both saturation and impact, and avoid alerting on secret/raw data.
 
-## Supabase Error Code Reference
+Retries need bounded attempts, total deadlines and idempotency rules. Do not retry
+authentication/authorization errors blindly. A monthly allowance is not a request
+rate limit; upgrading a plan is a separate cost decision, not error handling.
 
-```typescript
-// Common Supabase error shapes
-interface SupabaseError {
-  message: string;
-  details: string | null;
-  hint: string | null;
-  code: string;  // PostgreSQL error code
-}
+## Primary references
 
-// Handle errors in application code
-const { data, error } = await supabase.from('posts').select('*');
-if (error) {
-  switch (error.code) {
-    case '42501': // insufficient_privilege — RLS blocking
-      console.error('RLS policy missing or too restrictive');
-      break;
-    case '23505': // unique_violation
-      console.error('Duplicate record:', error.details);
-      break;
-    case '23503': // foreign_key_violation
-      console.error('Referenced record does not exist');
-      break;
-    case '57014': // statement_timeout
-      console.error('Query timed out — add index or optimize');
-      break;
-    default:
-      console.error('Supabase error:', error.message);
-  }
-}
-```
+Check the installed version and current project configuration when applying these:
 
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io) | [jeremylongshore.com](https://jeremylongshore.com)*
+- [PostgREST error meanings](https://docs.postgrest.org/en/stable/references/errors.html)
+- [PostgreSQL SQLSTATE codes](https://www.postgresql.org/docs/current/errcodes-appendix.html)
+- [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits)
+- [Realtime limits](https://supabase.com/docs/guides/realtime/limits)
+- [Edge Function limits](https://supabase.com/docs/guides/functions/limits)
+- [Project usage and billing](https://supabase.com/docs/guides/platform/manage-your-usage)
+
+Keep the date and selected limits in the project's readiness record. Do not copy a
+plan-wide numeric matrix into this skill and treat it as permanent service policy.

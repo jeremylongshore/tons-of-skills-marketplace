@@ -7,8 +7,8 @@ description: |
   Supabase project for security and performance gaps. Trigger with "supabase
   production", "supabase go-live", "supabase launch checklist", "supabase prod
   ready", "deploy supabase", "supabase production readiness".
-allowed-tools: Read, Write, Edit, Bash(npx supabase:*), Bash(curl:*), Grep
-version: 1.55.0
+allowed-tools: Read, Grep, Glob, Write, Edit
+version: 1.56.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -24,283 +24,219 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Actionable 14-step checklist for taking a Supabase project to production, based
-on Supabase's official [production guide](https://supabase.com/docs/guides/deployment/going-into-prod).
-Each step below carries its verification checklist inline; the full SQL,
-TypeScript, and CLI commands for every step live in
-[references/step-commands.md](references/step-commands.md).
+Review a Supabase release through 14 checks covering authorization, credentials,
+connections, recovery, deployment and operations. Produce a project-specific
+readiness record with evidence and unresolved blockers. Review and local drafts
+come first; checking a box is not authorization to change a production account.
 
 ## Prerequisites
 
-- Supabase project on Pro plan or higher (required for PITR, network restrictions)
-- Separate production project (never share dev/prod)
-- `@supabase/supabase-js` v2+ installed
-- Supabase CLI installed (`npx supabase --version`)
-- Domain and DNS configured for custom domain
-- Deployment platform ready (Vercel, Netlify, Cloudflare, etc.)
+- Named project reference, environment, release revision and accountable owner
+- Project access appropriate to the inspection; production changes approved separately
+- Installed, pinned Supabase CLI and SDK versions with their matching documentation
+- Required application journeys, data classification, recovery targets and traffic budget
+- A disposable local/staging environment for migration and authorization tests
+
+## Authentication and change boundary
+
+Ordinary application requests use a publishable/anon project key plus the verified
+user session, including on the server. A server location does not justify an admin
+client. Reserve secret/service-role credentials for separately authorized server
+operations with explicit caller, target and eligibility checks; never put them in
+browser bundles, shell arguments, reports or logs.
+
+Before a remote write, deployment, reset, permission change or paid feature:
+record the exact project and resources, proposed diff, expected effect, cost basis
+and duration, verification plan, and rollback or teardown limits. Obtain explicit
+approval for that plan. Unknown prices or targets block execution. Local destructive
+tests also need an identified disposable database; never infer it from CLI linkage.
+
+Use Glob to locate migration and configuration files, Read to inspect approved
+non-secret inputs, and Grep to trace policy/client usage without printing secret
+values. Write the readiness record and proposed migration files; Edit only the
+reviewed local files. Remote commands use normal session permissions after the
+change boundary is satisfied. No broad shell command family is preapproved here.
 
 ## Instructions
 
-Work top to bottom. Every checkbox must be satisfied before go-live. Each step
-names the commands to run; copy them from
-[references/step-commands.md](references/step-commands.md).
+### Step 1: Review Data API access and RLS
 
-### Step 1: Enforce Row Level Security on ALL Tables
-
-RLS is the single most critical production requirement. Without it, any client
-with your anon key can read/write every row. Start with the audit query — it
-**must return zero rows** before going live:
-
-```sql
--- Find tables WITHOUT RLS enabled (must return zero rows before launch)
-SELECT schemaname, tablename, rowsecurity
-FROM pg_tables
-WHERE schemaname = 'public' AND rowsecurity = false;
-```
-
-Then `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` and add per-command policies —
-full `CREATE POLICY` patterns in [step-commands.md](references/step-commands.md).
-
-- [ ] RLS enabled on every public table (zero rows from audit query above)
-- [ ] SELECT, INSERT, UPDATE, DELETE policies defined for each table
-- [ ] Policies tested with both authenticated and anonymous roles
-- [ ] No tables use `USING (true)` without intent (public read tables only)
-
-### Step 2: Enforce Key Separation — Anon vs Service Role
-
-The `anon` key is safe for client-side code. The `service_role` key bypasses RLS
-entirely and must never leave server-side environments. See the two-client setup
-in [step-commands.md](references/step-commands.md).
-
-- [ ] Anon key used in all client-side code (`NEXT_PUBLIC_` prefix)
-- [ ] Service role key used only in server-side code (API routes, Edge Functions)
-- [ ] Service role key not in any client bundle (verify with `grep -r "service_role" dist/`)
-- [ ] Database password changed from the auto-generated default
-
-### Step 3: Configure Connection Pooling (Supavisor)
-
-Supabase uses Supavisor for pooling. Serverless functions (Vercel, Netlify,
-Cloudflare Workers) MUST use the pooled connection string (port 6543) to avoid
-exhausting the database connection limit — direct connections (port 5432) are for
-migrations and admin tasks only. Connection strings and client config in
+Inventory every exposed schema, table, view and function, its grants, and intended
+roles. RLS is necessary for client-accessible tables but does not replace grants,
+view/function review or tests. Start with the catalog queries in
 [step-commands.md](references/step-commands.md).
 
-- [ ] Application code uses pooled connection string (port 6543)
-- [ ] Direct connection reserved for migrations and admin tasks only
-- [ ] Connection string in deployment platform env vars (not hardcoded)
-- [ ] Verified pool mode: `transaction` for serverless, `session` for long-lived connections
+- [ ] Exposed surfaces and grants match the application access matrix
+- [ ] Applicable tables have RLS; each permitted operation has a reviewed policy
+- [ ] Anonymous, own-user, other-user and cross-tenant negative tests pass
+- [ ] Insert/update tests reject forged owner and tenant identifiers
 
-### Step 4: Enable Database Backups
+Do not add all CRUD policies merely to silence a denial, or change a function to
+`security definer` as an error workaround. Explain any intentional public access.
 
-Supabase provides automatic daily backups on Pro plan. Point-in-time recovery
-(PITR) enables granular restores.
+### Step 2: Verify client identity and secrets
 
-- [ ] Automatic daily backups enabled (Pro plan — verify in Dashboard > Database > Backups)
-- [ ] Point-in-time recovery configured (Dashboard > Database > Backups > PITR)
-- [ ] Tested restore procedure on a staging project (do not skip this)
-- [ ] Migration files committed to version control (`supabase/migrations/` directory)
-- [ ] `npx supabase db push` tested against a fresh project to verify migrations replay cleanly
+- [ ] Browser code contains only public project configuration
+- [ ] Server request clients preserve verified user identity and RLS
+- [ ] Admin credentials are isolated to reviewed administrative workflows
+- [ ] A redacting secret scan covers source and built artifacts; findings are reviewed
+- [ ] Secret rotation and incident ownership are documented
 
-### Step 5: Configure Network Restrictions
+A grep for the text `service_role` cannot prove a bundle contains no secret.
+Configuration and client boundaries are in [implementation.md](references/implementation.md).
 
-Restrict database access to known IP addresses. This prevents unauthorized direct
-database connections even if credentials leak.
+### Step 3: Select connection modes by workload
 
-- [ ] IP allowlist configured (Dashboard > Database > Network Restrictions)
-- [ ] Only deployment platform IPs and team office IPs are allowed
-- [ ] Verified that application still connects after restrictions applied
-- [ ] Documented which IPs are allowed and why
+The JavaScript Data API client uses an HTTPS project URL, not a PostgreSQL pooler
+URI. SQL drivers need a separately selected direct, session or transaction
+connection. Copy the actual host/mode from the project's connection settings.
 
-### Step 6: Configure Custom Domain
+- [ ] Long-lived services, migrations and serverless SQL clients have justified modes
+- [ ] Transaction-pooler clients avoid unsupported session assumptions
+- [ ] TLS verification and pool/concurrency budgets are explicit
+- [ ] No claim that every application must use the same pooler port
 
-A custom domain replaces the default `*.supabase.co` URLs with your brand domain
-for API and auth endpoints.
+See the [connection reference](references/step-commands.md).
 
-- [ ] Custom domain configured (Dashboard > Settings > Custom Domains)
-- [ ] DNS CNAME record added and verified
-- [ ] SSL certificate provisioned and active
-- [ ] Application code updated to use custom domain URL
-- [ ] OAuth redirect URLs updated to use custom domain
+### Step 4: Verify recovery capability
 
-### Step 7: Customize Auth Email Templates
+- [ ] Current backup coverage, retention and recovery limits are recorded
+- [ ] Required RPO/RTO are supported by a tested restore into an isolated target
+- [ ] Storage objects, external systems and writes after the restore point are accounted for
+- [ ] PITR, if required, has an approved entitlement, cost and restore procedure
 
-Default Supabase auth emails show generic branding. Customize them so users see
-your domain and brand.
+Do not equate a plan name or successful backup job with a tested recovery.
 
-- [ ] Confirmation email template customized (Dashboard > Auth > Email Templates)
-- [ ] Password reset email template customized
-- [ ] Magic link email template customized
-- [ ] Invite email template customized
-- [ ] Custom SMTP configured (Dashboard > Auth > SMTP Settings) — avoids rate limits and improves deliverability
-- [ ] Email confirmation enabled (Dashboard > Auth > Settings)
-- [ ] OAuth redirect URLs restricted to production domains only
-- [ ] Unused auth providers disabled
+### Step 5: Review network access
 
-### Step 8: Understand Rate Limits Per Tier
+- [ ] Database allowlists and TLS controls match the selected connection surfaces
+- [ ] Application access is tested from the actual runtime network
+- [ ] Data API authorization is reviewed separately; a database allowlist is not universal API protection
+- [ ] Proposed restriction changes include a rollback path that avoids locking out operators
 
-Supabase enforces rate limits that vary by plan. Hitting these in production
-causes 429 errors.
+### Step 6: Verify domain configuration
 
-| Resource | Free | Pro | Team |
-| ---------- | ------ | ----- | ------ |
-| API requests | 500/min | 1,000/min | 5,000/min |
-| Auth emails | 4/hour | 30/hour | 100/hour |
-| Realtime connections | 200 concurrent | 500 concurrent | 2,000 concurrent |
-| Edge Function invocations | 500K/month | 2M/month | 5M/month |
-| Storage bandwidth | 2GB/month | 250GB/month | Custom |
-| Database size | 500MB | 8GB | 50GB |
+- [ ] Default or custom domain choice is recorded; a paid custom domain is optional
+- [ ] DNS, TLS, callback URLs and cookie behavior match that choice
+- [ ] Custom-domain changes, if selected, have explicit cost and deployment approval
 
-- [ ] Rate limits documented for your plan tier
-- [ ] Client-side retry logic with exponential backoff for 429 responses
-- [ ] Auth email rate limits understood (use custom SMTP to increase)
-- [ ] Realtime connection limits planned for expected concurrent users
+### Step 7: Verify Auth delivery and redirects
 
-### Step 9: Review Monitoring Dashboards
+- [ ] Allowed redirect URLs, enabled providers and account-recovery flows are reviewed
+- [ ] Production email delivery uses an approved provider and tested configuration
+- [ ] Confirmation, invitation and recovery templates disclose no sensitive values
+- [ ] Auth limits are checked against the actual endpoint and email configuration
 
-Supabase provides built-in monitoring. Review these before launch to establish
-baselines, and deploy a health check endpoint (full route handler in
-[step-commands.md](references/step-commands.md)).
+### Step 8: Record limits and workload budgets
 
-- [ ] Dashboard > Reports reviewed (API requests, auth, storage, realtime)
-- [ ] Dashboard > Logs > API checked for error patterns
-- [ ] Dashboard > Database > Performance Advisor reviewed and recommendations applied
-- [ ] Health check endpoint deployed and monitored (uptime service)
-- [ ] Error tracking configured (Sentry, LogRocket, etc.)
-- [ ] Alerts set for: error rate spikes, high latency, connection pool exhaustion
+Read current project usage and the linked official limits, recording the date,
+endpoint, configuration and workload assumptions. Request throttling, concurrent
+connections and monthly billable allowances are different measurements.
 
-### Step 10: Deploy Edge Functions with Proper Env Vars
+- [ ] Separate budgets cover Auth, database connections, Realtime, Storage and Functions
+- [ ] Retries are bounded, deadline-aware and limited to safe/idempotent operations
+- [ ] Capacity tests use approved staging traffic and cannot trigger uncontrolled spend
+- [ ] No invented universal requests-per-minute table or automatic plan upgrade
 
-Edge Functions run on Deno Deploy. Set environment variables via the Supabase CLI
-or Dashboard, not hardcoded. Secret commands and a webhook function template in
-[step-commands.md](references/step-commands.md).
+See [limits and errors](references/errors.md); keep current values in the release
+record rather than freezing them into a reusable checklist.
 
-- [ ] All Edge Functions deployed to production (`npx supabase functions deploy`)
-- [ ] Environment secrets set via `npx supabase secrets set` (not hardcoded)
-- [ ] `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` available automatically (no need to set)
-- [ ] Edge Functions tested with `npx supabase functions serve` locally before deploying
-- [ ] CORS headers configured for Edge Functions that receive browser requests
+### Step 9: Verify monitoring and scoped readiness
 
-### Step 11: Verify Storage Bucket Policies
+- [ ] Logs redact credentials, personal data and raw query/error payloads
+- [ ] Error, latency, saturation and cost signals have owners and tested alerts
+- [ ] A bounded readiness probe checks a known expected result under its approved identity
+- [ ] Empty results, authorization errors and timeouts do not report readiness
 
-Storage buckets need explicit policies, similar to RLS on tables. Without
-policies, buckets are inaccessible (default deny). Inspection queries and example
-policies in [step-commands.md](references/step-commands.md).
+The [executable probe](references/examples.md)
+checks one synthetic database sentinel. It does not certify Auth, Storage,
+Realtime, tenant isolation or the entire application; verify those separately.
 
-- [ ] Each bucket has explicit SELECT/INSERT/UPDATE/DELETE policies
-- [ ] Public buckets are intentionally public (not accidentally open)
-- [ ] File size limits set per bucket (`file_size_limit` in bucket config)
-- [ ] Allowed MIME types restricted per bucket (`allowed_mime_types`)
-- [ ] User upload paths scoped to `auth.uid()` to prevent overwrites
+### Step 10: Review and deploy named Edge Functions
 
-### Step 12: Add Database Indexes on Frequently Queried Columns
+- [ ] Each handler verifies its caller or provider signature before business writes
+- [ ] Replay handling, event identity and failure responses match the provider contract
+- [ ] Browser-facing function CORS rules are reviewed; CORS does not authenticate callers
+- [ ] Secrets are supplied through an approved secret store or private env file
+- [ ] Local tests include rejected, malformed, duplicate and failed-delivery cases
+- [ ] The approved plan names exact functions, project, cost exposure and rollback
 
-Missing indexes are the leading cause of slow queries after launch. Add indexes on
-foreign keys, filter columns, and sort columns. Diagnostic queries (missing-index,
-slow-query, table-bloat) and index DDL in
-[step-commands.md](references/step-commands.md).
+Use [deployment guidance](references/step-commands.md).
+A generic parsed JSON payload is not an authenticated webhook. Reuse the reviewed
+`supabase-webhooks-events` contract instead of inventing a universal receiver.
 
-- [ ] Indexes on all foreign key columns
-- [ ] Indexes on columns used in WHERE, ORDER BY, and JOIN clauses
-- [ ] `pg_stat_statements` enabled for ongoing query monitoring
-- [ ] Performance Advisor reviewed (Dashboard > Database > Performance)
-- [ ] `statement_timeout` set for authenticated role to prevent runaway queries
-- [ ] Table bloat checked — VACUUM if dead tuple percentage > 10%
+### Step 11: Review Storage policy and delivery
 
-### Step 13: Apply Migrations with `npx supabase db push`
+- [ ] Public/private bucket intent and object-download behavior are verified
+- [ ] Upload/update/delete rights are limited to the required identities and paths
+- [ ] Another user's path, oversized files and forbidden types are rejected
+- [ ] Signed-URL lifetime, overwrite behavior and object retention are reviewed
 
-All schema changes must go through migration files, never manual Dashboard edits
-in production. Migration commands in
-[step-commands.md](references/step-commands.md).
+Public bucket downloads and object mutation policies are different controls.
+Examples in [examples.md](references/examples.md) are scoped starting points.
 
-- [ ] All schema changes in `supabase/migrations/` directory (version controlled)
-- [ ] `npx supabase db push` tested against a fresh project
-- [ ] Migration history matches between local and remote (`npx supabase migration list`)
-- [ ] Rollback migration prepared for risky schema changes
-- [ ] No manual schema edits in production Dashboard
+### Step 12: Review query performance
 
-### Step 14: Pre-Launch Final Verification
+- [ ] Representative staging queries meet explicit latency/concurrency targets
+- [ ] Index choices follow query plans and write/storage costs, not a universal rule
+- [ ] Timeouts and extension changes are reviewed for their exact scope
+- [ ] Vacuum/bloat evidence distinguishes dead tuples from actual reclaimable space
 
-Run the final linked-project verification commands in
-[step-commands.md](references/step-commands.md),
-then confirm:
+`EXPLAIN ANALYZE` executes the statement; do not use it on an unapproved write.
+Do not terminate sessions or change role-wide settings during a read-only review.
 
-- [ ] CORS settings match production domain (Dashboard > API > CORS)
-- [ ] Environment variables set correctly in deployment platform
-- [ ] Realtime enabled only on tables that need it (reduces connection usage)
-- [ ] Webhook endpoints registered and tested
-- [ ] Load test completed on staging (see `supabase-load-scale`)
-- [ ] SSL enforcement enabled (Dashboard > Database > Settings > SSL)
-- [ ] DNS and custom domain verified end-to-end
+### Step 13: Review and apply migrations
+
+- [ ] Migration files and intended SQL are reviewed at an immutable release revision
+- [ ] Replay and rollback/forward-repair tests use an identified disposable database
+- [ ] Linked-project identity, history and proposed remote changes are verified
+- [ ] Production apply has explicit approval and a recovery owner
+
+An empty rollback file does not reverse a deployment. CLI status shows the local
+stack, not proof of the production target. See
+[migration guidance](references/step-commands.md).
+
+### Step 14: Make the release decision
+
+Record each section as verified, blocked, or not applicable with a reason and
+owner. Exercise application journeys with ordinary identities, check alerts and
+recovery receipts, and compare deployed artifacts to the approved revision.
+A public provider status page is context, not evidence that this project works.
+
+Only the release owner can accept the remaining documented risks and approve
+launch. Missing evidence stays blocked; optional features may be not applicable.
 
 ## Output
 
-- All 14 checklist sections verified with zero unchecked items
-- RLS enforced on every public table with tested policies
-- Key separation verified (anon client-side, service_role server-side only)
-- Connection pooling via Supavisor (port 6543) for all application code
-- Backups, PITR, monitoring, Edge Functions, Storage policies, indexes all verified
-- Migrations applied cleanly via `npx supabase db push`
+- Fourteen-section readiness record with evidence, revision, target and owner
+- Explicit blockers, conditional feature decisions and approved change plans
+- Offline/staging results distinguished from live production verification
+- Deployment/rollback receipts only for actions actually approved and performed
 
 ## Error Handling
 
-Common go-live failures and their fixes. Full catalog (with HTTP status codes,
-alert thresholds, and a Supabase error-code `switch` handler) in
-[references/errors.md](references/errors.md).
-
-| Issue | Cause | Solution |
-| ------- | ------- | ---------- |
-| `403 Forbidden` on all API calls | RLS enabled but no policies created | Add SELECT/INSERT/UPDATE/DELETE policies for each role |
-| `429 Too Many Requests` | Plan rate limit exceeded | Upgrade plan or implement client-side backoff with retry |
-| Connection timeout under load | Using direct connection in serverless | Switch to pooled connection string (port 6543) |
-| Auth emails not delivered | Default SMTP rate-limited | Configure custom SMTP provider (SendGrid, Resend, Postmark) |
-| `PGRST301` permission denied | Service role key used where anon expected | Check client initialization — use anon key for client-side |
-| Storage upload fails | Missing bucket policy or size limit exceeded | Add INSERT policy and check `file_size_limit` on bucket |
-| Slow queries after launch | Missing indexes on filter/join columns | Run Performance Advisor and add indexes per Step 12 |
-| Migration conflicts | Manual Dashboard edits diverged from migration files | Run `npx supabase db diff` to capture drift, then commit |
+Use [errors.md](references/errors.md) to distinguish insufficient privilege,
+invalid JWTs, singular-response errors, quota exhaustion and transport failures.
+Do not elevate privileges, widen policies or retry writes blindly to make a probe
+look healthy. Stop and preserve a sanitized partial receipt when a step fails.
 
 ## Examples
 
-Lean patterns below; complete, copy-paste versions (Next.js client setup, health
-check endpoint, full RLS policy set, storage policies, Edge Functions, rollback)
-in [references/examples.md](references/examples.md).
-
-### RLS Policy Pattern
-
-```sql
-ALTER TABLE public.posts ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public read published" ON public.posts
-  FOR SELECT USING (status = 'published');
-CREATE POLICY "Authors manage own" ON public.posts
-  FOR ALL USING (auth.uid() = author_id)
-  WITH CHECK (auth.uid() = author_id);
-```
-
-### Rollback
-
-```bash
-npx supabase migration new rollback_bad_change  # Create reversal SQL
-npx supabase db push                             # Apply rollback
-# For data: Dashboard > Database > Backups > PITR
-# For app: vercel rollback / netlify deploy --prod
-```
+- [examples.md](references/examples.md): bounded readiness probe, policy patterns and rejection cases
+- [step-commands.md](references/step-commands.md): scoped inspection and approved deployment sequence
+- [implementation.md](references/implementation.md): configuration inventory and release record
 
 ## Resources
 
-- [references/step-commands.md](references/step-commands.md) — Full SQL/TypeScript/CLI for every step
-- [references/examples.md](references/examples.md) — Complete copy-paste code patterns
-- [references/errors.md](references/errors.md) — Error catalog + alert thresholds
-- [references/implementation.md](references/implementation.md) — Pre-deploy config + post-launch monitoring
-- [Going to Production](https://supabase.com/docs/guides/deployment/going-into-prod) — Official production checklist
-- [Maturity Model](https://supabase.com/docs/guides/deployment/maturity-model) — Project lifecycle stages
-- [Shared Responsibility Model](https://supabase.com/docs/guides/deployment/shared-responsibility-model) — What Supabase manages vs. what you manage
-- [Connection Pooling](https://supabase.com/docs/guides/database/connecting-to-postgres#connection-pooler) — Supavisor configuration
-- [RLS Guide](https://supabase.com/docs/guides/database/postgres/row-level-security) — Policy patterns and examples
-- [Edge Functions](https://supabase.com/docs/guides/functions) — Serverless Deno functions
-- [Storage](https://supabase.com/docs/guides/storage) — File storage with policies
+- [Production guide](https://supabase.com/docs/guides/deployment/going-into-prod)
+- [Connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres)
+- [Database functions and privileges](https://supabase.com/docs/guides/database/functions)
+- [Auth limits](https://supabase.com/docs/guides/auth/rate-limits)
+- [Function secrets](https://supabase.com/docs/guides/functions/secrets)
+- [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
 ## Next Steps
 
-- For SDK version upgrades, see `supabase-upgrade-migration`
-- For load testing before launch, see `supabase-load-scale`
-- For monitoring in production, see `supabase-monitoring`
-- For Edge Function patterns, see `supabase-edge-functions`
+Use `supabase-observability` for ongoing monitoring, `supabase-load-scale` for
+approved capacity tests, `supabase-webhooks-events` for provider-specific delivery,
+and `supabase-upgrade-migration` for dependency upgrades.

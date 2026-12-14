@@ -32,7 +32,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     }
 
     .page-description {
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       font-size: 1rem;
     }
 
@@ -45,9 +45,9 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     .comparison-choices :global(button) {
       min-height: 44px;
       padding: 0.75rem 1rem;
-      border: 1px solid var(--brand-mid-gray);
-      background: var(--brand-light);
-      color: var(--brand-dark);
+      border: 1px solid var(--ink-2);
+      background: var(--panel-2);
+      color: var(--ink);
       font: inherit;
       cursor: pointer;
     }
@@ -56,7 +56,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     .empty-state {
       text-align: center;
       padding: 4rem 2rem;
-      background: var(--brand-light);
+      background: var(--panel-2);
       border-radius: 0;
       margin: 2rem 0;
     }
@@ -69,7 +69,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     }
 
     .empty-text {
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       margin: 0 0 1.5rem;
     }
 
@@ -79,7 +79,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       gap: 0.5rem;
       padding: 0.75rem 1.5rem;
       background: var(--primary);
-      color: #0a0a0c;
+      color: var(--bg);
       text-decoration: none;
       border-radius: 0;
       font-weight: 600;
@@ -88,7 +88,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     }
 
     .empty-cta:hover {
-      background: var(--primary-dark);
+      text-decoration: underline;
     }
 
     /* Comparison Table */
@@ -111,14 +111,14 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     .compare-table td {
       padding: 1rem 1.25rem;
       text-align: left;
-      border-bottom: 1px solid var(--brand-light-gray);
+      border-bottom: 1px solid var(--rule);
     }
 
     .compare-table th {
-      background: var(--brand-light);
+      background: var(--panel-2);
       font-weight: 600;
       font-size: 0.9rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       font-family: var(--font-body);
       white-space: nowrap;
     }
@@ -128,12 +128,12 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       position: sticky;
       left: 0;
       z-index: 1;
-      background: var(--brand-light);
+      background: var(--panel-2);
     }
 
     .compare-table td:first-child {
       font-weight: 600;
-      color: var(--brand-dark);
+      color: var(--ink);
       position: sticky;
       left: 0;
       background: var(--card);
@@ -161,7 +161,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       padding: 2px 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--rule);
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-size: 11px;
       font-weight: 500;
       font-family: var(--font-mono);
@@ -170,7 +170,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     .plugin-name {
       font-size: 1.1rem;
       font-weight: 700;
-      color: var(--brand-dark);
+      color: var(--ink);
       text-decoration: none;
     }
 
@@ -180,18 +180,18 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
 
     .remove-btn {
       background: none;
-      border: 1px solid var(--brand-light-gray);
+      border: 1px solid var(--rule);
       padding: 0.3rem 0.6rem;
       border-radius: 0;
       font-size: 0.75rem;
       cursor: pointer;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       transition: all 0.2s;
     }
 
     .remove-btn:hover {
-      border-color: #dc2626;
-      color: #dc2626;
+      border-color: var(--alert);
+      color: var(--alert);
     }
 
     /* Cell content styles */
@@ -202,13 +202,13 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       border-radius: var(--radius-sm);
       font-size: 11px;
       font-family: var(--font-mono);
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       text-transform: capitalize;
     }
 
     .cell-description {
       font-size: 0.9rem;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       line-height: 1.5;
       max-width: 250px;
     }
@@ -221,11 +221,11 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
 
     .tool-tag {
       border: 1px solid var(--rule);
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       padding: 2px 8px;
       border-radius: var(--radius-sm);
       font-size: 11px;
-      font-family: 'JetBrains Mono', 'Monaco', 'Menlo', monospace;
+      font-family: var(--font-mono);
     }
 
     .cell-install {
@@ -235,12 +235,12 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     }
 
     .install-code {
-      background: #1a1a1a;
-      color: #22c55e;
+      background: var(--bg);
+      color: var(--ink);
       padding: 0.5rem 0.75rem;
       border-radius: 0;
       font-size: 0.8rem;
-      font-family: 'Monaco', 'Menlo', monospace;
+      font-family: var(--font-mono);
       white-space: nowrap;
       overflow-x: auto;
     }
@@ -251,7 +251,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       gap: 0.3rem;
       padding: 0.35rem 0.6rem;
       background: var(--primary);
-      color: #0a0a0c;
+      color: var(--bg);
       border: none;
       border-radius: 0;
       font-size: 0.75rem;
@@ -261,11 +261,11 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     }
 
     .copy-btn:hover {
-      background: var(--primary-dark);
+      text-decoration: underline;
     }
 
     .cell-na {
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       font-style: italic;
       font-size: 0.85rem;
     }
@@ -292,10 +292,10 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       align-items: center;
       gap: 0.5rem;
       padding: 1rem;
-      background: var(--brand-light);
-      border: 2px dashed var(--brand-light-gray);
+      background: var(--panel-2);
+      border: 2px dashed var(--rule);
       border-radius: 0;
-      color: var(--brand-mid-gray);
+      color: var(--ink-2);
       text-decoration: none;
       transition: all 0.2s;
     }
@@ -339,17 +339,17 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
     .action-btn.primary {
       background: var(--primary);
       border: none;
-      color: #0a0a0c;
+      color: var(--bg);
     }
 
     .action-btn.primary:hover {
-      background: var(--primary-dark);
+      text-decoration: underline;
     }
 
     .action-btn.secondary {
       background: var(--card);
-      border: 1px solid var(--brand-light-gray);
-      color: var(--brand-dark);
+      border: 1px solid var(--rule);
+      color: var(--ink);
     }
 
     .action-btn.secondary:hover {
@@ -472,6 +472,7 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
   <script type="application/json" id="compare-ambiguous-data" set:html={JSON.stringify(comparisonLookup.ambiguous).replace(/</g, '\\u003c')} />
   <script>
   import { comparisonKey, resolveComparison, savedComparisonReferences } from '../lib/comparison.mjs';
+  import { MARKETPLACE_ID } from '../lib/install.js';
   (function () {
     const itemsMap = JSON.parse(document.getElementById('compare-items-data').textContent);
 
@@ -620,7 +621,9 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
       }
 
       // Install command
-      const installCmd = `/plugin install ${item.name}@claude-code-plugins-plus`;
+      // A skill is installed by installing the plugin that carries it.
+      const installTarget = item.type === 'skill' && item.parentPlugin ? item.parentPlugin.name : item.name;
+      const installCmd = `/plugin install ${installTarget}@${MARKETPLACE_ID}`;
       installEl.innerHTML = `
         <div class="cell-install">
           <code class="install-code">${esc(installCmd)}</code>
@@ -680,8 +683,8 @@ const comparisonLookup = buildComparisonLookup(searchIndex.items);
         bottom: 2rem;
         left: 50%;
         transform: translateX(-50%);
-        background: #1a1a1a;
-        color: white;
+        background: var(--ink);
+        color: var(--bg);
         padding: 0.75rem 1.25rem;
         border-radius: 0;
         font-size: 0.9rem;

@@ -28,6 +28,13 @@ on:
   workflow_run:
     workflows: ['Validate Plugins']
     types: [completed]
+    # Only completions on main start this workflow. Without the filter every
+    # pull-request run of Validate Plugins started a run here too. Those runs
+    # could never publish (the guard job refuses them), but each one entered
+    # the concurrency group below and cancelled the run already queued behind
+    # an approval, before any of its jobs started. The guard job still checks
+    # the event, branch and conclusion: a fork branch can be named main.
+    branches: [main]
 
 permissions:
   actions: read
@@ -119,6 +126,8 @@ jobs:
         with:
           ref: ${{ needs.guard.outputs.sha }}
           fetch-depth: 0
+          # Release tags decide which versions are already released.
+          fetch-tags: true
 
       - name: Build change list
         id: build
@@ -126,14 +135,18 @@ jobs:
           set -euo pipefail
           PUBLISH_SHA='${{ needs.guard.outputs.sha }}'
           test "$(git rev-parse HEAD)" = "$PUBLISH_SHA"
-          # Compare the exact published commit with its first parent. This
-          # preserves files introduced by a merge commit and never resolves a
-          # moving main branch.
-          if git rev-parse "$PUBLISH_SHA^1" >/dev/null 2>&1; then
-            git diff --name-only "$PUBLISH_SHA^1" "$PUBLISH_SHA" > /tmp/changed.txt
-          else
-            git diff-tree --root --no-commit-id --name-only -r "$PUBLISH_SHA" > /tmp/changed.txt
-          fi
+          # Compare the exact published commit with one fixed older commit on
+          # main, the floor recorded in scripts/ci/publish-window.json, and
+          # leave out versions that already carry a release tag. Comparing
+          # with the parent commit lost a package whenever the run for its
+          # commit never published (cancelled, superseded or never approved),
+          # because no later run looked at that commit again. Versions last
+          # changed before the floor are never picked up here. The script
+          # refuses a floor that is not on this commit's first-parent line.
+          FLOOR=$(jq -er '.floor | select(type == "string" and test("^[a-f0-9]{40}$"))' scripts/ci/publish-window.json)
+          git cat-file -e "${FLOOR}^{commit}"
+          echo "Comparing with floor $FLOOR"
+          git diff --name-only "$FLOOR" "$PUBLISH_SHA" > /tmp/changed.txt
           # Map to plugin directories (plugins/<category>/<slug>/...)
           awk -F/ '/^plugins\// && NF>=3 {print $1"/"$2"/"$3}' /tmp/changed.txt | sort -u > /tmp/plugin-dirs.txt
           # Some plugin dirs are nested deeper (saas-packs/skill-databases/*) — handle
@@ -148,18 +161,39 @@ jobs:
             --changed-files /tmp/changed.txt \
             --scope '@intentsolutionsio/' \
             --require-version-change "$PUBLISH_SHA" \
+            --since-floor "$FLOOR" \
             --json > /tmp/publish-report.json
           jq -r '.mirrorSkipped[] | "Mirror skipped: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           jq -r '.refused[] | "Refused: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           jq -r '.unchangedVersionSkipped[] | "Unchanged version skipped: \(.name)@\(.version)"' /tmp/publish-report.json
+          jq -r '.releaseTagSkipped[] | "Release tag exists, skipped: \(.name)@\(.version)"' /tmp/publish-report.json
+          jq -r '.identityChangedSkipped[] | "::warning::Renamed since the floor, not published automatically: \(.name)@\(.version)"' /tmp/publish-report.json
           jq -r '.firstPartyCandidates[] | "First-party candidate: \(.name)@\(.version)"' /tmp/publish-report.json
-          jq -c '.firstPartyCandidates' /tmp/publish-report.json > /tmp/packages.json
+
+          # Ask the public registry about those versions. This can remove a
+          # candidate (already on npm, so approving would publish nothing) and
+          # can report a tagged version that never reached npm. It cannot add
+          # a candidate. No credentials are involved.
+          node scripts/publish-registry-check.mjs /tmp/publish-report.json > /tmp/registry-check.json
+          jq -r '.alreadyOnNpm[] | "Already on npm, skipped: \(.name)@\(.version)"' /tmp/registry-check.json
+          jq -r '.taggedNotOnNpm[] | "::warning::Tagged but not on npm, bump the patch version to retry: \(.name)@\(.version)"' /tmp/registry-check.json
+          jq -r '.lookupFailed[] | "Registry gave no clear answer (\(.list)): \(.name)@\(.version)"' /tmp/registry-check.json
+          jq -c '.publish' /tmp/registry-check.json > /tmp/packages.json
 
           COUNT=$(jq length /tmp/packages.json)
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
           echo "packages_json=$(jq -c . /tmp/packages.json)" >> "$GITHUB_OUTPUT"
           echo "Publish candidates: $COUNT"
           jq -r '.[] | "  \(.name)@\(.version)"' /tmp/packages.json
+          # The person approving the publish job sees this list on the run page.
+          {
+            echo "### Packages this run will publish if approved: $COUNT"
+            echo ""
+            jq -r '.[] | "- `\(.name)@\(.version)`"' /tmp/packages.json
+            echo ""
+            jq -r '.taggedNotOnNpm[] | "- Needs a person, tagged but not on npm: `\(.name)@\(.version)`"' /tmp/registry-check.json
+            jq -r '.identityChangedSkipped[] | "- Needs a person, renamed since the floor: `\(.name)@\(.version)`"' /tmp/publish-report.json
+          } >> "$GITHUB_STEP_SUMMARY"
 
   publish:
     name: Publish candidates (skip if version already on npm)

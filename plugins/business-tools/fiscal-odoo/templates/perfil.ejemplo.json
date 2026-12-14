@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "resuelto_el": "2026-01-15",
+  "empresa": {
+    "nombre_corto": "ejemplo",
+    "nif": "B12345674",
+    "forma_juridica": "SL",
+    "id_odoo": null
+  },
+  "odoo": {
+    "version": "19.0",
+    "modo": "mcp_escritura",
+    "modelos_aeat": "oca",
+    "importacion_extractos": ["n43", "csv"]
+  },
+  "fiscal": {
+    "periodicidad_303": "trimestral",
+    "sii": false,
+    "prorrata": false,
+    "recargo_equivalencia": false,
+    "modelos": ["303", "111", "349", "347", "390", "190"],
+    "umbral_revision": 1000.0,
+    "criterios_gestor": [
+      {"fecha": "2026-01-15", "texto": "Ejemplo: las cuotas de asociaciones van a la 629."}
+    ]
+  },
+  "diarios": {
+    "compras": {"id": null, "codigo": "FACTU", "nombre": "Facturas de proveedores"},
+    "ventas": {"id": null, "codigo": "FAC", "nombre": "Facturas de clientes"},
+    "varios": {"id": null, "codigo": "VAR", "nombre": "Operaciones varias"},
+    "bancos": [
+      {"id": null, "nombre": "Banco principal", "cuenta_banco": "572001", "cuenta_transitoria": "572998"}
+    ]
+  },
+  "cuentas": {
+    "iva_soportado": {"codigo": "472000", "id": null},
+    "iva_repercutido": {"codigo": "477000", "id": null},
+    "hp_acreedora_iva": {"codigo": "475000", "id": null},
+    "hp_acreedora_retenciones": {"codigo": "475100", "id": null},
+    "hp_deudora_iva": {"codigo": "470000", "id": null},
+    "socios": {"codigo": "551000", "id": null},
+    "partidas_pendientes": {"codigo": "555000", "id": null},
+    "capital": {"codigo": "100000", "id": null},
+    "servicios_bancarios": {"codigo": "626000", "id": null},
+    "diferencias_negativas_cambio": {"codigo": "668000", "id": null},
+    "diferencias_positivas_cambio": {"codigo": "768000", "id": null},
+    "proveedores": {"codigo": "400000", "id": null},
+    "clientes": {"codigo": "430000", "id": null},
+    "pagos_pendientes": {"codigo": "572003", "id": null}
+  },
+  "impuestos": {
+    "IVA_21_S": {"id": null, "nombre": "21% S", "sufijo": "account_tax_template_p_iva21_sc"},
+    "ISP_INTRACOM_S": {"id": null, "nombre": "21% EU S", "sufijo": "account_tax_template_p_iva21_sp_in"},
+    "ISP_EXTRACOM_S": {"id": null, "nombre": "21% EX S", "sufijo": "account_tax_template_p_iva21_sp_ex"},
+    "IRPF_15": {"id": null, "nombre": "15% WHI", "sufijo": "account_tax_template_p_irpf15"},
+    "VENTA_21_S": {"id": null, "nombre": "21% S", "sufijo": "account_tax_template_s_iva21s"},
+    "VENTA_EXTRA_S": {"id": null, "nombre": "0% S NS", "sufijo": "account_tax_template_s_iva_ns"}
+  },
+  "posiciones_fiscales": {
+    "l10n_es_domestic_fiscal_position": {"id": null, "nombre": "Régimen nacional"},
+    "fp_intra": {"id": null, "nombre": "Régimen intracomunitario"},
+    "fp_extra": {"id": null, "nombre": "Régimen extracomunitario"}
+  },
+  "casillas": {}
+}

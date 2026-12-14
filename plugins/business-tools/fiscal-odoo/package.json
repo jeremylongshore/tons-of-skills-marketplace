@@ -1,0 +1,40 @@
+{
+  "name": "@intentsolutionsio/fiscal-odoo",
+  "private": true,
+  "version": "1.0.6",
+  "description": "Contabilidad e impuestos de empresas españolas en Odoo: registro de facturas con su caso fiscal, conciliación bancaria, preparación y cuadre de los modelos 303, 111 y 349, y cierre del trimestre. Func",
+  "keywords": [
+    "odoo",
+    "contabilidad",
+    "fiscalidad",
+    "iva",
+    "irpf",
+    "modelo-303",
+    "modelo-111",
+    "modelo-349",
+    "conciliacion-bancaria",
+    "pgc",
+    "espana",
+    "mcp",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/business-tools/fiscal-odoo"
+  },
+  "homepage": "https://tonsofskills.com/plugins/fiscal-odoo",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Bitclick",
+    "url": "https://github.com/bitclick-solution"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

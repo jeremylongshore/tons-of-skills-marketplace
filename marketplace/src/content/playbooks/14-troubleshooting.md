@@ -2,8 +2,6 @@
 title: "Troubleshooting Guide"
 description: "Debug common Claude Code plugin issues. Skill activation failures, validation errors, build problems, and performance issues with step-by-step fixes."
 category: "Operations"
-wordCount: 2000
-readTime: 10
 featured: false
 order: 14
 tags: ["troubleshooting", "debugging", "errors", "fix", "support"]
@@ -50,11 +48,12 @@ user-invocable: true</code></pre>
 
 <h3>3. Plugin not installed or loaded</h3>
 
-<pre><code class="language-bash"># Check if the plugin is installed
-/plugins
+<pre><code class="language-bash"># Check if the plugin is installed: open the panel, look under Installed
+/plugin
 
-# Reinstall if missing
-/plugin marketplace add jeremylongshore/claude-code-plugins</code></pre>
+# Add the marketplace if it is missing, then install the plugin
+/plugin marketplace add jeremylongshore/claude-code-plugins
+/plugin install plugin-name@claude-code-plugins-plus</code></pre>
 
 <h3>4. Frontmatter parsing error</h3>
 
