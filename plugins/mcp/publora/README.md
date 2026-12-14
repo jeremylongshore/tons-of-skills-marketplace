@@ -2,7 +2,7 @@
 
 Draft, schedule and publish social posts from Claude Code to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram.
 
-The plugin bundles the hosted [Publora](https://publora.com) MCP server (`https://mcp.publora.com/mcp`) and nine skills that know each platform's limits and formatting rules. You sign in to Publora with OAuth the first time a tool runs. No API key to paste.
+The plugin works with the hosted [Publora](https://publora.com) MCP server (`https://mcp.publora.com/mcp`) and has nine skills that know each platform's limits and formatting rules. You sign in to Publora with OAuth the first time a tool runs. No API key to paste.
 
 ## Install
 
@@ -44,7 +44,7 @@ Posts are created as drafts unless you ask for a time or to publish now. The ski
 
 ## What the plugin touches
 
-- Network: `https://mcp.publora.com/mcp` only (declared in `.mcp.json` when installed from this repository, otherwise added by you with `claude mcp add`)
+- Network: `https://mcp.publora.com/mcp` only. Installed from this repository, the plugin adds that server for you; from another marketplace, you add it yourself with `claude mcp add`.
 - No scripts, hooks or local files
 
 ## Source

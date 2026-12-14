@@ -987,13 +987,13 @@
     },
     "publora": {
       "repo": "publora-team/claude-code-publora",
-      "resolved_ref": "623edaf2be3cfbec53198cc94096224a0b6ca5f5",
-      "locked_at": "2026-12-14T10:01:35.261Z",
+      "resolved_ref": "72ae0ffcfb1036744bae2b7881771bed7bd8f8b0",
+      "locked_at": "2026-12-14T10:02:44.624Z",
       "files": {
         ".claude-plugin/icon.png": "sha256:911c0538fde71d665dc2687f3ef8dec4809f36b9d7516e4acce9292db2b42bb9",
         ".claude-plugin/plugin.json": "sha256:799ae6eac5350bc896be2344d54277938e3b69bcc6628672a10efd03850ae2af",
         "LICENSE": "sha256:7e1c2d0c7ea8bba3cccf8986a0bdc012fad44fe482ee7d7216c242cffa75f1b3",
-        "README.md": "sha256:1da47784ec3a7d10b9974a039a893c8a6478f91d2a5bb4d5c820ea49d2d98743",
+        "README.md": "sha256:9833baf39d8c4b4c4866acaadda867041b0695bfb64238a63b743d487748c1d9",
         "skills/bluesky-post/SKILL.md": "sha256:54fbcdf3dfc949091f18e39be28dce2ce9f8a70d981c7e011497f3a1ad268606",
         "skills/bluesky-post/references/setup.md": "sha256:b433a14a01914b288f4ecfadb394a2b5cffd0fb2a9397cf5737251cb6b891c54",
         "skills/bluesky-post/references/tools.md": "sha256:ec56d0214ed6fe98b0b62d43dd5aac5c7343d1bed913506fbf479941ebcced84",
