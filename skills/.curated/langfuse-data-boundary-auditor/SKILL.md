@@ -1,132 +1,136 @@
 ---
 name: langfuse-data-boundary-auditor
 description: |
-  Audit supplied Langfuse observation payloads for unapproved fields, incomplete
-  cursor coverage and retention evidence gaps. Separate project retention from
-  Cloud access windows and dataset/audit/external-copy scope. Use when reviewing this evidence. Trigger with "review a
-  Langfuse debug export", "did anonymization leave metadata?" or "does retention
-  cover all these Langfuse records?".
+  Audit Langfuse observation payloads for fields outside a reviewed field policy,
+  incomplete cursor coverage and retention evidence gaps, capturing the evidence
+  with read-only API calls. Separate project retention from Cloud access windows
+  and dataset/audit/external-copy scope. Use when reviewing what Langfuse stores.
+  Trigger with "review a Langfuse debug export", "did anonymization leave
+  metadata?" or "does retention cover all these Langfuse records?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, data-boundaries, retention, privacy-review, diagnostics]
-compatibility: Python 3.10+ standard library; supplied native project and observation JSON evidence. No credentials, networking, masking or deletion is performed.
-argument-hint: '[boundary-review.json]'
+compatibility: Python 3.10+ standard library. Capture reads the Langfuse public API with a project key (GET only); the audit runs offline.
+argument-hint: '[--from ISO --to ISO --policy policy.json]'
 ---
 
 # Langfuse Data Boundary Auditor
 
 ## Overview
 
-Compare supplied observation response fields with an explicitly reviewed owner
-policy and identify project/retention/coverage gaps. Unknown fields, empty
-containers and nested metadata are still data. A matching field policy is not
-anonymization, permission to publish, proof of deletion or legal compliance.
+Find out which observation fields Langfuse actually holds for one project and time window,
+compare them with a field policy the data owner approved, and report retention and coverage
+gaps. The output is a finding ledger of counts and path hashes; it never echoes payload values.
 
-This operator produces an evidence ledger. It never creates an export, rewrites
-customer data, rotates credentials, changes retention or deletes records.
+**Boundaries, stated once.** Every call is a GET. Nothing is masked, exported, rotated or
+deleted. The capture file holds raw prompts, completions and metadata, so it is written with
+mode 0600 and must stay private. A clean result means "matches the supplied policy" for the
+captured selection only: it is not PII detection, anonymization, proof of deletion or a
+compliance certification.
 
 ## Prerequisites
 
-- The reviewed purpose, project and absolute selection window.
-- A privately reviewed field allowlist, evidence-age bound and retention limit.
-- Native project lookup and observation pages with stable queries and cursor
-  metadata, using the [receipt contract](references/receipt-contract.md).
-- Separate access, dataset, audit-log, external-copy and retention-execution
-  review references, or explicit gaps for missing evidence.
-- Python 3.10+ and authorization to inspect the supplied material.
-
-Offline analysis needs no authentication. Any separate read needs existing
-approved scope; a user role or key prefix does not establish API permissions.
-Keep the original receipt private even when its diagnostic output contains hashes.
+- `LANGFUSE_BASE_URL` (EU `https://cloud.langfuse.com`, US `https://us.cloud.langfuse.com`,
+  JP `https://jp.cloud.langfuse.com`, HIPAA `https://hipaa.cloud.langfuse.com`, or self-hosted),
+  `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`. Optional `LANGFUSE_PROJECT_ID` and `LANGFUSE_AUTH`.
+- A **project-scoped** API key pair for the project under review (the capture refuses a key that
+  sees more than one project).
+- A field policy JSON approved by the data owner, and optionally a JSON of private coverage
+  review references. Formats: [receipt contract](references/receipt-contract.md).
+- An explicit, closed time window of at most 90 days.
 
 ## Instructions
 
-### Step 1: Define what is being reviewed
+### Step 1: Probe access
 
-Identify the exact captured observation selection and intended use. Preserve
-the source artifacts and mapping receipt. Do not present one page, a filtered
-query or an API access window as a complete historical project inventory.
-
-State which stores and exports are outside this scan. Project lookup and review
-references are supplied evidence; the helper does not independently authenticate
-them or inspect the referenced controls.
-
-### Step 2: Review the field policy before scanning
-
-Use exact JSON Pointer leaf paths with `~1` and `~0` escaping. The local `*`
-extension matches array positions only, not arbitrary object keys or subtrees.
-Empty objects, arrays and null remain leaves. Read the
-[contract](references/receipt-contract.md) before approving paths.
-
-Do not expand the allowlist automatically after a failure. A permitted string
-can still contain secrets or personal data; field approval is not value-level
-PII detection. Regex replacement, object spread and late updates cannot prove
-that raw content was never transmitted.
-
-### Step 3: Run the bounded audit
-
-```sh
-python3 scripts/audit-boundary.py private-boundary-review.json
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-boundary.py" --probe-only
 ```
 
-Run from this skill's directory. Inspect unapproved path hashes/counts, project
-and window correspondence, query stability, terminal cursors, capture age and
-declared collection completeness. Resolve path hashes privately against the
-original evidence; do not copy raw keys or values into a shared report.
+`probe-ok` lists the projects the key can see. On failure stop and report the `error` code:
+`missing-configuration` (names the unset variable), `unauthorized` (wrong key pair or region URL),
+`forbidden` (key cannot read projects), `not-found` (older self-hosted version).
 
-### Step 4: Assess retention and other-store coverage
+### Step 2: Capture the observation pages
 
-An omitted, null or zero `retentionDays` does not establish configured deletion.
-Positive configuration must fit the reviewed owner bound, but configuration
-alone is not evidence that deletion executed. Cloud access windows limit reads;
-they are not deletion policies.
+```bash
+# One closed window: --from inclusive, --to exclusive and already in the past.
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-boundary.py" \
+  --from "$WINDOW_START" --to "$WINDOW_END" \
+  --policy policy.json --coverage-reviews coverage.json \
+  --out "$HOME/private/boundary-receipt.json"
+```
 
-Review saved dataset items, audit logs and external copies separately. Missing
-coverage references remain findings; present references still require actual
-evidence review. Trace deletion or retention cannot be generalized into a claim
-that all copies of a person's data are gone.
+This reads `GET /api/public/projects` (kept as `project_lookup`) and walks
+`GET /api/public/v2/observations` with one fixed query, following `meta.cursor`. Field groups
+default to `core,basic,io,metadata` so input, output and metadata paths are visible; add
+`--trace-id` to scope to one trace. Defaults are `--limit 100` and `--max-pages 5`; raise them
+only as far as the review needs. Langfuse rate-limits per organization (Hobby 30, Core 100,
+Pro 1,000 requests a minute); the client waits on `429 Retry-After`.
 
-Source-side export-stage masking, permission enforcement and database/disk/blob
-encryption require their own evidence. Do not treat an `ENCRYPTION_KEY` setting
-as proof of full storage encryption or turn this report into a security/DoD
-certification.
+The summary prints counts only. `collection_complete: false` with `stop_reason` `max-pages` or
+`receipt-bound` means the selection was truncated. Existing files are refused unless `--force`.
 
-### Step 5: Return the bounded finding ledger
+### Step 3: Audit against the field policy
 
-For each finding record its fixed code, private evidence pointer, impact,
-confidence, missing coverage and next check. Keep selected-query correspondence,
-source-side exposure, configured retention and actual deletion evidence separate.
-Any remediation or destructive request requires its own authorized workflow.
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/audit-boundary.py" --reviewed-at now \
+  "$HOME/private/boundary-receipt.json" > boundary-review.json
+```
+
+`--reviewed-at now` makes the policy's `maximum_age_seconds` measure real evidence age. Exit 0
+matches the policy, 1 needs investigation, 2 held (fixed `code` on stderr).
+
+### Step 4: Interpret
+
+Use `Read` on `boundary-review.json` (never on the raw receipt) and map each finding:
+
+- `unapproved-payload-leaf`: fields the policy does not approve. Resolve each `path_sha256`
+  privately against the receipt; never widen the policy just to pass.
+- `cursor-not-exhausted` or `collection-declared-incomplete`: the selection is partial.
+- `configured-retention-not-established`: the projects response had no positive
+  `retentionDays`. A UI access window is not a deletion policy.
+- `*-review-unavailable`: dataset items, audit logs, external copies, permissions or retention
+  execution were not reviewed; project retention does not cover them.
+
+Approved `input` and `output` arrive as raw strings, so their contents need value-level review.
+See [worked example](references/worked-example.md).
 
 ## Output
 
-Return `langfuse-boundary-review.json` and a supplied-data summary of field-policy
-correspondence, unapproved leaf/path counts, selection completeness, configured
-retention and independent coverage gaps. `matches-supplied-policy` is limited to
-the supplied payload and policy; it does not authorize sharing the input.
+- A private receipt (raw payloads, mode 0600) and `boundary-review.json` with status, counts,
+  findings, unapproved path hashes, configured retention days and the input SHA-256.
+- A short summary separating policy correspondence, selection completeness, configured
+  retention and unreviewed stores. Delete the receipt when the review closes.
 
 ## Examples
 
-- **An anonymized export still contains nested metadata:** report unapproved
-  leaves, preserve the original evidence privately and review actual values;
-  do not declare the remaining payload anonymous.
-- **The UI shows only 30 days:** obtain the configured project retention
-  evidence and review other stores instead of claiming older records were deleted.
-- **Page one ends with a cursor:** retain incomplete-selection findings; do not
-  certify the export or deletion inventory as complete.
-- **Retention is configured, dataset review is absent:** report the configuration
-  separately from the unresolved dataset scope and execution evidence.
+- **"Did anonymization leave metadata?"**: capture with `io,metadata`, audit; nested metadata
+  keys outside the policy appear as unapproved paths.
+- **"The UI shows 30 days; is older data gone?"**: report `configured_retention_days` and the
+  missing `retention_execution` and dataset reviews instead of claiming deletion.
+- **"Just export everything so we can check"**: capture only the reviewed window with the page
+  cap; a bulk export is outside this skill.
 
 ## Error Handling
 
-Exit 0 matches the supplied policy, exit 1 needs investigation, and exit 2 holds
-invalid/unreadable/oversized evidence with a fixed code. Preserve held and partial
-states. Do not manufacture review references, truncate a manifest, alter source
-values or relax the policy just to obtain a passing result.
+| Code                         | Cause                          | Action                           |
+| ---------------------------- | ------------------------------ | -------------------------------- |
+| `missing-configuration`      | Env var unset                  | Set the named variable           |
+| `unauthorized` / `forbidden` | Wrong key, region or scope     | Fix credentials; stop            |
+| `ambiguous-project-lookup`   | Key sees several projects      | Use a project-scoped key         |
+| `policy-project-mismatch`    | Policy names another project   | Correct the policy or key        |
+| `invalid-window`             | Open, future or >90-day window | Pick a closed window             |
+| `rate-limited`               | Repeated 429                   | Wait, lower `--max-pages`        |
+| `page-exceeds-receipt-limit` | One page > 2 MiB               | Lower `--limit`                  |
+| `output-exists`              | File present                   | New path, or `--force`           |
+| held exit 2 from the audit   | Invalid receipt                | Recapture; never hand-edit pages |
 
 ## Resources
 
-- [Receipt, field-path policy, bounds and primary references](references/receipt-contract.md).
-- [Evaluation specification](eval-spec.yaml): no live privacy/deletion evaluation is implied.
+- [`${CLAUDE_SKILL_DIR}/references/receipt-contract.md`](references/receipt-contract.md): receipt, policy syntax, bounds, primary sources.
+- [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): end-to-end synthetic run.
+- [`${CLAUDE_SKILL_DIR}/eval-spec.yaml`](eval-spec.yaml): evaluation cases (no recorded run).
+- [Observations API v2](https://langfuse.com/docs/api-and-data-platform/features/observations-api), [data retention](https://langfuse.com/docs/administration/data-retention), [data deletion](https://langfuse.com/docs/administration/data-deletion).

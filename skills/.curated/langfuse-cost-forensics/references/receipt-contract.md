@@ -1,9 +1,23 @@
 # Recorded-cost and coverage receipts
 
-`scripts/inspect-costs.py` reads supplied Observations API v2 pages. It performs
-no provider call, credential lookup, price lookup, model routing, alert delivery,
+`scripts/inspect-costs.py` reads Observations API v2 pages. It performs no
+provider call, credential lookup, price lookup, model routing, alert delivery,
 score write, or deployment. It audits the retained observation set, rather than
 estimating a provider invoice or treating a first page as total project spend.
+
+## Producing a receipt
+
+`scripts/capture-costs.py` writes this envelope. It probes
+`GET /api/public/projects`, then walks `GET /api/public/v2/observations` for one
+closed, past window with `fields=core,basic,model,usage`, records the real
+collection start and finish times, and sets `collection_complete` to false when
+`--max-pages` stopped the walk. It also adds a `capture` object (script, host,
+auth form, request count, page budget, truncation flag) that the analyzer
+ignores. Receipts assembled by other means must follow the same shape.
+
+The retired v1 reads (`/api/public/traces`, `/api/public/observations`,
+`/api/public/metrics`) were removed from Langfuse Cloud on 2026-11-16 and are
+not a valid source for this receipt.
 
 ## Input envelope
 
@@ -17,8 +31,9 @@ The owned envelope has integer `schema_version: 1`,
 | `collection_started_at`, `collection_finished_at` | Actual collection times, not the data-query window. A future query window cannot establish complete recorded cost.         |
 | `collection_complete`                             | Boolean collection outcome or null when unknown. Set false on caps, errors, interruptions, or filtered/incomplete exports. |
 
-Each page has `request` (the actual SDK `getMany` query arguments) and
-`response` (the native parsed response). Preserve query parameters and cursors;
+Each page has `request` (the query parameters actually sent, as the capture
+script records them, or the SDK `getMany` arguments) and `response` (the native
+parsed response). Preserve query parameters and cursors;
 never include authorization headers, key values, or an SDK client object.
 
 The supported query arguments are `fields`, `limit`, `cursor`, `fromStartTime`,
@@ -40,7 +55,7 @@ hashed in the result, never printed with potentially sensitive filter values.
 ## Native response mapping
 
 `response.data` is an array of observation objects, and `response.meta` is an
-object. In the pinned JS/TS client 6.0.2 contract, the next cursor is
+object. In the v2 API (and the JS/TS SDK v6 client), the next cursor is
 `meta.cursor`; **it is omitted at the end**, not represented as a null cursor.
 The first request has no cursor. Each later request must use the preceding
 response's cursor. Missing final pages, repeated cursors, empty nonterminal
@@ -80,7 +95,7 @@ investigation rather than a final-cost conclusion.
 
 ## Output and limits
 
-Run `python3 scripts/inspect-costs.py pages.json` from the skill directory,
+Run `python3 scripts/inspect-costs.py receipt.json` from the skill directory,
 or pipe JSON to stdin. At most 2 MiB, 100 pages, 1,000 rows per page, and
 10,000 rows overall are accepted. Native default page size is 50. Duplicate JSON
 keys and invalid inputs produce a fixed hold code on stderr with exit 2.
@@ -107,13 +122,19 @@ latency, dropped spans, mutable observations, and undisclosed source filtering
 can leave unobserved calls. A supplied completeness declaration is not
 authenticated. Recorded cost may have been ingested directly or inferred from
 model definitions; that provenance and invoice reconciliation require separate
-evidence. For project-wide aggregate queries, use Metrics API v2 instead of a
-bounded observation scan and retain that query's scope and limits separately.
+evidence. For project-wide aggregate queries, use Metrics API v2
+(`GET /api/public/v2/metrics` with a JSON `query`) as a manual cross-check and
+retain that query's scope separately; it has strict daily limits (Hobby: 100 a
+day), so the capture script does not call it.
+
+Observation reads share the organization's general API rate limit (Hobby 30,
+Core 100, Pro 1,000 requests per minute; HTTP 429 with `Retry-After`) and a
+5 MB response cap. Keep `limit` at or below the capture default of 100 for wide rows.
 
 ## Primary references
 
 - [Public API and SDK resources](https://langfuse.com/docs/api-and-data-platform/features/public-api)
 - [Observations API reference](https://api.reference.langfuse.com/)
-- [Client 6.0.2 package metadata](https://registry.npmjs.org/@langfuse/client/6.0.2)
+- [JS/TS client v6 package metadata](https://registry.npmjs.org/@langfuse/client)
 - [Token and cost tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
 - [Metrics API v2](https://langfuse.com/docs/metrics/features/metrics-api)

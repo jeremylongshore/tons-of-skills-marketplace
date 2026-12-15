@@ -214,7 +214,7 @@ def analyze(payload):
                 end = instant(row["endTime"]) if row.get("endTime") is not None else None
                 observed[key] = {"parent": parent, "start": start, "end": end}
             cursor = meta.get("cursor")
-            if "cursor" in meta:
+            if cursor is not None:  # an absent or null cursor ends the chain
                 identity(cursor)
                 require(cursor not in used, "cursor-cycle")
                 used.add(cursor)

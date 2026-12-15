@@ -91,7 +91,7 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2069,
+          "fully_compliant_surfaces": 2074,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -101,7 +101,7 @@
             "skills": 3322
           },
           "validated_plugin_manifests": 592,
-          "validator_reported_mixed_denominator_percent": 44.6
+          "validator_reported_mixed_denominator_percent": 44.7
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -1418,23 +1418,23 @@
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; SDK result projection is an optional local JavaScript module for the documented Langfuse client 6.0.2 result shape."
+            "value": "Python 3.10+ standard library and a Langfuse project API key (Cloud or self-hosted with the experiments API). The optional SDK projector targets @langfuse/client 6.x."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied OTLP JSON and Langfuse Observations API v2 evidence. No SDK or credentials needed for offline analysis."
+            "value": "Python 3.10+ standard library. Capture needs a Langfuse project API key pair in the environment; analysis and webhook verification run offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native Observations API v2 pages. No credentials, price lookup or provider calls are required."
+            "value": "Python 3.10+ standard library. Capture needs a Langfuse project API key with read access; analysis runs offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native project and observation JSON evidence. No credentials, networking, masking or deletion is performed."
+            "value": "Python 3.10+ standard library. Capture reads the Langfuse public API with a project key (GET only); the audit runs offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native prompt API snapshots. Optional webhook verification uses an existing approved secret through a named environment variable."
+            "value": "Python 3.10+ standard library. Live capture needs a Langfuse project API key pair with read access; analysis runs offline."
           },
           {
             "count": 1,
@@ -3259,6 +3259,7 @@
         "000-docs/806-AT-ARCH-cross-repo-authority-contract.md",
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "000-docs/808-DR-STND-certification-standard.md",
+        "000-docs/843-DR-STND-operator-skill-standard.md",
         "000-docs/SCHEMA_CHANGELOG.md",
         "STANDARDS.md"
       ],
@@ -3283,10 +3284,10 @@
           "000-docs/SCHEMA_CHANGELOG.md"
         ],
         "canonical_table_links": 16,
-        "declared": 6,
+        "declared": 7,
         "linked_declared": 6,
         "target_unlinked": 0,
-        "unlinked": []
+        "unlinked": ["000-docs/843-DR-STND-operator-skill-standard.md"]
       }
     },
     "44": {
@@ -3299,10 +3300,10 @@
       ],
       "status": "measured",
       "values": {
-        "index_entries": 286,
+        "index_entries": 287,
         "missing_from_index": [],
         "target_equal": true,
-        "tracked_documents": 286,
+        "tracked_documents": 287,
         "untracked_index_entries": []
       }
     },

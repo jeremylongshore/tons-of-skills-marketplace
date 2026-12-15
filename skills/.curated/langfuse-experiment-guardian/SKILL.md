@@ -3,124 +3,136 @@ name: langfuse-experiment-guardian
 description: |
   Compare Langfuse experiment baseline and candidate results at case level using
   reviewed dataset, content and evaluator identities. Detect missing cases,
-  evaluator errors and critical regressions before proposing a release. Use when reviewing these cases. Trigger with
+  evaluator errors and critical regressions before proposing a release. Use when
+  reviewing whether a candidate experiment can replace a reviewed baseline. Trigger with
   "Langfuse experiment passed on average", "candidate lost evaluation cases" or
   "can this experiment replace our reviewed baseline?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, experiments, evaluation, regression, release-review]
-compatibility: Python 3.10+ standard library; SDK result projection is an optional local JavaScript module for the documented Langfuse client 6.0.2 result shape.
-argument-hint: '[experiment-comparison.json]'
+compatibility: Python 3.10+ standard library and a Langfuse project API key (Cloud or self-hosted with the experiments API). The optional SDK projector targets @langfuse/client 6.x.
+argument-hint: '[baseline-experiment] [candidate-experiment] [policy.json]'
 ---
 
 # Langfuse Experiment Guardian
 
 ## Overview
 
-Determine whether a candidate meets a reviewed case-level release policy against
-an explicit baseline. An average score cannot hide missing cases, failed tasks,
-evaluator omissions or a critical regression. The tool compares supplied
-evidence; it does not run an experiment, judge model output or release anything.
+Decides whether a candidate Langfuse experiment meets a reviewed, case-level release policy
+against an explicit baseline, so an improved average cannot hide a missing case, a failed task,
+an absent score or a critical regression. It reads existing experiments only.
+
+**Boundaries (stated once).** Every call is a GET under `/api/public/`. Nothing runs a task, an
+evaluator or a model; nothing writes scores or changes a baseline. The receipt holds content
+hashes, task states and evaluator values, never raw inputs, outputs or comments. A `pass` means
+the supplied policy is met; it is not deployment approval.
 
 ## Prerequisites
 
-- The reviewed baseline run identity and review reference; never choose the
-  newest run automatically.
-- Project, dataset/version and required case manifest with content hashes and
-  explicit critical-case classifications.
-- Versioned evaluators, score ranges, threshold directions and release policy.
-- Complete baseline/candidate item evidence with task status and collection
-  completeness, mapped using the [receipt contract](references/receipt-contract.md).
-- Python 3.10+ and authorized access to the supplied private evaluation data.
-
-Offline comparison needs no authentication or model credentials. Do not start a
-paid evaluator or provider call to fill missing evidence during this workflow.
+- A Langfuse **project API key pair** for the project that holds both experiments, in
+  `LANGFUSE_BASE_URL` (EU `https://cloud.langfuse.com`, US `https://us.cloud.langfuse.com`, JP,
+  HIPAA or self-hosted), `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`.
+- The baseline and candidate experiment ids (or unique names) and a start date on or before both
+  experiments; the experiments API requires `fromStartTime`.
+- A reviewed **policy file**: project/dataset identity, the baseline run and its review
+  reference, the mode, every required case with its content hash and critical flag, and the
+  evaluators with version, range, threshold and direction. Field rules are in the
+  [receipt contract](references/receipt-contract.md); a full example is in the
+  [worked example](references/worked-example.md).
+- Optional **context file** for facts the API does not hold: per run `application_ref`,
+  `dataset_version` and `evaluator_versions`. Experiment metadata with the same keys is used first.
 
 ## Instructions
 
-### Step 1: Establish the release question
+### Step 1: Probe access (stop on failure)
 
-Name the proposed change and exact baseline/candidate identities. Record the
-dataset snapshot, case content, evaluator versions and configuration that make
-the comparison meaningful. Same dataset name or aggregate score is insufficient.
-If identities or policy are missing, return inconclusive and request the gap.
-
-### Step 2: Preserve item-level evidence
-
-Read the [contract](references/receipt-contract.md) to retain each required case's
-identity/hash, task outcome and evaluator observations. Missing scores stay
-missing; do not replace them with zero, success or an average. Preserve errored,
-unfinished and omitted items. Mark incomplete exports explicitly.
-
-For an existing JavaScript SDK result, the contract documents the optional
-`scripts/project-result.mjs` module. It extracts an allowlisted projection without
-copying inputs, outputs or evaluator comments. Do not call the experiment again
-to obtain a fresh result. Optional task capture must be integrated deliberately
-in separately authorized work, not retroactively claimed as execution evidence.
-
-### Step 3: Apply the reviewed policy
-
-```sh
-python3 scripts/compare.py private-experiment-comparison.json
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-experiments.py" --probe-only
 ```
 
-Run relative to this skill's directory. Choose the policy explicitly:
-`all-required` requires passing candidate evidence for required evaluations;
-`preserve-baseline-passes` additionally preserves reviewed baseline successes
-while handling only explicitly reviewed baseline-failure exceptions. Follow the
-contract rather than inventing exception records.
+`{"status": "probe-ok", ...}` means the key can read. Otherwise stop and report the printed
+code: `missing-configuration` names the unset variable; `unauthorized` means a wrong key pair or
+region URL; `forbidden` means the key cannot read this project; `network-unreachable` is the host.
 
-An exception needs an exact case/evaluator target and review reference. Critical
-candidate failure is never waived by this comparison. Do not change thresholds,
-critical flags, hashes or expected cases simply to make the gate pass.
+### Step 2: Capture both experiments
 
-### Step 4: Assess comparability before success
+```bash
+# CANDIDATE: the candidate experiment's name (or use --candidate-id).
+# WINDOW_START: ISO-8601 instant with timezone, on or before both experiments started.
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-experiments.py" \
+  --policy policy.json --context context.json \
+  --candidate-name "$CANDIDATE" --from "$WINDOW_START" \
+  --out experiment-receipt.json
+```
 
-Inspect project/dataset/version, manifest hashes, evaluator definitions,
-duplicate cases, completion and task states before interpreting numeric scores.
-An empty result or non-comparable comparison is not a passing release gate.
+The baseline defaults to `policy.baseline_run_id`; override it with `--baseline-id` or
+`--baseline-name`, never with "the newest run". For each run the script reads
+`GET /api/public/experiments` (record and `itemCount`), `GET /api/public/experiment-items`
+(case ids and content for hashing) and `GET /api/public/v3/scores` (the policy's evaluators),
+then writes the receipt with mode 0600. It refuses to overwrite without `--force`. Missing,
+duplicate and non-numeric scores stay missing. `export_complete` is false when a page cap
+(`--max-pages`, default 50 x 100 rows) truncated a read, an item ran twice, or the item count
+disagrees with the experiment.
 
-Separate candidate regressions from pre-existing baseline failures and
-inconclusive evidence. The script's known input contract does not authenticate
-the source, establish evaluator validity or prove that the benchmark represents
-production traffic. Keep those limitations in the review.
+### Step 3: Compare under the policy
 
-### Step 5: Return the release finding
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/compare.py" experiment-receipt.json > comparison.json
+```
 
-Give the explicit policy result, affected case/evaluator references privately,
-critical blockers, incomplete evidence and smallest next check. Preserve the
-script's actual status and exit code. A passing comparison can support an owner
-decision; it is not deployment authority or a production-quality certificate.
+Exit 0 is `pass`, 1 is `fail` or `inconclusive`, 2 is an invalid receipt (fixed `held` code).
+`all-required` needs every candidate case to pass every evaluator. `preserve-baseline-passes`
+needs every baseline pass kept, an exact reviewed exception for each baseline failure, and every
+critical case passing. Never edit thresholds, critical flags, hashes or the case list to pass.
+
+### Step 4: Interpret
+
+1. Read `decision` and the exit code first; report them unchanged.
+2. `inconclusive` lists why: missing cases or scores, changed content hashes, version or
+   identity mismatches, incomplete export, task errors. Name the smallest next check; do not
+   rerun the experiment or evaluators to fill the gap.
+3. `fail` with `candidate-required-case-failed`: a regression under the policy. Summaries give
+   per-evaluator denominators and `new_failures`, so equal pass rates cannot hide a swap.
+4. Findings carry hashed case/evaluator ids; map them back privately with the policy.
 
 ## Output
 
-Return `langfuse-experiment-comparison.json` and a short supplied-data ledger:
-reviewed identities and policy, comparable/inconclusive state, case-level
-regressions, critical blockers, exceptions and unresolved evidence. Keep raw
-prompts, generated text, evaluator comments and secrets out of the shared report.
+- `experiment-receipt.json` (private, 0600): policy, both run receipts, per-run `capture` block
+  with collection timestamps, pages read, truncation and score counts.
+- `comparison.json`: decision, per-evaluator summaries, hashed findings, input SHA-256.
+- A short review note: identities and policy compared, decision and exit code, critical
+  blockers, unresolved evidence and the next check. No raw prompts, outputs or secrets.
 
 ## Examples
 
-- **Average improved, critical case failed:** retain the critical blocker and
-  reject release readiness under the reviewed policy.
-- **One evaluator result disappeared:** report missing evaluation evidence;
-  an omitted score cannot inherit the baseline's passing result.
-- **Baseline itself had a reviewed failure:** handle only the exact allowed
-  exception under the chosen policy, preserving critical-case requirements.
-- **Candidate used a changed case input:** report non-comparability rather than
-  treating the same display ID as an identical test.
+- **Average improved, critical case failed:** `decision: fail`, `new_failures: 1`; the release
+  is blocked under the policy. See the [worked example](references/worked-example.md).
+- **One score never arrived:** the case keeps no value, `required-evaluation-missing`,
+  `decision: inconclusive`. It never inherits the baseline's pass.
+- **Candidate used changed case inputs:** `case-content-not-comparable`; same id, different test.
+- **Capture hit the page cap:** `export_complete: false`; raise `--max-pages` or narrow `--to`.
 
 ## Error Handling
 
-Malformed or oversized receipts exit 2 with a fixed held code. Non-passing
-comparisons exit 1; preserve failed and inconclusive distinctions in the JSON.
-Do not rerun business tasks or paid evaluators automatically. Missing SDK task
-capture remains unknown rather than being inferred from a produced output.
+| Code (stdout, exit 2) | Cause | Action |
+| --- | --- | --- |
+| `missing-configuration` | Env var unset | Set the named variable. |
+| `unauthorized` / `forbidden` | Wrong key, region or project | Use a key for the experiments' project and region. |
+| `experiment-not-found` | Id/name not started in the window | Widen `--from`/`--to`; check the id. |
+| `ambiguous-experiment-name` | Several experiments share the name | Pass `--candidate-id` / `--baseline-id`. |
+| `not-found` (HTTP 404) | Self-hosted version without the experiments API | Upgrade Langfuse; removed v1 dataset-run reads are not used. |
+| `rate-limited` | Per-organization, per-plan request limit | Retry later; `Retry-After` is honoured up to three times. |
+| `output-exists` | `--out` already present | Choose a new path or pass `--force`. |
+| `held` (compare.py) | Receipt invalid, duplicated or over 2 MiB | Fix the policy or recapture; never hand-edit scores. |
 
 ## Resources
 
-- [Receipt, policy and SDK projection contract](references/receipt-contract.md).
-- [Experiment comparison authority](https://langfuse.com/docs/evaluation/experiments/compare-experiments).
-- [Evaluation specification](eval-spec.yaml): reviewed cases, not a completed behavioral run.
+- [Receipt, policy and SDK projection contract](references/receipt-contract.md)
+- [Worked example](references/worked-example.md): policy, abridged receipt, actual compare output.
+- `${CLAUDE_SKILL_DIR}/scripts/project-result.mjs`: in-application alternative for an existing
+  `@langfuse/client` `ExperimentResult`, described in the contract.
+- [Langfuse public API reference](https://api.reference.langfuse.com) and
+  [compare experiments](https://langfuse.com/docs/evaluation/experiments/compare-experiments).
+- [Evaluation specification](eval-spec.yaml): reviewed cases, not a recorded behavioral run.

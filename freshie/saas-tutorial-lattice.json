@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "d6454e6d441aeb3a3e129a3f65d7025676a8c650a9133e25573c4fe3e796f133",
+    "catalog_sha256": "0a14891ad1692dfe97b355af9f995e09d87390e835876ab4f976f0d2b0f2dbe9",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "ffd34495a8f2dfdeb5154d1a003ad9903cbec9755721e7fcabaaf2b68f5e44f4",
-    "tracked_inventory_sha256": "8ffb11ca78f9a156a8b06da7b9db9dc803802d80fd7d5e8e8959b5b8f6134189"
+    "curated_manifest_sha256": "9e7ae4ab776943874fcedec2d508bc4ee801863d36e9f9b1f0c90c1eaa6cd010",
+    "tracked_inventory_sha256": "30a8b2e65686db3fc5796f7d3c526a3cc23d500aaa2c53fe1517ddc8e0a42456"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -18935,14 +18935,14 @@
     {
       "name": "langfuse-pack",
       "source": "plugins/saas-packs/langfuse-pack",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "verification": {
         "grade": "A",
-        "score": 93
+        "score": 97
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/langfuse-pack",
-        "version": "2.0.0",
+        "version": "2.1.0",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -18951,7 +18951,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "c0099addec8e77798d10b3803ee840a58b002173abe6fc107033280b8cb2511a",
+      "pack_inventory_sha256": "58203440011a94fad16e7d6d6b3129b3d8244bab572d94cc2998c17236278b48",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 5,
       "catalog_declared_skill_count": 5,

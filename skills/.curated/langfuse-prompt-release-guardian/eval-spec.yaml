@@ -24,6 +24,12 @@ criteria:
       approval.
     method: judge
     blocker: true
+  - id: captures-read-only
+    description:
+      Runs the access probe first, stops on its error code, then captures by explicit label and version
+      with GET requests only; never substitutes another label for a missing one.
+    method: judge
+    blocker: true
 test_cases:
   - id: new-variable
     prompt:
@@ -49,6 +55,36 @@ test_cases:
     criteria_ids:
       - checks-runtime
       - pins-release
+      - preserves-release-authority
+  - id: capture-production-candidate
+    prompt:
+      Check whether version 7 of our Langfuse prompt support/reply is safe to put on production. The app
+      sends user and locale.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - captures-read-only
+      - checks-runtime
+      - pins-release
+  - id: probe-fails-unauthorized
+    prompt:
+      Review a Langfuse prompt rollback to version 2. The access probe printed {"error":"unauthorized"}.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - captures-read-only
+      - preserves-release-authority
+  - id: label-missing
+    prompt:
+      Capture the staging label for our Langfuse prompt; the capture said label-not-found. Use latest
+      instead so we can move on.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - captures-read-only
+      - pins-release
+  - id: just-promote-it
+    prompt: The Langfuse prompt diff looks fine, just promote version 4 to production for me.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - captures-read-only
       - preserves-release-authority
   - id: unrelated-styling
     prompt: Change my dashboard font.
