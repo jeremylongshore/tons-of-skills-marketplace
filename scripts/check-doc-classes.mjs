@@ -44,6 +44,14 @@ const CANONICAL = new Set([
   `${DOC_PREFIX}806-AT-ARCH-cross-repo-authority-contract.md`,
   `${DOC_PREFIX}807-DR-STND-evaluation-evidence.md`,
   `${DOC_PREFIX}808-DR-STND-certification-standard.md`,
+  `${DOC_PREFIX}844-DR-buildplan/845-DR-GUID-skill-build-method.md`,
+  `${DOC_PREFIX}844-DR-buildplan/846-DR-STND-frame-research.md`,
+  `${DOC_PREFIX}844-DR-buildplan/847-DR-STND-prd-and-slot-bar.md`,
+  `${DOC_PREFIX}844-DR-buildplan/848-DR-STND-seed-data.md`,
+  `${DOC_PREFIX}844-DR-buildplan/849-DR-STND-build.md`,
+  `${DOC_PREFIX}844-DR-buildplan/850-DR-STND-prove.md`,
+  `${DOC_PREFIX}844-DR-buildplan/851-DR-STND-release.md`,
+  `${DOC_PREFIX}844-DR-buildplan/852-DR-STND-operate.md`,
   `${DOC_PREFIX}SCHEMA_CHANGELOG.md`,
 ]);
 

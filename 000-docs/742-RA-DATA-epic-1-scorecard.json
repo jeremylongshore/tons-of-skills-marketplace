@@ -3259,6 +3259,7 @@
         "000-docs/806-AT-ARCH-cross-repo-authority-contract.md",
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "000-docs/808-DR-STND-certification-standard.md",
+        "000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md",
         "000-docs/SCHEMA_CHANGELOG.md",
         "STANDARDS.md"
       ],
@@ -3280,11 +3281,12 @@
           "000-docs/806-AT-ARCH-cross-repo-authority-contract.md",
           "000-docs/807-DR-STND-evaluation-evidence.md",
           "000-docs/808-DR-STND-certification-standard.md",
+          "000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md",
           "000-docs/SCHEMA_CHANGELOG.md"
         ],
-        "canonical_table_links": 16,
-        "declared": 6,
-        "linked_declared": 6,
+        "canonical_table_links": 17,
+        "declared": 7,
+        "linked_declared": 7,
         "target_unlinked": 0,
         "unlinked": []
       }
@@ -3299,10 +3301,10 @@
       ],
       "status": "measured",
       "values": {
-        "index_entries": 287,
+        "index_entries": 305,
         "missing_from_index": [],
         "target_equal": true,
-        "tracked_documents": 287,
+        "tracked_documents": 296,
         "untracked_index_entries": []
       }
     },
