@@ -2,7 +2,7 @@
 
 # 843-DR-STND — Operator Skill Standard
 
-**Status:** AUTHORITATIVE build-out standard for any skill or skill pack in the Tons of Skills
+**Status:** Active build-out standard (not yet in the canonical index) for any skill or skill pack in the Tons of Skills
 marketplace: first-party plugins, vendor packs under `plugins/saas-packs/`, and rebuilds of
 older template packs.
 
