@@ -71,11 +71,11 @@ cfdbcbf984d1d4353bcf89d910e258fd4cbeb57fffca94db7fcc827a128f6fa6  plugins/saas-p
 2016b189ab62d8c8b464bd2682d2f7d2ec609a0b79ff8da82fd35c966f7833b1  plugins/saas-packs/grammarly-pack/skills/grammarly-document-evaluator/eval-spec.yaml
 aec1ccbc2020a4a52670a8ee090dbb20c6a2d9b1bcfb6a92ae5fd76d1b74f051  plugins/saas-packs/grammarly-pack/skills/grammarly-license-governor/eval-spec.yaml
 7312747954bc4618385908f57a7dd08f7b11fa27ca762cb840e00f8fa800161d  plugins/saas-packs/hubspot-pack/skills/hubspot-warehouse-sync/eval-spec.yaml
-ffde936ab597916eadb3886c254717a54d4be64dc8d6c370a53829fb225f8d6e  plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/eval-spec.yaml
-c9991395a20109093ecb2c33c47817561e6ff91cf76790e7f8535d947b2806fb  plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/eval-spec.yaml
-fa9166c7c89c62ffda6f4a18f0b4f279c099afa14494bfda22ec3486ba30b6b4  plugins/saas-packs/langfuse-pack/skills/langfuse-experiment-guardian/eval-spec.yaml
-b61b1208ab1ec6e4dae49e6ce7928840bae9dbdd68bcae042a65068d5e36714b  plugins/saas-packs/langfuse-pack/skills/langfuse-prompt-release-guardian/eval-spec.yaml
-b089674121dfd1909dfa7295d0db5dfa27f42293fdcd9cd1aff9847f6fea1905  plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic/eval-spec.yaml
+190794a883d5b129ff7777d91f2673600be599fee1484ccb0039dcf44c1bdb23  plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/eval-spec.yaml
+80b375947a0378fb823a52191cf02422a10b87e34ce41812d35cb2628d37fbc3  plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/eval-spec.yaml
+21998994ae5f29c8d73b6b8fb2312a8bc1f415675477550f6920a17cde020a29  plugins/saas-packs/langfuse-pack/skills/langfuse-experiment-guardian/eval-spec.yaml
+f177fa6b8a5348f217b050075e4c26279a7eae8993dced79da8fee7d2a9ddcf8  plugins/saas-packs/langfuse-pack/skills/langfuse-prompt-release-guardian/eval-spec.yaml
+ca0f21812561d399fd980dafa5abefd37009daf35bf960c5367a0e982dfce460  plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic/eval-spec.yaml
 0641f41902098fc3397b5c7d4be97f32b4e336191d510942ecaabd4b81a128fb  plugins/saas-packs/sentry-pack/skills/sentry-advanced-troubleshooting/eval-spec.yaml
 88141d7d00318be3049b409d7d129613b346b4e9aba1f1f6b8a4ea8ac9b38247  plugins/saas-packs/sentry-pack/skills/sentry-architecture-variants/eval-spec.yaml
 ee9ba24e856cafa26226f8770a02f5c661d80efb22fd8f94b24cfa9bcae740a5  plugins/saas-packs/sentry-pack/skills/sentry-ci-integration/eval-spec.yaml

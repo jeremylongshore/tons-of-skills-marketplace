@@ -71,7 +71,16 @@ class Config:
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "Config":
-        env = dict(os.environ if env is None else env)
+        names = (
+            "LANGFUSE_BASE_URL",
+            "LANGFUSE_HOST",
+            "LANGFUSE_PUBLIC_KEY",
+            "LANGFUSE_SECRET_KEY",
+            "LANGFUSE_PROJECT_ID",
+            "LANGFUSE_AUTH",
+        )
+        if env is None:
+            env = {name: os.environ.get(name, "") for name in names}
         base = (env.get("LANGFUSE_BASE_URL") or env.get("LANGFUSE_HOST") or "").strip().rstrip("/")
         public_key = env.get("LANGFUSE_PUBLIC_KEY", "").strip()
         secret_key = env.get("LANGFUSE_SECRET_KEY", "").strip()
@@ -232,6 +241,16 @@ class Client:
             if not isinstance(total, int) or page >= total:
                 return pages, True
         return pages, False
+
+
+def path_segment(value: str) -> str:
+    """Percent-encode one path segment (for example a prompt name that contains a slash)."""
+    return urllib.parse.quote(value, safe="")
+
+
+def base_host(config: Config) -> str:
+    """Host name of the configured base URL, for summaries that must not echo credentials."""
+    return urllib.parse.urlsplit(config.base_url).hostname or ""
 
 
 def _query_value(value: Any) -> str:

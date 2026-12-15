@@ -13,14 +13,14 @@ written down only inside those packs' own design records, so every rebuild re-de
 page collects it in one place and fills the gap the Langfuse review exposed (section 3, rule 2a).
 Where it and a source below disagree on a fact, the source wins and this page is corrected.
 
-| Source | What it owns |
-| --- | --- |
-| `plugins/saas-packs/snowflake-pack/000-docs/003-RA-REVW-databricks-benchmark.md` | The eight-point slot bar and the per-skill disposition method |
-| `plugins/saas-packs/databricks-pack/000-docs/007-AT-ADEC-databricks-v2-cto-decision.md` | "A few strong skills, no filler", and the release lane |
-| [807-DR-STND-evaluation-evidence.md](807-DR-STND-evaluation-evidence.md) | Evidence classes E0–E3 and what each may claim |
-| [808-DR-STND-certification-standard.md](808-DR-STND-certification-standard.md) | The only definition of a certified artifact (gates G1–G10, E1–E6) |
-| [700-DR-GUID-skill-submission-standard.md](700-DR-GUID-skill-submission-standard.md) | PRD / ADR / one-pager documents for a new plugin directory |
-| Governed brain: "Skill packs deliver policy-shaped outputs with bounded outputs + evidence provenance, not API encyclopedias" | The underlying convention |
+| Source                                                                                                                        | What it owns                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `plugins/saas-packs/snowflake-pack/000-docs/`, record `003-RA-REVW-databricks-benchmark.md`                                   | The eight-point slot bar and the per-skill disposition method     |
+| `plugins/saas-packs/databricks-pack/000-docs/`, record `007-AT-ADEC-databricks-v2-cto-decision.md`                            | "A few strong skills, no filler", and the release lane            |
+| [807-DR-STND-evaluation-evidence.md](807-DR-STND-evaluation-evidence.md)                                                      | Evidence classes E0–E3 and what each may claim                    |
+| [808-DR-STND-certification-standard.md](808-DR-STND-certification-standard.md)                                                | The only definition of a certified artifact (gates G1–G10, E1–E6) |
+| [700-DR-GUID-skill-submission-standard.md](700-DR-GUID-skill-submission-standard.md)                                          | PRD / ADR / one-pager documents for a new plugin directory        |
+| Governed brain: "Skill packs deliver policy-shaped outputs with bounded outputs + evidence provenance, not API encyclopedias" | The underlying convention                                         |
 
 A marketplace-tier grade (808 G1) is the floor, not the goal. A skill can grade A and still be
 a tutorial; this standard is about whether it does a job.
@@ -63,20 +63,20 @@ fails rule 6 in practice even when its scripts are sound.
 
 ## 3. Required contents
 
-| Item | Where | Notes |
-| --- | --- | --- |
-| `SKILL.md` | `skills/<name>/` | Marketplace tier, zero errors (808 G1); purpose stated in one or two sentences. |
-| Evidence capture | `scripts/` or documented commands in `SKILL.md` | Rule 2a. Read-only by default; never mutates the service unless the skill's job is a reviewed change. |
-| Deterministic scripts | `skills/<name>/scripts/` | Rule 3. Standard library or pinned dependencies. |
-| Script tests with fixtures | `skills/<name>/tests/` or root `tests/` | Synthetic fixtures only; no credentials or live calls in CI. |
-| References | `skills/<name>/references/` | Rule 7, from primary sources, plus the output contract (rule 6). |
-| Worked example output | `references/` or `000-docs/` | Rule 6. A sample report from synthetic data (Databricks `014`). |
-| `eval-spec.yaml` | `skills/<name>/` | Rule 8. Its presence is E0 for behaviour; only a recorded j-rig run is E2 (807). |
-| `docs/PRD.md`, `docs/ADR.md`, `docs/ONE-PAGER.md` | `skills/<name>/docs/` | Required by the intake gate (700) for a new plugin directory; the Databricks operators carry them per skill. |
-| Design records | pack or plugin `000-docs/` with a `000-INDEX.md` | Research, the portfolio decision, and the disposition of every retired skill. Nested `000-docs/` is gitignored: add with `git add -f`. |
-| README | plugin root | Usage, one row per skill with its concrete output, and a migration table for every retired skill. |
-| `CHANGELOG.md`, `LICENSE` | plugin root | The license file matches `plugin.json`. |
-| Optional: commands, hooks, agents, MCP server | per skill or plugin | Only where a real guard or workflow exists (Databricks blocks unsafe deploys with hooks; Snowflake has none). Never added for parity. |
+| Item                                              | Where                                            | Notes                                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `SKILL.md`                                        | `skills/<name>/`                                 | Marketplace tier, zero errors (808 G1); purpose stated in one or two sentences.                                                        |
+| Evidence capture                                  | `scripts/` or documented commands in `SKILL.md`  | Rule 2a. Read-only by default; never mutates the service unless the skill's job is a reviewed change.                                  |
+| Deterministic scripts                             | `skills/<name>/scripts/`                         | Rule 3. Standard library or pinned dependencies.                                                                                       |
+| Script tests with fixtures                        | `skills/<name>/tests/` or root `tests/`          | Synthetic fixtures only; no credentials or live calls in CI.                                                                           |
+| References                                        | `skills/<name>/references/`                      | Rule 7, from primary sources, plus the output contract (rule 6).                                                                       |
+| Worked example output                             | `references/` or `000-docs/`                     | Rule 6. A sample report from synthetic data (Databricks `014`).                                                                        |
+| `eval-spec.yaml`                                  | `skills/<name>/`                                 | Rule 8. Its presence is E0 for behaviour; only a recorded j-rig run is E2 (807).                                                       |
+| `docs/PRD.md`, `docs/ADR.md`, `docs/ONE-PAGER.md` | `skills/<name>/docs/`                            | Required by the intake gate (700) for a new plugin directory; the Databricks operators carry them per skill.                           |
+| Design records                                    | pack or plugin `000-docs/` with a `000-INDEX.md` | Research, the portfolio decision, and the disposition of every retired skill. Nested `000-docs/` is gitignored: add with `git add -f`. |
+| README                                            | plugin root                                      | Usage, one row per skill with its concrete output, and a migration table for every retired skill.                                      |
+| `CHANGELOG.md`, `LICENSE`                         | plugin root                                      | The license file matches `plugin.json`.                                                                                                |
+| Optional: commands, hooks, agents, MCP server     | per skill or plugin                              | Only where a real guard or workflow exists (Databricks blocks unsafe deploys with hooks; Snowflake has none). Never added for parity.  |
 
 ## 4. Release lane for a rebuild
 
@@ -99,9 +99,10 @@ fails rule 6 in practice even when its scripts are sound.
 
 ## 6. Reference implementations measured against this page (2026-12-15)
 
-| Plugin | Skills | Scripts | Tests | Eval specs | Per-skill docs | Design records | Rule 2a |
-| --- | ---: | ---: | --- | ---: | --- | ---: | --- |
-| `databricks-pack` 2.28.0 | 5 | 12 | 2 | 5 | yes | 15 | yes (CLI + MCP) |
-| `snowflake-pack` 3.16.0 | 10 | 69 files | per-skill | 10 | no | 6 | check per skill |
-| `langfuse-pack` 2.0.0 | 5 | 7 | 6 root suites | 5 | no | 0 | **no** |
-| `hubspot-pack` 2.9.0 | 10 | 0 | 0 | 1 | no | 0 | n/a (fails rules 3, 8) |
+| Plugin                   | Skills |            Scripts | Tests          | Eval specs | Per-skill docs | Design records | Rule 2a                             |
+| ------------------------ | -----: | -----------------: | -------------- | ---------: | -------------- | -------------: | ----------------------------------- |
+| `databricks-pack` 2.28.0 |      5 |                 12 | 2              |          5 | yes            |             15 | yes (CLI + MCP)                     |
+| `snowflake-pack` 3.16.0  |     10 |           69 files | per-skill      |         10 | no             |              6 | check per skill                     |
+| `langfuse-pack` 2.0.0    |      5 |                  7 | 6 root suites  |          5 | no             |              0 | **no**                              |
+| `langfuse-pack` 2.1.0    |      5 | 12 + shared client | 15 root suites |          5 | yes            |              2 | yes (probe, then read-only capture) |
+| `hubspot-pack` 2.9.0     |     10 |                  0 | 0              |          1 | no             |              0 | n/a (fails rules 3, 8)              |
