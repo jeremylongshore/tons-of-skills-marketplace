@@ -5824,8 +5824,8 @@
     {
       "name": "langfuse-pack",
       "source": "./plugins/saas-packs/langfuse-pack",
-      "description": "Five executable Langfuse operator workflows for trace ingestion, experiment regressions, prompt release review, recorded cost and data-boundary evidence. Offline receipt analysis without provider calls.",
-      "version": "2.0.0",
+      "description": "Five Langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. Each probes access, captures read-only evidence from the current public API, and analyses it with tested scripts.",
+      "version": "2.1.0",
       "category": "saas-packs",
       "keywords": [
         "langfuse",

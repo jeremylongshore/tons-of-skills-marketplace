@@ -1,128 +1,147 @@
 ---
 name: langfuse-trace-ingestion-medic
 description: |
-  Investigate missing, partial or incorrectly nested Langfuse observations by
+  Detect and analyze missing, partial or incorrectly nested Langfuse observations by
   reconciling a captured OTLP batch with Observations API v2 readbacks. Use when
   traces disappear after a serverless exit, exported spans are absent, or parent
   context differs. Trigger with "Langfuse spans missing", "flush succeeded but no
   observations" or "why is this Langfuse child at the root?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, tracing, ingestion, diagnostics, opentelemetry]
-compatibility: Python 3.10+ standard library; supplied OTLP JSON and Langfuse Observations API v2 evidence. No SDK or credentials needed for offline analysis.
-argument-hint: '[ingestion-receipt.json]'
+compatibility: Python 3.10+ standard library. Capture needs a Langfuse project API key with read access; analysis runs offline.
+argument-hint: '[otlp-batch.json]'
 ---
 
 # Langfuse Trace Ingestion Medic
 
+Takes one OTLP JSON export batch from the application, reads the same trace IDs back from
+Langfuse Observations API v2, and reports which exported spans Langfuse returned, which it
+did not, and whose parent or timing differs.
+
 ## Overview
 
-Explain which exported spans are visible in supplied Langfuse readbacks, which
-facts conflict, and what bounded check would resolve the remaining uncertainty.
-Distinguish local span creation, transport acceptance, background processing and
-per-span read visibility. None of those alone proves complete instrumentation.
-
-This workflow reads evidence. It never reruns customer operations, replays an
-export, changes sampling, rotates keys, flushes a live SDK or deploys a service.
+The pipeline is **probe → capture → analyse → interpret**. `capture-readbacks.py` makes GET
+requests only; `inspect-ingestion.py` makes no network calls and prints counts and fixed finding
+codes, never names, IDs or payloads. Neither script replays the export, reruns the business
+operation, flushes an SDK or changes sampling, keys or deployment. Those are separate, reviewed
+changes.
 
 ## Prerequisites
 
-- A precise symptom, affected project/region and absolute incident window.
-- An existing authorized private capture of one OTLP JSON batch and its scoped
-  Observations API v2 pages, or an explicit statement that this evidence is missing.
-- Python 3.10+ and the [receipt contract](references/receipt-contract.md).
-- Permission to inspect the evidence. The analyzer needs no authentication;
-  any separate provider read needs existing approved access and scope.
-
-Read [runtime diagnostics](references/runtime-diagnostics.md) for SDK compatibility,
-sampling, lifecycle and authentication checks. Do not enable raw debug logging
-or duplicate production exporters merely to obtain a fixture.
+- One OTLP JSON `ExportTraceServiceRequest` (`resourceSpans[].scopeSpans[].spans[]`) from an
+  existing, approved diagnostic path in the application. Binary protobuf and console-exporter
+  text are not accepted. Without a batch, stop and return the evidence gap.
+- Optionally, that same batch's HTTP status and decoded response, saved as
+  `{"status": 200, "response": {...}}`.
+- A Langfuse project API key pair for the affected project and region, and Python 3.10+.
 
 ## Instructions
 
-### Step 1: Bound the incident and evidence
+### Step 1: Probe access
 
-Record the expected operation, trace/span identities, capture times, project,
-region and SDK/runtime versions privately. State whether the capture covers a
-single export batch, a synthetic canary or actual affected traffic. A canary
-cannot certify customer coverage. Preserve the original artifacts.
-
-If no batch or readback exists, return an evidence gap and the smallest useful
-next check. Do not invent native pages or execute the business operation again.
-Binary protobuf and console-exporter text are not the helper's JSON contract.
-
-### Step 2: Map the supplied receipts
-
-Follow the [contract](references/receipt-contract.md). Keep native resource/scope
-span nesting, exact IDs, parent IDs and nanosecond times. Retain the response for
-that same batch when available, including a partial-success envelope.
-
-Readbacks must use the reviewed project and explicit trace/window selectors,
-stable queries and complete cursor chains. Request only necessary fields. A
-first page, old recent trace or successful auth check cannot prove recovery.
-
-### Step 3: Reconcile without retrying
-
-```sh
-python3 scripts/inspect-ingestion.py private-ingestion-receipt.json
+```bash
+export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # EU; US https://us.cloud.langfuse.com,
+# JP https://jp.cloud.langfuse.com, HIPAA https://hipaa.cloud.langfuse.com, or self-hosted origin
+export LANGFUSE_PUBLIC_KEY=pk-lf-...  LANGFUSE_SECRET_KEY=sk-lf-...
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-readbacks.py" --probe-only
 ```
 
-Use the packaged script relative to this skill's directory. Keep the private
-receipt out of Git. The script returns content-free findings and counts; it
-does not query the provider or execute callbacks.
+The probe calls `GET /api/public/projects`. Stop on any error and report the code:
 
-Inspect missing IDs, project/trace mismatches, cursor gaps, ended timing,
-physical-parent mismatches and export warnings independently. Timing matches
-are at millisecond resolution, not proof of nanosecond equality.
+| Code                    | Meaning                                                | Next action                                       |
+| ----------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| `missing-configuration` | A variable is unset; the hint names it                 | Set it; the script never prints values            |
+| `unauthorized` (401)    | Wrong key pair, or right keys against the wrong region | Check the base URL matches the project's region   |
+| `forbidden` (403)       | The key cannot read projects                           | Ask the project owner for a project API key       |
+| `not-found` (404)       | Endpoint absent, usually an old self-hosted version    | Upgrade or read via the UI; v2 reads are required |
 
-### Step 4: Separate defects from hypotheses
+`LANGFUSE_HOST` is accepted for `LANGFUSE_BASE_URL`. Auth defaults to Basic `public:secret`
+(what the SDKs send); set `LANGFUSE_PROJECT_ID` to allow the documented Bearer form as a fallback,
+and when the key sees more than one project.
 
-A parent outside this batch is a capture boundary requiring review; it is not
-proof that Langfuse dropped it. An exported parent cycle or a different returned
-parent is separate evidence. A transport HTTP 200 or completed flush is not a
-per-span read acknowledgement. Missing readback rows remain “not observed in
-these pages,” not a universal freshness breach or proven data loss.
+### Step 2: Capture readbacks
 
-Inspect tracing enablement, sampling/export filters, compatibility and lifecycle
-configuration next. Preserve business exceptions. An instrumentation failure
-must never trigger a second call to the application callback.
+```bash
+# --export-finished-at: when the application's export finished (ISO-8601 with timezone)
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-readbacks.py" otlp-batch.json \
+  --export-http export-http.json --export-finished-at "$EXPORT_FINISHED_AT" \
+  --out "$HOME/private/ingestion-receipt.json"
+```
 
-### Step 5: Return the evidence ledger
+For each trace in the batch the script walks `GET /api/public/v2/observations` with only
+`traceId`, `fields=core,basic,time`, a start-time window covering every span (60 s padding,
+closed at capture time), `limit` and `cursor`. No other filter is sent, because one could hide
+an expected span. It writes the receipt with mode 0600, refuses to overwrite it without
+`--force`, and records real capture times. Without `--export-finished-at` the batch file's
+modification time is used and labelled as such.
 
-For each finding give the report code, private evidence pointer, consequence,
-confidence and next discriminating check. Preserve investigation and held states.
-Any further read must remain within existing authorization; production fixes
-require their own implementation and rollout review.
+Rate limits are per organization (general API: Hobby 30/min, Core 100/min, Pro 1,000/min). One
+capture costs one probe plus at least one request per trace; a 429 is retried after
+`Retry-After` (up to 60 s, three times). `--max-pages` (default 20) caps each walk; a capped walk
+sets `capture_complete: false`. Readbacks can lag ingestion; capture again later to a new file
+rather than editing a receipt.
+
+### Step 3: Analyse
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/inspect-ingestion.py" "$HOME/private/ingestion-receipt.json"
+```
+
+Exit 0 `observed-supplied-batch`, exit 1 `needs-investigation`, exit 2 held (malformed or
+over the 2 MiB / 10,000-span / 100-trace limits; the code is on stderr). The receipt holds raw
+telemetry: keep it out of Git.
+
+### Step 4: Interpret
+
+Read each finding with [the receipt contract](references/receipt-contract.md):
+
+- `expected-span-not-observed`: absent from these pages, not proven loss. Check sampling,
+  tracing enablement, export filters and whether the span ended before the process exited.
+- `parent-outside-export-batch` is a capture boundary; `readback-parent-mismatch` and
+  `exported-parent-cycle` are context-propagation evidence.
+- `export-http-not-successful`, `export-partial-rejection` and warnings are transport facts; an
+  HTTP 200 or a resolved flush is never a per-span acknowledgement.
+- `incomplete-capture` and `readback-cursor-not-exhausted` mean recapture with a larger
+  `--max-pages`.
+
+Use [runtime diagnostics](references/runtime-diagnostics.md) for SDK versions (Python v5, JS v6),
+lifecycle and sampling checks.
 
 ## Output
 
-Return `langfuse-ingestion-report.json` plus a short supplied-data assessment:
-expected/matched span counts, coverage limits, confirmed receipt defects,
-unresolved hypotheses and next check. `observed-supplied-batch` establishes only
-the captured batch's correspondence with supplied pages, not service health.
+The private receipt, `inspect-ingestion.py`'s JSON report, and a short assessment: expected and
+matched span counts, each finding with its consequence and next discriminating check, and the
+coverage limits. `observed-supplied-batch` covers this batch and these pages only; it does not
+certify service health or complete instrumentation. Full run:
+[worked example](references/worked-example.md).
 
 ## Examples
 
-- **Flush succeeded; one span is missing:** report its absence from the supplied
-  pages, check ended-span/export lifecycle and retained pagination; do not replay
-  the order-processing function.
-- **Child appears at root:** distinguish a parent absent from this batch from a
-  different physical parent in the readback. Investigate export filtering and
-  context propagation before blaming storage.
-- **Export accepted an empty batch:** retain `empty-export-batch`; a successful
-  transport response does not demonstrate ingestion.
+- **Flush succeeded; one span is missing.** Capture, analyse, get `expected-span-not-observed: 1`.
+  Check the child's end lifecycle and sampling; do not rerun the purchase callback.
+- **Child appears at the root.** A parent outside the batch is a boundary; a different returned
+  parent is a propagation defect. Investigate context before blaming storage.
+- **Exporter returned 200 for an empty batch.** `empty-export-batch` is reported; nothing was
+  ingested to prove.
 
 ## Error Handling
 
-Exit 0 means the supplied batch was observed; exit 1 needs investigation; exit 2
-holds invalid or oversized input with a fixed error code. Correct the capture or
-mapping, not observed values. Missing credentials or native evidence is a gap,
-not permission to create keys, widen access or synthesize a passing report.
+| Error                                       | Cause                                           | Solution                                          |
+| ------------------------------------------- | ----------------------------------------------- | ------------------------------------------------- |
+| `output-exists`                             | Receipt already present                         | Choose a new path, or `--force` to replace it     |
+| `invalid-otlp-batch`                        | Not OTLP JSON, or base64/invalid trace IDs      | Export hex-ID JSON; protobuf is unsupported       |
+| `ambiguous-project` / `project-not-visible` | Key sees several projects, or not the one named | Set `LANGFUSE_PROJECT_ID` to the affected project |
+| `rate-limited`                              | Organization quota exhausted                    | Wait, then capture again to a new file            |
+| `span-start-in-future`                      | Clock skew between app and capture host         | Fix the clock; do not edit span times             |
+| Exit 2 from the analyzer                    | Receipt malformed or over a limit               | Split the batch; never trim evidence to pass      |
 
 ## Resources
 
-- [Receipt contract and primary sources](references/receipt-contract.md).
-- [Runtime, access and lifecycle diagnostics](references/runtime-diagnostics.md).
-- [Evaluation specification](eval-spec.yaml): proposed behavioral checks, not evidence that they ran.
+- [`${CLAUDE_SKILL_DIR}/references/receipt-contract.md`](references/receipt-contract.md): receipt format, limits and finding semantics.
+- [`${CLAUDE_SKILL_DIR}/references/runtime-diagnostics.md`](references/runtime-diagnostics.md): SDK, sampling, lifecycle and access checks.
+- [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): synthetic end-to-end run.
+- [Langfuse Public API](https://langfuse.com/docs/api-and-data-platform/features/public-api) and [API reference](https://api.reference.langfuse.com/).
+- [Evaluation specification](eval-spec.yaml): proposed behavioural checks, not evidence that they ran.

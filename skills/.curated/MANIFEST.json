@@ -19240,9 +19240,16 @@
       "run_id": 167,
       "files": [
         "SKILL.md",
+        "docs/ADR.md",
+        "docs/CFO-ONE-PAGER.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
         "eval-spec.yaml",
         "references/receipt-contract.md",
-        "scripts/inspect-costs.py"
+        "references/worked-example.md",
+        "scripts/capture-costs.py",
+        "scripts/inspect-costs.py",
+        "scripts/langfuse_api.py"
       ]
     },
     {
@@ -19256,9 +19263,15 @@
       "run_id": 167,
       "files": [
         "SKILL.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
         "eval-spec.yaml",
         "references/receipt-contract.md",
-        "scripts/audit-boundary.py"
+        "references/worked-example.md",
+        "scripts/audit-boundary.py",
+        "scripts/capture-boundary.py",
+        "scripts/langfuse_api.py"
       ]
     },
     {
@@ -19272,9 +19285,15 @@
       "run_id": 167,
       "files": [
         "SKILL.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
         "eval-spec.yaml",
         "references/receipt-contract.md",
+        "references/worked-example.md",
+        "scripts/capture-experiments.py",
         "scripts/compare.py",
+        "scripts/langfuse_api.py",
         "scripts/project-result.mjs"
       ]
     },
@@ -19289,10 +19308,16 @@
       "run_id": 167,
       "files": [
         "SKILL.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
         "eval-spec.yaml",
         "references/release-receipt-contract.md",
         "references/webhook-verification.md",
+        "references/worked-example.md",
+        "scripts/capture-release.py",
         "scripts/inspect-release.py",
+        "scripts/langfuse_api.py",
         "scripts/verify-webhook.py"
       ]
     },
@@ -19307,10 +19332,16 @@
       "run_id": 167,
       "files": [
         "SKILL.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
         "eval-spec.yaml",
         "references/receipt-contract.md",
         "references/runtime-diagnostics.md",
-        "scripts/inspect-ingestion.py"
+        "references/worked-example.md",
+        "scripts/capture-readbacks.py",
+        "scripts/inspect-ingestion.py",
+        "scripts/langfuse_api.py"
       ]
     },
     {

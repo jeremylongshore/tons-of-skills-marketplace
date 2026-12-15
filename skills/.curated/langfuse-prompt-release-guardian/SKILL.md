@@ -2,126 +2,149 @@
 name: langfuse-prompt-release-guardian
 description: |
   Review Langfuse prompt promotions or rollbacks using explicit versions, fresh
-  label snapshots, reviewed content hashes and runtime variable contracts.
-  Verify supplied prompt webhooks without treating signatures as release
-  approval. Use when reviewing this evidence. Trigger with "promote this Langfuse prompt", "check a prompt rollback" or
+  label snapshots, reviewed content hashes and runtime template-variable contracts.
+  Capture the evidence with read-only API calls and verify supplied prompt webhooks
+  without treating signatures as release approval. Use when reviewing a prompt
+  release. Trigger with "promote this Langfuse prompt", "check a prompt rollback" or
   "is this signed prompt update enough to deploy?".
-allowed-tools: Read, Bash(python3:*)
-version: 2.0.0
+allowed-tools: Read, Edit, Bash(python3:*)
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, prompts, release-review, rollback, webhooks]
-compatibility: Python 3.10+ standard library; supplied native prompt API snapshots. Optional webhook verification uses an existing approved secret through a named environment variable.
-argument-hint: '[prompt-release-receipt.json]'
+compatibility: Python 3.10+ standard library. Capture needs a Langfuse project API key pair in the environment; analysis and webhook verification run offline.
+argument-hint: '[prompt-name] [candidate-version]'
 ---
 
 # Langfuse Prompt Release Guardian
 
 ## Overview
 
-Prepare an evidence-bound prompt promotion or rollback proposal. Check which
-version a label actually resolved to, whether reviewed content changed and
-whether the runtime supplies required variable/placeholder names. A signed
-webhook is event evidence, not deployment authority or a current label snapshot.
-No helper assigns labels, deploys prompts, starts CI or calls a model.
+Turn "move the `production` label to version N" into a reviewed proposal: capture the
+label's current version and the candidate by exact number, pin both by content hash, and
+check the template variables against what the app actually sends. The output is a
+proposal with findings, never a release.
+
+**Boundary (stated once):** every script is read-only. The capture sends GET requests only,
+nothing here assigns or moves a label, deploys, triggers CI or calls a model, and an exit 0
+means "reviewable proposal", not approval. The owner moves the label in Langfuse.
 
 ## Prerequisites
 
-- The reviewed project/region, target label, current version and explicit
-  candidate or rollback version.
-- Fresh native label/version GET snapshots captured without SDK cache/fallback
-  substitution, plus reviewed content fingerprints and change reference.
-- The runtime variable/placeholder name contract and config-change policy.
-- Python 3.10+ and the [release receipt contract](references/release-receipt-contract.md).
-
-Offline release analysis needs no authentication. A separately authorized
-webhook review needs the existing approved signing secret through an environment
-variable; never print it or put its value in arguments or receipts.
+- Python 3.10+. No packages to install.
+- `LANGFUSE_BASE_URL` (EU `https://cloud.langfuse.com`, US `https://us.cloud.langfuse.com`,
+  JP `https://jp.cloud.langfuse.com`, HIPAA `https://hipaa.cloud.langfuse.com`, or a
+  self-hosted origin; `LANGFUSE_HOST` is accepted), `LANGFUSE_PUBLIC_KEY` and
+  `LANGFUSE_SECRET_KEY` for the project under review. Set `LANGFUSE_PROJECT_ID` when the key
+  sees more than one project or Basic auth is refused (`LANGFUSE_AUTH=bearer`).
+- From the app owner: the prompt name, target label, candidate version, and the template
+  variable and chat message slot names the app passes at runtime.
 
 ## Instructions
 
-### Step 1: Establish the exact change
+### Step 1: Probe access
 
-Name the target label and both versions. Do not infer the baseline from `latest`,
-choose an arbitrary previous version or silently fall back from a missing label.
-Confirm the project binding separately; native prompt content alone cannot
-prove which credentials or account produced it.
-
-### Step 2: Review and pin the snapshots
-
-Read [release-receipt-contract.md](references/release-receipt-contract.md). Preserve
-actual queries and responses, resolution settings and capture times. Review
-prompt content, config and resolved dependencies privately before recording
-their fingerprints. Never overwrite a reviewed hash automatically after drift.
-
-```sh
-python3 scripts/inspect-release.py private-release-receipt.json --fingerprints
-python3 scripts/inspect-release.py private-release-receipt.json
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-release.py" --probe-only
 ```
 
-Run relative to this skill's directory. Preparation mode emits unreviewed hashes
-and exits 1; it cannot pass a release gate. The reviewed mode checks evidence age,
-version/label state, content pins, config permission and runtime name availability.
+This reads `GET /api/public/projects`. If it prints an `error`, stop and report it:
+`missing-configuration` names the unset variable, `unauthorized` means a wrong key pair or
+region URL, `forbidden` means the key cannot read the project, `network-unreachable` means
+the host is wrong or blocked. Continue only on `probe-ok`.
 
-### Step 3: Investigate compatibility and quality
+### Step 2: Capture the release evidence
 
-Check both current and candidate runtime contracts so a rollback is usable too.
-Type changes need a runtime migration review. Complex Mustache syntax remains
-held for offline compilation with the actual pinned application SDK; do not
-simplify production templates merely to obtain a passing helper result.
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/capture-release.py" \
+  --name support/reply --label production --candidate-version 3 \
+  --runtime-variables user,locale --runtime-placeholders history \
+  --out release-receipt.json
+```
 
-Name availability does not establish correct values, types, rendering, injection
-resistance or model quality. Attach case-level experiment evidence tied to the
-reviewed prompt/config and dataset/evaluator identities. An improved average or
-successful compile cannot replace critical-case regression checks.
+It reads `GET /api/public/v3/prompts?name=…`, then
+`GET /api/public/v2/prompts/{promptName}` with `label=production&resolve=true` and with
+`version=3&resolve=true`, stamping each with its real capture time. The receipt (mode 0600,
+never overwritten without `--force`) holds prompt text; stdout shows only versions and types.
+`--current-version N` records the version you expect the label on. Pass
+`--runtime-placeholders ""` for text prompts. On `label-not-found`, ask the owner which label
+is meant; never substitute `latest` or another label.
 
-### Step 4: Verify webhook evidence only when relevant
+### Step 3: Pin the reviewed content and inspect
 
-Use [webhook verification](references/webhook-verification.md) for a supplied
-event's exact raw body, captured header and approved secret. Authenticate before
-parsing; preserve project binding, timestamp policy and replay-history gaps.
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/inspect-release.py" --fingerprints release-receipt.json
+```
 
-The verifier does not persist or atomically claim deduplication state. Repeated
-or out-of-order events, including separate label gain/loss events, require current
-API snapshots. Do not trigger CI, apply labels or treat a signed `deleted` event
-as authorization for a compensating mutation.
+Use `Read` to show the reviewer both versions in the receipt, then `Edit` in
+`policy.review_ref` and the two `*_sha256` values printed above. Run the gate within
+`maximum_age_seconds` (default 300) of the capture:
 
-### Step 5: Return a proposal with release preconditions
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/inspect-release.py" release-receipt.json
+```
 
-Preserve all findings. A reviewable proposal still needs owner release authority,
-fresh pre-change label verification, applicable role/protected-label controls,
-runtime cache/fallback consideration and post-change observation. Record those
-as outstanding preconditions, not actions already performed by this skill.
+It checks evidence age, label and version drift, the content pins, config changes
+(`--allow-config-change` at capture records the owner's permission), prompt type changes
+and that both versions' variable names are supplied by the runtime, so a rollback is
+checked too. Field rules: [release receipt contract](references/release-receipt-contract.md).
+
+### Step 4 (optional): Verify a supplied webhook
+
+Only when someone offers a Langfuse prompt-version webhook as evidence:
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/verify-webhook.py" body.json \
+  --header-file signature.txt --secret-env LANGFUSE_WEBHOOK_SECRET \
+  --project-id <project-id> --seen-receipt processed-events.json
+```
+
+A valid signature proves origin, not current state: recapture (Step 2) before relying on
+it. Details: [webhook verification](references/webhook-verification.md).
+
+### Step 5: Interpret and hand off
+
+Map each finding to an action. `*-runtime-variables-unavailable`: the app must send the new
+name first, or the prompt must drop it. `*-reviewed-content-drift`: someone edited the
+version after review; re-review. `current-version-drift` or `current-label-not-observed`:
+the label moved; recapture. `*-template-needs-sdk-compile-review`: compile that template with
+the app's pinned SDK before release. `config-change-not-approved`: get the owner's decision.
+Quality evidence (experiment results per case) comes from the experiment guardian skill.
 
 ## Output
 
-Return `langfuse-prompt-release-review.json` and a short supplied-data proposal:
-explicit versions and direction, evidence age/content checks, compatibility and
-quality gaps, webhook status when relevant, and remaining release preconditions.
-Exclude prompt text, sensitive config, raw signatures, secrets and private names
-from the shared report.
+The receipt (`release-receipt.json`, private: it holds prompt text) and the inspect report:
+`status`, `proposal` (`promotion` or `rollback`), both versions, variable counts, both
+content hashes, `findings` and `limits`. Present a short proposal: direction and versions,
+findings with their action, and the remaining owner steps (re-read the label immediately
+before moving it, account for SDK caching, watch traces after the move). Worked example:
+[worked-example.md](references/worked-example.md).
 
 ## Examples
 
-- **Candidate adds a variable the app never sends:** retain the runtime-contract
-  blocker even if a content reviewer approved the wording.
-- **Rollback targets an older chat prompt:** check its placeholders/config and
-  type compatibility rather than assuming every older version is safe.
-- **Signature is valid but history is missing:** report replay unchecked; fetch
-  fresh label evidence within authorization instead of deploying the event body.
-- **Current label moved after review:** report drift and obtain a new review;
-  a previously recorded hash is not a compare-and-swap transaction.
+- **Candidate adds a variable the app never sends:** inspect reports
+  `candidate-runtime-variables-unavailable`; the proposal is blocked until the app ships it.
+- **Rollback to an older chat prompt:** capture with `--candidate-version 1`; inspect checks
+  its chat message slots and type, so "it worked before" is tested, not assumed.
+- **"Just promote it to production for me":** run Steps 1 to 3 and hand back the proposal;
+  the label move stays with the owner.
+- **Signed webhook arrived twice:** Step 4 reports the duplicate or unchecked replay; recapture.
 
 ## Error Handling
 
-Release analysis exits 0 only for a reviewable proposal, 1 for findings or
-unreviewed fingerprints, and 2 for held input. Webhook verification exits 0 only
-for an authenticated event absent from the supplied history, 1 for a duplicate
-or unchecked replay history, and 2 for held input. Neither exit 0 means release
-approval, durable deduplication, present deployment state or production safety.
+| Exit | Script | Meaning |
+| --- | --- | --- |
+| 0 | capture | Probe passed (`--probe-only`) or receipt written |
+| 2 | capture | `missing-configuration`, `unauthorized`, `forbidden`, `project-ambiguous`, `prompt-not-found`, `label-not-found`, `candidate-version-not-found`, `output-exists`, `rate-limited` |
+| 0 / 1 / 2 | inspect | Reviewable proposal / findings or unreviewed fingerprints / malformed receipt (`held`) |
+| 0 / 1 / 2 | verify-webhook | Authenticated new event / duplicate or replay unchecked / held input |
+
+Fix `project-ambiguous` with `LANGFUSE_PROJECT_ID`; fix `*-stale-or-from-future` by recapturing.
 
 ## Resources
 
-- [Release receipt and fingerprint contract](references/release-receipt-contract.md).
-- [Webhook byte verification and replay boundaries](references/webhook-verification.md).
-- [Evaluation specification](eval-spec.yaml): proposed behavioral criteria, not completed evaluation evidence.
+- [`${CLAUDE_SKILL_DIR}/references/release-receipt-contract.md`](references/release-receipt-contract.md): receipt fields, fingerprint rules, runtime checks.
+- [`${CLAUDE_SKILL_DIR}/references/webhook-verification.md`](references/webhook-verification.md): signature format and replay limits.
+- [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): synthetic end-to-end run.
+- [Langfuse prompt version control](https://langfuse.com/docs/prompt-management/features/prompt-version-control) and the [Public API reference](https://api.reference.langfuse.com/).
+- [Evaluation specification](eval-spec.yaml): behavioural criteria, not recorded evaluation evidence.

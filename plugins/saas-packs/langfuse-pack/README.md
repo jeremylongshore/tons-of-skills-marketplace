@@ -12,17 +12,33 @@ Five evidence-driven operators replace the 24-slot tutorial taxonomy while retai
 | [Cost Forensics](skills/langfuse-cost-forensics/SKILL.md)                   | Recorded-cost/usage coverage, known-row subtotals and reasons to withhold complete-set totals.                   |
 | [Data Boundary Auditor](skills/langfuse-data-boundary-auditor/SKILL.md)     | Reviewed field-policy correspondence, native project retention evidence and separate coverage gaps.              |
 
-Each operator includes deterministic tooling, private receipt contracts, primary references and an evaluation specification. Python 3.10+ standard-library analysis works without credentials or networking. SDK mapping/type checks use the actual 6.0.2 client contract; offline synthetic compile fixtures do not prove production behavior. Optional experiment-result projection is a local JavaScript module, not an experiment runner. Webhook verification reads an already approved signing secret through a named environment variable and does not create a receiver or durable deduplication store.
+Each operator follows the same four steps: probe access, capture read-only evidence, analyse it with a
+tested script, then report what the evidence shows and what it cannot show.
 
-The tools never rerun business operations, execute models, collect live telemetry, create credentials, mutate permissions, promote prompt labels, change retention or delete records. Missing evidence stays missing. Supplied receipts and review references are not independently authenticated. Keep raw prompts, outputs, IDs, configuration and logs private; reports containing hashes remain operational evidence, not automatically public material.
+## Getting started
 
-## Value decision and validation status
+Set the same variables the Langfuse SDKs use (a project API key pair from **Project settings → API keys**):
 
-The baseline reviewed all 24 entrypoints and all 11 supporting implementation references at Git `280c69f94a7a06f3247c74f6f93daf5cd68644ac`, pack tree `6d23ee7fffa6c6bd845b1e03a4930e59082fa8aa`. Immutable Freshie run 139 graded that historical 24-skill portfolio at mean 86.7, with 14 below A. That result is historical and does not grade or certify this replacement.
+```sh
+export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # EU; US: https://us.cloud.langfuse.com,
+                                                     # JP: https://jp.cloud.langfuse.com,
+                                                     # HIPAA: https://hipaa.cloud.langfuse.com, or your self-hosted origin
+export LANGFUSE_PUBLIC_KEY=pk-lf-...
+export LANGFUSE_SECRET_KEY=sk-lf-...
+```
 
-Keep the Langfuse capability and consolidate around distinct operator decisions. The old slots repeated setup/tutorial/checklist material and contained unsupported current SDK calls, incomplete exports presented as complete, a business-callback retry fallback, partial secret redaction, unsafe cost totals and an incorrect webhook envelope/signature recipe. No adoption or market-demand study is claimed. Five follows the different evidence/decision contracts; it is not a target to be padded back to 24.
+Every capture script starts with an access probe (`GET /api/public/projects`) and stops with a named error
+(`unauthorized`, `forbidden`, `not-found`, `rate-limited`) before reading anything else. Captures are GET-only,
+use only the current public API (the legacy v1 read endpoints Langfuse removed on 2026-11-16 are never called),
+honour `Retry-After` on HTTP 429, and write a private receipt file with mode 600. Langfuse rate limits are per
+organization: the general API allows 30 requests per minute on Hobby, 100 on Core and 1,000 on Pro.
 
-Static schema/rubric validation, deterministic fixture tests, SDK contract checks and Freshie inventory grading are different evidence planes. Evaluation specs describe proposed behavioral cases; their presence does not mean paid/live evaluation ran. No helper result certifies live service health, model quality, billing, anonymization, deletion, security or DoD compliance. The source-stable replacement needs its own immutable Freshie cohort before release review; never overwrite run 139 or hand-edit grade exports.
+Python 3.10+ with the standard library is all the scripts need. Analysis also works offline on a receipt you
+already have. If you prefer the SDKs for your own code, the current majors are Python `langfuse>=5` and
+JS/TS `@langfuse/client@6`.
+
+**What the pack never does:** rerun business operations or models, create or rotate keys, change permissions,
+promote prompt labels, change retention or delete data. Receipts contain your telemetry; keep them private.
 
 ## Migration from v1
 
@@ -59,14 +75,5 @@ The obsolete passive scaffolds and CSV under `plugins/saas-packs/skill-databases
 
 All 24 retired public skill names have 301 mappings in the canonical redirect registry. Generated ingress configuration must follow normal reviewed deployment; source configuration alone does not prove production activation. Existing unrelated redirect entries remain intact.
 
-## Exact restoration and distribution boundary
-
-The full pre-rebuild source remains recoverable from Git `280c69f94a7a06f3247c74f6f93daf5cd68644ac`, path `plugins/saas-packs/langfuse-pack/`. For offline inspection:
-
-```sh
-git archive --format=tar --output=langfuse-pre-v2.tar 280c69f94a7a06f3247c74f6f93daf5cd68644ac plugins/saas-packs/langfuse-pack
-```
-
-A rollback is a normal reviewed restoration of that exact source, reversal of only this migration's 24 redirect entries, restoration of pack metadata, and canonical regeneration of catalog/package/curated/evaluation projections. Preserve unrelated work and history; do not force-push or restore old grade claims as if they applied to new source.
-
-At assessment, Git plugin/catalog version was 1.17.0, tracked generated npm manifest was 1.0.6, and the registry's latest published `@intentsolutionsio/langfuse-pack` artifact was 1.0.1 (24 skills, published 2026-06-08). Its registry SHA-512 was verified independently; archive SHA-256 was `9e49929e39113d0bfacf451ec030b1f18c4b64eaf43822033df3d872b2773b04`. Do not imply 1.17.0 was published. Version 2.0.0 here is the prepared source migration; publication is a separate release state, with no manual npm publish or unpublish performed by this rebuild.
+Why the pack is shaped this way, how to restore the pre-v2 source, and how it measures against the
+operator skill standard: [design records](000-docs/000-INDEX.md).
