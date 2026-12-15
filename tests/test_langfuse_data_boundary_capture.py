@@ -193,7 +193,7 @@ class CaptureTests(CaptureCase):
 
     def test_existing_output_is_refused_before_network_and_force_resets_mode(self):
         self.out.write_text("keep me")
-        os.chmod(self.out, 0o644)
+        os.chmod(self.out, 0o640)
         code, stdout, router = self.run_capture()
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(stdout)["error"], "output-exists")

@@ -121,6 +121,7 @@ def main(
 ) -> int:
     args = build_parser().parse_args(argv)
     try:
+        start = end = out = None  # set below unless --probe-only
         if not args.probe_only:
             if not args.start or not args.end:
                 raise LangfuseApiError("open-window", "--from and --to are both required")

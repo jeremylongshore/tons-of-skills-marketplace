@@ -19,10 +19,7 @@ import unittest
 import urllib.parse
 from pathlib import Path
 
-SKILL = (
-    Path(__file__).resolve().parents[1]
-    / "plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic"
-)
+SKILL = Path(__file__).resolve().parents[1] / "plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic"
 SCRIPTS = SKILL / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 SPEC = importlib.util.spec_from_file_location("ingestion_capture", SCRIPTS / "capture-readbacks.py")
@@ -164,7 +161,7 @@ class CaptureTests(unittest.TestCase):
 
     def test_force_replacement_stays_private(self):
         self.out.write_text("old")
-        os.chmod(self.out, 0o644)
+        os.chmod(self.out, 0o640)
         code, _, _ = self.run_capture([(200, PROJECTS), (200, {"data": [], "meta": {}})], "--force")
         self.assertEqual(code, 0)
         self.assertEqual(stat.S_IMODE(os.stat(self.out).st_mode), 0o600)
@@ -278,9 +275,7 @@ class CaptureTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1, result.stderr)
         report = json.loads(result.stdout)
-        self.assertEqual(
-            report["findings"], {"expected-span-not-observed": 1, "export-response-unavailable": 1}
-        )
+        self.assertEqual(report["findings"], {"expected-span-not-observed": 1, "export-response-unavailable": 1})
 
     def test_cli_entrypoint_reports_missing_configuration(self):
         clean = {k: v for k, v in os.environ.items() if not k.startswith("LANGFUSE_")}

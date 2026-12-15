@@ -25,6 +25,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import sys
 import tempfile
@@ -75,7 +76,7 @@ def _js_number(value: int | float) -> str:
         if abs(value) > MAX_SAFE_INTEGER:
             raise LangfuseApiError("unsafe-json-number", "case content holds an integer beyond 2^53")
         return str(value)
-    if value != value or value in (float("inf"), float("-inf")):
+    if not math.isfinite(value):
         raise LangfuseApiError("unsafe-json-number", "case content holds a non-finite number")
     if value.is_integer() and abs(value) > MAX_SAFE_INTEGER:
         raise LangfuseApiError("unsafe-json-number", "case content holds an integer beyond 2^53")

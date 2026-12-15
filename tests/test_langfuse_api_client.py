@@ -37,7 +37,7 @@ class FakeTransport:
 
 def client(responses, env=None, sleeps=None):
     transport = FakeTransport(responses)
-    sleeper = (sleeps.append if sleeps is not None else lambda s: None)
+    sleeper = sleeps.append if sleeps is not None else lambda s: None
     return api.Client(api.Config.from_env(env or ENV), transport=transport, sleep=sleeper), transport
 
 
@@ -108,10 +108,12 @@ class ClientTests(unittest.TestCase):
                 c.get(path)
 
     def test_cursor_pages_keep_request_and_stop(self):
-        c, t = client([
-            (200, {}, {"data": [1], "meta": {"cursor": "c2"}}),
-            (200, {}, {"data": [2], "meta": {}}),
-        ])
+        c, t = client(
+            [
+                (200, {}, {"data": [1], "meta": {"cursor": "c2"}}),
+                (200, {}, {"data": [2], "meta": {}}),
+            ]
+        )
         pages, complete = c.cursor_pages("/api/public/v2/observations", {"traceId": "t", "limit": 50}, 5)
         self.assertTrue(complete)
         self.assertEqual([p["request"].get("cursor") for p in pages], [None, "c2"])
@@ -124,10 +126,12 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(len(pages), 1)
 
     def test_numbered_pages_use_total_pages(self):
-        c, _ = client([
-            (200, {}, {"data": [], "meta": {"totalPages": 2}}),
-            (200, {}, {"data": [], "meta": {"totalPages": 2}}),
-        ])
+        c, _ = client(
+            [
+                (200, {}, {"data": [], "meta": {"totalPages": 2}}),
+                (200, {}, {"data": [], "meta": {"totalPages": 2}}),
+            ]
+        )
         pages, complete = c.numbered_pages("/api/public/dataset-items", {"datasetName": "d"}, 5)
         self.assertTrue(complete)
         self.assertEqual([p["request"]["page"] for p in pages], [1, 2])
@@ -142,9 +146,7 @@ class ClientTests(unittest.TestCase):
 
 class BundleTests(unittest.TestCase):
     def test_bundled_copies_match_canonical(self):
-        result = subprocess.run(
-            [sys.executable, str(PACK / "shared/sync_bundled.py")], capture_output=True, text=True
-        )
+        result = subprocess.run([sys.executable, str(PACK / "shared/sync_bundled.py")], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
 

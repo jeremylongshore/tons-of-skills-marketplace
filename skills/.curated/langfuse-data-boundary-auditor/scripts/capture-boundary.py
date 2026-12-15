@@ -146,6 +146,7 @@ def run(
     clock = now or (lambda: dt.datetime.now(dt.timezone.utc))
     try:
         # Validate every local input before the first network call.
+        start = end = groups = policy = coverage = out = None  # set below unless --probe-only
         if not args.probe_only:
             missing = [
                 flag

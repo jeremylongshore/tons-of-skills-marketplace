@@ -93,8 +93,9 @@ class CaptureTests(unittest.TestCase):
         ]
 
     def test_capture_writes_contract_receipt_with_probe_first(self):
-        code, stdout, transport = run([*WINDOW, "--out", str(self.out), "--environment", "production"],
-                                      self.two_pages())
+        code, stdout, transport = run(
+            [*WINDOW, "--out", str(self.out), "--environment", "production"], self.two_pages()
+        )
         self.assertEqual(code, 0, stdout)
         self.assertTrue(transport.urls[0].endswith("/api/public/projects"))
         query = urllib.parse.parse_qs(urllib.parse.urlsplit(transport.urls[1]).query)
@@ -149,8 +150,9 @@ class CaptureTests(unittest.TestCase):
     def test_probe_only(self):
         code, stdout, transport = run(["--probe-only"], [PROJECTS])
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(stdout), {"auth": "basic", "probe": "ok", "project_id": "proj-1",
-                                              "projects_visible": 1})
+        self.assertEqual(
+            json.loads(stdout), {"auth": "basic", "probe": "ok", "project_id": "proj-1", "projects_visible": 1}
+        )
         self.assertEqual(len(transport.urls), 1)
 
     def test_ambiguous_or_wrong_project_is_refused(self):
@@ -199,8 +201,9 @@ class CaptureTests(unittest.TestCase):
 
     def test_end_to_end_receipt_feeds_the_analyzer(self):
         run([*WINDOW, "--out", str(self.out)], self.two_pages())
-        result = subprocess.run([sys.executable, str(INSPECT), str(self.out)], capture_output=True, text=True,
-                                timeout=10)
+        result = subprocess.run(
+            [sys.executable, str(INSPECT), str(self.out)], capture_output=True, text=True, timeout=10
+        )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         report = json.loads(result.stdout)
         self.assertEqual(report["status"], "reviewable-retrieved-set")
@@ -208,14 +211,15 @@ class CaptureTests(unittest.TestCase):
 
         truncated = Path(self.tmp.name) / "truncated.json"
         run([*WINDOW, "--out", str(truncated), "--max-pages", "1"], self.two_pages())
-        result = subprocess.run([sys.executable, str(INSPECT), str(truncated)], capture_output=True, text=True,
-                                timeout=10)
+        result = subprocess.run(
+            [sys.executable, str(INSPECT), str(truncated)], capture_output=True, text=True, timeout=10
+        )
         self.assertEqual(result.returncode, 1)
         report = json.loads(result.stdout)
         self.assertEqual(report["known_rows_recorded_cost_usd"], "0.25")
         self.assertIsNone(report["retrieved_set_recorded_cost_usd"])
         codes = {row["code"] for row in report["findings"]}
-        self.assertTrue({"collection-not-declared-complete", "next-page-not-retained"} <= codes)
+        self.assertLessEqual({"collection-not-declared-complete", "next-page-not-retained"}, codes)
 
 
 if __name__ == "__main__":
