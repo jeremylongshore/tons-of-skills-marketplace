@@ -11276,9 +11276,17 @@
       "files": [
         "SKILL.md",
         "assets/README.md",
-        "references/README.md",
+        "assets/example-inputs.json",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "docs/PRD.md",
+        "eval-spec.yaml",
+        "references/inputs-schema.md",
         "references/lbo-formulas.md",
-        "scripts/README.md"
+        "references/worked-example.md",
+        "scripts/README.md",
+        "scripts/build_lbo.py",
+        "scripts/verify_lbo.py"
       ]
     },
     {

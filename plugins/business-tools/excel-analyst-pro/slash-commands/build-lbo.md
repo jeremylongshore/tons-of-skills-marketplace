@@ -1,89 +1,71 @@
 # Build LBO Model
 
-Build a leveraged buyout (LBO) model in Excel with sources & uses, debt schedules, cash flow waterfalls, and IRR calculations.
+Build a formula-linked leveraged buyout workbook from supplied financials, then prove that every
+output recalculates from the inputs. This command runs the `excel-lbo-modeler` skill explicitly.
 
-## What This Command Does
+## What This Command Produces
 
-Creates a complete 6-sheet LBO model:
+A five-sheet `.xlsx`:
 
-1. **Transaction Summary** - Deal terms and returns overview
-2. **Sources & Uses** - How the deal is financed
-3. **Operating Model** - 5-year revenue and EBITDA projections
-4. **Debt Schedule** - Debt paydown waterfall for all tranches
-5. **Returns Analysis** - Exit valuation, IRR, money-on-money
-6. **Debt Covenants** - Leverage and coverage covenants
+1. **Assumptions**: every input, in blue, with its source or its assumption rationale
+2. **Operating Model**: revenue, EBITDA, D&A, taxes, capex, working capital, free cash flow
+3. **Debt Schedule**: sources and uses, senior and subordinated tranches, mandatory amortisation,
+   cash sweep, interest on beginning balances (no circular reference)
+4. **Returns**: exit EV, net debt, exit equity, MOIC and IRR
+5. **Sensitivity**: MOIC and IRR across entry and exit multiples, built from formulas
 
 ## Instructions for Claude
 
-When the user types `/build-lbo`, follow these steps:
+When the user types `/build-lbo`:
 
-### 1. Gather Transaction Inputs
+1. **Gather evidence.** Ask for the target's financials (CIM, 10-K, management plan, term sheets).
+   For each input in the skill's `references/inputs-schema.md`, record the document and page, or
+   agree an assumption and a one-line rationale with the user. Never invent company figures.
+2. **Write the inputs JSON**, starting from the skill's `assets/example-inputs.json`.
+3. **Build:**
 
-Ask for:
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/skills/excel-lbo-modeler/scripts/build_lbo.py" inputs.json --output target-lbo.xlsx
+   ```
 
-- Target company name
-- Current year EBITDA
-- Entry valuation multiple (EV/EBITDA)
-- Revenue growth rates (Years 1-5)
-- EBITDA margin assumptions
-- Exit multiple assumption
-- Hold period (default: 5 years)
+   Exit 2 means a named refusal (for example `MISSING_PROVENANCE` or `LEVERAGE_EXCEEDS_ENTRY_EV`):
+   fix the input with the user and rebuild. Existing files are never overwritten without `--force`.
 
-### 2. Structure Financing
+4. **Verify:**
 
-Build typical LBO capital structure:
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/skills/excel-lbo-modeler/scripts/verify_lbo.py" target-lbo.xlsx --perturb "Assumptions!E14=+1"
+   ```
 
-- Revolver: 1-2x EBITDA (undrawn at close)
-- Term Loan A: 2-2.5x EBITDA
-- Term Loan B: 2-3x EBITDA
-- Subordinated/Mezz: 1-2x if needed
-- Total Debt: 5-6x EBITDA
-- Equity: Remainder (30-40% of price)
+   Only report results when the verifier exits 0 with `"status": "LINKED"`.
 
-### 3. Build Complete Model
-
-Use Excel MCP server to:
-
-1. Calculate sources & uses
-2. Build operating projections
-3. Create debt schedules with amortization
-4. Calculate cash flow waterfall
-5. Determine exit value and returns
-6. Add sensitivity tables
-
-### 4. Return Results
-
-Provide:
-
-- Entry and exit enterprise values
-- Equity check size
-- Debt paydown over hold period
-- IRR and money-on-money multiple
-- Key sensitivities
+5. **Report** the file path; entry EV, equity cheque, exit equity, MOIC and IRR; sourced inputs and
+   assumptions as separate lists; the sensitivity range; any warnings; and the verifier result,
+   including which outputs moved under the perturbation.
 
 ## Example Usage
 
-```
+```text
 User: /build-lbo
 
-Claude: I'll build an LBO model. What's the target company?
+Claude: Which company, and what financials do you have? A CIM, a 10-K or a management plan,
+plus any debt term sheets.
 
-User: Software company with $50M EBITDA
+User: CIM attached: FY2025 revenue 400, adjusted EBITDA 60. Paying 8x. Senior 4.0x at 8.5%,
+mezz 1.0x at 12%. Five-year hold.
 
-Claude: What entry multiple (EV/EBITDA)?
+Claude: [writes inputs.json with sources, agrees exit multiple and tax rate as assumptions,
+builds and verifies]
 
-User: 12x
-
-Claude: [Builds complete LBO model]
-
-✅ LBO Model Complete!
-IRR: 34.2%
-Money-on-Money: 4.2x
-📁 Saved to: Software_LBO_Model.xlsx
+Built target-lbo.xlsx: entry EV 480.0, equity cheque 199.6, MOIC 2.40x, IRR 19.1%.
+Verifier: LINKED, 247 formulas, cached values match. Raising the exit multiple to 9.0x
+moves IRR to 22.9%. Change any blue cell in Excel and every sheet recalculates.
 ```
+
+The numbers above are from the skill's synthetic worked example.
 
 ## Notes
 
-- This command manually triggers the excel-lbo-modeler Skill
-- Users can also just say "Create an LBO model" for auto-invocation
-- Use this command for explicit control over Skill loading
+- Not investment advice; the model is only as good as its inputs.
+- IRR assumes one entry cheque and one exit; interim dividends are not modelled.
+- The hold period sets the number of year columns, so changing it means rebuilding.
