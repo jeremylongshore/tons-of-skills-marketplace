@@ -352,6 +352,8 @@ verifies that a plugin change carries its version bump.
 
 **Hand-authored:** copy from `templates/`, add catalog entry to `marketplace.extended.json`, run `pnpm run sync-marketplace`, validate with `--marketplace`.
 
+**Operator packs and pack rebuilds:** follow the skill build method in `000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md` (research, PRD and slot bar, seed data, build, prove, release, operate); templates in `templates/operator-pack/`.
+
 **Forge-generated:** `/skill-creator --forge <api-name>` — runs 8-gate workflow, requires a NOI (Name of Identity), produces Grade-A skill + `.forge/` audit trail + catalog entry.
 
 To regenerate against a current API: `/skill-creator --reforge <plugin-name>`.
