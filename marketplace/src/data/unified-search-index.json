@@ -5370,7 +5370,7 @@
       "slug": "excel-analyst-pro",
       "name": "excel-analyst-pro",
       "displayName": "excel analyst pro",
-      "description": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills and Excel MCP integration. Build DCF models, LBO analysis, variance reports, and pivot tables using natural language.",
+      "description": "Financial modeling skills for Claude Code: DCF, LBO, variance analysis and pivot tables. The LBO modeler builds a fully formula-linked Excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes.",
       "category": "business-tools",
       "keywords": [
         "excel",
@@ -5391,15 +5391,15 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.22.0",
+      "version": "1.23.0",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
       "skillCount": 4,
-      "verificationScore": 96,
+      "verificationScore": 95,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "excel analyst pro professional financial modeling toolkit for claude code with auto-invoked skills and excel mcp integration. build dcf models, lbo analysis, variance reports, and pivot tables using natural language. business-tools excel financial-modeling dcf lbo valuation variance-analysis pivot-tables investment-banking private-equity financial-analysis skills mcp"
+      "searchText": "excel analyst pro financial modeling skills for claude code: dcf, lbo, variance analysis and pivot tables. the lbo modeler builds a fully formula-linked excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes. business-tools excel financial-modeling dcf lbo valuation variance-analysis pivot-tables investment-banking private-equity financial-analysis skills mcp"
     },
     {
       "type": "plugin",
@@ -33842,7 +33842,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
@@ -33854,23 +33854,21 @@
       "id": "excel-lbo-modeler",
       "slug": "excel-lbo-modeler",
       "name": "excel-lbo-modeler",
-      "description": "Build leveraged buyout (LBO) models in Excel with debt schedules and IRR analysis. Use when structuring LBO transactions or analyzing PE returns. Trigger with phrases like 'excel lbo', 'build lbo model', 'calculate pe returns'.",
+      "description": "Build a leveraged buyout model as a real Excel workbook in which every calculated cell is a formula linked to one Assumptions sheet, then prove it recalculates. Use when structuring a buyout, sizing debt, or estimating private equity returns from supplied financials. Trigger with phrases like \"excel lbo\", \"build lbo model\", \"calculate pe returns\".",
       "category": "business-tools",
       "allowedTools": [
         "Read",
         "Write",
         "Edit",
-        "Grep",
-        "Glob",
-        "Bash(cmd:*)"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
       },
-      "searchText": "excel-lbo-modeler build leveraged buyout (lbo) models in excel with debt schedules and irr analysis. use when structuring lbo transactions or analyzing pe returns. trigger with phrases like 'excel lbo', 'build lbo model', 'calculate pe returns'. business-tools read write edit grep glob bash(cmd:*) "
+      "searchText": "excel-lbo-modeler build a leveraged buyout model as a real excel workbook in which every calculated cell is a formula linked to one assumptions sheet, then prove it recalculates. use when structuring a buyout, sizing debt, or estimating private equity returns from supplied financials. trigger with phrases like \"excel lbo\", \"build lbo model\", \"calculate pe returns\". business-tools read write edit bash(python3:*) "
     },
     {
       "type": "skill",
@@ -33888,7 +33886,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
@@ -33911,7 +33909,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"

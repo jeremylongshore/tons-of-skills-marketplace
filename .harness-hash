@@ -44,6 +44,7 @@ f7b81d302dacd600eabfc35666b0c283b3b23b36262a8321c620c503ae56e964  .github/workfl
 75ec49ffe4f0ae364f0f924bbecde6e18cab436644cb2e39f70a28e3f23e68f3  ci/emit-evidence/assemble-manifest.ts
 102fe04659b3e89804110f198ecdcfdc8f2932cd3238e65e4380bdd86c29e86c  ci/emit-evidence/emit-evidence.ts
 aedbe9526c01b6dd6d2b4f0cb7110755e0c2208ae10b82724e5a4ea44d489db1  package.json
+d3301fdce10b1e3ec9c6a399d0d6ff572f935df7104a8c003af27aa47ed2fef1  plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/eval-spec.yaml
 903555ec7e0e7d80db9f18076b50b8b9184a2f0a2b438859d15c9f8757428220  plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml
 b91ee2d8ee323ac9591cdad232d31dbf639d7d4b2d32cc105dfa4bb05ab83ec8  plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml
 c609ff0fea3e5ca48cd9f70d094f5d665cc61ff7150bc75401b6586634dd80f1  plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml
@@ -144,6 +145,7 @@ c981c39992716a9c8dfd678952ff45a237574e4192f26a3ccbd603471b3c9d5d  skills/.curate
 612e95e032e99f3861a86ab4a6a6a7d675127951099b8ffa5fecf4243641cee1  skills/.curated/databricks-cost-leak-hunter/eval-spec.yaml
 73f412c16a3687b3b49ab5c5f415c692170f3c52fc44362d73e59fcc3a35e25e  skills/.curated/databricks-streaming-guardian/eval-spec.yaml
 3a4ae971a3f941de41e94ced00697fc2561a3555af9122d872fca23b29e39bde  skills/.curated/databricks-uc-migration-pilot/eval-spec.yaml
+d3301fdce10b1e3ec9c6a399d0d6ff572f935df7104a8c003af27aa47ed2fef1  skills/.curated/excel-lbo-modeler/eval-spec.yaml
 bd3773945c221852c206d612d8e544297fc0232e038587d9384944e8e0051df4  skills/.curated/ga4-export-guardian/eval-spec.yaml
 df839eedee32588c2dfec2c063410e29dc447d4cea1e8a10d8e05849ad714e69  skills/.curated/ga4-measurement-verifier/eval-spec.yaml
 2b91ff6175fdfad0332100317059f8be6a61ed5568b5ca0c8dc3f967bcec3c55  skills/.curated/ga4-report-forensics/eval-spec.yaml

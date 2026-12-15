@@ -1,0 +1,93 @@
+{
+  "company": "Harbor Fabrication Co. (synthetic example)",
+  "synthetic": true,
+  "currency": "USD",
+  "units": "millions",
+  "inputs": {
+    "ltm_revenue": {
+      "value": 400,
+      "source": "SYNTHETIC CIM p.12, income statement, FY2025 revenue"
+    },
+    "ltm_ebitda": {
+      "value": 60,
+      "source": "SYNTHETIC CIM p.14, adjusted EBITDA bridge, FY2025"
+    },
+    "entry_multiple": {
+      "value": 8.0,
+      "source": "SYNTHETIC indication-of-interest letter, headline price 480 / 60 EBITDA"
+    },
+    "transaction_fees_pct": {
+      "value": 0.02,
+      "assumption": true,
+      "rationale": "Advisory, legal and financing fees; replace with the fee letters when received."
+    },
+    "cash_to_balance_sheet": {
+      "value": 10,
+      "source": "SYNTHETIC draft funds flow memo, minimum operating cash"
+    },
+    "hold_years": {
+      "value": 5,
+      "assumption": true,
+      "rationale": "Sponsor's base-case holding period from the investment committee brief."
+    },
+    "exit_multiple": {
+      "value": 8.0,
+      "assumption": true,
+      "rationale": "Exit at the entry multiple: no multiple expansion assumed."
+    },
+    "revenue_growth": {
+      "value": [0.06, 0.06, 0.05, 0.05, 0.04],
+      "source": "SYNTHETIC management plan, data room file 3.2 (revenue build)"
+    },
+    "ebitda_margin": {
+      "value": [0.15, 0.155, 0.16, 0.16, 0.16],
+      "source": "SYNTHETIC management plan, data room file 3.2 (margin bridge)"
+    },
+    "da_pct_revenue": {
+      "value": 0.03,
+      "source": "SYNTHETIC CIM p.15, three-year average D&A / revenue"
+    },
+    "capex_pct_revenue": {
+      "value": 0.035,
+      "source": "SYNTHETIC CIM p.15, maintenance plus growth capex"
+    },
+    "nwc_pct_revenue": {
+      "value": 0.12,
+      "source": "SYNTHETIC quality-of-earnings report p.40, normalised NWC / revenue"
+    },
+    "tax_rate": {
+      "value": 0.25,
+      "assumption": true,
+      "rationale": "Blended federal and state cash tax rate; confirm with tax diligence."
+    },
+    "senior_leverage": {
+      "value": 4.0,
+      "source": "SYNTHETIC senior term sheet, 4.0x LTM EBITDA term loan"
+    },
+    "senior_rate": {
+      "value": 0.085,
+      "source": "SYNTHETIC senior term sheet, all-in rate at signing"
+    },
+    "senior_amortisation_pct": {
+      "value": 0.05,
+      "source": "SYNTHETIC senior term sheet, 5% annual amortisation"
+    },
+    "sub_leverage": {
+      "value": 1.0,
+      "source": "SYNTHETIC mezzanine term sheet, 1.0x LTM EBITDA"
+    },
+    "sub_rate": {
+      "value": 0.12,
+      "source": "SYNTHETIC mezzanine term sheet, cash coupon"
+    },
+    "cash_sweep_pct": {
+      "value": 0.75,
+      "source": "SYNTHETIC senior term sheet, 75% excess cash flow sweep"
+    },
+    "sensitivity_step": {
+      "value": 1.0,
+      "assumption": true,
+      "rationale": "Presentation: one turn of EBITDA per grid step."
+    }
+  }
+}

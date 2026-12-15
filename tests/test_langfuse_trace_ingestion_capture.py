@@ -161,7 +161,7 @@ class CaptureTests(unittest.TestCase):
 
     def test_force_replacement_stays_private(self):
         self.out.write_text("old")
-        os.chmod(self.out, 0o640)
+        os.chmod(self.out, 0o700)
         code, _, _ = self.run_capture([(200, PROJECTS), (200, {"data": [], "meta": {}})], "--force")
         self.assertEqual(code, 0)
         self.assertEqual(stat.S_IMODE(os.stat(self.out).st_mode), 0o600)

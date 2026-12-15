@@ -91,7 +91,7 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2074,
+          "fully_compliant_surfaces": 2075,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -3914,6 +3914,7 @@
       "dimension": "eval-spec.yaml source adoption",
       "reproduce": "pnpm run measure:e1 --row=57 --stdout",
       "source": [
+        "plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml",
@@ -3999,6 +4000,7 @@
         "skills/.curated/databricks-cost-leak-hunter/eval-spec.yaml",
         "skills/.curated/databricks-streaming-guardian/eval-spec.yaml",
         "skills/.curated/databricks-uc-migration-pilot/eval-spec.yaml",
+        "skills/.curated/excel-lbo-modeler/eval-spec.yaml",
         "skills/.curated/ga4-export-guardian/eval-spec.yaml",
         "skills/.curated/ga4-measurement-verifier/eval-spec.yaml",
         "skills/.curated/ga4-report-forensics/eval-spec.yaml",
@@ -4060,11 +4062,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 2.73,
-        "curated_copies": 66,
+        "adoption_percent": 2.76,
+        "curated_copies": 67,
         "plugin_skill_rows": 2822,
-        "source_eval_specs": 77,
-        "tracked_eval_specs": 143
+        "source_eval_specs": 78,
+        "tracked_eval_specs": 145
       }
     },
     "58": {

@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "0a14891ad1692dfe97b355af9f995e09d87390e835876ab4f976f0d2b0f2dbe9",
+    "catalog_sha256": "b266fa2663e8712650b65f90b8b2ce55d57394979204e4613af5a7e73de89c0f",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "9e7ae4ab776943874fcedec2d508bc4ee801863d36e9f9b1f0c90c1eaa6cd010",
-    "tracked_inventory_sha256": "30a8b2e65686db3fc5796f7d3c526a3cc23d500aaa2c53fe1517ddc8e0a42456"
+    "curated_manifest_sha256": "468f15c8fe04d2b54c5bda02afa488dd50b593657240de590932384988b948f9",
+    "tracked_inventory_sha256": "94f27e9c42acfcd75223402f9a8ee3d6ef6b604151526b32922965723b67a862"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -18951,7 +18951,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "58203440011a94fad16e7d6d6b3129b3d8244bab572d94cc2998c17236278b48",
+      "pack_inventory_sha256": "5305ef044dfaf9c4f47c146c6fc98db641da8e4dd5aaddad655e7c776c72cc5e",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 5,
       "catalog_declared_skill_count": 5,

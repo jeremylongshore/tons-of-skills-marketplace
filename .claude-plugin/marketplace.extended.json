@@ -2950,8 +2950,8 @@
     {
       "name": "excel-analyst-pro",
       "source": "./plugins/business-tools/excel-analyst-pro",
-      "description": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills and Excel MCP integration. Build DCF models, LBO analysis, variance reports, and pivot tables using natural language.",
-      "version": "1.22.0",
+      "description": "Financial modeling skills for Claude Code: DCF, LBO, variance analysis and pivot tables. The LBO modeler builds a fully formula-linked Excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes.",
+      "version": "1.23.0",
       "category": "business-tools",
       "keywords": [
         "excel",
@@ -2978,7 +2978,7 @@
         "commands": 3
       },
       "verification": {
-        "score": 96,
+        "score": 95,
         "grade": "A",
         "badge": "gold",
         "lastValidated": "2026-12-15T00:00:00.000Z"

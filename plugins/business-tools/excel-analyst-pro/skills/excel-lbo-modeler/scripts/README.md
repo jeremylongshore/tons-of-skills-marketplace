@@ -1,25 +1,10 @@
-# Skill Scripts
+# Scripts
 
-This directory contains optional helper scripts that support this skill's functionality.
+Python 3.10+, standard library only, no network.
 
-## Purpose
+| Script | Does | Exit codes |
+| --- | --- | --- |
+| `build_lbo.py INPUTS.json --output MODEL.xlsx [--force] [--json]` | Validates inputs and their provenance, computes the model, writes a formula-linked `.xlsx` with cached values | 0 built, 2 refused |
+| `verify_lbo.py MODEL.xlsx [--perturb "Assumptions!E14=+1"]` | Read-only: finds typed constants, literal numbers in formulas, missing sheets, external links and cycles; recomputes every formula against the cache; optionally changes one input and lists what moved | 0 linked, 1 findings, 2 unreadable or bad arguments |
 
-Scripts here can be:
-
-- Referenced by the skill for automation
-- Used as examples for users
-- Executed during skill activation
-
-## Guidelines
-
-- All scripts should be well-documented
-- Include usage examples in comments
-- Make scripts executable (`chmod +x`)
-- Use `#!/bin/bash` or `#!/usr/bin/env python3` shebangs
-
-## Adding Scripts
-
-1. Create script file (e.g., `analyze.sh`, `process.py`)
-2. Add documentation header
-3. Make executable: `chmod +x script-name.sh`
-4. Test thoroughly before committing
+Tests: `tests/test_excel_lbo_modeler.py` at the repository root.

@@ -1,4 +1,4 @@
-<!-- doc-class: canonical -->
+<!-- doc-class: record -->
 
 # 843-DR-STND — Operator Skill Standard
 
