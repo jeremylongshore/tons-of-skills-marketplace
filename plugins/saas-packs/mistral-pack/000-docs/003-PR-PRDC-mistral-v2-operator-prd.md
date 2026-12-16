@@ -1,6 +1,6 @@
 # Mistral Pack v2: Product Requirements
 
-**Status:** draft for owner review (owner decisions in § 11 are unanswered)
+**Status:** APPROVED 2026-12-16 (owner answers in § 11)
 **Date:** 2026-12-16
 **Current:** `mistral-pack` 1.14.0, 24 skills (Freshie grades A94 to A100, catalog score 97 grade A
 dated 2026-09-12), 0 scripts, 2 root test files that pin the template
@@ -430,3 +430,17 @@ Each has a recommended default. The PRD is not approved until each is answered a
      Enterprise fixtures mark every unconfirmed field (848 rule 7) and the README labels the
      sections "not proven live". If the owner judges fixtures built on partly Unknown shapes too
      weak, (b) is the honest alternative.
+
+### Owner answers (recorded 2026-12-16)
+
+The owner chose the recommended default for every decision:
+
+1. **Scope:** (b2). Five operators, version 2.0.0. Spend forensics reports log-priced estimates plus
+   the gap to an invoice total the user supplies, and never claims confirmed totals.
+2. **Spend:** (a). Pay-as-you-go with a $10 prepaid top-up and a $10 Organization spending limit.
+   The owner creates the account; the key is stored SOPS-encrypted. Until then, live proof stays open.
+3. **Retirements:** (a). All 24 current slugs retire with redirects at release. No sixth Workflows operator.
+4. **Enterprise-only sections:** (a). Ship them tested on fixtures, every unconfirmed field marked,
+   and labelled "not proven live" in the README.
+
+The PRD is approved with these answers.
