@@ -8341,6 +8341,31 @@
       "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
       "repository": "https://github.com/bitclick-solution/fiscal-odoo",
       "license": "MIT"
+    },
+    {
+      "name": "publora",
+      "source": "./plugins/mcp/publora",
+      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
+      "version": "1.0.10",
+      "category": "mcp",
+      "keywords": [
+        "publora",
+        "social-media",
+        "scheduling",
+        "mcp",
+        "linkedin",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "author": {
+        "name": "Publora",
+        "url": "https://publora.com",
+        "email": "support@publora.com"
+      },
+      "homepage": "https://publora.com",
+      "repository": "https://github.com/publora-team/claude-code-publora",
+      "license": "MIT"
     }
   ]
 }
