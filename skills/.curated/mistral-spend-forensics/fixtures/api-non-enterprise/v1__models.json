@@ -1,0 +1,31 @@
+{
+  "_synthetic": "SYNTHETIC fixture: GET /v1/models list, invented subset",
+  "object": "list",
+  "data": [
+    {
+      "id": "mistral-large-latest",
+      "object": "model",
+      "owned_by": "mistralai"
+    },
+    {
+      "id": "mistral-small-latest",
+      "object": "model",
+      "owned_by": "mistralai"
+    },
+    {
+      "id": "mistral-small-2603",
+      "object": "model",
+      "owned_by": "mistralai"
+    },
+    {
+      "id": "ministral-8b-2512",
+      "object": "model",
+      "owned_by": "mistralai"
+    },
+    {
+      "id": "mistral-ocr-latest",
+      "object": "model",
+      "owned_by": "mistralai"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+version = 1
+requires-python = ">=3.10"
+
+[[package]]
+name = "httpx"
+version = "0.28.1"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "mistralai"
+version = "3.12.0"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "synthetic-drift-app"
+version = "0.1.0"
+source = { editable = "." }

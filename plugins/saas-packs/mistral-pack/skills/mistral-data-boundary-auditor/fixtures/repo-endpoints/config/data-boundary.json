@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "review_ref": "SYNTHETIC-review-0001",
+  "required_region": "eu",
+  "zdr_required_paths": ["app/support_bot.py"]
+}

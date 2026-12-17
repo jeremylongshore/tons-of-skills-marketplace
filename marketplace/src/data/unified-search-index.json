@@ -6,9 +6,9 @@
   },
   "stats": {
     "totalPlugins": 430,
-    "totalSkills": 2731,
+    "totalSkills": 2712,
     "totalDocs": 25,
-    "totalItems": 3186,
+    "totalItems": 3167,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -1031,6 +1031,7 @@
       "impermanent",
       "improve",
       "incident-response",
+      "incident-triage",
       "indexes",
       "indicators",
       "inference",
@@ -1191,6 +1192,7 @@
       "model-deployment",
       "model-garden",
       "model-operations",
+      "model-retirement",
       "model-selection",
       "modelo-111",
       "modelo-303",
@@ -1779,6 +1781,7 @@
       "zap",
       "zapier",
       "zero-cost",
+      "zero-data-retention",
       "zod"
     ],
     "totalAgents": 355,
@@ -11140,16 +11143,16 @@
       "slug": "mistral-pack",
       "name": "mistral-pack",
       "displayName": "mistral pack",
-      "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
+      "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
       "category": "saas-packs",
       "keywords": [
         "mistral",
         "llm",
-        "inference",
-        "embeddings",
-        "workflows",
-        "ai",
-        "machine-learning"
+        "model-retirement",
+        "incident-triage",
+        "cost",
+        "batch",
+        "zero-data-retention"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -11157,15 +11160,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.14.0",
+      "version": "2.0.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 24,
-      "verificationScore": 97,
+      "skillCount": 5,
+      "verificationScore": 94,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "mistral pack operator-grade mistral skill pack with 24 current api, security, reliability, governance, and migration workflows saas-packs mistral llm inference embeddings workflows ai machine-learning"
+      "searchText": "mistral pack five read-only mistral operators for model and sdk drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. each probes access, captures evidence with get-only calls and analyses it with tested scripts. saas-packs mistral llm model-retirement incident-triage cost batch zero-data-retention"
     },
     {
       "type": "plugin",
@@ -52190,531 +52193,103 @@
     },
     {
       "type": "skill",
-      "id": "mistral-ci-integration",
-      "slug": "mistral-ci-integration",
-      "name": "mistral-ci-integration",
-      "description": "Gate Mistral integrations with offline contract tests and a protected optional live smoke lane. Use when adding provider checks to CI. Trigger with \"test Mistral in CI\", \"add a Mistral quality gate\", or \"secure Mistral GitHub Actions\".",
+      "id": "mistral-batch-file-reconciler",
+      "slug": "mistral-batch-file-reconciler",
+      "name": "mistral-batch-file-reconciler",
+      "description": "Capture Mistral batch jobs and stored files read-only, audit them and reconcile them with the application's own job ledger: jobs past their own timeout, partial failures, jobs the app lost track of, ledger jobs missing at the provider, files with no expiry, Workspace-wide files and orphaned batch inputs, for a human to review. Use when a batch job looks stuck, results are incomplete, files pile up, or after an incident. Trigger with \"Mistral batch job is stuck\", \"reconcile our Mistral batch jobs\" or \"which Mistral files can we clean up?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(date:*)",
+        "Bash(mkdir:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-ci-integration gate mistral integrations with offline contract tests and a protected optional live smoke lane. use when adding provider checks to ci. trigger with \"test mistral in ci\", \"add a mistral quality gate\", or \"secure mistral github actions\". saas-packs read glob grep write edit "
+      "searchText": "mistral-batch-file-reconciler capture mistral batch jobs and stored files read-only, audit them and reconcile them with the application's own job ledger: jobs past their own timeout, partial failures, jobs the app lost track of, ledger jobs missing at the provider, files with no expiry, workspace-wide files and orphaned batch inputs, for a human to review. use when a batch job looks stuck, results are incomplete, files pile up, or after an incident. trigger with \"mistral batch job is stuck\", \"reconcile our mistral batch jobs\" or \"which mistral files can we clean up?\". saas-packs read bash(python3:*) bash(date:*) bash(mkdir:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-common-errors",
-      "slug": "mistral-common-errors",
-      "name": "mistral-common-errors",
-      "description": "Diagnose Mistral authentication, validation, throttling, model, transport, and provider failures without unsafe retries. Use when an integration fails. Trigger with \"Mistral error\", \"fix a Mistral 429\", or \"debug a failed Mistral request\".",
+      "id": "mistral-data-boundary-auditor",
+      "slug": "mistral-data-boundary-auditor",
+      "name": "mistral-data-boundary-auditor",
+      "description": "Map every code path that sends data to Mistral, classify each as ZDR-eligible, ZDR-excluded or excluded because the model is Public Preview, check the host region against the required one, and list stored files with no expiry or Workspace-wide visibility, using read-only GET calls. Use when a security or privacy review, a ZDR request, a region requirement or a new integration sends user data to Mistral. Trigger with \"is our Mistral usage covered by ZDR?\", \"audit our Mistral data boundary\" or \"do we keep data in the EU with Mistral?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-common-errors diagnose mistral authentication, validation, throttling, model, transport, and provider failures without unsafe retries. use when an integration fails. trigger with \"mistral error\", \"fix a mistral 429\", or \"debug a failed mistral request\". saas-packs read glob grep write edit "
+      "searchText": "mistral-data-boundary-auditor map every code path that sends data to mistral, classify each as zdr-eligible, zdr-excluded or excluded because the model is public preview, check the host region against the required one, and list stored files with no expiry or workspace-wide visibility, using read-only get calls. use when a security or privacy review, a zdr request, a region requirement or a new integration sends user data to mistral. trigger with \"is our mistral usage covered by zdr?\", \"audit our mistral data boundary\" or \"do we keep data in the eu with mistral?\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-core-workflow-a",
-      "slug": "mistral-core-workflow-a",
-      "name": "mistral-core-workflow-a",
-      "description": "Implement governed Mistral chat, streaming, and structured-output requests with schema validation and model evidence. Use when building text-generation workflows. Trigger with \"build Mistral chat\", \"stream a Mistral response\", or \"return structured Mistral output\".",
+      "id": "mistral-failure-triage",
+      "slug": "mistral-failure-triage",
+      "name": "mistral-failure-triage",
+      "description": "Triage Mistral API errors, 429s and incidents from supplied application logs plus the public status JSON: classify every response against the documented status and code table, separate our limits, budgets and keys from Mistral capacity, and produce a triage packet and a redacted support bundle. Use when production calls to Mistral fail, 429 or 402 errors spike, latency jumps or an incident page fires. Trigger with \"Mistral 429s in production\", \"is this our limit or Mistral's?\" or \"triage these Mistral errors\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-core-workflow-a implement governed mistral chat, streaming, and structured-output requests with schema validation and model evidence. use when building text-generation workflows. trigger with \"build mistral chat\", \"stream a mistral response\", or \"return structured mistral output\". saas-packs read glob grep write edit "
+      "searchText": "mistral-failure-triage triage mistral api errors, 429s and incidents from supplied application logs plus the public status json: classify every response against the documented status and code table, separate our limits, budgets and keys from mistral capacity, and produce a triage packet and a redacted support bundle. use when production calls to mistral fail, 429 or 402 errors spike, latency jumps or an incident page fires. trigger with \"mistral 429s in production\", \"is this our limit or mistral's?\" or \"triage these mistral errors\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-core-workflow-b",
-      "slug": "mistral-core-workflow-b",
-      "name": "mistral-core-workflow-b",
-      "description": "Build Mistral embeddings, retrieval, and function-calling loops with tenant isolation and application-owned execution. Use when adding RAG or tools. Trigger with \"build Mistral RAG\", \"use Mistral embeddings\", or \"add Mistral function calling\".",
+      "id": "mistral-model-sdk-drift-auditor",
+      "slug": "mistral-model-sdk-drift-auditor",
+      "name": "mistral-model-sdk-drift-auditor",
+      "description": "Audit an application's Mistral model IDs, SDK pins and SDK calls against live GET /v1/models deprecation fields and a dated retirement and advisory table. Reports retiring and retired models with days left, alias risk, SDK breaking changes and MAI-2026-002 compromised versions, all computed by scripts. Use when a model retires, an SDK major ships or an advisory lands. Trigger with \"Codestral is retiring, what breaks\", \"audit our Mistral SDK upgrade\" or \"are we affected by MAI-2026-002?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-core-workflow-b build mistral embeddings, retrieval, and function-calling loops with tenant isolation and application-owned execution. use when adding rag or tools. trigger with \"build mistral rag\", \"use mistral embeddings\", or \"add mistral function calling\". saas-packs read glob grep write edit "
+      "searchText": "mistral-model-sdk-drift-auditor audit an application's mistral model ids, sdk pins and sdk calls against live get /v1/models deprecation fields and a dated retirement and advisory table. reports retiring and retired models with days left, alias risk, sdk breaking changes and mai-2026-002 compromised versions, all computed by scripts. use when a model retires, an sdk major ships or an advisory lands. trigger with \"codestral is retiring, what breaks\", \"audit our mistral sdk upgrade\" or \"are we affected by mai-2026-002?\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-cost-tuning",
-      "slug": "mistral-cost-tuning",
-      "name": "mistral-cost-tuning",
-      "description": "Control Mistral spend with live account rates, usage attribution, admission budgets, and quality-preserving experiments. Use when forecasting or reducing cost. Trigger with \"optimize Mistral cost\", \"set a Mistral budget\", or \"explain Mistral spend\".",
+      "id": "mistral-spend-forensics",
+      "slug": "mistral-spend-forensics",
+      "name": "mistral-spend-forensics",
+      "description": "Price Mistral application usage logs at a dated price table and report the gap to a supplied invoice total or, on Enterprise, to Admin API usage, with ranked drivers and labelled savings hypotheses. Never states a confirmed total. Use when a Mistral bill is unexpected, credits run low, a 402 code 2308 appears, or a budget review needs evidence. Trigger with \"why is our Mistral bill higher\", \"reconcile Mistral spend\" or \"what drives our Mistral cost?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-cost-tuning control mistral spend with live account rates, usage attribution, admission budgets, and quality-preserving experiments. use when forecasting or reducing cost. trigger with \"optimize mistral cost\", \"set a mistral budget\", or \"explain mistral spend\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-data-handling",
-      "slug": "mistral-data-handling",
-      "name": "mistral-data-handling",
-      "description": "Govern Mistral prompts, outputs, embeddings, files, OCR, audio, batch, stateful resources, and deletion evidence. Use when sensitive or retained data is involved. Trigger with \"Mistral data retention\", \"upload a file to Mistral\", or \"review Mistral privacy\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-data-handling govern mistral prompts, outputs, embeddings, files, ocr, audio, batch, stateful resources, and deletion evidence. use when sensitive or retained data is involved. trigger with \"mistral data retention\", \"upload a file to mistral\", or \"review mistral privacy\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-debug-bundle",
-      "slug": "mistral-debug-bundle",
-      "name": "mistral-debug-bundle",
-      "description": "Assemble a content-free Mistral diagnostic bundle with hashes, schema facts, and explicit exclusions. Use when escalating a persistent integration problem. Trigger with \"build a Mistral debug bundle\", \"prepare Mistral support evidence\", or \"sanitize Mistral diagnostics\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-debug-bundle assemble a content-free mistral diagnostic bundle with hashes, schema facts, and explicit exclusions. use when escalating a persistent integration problem. trigger with \"build a mistral debug bundle\", \"prepare mistral support evidence\", or \"sanitize mistral diagnostics\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-deploy-integration",
-      "slug": "mistral-deploy-integration",
-      "name": "mistral-deploy-integration",
-      "description": "Deploy a Mistral-backed service with secret isolation, bounded concurrency, health semantics, canary evidence, and rollback. Use when preparing runtime delivery. Trigger with \"deploy a Mistral app\", \"configure Mistral production\", or \"canary a Mistral service\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-deploy-integration deploy a mistral-backed service with secret isolation, bounded concurrency, health semantics, canary evidence, and rollback. use when preparing runtime delivery. trigger with \"deploy a mistral app\", \"configure mistral production\", or \"canary a mistral service\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-enterprise-rbac",
-      "slug": "mistral-enterprise-rbac",
-      "name": "mistral-enterprise-rbac",
-      "description": "Design Mistral organization, workspace, role, service-account, workload-identity, and application RBAC boundaries. Use when governing enterprise access. Trigger with \"Mistral RBAC\", \"manage Mistral workspaces\", or \"audit Mistral service access\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-enterprise-rbac design mistral organization, workspace, role, service-account, workload-identity, and application rbac boundaries. use when governing enterprise access. trigger with \"mistral rbac\", \"manage mistral workspaces\", or \"audit mistral service access\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-hello-world",
-      "slug": "mistral-hello-world",
-      "name": "mistral-hello-world",
-      "description": "Validate one minimal Mistral chat request with pinned inputs, usage evidence, and zero sensitive data. Use when proving a new integration path. Trigger with \"Mistral hello world\", \"test my Mistral setup\", or \"make a first Mistral request\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-hello-world validate one minimal mistral chat request with pinned inputs, usage evidence, and zero sensitive data. use when proving a new integration path. trigger with \"mistral hello world\", \"test my mistral setup\", or \"make a first mistral request\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-incident-runbook",
-      "slug": "mistral-incident-runbook",
-      "name": "mistral-incident-runbook",
-      "description": "Analyze, contain, and recover Mistral credential, outage, throttling, data, spend, and state-reconciliation incidents. Use when responding to provider-related impact. Trigger with \"Mistral incident\", \"Mistral outage\", or \"rotate a leaked Mistral key\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-incident-runbook analyze, contain, and recover mistral credential, outage, throttling, data, spend, and state-reconciliation incidents. use when responding to provider-related impact. trigger with \"mistral incident\", \"mistral outage\", or \"rotate a leaked mistral key\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-install-auth",
-      "slug": "mistral-install-auth",
-      "name": "mistral-install-auth",
-      "description": "Establish Mistral API access with server-side credentials, workspace ownership, and revocation evidence. Use when installing or auditing a Mistral environment. Trigger with \"set up Mistral\", \"configure a Mistral key\", or \"audit Mistral authentication\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-install-auth establish mistral api access with server-side credentials, workspace ownership, and revocation evidence. use when installing or auditing a mistral environment. trigger with \"set up mistral\", \"configure a mistral key\", or \"audit mistral authentication\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-local-dev-loop",
-      "slug": "mistral-local-dev-loop",
-      "name": "mistral-local-dev-loop",
-      "description": "Build an offline-first Mistral development loop with contract fixtures and an opt-in live smoke lane. Use when developing or testing an integration locally. Trigger with \"mock Mistral locally\", \"speed up Mistral development\", or \"test Mistral without API spend\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-local-dev-loop build an offline-first mistral development loop with contract fixtures and an opt-in live smoke lane. use when developing or testing an integration locally. trigger with \"mock mistral locally\", \"speed up mistral development\", or \"test mistral without api spend\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-migration-deep-dive",
-      "slug": "mistral-migration-deep-dive",
-      "name": "mistral-migration-deep-dive",
-      "description": "Migrate an existing model workload to Mistral through semantic mapping, dual-run evaluation, bounded canary, and provider rollback. Use when re-platforming from another provider. Trigger with \"migrate to Mistral\", \"move from OpenAI to Mistral\", or \"compare a workload with Mistral\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-migration-deep-dive migrate an existing model workload to mistral through semantic mapping, dual-run evaluation, bounded canary, and provider rollback. use when re-platforming from another provider. trigger with \"migrate to mistral\", \"move from openai to mistral\", or \"compare a workload with mistral\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-multi-env-setup",
-      "slug": "mistral-multi-env-setup",
-      "name": "mistral-multi-env-setup",
-      "description": "Isolate Mistral development, staging, and production by workspace, credential, data, budget, and routing policy. Use when configuring multiple environments. Trigger with \"separate Mistral environments\", \"configure Mistral staging\", or \"audit Mistral environment isolation\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-multi-env-setup isolate mistral development, staging, and production by workspace, credential, data, budget, and routing policy. use when configuring multiple environments. trigger with \"separate mistral environments\", \"configure mistral staging\", or \"audit mistral environment isolation\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-observability",
-      "slug": "mistral-observability",
-      "name": "mistral-observability",
-      "description": "Instrument Mistral requests, streams, tools, batch, and workflows without logging sensitive content. Use when building dashboards or SLOs. Trigger with \"monitor Mistral\", \"trace Mistral latency\", or \"add Mistral alerts\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-observability instrument mistral requests, streams, tools, batch, and workflows without logging sensitive content. use when building dashboards or slos. trigger with \"monitor mistral\", \"trace mistral latency\", or \"add mistral alerts\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-performance-tuning",
-      "slug": "mistral-performance-tuning",
-      "name": "mistral-performance-tuning",
-      "description": "Analyze and improve Mistral latency and throughput from measured queue, transport, streaming, retrieval, and token evidence. Use when optimizing a slow integration. Trigger with \"speed up Mistral\", \"reduce Mistral latency\", or \"tune Mistral throughput\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-performance-tuning analyze and improve mistral latency and throughput from measured queue, transport, streaming, retrieval, and token evidence. use when optimizing a slow integration. trigger with \"speed up mistral\", \"reduce mistral latency\", or \"tune mistral throughput\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-prod-checklist",
-      "slug": "mistral-prod-checklist",
-      "name": "mistral-prod-checklist",
-      "description": "Issue a fail-closed Mistral go-live decision from auth, reliability, spend, data, security, and rollback evidence. Use when reviewing a production launch. Trigger with \"Mistral production checklist\", \"approve Mistral go-live\", or \"review Mistral launch readiness\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-prod-checklist issue a fail-closed mistral go-live decision from auth, reliability, spend, data, security, and rollback evidence. use when reviewing a production launch. trigger with \"mistral production checklist\", \"approve mistral go-live\", or \"review mistral launch readiness\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-rate-limits",
-      "slug": "mistral-rate-limits",
-      "name": "mistral-rate-limits",
-      "description": "Control Mistral demand with live workspace limits, token-aware admission, bounded retry, and backpressure. Use when handling throttling or sizing throughput. Trigger with \"Mistral rate limits\", \"fix Mistral 429s\", or \"design Mistral backpressure\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-rate-limits control mistral demand with live workspace limits, token-aware admission, bounded retry, and backpressure. use when handling throttling or sizing throughput. trigger with \"mistral rate limits\", \"fix mistral 429s\", or \"design mistral backpressure\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-reference-architecture",
-      "slug": "mistral-reference-architecture",
-      "name": "mistral-reference-architecture",
-      "description": "Design a Mistral integration from policy gateway through adapter, queues, state reconciliation, and audited output. Use when establishing architecture. Trigger with \"design a Mistral architecture\", \"review a Mistral platform\", or \"standardize Mistral services\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-reference-architecture design a mistral integration from policy gateway through adapter, queues, state reconciliation, and audited output. use when establishing architecture. trigger with \"design a mistral architecture\", \"review a mistral platform\", or \"standardize mistral services\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-sdk-patterns",
-      "slug": "mistral-sdk-patterns",
-      "name": "mistral-sdk-patterns",
-      "description": "Design a pinned Mistral client adapter with typed results, cancellation, retry classification, and usage accounting. Use when implementing or refactoring SDK access. Trigger with \"wrap the Mistral SDK\", \"review Mistral client code\", or \"standardize Mistral calls\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-sdk-patterns design a pinned mistral client adapter with typed results, cancellation, retry classification, and usage accounting. use when implementing or refactoring sdk access. trigger with \"wrap the mistral sdk\", \"review mistral client code\", or \"standardize mistral calls\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-security-basics",
-      "slug": "mistral-security-basics",
-      "name": "mistral-security-basics",
-      "description": "Threat-model Mistral credentials, untrusted content, model output, tools, files, and tenant access. Use when securing or reviewing an integration. Trigger with \"secure Mistral\", \"audit Mistral prompts\", or \"threat model a Mistral app\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-security-basics threat-model mistral credentials, untrusted content, model output, tools, files, and tenant access. use when securing or reviewing an integration. trigger with \"secure mistral\", \"audit mistral prompts\", or \"threat model a mistral app\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-upgrade-migration",
-      "slug": "mistral-upgrade-migration",
-      "name": "mistral-upgrade-migration",
-      "description": "Migrate a pinned Mistral client or deprecated API surface through characterization, contract diffing, and staged rollback. Use when upgrading SDKs or moving API generations. Trigger with \"upgrade Mistral SDK\", \"migrate Mistral Agents\", or \"fix Mistral deprecations\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-upgrade-migration migrate a pinned mistral client or deprecated api surface through characterization, contract diffing, and staged rollback. use when upgrading sdks or moving api generations. trigger with \"upgrade mistral sdk\", \"migrate mistral agents\", or \"fix mistral deprecations\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-webhooks-events",
-      "slug": "mistral-webhooks-events",
-      "name": "mistral-webhooks-events",
-      "description": "Implement Mistral Workflows event ingestion over SSE with checkpoints, deduplication, reconnect control, and reconciliation. Use when consuming workflow event streams. Trigger with \"stream Mistral workflow events\", \"reconcile Mistral runs\", or \"replace Mistral webhooks\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-webhooks-events implement mistral workflows event ingestion over sse with checkpoints, deduplication, reconnect control, and reconciliation. use when consuming workflow event streams. trigger with \"stream mistral workflow events\", \"reconcile mistral runs\", or \"replace mistral webhooks\". saas-packs read glob grep write edit "
+      "searchText": "mistral-spend-forensics price mistral application usage logs at a dated price table and report the gap to a supplied invoice total or, on enterprise, to admin api usage, with ranked drivers and labelled savings hypotheses. never states a confirmed total. use when a mistral bill is unexpected, credits run low, a 402 code 2308 appears, or a budget review needs evidence. trigger with \"why is our mistral bill higher\", \"reconcile mistral spend\" or \"what drives our mistral cost?\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",

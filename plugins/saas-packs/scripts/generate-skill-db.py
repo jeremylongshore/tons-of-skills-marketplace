@@ -19,6 +19,7 @@ RETIRED_SKILL_DATABASES = {
     "appfolio": "The unsupported AppFolio tutorial pack is retired (claude-juoz.3.11.52)",
     "snowflake": "Snowflake v2 uses the curated snowflake-pack operator skills",
     "langfuse": "Langfuse v2 uses the five evidence-driven langfuse-pack operator skills",
+    "mistral": "Mistral v2 uses the five evidence-driven mistral-pack operator skills",
 }
 
 # Skill templates for flagship tier (24 skills)
