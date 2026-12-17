@@ -2,6 +2,15 @@
 
 All notable changes to `langfuse-pack`. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.1.1] - 2026-12-17
+
+### Fixed
+
+- The shared client no longer follows HTTP redirects. Python's `urllib` follows a 30x and resends
+  the `Authorization` header to the new URL, so a misconfigured or hostile server could have
+  received the Langfuse keys. A redirect now stops the request with the `redirect-refused` error
+  and asks for the final origin as the base URL. Covered by a test that runs a local server.
+
 ## [2.1.0] - 2026-12-15
 
 ### Added
