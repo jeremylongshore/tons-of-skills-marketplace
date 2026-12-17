@@ -28,7 +28,7 @@ stops with a specific reason if it cannot. The last produces a report that state
 ## How to read a result
 
 From the [worked example](../references/worked-example.md), synthetic data: invoice $512.65; logs
-priced at docs prices explain **$467.90**; **$44.75 is unexplained** ($90.15 if Large is billed at the
+priced at docs prices explain $467.90, and $44.75 is unexplained ($90.15 if Large is billed at the
 marketing price). On the Enterprise path the chat part of that gap, $40.40, sits entirely in one
 Workspace that has no application logs; the rest is audio ($3.15) and Vibe Code ($1.20), which the
 application never sees.

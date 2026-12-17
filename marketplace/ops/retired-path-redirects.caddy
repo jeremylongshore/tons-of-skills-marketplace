@@ -345,7 +345,7 @@ redir @retired31bc73ffb19a /skills/meeting-prep/{?query} permanent
 @retired05b6a6aa8def path /skills/miro-reference-architecture/references/official-docs.md /skills/miro-reference-architecture/references/official-docs.md/
 redir @retired05b6a6aa8def /skills/miro-reference-architecture/{?query} permanent
 @retiredd50f8d4275ee path /skills/mistral-rate-limits/references/official-docs.md /skills/mistral-rate-limits/references/official-docs.md/
-redir @retiredd50f8d4275ee /skills/mistral-rate-limits/{?query} permanent
+redir @retiredd50f8d4275ee /plugins/mistral-pack/{?query} permanent
 @retiredb12207cd0203 path /skills/neurodivergent-visual-org/references/accessibility-modes.md /skills/neurodivergent-visual-org/references/accessibility-modes.md/
 redir @retiredb12207cd0203 /skills/neurodivergent-visual-org/{?query} permanent
 @retiredca2c93663b62 path /skills/neurodivergent-visual-org/references/configuration-schema.md /skills/neurodivergent-visual-org/references/configuration-schema.md/

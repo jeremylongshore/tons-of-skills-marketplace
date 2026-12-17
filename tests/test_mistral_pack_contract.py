@@ -1,7 +1,7 @@
 """Release contract for mistral-pack 2.0.0: five operators, aligned metadata, retirement wiring.
 
 Replaces the 1.14.0 contract that pinned the 24-skill tutorial template. The PRD
-(plugins/saas-packs/mistral-pack/000-docs/003-PR-PRDC-mistral-v2-operator-prd.md, section 5.6)
+(plugins/saas-packs/mistral-pack/000-docs/, record 003-PR-PRDC-mistral-v2-operator-prd.md, section 5.6)
 is the source for the retired slugs and their successors; this test reads that table rather
 than restating it, so the redirect registry, the README and the PRD cannot drift apart.
 """

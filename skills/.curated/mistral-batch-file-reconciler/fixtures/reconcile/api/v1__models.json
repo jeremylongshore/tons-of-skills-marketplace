@@ -1,0 +1,15 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "mistral-small-latest",
+   "object": "model",
+   "owned_by": "mistralai"
+  },
+  {
+   "id": "mistral-medium-latest",
+   "object": "model",
+   "owned_by": "mistralai"
+  }
+ ]
+}

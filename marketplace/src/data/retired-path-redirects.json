@@ -11,7 +11,7 @@
     "byRule": {
       "category-path": 2,
       "duplicate-suffix": 9,
-      "live-parent-page": 111,
+      "live-parent-page": 110,
       "malformed-path": 11,
       "no-close-match": 169,
       "outside-catalog": 34,
@@ -23,7 +23,7 @@
       "reviewed-override": 2,
       "same-name-plugin": 1,
       "similar-plugin": 1,
-      "vendor-pack-page": 51
+      "vendor-pack-page": 52
     }
   },
   "entries": [
@@ -2598,8 +2598,8 @@
         "/skills/mistral-rate-limits/references/official-docs.md"
       ],
       "status": 301,
-      "to": "/skills/mistral-rate-limits/",
-      "rule": "live-parent-page"
+      "to": "/plugins/mistral-pack/",
+      "rule": "vendor-pack-page"
     },
     {
       "from": "/skills/negotiation",

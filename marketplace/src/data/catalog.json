@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 430,
-    "totalSkills": 2731,
+    "totalSkills": 2712,
     "totalCommands": 82,
     "pluginsWithSkills": 396,
     "byCategory": {
@@ -8242,20 +8242,20 @@
       "slug": "mistral-pack",
       "name": "mistral-pack",
       "displayName": "mistral pack",
-      "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
-      "version": "1.14.0",
+      "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "mistral",
         "llm",
-        "inference",
-        "embeddings",
-        "workflows",
-        "ai",
-        "machine-learning"
+        "model-retirement",
+        "incident-triage",
+        "cost",
+        "batch",
+        "zero-data-retention"
       ],
       "hasSkills": true,
-      "skillCount": 24,
+      "skillCount": 5,
       "commandCount": 0,
       "installCommand": "/plugin install mistral-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/mistral-pack",

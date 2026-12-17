@@ -1,0 +1,4 @@
+[project]
+name = "synthetic-drift-app"
+version = "0.1.0"
+dependencies = ["mistralai>=3.0", "httpx>=0.28"]

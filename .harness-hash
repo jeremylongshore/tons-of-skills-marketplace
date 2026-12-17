@@ -165,6 +165,11 @@ aec1ccbc2020a4a52670a8ee090dbb20c6a2d9b1bcfb6a92ae5fd76d1b74f051  skills/.curate
 21998994ae5f29c8d73b6b8fb2312a8bc1f415675477550f6920a17cde020a29  skills/.curated/langfuse-experiment-guardian/eval-spec.yaml
 f177fa6b8a5348f217b050075e4c26279a7eae8993dced79da8fee7d2a9ddcf8  skills/.curated/langfuse-prompt-release-guardian/eval-spec.yaml
 ca0f21812561d399fd980dafa5abefd37009daf35bf960c5367a0e982dfce460  skills/.curated/langfuse-trace-ingestion-medic/eval-spec.yaml
+ef37367552bf5c865a2c692ca94b6e4c6cf43697faf12e61431903a5c2d53b93  skills/.curated/mistral-batch-file-reconciler/eval-spec.yaml
+92a395c1cef95bb70daff21ebc0b735eb419f2ee090e76098b3ff9effd9ab7d4  skills/.curated/mistral-data-boundary-auditor/eval-spec.yaml
+653eb8c81268b704a0ad427c51011af958c51793f965cacb4f5702c7f72f8d85  skills/.curated/mistral-failure-triage/eval-spec.yaml
+0347cfc190d5117b1e518a437a0bf73712ca923347010c4f442be270fc98ca27  skills/.curated/mistral-model-sdk-drift-auditor/eval-spec.yaml
+7b181fb41a40e4ad28212361cc892aff0f0b1be8a61c5f1fbf4903ffabf17676  skills/.curated/mistral-spend-forensics/eval-spec.yaml
 4ec96e380060eeca8a3e106de6052f61927005482b007af8d090c06ca46ce0a4  skills/.curated/production-upgrade/eval-spec.yaml
 0641f41902098fc3397b5c7d4be97f32b4e336191d510942ecaabd4b81a128fb  skills/.curated/sentry-advanced-troubleshooting/eval-spec.yaml
 88141d7d00318be3049b409d7d129613b346b4e9aba1f1f6b8a4ea8ac9b38247  skills/.curated/sentry-architecture-variants/eval-spec.yaml
