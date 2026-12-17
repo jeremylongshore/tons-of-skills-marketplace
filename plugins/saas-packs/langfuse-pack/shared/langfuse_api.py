@@ -118,12 +118,28 @@ def validate_base_url(base: str) -> None:
 Transport = Callable[[urllib.request.Request, float], tuple[int, dict[str, str], bytes]]
 
 
+class _RefuseRedirects(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: urllib would resend the Authorization header to the new URL."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001, ANN201
+        return None
+
+
+_OPENER = urllib.request.build_opener(_RefuseRedirects)
+
+
 def urllib_transport(request: urllib.request.Request, timeout: float) -> tuple[int, dict[str, str], bytes]:
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (scheme validated)
+        with _OPENER.open(request, timeout=timeout) as response:  # noqa: S310 (scheme validated)
             body = response.read(MAX_RESPONSE_BYTES + 1)
             return response.status, {k.lower(): v for k, v in response.headers.items()}, body
     except urllib.error.HTTPError as exc:
+        if 300 <= exc.code < 400:
+            raise LangfuseApiError(
+                "redirect-refused",
+                "the server answered with a redirect; give the final origin as the base URL",
+                exc.code,
+            ) from None
         body = exc.read(64 * 1024) if exc.fp else b""
         return exc.code, {k.lower(): v for k, v in (exc.headers or {}).items()}, body
     except (urllib.error.URLError, TimeoutError, OSError) as exc:

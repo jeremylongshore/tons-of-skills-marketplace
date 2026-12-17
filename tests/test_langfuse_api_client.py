@@ -144,6 +144,45 @@ class ClientTests(unittest.TestCase):
         self.assertIn("filter=%5B%7B%22column%22%3A%22id%22%7D%5D", url)
 
 
+class LiveTransportTests(unittest.TestCase):
+    def test_live_transport_refuses_redirects_so_keys_never_follow(self):
+        import http.server
+        import threading
+        import urllib.request
+
+        hits = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802
+                hits.append((self.path, self.headers.get("Authorization")))
+                if self.path == "/start":
+                    self.send_response(302)
+                    self.send_header("Location", f"http://127.0.0.1:{self.server.server_port}/elsewhere")
+                    self.end_headers()
+                else:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(b"{}")
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}/start", headers={"Authorization": "Basic " + SECRET}
+            )
+            with self.assertRaises(api.LangfuseApiError) as caught:
+                api.urllib_transport(request, 5)
+            self.assertEqual(caught.exception.code, "redirect-refused")
+            self.assertEqual([path for path, _ in hits], ["/start"])
+        finally:
+            server.shutdown()
+            server.server_close()
+
+
 class BundleTests(unittest.TestCase):
     def test_bundled_copies_match_canonical(self):
         result = subprocess.run([sys.executable, str(PACK / "shared/sync_bundled.py")], capture_output=True, text=True)
