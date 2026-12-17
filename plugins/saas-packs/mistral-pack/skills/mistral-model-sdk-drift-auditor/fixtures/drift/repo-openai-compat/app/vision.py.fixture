@@ -1,0 +1,14 @@
+"""SYNTHETIC fixture: an OpenAI client pointed at Mistral. Not real application code."""
+
+import os
+
+from openai import OpenAI
+
+client = OpenAI(base_url="https://api.mistral.ai/v1", api_key=os.environ.get("MISTRAL_API_KEY", ""))
+
+
+def describe(image_url: str):
+    return client.chat.completions.create(
+        model="pixtral-large-latest",
+        messages=[{"role": "user", "content": [{"type": "image_url", "image_url": image_url}]}],
+    )

@@ -1,0 +1,16 @@
+{
+  "data": [
+    {
+      "id": "SYNTHETIC-role-member",
+      "name": "member"
+    },
+    {
+      "id": "SYNTHETIC-role-org-admin",
+      "name": "organization_admin"
+    },
+    {
+      "id": "SYNTHETIC-role-ws-contrib",
+      "name": "workspace_contributor"
+    }
+  ]
+}

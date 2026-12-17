@@ -7,7 +7,8 @@
 **Owners cited, not restated:** evidence classes [807](../807-DR-STND-evaluation-evidence.md);
 certification gates [808](../808-DR-STND-certification-standard.md); evaluation semantics in
 `intent-eval-lab` `000-docs/` (lab doc 123, the skill compliance pilot; lab doc 126, the signed
-evaluation walkthrough)
+evaluation walkthrough; lab doc 136, the operator skill evaluation profile, which applies the lab's
+statistics, judge-validity and task-validity methods 129–131 to operator skills)
 
 ## Purpose
 
@@ -50,6 +51,13 @@ Lab doc 123 keeps three things apart, and so does this step:
    adversarial rung.
 
 A passing adherence receipt never establishes that an answer was correct.
+
+Lab doc 136 says how to build such a suite for an operator skill. Each case's reference solution is
+the seed's planted answers. A null run with an idle agent must fail every achievement criterion.
+Criteria are graded by code (`order_before`, `json_path`, `tool_not_called`) wherever the report
+carries the fact. Published fixtures count as development data, so a signed ship claim needs an
+unpublished held-out split. Run 10 trials per cell, so that one run meets both 807's E2 floor and
+the lab's statistical floors.
 
 ## Spend
 

@@ -1,0 +1,32 @@
+{
+  "_synthetic": true,
+  "object": "list",
+  "data": [
+    {
+      "id": "mistral-small-latest",
+      "object": "model",
+      "owned_by": "mistralai",
+      "capabilities": {
+        "completion_chat": true
+      }
+    },
+    {
+      "id": "mistral-large-latest",
+      "object": "model",
+      "owned_by": "mistralai",
+      "capabilities": {
+        "completion_chat": true
+      }
+    },
+    {
+      "id": "codestral-2508",
+      "object": "model",
+      "owned_by": "mistralai",
+      "capabilities": {
+        "completion_fim": true
+      },
+      "deprecation": "2026-12-31T00:00:00Z",
+      "deprecation_replacement_model": null
+    }
+  ]
+}

@@ -295,6 +295,126 @@
       "from": "langfuse-webhooks-events",
       "to": "langfuse-prompt-release-guardian",
       "status": 301
+    },
+    {
+      "from": "mistral-ci-integration",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-common-errors",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-core-workflow-a",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-core-workflow-b",
+      "to": "mistral-data-boundary-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-cost-tuning",
+      "to": "mistral-spend-forensics",
+      "status": 301
+    },
+    {
+      "from": "mistral-data-handling",
+      "to": "mistral-data-boundary-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-debug-bundle",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-deploy-integration",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-enterprise-rbac",
+      "to": "mistral-data-boundary-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-hello-world",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-incident-runbook",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-install-auth",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-local-dev-loop",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-migration-deep-dive",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-multi-env-setup",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-observability",
+      "to": "mistral-data-boundary-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-performance-tuning",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-prod-checklist",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-rate-limits",
+      "to": "mistral-failure-triage",
+      "status": 301
+    },
+    {
+      "from": "mistral-reference-architecture",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-sdk-patterns",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-security-basics",
+      "to": "mistral-data-boundary-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-upgrade-migration",
+      "to": "mistral-model-sdk-drift-auditor",
+      "status": 301
+    },
+    {
+      "from": "mistral-webhooks-events",
+      "to": "mistral-batch-file-reconciler",
+      "status": 301
     }
   ]
 }
