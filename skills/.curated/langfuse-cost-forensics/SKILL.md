@@ -7,7 +7,7 @@ description: |
   Langfuse cost evidence for a time window. Trigger with "Langfuse spend looks
   wrong", "missing generation cost" or "does this first page prove our total?".
 allowed-tools: Read, Bash(python3:*), Bash(date:*)
-version: 2.1.0
+version: 2.2.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, cost, usage, coverage, forensics]

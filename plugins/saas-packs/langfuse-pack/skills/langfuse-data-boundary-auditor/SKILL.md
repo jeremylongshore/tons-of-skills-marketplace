@@ -8,7 +8,7 @@ description: |
   Trigger with "review a Langfuse debug export", "did anonymization leave
   metadata?" or "does retention cover all these Langfuse records?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.1.0
+version: 2.2.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, data-boundaries, retention, privacy-review, diagnostics]

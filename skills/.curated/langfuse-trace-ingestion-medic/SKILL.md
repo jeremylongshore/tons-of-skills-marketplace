@@ -7,7 +7,7 @@ description: |
   context differs. Trigger with "Langfuse spans missing", "flush succeeded but no
   observations" or "why is this Langfuse child at the root?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.1.0
+version: 2.2.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, tracing, ingestion, diagnostics, opentelemetry]
