@@ -17,7 +17,6 @@ Verified on 2026-12-09. Re-check these sources before relying on plan, endpoint,
 - [Hosted Taskade MCP server](https://www.taskade.com/mcp)
 - [MCP docs](https://www.taskade.com/docs/mcp)
 - [Taskade MCP server source and local package](https://github.com/taskade/mcp)
-- [Official Taskade skills and plugins](https://github.com/taskade/skills)
 - [Integrations for Zapier, n8n, Make, and Dify](https://github.com/taskade/integrations)
 
 ## Event contracts

@@ -44,7 +44,7 @@ class TaskadePackContractTest(unittest.TestCase):
             with self.subTest(skill=skill_file.parent.name):
                 body = skill_file.read_text(encoding="utf-8")
                 self.assertIn(f"version: {self.expected_version}", body)
-                self.assertIn("allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit", body)
+                self.assertIn("allowed-tools: Read, Glob, Grep, Write, Edit", body)
                 self.assertIn("Use when", body)
                 self.assertIn("Trigger with", body)
                 self.assertIn("argument-hint:", body)

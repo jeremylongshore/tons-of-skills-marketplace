@@ -3,7 +3,7 @@ name: taskade-common-errors
 description: >-
   Analyze and fix Taskade API, webhook, and MCP failures from the ok-false error envelope, status codes, and plan refusals. Use when a Taskade call fails. Trigger with "Taskade error", "Taskade 401", or "Taskade FST_ERR_VALIDATION".
 argument-hint: "[status-code] [operation]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -29,7 +29,7 @@ Classify each failure by its envelope and status before any retry, so that a val
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

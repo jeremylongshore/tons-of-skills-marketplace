@@ -3,7 +3,7 @@ name: taskade-core-workflow-b
 description: >-
   Create and prompt Taskade AI agents, manage their knowledge, run and inspect automations, and edit Taskade Genesis apps through the API and the hosted Taskade MCP server. Use when automating agents or workflow automation in Taskade. Trigger with "Taskade AI agent", "run a Taskade automation", or "Taskade Genesis app".
 argument-hint: "[workspace-id] [agent|automation|app] [plan|apply]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -31,7 +31,7 @@ Drive the intelligence and execution layers of a Taskade workspace: AI agents wi
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

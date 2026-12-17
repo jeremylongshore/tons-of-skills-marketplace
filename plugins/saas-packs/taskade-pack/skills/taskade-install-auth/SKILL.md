@@ -3,7 +3,7 @@ name: taskade-install-auth
 description: >-
   Configure Taskade API access with a personal access token or OAuth 2.0, and connect an agent client to the hosted Taskade MCP server. Use when connecting an application or agent to Taskade. Trigger with "Taskade auth", "Taskade API token", or "connect the Taskade MCP server".
 argument-hint: "[repository-path] [token|oauth|mcp]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -30,7 +30,7 @@ Taskade is an AI-native workspace where Taskade Genesis turns one prompt into a 
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

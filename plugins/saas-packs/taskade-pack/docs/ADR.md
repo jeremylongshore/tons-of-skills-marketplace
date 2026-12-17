@@ -40,5 +40,4 @@ We ship eight instruction-only skills in the shape of the existing SaaS packs. E
 | Tool | Why it's needed |
 | --- | --- |
 | Read, Glob, Grep | Inspect the integration code, configuration names, and tests |
-| WebFetch | Read the current Taskade docs and OpenAPI document |
 | Write, Edit | Change integration code after the target and mode are confirmed |

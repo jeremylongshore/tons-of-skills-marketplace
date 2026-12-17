@@ -3,7 +3,7 @@ name: taskade-rate-limits
 description: >-
   Size and monitor Taskade API traffic from the per-IP limit, the RateLimit response headers, and Retry-After on 429. Use when preventing or recovering from Taskade 429 responses. Trigger with "Taskade rate limit", "Taskade 429", or "Taskade API throttling".
 argument-hint: "[traffic-window] [caller-count]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -29,7 +29,7 @@ Size traffic from the observed budget of the egress IP, not from the number of t
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

@@ -3,7 +3,7 @@ name: taskade-core-workflow-a
 description: >-
   Create, reconcile, update, and retire Taskade projects, tasks, and custom field values with schema checks and explicit destructive approval. Use when automating project management or task management in Taskade. Trigger with "Taskade task sync", "create Taskade tasks", or "Taskade project API".
 argument-hint: "[workspace-id] [project-id] [dry-run|apply]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -30,7 +30,7 @@ Operate the Taskade project and task surface, where a project is a tree of tasks
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

@@ -3,7 +3,7 @@ name: taskade-hello-world
 description: >-
   Prove the smallest safe Taskade API connection by listing the workspaces of a token without creating work. Use when you validate a new Taskade credential. Trigger with "Taskade hello world", "test Taskade token", or "first Taskade API call".
 argument-hint: "[token|oauth] [expected-workspace-id]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -29,7 +29,7 @@ Verify authentication, JSON parsing, rate-limit headers, and workspace scope bef
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

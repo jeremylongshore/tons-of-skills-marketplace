@@ -3,7 +3,7 @@ name: taskade-webhooks-events
 description: >-
   Register, verify, process, and reconcile signed Taskade webhooks, and start Taskade automations from inbound webhooks. Use when building event-driven Taskade integrations. Trigger with "Taskade webhook", "verify X-Taskade-Signature-V2", or "Taskade events".
 argument-hint: "[endpoint-url] [event-list] [plan|apply]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -30,7 +30,7 @@ Treat Taskade webhook deliveries as signed change signals that need durable proc
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 

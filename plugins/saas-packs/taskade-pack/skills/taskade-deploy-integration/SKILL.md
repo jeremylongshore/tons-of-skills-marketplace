@@ -3,7 +3,7 @@ name: taskade-deploy-integration
 description: >-
   Deploy a Taskade API or webhook integration with server-side secrets, a read-only health probe, Retry-After handling, and a rollback path. Use when shipping a Taskade integration to production. Trigger with "deploy Taskade integration", "Taskade production rollout", or "Taskade webhook deploy".
 argument-hint: "[environment] [canary|full]"
-allowed-tools: Read, Glob, Grep, WebFetch, Write, Edit
+allowed-tools: Read, Glob, Grep, Write, Edit
 version: 1.0.0
 author: John Xie <johnxie@users.noreply.github.com>
 license: MIT
@@ -29,7 +29,7 @@ Ship a Taskade integration with server-side secrets, a canary on read-only calls
 
 ## Tool Discipline
 
-Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `WebFetch` only for current official Taskade documentation and the live OpenAPI document. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
+Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuration names, tests, and evidence. Use `Write` or `Edit` after confirming the target file, workspace boundary, and requested mode.
 
 ## Current Contract
 
@@ -73,12 +73,12 @@ Return the environment, secret references, probe result, canary result, monitori
 ```javascript
 const BASE = "https://www.taskade.com/api/v2";
 
-export async function taskade(operation, body = {}, { maxAttempts = 3 } = {}) {
+export async function taskade(operation, body = {}, { token, maxAttempts = 3 } = {}) {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(`${BASE}/${operation}`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${process.env.TASKADE_TOKEN}`,
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
