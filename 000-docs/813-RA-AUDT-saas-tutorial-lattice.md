@@ -25,7 +25,7 @@ A matching skill name proves structural repetition only. It does **not** prove t
 | Suffix-only names excluded by prefix policy | 1 |
 
 - Catalog SHA-256: `e0eb2fcfd8e2c554844259baac16897b8e11934b02cdc178c7f250b70cd18898`
-- Tracked inventory SHA-256: `f04dac960da5aa4469210bcfe20e68aae1982b0b3d735a0679eb9c81c77272e8`
+- Tracked inventory SHA-256: `f892746f9e2ba7caf8f36198f5e491e80616346508bdc97aa92489331ba9e58c`
 
 The earlier 2,011-candidate census used 24 base families and literal pack-name stems. This version expands the family set with `advanced-troubleshooting`, `architecture-variants`, `known-pitfalls`, `load-scale`, `policy-guardrails`, and `reliability-patterns`, then applies versioned exact aliases for `anthropic-pack`, `claude-pack`, and `langchain-py-pack`. The current generated counts above are authoritative. Suffix-only near-matches such as `langchain-otel-observability` and the explicitly recorded content-specific Customer.io workflows remain excluded.
 

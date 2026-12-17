@@ -107,7 +107,7 @@ Numbers refer to research § 7.
 | ----------------- | ---------------- | ------ |
 | 1. `GET /v1/models` on a Free-mode key: 200 or 402? | 3 (Free mode, before top-up) | open |
 | 2. Beta billing reads and `whoami` on non-Enterprise keys | 3 | open |
-| 3. `x-ratelimit-*` header names and granularity on 200 | 3 | open |
+| 3. `x-ratelimit-*` header names and granularity on 200 | 3 | partly answered 2026-12-17: none on `/v1/models`, `/v1/batch/jobs` or `/v1/files` ([005](005-RA-REPT-mistral-live-proof-2026-12-17.md) § 6); completion endpoints open |
 | 4. Per-Workspace Quota rules and per-user limits on Vibe keys | 3 (needs two Workspaces; Organization admins can create more than the default one per [Workspaces](https://docs.mistral.ai/admin/workspaces), retrieved 2026-12-16; cost and plan condition Unknown until the seeded account confirms) | open |
 | 5. Retired IDs: `invalid_model` or silent reroute | 3 (call `GET /v1/models/{retired-id}` only; no completion) | open; partial answer only, since rerouting shows on completions, which the operators never call |
 | 6. `GET /v1/fine_tuning/jobs` still answers | 3 | open |

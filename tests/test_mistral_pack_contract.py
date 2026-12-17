@@ -23,7 +23,10 @@ PRD = PACK / "000-docs" / "003-PR-PRDC-mistral-v2-operator-prd.md"
 GENERATOR = ROOT / "plugins" / "saas-packs" / "scripts" / "generate-skill-db.py"
 REDIRECTS = ROOT / "marketplace" / "src" / "data" / "skill-redirects.json"
 CATALOG = ROOT / ".claude-plugin" / "marketplace.extended.json"
-VERSION = "2.0.0"
+# Display version: plugin.json, the catalog entry and every SKILL.md carry it. The npm version in
+# package.json moves separately (the auto-bump makes a patch there and a minor here), so it is read,
+# not pinned, and only its major must agree. Literals here broke langfuse-pack on its first bump.
+VERSION = json.loads((PACK / ".claude-plugin" / "plugin.json").read_text())["version"]
 AUTHOR = "Jeremy Longshore <jeremy@intentsolutions.io>"
 OPERATORS = {
     "mistral-model-sdk-drift-auditor",
@@ -156,7 +159,8 @@ class MetadataAlignmentTests(unittest.TestCase):
         self.assertEqual(self.manifest["name"], "mistral-pack")
         self.assertEqual(self.package["name"], "@intentsolutionsio/mistral-pack")
         self.assertEqual(self.manifest["version"], VERSION)
-        self.assertEqual(self.package["version"], VERSION)
+        self.assertEqual(self.package["version"].split(".")[0], VERSION.split(".")[0])
+        self.assertEqual(VERSION.split(".")[0], "2")
         self.assertEqual(self.entry["version"], VERSION)
         self.assertEqual(self.entry["source"], "./plugins/saas-packs/mistral-pack")
         self.assertEqual(self.entry["components"]["skills"], 5)
@@ -183,7 +187,8 @@ class MetadataAlignmentTests(unittest.TestCase):
 
         readme = (PACK / "README.md").read_text(encoding="utf-8")
         self.assertIn("offline-tested on synthetic fixtures", readme)
-        self.assertIn("Live proof against a real", readme)
+        self.assertIn("005-RA-REPT-mistral-live-proof-2026-12-17.md", readme)
+        self.assertIn("No behavioural evaluation has been recorded", readme)
         self.assertIn("## Enterprise sections (not proven live)", readme)
         for name in OPERATORS:
             self.assertIn(f"skills/{name}/SKILL.md", readme)

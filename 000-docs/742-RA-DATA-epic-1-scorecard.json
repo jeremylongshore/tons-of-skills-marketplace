@@ -91,7 +91,7 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2052,
+          "fully_compliant_surfaces": 2051,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,

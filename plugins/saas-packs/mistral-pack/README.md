@@ -5,8 +5,20 @@ install name and the `@intentsolutionsio/mistral-pack` npm name.
 
 **Install:** `/plugin install mistral-pack@claude-code-plugins-plus`
 
-**Status (2.0.0):** every operator is offline-tested on synthetic fixtures. Live proof against a real
-Mistral account is pending: no capture in this release has been run against the live API.
+**Status (2.0.0):** every operator is offline-tested on synthetic fixtures. Each was also run once
+against a new, unseeded, prepaid Mistral account on 2026-12-17
+([live proof record](000-docs/005-RA-REPT-mistral-live-proof-2026-12-17.md)). That account had no
+files, batch jobs or usage, so only the parts below ran on live data:
+
+| Operator | Run live on 2026-12-17 | Offline only |
+| -------- | ---------------------- | ------------ |
+| Model and SDK Drift Auditor | Probe, `GET /v1/models` capture (63 models), classification against the live list | n/a |
+| Failure Triage | Probe, status page read | Error classes (the log was synthetic) |
+| Spend Forensics | Probe, non-Enterprise capture | Pricing, drivers, invoice gap (no usage existed); Enterprise path |
+| Batch and File Reconciler | Probe, complete job and file listing (both empty) | Job and file classes (nothing to classify) |
+| Data Boundary Auditor | Probe, model and file listing (no files) | Files-at-rest classes; Enterprise access section |
+
+No behavioural evaluation has been recorded for any operator.
 
 | Operator | Decision it supports | Concrete output |
 | -------- | -------------------- | --------------- |

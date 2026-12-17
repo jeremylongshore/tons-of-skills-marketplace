@@ -26,6 +26,11 @@ each piece of work reaches.
 | 4. Behavioural  | `scripts/run-jrig-eval.sh` with the committed `eval-spec.yaml`, pinned provider and model, primary JSON retained and hash-recorded in Freshie `forge_proofs`                                                                          | E2 only when 807's conditions all hold (pinned tool, kernel, provider, model, temperature and seed; at least three runs with a recorded variance bound for a nondeterministic provider; retained, hash-matched artifact). A single sample is E1 | Capability claims, worded to the cases that passed                                               |
 | 5. Adversarial  | Rung 4 plus red-team cases and a `baseline_delta` showing a deliberately broken variant fails the same spec                                                                                                                           | E3                                                                                                                                                                                                                                              | Safety claims                                                                                    |
 
+**Each rung recorded updates the skill's `## Tests and evidence` section** (849, required
+contents) in the same pull request: a new test file or count on rung 2, the dated record on rung 3,
+the `forge_proofs` run on rungs 4 and 5. The section states only what the linked records show; an
+operator without a rung 3 record says "not proven live" and why.
+
 Certification (808) additionally requires that the ledger row is written by an independent CI
 identity (gate E5), not by the agent that produced the run. A locally recorded run is evidence for
 the build; it is not a certification.
@@ -69,5 +74,6 @@ that batch; the approval and the cost are recorded in the bead.
 - Rungs 1 and 2 pass for every skill.
 - Rung 3 is recorded for every operator the README calls proven live; every other operator is listed
   as offline-only.
+- Every skill's `## Tests and evidence` section matches the records above.
 - Any capability or safety claim in the README, catalog or a public page is backed by a rung 4 or 5
   record that meets 807; otherwise the claim is removed.
