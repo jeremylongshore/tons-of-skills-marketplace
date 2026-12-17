@@ -24,6 +24,10 @@ Scope and guarantees:
 
 Environment:
   GRANOLA_API_KEY   personal, workspace or Enterprise key, sent as ``Authorization: Bearer``.
+  GRANOLA_ENTERPRISE_API_KEY  optional Audit, Analytics or Legal Holds key. Granola issues those as
+                    separate key types that cannot read notes, so an operator that needs notes and
+                    Enterprise data needs both. When set, it is sent only to ``/audit``, ``/analytics``
+                    and ``/legal-holds``; ``GRANOLA_API_KEY`` is never sent there while it is set.
   GRANOLA_BASE_URL  optional; must still be https://public-api.granola.ai/v1.
 
 Fields marked "unconfirmed" below are shaped from the research record, not from a live account.
@@ -273,28 +277,51 @@ def rate_limit_observation(headers: dict[str, str] | None, secrets: tuple[str, .
 class Config:
     base_url: str = DEFAULT_BASE_URL
     api_key: str = ""
+    enterprise_api_key: str = ""
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "Config":
-        names = ("GRANOLA_API_KEY", "GRANOLA_BASE_URL")
+        names = ("GRANOLA_API_KEY", "GRANOLA_ENTERPRISE_API_KEY", "GRANOLA_BASE_URL")
         if env is None:
             env = {name: os.environ.get(name, "") for name in names}
         base = (env.get("GRANOLA_BASE_URL") or DEFAULT_BASE_URL).strip().rstrip("/")
         validate_base_url(base)
         key = (env.get("GRANOLA_API_KEY") or "").strip()
-        if key and not _KEY_CHARS.match(key):
-            raise GranolaApiError("invalid-api-key", "the key contains characters that a key never has")
-        return cls(base_url=base, api_key=key)
+        enterprise = (env.get("GRANOLA_ENTERPRISE_API_KEY") or "").strip()
+        for value in (key, enterprise):
+            if value and not _KEY_CHARS.match(value):
+                raise GranolaApiError("invalid-api-key", "the key contains characters that a key never has")
+        return cls(base_url=base, api_key=key, enterprise_api_key=enterprise)
 
     @property
     def has_api_key(self) -> bool:
         return bool(self.api_key)
 
-    def secrets(self) -> tuple[str, ...]:
-        return (self.api_key,) if self.api_key else ()
+    @property
+    def has_enterprise_key(self) -> bool:
+        return bool(self.enterprise_api_key)
 
-    def __repr__(self) -> str:  # never show the key value
-        return f"Config(base_url={self.base_url!r}, api_key={'set' if self.api_key else 'absent'})"
+    def key_for(self, path: str) -> str:
+        """The key a request to ``path`` carries: the Enterprise key on Enterprise paths when set."""
+        if self.enterprise_api_key and is_enterprise_path(path):
+            return self.enterprise_api_key
+        return self.api_key
+
+    def secrets(self) -> tuple[str, ...]:
+        return tuple(value for value in (self.api_key, self.enterprise_api_key) if value)
+
+    def __repr__(self) -> str:  # never show a key value
+        return (
+            f"Config(base_url={self.base_url!r}, api_key={'set' if self.api_key else 'absent'}, "
+            f"enterprise_api_key={'set' if self.enterprise_api_key else 'absent'})"
+        )
+
+
+ENTERPRISE_PATH_PREFIXES = ("/audit", "/analytics", "/legal-holds")
+
+
+def is_enterprise_path(path: str) -> bool:
+    return any(path == prefix or path.startswith(prefix + "/") for prefix in ENTERPRISE_PATH_PREFIXES)
 
 
 def validate_base_url(base: str) -> None:
@@ -625,7 +652,7 @@ class Client:
                 raise GranolaApiError("invalid-request-body", "GET takes no body")
         else:
             data = _encode_body(body)
-        return self._fetch(verb, path, params or {}, self._headers(verb), data, body)
+        return self._fetch(verb, path, params or {}, self._headers(verb, path), data, body)
 
     def get_response(self, path: str, params: dict[str, Any] | None = None) -> ApiResponse:
         """GET an allowlisted path; return status, decoded JSON and the rate-limit observation."""
@@ -643,12 +670,13 @@ class Client:
         """POST /notes/transcripts/search (documented search endpoint; request body shape unconfirmed)."""
         return self.request("POST", "/notes/transcripts/search", body=body).data
 
-    def _headers(self, verb: str) -> dict[str, str]:
+    def _headers(self, verb: str, path: str) -> dict[str, str]:
         headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
         if verb == "POST":
             headers["Content-Type"] = "application/json"
-        if self.config.api_key:
-            headers["Authorization"] = "Bearer " + self.config.api_key
+        key = self.config.key_for(path)
+        if key:
+            headers["Authorization"] = "Bearer " + key
         elif not self.offline:
             raise GranolaApiError("missing-api-key", "set GRANOLA_API_KEY")
         return headers
@@ -791,6 +819,7 @@ class Client:
             "ok": False,
             "offline": self.offline,
             "key_present": self.config.has_api_key,
+            "enterprise_key_present": self.config.has_enterprise_key,
             "scopes": {},
             "answered": [],
             "missing": [],
@@ -893,11 +922,14 @@ def missing_piece(scope: str, exc: GranolaApiError) -> str:
         return "key missing, wrong or revoked: create a key (Business or Enterprise plan) and set GRANOLA_API_KEY"
     if exc.code == "plan-required":
         if enterprise:
-            return "needs an Enterprise plan and an Audit, Analytics or Legal Holds key"
+            return "needs an Enterprise plan and an Audit, Analytics or Legal Holds key in GRANOLA_ENTERPRISE_API_KEY"
         return "the REST API needs a Business or Enterprise plan; on Basic use the hosted MCP path (30 days, no transcripts)"
     if exc.code == "forbidden":
         if enterprise:
-            return "needs an Enterprise plan and its own key type (Audit, Analytics or Legal Holds); notes keys cannot read it"
+            return (
+                "needs an Enterprise plan and its own key type (Audit, Analytics or Legal Holds) in "
+                "GRANOLA_ENTERPRISE_API_KEY; notes keys cannot read it"
+            )
         return "a workspace admin may have disabled API access, or this key type lacks the scope"
     if exc.code == "not-found":
         return "endpoint absent for this plan or workspace" + (" (Enterprise only)" if enterprise else "")

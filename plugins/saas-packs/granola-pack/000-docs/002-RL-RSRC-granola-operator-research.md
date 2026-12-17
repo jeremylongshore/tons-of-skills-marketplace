@@ -76,6 +76,25 @@ Folders), spaces, templates, recipes (no API), in-app chat (no read path), attac
 cannot be checked against a recording. Attendees and the linked calendar event are delivered to
 Zapier but were not confirmed in the API's Get Note fields.
 
+### 3a. Phone calls (iPhone, added 2026-12-17)
+
+- **What exists:** the iPhone app places outbound cellular calls through its own dialer and takes
+  notes on them; the transcript and notes are produced after the call ends. Launched 2025; iOS only.
+  The caller ID shown is the number the user registered and verified in the app.
+- **What does not:** inbound calls are not supported. Apple does not let a third-party app use the
+  microphone during a cellular call unless the call runs through that app, so a call taken in the
+  Phone app is never captured. Granola's suggested workaround is to call back through Granola.
+- **Audio:** deleted once transcription completes, consistent with § 3. The user can pause
+  note-taking during a call without ending it.
+- **Operator impact:** a phone-call note has an external party by definition and no meeting page,
+  calendar invite or Heads Up notice step to rely on, so the consent operator must treat call notes
+  as external captures with no recorded notice unless the user supplies one. Whether the API marks a
+  note as a phone call (or leaves calendar and attendee fields empty) is unknown: question 11.
+
+Sources (retrieved 2026-12-17): [phone calls (help center)](https://docs.granola.ai/help-center/ios/phone-calls.md),
+[notes on phone calls (update)](https://www.granola.ai/updates/introducing-notes-on-phone-calls),
+[AI note taker for phone calls (Granola blog)](https://www.granola.ai/blog/best-ai-note-taker-for-phone-calls-on-android-and-iphone).
+
 ## 4. Plans, admin and compliance
 
 | | Basic | Business | Enterprise |
@@ -137,3 +156,5 @@ listing, and Enterprise audit and legal-hold APIs.
 8. CSV export columns.
 9. Whether webhooks fire for private notes, and whether admins can disable endpoints.
 10. How a deletion request propagates to shared folders, audit records and holds.
+11. Whether a phone-call note is distinguishable through the API (a type field, or empty calendar
+    and attendee fields), and whether its transcript uses the same `me`/`them` labels.

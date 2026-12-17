@@ -56,6 +56,7 @@ Synthetic transcripts give known answers, which public data would not.
 | 8. CSV export columns | 3 | open |
 | 9. Webhooks fire for private notes; admins can disable endpoints | 3 | open |
 | 10. Deletion propagation to shared folders, audit records, holds | Enterprise only | open |
+| 11. Phone-call notes distinguishable through the API | 3 (one outbound call from the seat's iPhone) | open |
 
 Questions 1 to 4 and 9 must be answered before release (PRD § 7); the Business seat answers all
 five except 9's admin part, which is recorded as open.

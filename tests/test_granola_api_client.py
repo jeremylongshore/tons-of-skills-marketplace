@@ -55,6 +55,64 @@ def err(message):
     return {"error": {"message": message}}
 
 
+ENTERPRISE_SECRET = "SYNTHETIC-KEY-granola-enterprise-canary-0003"
+BOTH = {"GRANOLA_API_KEY": SECRET, "GRANOLA_ENTERPRISE_API_KEY": ENTERPRISE_SECRET}
+
+
+class EnterpriseKeyTests(unittest.TestCase):
+    """GRANOLA_ENTERPRISE_API_KEY goes only to Enterprise paths; the notes key never goes there while it is set."""
+
+    def _auth_for(self, env, path):
+        c, transport = client([(200, {}, {"events": [], "hasMore": False})], env=env)
+        c.get(path)
+        return transport.requests[0].get_header("Authorization")
+
+    def test_enterprise_paths_carry_the_enterprise_key(self):
+        for path in ("/audit", "/analytics", "/legal-holds", "/legal-holds/hold_1", "/legal-holds/hold_1/custodians"):
+            with self.subTest(path=path):
+                self.assertEqual(self._auth_for(BOTH, path), f"Bearer {ENTERPRISE_SECRET}")
+
+    def test_notes_paths_never_carry_the_enterprise_key(self):
+        for path in ("/notes", "/notes/not_1", "/notes/not_1/transcript", "/folders", "/spaces"):
+            with self.subTest(path=path):
+                self.assertEqual(self._auth_for(BOTH, path), f"Bearer {SECRET}")
+
+    def test_without_an_enterprise_key_the_notes_key_is_used_everywhere(self):
+        self.assertEqual(self._auth_for(ENV, "/audit"), f"Bearer {SECRET}")
+
+    def test_enterprise_key_alone_reads_enterprise_paths_but_not_notes(self):
+        only = {"GRANOLA_ENTERPRISE_API_KEY": ENTERPRISE_SECRET}
+        self.assertEqual(self._auth_for(only, "/audit"), f"Bearer {ENTERPRISE_SECRET}")
+        c, _ = client([], env=only)
+        with self.assertRaises(api.GranolaApiError) as ctx:
+            c.get("/notes")
+        self.assertEqual(ctx.exception.code, "missing-api-key")
+
+    def test_lookalike_paths_are_not_enterprise(self):
+        self.assertFalse(api.is_enterprise_path("/auditx"))
+        self.assertFalse(api.is_enterprise_path("/notes/audit"))
+        self.assertTrue(api.is_enterprise_path("/legal-holds/h/custodians"))
+
+    def test_both_keys_are_redacted_and_hidden_from_repr(self):
+        config = api.Config.from_env(BOTH)
+        self.assertEqual(set(config.secrets()), {SECRET, ENTERPRISE_SECRET})
+        self.assertNotIn(ENTERPRISE_SECRET, repr(config))
+        self.assertIn("enterprise_api_key=set", repr(config))
+        c, _ = client([(403, {}, err(f"denied for {ENTERPRISE_SECRET}"))], env=BOTH)
+        with self.assertRaises(api.GranolaApiError) as ctx:
+            c.get("/audit")
+        self.assertNotIn(ENTERPRISE_SECRET, json.dumps(ctx.exception.as_dict()))
+
+    def test_malformed_enterprise_key_is_refused(self):
+        with self.assertRaises(api.GranolaApiError) as ctx:
+            api.Config.from_env({"GRANOLA_ENTERPRISE_API_KEY": "bad key"})
+        self.assertEqual(ctx.exception.code, "invalid-api-key")
+
+    def test_probe_reports_enterprise_key_presence(self):
+        c, _ = client([(200, {}, {"events": [], "hasMore": False})], env=BOTH)
+        self.assertTrue(c.probe(("audit",))["enterprise_key_present"])
+
+
 class ConfigTests(unittest.TestCase):
     def test_default_base_url_key_and_repr_hides_key(self):
         config = api.Config.from_env(ENV)
@@ -769,7 +827,7 @@ class FixtureTests(unittest.TestCase):
 
     def test_offline_client_walks_the_notes_fixture_and_needs_no_key(self):
         c = api.Client.from_fixtures(PACK / "fixtures/notes")
-        self.assertNotIn("Authorization", c._headers("GET"))
+        self.assertNotIn("Authorization", c._headers("GET", "/notes"))
         items, complete = c.list_all("/notes", page_size=6)
         self.assertTrue(complete)
         self.assertEqual(len(items), 11)
