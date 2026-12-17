@@ -59,7 +59,7 @@
     "@types/node": "^22.19.19",
     "typescript": "^5.9.3",
     "vitest": "4.1.12",
-    "vite": "8.2.4"
+    "vite": "8.2.6"
   },
   "pnpm": {
     "overrides": {
