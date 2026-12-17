@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 401,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Invalid or revoked API key"
+      }
+    }
+  }
+}

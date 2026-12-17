@@ -1,0 +1,34 @@
+{
+  "id": "not_SYN06hollin",
+  "object": "note",
+  "title": "Hollin Mills: discovery call",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-04T15:00:00Z",
+  "updated_at": "2026-12-04T17:00:00Z",
+  "summary_text": "Discovery call with Hollin Mills about inbound receipts in their warehouse.\nDecisions: Start Hollin Mills with a two-week paid scoping phase.\nNext steps: Hollin Mills to share its warehouse process document by Fri 11 Dec.",
+  "summary_markdown": "### Overview\nDiscovery call with Hollin Mills about inbound receipts in their warehouse.\n\n### Decisions\n- Start Hollin Mills with a two-week paid scoping phase.\n\n### Next steps\n- Hollin Mills to share its warehouse process document by Fri 11 Dec.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Tobias Fenn",
+      "email": "tobias.fenn@hollinmills.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Hollin Mills: discovery call",
+    "scheduled_start_time": "2026-12-04T15:00:00Z",
+    "scheduled_end_time": "2026-12-04T15:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ]
+}

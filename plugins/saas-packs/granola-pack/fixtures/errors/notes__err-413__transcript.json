@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 413,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Transcript too large"
+      }
+    }
+  }
+}

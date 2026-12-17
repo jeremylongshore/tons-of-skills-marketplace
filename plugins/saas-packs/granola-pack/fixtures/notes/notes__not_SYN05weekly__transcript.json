@@ -1,0 +1,53 @@
+{
+  "note_id": "not_SYN05weekly",
+  "segments": [
+    {
+      "id": "seg_N05_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Status check. Sorrel, is the security answer pack ready?",
+      "start_time": "2026-12-03T16:00:00Z",
+      "end_time": "2026-12-03T16:00:17Z"
+    },
+    {
+      "id": "seg_N05_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Yes. The answer pack is finished and in the shared drive.",
+      "start_time": "2026-12-03T16:00:20Z",
+      "end_time": "2026-12-03T16:00:37Z"
+    },
+    {
+      "id": "seg_N05_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Great. Tomorrow's call with Hollin Mills is a discovery call, nothing technical.",
+      "start_time": "2026-12-03T16:00:40Z",
+      "end_time": "2026-12-03T16:00:57Z"
+    },
+    {
+      "id": "seg_N05_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Do they have our intro deck yet?",
+      "start_time": "2026-12-03T16:01:00Z",
+      "end_time": "2026-12-03T16:01:17Z"
+    },
+    {
+      "id": "seg_N05_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll send the Hollin Mills intro deck before tomorrow's call.",
+      "start_time": "2026-12-03T16:01:20Z",
+      "end_time": "2026-12-03T16:01:37Z"
+    },
+    {
+      "id": "seg_N05_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Good, they like to read ahead.",
+      "start_time": "2026-12-03T16:01:40Z",
+      "end_time": "2026-12-03T16:01:57Z"
+    }
+  ]
+}

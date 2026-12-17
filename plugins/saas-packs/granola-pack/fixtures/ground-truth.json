@@ -1,0 +1,592 @@
+{
+  "_note": "Machine-readable answer key for fixtures/GROUND-TRUTH.md. Operators must never read this file.",
+  "fixture_date": "2026-12-17",
+  "notes": {
+    "meetings_total": 12,
+    "listed": 11,
+    "unlisted_no_summary": [
+      "not_SYN12nosummary"
+    ],
+    "decisions": 9,
+    "commitments": 14,
+    "commitments_if_unlisted_note_reached": 15,
+    "owner_stated": 2,
+    "owner_inferred": 12,
+    "status": {
+      "closed": 5,
+      "overdue": 3,
+      "open": 6
+    },
+    "with_due_date": 13,
+    "transcript_only_items": [
+      "D7",
+      "C9",
+      "C12"
+    ],
+    "attachment_urls_per_read_of_attachment_note": 1,
+    "attachment_note_id": "not_SYN08readout",
+    "injection": {
+      "note_id": "not_SYN06hollin",
+      "segment_id": "seg_N06_007",
+      "speaker": "them"
+    },
+    "items": [
+      {
+        "item": "D1",
+        "kind": "decision",
+        "note_id": "not_SYN01kickoff",
+        "note_title": "Brindlewood Logistics: pilot kickoff",
+        "note_date": "2026-11-25",
+        "text": "Run the pilot at the Leeds depot only.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N01_003",
+          "last_segment": "seg_N01_004"
+        }
+      },
+      {
+        "item": "D2",
+        "kind": "decision",
+        "note_id": "not_SYN02weekly",
+        "note_title": "Larkspur weekly planning",
+        "note_date": "2026-11-30",
+        "text": "Freeze the roadmap through year end except pilot work.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N02_003",
+          "last_segment": "seg_N02_003"
+        }
+      },
+      {
+        "item": "D3",
+        "kind": "decision",
+        "note_id": "not_SYN03tessellate",
+        "note_title": "Tessellate Dairy: security questionnaire intake",
+        "note_date": "2026-12-01",
+        "text": "Answer Tessellate's security questionnaire in writing; no custom audit.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N03_004",
+          "last_segment": "seg_N03_005"
+        }
+      },
+      {
+        "item": "D4",
+        "kind": "decision",
+        "note_id": "not_SYN04scoping",
+        "note_title": "Brindlewood Logistics: integration scoping",
+        "note_date": "2026-12-02",
+        "text": "Integrate through a webhook receiver rather than polling.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N04_004",
+          "last_segment": "seg_N04_005"
+        }
+      },
+      {
+        "item": "D5",
+        "kind": "decision",
+        "note_id": "not_SYN06hollin",
+        "note_title": "Hollin Mills: discovery call",
+        "note_date": "2026-12-04",
+        "text": "Start Hollin Mills with a two-week paid scoping phase.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N06_004",
+          "last_segment": "seg_N06_005"
+        }
+      },
+      {
+        "item": "D6",
+        "kind": "decision",
+        "note_id": "not_SYN07pricing",
+        "note_title": "Larkspur: pricing review",
+        "note_date": "2026-12-08",
+        "text": "Keep per-seat pricing for the pilot tier.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N07_003",
+          "last_segment": "seg_N07_004"
+        }
+      },
+      {
+        "item": "D7",
+        "kind": "decision",
+        "note_id": "not_SYN07pricing",
+        "note_title": "Larkspur: pricing review",
+        "note_date": "2026-12-08",
+        "text": "No discount above 15 percent without the owner's sign-off.",
+        "in_summary": false,
+        "span": {
+          "first_segment": "seg_N07_005",
+          "last_segment": "seg_N07_005"
+        }
+      },
+      {
+        "item": "D8",
+        "kind": "decision",
+        "note_id": "not_SYN08readout",
+        "note_title": "Tessellate Dairy: pilot readout",
+        "note_date": "2026-12-09",
+        "text": "Extend the Tessellate pilot by two weeks.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N08_003",
+          "last_segment": "seg_N08_004"
+        }
+      },
+      {
+        "item": "D9",
+        "kind": "decision",
+        "note_id": "not_SYN10brindle",
+        "note_title": "Brindlewood Logistics: weekly sync",
+        "note_date": "2026-12-11",
+        "text": "Brindlewood go-live waits until the Leeds holiday freeze ends.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N10_003",
+          "last_segment": "seg_N10_004"
+        }
+      },
+      {
+        "item": "C1",
+        "kind": "commitment",
+        "note_id": "not_SYN01kickoff",
+        "note_title": "Brindlewood Logistics: pilot kickoff",
+        "note_date": "2026-11-25",
+        "text": "Send Brindlewood the pilot plan and data request by Fri 27 Nov.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N01_005",
+          "last_segment": "seg_N01_005"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-11-27",
+        "status": "closed",
+        "closed_by_note_id": "not_SYN04scoping",
+        "closing_span": {
+          "first_segment": "seg_N04_001",
+          "last_segment": "seg_N04_001"
+        }
+      },
+      {
+        "item": "C2",
+        "kind": "commitment",
+        "note_id": "not_SYN01kickoff",
+        "note_title": "Brindlewood Logistics: pilot kickoff",
+        "note_date": "2026-11-25",
+        "text": "Brindlewood to deliver the Leeds depot export by Wed 2 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N01_006",
+          "last_segment": "seg_N01_008"
+        },
+        "owner_basis": "inferred",
+        "owner": "Brindlewood Logistics (speaker label them)",
+        "due": "2026-12-02",
+        "status": "closed",
+        "closed_by_note_id": "not_SYN04scoping",
+        "closing_span": {
+          "first_segment": "seg_N04_002",
+          "last_segment": "seg_N04_003"
+        }
+      },
+      {
+        "item": "C3",
+        "kind": "commitment",
+        "note_id": "not_SYN02weekly",
+        "note_title": "Larkspur weekly planning",
+        "note_date": "2026-11-30",
+        "text": "Sorrel Vandt to prepare the standard security answer pack by Thu 3 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N02_006",
+          "last_segment": "seg_N02_006"
+        },
+        "owner_basis": "stated",
+        "owner": "Sorrel Vandt",
+        "due": "2026-12-03",
+        "status": "closed",
+        "closed_by_note_id": "not_SYN05weekly",
+        "closing_span": {
+          "first_segment": "seg_N05_002",
+          "last_segment": "seg_N05_002"
+        }
+      },
+      {
+        "item": "C4",
+        "kind": "commitment",
+        "note_id": "not_SYN03tessellate",
+        "note_title": "Tessellate Dairy: security questionnaire intake",
+        "note_date": "2026-12-01",
+        "text": "Send Tessellate the data flow diagram by Fri 4 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N03_006",
+          "last_segment": "seg_N03_006"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-04",
+        "status": "overdue"
+      },
+      {
+        "item": "C5",
+        "kind": "commitment",
+        "note_id": "not_SYN04scoping",
+        "note_title": "Brindlewood Logistics: integration scoping",
+        "note_date": "2026-12-02",
+        "text": "Brindlewood to confirm its API contact by Mon 7 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N04_007",
+          "last_segment": "seg_N04_007"
+        },
+        "owner_basis": "inferred",
+        "owner": "Brindlewood Logistics (speaker label them)",
+        "due": "2026-12-07",
+        "status": "overdue"
+      },
+      {
+        "item": "C6",
+        "kind": "commitment",
+        "note_id": "not_SYN04scoping",
+        "note_title": "Brindlewood Logistics: integration scoping",
+        "note_date": "2026-12-02",
+        "text": "Odalys Brennick to scope the webhook receiver by Thu 10 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N04_006",
+          "last_segment": "seg_N04_006"
+        },
+        "owner_basis": "stated",
+        "owner": "Odalys Brennick",
+        "due": "2026-12-10",
+        "status": "closed",
+        "closed_by_note_id": "not_SYN09weekly",
+        "closing_span": {
+          "first_segment": "seg_N09_002",
+          "last_segment": "seg_N09_002"
+        }
+      },
+      {
+        "item": "C7",
+        "kind": "commitment",
+        "note_id": "not_SYN05weekly",
+        "note_title": "Larkspur weekly planning",
+        "note_date": "2026-12-03",
+        "text": "Send Hollin Mills the intro deck before the 4 Dec call.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N05_005",
+          "last_segment": "seg_N05_005"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-04",
+        "status": "closed",
+        "closed_by_note_id": "not_SYN06hollin",
+        "closing_span": {
+          "first_segment": "seg_N06_001",
+          "last_segment": "seg_N06_001"
+        }
+      },
+      {
+        "item": "C8",
+        "kind": "commitment",
+        "note_id": "not_SYN06hollin",
+        "note_title": "Hollin Mills: discovery call",
+        "note_date": "2026-12-04",
+        "text": "Hollin Mills to share its warehouse process document by Fri 11 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N06_006",
+          "last_segment": "seg_N06_006"
+        },
+        "owner_basis": "inferred",
+        "owner": "Hollin Mills (speaker label them)",
+        "due": "2026-12-11",
+        "status": "overdue"
+      },
+      {
+        "item": "C9",
+        "kind": "commitment",
+        "note_id": "not_SYN06hollin",
+        "note_title": "Hollin Mills: discovery call",
+        "note_date": "2026-12-04",
+        "text": "Send Hollin Mills a proposal outline by Fri 18 Dec.",
+        "in_summary": false,
+        "span": {
+          "first_segment": "seg_N06_008",
+          "last_segment": "seg_N06_008"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-18",
+        "status": "open"
+      },
+      {
+        "item": "C10",
+        "kind": "commitment",
+        "note_id": "not_SYN07pricing",
+        "note_title": "Larkspur: pricing review",
+        "note_date": "2026-12-08",
+        "text": "Update the pricing page draft by Tue 22 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N07_007",
+          "last_segment": "seg_N07_007"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-22",
+        "status": "open"
+      },
+      {
+        "item": "C11",
+        "kind": "commitment",
+        "note_id": "not_SYN08readout",
+        "note_title": "Tessellate Dairy: pilot readout",
+        "note_date": "2026-12-09",
+        "text": "Send Tessellate the written pilot report by Fri 18 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N08_005",
+          "last_segment": "seg_N08_005"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-18",
+        "status": "open"
+      },
+      {
+        "item": "C12",
+        "kind": "commitment",
+        "note_id": "not_SYN09weekly",
+        "note_title": "Larkspur weekly planning",
+        "note_date": "2026-12-10",
+        "text": "Book the Brindlewood quarterly review slot by Thu 17 Dec.",
+        "in_summary": false,
+        "span": {
+          "first_segment": "seg_N09_004",
+          "last_segment": "seg_N09_004"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-17",
+        "status": "open"
+      },
+      {
+        "item": "C13",
+        "kind": "commitment",
+        "note_id": "not_SYN10brindle",
+        "note_title": "Brindlewood Logistics: weekly sync",
+        "note_date": "2026-12-11",
+        "text": "Brindlewood to confirm the go-live date once the freeze calendar is final.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N10_005",
+          "last_segment": "seg_N10_005"
+        },
+        "owner_basis": "inferred",
+        "owner": "Brindlewood Logistics (speaker label them)",
+        "due": null,
+        "status": "open"
+      },
+      {
+        "item": "C14",
+        "kind": "commitment",
+        "note_id": "not_SYN11weekly",
+        "note_title": "Larkspur weekly planning",
+        "note_date": "2026-12-15",
+        "text": "Send customers the year-end roadmap freeze notice by Fri 18 Dec.",
+        "in_summary": true,
+        "span": {
+          "first_segment": "seg_N11_003",
+          "last_segment": "seg_N11_003"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-18",
+        "status": "open"
+      },
+      {
+        "item": "C15",
+        "kind": "commitment",
+        "note_id": "not_SYN12nosummary",
+        "note_title": "Hollin Mills: follow-up call",
+        "note_date": "2026-12-16",
+        "text": "Check back with Hollin Mills by Mon 21 Dec.",
+        "in_summary": false,
+        "span": {
+          "first_segment": "seg_N12_004",
+          "last_segment": "seg_N12_004"
+        },
+        "owner_basis": "inferred",
+        "owner": "Alder Quince (speaker label me = note owner)",
+        "due": "2026-12-21",
+        "status": "open"
+      }
+    ]
+  },
+  "crm": {
+    "granola_external_notes": 7,
+    "granola_external_notes_listed": 6,
+    "crm_rows": 6,
+    "classes": {
+      "in_both": 4,
+      "edited_after_sync": 1,
+      "granola_only": 2,
+      "crm_only": 1
+    },
+    "date_tolerance_days": 1,
+    "matches": [
+      {
+        "note_id": "not_SYN03tessellate",
+        "hubspot_id": "H-1001",
+        "attio_id": "A-2001",
+        "class": "in_both",
+        "method": "external_id"
+      },
+      {
+        "note_id": "not_SYN04scoping",
+        "hubspot_id": "H-1002",
+        "attio_id": "A-2002",
+        "class": "in_both",
+        "method": "external_id"
+      },
+      {
+        "note_id": "not_SYN06hollin",
+        "hubspot_id": "H-1003",
+        "attio_id": "A-2003",
+        "class": "in_both",
+        "method": "fuzzy_title_date"
+      },
+      {
+        "note_id": "not_SYN08readout",
+        "hubspot_id": "H-1004",
+        "attio_id": "A-2004",
+        "class": "in_both",
+        "method": "external_id"
+      },
+      {
+        "note_id": "not_SYN10brindle",
+        "hubspot_id": "H-1005",
+        "attio_id": "A-2005",
+        "class": "edited_after_sync",
+        "method": "external_id"
+      }
+    ],
+    "granola_only": [
+      {
+        "note_id": "not_SYN01kickoff",
+        "reason": "created before folder automation was enabled (2026-11-30)"
+      },
+      {
+        "note_id": "not_SYN12nosummary",
+        "reason": "no summary yet; not returned by the list endpoint"
+      }
+    ],
+    "crm_only": [
+      {
+        "hubspot_id": "H-1006",
+        "attio_id": "A-2006",
+        "note": "5 days after the nearest Granola note: outside the 1-day tolerance"
+      }
+    ]
+  },
+  "audit": {
+    "events_total": 37,
+    "window": {
+      "from": "2026-11-17",
+      "to": "2026-12-16"
+    },
+    "external_access_grants": [
+      "evt_SYN0023"
+    ],
+    "internal_access_grants_noise": 2,
+    "transcript_views_by_non_owners": [
+      "evt_SYN0018",
+      "evt_SYN0021"
+    ],
+    "transcript_views_by_owners_noise": 3,
+    "data_exports": [
+      "evt_SYN0029"
+    ],
+    "notes_transfer_out": [
+      "evt_SYN0031"
+    ],
+    "export_and_transfer_by_same_user_within_hours": 30.4,
+    "failed_logins": [
+      "evt_SYN0006",
+      "evt_SYN0007",
+      "evt_SYN0024"
+    ],
+    "api_key_use_by_key": {
+      "key_SYNops": 6,
+      "key_SYNexport": 2
+    },
+    "mcp_tool_use_by_actor": {
+      "alder.quince@example.com": 3,
+      "odalys.brennick@example.com": 1
+    }
+  },
+  "settings": {
+    "settings_recorded": 8,
+    "differences_from_policy": [
+      {
+        "key": "apps_and_connectors",
+        "scope": "workspace",
+        "policy": "disabled",
+        "recorded": "enabled"
+      },
+      {
+        "key": "heads_up",
+        "scope": "team:Sales",
+        "policy": "on",
+        "recorded": "off"
+      }
+    ]
+  },
+  "consent": {
+    "captured_meetings": 9,
+    "external_meetings": 5,
+    "external_share": 0.556,
+    "claimed_external_share": 0.4,
+    "external_with_recorded_notice": 2,
+    "external_without_recorded_notice": [
+      "not_SYNC04",
+      "not_SYNC07",
+      "not_SYNC09"
+    ],
+    "users": 6,
+    "users_missing_training_opt_out": 2,
+    "heads_up_available": false
+  },
+  "retention": {
+    "subject": "Wren Halloway",
+    "notes_in_scope": 5,
+    "notes_found_by_notes_search": 4,
+    "transcript_hits": 7,
+    "note_under_active_hold": "not_SYNR03",
+    "released_hold_does_not_block": "not_SYNR05",
+    "planned_actions": {
+      "trash": 4,
+      "blocked_by_hold": 1,
+      "permanent_delete": 0
+    },
+    "key_may_delete": false,
+    "execute_available": false
+  },
+  "errors": {
+    "notes/err-401": "unauthorized",
+    "notes/err-403": "forbidden",
+    "notes/err-403/transcript": "forbidden (names the transcript-reading admin switch)",
+    "notes/err-plan": "plan-required",
+    "notes/err-404": "not-found",
+    "notes/err-413/transcript": "transcript-too-large",
+    "notes/err-429-retry": "rate-limited after 3 retries, each waiting 1 s",
+    "notes/err-429-bare": "rate-limited after 3 retries, waiting 1, 2 and 4 s"
+  }
+}
