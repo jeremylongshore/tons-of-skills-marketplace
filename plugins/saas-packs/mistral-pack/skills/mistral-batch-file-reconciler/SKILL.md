@@ -10,7 +10,7 @@ description: |
   "Mistral batch job is stuck", "reconcile our Mistral batch jobs" or "which Mistral
   files can we clean up?".
 allowed-tools: Read, Bash(python3:*), Bash(date:*), Bash(mkdir:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. Live capture needs a Mistral API key (MISTRAL_API_KEY) for the Workspace being audited; analysis runs offline on a receipt.

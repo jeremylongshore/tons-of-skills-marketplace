@@ -8243,7 +8243,7 @@
       "name": "mistral-pack",
       "displayName": "mistral pack",
       "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "saas-packs",
       "keywords": [
         "mistral",
@@ -8272,7 +8272,7 @@
       "name": "langfuse-pack",
       "displayName": "langfuse pack",
       "description": "Five Langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. Each probes access, captures read-only evidence from the current public API, and analyses it with tested scripts.",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "category": "saas-packs",
       "keywords": [
         "langfuse",

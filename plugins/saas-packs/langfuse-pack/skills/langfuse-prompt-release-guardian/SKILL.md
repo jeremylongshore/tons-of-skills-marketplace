@@ -8,7 +8,7 @@ description: |
   release. Trigger with "promote this Langfuse prompt", "check a prompt rollback" or
   "is this signed prompt update enough to deploy?".
 allowed-tools: Read, Edit, Bash(python3:*)
-version: 2.2.0
+version: 2.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, prompts, release-review, rollback, webhooks]

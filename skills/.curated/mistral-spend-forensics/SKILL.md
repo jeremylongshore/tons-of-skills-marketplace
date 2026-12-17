@@ -8,7 +8,7 @@ description: |
   2308 appears, or a budget review needs evidence. Trigger with "why is our
   Mistral bill higher", "reconcile Mistral spend" or "what drives our Mistral cost?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. Runs offline on supplied logs; the optional Enterprise path needs MISTRAL_ADMIN_API_KEY.

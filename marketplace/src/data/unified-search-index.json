@@ -11160,7 +11160,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -11193,7 +11193,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -47298,7 +47298,7 @@
         "Bash(date:*)"
       ],
       "compatibleWith": [],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
@@ -47317,7 +47317,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
@@ -47336,7 +47336,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
@@ -47356,7 +47356,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
@@ -47375,7 +47375,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
@@ -52205,7 +52205,7 @@
         "Bash(mkdir:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
@@ -52225,7 +52225,7 @@
         "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
@@ -52245,7 +52245,7 @@
         "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
@@ -52265,7 +52265,7 @@
         "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
@@ -52284,7 +52284,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"

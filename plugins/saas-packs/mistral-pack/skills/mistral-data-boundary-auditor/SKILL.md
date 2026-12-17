@@ -9,7 +9,7 @@ description: |
   sends user data to Mistral. Trigger with "is our Mistral usage covered by ZDR?",
   "audit our Mistral data boundary" or "do we keep data in the EU with Mistral?".
 allowed-tools: Read, Bash(python3:*), Bash(rg:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. The code scan runs offline; the capture reads the Mistral API with GET only.

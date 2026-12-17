@@ -9,7 +9,7 @@ description: |
   "Codestral is retiring, what breaks", "audit our Mistral SDK upgrade" or
   "are we affected by MAI-2026-002?".
 allowed-tools: Read, Bash(python3:*), Bash(rg:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. The live model list needs MISTRAL_API_KEY; the code scan and reference-table audit run offline.

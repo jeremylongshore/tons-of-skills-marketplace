@@ -8,7 +8,7 @@ description: |
   or an incident page fires. Trigger with "Mistral 429s in production", "is this our limit or
   Mistral's?" or "triage these Mistral errors".
 allowed-tools: Read, Bash(python3:*), Bash(rg:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. Works without a key on supplied logs and the public status JSON; MISTRAL_API_KEY adds the key-state probe.

@@ -8,7 +8,7 @@ description: |
   "Langfuse experiment passed on average", "candidate lost evaluation cases" or
   "can this experiment replace our reviewed baseline?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.2.0
+version: 2.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, experiments, evaluation, regression, release-review]

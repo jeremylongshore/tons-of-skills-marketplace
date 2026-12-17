@@ -1,6 +1,6 @@
 {
   "name": "mistral-pack",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries",
   "author": {
     "name": "Jeremy Longshore",
