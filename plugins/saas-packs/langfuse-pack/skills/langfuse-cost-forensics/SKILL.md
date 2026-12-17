@@ -7,7 +7,7 @@ description: |
   Langfuse cost evidence for a time window. Trigger with "Langfuse spend looks
   wrong", "missing generation cost" or "does this first page prove our total?".
 allowed-tools: Read, Bash(python3:*), Bash(date:*)
-version: 2.2.0
+version: 2.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, cost, usage, coverage, forensics]
@@ -146,6 +146,14 @@ A full synthetic run is in the [worked example](references/worked-example.md).
 
 If a receipt exceeds 2 MiB (`fits_analyzer_input_limit: false`), split the window and
 analyse each part. Neither script changes Langfuse data, model prices or routing.
+
+## Tests and evidence
+
+- **Offline tests:** [`test_langfuse_cost_forensics.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_cost_forensics.py) (22 tests, recorded cost and coverage); [`test_langfuse_cost_capture.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_cost_capture.py) (12 tests, capture, fake transport).
+  Shared client: [`test_langfuse_api_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_api_client.py) (16 tests, read-only transport, refusals). No network or key. Synthetic data is built inside the tests; a full synthetic run is in [`references/worked-example.md`](references/worked-example.md).
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 9 cases (8 should trigger, 1 should not). No recorded run.
+- **Live proof:** not proven live. Planned: a self-hosted Langfuse seeded with SDK-generated traces, prompts and one experiment ([seed plan](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/000-docs/844-DR-buildplan/848-DR-STND-seed-data.md)).
+- **Behavioural evals:** none recorded. Runs are stored in Freshie `forge_proofs` ([DoltHub `jeremylongshore/freshie-inventory`](https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory)); method: Intent Eval Platform lab doc 136, the operator skill evaluation profile.
 
 ## Resources
 

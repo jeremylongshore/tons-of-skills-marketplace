@@ -8,7 +8,7 @@ description: |
   or an incident page fires. Trigger with "Mistral 429s in production", "is this our limit or
   Mistral's?" or "triage these Mistral errors".
 allowed-tools: Read, Bash(python3:*), Bash(rg:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. Works without a key on supplied logs and the public status JSON; MISTRAL_API_KEY adds the key-state probe.
@@ -136,6 +136,15 @@ Full run on synthetic data: [worked example](references/worked-example.md).
 | `log_too_large`           | Log over 64 MiB                             | Export a narrower window                        |
 | `status_not_read` (gap)   | Status JSON unreachable or skipped          | Classes stand; incident overlap is unknown      |
 | Exit 2 from an analyzer   | Receipt malformed or not a triage receipt   | Re-capture; never hand-edit a receipt           |
+
+## Tests and evidence
+
+- **Offline tests:** [`test_mistral_failure_triage.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_failure_triage.py) (38 tests, classes, window statistics, packet); [`test_mistral_failure_triage_capture.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_failure_triage_capture.py) (16 tests, probe states, closed windows, receipts).
+  Shared client: [`test_mistral_api_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_api_client.py) (39 tests, GET-only, host allowlist, error codes). No network or key. Expected answers: [`fixtures/ground_truth.json`](fixtures/ground_truth.json).
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 10 cases (8 should trigger, 2 should not). No recorded run.
+- **Live proof:** 2026-12-17, new prepaid account: probe and status page read live; the application log was synthetic, and an open window was correctly refused
+  ([record 005](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/plugins/saas-packs/mistral-pack/000-docs/005-RA-REPT-mistral-live-proof-2026-12-17.md)).
+- **Behavioural evals:** none recorded. Runs are stored in Freshie `forge_proofs` ([DoltHub `jeremylongshore/freshie-inventory`](https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory)); method: Intent Eval Platform lab doc 136, the operator skill evaluation profile.
 
 ## Resources
 

@@ -8,7 +8,7 @@ description: |
   Trigger with "review a Langfuse debug export", "did anonymization leave
   metadata?" or "does retention cover all these Langfuse records?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.2.0
+version: 2.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, data-boundaries, retention, privacy-review, diagnostics]
@@ -127,6 +127,14 @@ See [worked example](references/worked-example.md).
 | `page-exceeds-receipt-limit` | One page > 2 MiB               | Lower `--limit`                  |
 | `output-exists`              | File present                   | New path, or `--force`           |
 | held exit 2 from the audit   | Invalid receipt                | Recapture; never hand-edit pages |
+
+## Tests and evidence
+
+- **Offline tests:** [`test_langfuse_data_boundary_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_data_boundary_auditor.py) (15 tests, exposure and retention checks); [`test_langfuse_data_boundary_capture.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_data_boundary_capture.py) (13 tests, read-only capture).
+  Shared client: [`test_langfuse_api_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_api_client.py) (16 tests, read-only transport, refusals). No network or key. Synthetic data is built inside the tests; a full synthetic run is in [`references/worked-example.md`](references/worked-example.md).
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 9 cases (7 should trigger, 2 should not). No recorded run.
+- **Live proof:** not proven live. Planned: a self-hosted Langfuse seeded with SDK-generated traces, prompts and one experiment ([seed plan](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/000-docs/844-DR-buildplan/848-DR-STND-seed-data.md)).
+- **Behavioural evals:** none recorded. Runs are stored in Freshie `forge_proofs` ([DoltHub `jeremylongshore/freshie-inventory`](https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory)); method: Intent Eval Platform lab doc 136, the operator skill evaluation profile.
 
 ## Resources
 

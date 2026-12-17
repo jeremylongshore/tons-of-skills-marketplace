@@ -9,7 +9,7 @@ description: |
   "Codestral is retiring, what breaks", "audit our Mistral SDK upgrade" or
   "are we affected by MAI-2026-002?".
 allowed-tools: Read, Bash(python3:*), Bash(rg:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Python 3.10+ standard library. The live model list needs MISTRAL_API_KEY; the code scan and reference-table audit run offline.
@@ -124,6 +124,15 @@ example: [worked-example.md](references/worked-example.md).
 `scan_incomplete` means files were skipped (over 2 MiB, not UTF-8, or the 20,000-file cap): say
 the audit is partial. `reference_table_stale`: re-read the sources in the reference file before
 acting on any date.
+
+## Tests and evidence
+
+- **Offline tests:** [`test_mistral_model_sdk_drift_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_model_sdk_drift_auditor.py) (24 tests, scan, classify, render); [`test_mistral_model_sdk_drift_auditor_capture.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_model_sdk_drift_auditor_capture.py) (7 tests, probe and model-list capture).
+  Shared client: [`test_mistral_api_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_mistral_api_client.py) (39 tests, GET-only, host allowlist, error codes). No network or key. Expected answers: [`fixtures/drift/ground_truth.json`](fixtures/drift/ground_truth.json) and [`fixtures/adversarial/ground_truth.json`](fixtures/adversarial/ground_truth.json).
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 11 cases (9 should trigger, 2 should not). No recorded run.
+- **Live proof:** 2026-12-17, new prepaid account: probe and `GET /v1/models` capture (63 models); classifying the fixture repository against the live list reproduced its 8 findings
+  ([record 005](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/plugins/saas-packs/mistral-pack/000-docs/005-RA-REPT-mistral-live-proof-2026-12-17.md)).
+- **Behavioural evals:** none recorded. Runs are stored in Freshie `forge_proofs` ([DoltHub `jeremylongshore/freshie-inventory`](https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory)); method: Intent Eval Platform lab doc 136, the operator skill evaluation profile.
 
 ## Resources
 

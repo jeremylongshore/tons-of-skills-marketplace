@@ -7,7 +7,7 @@ description: |
   context differs. Trigger with "Langfuse spans missing", "flush succeeded but no
   observations" or "why is this Langfuse child at the root?".
 allowed-tools: Read, Bash(python3:*)
-version: 2.2.0
+version: 2.3.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 tags: [langfuse, tracing, ingestion, diagnostics, opentelemetry]
@@ -137,6 +137,14 @@ certify service health or complete instrumentation. Full run:
 | `rate-limited`                              | Organization quota exhausted                    | Wait, then capture again to a new file            |
 | `span-start-in-future`                      | Clock skew between app and capture host         | Fix the clock; do not edit span times             |
 | Exit 2 from the analyzer                    | Receipt malformed or over a limit               | Split the batch; never trim evidence to pass      |
+
+## Tests and evidence
+
+- **Offline tests:** [`test_langfuse_trace_ingestion_medic.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_trace_ingestion_medic.py) (22 tests, batch-to-readback evidence); [`test_langfuse_trace_ingestion_capture.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_trace_ingestion_capture.py) (15 tests, readback capture).
+  Shared client: [`test_langfuse_api_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_langfuse_api_client.py) (16 tests, read-only transport, refusals). No network or key. Synthetic data is built inside the tests; a full synthetic run is in [`references/worked-example.md`](references/worked-example.md).
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (7 should trigger, 1 should not). No recorded run.
+- **Live proof:** not proven live. Planned: a self-hosted Langfuse seeded with SDK-generated traces, prompts and one experiment ([seed plan](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/000-docs/844-DR-buildplan/848-DR-STND-seed-data.md)).
+- **Behavioural evals:** none recorded. Runs are stored in Freshie `forge_proofs` ([DoltHub `jeremylongshore/freshie-inventory`](https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory)); method: Intent Eval Platform lab doc 136, the operator skill evaluation profile.
 
 ## Resources
 

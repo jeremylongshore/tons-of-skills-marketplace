@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "e0eb2fcfd8e2c554844259baac16897b8e11934b02cdc178c7f250b70cd18898",
+    "catalog_sha256": "a30534d737f352d6220284c3c8b150591ad8bee0d428d16c1b64264760dc1fe9",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "324e21d83cc2ff4043eac8d7cbfbe8a37893aac1344e6007843004a4b62df609",
-    "tracked_inventory_sha256": "f04dac960da5aa4469210bcfe20e68aae1982b0b3d735a0679eb9c81c77272e8"
+    "tracked_inventory_sha256": "fc7096c9c885c0f85fa7d51446473fb9710f8f7f92c0be8ca69fc97a690b0261"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -18923,14 +18923,14 @@
     {
       "name": "langfuse-pack",
       "source": "plugins/saas-packs/langfuse-pack",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "verification": {
         "grade": "A",
         "score": 97
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/langfuse-pack",
-        "version": "2.1.1",
+        "version": "2.1.2",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -18939,7 +18939,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "c55fa986b40874073b8127ab19e69460ec50bf51e43a5a63614510c612f9c193",
+      "pack_inventory_sha256": "7bdd607655b1b519e701956d4062a9fbd55975b2b13511fbd6993b242f92be68",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 5,
       "catalog_declared_skill_count": 5,
@@ -21898,14 +21898,14 @@
     {
       "name": "mistral-pack",
       "source": "plugins/saas-packs/mistral-pack",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "verification": {
         "grade": "A",
         "score": 94
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/mistral-pack",
-        "version": "2.0.0",
+        "version": "2.0.1",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -21914,7 +21914,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "05b7d3ab55417f120719698c163e86453ac940591861333be2239f6fc397be77",
+      "pack_inventory_sha256": "99b69c48cffe20980bba459581d28f4f128fcb8e37c858e7c7938a16aa888e23",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 5,
       "catalog_declared_skill_count": 5,
