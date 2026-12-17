@@ -62,7 +62,8 @@ class LangfusePackIntegrityTests(unittest.TestCase):
             self.assertEqual(len(payload), 1)
             info = payload[0] if isinstance(payload, list) else next(iter(payload.values()))
             self.assertEqual(info["name"], "@intentsolutionsio/langfuse-pack")
-            self.assertEqual(info["version"], "2.1.0")
+            expected_version = json.loads((PACK / "package.json").read_text())["version"]
+            self.assertEqual(info["version"], expected_version)
             with tarfile.open(Path(folder) / info["filename"], "r:gz") as archive:
                 files = [member for member in archive.getmembers() if member.isfile()]
                 names = [member.name for member in files]
@@ -83,7 +84,8 @@ class LangfusePackIntegrityTests(unittest.TestCase):
                     self.assertEqual(archive.extractfile(member).read(), source.read_bytes(), relative)
                 manifest = json.load(archive.extractfile("package/.claude-plugin/plugin.json"))
                 self.assertEqual(manifest["name"], "langfuse-pack")
-                self.assertEqual(manifest["version"], "2.1.0")
+                display_version = json.loads((PACK / ".claude-plugin/plugin.json").read_text())["version"]
+                self.assertEqual(manifest["version"], display_version)
 
 
 if __name__ == "__main__":
