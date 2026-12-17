@@ -1,7 +1,7 @@
 {
   "name": "granola-pack",
-  "version": "1.13.0",
-  "description": "Claude Code skill pack for Granola AI meeting notes (24 skills)",
+  "version": "2.0.0",
+  "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests",
   "author": {
     "name": "Jeremy Longshore",
     "email": "jeremy@intentsolutions.io"
@@ -10,8 +10,11 @@
   "keywords": [
     "granola",
     "meeting-notes",
-    "ai-transcription",
-    "saas",
-    "integration"
+    "commitments",
+    "crm-sync",
+    "audit",
+    "consent",
+    "retention",
+    "legal-hold"
   ]
 }

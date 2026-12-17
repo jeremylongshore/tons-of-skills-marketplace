@@ -7676,17 +7676,18 @@
     {
       "name": "granola-pack",
       "source": "./plugins/saas-packs/granola-pack",
-      "description": "Complete Granola integration skill pack with 24 skills covering AI meeting notes, transcription, summaries, and meeting intelligence. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests. Each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "granola",
         "meeting-notes",
-        "transcription",
-        "summaries",
-        "meetings",
-        "ai-notes",
-        "meeting-intelligence"
+        "commitments",
+        "crm-sync",
+        "audit",
+        "consent",
+        "retention",
+        "legal-hold"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -7694,7 +7695,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "components": {
-        "skills": 24
+        "skills": 5
       },
       "verification": {
         "score": 91,

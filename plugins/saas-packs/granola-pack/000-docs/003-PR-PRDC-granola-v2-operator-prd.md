@@ -209,3 +209,15 @@ README migration table, as in the Snowflake and Langfuse packs.
    the key; until then no operator is proven live.
 4. **Retire `plugins/saas-packs/skill-databases/granola/` in this release,** with redirects for all
    24 old skill slugs to their successors (or to the pack page for the seven retired without one).
+
+## 11. Build notes (2026-12-17)
+
+- **Redirects for the seven slugs without a successor** go to the closest operator, not the pack
+  page: the marketplace redirect registry and its Caddy projection only serve skill pages. Cost
+  tuning goes to the workspace exposure auditor (usage analytics); the other six go to the
+  commitment ledger, the first operator a new user runs. The README migration table lists all 24.
+- **Two keys.** Granola issues Audit, Analytics and Legal Holds keys as separate key types that
+  cannot read notes, so the shared client reads an optional `GRANOLA_ENTERPRISE_API_KEY` and sends
+  it only to those three APIs. Operators that need notes and Enterprise data (5.4, 5.5) use both.
+- **Phone calls** (research § 3a) are read like any summarised note; the consent operator treats a
+  call as an external capture with no recorded notice step unless one is supplied.

@@ -18,7 +18,7 @@ test('skill tombstones are unique permanent redirects to live skills', () => {
   const live = new Set(catalog.skills.map((skill) => skill.slug));
   const seen = new Set();
 
-  assert.equal(redirects.length, 83);
+  assert.equal(redirects.length, 107);
   assert.equal(redirects.filter((redirect) => redirect.from.startsWith('snowflake-')).length, 30);
   assert.deepEqual(
     redirects
@@ -50,6 +50,15 @@ test('skill tombstones are unique permanent redirects to live skills', () => {
     'mistral-model-sdk-drift-auditor',
     'mistral-spend-forensics',
   ]);
+  const granola = redirects.filter((redirect) => redirect.from.startsWith('granola-'));
+  assert.equal(granola.length, 24);
+  assert.deepEqual([...new Set(granola.map((redirect) => redirect.to))].sort(), [
+    'granola-commitment-ledger',
+    'granola-consent-readiness',
+    'granola-crm-sync-auditor',
+    'granola-retention-desk',
+    'granola-workspace-exposure-auditor',
+  ]);
   for (const redirect of redirects) {
     assert.match(redirect.from, /^[a-z0-9][a-z0-9-]+$/);
     assert.match(redirect.to, /^[a-z0-9][a-z0-9-]+$/);
@@ -64,8 +73,8 @@ test('skill tombstones are unique permanent redirects to live skills', () => {
 
 test('Caddy fragment is the exact generated ingress projection', () => {
   assert.equal(caddyFragment, renderSkillRedirects(redirects));
-  assert.equal((caddyFragment.match(/^@redir\d+ path /gm) || []).length, 83);
-  assert.equal((caddyFragment.match(/ permanent$/gm) || []).length, 83);
+  assert.equal((caddyFragment.match(/^@redir\d+ path /gm) || []).length, 107);
+  assert.equal((caddyFragment.match(/ permanent$/gm) || []).length, 107);
 });
 
 test('retired slugs are not emitted as Astro static routes', () => {
