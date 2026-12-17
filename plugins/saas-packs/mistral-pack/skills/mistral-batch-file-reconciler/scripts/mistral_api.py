@@ -29,6 +29,7 @@ Environment:
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import time
@@ -670,7 +671,7 @@ def _retry_after(value: str | None, attempt: int) -> float | None:
         seconds = float(value)
     except ValueError:
         return None
-    if seconds != seconds or seconds < 0 or seconds > MAX_RETRY_AFTER_SECONDS:
+    if not math.isfinite(seconds) or seconds < 0 or seconds > MAX_RETRY_AFTER_SECONDS:
         return None
     return seconds
 

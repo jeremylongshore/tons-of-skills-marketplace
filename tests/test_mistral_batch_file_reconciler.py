@@ -139,7 +139,7 @@ class FixtureRun(unittest.TestCase):
 
     def test_cleanup_is_proposed_for_a_human_only(self):
         findings = {item["finding"] for item in self.report["proposed_cleanup"]}
-        self.assertTrue(
+        self.assertLessEqual(
             {
                 "past_own_timeout",
                 "timeout_unknown",
@@ -149,8 +149,8 @@ class FixtureRun(unittest.TestCase):
                 "orphaned_batch_inputs",
                 "no_expiry",
                 "workspace_visibility",
-            }
-            <= findings
+            },
+            findings,
         )
         self.assertNotIn("active_within_timeout", findings)
         for item in self.report["proposed_cleanup"]:

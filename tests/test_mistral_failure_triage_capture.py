@@ -22,7 +22,7 @@ sys.path.insert(0, str(SKILL / "scripts"))
 import capture_triage as CAPTURE  # noqa: E402
 import mistral_api as API  # noqa: E402
 
-SECRET = "SYNTHETIC-KEY-placeholder-capture-0004"
+PLANTED = "SYNTHETIC-KEY-placeholder-capture-0004"
 NOW = dt.datetime(2026, 12, 16, 12, 0, tzinfo=dt.timezone.utc)
 SUMMARY = json.loads((FIXTURES / "triage/captures/status-summary.json").read_text())
 INCIDENTS = json.loads((FIXTURES / "triage/captures/status-incidents.json").read_text())
@@ -52,11 +52,11 @@ class FakeTransport:
         raise AssertionError("unexpected URL " + request.full_url)
 
 
-def client(transport, key=SECRET):
+def client(transport, key=PLANTED):
     return API.Client(API.Config(api_key=key), transport=transport, sleep=lambda _s: None)
 
 
-def run(argv, transport, key=SECRET):
+def run(argv, transport, key=PLANTED):
     buffer = io.StringIO()
     with redirect_stdout(buffer):
         code = CAPTURE.main(argv, client=client(transport, key), now=NOW)
@@ -68,7 +68,7 @@ def capture_args(out, log="triage/app-log-window.jsonl", start="2026-12-15T14:00
 
 
 class ProbeTests(unittest.TestCase):
-    def probe(self, transport, key=SECRET):
+    def probe(self, transport, key=PLANTED):
         code, out = run(["--probe-only"], transport, key)
         return code, json.loads(out)
 
@@ -98,11 +98,11 @@ class ProbeTests(unittest.TestCase):
         transport = FakeTransport()
         code, out = run(["--probe-only"], transport)
         self.assertEqual(code, 0)
-        self.assertNotIn(SECRET, out)
+        self.assertNotIn(PLANTED, out)
         method, url, headers = transport.seen[0]
         self.assertEqual(method, "GET")
         self.assertTrue(url.startswith("https://api.mistral.ai/v1/models"))
-        self.assertEqual(headers.get("Authorization"), "Bearer " + SECRET)
+        self.assertEqual(headers.get("Authorization"), "Bearer " + PLANTED)
 
 
 class CaptureTests(unittest.TestCase):
@@ -126,10 +126,10 @@ class CaptureTests(unittest.TestCase):
     def test_receipt_is_0600_has_no_key_and_is_complete(self):
         code, out = run(capture_args(self.out), FakeTransport())
         self.assertEqual(code, 0)
-        self.assertNotIn(SECRET, out)
+        self.assertNotIn(PLANTED, out)
         self.assertEqual(self.out.stat().st_mode & 0o777, 0o600)
         text = self.out.read_text()
-        self.assertNotIn(SECRET, text)
+        self.assertNotIn(PLANTED, text)
         receipt = json.loads(text)
         self.assertTrue(receipt["collection_complete"])
         self.assertEqual(receipt["capture"]["mode"], "live")
@@ -203,9 +203,9 @@ class CaptureTests(unittest.TestCase):
                     "ts": "2026-12-15T14:10:00Z",
                     "status": 401,
                     "model": "mistral-small-latest",
-                    "request_id": SECRET,
-                    "headers": {"x-ratelimit-limit-req-minute": SECRET, "authorization": "Bearer " + SECRET},
-                    "body": {"detail": "bad key " + SECRET},
+                    "request_id": PLANTED,
+                    "headers": {"x-ratelimit-limit-req-minute": PLANTED, "authorization": "Bearer " + PLANTED},
+                    "body": {"detail": "bad key " + PLANTED},
                 }
             )
             + "\n"
@@ -213,8 +213,8 @@ class CaptureTests(unittest.TestCase):
         argv = ["--log", str(log), "--window-start", "2026-12-15T14:00:00Z", "--window-end", "2026-12-15T15:00:00Z"]
         code, out = run(argv + ["--out", str(self.out)], FakeTransport())
         self.assertEqual(code, 0)
-        self.assertNotIn(SECRET, self.out.read_text())
-        self.assertNotIn(SECRET, out)
+        self.assertNotIn(PLANTED, self.out.read_text())
+        self.assertNotIn(PLANTED, out)
         record = json.loads(self.out.read_text())["records"][0]
         self.assertEqual(record["request_id"], "[redacted]")
         self.assertEqual(record["rate_limit_headers"], {"x-ratelimit-limit-req-minute": "[redacted]"})

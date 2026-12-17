@@ -133,7 +133,7 @@ def normalise(entry: Any, secrets: tuple[str, ...]) -> dict[str, Any] | None:
             try:
                 body = json.loads(body)
             except json.JSONDecodeError:
-                pass
+                pass  # not JSON: parse_error classifies the raw text body
         parsed = api.parse_error(status, body, secrets)
         code = parsed["code"] if parsed["code"] and SAFE_CODE.fullmatch(parsed["code"]) else None
         etype = clean(parsed["type"], SAFE_TYPE, secrets, "[unrecognised]")

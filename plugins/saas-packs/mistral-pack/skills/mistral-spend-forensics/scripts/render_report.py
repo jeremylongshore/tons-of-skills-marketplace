@@ -37,7 +37,6 @@ import load_usage  # noqa: E402
 import price_usage  # noqa: E402
 import rank_drivers  # noqa: E402
 import reconcile  # noqa: E402
-from load_usage import SpendError  # noqa: E402
 
 CENT = Decimal("0.01")
 SHARE = Decimal("0.0001")
@@ -119,10 +118,10 @@ def analyse(args: argparse.Namespace, as_of: dt.date) -> dict[str, Any]:
     year, month = args.year, args.month
     if receipt:
         if (year is not None and year != receipt["year"]) or (month is not None and month != receipt["month"]):
-            raise SpendError("period_mismatch", "--month/--year differ from the receipt's period")
+            raise load_usage.SpendError("period_mismatch", "--month/--year differ from the receipt's period")
         year, month = receipt["year"], receipt["month"]
     if year is None or month is None:
-        raise SpendError("period_missing", "give --month and --year, or a receipt")
+        raise load_usage.SpendError("period_missing", "give --month and --year, or a receipt")
     start, end = load_usage.month_window(year, month)
 
     table = price_usage.load_price_table(args.price_table)
@@ -177,7 +176,7 @@ def analyse(args: argparse.Namespace, as_of: dt.date) -> dict[str, Any]:
         if receipt["admin"]:
             org = receipt["admin"]["organization"]
             if org["currency"] != currency:
-                raise SpendError(
+                raise load_usage.SpendError(
                     "currency_mismatch", f"Admin API currency is not {currency}; no conversion is attempted"
                 )
             findings.append(finding("enterprise_not_proven_live"))
@@ -221,7 +220,9 @@ def analyse(args: argparse.Namespace, as_of: dt.date) -> dict[str, Any]:
     if args.export:
         export = load_usage.load_export(args.export, year, month)
         if export["currency"] not in (None, currency):
-            raise SpendError("currency_mismatch", f"export currency is not {currency}; no conversion is attempted")
+            raise load_usage.SpendError(
+                "currency_mismatch", f"export currency is not {currency}; no conversion is attempted"
+            )
         findings.append(finding("export_format_unverified"))
         if export["rows_for_other_months"]:
             findings.append(finding("export_rows_other_months", count=export["rows_for_other_months"]))
@@ -235,10 +236,12 @@ def analyse(args: argparse.Namespace, as_of: dt.date) -> dict[str, Any]:
         )
     if args.invoice_total is not None:
         if args.invoice_currency != currency:
-            raise SpendError("currency_mismatch", f"invoice currency is not {currency}; no conversion is attempted")
+            raise load_usage.SpendError(
+                "currency_mismatch", f"invoice currency is not {currency}; no conversion is attempted"
+            )
         total = load_usage.to_decimal(args.invoice_total, "invalid_invoice_total")
         if total < 0:
-            raise SpendError("invalid_invoice_total", "must not be negative")
+            raise load_usage.SpendError("invalid_invoice_total", "must not be negative")
         comparisons.append(comparison("user_supplied_invoice_total", total=reconcile.against_total(total, summary)))
     if not comparisons:
         findings.append(
@@ -432,9 +435,9 @@ def check_output(path: Path, force: bool) -> None:
     """Refuse an output path before anything is written (exit 2 means nothing written)."""
     if path.exists() or path.is_symlink():
         if not force:
-            raise SpendError("output_exists", "choose a new path or pass --force")
+            raise load_usage.SpendError("output_exists", "choose a new path or pass --force")
         if path.is_symlink() or not path.is_file():
-            raise SpendError("output_not_regular_file", "output must be a regular file path")
+            raise load_usage.SpendError("output_not_regular_file", "output must be a regular file path")
 
 
 def write_private(path: Path, data: str, force: bool) -> None:
@@ -445,7 +448,7 @@ def write_private(path: Path, data: str, force: bool) -> None:
     try:
         descriptor = os.open(path, flags, 0o600)
     except OSError as exc:
-        raise SpendError("output_not_writable", type(exc).__name__) from None
+        raise load_usage.SpendError("output_not_writable", type(exc).__name__) from None
     with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
         handle.write(data)
     os.chmod(path, 0o600)
@@ -463,7 +466,7 @@ def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
         text = json.dumps(jsonable(report), indent=2, sort_keys=False) + "\n"
         outputs = [Path(p) for p in (args.out_json, args.out_md) if p]
         if len(outputs) == 2 and outputs[0].resolve() == outputs[1].resolve():
-            raise SpendError("output_paths_identical", "--out-json and --out-md must differ")
+            raise load_usage.SpendError("output_paths_identical", "--out-json and --out-md must differ")
         for path in outputs:
             check_output(path, args.force)
         markdown = render_markdown(report) if args.out_md else ""
@@ -472,11 +475,11 @@ def main(argv: list[str] | None = None, today: dt.date | None = None) -> int:
         if args.out_md:
             try:
                 write_private(Path(args.out_md), markdown, args.force)
-            except SpendError:
+            except load_usage.SpendError:
                 if args.out_json:
                     Path(args.out_json).unlink(missing_ok=True)  # keep "exit 2: nothing written"
                 raise
-    except SpendError as exc:
+    except load_usage.SpendError as exc:
         print(json.dumps(exc.as_dict(), sort_keys=True))
         return 2
     if not args.out_json:
