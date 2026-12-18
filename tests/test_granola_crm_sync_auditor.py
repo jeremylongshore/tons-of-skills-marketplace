@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import io
+import importlib.util
 import json
 import os
 import sys
@@ -26,7 +27,14 @@ sys.path.insert(0, str(SKILL / "scripts"))
 
 import capture_crm_sync as CAPTURE  # noqa: E402
 import reconcile as RECONCILE  # noqa: E402
-import render_report as RENDER  # noqa: E402
+
+# Loaded by path under a unique name: other Granola skills also ship a render_report module,
+# and a bare import would reuse whichever one a shared test process loaded first.
+_RENDER_SPEC = importlib.util.spec_from_file_location(
+    "granola_crm_sync_render_report", SKILL / "scripts" / "render_report.py"
+)
+RENDER = importlib.util.module_from_spec(_RENDER_SPEC)
+_RENDER_SPEC.loader.exec_module(RENDER)
 
 TRUTH = json.loads((FIX / "ground-truth.json").read_text())["crm"]
 HUBSPOT = FIX / "crm/hubspot-activities.csv"

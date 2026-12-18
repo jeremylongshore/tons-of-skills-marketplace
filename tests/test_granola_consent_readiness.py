@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import io
+import importlib.util
 import json
 import re
 import sys
@@ -25,7 +26,14 @@ sys.path.insert(0, str(SKILL / "scripts"))
 
 import analyse_consent as ANALYSE  # noqa: E402
 import capture_consent as CAPTURE  # noqa: E402
-import render_report as RENDER  # noqa: E402
+
+# Loaded by path under a unique name: other Granola skills also ship a render_report module,
+# and a bare import would reuse whichever one a shared test process loaded first.
+_RENDER_SPEC = importlib.util.spec_from_file_location(
+    "granola_consent_render_report", SKILL / "scripts" / "render_report.py"
+)
+RENDER = importlib.util.module_from_spec(_RENDER_SPEC)
+_RENDER_SPEC.loader.exec_module(RENDER)
 
 TRUTH = json.loads((SHARED / "ground-truth.json").read_text())["consent"]
 NOW = dt.datetime(2026, 12, 17, 12, 0, tzinfo=dt.timezone.utc)

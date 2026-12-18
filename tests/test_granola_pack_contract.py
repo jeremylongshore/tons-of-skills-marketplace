@@ -76,7 +76,10 @@ def prd_replacements() -> tuple[dict[str, str], set[str]]:
             for slug in re.findall(r"[a-z][a-z-]+[a-z]", replaces.group(1).split("(", 1)[0]):
                 mapping["granola-" + slug] = found.group(1)
     orphan_block = text.split("### Retired without a successor", 1)[1].split("## 6.", 1)[0]
-    orphans = {"granola-" + slug for slug in re.findall(r"\b([a-z]+(?:-[a-z]+)+|[a-z]+-[a-z]+)\b", orphan_block.split(":", 1)[0])}
+    orphans = {
+        "granola-" + slug
+        for slug in re.findall(r"\b([a-z]+(?:-[a-z]+)+|[a-z]+-[a-z]+)\b", orphan_block.split(":", 1)[0])
+    }
     return mapping, orphans
 
 
@@ -129,7 +132,10 @@ class SkillFrontmatterTests(unittest.TestCase):
 
     def test_allowed_tools_never_grant_bare_shell_or_file_writes(self):
         for name in sorted(OPERATORS):
-            tools = [tool.strip() for tool in frontmatter((SKILLS / name / "SKILL.md").read_text())["allowed-tools"].split(",")]
+            tools = [
+                tool.strip()
+                for tool in frontmatter((SKILLS / name / "SKILL.md").read_text())["allowed-tools"].split(",")
+            ]
             with self.subTest(skill=name):
                 self.assertIn("Read", tools)
                 for tool in tools:
