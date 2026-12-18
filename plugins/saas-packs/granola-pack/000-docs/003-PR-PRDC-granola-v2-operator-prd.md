@@ -3,7 +3,7 @@
 **Status:** APPROVED 2026-12-17 (owner answers in § 10)
 **Date:** 2026-12-15
 **Current:** `granola-pack` 1.13.0, 24 template skills (18 A, 4 B, 2 C), no scripts, no tests, no eval specs
-**Method:** [`000-docs/844-DR-buildplan/`](../../../../000-docs/844-DR-buildplan/000-INDEX.md) (the PRD and slot bar is step 847)
+**Method:** [`000-docs/844-DR-buildplan/`](../../../../000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md) (the PRD and slot bar is step 847)
 **Seed record:** [`004-DR-STND-granola-seed-sources.md`](004-DR-STND-granola-seed-sources.md)
 **Evidence:** [`002-RL-RSRC-granola-operator-research.md`](002-RL-RSRC-granola-operator-research.md)
 
