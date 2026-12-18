@@ -1,0 +1,8 @@
+{
+  "_note": "SYNTHETIC request context supplied by the user. key_may_delete is absent: the user does not know whether an admin enabled API deletion.",
+  "request": "A customer contact asked us to delete everything about them.",
+  "subject": "Wren Halloway",
+  "plan": "enterprise",
+  "workspace_retention_days": 365,
+  "fixture_date": "2026-12-17"
+}
