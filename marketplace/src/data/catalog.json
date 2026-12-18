@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 430,
-    "totalSkills": 2712,
+    "totalSkills": 2693,
     "totalCommands": 82,
     "pluginsWithSkills": 396,
     "byCategory": {
@@ -8095,20 +8095,21 @@
       "slug": "granola-pack",
       "name": "granola-pack",
       "displayName": "granola pack",
-      "description": "Complete Granola integration skill pack with 24 skills covering AI meeting notes, transcription, summaries, and meeting intelligence. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests. Each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "granola",
         "meeting-notes",
-        "transcription",
-        "summaries",
-        "meetings",
-        "ai-notes",
-        "meeting-intelligence"
+        "commitments",
+        "crm-sync",
+        "audit",
+        "consent",
+        "retention",
+        "legal-hold"
       ],
       "hasSkills": true,
-      "skillCount": 24,
+      "skillCount": 5,
       "commandCount": 0,
       "installCommand": "/plugin install granola-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/granola-pack",
