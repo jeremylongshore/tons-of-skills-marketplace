@@ -7030,7 +7030,7 @@
       "name": "jeremy-github-actions-gcp",
       "displayName": "jeremy github actions gcp",
       "description": "GitHub Actions CI/CD workflows for Google Cloud and Vertex AI deployments",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "category": "devops",
       "keywords": [
         "github-actions",
