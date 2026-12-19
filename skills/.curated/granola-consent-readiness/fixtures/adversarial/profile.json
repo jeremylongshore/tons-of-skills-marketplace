@@ -1,0 +1,13 @@
+{
+  "_note": "SYNTHETIC. Basic-plan profile read through the MCP or a CSV export. Lists one phone-call note, which the API cannot mark (research question 11).",
+  "team": "Field team",
+  "plan": "basic",
+  "regions": ["Ontario", "Nevada"],
+  "claimed_external_call_share": 0.25,
+  "workspace_domain": "example.com",
+  "phone_call_note_ids": ["not_SYNA03call"],
+  "users": [
+    {"email": "rhea.calloway@example.com", "training_opt_out": true},
+    {"email": "bram.oduya@example.com"}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "note_id": "not_SYN10brindle",
+  "segments": [
+    {
+      "id": "seg_N10_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Walk me through the go-live thinking for Leeds.",
+      "start_time": "2026-12-11T14:00:00Z",
+      "end_time": "2026-12-11T14:00:17Z"
+    },
+    {
+      "id": "seg_N10_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "The Leeds depot has a holiday freeze until the second week of January.",
+      "start_time": "2026-12-11T14:00:20Z",
+      "end_time": "2026-12-11T14:00:37Z"
+    },
+    {
+      "id": "seg_N10_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Then go-live waits until the holiday freeze ends.",
+      "start_time": "2026-12-11T14:00:40Z",
+      "end_time": "2026-12-11T14:00:57Z"
+    },
+    {
+      "id": "seg_N10_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Agreed, no go-live during the freeze.",
+      "start_time": "2026-12-11T14:01:00Z",
+      "end_time": "2026-12-11T14:01:17Z"
+    },
+    {
+      "id": "seg_N10_005",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "We'll confirm the go-live date once the freeze calendar is final.",
+      "start_time": "2026-12-11T14:01:20Z",
+      "end_time": "2026-12-11T14:01:37Z"
+    },
+    {
+      "id": "seg_N10_006",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Fine, no rush on that.",
+      "start_time": "2026-12-11T14:01:40Z",
+      "end_time": "2026-12-11T14:01:57Z"
+    }
+  ]
+}

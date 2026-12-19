@@ -71,6 +71,11 @@ edf550a176fa847dc9580e09278a5aeaed910c65b941493baf9e896f4453b7ef  plugins/saas-p
 cfdbcbf984d1d4353bcf89d910e258fd4cbeb57fffca94db7fcc827a128f6fa6  plugins/saas-packs/grammarly-pack/skills/grammarly-data-safety-guardian/eval-spec.yaml
 2016b189ab62d8c8b464bd2682d2f7d2ec609a0b79ff8da82fd35c966f7833b1  plugins/saas-packs/grammarly-pack/skills/grammarly-document-evaluator/eval-spec.yaml
 aec1ccbc2020a4a52670a8ee090dbb20c6a2d9b1bcfb6a92ae5fd76d1b74f051  plugins/saas-packs/grammarly-pack/skills/grammarly-license-governor/eval-spec.yaml
+8aed35cddff4080a3fbcf31940d1487c9ecef9959ae579700268e70b753c0e3a  plugins/saas-packs/granola-pack/skills/granola-commitment-ledger/eval-spec.yaml
+11d8df3ead9fcf409876e324b1c32772555cc1b045d9b836770443449cbd9c21  plugins/saas-packs/granola-pack/skills/granola-consent-readiness/eval-spec.yaml
+1c0653c7e6ea104dfb34e6be43af2e34a25c95f2fd69d1c32973632677dfd78c  plugins/saas-packs/granola-pack/skills/granola-crm-sync-auditor/eval-spec.yaml
+50b2ba9772f7cde35c3529e028fed31325a445681d3fc8b771f819ea95175e5b  plugins/saas-packs/granola-pack/skills/granola-retention-desk/eval-spec.yaml
+8b62ca6bd5cb1f53c7380c5628c0e41d3e27b9c051c4703aaae7b3d5862973be  plugins/saas-packs/granola-pack/skills/granola-workspace-exposure-auditor/eval-spec.yaml
 7312747954bc4618385908f57a7dd08f7b11fa27ca762cb840e00f8fa800161d  plugins/saas-packs/hubspot-pack/skills/hubspot-warehouse-sync/eval-spec.yaml
 190794a883d5b129ff7777d91f2673600be599fee1484ccb0039dcf44c1bdb23  plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/eval-spec.yaml
 80b375947a0378fb823a52191cf02422a10b87e34ce41812d35cb2628d37fbc3  plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/eval-spec.yaml
@@ -159,6 +164,11 @@ edf550a176fa847dc9580e09278a5aeaed910c65b941493baf9e896f4453b7ef  skills/.curate
 cfdbcbf984d1d4353bcf89d910e258fd4cbeb57fffca94db7fcc827a128f6fa6  skills/.curated/grammarly-data-safety-guardian/eval-spec.yaml
 2016b189ab62d8c8b464bd2682d2f7d2ec609a0b79ff8da82fd35c966f7833b1  skills/.curated/grammarly-document-evaluator/eval-spec.yaml
 aec1ccbc2020a4a52670a8ee090dbb20c6a2d9b1bcfb6a92ae5fd76d1b74f051  skills/.curated/grammarly-license-governor/eval-spec.yaml
+8aed35cddff4080a3fbcf31940d1487c9ecef9959ae579700268e70b753c0e3a  skills/.curated/granola-commitment-ledger/eval-spec.yaml
+11d8df3ead9fcf409876e324b1c32772555cc1b045d9b836770443449cbd9c21  skills/.curated/granola-consent-readiness/eval-spec.yaml
+1c0653c7e6ea104dfb34e6be43af2e34a25c95f2fd69d1c32973632677dfd78c  skills/.curated/granola-crm-sync-auditor/eval-spec.yaml
+50b2ba9772f7cde35c3529e028fed31325a445681d3fc8b771f819ea95175e5b  skills/.curated/granola-retention-desk/eval-spec.yaml
+8b62ca6bd5cb1f53c7380c5628c0e41d3e27b9c051c4703aaae7b3d5862973be  skills/.curated/granola-workspace-exposure-auditor/eval-spec.yaml
 7312747954bc4618385908f57a7dd08f7b11fa27ca762cb840e00f8fa800161d  skills/.curated/hubspot-warehouse-sync/eval-spec.yaml
 190794a883d5b129ff7777d91f2673600be599fee1484ccb0039dcf44c1bdb23  skills/.curated/langfuse-cost-forensics/eval-spec.yaml
 80b375947a0378fb823a52191cf02422a10b87e34ce41812d35cb2628d37fbc3  skills/.curated/langfuse-data-boundary-auditor/eval-spec.yaml

@@ -1,0 +1,35 @@
+{
+  "_note": "SYNTHETIC policy supplied by the workspace admin.",
+  "rules": [
+    {
+      "key": "apps_and_connectors",
+      "scope": "workspace",
+      "expected": "disabled"
+    },
+    {
+      "key": "export",
+      "scope": "workspace",
+      "expected": "disabled"
+    },
+    {
+      "key": "retention_days",
+      "scope": "workspace",
+      "expected": 365
+    },
+    {
+      "key": "api_deletion",
+      "scope": "workspace",
+      "expected": "disabled"
+    },
+    {
+      "key": "transcript_reading_for_api_keys",
+      "scope": "workspace",
+      "expected": "enabled"
+    },
+    {
+      "key": "heads_up",
+      "scope": "team:*",
+      "expected": "on"
+    }
+  ]
+}

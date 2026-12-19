@@ -415,6 +415,126 @@
       "from": "mistral-webhooks-events",
       "to": "mistral-batch-file-reconciler",
       "status": 301
+    },
+    {
+      "from": "granola-ci-integration",
+      "to": "granola-crm-sync-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-common-errors",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-core-workflow-a",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-core-workflow-b",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-cost-tuning",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-data-handling",
+      "to": "granola-consent-readiness",
+      "status": 301
+    },
+    {
+      "from": "granola-debug-bundle",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-deploy-integration",
+      "to": "granola-crm-sync-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-enterprise-rbac",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-hello-world",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-incident-runbook",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-install-auth",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-local-dev-loop",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-migration-deep-dive",
+      "to": "granola-retention-desk",
+      "status": 301
+    },
+    {
+      "from": "granola-multi-env-setup",
+      "to": "granola-retention-desk",
+      "status": 301
+    },
+    {
+      "from": "granola-observability",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-performance-tuning",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-prod-checklist",
+      "to": "granola-consent-readiness",
+      "status": 301
+    },
+    {
+      "from": "granola-rate-limits",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-reference-architecture",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-sdk-patterns",
+      "to": "granola-commitment-ledger",
+      "status": 301
+    },
+    {
+      "from": "granola-security-basics",
+      "to": "granola-workspace-exposure-auditor",
+      "status": 301
+    },
+    {
+      "from": "granola-upgrade-migration",
+      "to": "granola-retention-desk",
+      "status": 301
+    },
+    {
+      "from": "granola-webhooks-events",
+      "to": "granola-crm-sync-auditor",
+      "status": 301
     }
   ]
 }

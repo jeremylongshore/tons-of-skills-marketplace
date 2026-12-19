@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 429,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Rate limit exceeded"
+      }
+    }
+  }
+}

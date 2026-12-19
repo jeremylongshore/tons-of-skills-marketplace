@@ -1,0 +1,38 @@
+{
+  "id": "not_SYN01kickoff",
+  "object": "note",
+  "title": "Brindlewood Logistics: pilot kickoff",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-11-25T15:00:00Z",
+  "updated_at": "2026-11-25T17:00:00Z",
+  "summary_text": "Kickoff with Brindlewood Logistics to agree the shape of the pilot.\nDecisions: Run the pilot at the Leeds depot only.\nNext steps: Send Brindlewood the pilot plan and data request by Fri 27 Nov. Brindlewood to deliver the Leeds depot export by Wed 2 Dec.",
+  "summary_markdown": "### Overview\nKickoff with Brindlewood Logistics to agree the shape of the pilot.\n\n### Decisions\n- Run the pilot at the Leeds depot only.\n\n### Next steps\n- Send Brindlewood the pilot plan and data request by Fri 27 Nov.\n- Brindlewood to deliver the Leeds depot export by Wed 2 Dec.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Wren Halloway",
+      "email": "wren.halloway@brindlewood.example.org"
+    },
+    {
+      "name": "Calder Voss",
+      "email": "calder.voss@brindlewood.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Brindlewood Logistics: pilot kickoff",
+    "scheduled_start_time": "2026-11-25T15:00:00Z",
+    "scheduled_end_time": "2026-11-25T15:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ]
+}

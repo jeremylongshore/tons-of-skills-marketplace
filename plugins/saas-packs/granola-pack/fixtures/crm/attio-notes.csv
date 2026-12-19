@@ -1,0 +1,7 @@
+Note ID,Parent record,Title,Created at,Updated at,Content,Source,External ID
+A-2001,Tessellate Dairy,Tessellate Dairy: security questionnaire intake,2026-12-01T16:00:00Z,2026-12-01T16:00:00Z,Tessellate Dairy handed over its security questionnaire.,granola,not_SYN03tessellate
+A-2002,Brindlewood Logistics,Brindlewood Logistics: integration scoping,2026-12-02T16:00:00Z,2026-12-02T16:00:00Z,Brindlewood confirmed it received the pilot plan and the depot export; integration approach agreed.,granola,not_SYN04scoping
+A-2003,Hollin Mills,Hollin Mills intro call,2026-12-04T16:00:00Z,2026-12-04T16:00:00Z,Intro call with Hollin Mills about warehouse receipts.,granola,
+A-2004,Tessellate Dairy,Tessellate Dairy: pilot readout,2026-12-09T16:00:00Z,2026-12-09T16:00:00Z,Readout of the first two weeks of the Tessellate pilot.,granola,not_SYN08readout
+A-2005,Brindlewood Logistics,Brindlewood Logistics: weekly sync,2026-12-11T16:00:00Z,2026-12-14T16:00:00Z,Go-live confirmed for 2 February (edited in the CRM by the account owner).,granola,not_SYN10brindle
+A-2006,Brindlewood Logistics,Brindlewood Logistics: integration scoping follow-up,2026-12-07T16:00:00Z,2026-12-07T16:00:00Z,Manual follow-up entry; no Granola note exists for this call.,manual,

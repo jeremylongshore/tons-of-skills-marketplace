@@ -1,0 +1,37 @@
+{
+  "note_id": "not_SYN11weekly",
+  "segments": [
+    {
+      "id": "seg_N11_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Year end is close. Anything customers need to hear from us?",
+      "start_time": "2026-12-15T16:00:00Z",
+      "end_time": "2026-12-15T16:00:17Z"
+    },
+    {
+      "id": "seg_N11_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "They should know the roadmap freeze is in place.",
+      "start_time": "2026-12-15T16:00:20Z",
+      "end_time": "2026-12-15T16:00:37Z"
+    },
+    {
+      "id": "seg_N11_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll send the year-end roadmap freeze notice to customers by Friday the eighteenth of December.",
+      "start_time": "2026-12-15T16:00:40Z",
+      "end_time": "2026-12-15T16:00:57Z"
+    },
+    {
+      "id": "seg_N11_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Sounds good.",
+      "start_time": "2026-12-15T16:01:00Z",
+      "end_time": "2026-12-15T16:01:17Z"
+    }
+  ]
+}

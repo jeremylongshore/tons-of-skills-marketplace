@@ -1,0 +1,13 @@
+{
+  "_note": "SYNTHETIC. User-supplied record of meetings where the host recorded a notice step; Granola does not hold it.",
+  "entries": [
+    {
+      "note_id": "not_SYNC02",
+      "notice": "recording notice read aloud at the start of the call"
+    },
+    {
+      "note_id": "not_SYNC05",
+      "notice": "notice text included in the calendar invite"
+    }
+  ]
+}

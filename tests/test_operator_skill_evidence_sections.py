@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-OPERATOR_PACKS = ("mistral-pack", "langfuse-pack")
+OPERATOR_PACKS = ("mistral-pack", "langfuse-pack", "granola-pack")
 BLOB = "https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/"
 OTHER_HOSTS = ("https://www.dolthub.com/repositories/jeremylongshore/freshie-inventory",)
 HEADING = "## Tests and evidence"

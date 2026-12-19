@@ -1,0 +1,10 @@
+{
+  "_note": "SYNTHETIC request context supplied by the user. Granola has no settings API for retention or deletion.",
+  "request": "A customer contact asked us to delete everything about them.",
+  "subject": "Wren Halloway",
+  "plan": "enterprise",
+  "workspace_retention_days": 365,
+  "key_may_delete": false,
+  "default_action": "trash",
+  "fixture_date": "2026-12-17"
+}

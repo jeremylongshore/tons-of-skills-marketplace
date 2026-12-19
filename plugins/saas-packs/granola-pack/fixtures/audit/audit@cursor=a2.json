@@ -1,0 +1,249 @@
+{
+  "events": [
+    {
+      "id": "evt_SYN0021",
+      "type": "transcript.viewed",
+      "collected_at": "2026-12-03T13:10:00Z",
+      "actor": {
+        "id": "usr_SYNtamsin",
+        "email": "tamsin.rookwood@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN04scoping",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0022",
+      "type": "transcription.started",
+      "collected_at": "2026-12-04T15:00:07Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN06hollin",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0023",
+      "type": "document.access_granted",
+      "collected_at": "2026-12-04T18:20:00Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN06hollin",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {
+        "grantee_email": "casey.ward@contractor.example.org",
+        "access": "view",
+        "grantee_external": true
+      }
+    },
+    {
+      "id": "evt_SYN0024",
+      "type": "auth.login_failed",
+      "collected_at": "2026-12-05T07:55:00Z",
+      "actor": {
+        "id": "usr_SYNtamsin",
+        "email": "tamsin.rookwood@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "ip_address": "203.0.113.99",
+        "email": "admin@example.com"
+      }
+    },
+    {
+      "id": "evt_SYN0025",
+      "type": "mcp.tool_used",
+      "collected_at": "2026-12-07T09:00:00Z",
+      "actor": {
+        "id": "usr_SYNodalys",
+        "email": "odalys.brennick@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "tool": "list_meetings"
+      }
+    },
+    {
+      "id": "evt_SYN0026",
+      "type": "workspace.public_api_key_used",
+      "collected_at": "2026-12-08T10:00:00Z",
+      "actor": {
+        "id": "usr_SYNmarlowe",
+        "email": "marlowe.tesh@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "api_key_id": "key_SYNexport",
+        "endpoint": "/v1/notes"
+      }
+    },
+    {
+      "id": "evt_SYN0027",
+      "type": "transcript.viewed",
+      "collected_at": "2026-12-08T16:00:00Z",
+      "actor": {
+        "id": "usr_SYNodalys",
+        "email": "odalys.brennick@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN07pricing",
+        "note_owner_email": "odalys.brennick@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0028",
+      "type": "workspace.public_api_key_used",
+      "collected_at": "2026-12-09T10:00:00Z",
+      "actor": {
+        "id": "usr_SYNmarlowe",
+        "email": "marlowe.tesh@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "api_key_id": "key_SYNexport",
+        "endpoint": "/v1/notes"
+      }
+    },
+    {
+      "id": "evt_SYN0029",
+      "type": "data_export.requested",
+      "collected_at": "2026-12-09T10:15:00Z",
+      "actor": {
+        "id": "usr_SYNmarlowe",
+        "email": "marlowe.tesh@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "format": "csv",
+        "scope": "own notes"
+      }
+    },
+    {
+      "id": "evt_SYN0030",
+      "type": "transcription.started",
+      "collected_at": "2026-12-09T15:00:08Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN08readout",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0031",
+      "type": "notes.transfer_out",
+      "collected_at": "2026-12-10T16:40:00Z",
+      "actor": {
+        "id": "usr_SYNmarlowe",
+        "email": "marlowe.tesh@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "destination_email": "marlowe.tesh@personal.example.org",
+        "note_count": 23
+      }
+    },
+    {
+      "id": "evt_SYN0032",
+      "type": "mcp.tool_used",
+      "collected_at": "2026-12-11T09:00:00Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "tool": "get_meeting_transcript"
+      }
+    },
+    {
+      "id": "evt_SYN0033",
+      "type": "transcription.started",
+      "collected_at": "2026-12-11T14:00:05Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN10brindle",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0034",
+      "type": "document.viewed",
+      "collected_at": "2026-12-12T11:00:00Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN10brindle",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYN0035",
+      "type": "document.access_granted",
+      "collected_at": "2026-12-14T08:00:00Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN10brindle",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {
+        "grantee_email": "tamsin.rookwood@example.com",
+        "access": "view"
+      }
+    },
+    {
+      "id": "evt_SYN0036",
+      "type": "workspace.public_api_key_used",
+      "collected_at": "2026-12-15T10:05:00Z",
+      "actor": {
+        "id": "usr_SYNtamsin",
+        "email": "tamsin.rookwood@example.com"
+      },
+      "target": null,
+      "metadata": {
+        "api_key_id": "key_SYNops",
+        "endpoint": "/v1/notes"
+      }
+    },
+    {
+      "id": "evt_SYN0037",
+      "type": "transcript.viewed",
+      "collected_at": "2026-12-16T09:00:00Z",
+      "actor": {
+        "id": "usr_SYNsorrel",
+        "email": "sorrel.vandt@example.com"
+      },
+      "target": {
+        "note_id": "not_SYN05weekly",
+        "note_owner_email": "sorrel.vandt@example.com"
+      },
+      "metadata": {}
+    }
+  ],
+  "hasMore": false,
+  "cursor": null
+}
