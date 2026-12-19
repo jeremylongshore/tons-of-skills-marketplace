@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 403,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Your plan does not include API access. Upgrade to Business."
+      }
+    }
+  }
+}

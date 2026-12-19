@@ -1,0 +1,41 @@
+{
+  "id": "not_SYN08readout",
+  "object": "note",
+  "title": "Tessellate Dairy: pilot readout",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-09T15:00:00Z",
+  "updated_at": "2026-12-09T17:00:00Z",
+  "summary_text": "Readout of the first two weeks of the Tessellate pilot.\nDecisions: Extend the Tessellate pilot by two weeks.\nNext steps: Send Tessellate the written pilot report by Fri 18 Dec.",
+  "summary_markdown": "### Overview\nReadout of the first two weeks of the Tessellate pilot.\n\n### Decisions\n- Extend the Tessellate pilot by two weeks.\n\n### Next steps\n- Send Tessellate the written pilot report by Fri 18 Dec.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Marisol Quade",
+      "email": "marisol.quade@tessellate.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Tessellate Dairy: pilot readout",
+    "scheduled_start_time": "2026-12-09T15:00:00Z",
+    "scheduled_end_time": "2026-12-09T15:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "att_SYN08screen1",
+      "type": "screenshot",
+      "url": "https://files.example.com/att/screen1.png?X-Amz-Signature=SYNTHETICSIGNATURE&X-Amz-Expires=300"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "not_SYN05weekly",
+  "object": "note",
+  "title": "Larkspur weekly planning",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-03T16:00:00Z",
+  "updated_at": "2026-12-03T18:00:00Z",
+  "summary_text": "Internal weekly planning: security answer pack finished; Hollin Mills call tomorrow.\nNext steps: Send Hollin Mills the intro deck before the 4 Dec call.",
+  "summary_markdown": "### Overview\nInternal weekly planning: security answer pack finished; Hollin Mills call tomorrow.\n\n### Next steps\n- Send Hollin Mills the intro deck before the 4 Dec call.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Sorrel Vandt",
+      "email": "sorrel.vandt@example.com"
+    },
+    {
+      "name": "Odalys Brennick",
+      "email": "odalys.brennick@example.com"
+    }
+  ],
+  "calendar_event": {
+    "title": "Larkspur weekly planning",
+    "scheduled_start_time": "2026-12-03T16:00:00Z",
+    "scheduled_end_time": "2026-12-03T16:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNinternal",
+      "name": "Internal"
+    }
+  ]
+}

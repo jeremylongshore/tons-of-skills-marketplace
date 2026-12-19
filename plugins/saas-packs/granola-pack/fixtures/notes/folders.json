@@ -1,0 +1,35 @@
+{
+  "folders": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers",
+      "parent_id": null,
+      "children": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics",
+          "parent_id": "fol_SYNcustomers",
+          "children": []
+        },
+        {
+          "id": "fol_SYNtessellate",
+          "name": "Tessellate Dairy",
+          "parent_id": "fol_SYNcustomers",
+          "children": []
+        },
+        {
+          "id": "fol_SYNhollin",
+          "name": "Hollin Mills",
+          "parent_id": "fol_SYNcustomers",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "fol_SYNinternal",
+      "name": "Internal",
+      "parent_id": null,
+      "children": []
+    }
+  ]
+}

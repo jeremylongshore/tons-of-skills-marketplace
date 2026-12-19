@@ -1,0 +1,25 @@
+{
+  "id": "not_SYNR05",
+  "object": "note",
+  "title": "Larkspur weekly planning",
+  "owner": {
+    "name": "Sorrel Vandt",
+    "email": "sorrel.vandt@example.com"
+  },
+  "created_at": "2026-12-15T15:00:00Z",
+  "updated_at": "2026-12-15T17:00:00Z",
+  "summary_text": "Internal weekly planning for the Larkspur team.",
+  "summary_markdown": "### Overview\nInternal weekly planning for the Larkspur team.\n",
+  "attendees": [
+    {
+      "name": "Sorrel Vandt",
+      "email": "sorrel.vandt@example.com"
+    }
+  ],
+  "folder_membership": [
+    {
+      "id": "fol_SYNinternal",
+      "name": "Internal"
+    }
+  ]
+}

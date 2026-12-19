@@ -1,0 +1,77 @@
+{
+  "note_id": "not_SYN01kickoff",
+  "segments": [
+    {
+      "id": "seg_N01_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Thanks for making time. Today is about agreeing the shape of the pilot.",
+      "start_time": "2026-11-25T15:00:00Z",
+      "end_time": "2026-11-25T15:00:17Z"
+    },
+    {
+      "id": "seg_N01_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "We run four depots. Leeds is the busiest and the one our operations team trusts most.",
+      "start_time": "2026-11-25T15:00:20Z",
+      "end_time": "2026-11-25T15:00:37Z"
+    },
+    {
+      "id": "seg_N01_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Then let's run the pilot on the Leeds depot only and keep the other three out until we have results.",
+      "start_time": "2026-11-25T15:00:40Z",
+      "end_time": "2026-11-25T15:00:57Z"
+    },
+    {
+      "id": "seg_N01_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Agreed, Leeds only. That keeps the risk small for us.",
+      "start_time": "2026-11-25T15:01:00Z",
+      "end_time": "2026-11-25T15:01:17Z"
+    },
+    {
+      "id": "seg_N01_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll send the pilot plan and the data request by Friday.",
+      "start_time": "2026-11-25T15:01:20Z",
+      "end_time": "2026-11-25T15:01:37Z"
+    },
+    {
+      "id": "seg_N01_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Good. We will get you the depot export by next Wednesday.",
+      "start_time": "2026-11-25T15:01:40Z",
+      "end_time": "2026-11-25T15:01:57Z"
+    },
+    {
+      "id": "seg_N01_007",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Next Wednesday is the second of December, correct?",
+      "start_time": "2026-11-25T15:02:00Z",
+      "end_time": "2026-11-25T15:02:17Z"
+    },
+    {
+      "id": "seg_N01_008",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Yes, the second.",
+      "start_time": "2026-11-25T15:02:20Z",
+      "end_time": "2026-11-25T15:02:37Z"
+    },
+    {
+      "id": "seg_N01_009",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Perfect. We'll talk again once the export lands.",
+      "start_time": "2026-11-25T15:02:40Z",
+      "end_time": "2026-11-25T15:02:57Z"
+    }
+  ]
+}

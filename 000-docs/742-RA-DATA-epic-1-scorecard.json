@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2856,
-        "B": 164,
-        "C": 125,
+        "A": 2843,
+        "B": 160,
+        "C": 123,
         "D": 154,
         "F": 4
       },
-      "rows": 3303
+      "rows": 3284
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2803
+        "raw_tracked_plugin_skill_files": 2784
       }
     },
     "2": {
@@ -91,17 +91,17 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2051,
+          "fully_compliant_surfaces": 2053,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4623,
+            "files": 4604,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 584,
-            "skills": 3303
+            "skills": 3284
           },
           "validated_plugin_manifests": 592,
-          "validator_reported_mixed_denominator_percent": 44.4
+          "validator_reported_mixed_denominator_percent": 44.6
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2856,
-            "B": 164,
-            "C": 125,
+            "A": 2843,
+            "B": 160,
+            "C": 123,
             "D": 154,
             "F": 4
           },
-          "rows": 3303
+          "rows": 3284
         }
       }
     },
@@ -131,20 +131,20 @@
       "values": {
         "average_score": 92.1,
         "grade_distribution": {
-          "A": 2856,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.5,
-          "B": 5,
-          "C": 3.8,
+          "A": 86.6,
+          "B": 4.9,
+          "C": 3.7,
           "D": 4.7,
           "F": 0.1
         },
-        "rows": 3303
+        "rows": 3284
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3303
+        "skill_summary_rows": 3284
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3303,
+        "skill_rows": 3284,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3292,
+        "declared": 3273,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3303,
+        "rows": 3284,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 471,
+        "distinct_values": 473,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -421,7 +421,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2032,
+            "count": 2011,
             "value": "Designed for Claude Code"
           },
           {
@@ -475,6 +475,14 @@
           {
             "count": 2,
             "value": "Designed for Claude Code. Needs jq. The official check needs the claude CLI."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Python 3.10+ standard library. GRANOLA_API_KEY (Business or Enterprise); GRANOLA_ENTERPRISE_API_KEY optional, for legal holds."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Python 3.10+ standard library. Granola Enterprise with an Audit key in GRANOLA_ENTERPRISE_API_KEY."
           },
           {
             "count": 1,
@@ -2536,7 +2544,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2411
+            "value": 2394
           },
           {
             "cohort": "curriculum",
@@ -2544,15 +2552,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2419
+            "value": 2400
           },
           {
             "cohort": "graded",
-            "value": 3303
+            "value": 3284
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2712
+            "value": 2693
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3801,17 +3809,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-168.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "6u616l330t20q71onacc864j242ka6kj",
-        "header_total_skills": 2726,
-        "run_id": 168,
+        "dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "header_total_skills": 2707,
+        "run_id": 169,
         "skill_row_delta": 0,
-        "skill_rows": 2726,
+        "skill_rows": 2707,
         "target_skill_row_delta": 0
       }
     },
@@ -3822,32 +3830,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-168.json"
+        "freshie/reports/run-delta-169.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3303,
-        "export_dolt_commit": "6u616l330t20q71onacc864j242ka6kj",
-        "export_run_id": 168,
-        "grades_csv_rows": 3303,
-        "grades_csv_sha256": "5efafecce5e1f7e5848ef18d5c80baaca2bf1b0d6fef3df0df50cf3dce9825fd",
+        "compliance_rows": 3284,
+        "export_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "export_run_id": 169,
+        "grades_csv_rows": 3284,
+        "grades_csv_sha256": "7821223c00f60c21646ccabced315e10b89c3ef4fc7b07d7ec0b345cb0626af1",
         "histogram_grades": {
-          "A": 2856,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3303,
+        "histogram_total": 3284,
         "immutable_grade_counts": {
-          "A": 2856,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "6u616l330t20q71onacc864j242ka6kj",
-        "inventory_run_id": 168,
+        "inventory_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "inventory_run_id": 169,
         "target_lag_runs": 0
       }
     },
@@ -3857,7 +3865,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-168.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3871,7 +3879,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 168,
+        "current_run_id": 169,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3895,7 +3903,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-168.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -3959,6 +3967,11 @@
         "plugins/saas-packs/grammarly-pack/skills/grammarly-data-safety-guardian/eval-spec.yaml",
         "plugins/saas-packs/grammarly-pack/skills/grammarly-document-evaluator/eval-spec.yaml",
         "plugins/saas-packs/grammarly-pack/skills/grammarly-license-governor/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-commitment-ledger/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-consent-readiness/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-crm-sync-auditor/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-retention-desk/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-workspace-exposure-auditor/eval-spec.yaml",
         "plugins/saas-packs/hubspot-pack/skills/hubspot-warehouse-sync/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/eval-spec.yaml",
@@ -4032,6 +4045,11 @@
         "skills/.curated/grammarly-data-safety-guardian/eval-spec.yaml",
         "skills/.curated/grammarly-document-evaluator/eval-spec.yaml",
         "skills/.curated/grammarly-license-governor/eval-spec.yaml",
+        "skills/.curated/granola-commitment-ledger/eval-spec.yaml",
+        "skills/.curated/granola-consent-readiness/eval-spec.yaml",
+        "skills/.curated/granola-crm-sync-auditor/eval-spec.yaml",
+        "skills/.curated/granola-retention-desk/eval-spec.yaml",
+        "skills/.curated/granola-workspace-exposure-auditor/eval-spec.yaml",
         "skills/.curated/hubspot-warehouse-sync/eval-spec.yaml",
         "skills/.curated/langfuse-cost-forensics/eval-spec.yaml",
         "skills/.curated/langfuse-data-boundary-auditor/eval-spec.yaml",
@@ -4090,11 +4108,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 2.96,
-        "curated_copies": 72,
-        "plugin_skill_rows": 2803,
-        "source_eval_specs": 83,
-        "tracked_eval_specs": 155
+        "adoption_percent": 3.16,
+        "curated_copies": 77,
+        "plugin_skill_rows": 2784,
+        "source_eval_specs": 88,
+        "tracked_eval_specs": 165
       }
     },
     "58": {

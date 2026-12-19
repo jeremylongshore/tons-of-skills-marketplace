@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/granola-pack",
-  "version": "1.0.2",
-  "description": "Claude Code skill pack for Granola - 24 skills covering AI meeting notes, transcription, and summaries",
+  "version": "2.0.0",
+  "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests",
   "main": "README.md",
   "type": "module",
   "files": [
@@ -14,9 +14,12 @@
     "claude-code-plugin",
     "granola",
     "meeting-notes",
-    "transcription",
-    "summaries",
-    "ai-skills",
+    "commitments",
+    "crm-sync",
+    "audit",
+    "consent",
+    "retention",
+    "legal-hold",
     "saas-pack"
   ],
   "author": {

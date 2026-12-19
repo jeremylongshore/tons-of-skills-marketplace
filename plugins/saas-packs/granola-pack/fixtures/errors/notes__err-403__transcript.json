@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 403,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Transcript access is disabled for this workspace"
+      }
+    }
+  }
+}

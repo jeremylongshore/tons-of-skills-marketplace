@@ -1,0 +1,140 @@
+{
+  "_note": "SYNTHETIC stand-in for the attendees field of Get Note, which is NOT confirmed live (research question 2).",
+  "meetings": [
+    {
+      "note_id": "not_SYNC01",
+      "title": "Revenue sync",
+      "started_at": "2026-12-01T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Sorrel Vandt",
+          "email": "sorrel.vandt@example.com"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC02",
+      "title": "Quarterly review: Brindlewood Logistics",
+      "started_at": "2026-12-02T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Wren Halloway",
+          "email": "wren.halloway@brindlewood.example.org"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC03",
+      "title": "Pipeline review",
+      "started_at": "2026-12-03T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Sorrel Vandt",
+          "email": "sorrel.vandt@example.com"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC04",
+      "title": "Discovery: Hollin Mills",
+      "started_at": "2026-12-04T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Tobias Fenn",
+          "email": "tobias.fenn@hollinmills.example.org"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC05",
+      "title": "Renewal call: Tessellate Dairy",
+      "started_at": "2026-12-08T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Marisol Quade",
+          "email": "marisol.quade@tessellate.example.org"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC06",
+      "title": "Forecast review",
+      "started_at": "2026-12-09T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Sorrel Vandt",
+          "email": "sorrel.vandt@example.com"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC07",
+      "title": "Onboarding: Brindlewood Logistics",
+      "started_at": "2026-12-10T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Calder Voss",
+          "email": "calder.voss@brindlewood.example.org"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC08",
+      "title": "Deal desk",
+      "started_at": "2026-12-11T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Sorrel Vandt",
+          "email": "sorrel.vandt@example.com"
+        }
+      ]
+    },
+    {
+      "note_id": "not_SYNC09",
+      "title": "Pricing call: Hollin Mills",
+      "started_at": "2026-12-14T15:00:00Z",
+      "attendees": [
+        {
+          "name": "Alder Quince",
+          "email": "alder.quince@example.com"
+        },
+        {
+          "name": "Tobias Fenn",
+          "email": "tobias.fenn@hollinmills.example.org"
+        }
+      ]
+    }
+  ]
+}

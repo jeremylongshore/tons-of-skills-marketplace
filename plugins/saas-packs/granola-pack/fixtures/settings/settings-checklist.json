@@ -1,0 +1,56 @@
+{
+  "_note": "SYNTHETIC. Granola has no settings API: the admin records each value by hand, with a screenshot path.",
+  "recorded_on": "2026-12-16",
+  "recorded_by": "tamsin.rookwood@example.com",
+  "plan": "enterprise",
+  "settings": [
+    {
+      "key": "apps_and_connectors",
+      "scope": "workspace",
+      "value": "enabled",
+      "screenshot": "screenshots/apps-and-connectors.png"
+    },
+    {
+      "key": "export",
+      "scope": "workspace",
+      "value": "disabled",
+      "screenshot": "screenshots/export.png"
+    },
+    {
+      "key": "retention_days",
+      "scope": "workspace",
+      "value": 365,
+      "screenshot": "screenshots/retention.png"
+    },
+    {
+      "key": "api_deletion",
+      "scope": "workspace",
+      "value": "disabled",
+      "screenshot": "screenshots/api-deletion.png"
+    },
+    {
+      "key": "transcript_reading_for_api_keys",
+      "scope": "workspace",
+      "value": "enabled",
+      "screenshot": "screenshots/api-transcripts.png"
+    },
+    {
+      "key": "heads_up",
+      "scope": "team:Customer Success",
+      "value": "on",
+      "screenshot": "screenshots/heads-up-cs.png"
+    },
+    {
+      "key": "heads_up",
+      "scope": "team:Engineering",
+      "value": "on",
+      "screenshot": "screenshots/heads-up-eng.png"
+    },
+    {
+      "key": "heads_up",
+      "scope": "team:Sales",
+      "value": "off",
+      "screenshot": "screenshots/heads-up-sales.png"
+    }
+  ]
+}

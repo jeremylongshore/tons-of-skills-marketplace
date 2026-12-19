@@ -1,0 +1,53 @@
+{
+  "note_id": "not_SYN08readout",
+  "segments": [
+    {
+      "id": "seg_N08_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Here are the pilot results for the first two weeks.",
+      "start_time": "2026-12-09T15:00:00Z",
+      "end_time": "2026-12-09T15:00:17Z"
+    },
+    {
+      "id": "seg_N08_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "The numbers look promising, but two weeks was too short to judge the weekend peak.",
+      "start_time": "2026-12-09T15:00:20Z",
+      "end_time": "2026-12-09T15:00:37Z"
+    },
+    {
+      "id": "seg_N08_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Then we'll extend the pilot by two weeks.",
+      "start_time": "2026-12-09T15:00:40Z",
+      "end_time": "2026-12-09T15:00:57Z"
+    },
+    {
+      "id": "seg_N08_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Yes, extend it by two weeks.",
+      "start_time": "2026-12-09T15:01:00Z",
+      "end_time": "2026-12-09T15:01:17Z"
+    },
+    {
+      "id": "seg_N08_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll send you the written pilot report by Friday the eighteenth of December.",
+      "start_time": "2026-12-09T15:01:20Z",
+      "end_time": "2026-12-09T15:01:37Z"
+    },
+    {
+      "id": "seg_N08_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "That works.",
+      "start_time": "2026-12-09T15:01:40Z",
+      "end_time": "2026-12-09T15:01:57Z"
+    }
+  ]
+}

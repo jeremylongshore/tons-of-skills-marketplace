@@ -1,0 +1,72 @@
+{
+  "notes": [
+    {
+      "id": "not_SYN11weekly",
+      "object": "note",
+      "title": "Larkspur weekly planning",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-15T16:00:00Z",
+      "updated_at": "2026-12-15T18:00:00Z"
+    },
+    {
+      "id": "not_SYN10brindle",
+      "object": "note",
+      "title": "Brindlewood Logistics: weekly sync",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-11T14:00:00Z",
+      "updated_at": "2026-12-11T16:00:00Z"
+    },
+    {
+      "id": "not_SYN09weekly",
+      "object": "note",
+      "title": "Larkspur weekly planning",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-10T16:00:00Z",
+      "updated_at": "2026-12-10T18:00:00Z"
+    },
+    {
+      "id": "not_SYN08readout",
+      "object": "note",
+      "title": "Tessellate Dairy: pilot readout",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-09T15:00:00Z",
+      "updated_at": "2026-12-09T17:00:00Z"
+    },
+    {
+      "id": "not_SYN07pricing",
+      "object": "note",
+      "title": "Larkspur: pricing review",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-08T16:00:00Z",
+      "updated_at": "2026-12-08T18:00:00Z"
+    },
+    {
+      "id": "not_SYN06hollin",
+      "object": "note",
+      "title": "Hollin Mills: discovery call",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-04T15:00:00Z",
+      "updated_at": "2026-12-04T17:00:00Z"
+    }
+  ],
+  "hasMore": true,
+  "cursor": "c2"
+}
