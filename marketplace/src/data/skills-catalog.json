@@ -35103,7 +35103,7 @@
         "fallback_for_env": [],
         "fallback_for_tools": []
       },
-      "version": "2.28.0",
+      "version": "2.29.0",
       "author": "Jeremy Longshore <jeremy@intentsolutions.io>",
       "license": "MIT",
       "content": "<h1>Gh Actions Validator</h1>\n<h2>Overview</h2>\n<p>Validate and harden GitHub Actions workflows that deploy to Google Cloud (especially Vertex AI) using Workload Identity Federation (OIDC) instead of long-lived service account keys. Use this to audit existing workflows, propose a secure replacement, and add CI checks that prevent common credential and permission mistakes.</p>\n<h2>Prerequisites</h2>\n<p>Before using this skill, ensure:</p>\n<ul>\n<li>GitHub repository with Actions enabled</li>\n<li>Google Cloud project with billing enabled</li>\n<li>gcloud CLI authenticated with admin permissions</li>\n<li>Understanding of Workload Identity Federation concepts</li>\n<li>GitHub repository secrets configured</li>\n<li>Appropriate IAM roles for CI/CD automation</li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li><strong>Audit Existing Workflows</strong>: Scan .github/workflows/ for security issues</li>\n<li><strong>Validate WIF Usage</strong>: Ensure no JSON service account keys are used</li>\n<li><strong>Check OIDC Permissions</strong>: Verify id-token: write is present</li>\n<li><strong>Review IAM Roles</strong>: Confirm least privilege (no owner/editor roles)</li>\n<li><strong>Add Security Scans</strong>: Include secret detection and vulnerability scanning</li>\n<li><strong>Validate Deployments</strong>: Add post-deployment health checks</li>\n<li><strong>Configure Monitoring</strong>: Set up alerts for deployment failures</li>\n<li><strong>Document WIF Setup</strong>: Provide one-time WIF configuration commands</li>\n</ol>\n<h2>Output</h2>\n<ul>\n<li>uses: actions/checkout@v4</li>\n<li>name: Authenticate to GCP (WIF)</li>\n<li>name: Deploy to Vertex AI --project=${{ secrets.GCP_PROJECT_ID }} \\ --region=us-central1</li>\n<li>name: Validate Deployment</li>\n</ul>\n<h2>Error Handling</h2>\n<p>See <a href=\"https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/plugins/devops/jeremy-github-actions-gcp/skills/gh-actions-validator/references/errors.md\"><code>references/errors.md</code></a> for comprehensive error handling.</p>\n<h2>Examples</h2>\n<p>See <a href=\"https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/plugins/devops/jeremy-github-actions-gcp/skills/gh-actions-validator/references/examples.md\"><code>references/examples.md</code></a> for detailed examples.</p>\n<h2>Resources</h2>\n<ul>\n<li>Workload Identity Federation: https://cloud.google.com/iam/docs/workload-identity-federation</li>\n<li>GitHub OIDC: https://docs.github.com/en/actions/deployment/security-hardening-your-deployments</li>\n<li>Vertex AI Agent Engine: https://cloud.google.com/vertex-ai/docs/agent-engine</li>\n<li>google-github-actions/auth: https://github.com/google-github-actions/auth</li>\n<li>WIF setup guide in ${CLAUDE_SKILL_DIR}/docs/wif-setup.md</li>\n</ul>",
@@ -35111,7 +35111,7 @@
         "name": "jeremy-github-actions-gcp",
         "category": "devops",
         "path": "plugins/devops/jeremy-github-actions-gcp",
-        "version": "2.28.0",
+        "version": "2.29.0",
         "description": "GitHub Actions CI/CD workflows for Google Cloud and Vertex AI deployments"
       },
       "filePath": "plugins/devops/jeremy-github-actions-gcp/skills/gh-actions-validator/SKILL.md"

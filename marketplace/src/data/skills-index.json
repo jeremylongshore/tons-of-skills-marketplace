@@ -13458,7 +13458,7 @@
       "slug": "gh-actions-validator",
       "name": "gh-actions-validator",
       "description": "Validate use when validating GitHub Actions workflows for Google Cloud and Vertex AI deployments. Trigger with phrases like \"validate github actions\", \"setup workload identity federation\", \"github actions security\", \"deploy agent with ci/cd\", or \"automate vertex ai deployment\". Enforces Workload Identity Federation (WIF), validates OIDC permissions, ensures least privilege IAM, and implements security best practices.",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "category": "devops",
       "parentPlugin": "jeremy-github-actions-gcp",
       "requires_env": [],
