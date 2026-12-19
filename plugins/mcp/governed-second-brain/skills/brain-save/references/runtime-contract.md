@@ -20,7 +20,7 @@ availability and response semantics.
 | `brain_govern`       | Drain and govern the local spool     | Not exposed; governance runs server-side |
 | `brain_transition`   | Owner lifecycle transition           | Exposed to admins; members receive 403   |
 | `brain_status`       | Lifecycle and category counts        | Connection and server health             |
-| `brain_audit_verify` | Verify local chain and anchors       | Not exposed to the client                |
+| `brain_audit_verify` | Verify local chain and anchors       | Server re-walks its receipt hash chain   |
 
 ## Capture inputs
 
@@ -64,5 +64,6 @@ delivery failure.
   or server failure. Report it as queued, not promoted. A later successful capture drains the outbox.
 - A team 4xx response is surfaced without queuing because retrying invalid authentication, disclosure,
   or validation input would loop.
-- `brain_audit_verify` proves whether the local hash chain and anchors are internally consistent. It
+- `brain_audit_verify` checks whether the local hash chain and anchors are internally consistent (local
+  mode) or reports the server's re-walk of its receipt hash chain (team mode, no anchor check). It
   does not prove the captured content is true.
