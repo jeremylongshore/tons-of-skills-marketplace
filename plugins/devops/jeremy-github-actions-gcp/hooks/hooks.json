@@ -8,7 +8,11 @@
           {
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/validate-workflow.sh\"",
-            "timeout": 10
+            "enabled": true,
+            "blocking": true,
+            "description": "Validates GCP Workload Identity Federation configuration and best practices",
+            "timeout": 10,
+            "continueOnError": false
           }
         ]
       }
