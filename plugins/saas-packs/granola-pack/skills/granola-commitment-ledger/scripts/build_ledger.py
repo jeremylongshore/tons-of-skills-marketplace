@@ -381,8 +381,10 @@ def render_markdown(ledger: dict[str, Any]) -> str:
         "",
         "## How to read this",
         "",
-        "- `stated`: the owner is a person named in the summary or the spoken text. `inferred`: the owner comes "
-        "from an organisation named as the doer or from the me/them speaker label.",
+        (
+            "- `stated`: the owner is a person named in the summary or the spoken text. `inferred`: the owner comes "
+            "from an organisation named as the doer or from the me/them speaker label."
+        ),
         "- Overdue means due before the as-of date and not closed by a later note; due on the as-of date is open.",
         "- Rules: `references/receipt-contract.md`, section Extraction rules.",
         "",

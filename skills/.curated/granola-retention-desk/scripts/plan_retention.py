@@ -43,8 +43,10 @@ TRANSCRIPT_NOTICE = (
 EXECUTE_RULES = [
     "execute needs --execute --plan <file> --plan-sha256 <hash>; any hash mismatch refuses before a request",
     "execute needs a TTY confirmation of the hash, or --yes",
-    "every listed note is re-read first; a note gone, changed, newly held, or a hold state that became unknown "
-    "stops the run before any action",
+    (
+        "every listed note is re-read first; a note gone, changed, newly held, or a hold state that became unknown "
+        "stops the run before any action"
+    ),
     "held items are skipped; only the listed actions run; nothing is added",
     "permanent deletion needs --permanent on both the plan and the execute command",
     "permanent and transcript deletion are refused when hold state is unknown; trash stays allowed",

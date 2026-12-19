@@ -334,7 +334,8 @@ def validate_base_url(base: str) -> None:
         raise GranolaApiError("invalid-base-url", hint) from None
     if parsed.scheme != "https":
         raise GranolaApiError("invalid-base-url", "only https is used; " + hint)
-    if parsed.username or parsed.password or parsed.query or parsed.fragment:
+    # Credentials in a URL always sit before an "@" in the netloc; checking that never reads them.
+    if "@" in parsed.netloc or parsed.query or parsed.fragment:
         raise GranolaApiError("invalid-base-url", "no credentials, query or fragment in the base URL; " + hint)
     if parsed.hostname not in ALLOWED_HOSTS or port not in (None, 443):
         raise GranolaApiError("invalid-base-url", "allowed host: " + ", ".join(ALLOWED_HOSTS))

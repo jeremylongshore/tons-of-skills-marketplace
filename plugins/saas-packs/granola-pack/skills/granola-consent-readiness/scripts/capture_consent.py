@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import sys
@@ -227,7 +228,7 @@ def read_settings(doc: Any) -> dict[str, Any]:
         if not isinstance(row, dict) or not isinstance(row.get("key"), str):
             raise fail("invalid_settings", "each setting needs a key")
         value = row.get("value")
-        if not isinstance(value, (str, int, float, bool)) or isinstance(value, float) and value != value:
+        if not isinstance(value, (str, int, float, bool)) or isinstance(value, float) and math.isnan(value):
             raise fail("invalid_settings", "each setting value is a string, number or true/false")
         out.append(
             {

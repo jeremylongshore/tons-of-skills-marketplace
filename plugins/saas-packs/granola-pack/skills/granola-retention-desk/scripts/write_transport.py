@@ -127,7 +127,7 @@ def classify_write_error(status: int, message: str | None) -> str:
 @dataclass
 class WriteClient:
     config: api.Config = field(default_factory=api.Config)
-    transport: WriteTransport = urllib_write_transport
+    transport: WriteTransport = field(default_factory=lambda: urllib_write_transport)
     sleep: Callable[[float], None] = time.sleep
     clock: Callable[[], float] = time.monotonic
     timeout: float = api.DEFAULT_TIMEOUT_SECONDS

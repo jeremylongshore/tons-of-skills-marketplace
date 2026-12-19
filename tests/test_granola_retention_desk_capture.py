@@ -119,7 +119,7 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(transport.seen, [])
 
     def test_probe_never_prints_a_key(self):
-        _code, _out, _t = self.probe(enterprise=EKEY)
+        self.probe(enterprise=EKEY)
         code, text = run(
             ["--probe-only"], FakeTransport({("GET", "/notes"): envelope("notes__err-401.json")}), KEY, EKEY
         )
