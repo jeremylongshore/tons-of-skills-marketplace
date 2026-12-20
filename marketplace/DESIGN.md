@@ -188,13 +188,16 @@ Depth is a hairline first.
 - Level 2: `--panel-2` on `--panel` (menus, code inside cards).
 - Level 3: `box-shadow: var(--shadow-hard)`, which is `4px 4px 0 var(--ink)`. Blur radius 0.
 
-**One hard shadow per page**, on the element that page exists to make you use. On the homepage that is the search box. A page with no single such element has none. Blurred shadows are not used anywhere.
+**At most one hard shadow per page**, on the element that page exists to make you use. **The homepage has none** (owner, 2026-12-20: visitors read the offset shadow behind the search box as a generated-template look); its search box is a flat hairline field with an orange button. A page with no single such element has none. Blurred shadows are not used anywhere.
+
+**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. The homepage film is the only one today (`public/media/homepage-tour.*`).
 
 Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for overlays, 0 ms under `prefers-reduced-motion: reduce` (wired in `tokens.css`). Easing is `--ease-out`. No springs, no scaling whole cards.
 
 ## 7. Do
 
-- Use the accent once per page, on the primary action.
+- Use the accent once per page, on the primary action. The homepage is the exception: it fills orange on its three actions (Search, the film's play button, "Download skill packs") and uses it as a state colour for "Overdue" in the example result. Nothing else on it is orange.
+- Show real output before describing it. A featured example states where its data comes from (test data, a recorded run with its date, or a live run with its date) and is built from that source at build time, never typed in.
 - Separate with hairlines.
 - Set language in the sans and anything copied or compared in the mono.
 - Keep figures tabular; right-align numeric columns.
@@ -210,7 +213,9 @@ Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for o
 | Glass effects (`backdrop-filter: blur`) | Same. Solid panels with hairlines. |
 | Any non-zero `border-radius` | Corners are square. The only exception is a true circle (`50%` on an avatar, status dot or step number). |
 | Blurred shadows | Elevation is a hairline or the one hard shadow (§ 6). |
-| A hard shadow on more than one element per page | Right device, wrong dose. |
+| A hard shadow on more than one element per page, or any on the homepage | Right device, wrong dose; on the homepage it read as a template. |
+| Tracked, capital-letter section labels (`letter-spacing` plus `text-transform: uppercase`) on the homepage | Read as generated chrome. Headings are sentence case. |
+| Autoplaying video, or media requested before the visitor asks | § 6, Recorded media. |
 | A second accent colour | One accent. `--alert` and `--positive` are states, not accents. |
 | Grades, scores, tiers, "verified" or "production-ready" marks | The site states facts and lets the reader judge. |
 | A font family named in a component | Use the tokens. |
@@ -251,7 +256,8 @@ Follow marketplace/DESIGN.md. In short:
 - IBM Plex Sans for language via var(--font-body) / var(--font-display); JetBrains Mono for commands,
   code, identifiers and tabular metadata via var(--font-mono). Never name a font family.
 - border-radius is 0, except 50% on a true circle.
-- No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page.
+- No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page; none on the homepage.
+- Media plays only when pressed; preload="none"; captions and an on-page transcript.
 - No grades, scores or verification badges. State facts with their source.
 - Colours are OKLCH tokens from src/styles/tokens.css; never raw hex.
 - Every control has a visible label, a 3:1 boundary and a var(--focus-ring) outline.
@@ -263,6 +269,15 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-20** — The homepage speaks to business owners first and shows a real result.
+  1. **Plain language.** Headline "AI that does real work in your business, and shows its work."; the search box has a visible label ("What do you want help with?") and four task shortcuts in plain words, each dropped from the build if its search finds nothing. The version line and the six topic chips left the page.
+  2. **A real result on the first screen.** The meeting follow-up list from the Granola pack's commitment-ledger skill, built at build time from the pack's answer key (`plugins/saas-packs/granola-pack/fixtures/ground-truth.json`), which the skill's tests require it to reproduce. Rows follow a rule (every overdue promise, the open one due soonest, the latest kept one), counts come from the same file, the as-of date is the test data's date, and a "How we know this is right" note says the companies are made up. If the file or the plugin page is missing, the panel is omitted.
+  3. **No offset shadow on the homepage** (§ 6). The owner called the shadow behind the search box an AI-template look. Section labels are sentence-case headings, not tracked capitals.
+  4. **A 48-second explainer film**, made from HTML with HyperFrames (Apache-2.0, rendered offline; nothing from it ships in the site bundle), narrated with an on-device voice model and captioned. A large round play button over the poster starts it; nothing downloads before the press. Chapters jump within it; the transcript is on the page. Files: `public/media/homepage-tour.mp4` (about 0.9 MB), `-poster.jpg`, `.en.vtt`. A new § 6 rule covers recorded media.
+  5. **Two ways to start**, side by side: the Claude app (download a pack, no terminal; the orange action) and Claude Code (the shared install block plus one plugin command).
+  6. **Umami events** through `window.trackEvent`: `video_play` (source: poster, controls or chapter), `video_progress` (25, 50, 75, once each), `video_complete`, `video_chapter`, `video_transcript_open`, `task_shortcut`. No personal data.
+  7. **Accent on the homepage** (§ 7): Search, play and "Download skill packs" are filled with `--primary`; "Overdue" uses the accent as a state. Primary buttons use `--primary` on `--bg`, the measured pair, in both themes.
 
 - **2026-12-11** — One authority, two typefaces, fonts served here.
   1. **Typography.** IBM Plex Sans carries language; JetBrains Mono carries commands, code and metadata. This uses the exception the 2026-08-02 entry pre-authorised (restore a sans if long-form mono read badly) and extends it to headings and interface text so the page has one reading voice. `--font-display`, `--font-body` and `--font-sans` resolve to Plex; `--font-mono` is unchanged, so components needed no edits.
