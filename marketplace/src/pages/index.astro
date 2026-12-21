@@ -12,8 +12,13 @@
 //
 // 2026-12-21 (owner): these are agent skills in the open SKILL.md format, not
 // Claude-only, so the page names the agents and leads "how to start" with the
-// any-agent install. The 48-second explainer film is off the page until it is
-// remade (its narration was Claude-only and the owner rejected it).
+// any-agent install. The first explainer film was taken down that day.
+//
+// 2026-12-21, remade film: real terminal recordings of one skill installed with
+// the same skills.sh command into Claude Code, Codex and Grok, asked the same
+// question; all three write a byte-identical ledger file (same sha256). Silent,
+// so the words are on screen and a "What happens in the video" text replaces the
+// transcript. Press-to-play, preload="none", Umami video events as before.
 //
 // Earlier history: search-first on 2026-12-11; the 2026-08-02 cut from 1,742
 // lines to ~9 elements moved Killer Skill of the Week, Jeremy's Stash and the
@@ -232,6 +237,10 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                     </nav>
                 )}
 
+                <a class="home-watch" href="#tour">
+                    <span class="home-watch-icon" aria-hidden="true"></span>Watch one skill run in three AI agents (46 seconds)
+                </a>
+
                 <p class="home-counts">
                     {fmt(totalSkills)} skills, all free and open source
                     {installsDisplay && (<><span class="home-meta-sep">·</span> {installsDisplay} installs</>)}
@@ -286,6 +295,54 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
             )}
         </div>
 
+
+        <!-- The film: real recordings, silent. Press-to-play only (preload="none"), so the
+             video file is not requested until the visitor presses play. No speech, so no
+             captions; "What happens in the video" carries every on-screen fact as text.
+             Umami events go through window.trackEvent (public/scripts/analytics.js). -->
+        <section class="home-tour" id="tour" aria-labelledby="home-tour-heading">
+            <h2 id="home-tour-heading" class="home-h2">See it run in three agents</h2>
+            <p class="home-lede">One skill, added with the same command to Claude Code, Codex and Grok, asked the same question. Real runs on made-up sample data, sped up.</p>
+            <div class="home-player" data-tour-player>
+                <video
+                    class="home-video"
+                    controls
+                    preload="none"
+                    playsinline
+                    poster="/media/one-skill-any-agent-poster.jpg"
+                    width="1280"
+                    height="720"
+                    aria-label="One skill in three AI agents, 46 seconds, no sound"
+                >
+                    <source src="/media/one-skill-any-agent.mp4" type="video/mp4" />
+                </video>
+                <button class="home-play" type="button" aria-label="Play the video: one skill in three AI agents, 46 seconds, no sound" hidden>
+                    <span class="home-play-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z"></path></svg></span>
+                </button>
+            </div>
+            <p class="home-tour-meta">46 seconds · no sound, the words are on screen · recorded 20 December 2026</p>
+            <details class="home-more" data-tour-chapters>
+                <summary>Chapters</summary>
+                <ol class="home-chapters">
+                    <li><button type="button" data-t="0"><span class="home-chapter-time">0:00</span>The question</button></li>
+                    <li><button type="button" data-t="4"><span class="home-chapter-time">0:04</span>One command adds the skill</button></li>
+                    <li><button type="button" data-t="10.5"><span class="home-chapter-time">0:10</span>Claude Code</button></li>
+                    <li><button type="button" data-t="17.5"><span class="home-chapter-time">0:17</span>Codex</button></li>
+                    <li><button type="button" data-t="24.5"><span class="home-chapter-time">0:24</span>Grok</button></li>
+                    <li><button type="button" data-t="31.5"><span class="home-chapter-time">0:31</span>The same file from all three</button></li>
+                </ol>
+            </details>
+            <details class="home-more" data-tour-transcript>
+                <summary>What happens in the video</summary>
+                <div class="home-transcript">
+                    <p>The question: which promises from my meetings are overdue? The sample company, Larkspur Works, has 11 made-up meeting notes from three weeks.</p>
+                    <p>One command adds the skill: <code>{ANY_AGENT_CMD}</code>, ending in <code>-a claude-code</code>, <code>-a codex</code> or <code>-a universal</code> (for Grok). Claude Code gets its copy in <code>.claude/skills</code>; Codex and Grok read <code>.agents/skills</code>.</p>
+                    <p>Each agent gets the same question in its own terminal: <code>claude -p</code>, <code>codex exec</code> and <code>grok --trust -p</code>. Grok only loads skills from a folder you have trusted, hence <code>--trust</code>. Each runs the skill's scripts and finds three overdue promises: send Tessellate the data flow diagram (due 4 December), Brindlewood to confirm its API contact (due 7 December), and Hollin Mills to share its warehouse process document (due 11 December).</p>
+                    <p>Each run ends with <code>sha256sum out/*.csv</code>. All three print <code>c8c43772773f7efde48dd28fe2109a09a6644326f1e073cbce85b84681440f89</code>: the ledger file is the same, byte for byte. The agents word their answers differently; the file the skill writes does not change.</p>
+                    <p>Recorded on 20 December 2026. The waits are cut or sped up.</p>
+                </div>
+            </details>
+        </section>
 
         <section class="home-start" aria-labelledby="home-start-heading">
             <h2 id="home-start-heading" class="home-h2">Three ways to start</h2>
@@ -497,6 +554,37 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
             background: var(--signal-tint);
         }
 
+        .home-watch {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-3);
+            min-height: 44px;
+            margin-top: var(--space-5);
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .home-watch-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .home-watch-icon::after {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 8px;
+            border-left: 9px solid var(--bg);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
         .home-counts {
             font-size: var(--text-sm);
             color: var(--ink-2);
@@ -644,6 +732,157 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
             line-height: 1.2;
             color: var(--ink);
             margin: 0;
+        }
+
+        /* ── The film ── */
+        .home-tour {
+            margin-top: var(--space-12);
+            scroll-margin-top: var(--space-8);
+        }
+
+        .home-player {
+            position: relative;
+            background: oklch(0% 0 0);
+            border: 1px solid var(--rule-bright);
+            aspect-ratio: 16 / 9;
+        }
+
+        .home-video {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .home-play {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            color: inherit;
+        }
+
+        .home-play[hidden] {
+            display: none;
+        }
+
+        .home-play-disc {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--primary);
+            outline: 10px solid oklch(0% 0 0 / 0.35);
+            transition: transform 100ms var(--ease-out, ease-out);
+        }
+
+        .home-play-disc svg {
+            width: 34px;
+            height: 34px;
+            margin-left: 6px;
+            fill: var(--bg);
+        }
+
+        .home-play:hover .home-play-disc,
+        .home-play:focus-visible .home-play-disc {
+            transform: scale(1.06);
+        }
+
+        .home-play:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: -3px;
+        }
+
+        .home-tour-meta {
+            margin: var(--space-3) 0 var(--space-4);
+            font-size: var(--text-sm);
+            color: var(--ink-2);
+        }
+
+        .home-more {
+            border-top: 1px solid var(--rule);
+        }
+
+        .home-more:last-of-type {
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .home-more summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 56px;
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .home-more summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .home-more summary::after {
+            content: '+';
+            color: var(--ink-2);
+            font-weight: 400;
+        }
+
+        .home-more[open] summary::after {
+            content: '\2013';
+        }
+
+        .home-chapters {
+            list-style: none;
+            margin: 0 0 var(--space-4);
+            padding: 0;
+        }
+
+        .home-chapters button {
+            display: flex;
+            gap: var(--space-4);
+            width: 100%;
+            min-height: 44px;
+            align-items: center;
+            padding: 0;
+            font: inherit;
+            text-align: left;
+            color: var(--ink);
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .home-chapters button:hover {
+            color: var(--signal);
+        }
+
+        .home-chapter-time {
+            min-width: 3.5ch;
+            color: var(--ink-2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .home-transcript {
+            padding-bottom: var(--space-4);
+        }
+
+        .home-transcript p {
+            margin: 0 0 var(--space-3);
+            color: var(--ink-2);
+            line-height: 1.6;
+            max-width: 72ch;
+        }
+
+        .home-transcript code {
+            font-family: var(--font-mono);
+            font-size: 0.92em;
+            overflow-wrap: anywhere;
         }
 
         .home-lede {
@@ -835,6 +1074,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
 
         .home a:focus-visible,
         .home summary:focus-visible,
+        .home-chapters button:focus-visible,
         .install-copy:focus-visible,
         .home-search-submit:focus-visible {
             outline: 2px solid var(--focus-ring);
@@ -864,6 +1104,13 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                 padding-right: var(--space-3);
             }
 
+            .home-play-disc svg {
+                width: 22px;
+                height: 22px;
+                margin-left: 4px;
+            }
+
+            .home-tour,
             .home-start,
             .home-picks {
                 margin-top: var(--space-10);
@@ -925,6 +1172,72 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
             const fn = (window as unknown as { trackEvent?: Track }).trackEvent;
             if (typeof fn === 'function') fn(name, data);
         };
+        // The film: a big play button over the poster, chapters that jump the video, and
+        // Umami events. Without JavaScript the button stays hidden and the native controls work.
+        const player = document.querySelector<HTMLElement>('[data-tour-player]');
+        const video = player?.querySelector<HTMLVideoElement>('video');
+        const playBtn = player?.querySelector<HTMLButtonElement>('.home-play');
+        if (player && video && playBtn) {
+            const VIDEO_ID = 'one-skill-any-agent';
+            let started = false;
+            let completed = false;
+            const marks = new Set<number>();
+            video.controls = false;
+            playBtn.hidden = false;
+
+            const markStarted = (source: string) => {
+                playBtn.hidden = true;
+                video.controls = true;
+                if (!started) {
+                    started = true;
+                    track('video_play', { video: VIDEO_ID, source });
+                }
+            };
+            const start = (source: string, at?: number) => {
+                markStarted(source);
+                if (typeof at === 'number') {
+                    try {
+                        video.currentTime = at;
+                    } catch {
+                        /* not seekable yet; plays from the start */
+                    }
+                }
+                video.play().catch(() => {});
+                video.focus();
+            };
+
+            playBtn.addEventListener('click', () => start('poster'));
+            video.addEventListener('play', () => markStarted('controls'));
+            video.addEventListener('timeupdate', () => {
+                if (!video.duration) return;
+                const pct = (video.currentTime / video.duration) * 100;
+                for (const m of [25, 50, 75]) {
+                    if (pct >= m && !marks.has(m)) {
+                        marks.add(m);
+                        track('video_progress', { video: VIDEO_ID, percent: m });
+                    }
+                }
+            });
+            video.addEventListener('ended', () => {
+                if (!completed) {
+                    completed = true;
+                    track('video_complete', { video: VIDEO_ID });
+                }
+            });
+
+            document.querySelectorAll<HTMLButtonElement>('[data-tour-chapters] button[data-t]').forEach((b) => {
+                b.addEventListener('click', () => {
+                    const at = Number(b.dataset.t);
+                    track('video_chapter', { video: VIDEO_ID, at });
+                    start('chapter', at);
+                    player.scrollIntoView({ block: 'center' });
+                });
+            });
+            document.querySelector<HTMLDetailsElement>('[data-tour-transcript]')?.addEventListener('toggle', (e) => {
+                if ((e.target as HTMLDetailsElement).open) track('video_transcript_open', { video: VIDEO_ID });
+            });
+        }
+
         // Which plain-language shortcut people pick (the label text only).
         document.querySelectorAll<HTMLAnchorElement>('[data-shortcut]').forEach((a) => {
             a.addEventListener('click', () => track('task_shortcut', { shortcut: a.dataset.shortcut ?? '' }));

@@ -190,7 +190,7 @@ Depth is a hairline first.
 
 **At most one hard shadow per page**, on the element that page exists to make you use. **The homepage has none** (owner, 2026-12-20: visitors read the offset shadow behind the search box as a generated-template look); its search box is a flat hairline field with an orange button. A page with no single such element has none. Blurred shadows are not used anywhere.
 
-**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. No page carries one today: the homepage film was taken down on 2026-12-21 for a remake.
+**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. A silent film carries its words on screen and a text account of what happens in it. A recording that claims to show a product working is a real recording of it, labelled with its date and with any speed-up or cut said on screen. The homepage film (2026-12-21) is the current example.
 
 Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for overlays, 0 ms under `prefers-reduced-motion: reduce` (wired in `tokens.css`). Easing is `--ease-out`. No springs, no scaling whole cards.
 
@@ -257,7 +257,7 @@ Follow marketplace/DESIGN.md. In short:
   code, identifiers and tabular metadata via var(--font-mono). Never name a font family.
 - border-radius is 0, except 50% on a true circle.
 - No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page; none on the homepage.
-- Media plays only when pressed; preload="none"; captions and an on-page transcript.
+- Media plays only when pressed; preload="none"; captions when it has sound and an on-page text account.
 - No grades, scores or verification badges. State facts with their source.
 - Colours are OKLCH tokens from src/styles/tokens.css; never raw hex.
 - Every control has a visible label, a 3:1 boundary and a var(--focus-ring) outline.
@@ -269,6 +269,10 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-21, later** — The film is back, remade from real runs.
+  1. **One skill, three agents.** `granola-commitment-ledger` installed with the same skills.sh command into Claude Code (`-a claude-code`), Codex (`-a codex`) and Grok (`-a universal`; Grok also needs `--trust` to load folder skills), each asked "As of 17 December, which promises from my meetings are overdue?" on the made-up Larkspur notes. Each run ends with `sha256sum out/*.csv` and all three print the same hash. Terminal recordings (VHS) composed in HyperFrames; waits cut or sped up and labelled so; no voice and no music, the words are on screen.
+  2. **Player as before**: round play button over the poster, `preload="none"`, chapters, Umami video events (video id `one-skill-any-agent`). "What happens in the video" replaces the transcript because there is no speech. Files: `public/media/one-skill-any-agent.mp4` (about 0.8 MB, 1280×720) and `-poster.jpg`. § 6 now says how a silent film and a product recording meet the rule.
 
 - **2026-12-21** — The homepage speaks to every agent, not only Claude; the film is off.
   1. **Agent skills, not Claude skills** (owner). The skills are SKILL.md files in the open Agent Skills format and install into Codex, Cursor, Gemini CLI, GitHub Copilot, Claude Code and other agents through skills.sh. Headline "Skills that make your AI agent do real work, and show it."; the subhead names those agents; title and description say "AI agents".
