@@ -17,9 +17,18 @@ import { test, expect } from '@playwright/test';
  * These assertions were retargeted, not relaxed. Same six behaviours are still
  * covered; the "both install boxes" case became "exactly one", which is a
  * STRONGER assertion — it now fails if a second block is ever reintroduced.
+ *
+ * RETARGETED 2026-12-21 (owner: these are agent skills, not Claude-only). The
+ * homepage's "Three ways to start" leads with the any-agent install through
+ * skills.sh, then the Claude Code block. Still exact: exactly TWO blocks, in
+ * that order, each with its exact command, and each copy button copies its own
+ * command.
  */
 
+const ANY_AGENT_CMD =
+  'npx skills add jeremylongshore/tons-of-skills-marketplace --skill granola-commitment-ledger';
 const INSTALL_CMD = '/plugin marketplace add jeremylongshore/claude-code-plugins';
+const COMMANDS = [ANY_AGENT_CMD, INSTALL_CMD];
 
 test.describe('Install CTA Tests', () => {
   test('should display the install block on homepage', async ({ page }) => {
@@ -28,12 +37,10 @@ test.describe('Install CTA Tests', () => {
     const installBox = page.locator('.install').first();
     await expect(installBox).toBeVisible();
 
-    const installCommand = page.locator('.install-cmd').first();
-    await expect(installCommand).toBeVisible();
-
-    // The slash command is the primary install path — it runs inside Claude
-    // Code with nothing to install first, which is the page's actual pitch.
-    await expect(installCommand).toHaveText(INSTALL_CMD);
+    // Any agent first (skills.sh), then Claude Code. Order and text are exact.
+    const commands = page.locator('.install-cmd');
+    await expect(commands).toHaveText(COMMANDS);
+    for (let i = 0; i < COMMANDS.length; i++) await expect(commands.nth(i)).toBeVisible();
 
     await page.screenshot({
       path: 'test-results/screenshots/T4-install-section.png',
@@ -53,19 +60,21 @@ test.describe('Install CTA Tests', () => {
 
     await page.goto('/');
 
-    const copyBtn = page.locator('.install-copy').first();
-    await expect(copyBtn).toBeVisible();
+    for (const [i, cmd] of COMMANDS.entries()) {
+      const copyBtn = page.locator('.install-copy').nth(i);
+      await expect(copyBtn).toBeVisible();
 
-    // The command must be on the button as data, not merely on screen — that is
-    // what gets copied, so a mismatch here is a silently wrong paste.
-    await expect(copyBtn).toHaveAttribute('data-copy', INSTALL_CMD);
+      // The command must be on the button as data, not merely on screen — that is
+      // what gets copied, so a mismatch here is a silently wrong paste.
+      await expect(copyBtn).toHaveAttribute('data-copy', cmd);
 
-    await copyBtn.click();
+      await copyBtn.click();
 
-    // Confirmed state, rather than a bare "still visible" — this asserts the
-    // copy path actually ran instead of just that the click did not throw.
-    await expect(copyBtn).toHaveAttribute('data-copied', 'true');
-    await expect(copyBtn).toHaveText('Copied');
+      // Confirmed state, rather than a bare "still visible" — this asserts the
+      // copy path actually ran instead of just that the click did not throw.
+      await expect(copyBtn).toHaveAttribute('data-copied', 'true');
+      await expect(copyBtn).toHaveText('Copied');
+    }
 
     await page.screenshot({
       path: 'test-results/screenshots/T4-install-copied.png',
@@ -99,12 +108,12 @@ test.describe('Install CTA Tests', () => {
     });
   });
 
-  test('should display exactly one install block', async ({ page }) => {
+  test('should display exactly two install blocks', async ({ page }) => {
     await page.goto('/');
 
-    // The homepage has ONE action. This is deliberately an equality check: a
-    // second install block reappearing is the regression this guards against.
-    await expect(page.locator('.install')).toHaveCount(1);
+    // Exactly two: any agent, then Claude Code. Deliberately an equality check:
+    // a third block appearing, or one vanishing, is the regression this guards.
+    await expect(page.locator('.install')).toHaveCount(2);
     await expect(page.locator('.install').first()).toBeVisible();
 
     await page.screenshot({

@@ -5,12 +5,15 @@
 // 2026-12-20: plain language first, developers second. The first screen shows a
 // real result (the meeting follow-up list, read from the skill's own test
 // answers), a search box with a visible label and four task shortcuts. Below it,
-// a 48-second explainer film with narration and captions, started only by the
-// visitor (press-to-play, nothing downloads before the press), then "Two ways to
-// start" (the Claude app download or two Claude Code commands), then the picks
-// and the company band. No offset shadow anywhere on this page; labels are in
-// sentence case. Decisions recorded in marketplace/DESIGN.md, changelog
-// 2026-12-20.
+// "Three ways to start": any AI agent through skills.sh, Claude Code plugins, or
+// the Claude app download. Then the picks and the company band. No offset shadow
+// anywhere on this page; labels are in sentence case. Decisions recorded in
+// marketplace/DESIGN.md, changelog 2026-12-20 and 2026-12-21.
+//
+// 2026-12-21 (owner): these are agent skills in the open SKILL.md format, not
+// Claude-only, so the page names the agents and leads "how to start" with the
+// any-agent install. The 48-second explainer film is off the page until it is
+// remade (its narration was Claude-only and the owner rejected it).
 //
 // Earlier history: search-first on 2026-12-11; the 2026-08-02 cut from 1,742
 // lines to ~9 elements moved Killer Skill of the Week, Jeremy's Stash and the
@@ -171,11 +174,16 @@ try {
     ledger = null;
 }
 
-const pageDescription = `Free skills that make Claude do real work: meeting follow-ups, financial models, code review and more. ${fmt(totalSkills)} skills, open source.`;
+const pageDescription = `Free, open-source skills for AI agents (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and more): meeting follow-ups, financial models, code review. ${fmt(totalSkills)} skills.`;
+
+// skills.sh installs the open SKILL.md files into whichever agents are present.
+// It reads the repository's root skills/.curated mirror, which carries the
+// example skill (freshie/scripts/promote-to-curated.py).
+const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace --skill granola-commitment-ledger`;
 ---
 
 <BaseLayout
-    title="Tons of Skills | Free AI skills that do real work and show it"
+    title="Tons of Skills | Free skills for AI agents that do real work and show it"
     description={pageDescription}
 >
     <script type="application/ld+json" slot="head" set:html={JSON.stringify({
@@ -190,11 +198,11 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
     <div class="home">
         <div class="home-hero">
             <div class="home-hero-main">
-                <h1 class="home-headline">AI that does real work in your business, and shows its work.</h1>
+                <h1 class="home-headline">Skills that make your AI agent do real work, and show it.</h1>
 
                 <p class="home-subhead">
-                    Free skills for Claude. Pick a job, see a real result, and add it in a few minutes.
-                    No code needed.
+                    Free skills for the AI agent you already use: Claude, Codex, Cursor, Gemini CLI,
+                    GitHub Copilot and more. Pick a job, see a real result, and add it in a few minutes.
                 </p>
 
                 <!-- A plain GET form, so it works without JavaScript; /explore/
@@ -223,10 +231,6 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
                         </ul>
                     </nav>
                 )}
-
-                <a class="home-watch" href="#tour">
-                    <span class="home-watch-icon" aria-hidden="true"></span>Watch how it works, in under a minute
-                </a>
 
                 <p class="home-counts">
                     {fmt(totalSkills)} skills, all free and open source
@@ -282,73 +286,31 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
             )}
         </div>
 
-        <!-- The explainer film. Press-to-play only: preload="none", so the video
-             file is not requested until the visitor presses play. Captions are
-             on by default; the transcript is in the page as text. Umami events
-             go through window.trackEvent (public/scripts/analytics.js). -->
-        <section class="home-tour" id="tour" aria-labelledby="home-tour-heading">
-            <h2 id="home-tour-heading" class="home-h2">See how it works</h2>
-            <p class="home-lede">From meeting notes to a list of who promised what, in under a minute. Narrated, with captions.</p>
-            <div class="home-player" data-tour-player>
-                <video
-                    class="home-video"
-                    controls
-                    preload="none"
-                    playsinline
-                    poster="/media/homepage-tour-poster.jpg"
-                    width="1280"
-                    height="720"
-                    aria-label="How Tons of Skills works, 48 seconds"
-                >
-                    <source src="/media/homepage-tour.mp4" type="video/mp4" />
-                    <track kind="captions" src="/media/homepage-tour.en.vtt" srclang="en" label="English" default />
-                </video>
-                <button class="home-play" type="button" aria-label="Play the video: how it works, 48 seconds" hidden>
-                    <span class="home-play-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5l15 8.5-15 8.5z"></path></svg></span>
-                </button>
-            </div>
-            <p class="home-tour-meta">48 seconds · narrated · captions on</p>
-            <details class="home-more" data-tour-chapters>
-                <summary>Chapters</summary>
-                <ol class="home-chapters">
-                    <li><button type="button" data-t="0"><span class="home-chapter-time">0:00</span>The idea</button></li>
-                    <li><button type="button" data-t="5"><span class="home-chapter-time">0:05</span>Three weeks of meetings</button></li>
-                    <li><button type="button" data-t="13"><span class="home-chapter-time">0:13</span>The list the skill builds</button></li>
-                    <li><button type="button" data-t="25"><span class="home-chapter-time">0:25</span>Where each promise came from</button></li>
-                    <li><button type="button" data-t="33"><span class="home-chapter-time">0:33</span>Two ways to start</button></li>
-                    <li><button type="button" data-t="41"><span class="home-chapter-time">0:41</span>More jobs it can do</button></li>
-                </ol>
-            </details>
-            <details class="home-more" data-tour-transcript>
-                <summary>Read the transcript</summary>
-                <div class="home-transcript">
-                    <p>Most AI tools tell you what they could do. These show you what they did.</p>
-                    <p>Say you've had three weeks of meetings. Who promised what, and by when? On screen, three of the notes: Tessellate Dairy, 1 December: "I'll send you the data flow diagram by Friday the fourth of December." Brindlewood Logistics, 2 December: "We'll confirm our API contact for the integration by the seventh of December." Hollin Mills, 4 December: "We'll share our warehouse process document by the eleventh of December."</p>
-                    <p>The skill reads your meeting notes and builds the list for you. Three promises are overdue. One is due today. And one is already done. On screen: from 11 meeting notes, 14 promises, 3 overdue, 5 done.</p>
-                    <p>Every row shows exactly where it came from. And it only reads your notes. It never changes them. On screen: the data flow diagram promise, said in the Tessellate call on 1 December at 15:31, due 4 December and still open, so it is flagged.</p>
-                    <p>There are two ways to start. In the Claude app, with no code at all: download the skill pack, unzip it, add the folder in Claude. Or in Claude Code, with two commands.</p>
-                    <p>Thousands of skills. Each one shows its work. On screen: build a deal model in Excel, check meetings had consent, write the commit message.</p>
-                    <p>Find yours at tonsofskills.com. The examples use made-up companies from the skills' own test data.</p>
-                </div>
-            </details>
-        </section>
 
         <section class="home-start" aria-labelledby="home-start-heading">
-            <h2 id="home-start-heading" class="home-h2">Two ways to start</h2>
+            <h2 id="home-start-heading" class="home-h2">Three ways to start</h2>
+            <p class="home-lede">Every skill is a plain SKILL.md file in the open Agent Skills format, so the same skill works across agents.</p>
             <div class="home-start-grid">
                 <div class="home-way">
-                    <h3>In the Claude app</h3>
-                    <p class="home-way-who">For most people. No code, no terminal.</p>
-                    <ol class="home-way-steps">
-                        <li>Download a skill pack.</li>
-                        <li>Unzip it.</li>
-                        <li>Add the folder in Claude.</li>
-                    </ol>
-                    <a class="home-primary" href="/cowork/">Download skill packs</a>
+                    <h3>In any AI agent</h3>
+                    <p class="home-way-who">Codex, Cursor, Gemini CLI, GitHub Copilot, Claude Code and others. One command in your terminal, through skills.sh:</p>
+                    <div class="install">
+                        <div class="install-body">
+                            <code class="install-cmd">{ANY_AGENT_CMD}</code>
+                            <button
+                                type="button"
+                                class="install-copy"
+                                data-copy={ANY_AGENT_CMD}
+                                aria-label="Copy the any-agent install command to your clipboard"
+                            >Copy</button>
+                        </div>
+                    </div>
+                    <p class="home-way-step">Swap the name after <code>--skill</code> for any skill on this site.</p>
+                    <p class="home-way-fine">Skills are built and tested in Claude Code first; other agents read the same files.</p>
                 </div>
                 <div class="home-way">
                     <h3>In Claude Code</h3>
-                    <p class="home-way-who">For developers. Two commands, typed inside Claude Code.</p>
+                    <p class="home-way-who">Plugins add commands, agents and hooks on top of skills. Two commands, typed inside Claude Code.</p>
                     <p class="home-way-step">1. Add the marketplace, once:</p>
                     <div class="install">
                         <div class="install-body">
@@ -357,12 +319,22 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
                                 type="button"
                                 class="install-copy"
                                 data-copy={INSTALL_CMD}
-                                aria-label="Copy the install command to your clipboard"
+                                aria-label="Copy the Claude Code install command to your clipboard"
                             >Copy</button>
                         </div>
                     </div>
                     <p class="home-way-step">2. Install a plugin, for example the Granola pack:</p>
                     <code class="home-step-cmd">{installCommand(LEDGER_PLUGIN)}</code>
+                </div>
+                <div class="home-way">
+                    <h3>In the Claude app</h3>
+                    <p class="home-way-who">No code, no terminal.</p>
+                    <ol class="home-way-steps">
+                        <li>Download a skill pack.</li>
+                        <li>Unzip it.</li>
+                        <li>Add the folder in Claude.</li>
+                    </ol>
+                    <a class="home-primary" href="/cowork/">Download skill packs</a>
                 </div>
             </div>
         </section>
@@ -525,37 +497,6 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
             background: var(--signal-tint);
         }
 
-        .home-watch {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-3);
-            min-height: 44px;
-            margin-top: var(--space-5);
-            font-weight: 600;
-            color: var(--ink);
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .home-watch-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--primary);
-            flex-shrink: 0;
-            position: relative;
-        }
-
-        .home-watch-icon::after {
-            content: '';
-            position: absolute;
-            left: 11px;
-            top: 8px;
-            border-left: 9px solid var(--bg);
-            border-top: 6px solid transparent;
-            border-bottom: 6px solid transparent;
-        }
-
         .home-counts {
             font-size: var(--text-sm);
             color: var(--ink-2);
@@ -711,152 +652,7 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
             max-width: 60ch;
         }
 
-        /* ── The film ── */
-        .home-tour {
-            margin-top: var(--space-12);
-            scroll-margin-top: var(--space-8);
-        }
-
-        .home-player {
-            position: relative;
-            background: oklch(0% 0 0);
-            border: 1px solid var(--rule-bright);
-            aspect-ratio: 16 / 9;
-        }
-
-        .home-video {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .home-play {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            display: grid;
-            place-items: center;
-            background: transparent;
-            border: 0;
-            cursor: pointer;
-            color: inherit;
-        }
-
-        .home-play[hidden] {
-            display: none;
-        }
-
-        .home-play-disc {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: var(--primary);
-            outline: 10px solid oklch(0% 0 0 / 0.35);
-            transition: transform 100ms var(--ease-out, ease-out);
-        }
-
-        .home-play-disc svg {
-            width: 34px;
-            height: 34px;
-            margin-left: 6px;
-            fill: var(--bg);
-        }
-
-        .home-play:hover .home-play-disc,
-        .home-play:focus-visible .home-play-disc {
-            transform: scale(1.06);
-        }
-
-        .home-play:focus-visible {
-            outline: 3px solid var(--focus-ring);
-            outline-offset: -3px;
-        }
-
-        .home-tour-meta {
-            margin: var(--space-3) 0 var(--space-4);
-            font-size: var(--text-sm);
-            color: var(--ink-2);
-        }
-
-        .home-more {
-            border-top: 1px solid var(--rule);
-        }
-
-        .home-more:last-of-type {
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .home-more summary {
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            min-height: 56px;
-            font-size: var(--text-lg);
-            font-weight: 600;
-            color: var(--ink);
-        }
-
-        .home-more summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .home-more summary::after {
-            content: '+';
-            color: var(--ink-2);
-            font-weight: 400;
-        }
-
-        .home-more[open] summary::after {
-            content: '\2013';
-        }
-
-        .home-chapters {
-            list-style: none;
-            margin: 0 0 var(--space-4);
-            padding: 0;
-        }
-
-        .home-chapters button {
-            display: flex;
-            gap: var(--space-4);
-            width: 100%;
-            min-height: 44px;
-            align-items: center;
-            padding: 0;
-            font: inherit;
-            text-align: left;
-            color: var(--ink);
-            background: transparent;
-            border: 0;
-            cursor: pointer;
-        }
-
-        .home-chapters button:hover {
-            color: var(--signal);
-        }
-
-        .home-chapter-time {
-            min-width: 3.5ch;
-            color: var(--ink-2);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .home-transcript {
-            padding-bottom: var(--space-4);
-        }
-
-        .home-transcript p {
-            margin: 0 0 var(--space-3);
-            color: var(--ink-2);
-            line-height: 1.6;
-            max-width: 72ch;
-        }
-
-        /* ── Two ways to start ── */
+                /* ── Three ways to start ── */
         .home-start {
             margin-top: var(--space-12);
         }
@@ -887,6 +683,12 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
         .home-way-who,
         .home-way-step {
             margin: 0;
+            color: var(--ink-2);
+        }
+
+        .home-way-fine {
+            margin: 0;
+            font-size: var(--text-sm);
             color: var(--ink-2);
         }
 
@@ -1033,7 +835,6 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
 
         .home a:focus-visible,
         .home summary:focus-visible,
-        .home-chapters button:focus-visible,
         .install-copy:focus-visible,
         .home-search-submit:focus-visible {
             outline: 2px solid var(--focus-ring);
@@ -1063,19 +864,6 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
                 padding-right: var(--space-3);
             }
 
-            .home-play-disc {
-                width: 60px;
-                height: 60px;
-                outline-width: 6px;
-            }
-
-            .home-play-disc svg {
-                width: 22px;
-                height: 22px;
-                margin-left: 4px;
-            }
-
-            .home-tour,
             .home-start,
             .home-picks {
                 margin-top: var(--space-10);
@@ -1092,12 +880,6 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
 
             .install-copy {
                 width: 100%;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .home-play-disc {
-                transition: none;
             }
         }
     </style>
@@ -1137,78 +919,12 @@ const pageDescription = `Free skills that make Claude do real work: meeting foll
             });
         });
 
-        // The explainer film: a big play button over the poster, chapters that
-        // jump the video, and Umami events through the site's trackEvent helper.
-        // Without JavaScript the button stays hidden and the native controls work.
+        // Umami events go through the site's trackEvent helper (public/scripts/analytics.js).
         type Track = (name: string, data?: Record<string, unknown>) => void;
         const track: Track = (name, data) => {
             const fn = (window as unknown as { trackEvent?: Track }).trackEvent;
             if (typeof fn === 'function') fn(name, data);
         };
-        const player = document.querySelector<HTMLElement>('[data-tour-player]');
-        const video = player?.querySelector<HTMLVideoElement>('video');
-        const playBtn = player?.querySelector<HTMLButtonElement>('.home-play');
-        if (player && video && playBtn) {
-            const VIDEO_ID = 'homepage-tour';
-            let started = false;
-            let completed = false;
-            const marks = new Set<number>();
-            video.controls = false;
-            playBtn.hidden = false;
-
-            const markStarted = (source: string) => {
-                playBtn.hidden = true;
-                video.controls = true;
-                if (!started) {
-                    started = true;
-                    track('video_play', { video: VIDEO_ID, source });
-                }
-            };
-            const start = (source: string, at?: number) => {
-                markStarted(source);
-                if (typeof at === 'number') {
-                    try {
-                        video.currentTime = at;
-                    } catch {
-                        /* not seekable yet; plays from the start */
-                    }
-                }
-                video.play().catch(() => {});
-                video.focus();
-            };
-
-            playBtn.addEventListener('click', () => start('poster'));
-            video.addEventListener('play', () => markStarted('controls'));
-            video.addEventListener('timeupdate', () => {
-                if (!video.duration) return;
-                const pct = (video.currentTime / video.duration) * 100;
-                for (const m of [25, 50, 75]) {
-                    if (pct >= m && !marks.has(m)) {
-                        marks.add(m);
-                        track('video_progress', { video: VIDEO_ID, percent: m });
-                    }
-                }
-            });
-            video.addEventListener('ended', () => {
-                if (!completed) {
-                    completed = true;
-                    track('video_complete', { video: VIDEO_ID });
-                }
-            });
-
-            document.querySelectorAll<HTMLButtonElement>('[data-tour-chapters] button[data-t]').forEach((b) => {
-                b.addEventListener('click', () => {
-                    const at = Number(b.dataset.t);
-                    track('video_chapter', { video: VIDEO_ID, at });
-                    start('chapter', at);
-                    player.scrollIntoView({ block: 'center' });
-                });
-            });
-            document.querySelector<HTMLDetailsElement>('[data-tour-transcript]')?.addEventListener('toggle', (e) => {
-                if ((e.target as HTMLDetailsElement).open) track('video_transcript_open', { video: VIDEO_ID });
-            });
-        }
-
         // Which plain-language shortcut people pick (the label text only).
         document.querySelectorAll<HTMLAnchorElement>('[data-shortcut]').forEach((a) => {
             a.addEventListener('click', () => track('task_shortcut', { shortcut: a.dataset.shortcut ?? '' }));
