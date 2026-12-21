@@ -190,13 +190,13 @@ Depth is a hairline first.
 
 **At most one hard shadow per page**, on the element that page exists to make you use. **The homepage has none** (owner, 2026-12-20: visitors read the offset shadow behind the search box as a generated-template look); its search box is a flat hairline field with an orange button. A page with no single such element has none. Blurred shadows are not used anywhere.
 
-**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. The homepage film is the only one today (`public/media/homepage-tour.*`).
+**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. No page carries one today: the homepage film was taken down on 2026-12-21 for a remake.
 
 Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for overlays, 0 ms under `prefers-reduced-motion: reduce` (wired in `tokens.css`). Easing is `--ease-out`. No springs, no scaling whole cards.
 
 ## 7. Do
 
-- Use the accent once per page, on the primary action. The homepage is the exception: it fills orange on its three actions (Search, the film's play button, "Download skill packs") and uses it as a state colour for "Overdue" in the example result. Nothing else on it is orange.
+- Use the accent once per page, on the primary action. The homepage is the exception: it fills orange on its two actions (Search and "Download skill packs") and uses it as a state colour for "Overdue" in the example result. Nothing else on it is orange.
 - Show real output before describing it. A featured example states where its data comes from (test data, a recorded run with its date, or a live run with its date) and is built from that source at build time, never typed in.
 - Separate with hairlines.
 - Set language in the sans and anything copied or compared in the mono.
@@ -269,6 +269,11 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-21** — The homepage speaks to every agent, not only Claude; the film is off.
+  1. **Agent skills, not Claude skills** (owner). The skills are SKILL.md files in the open Agent Skills format and install into Codex, Cursor, Gemini CLI, GitHub Copilot, Claude Code and other agents through skills.sh. Headline "Skills that make your AI agent do real work, and show it."; the subhead names those agents; title and description say "AI agents".
+  2. **Three ways to start**, any agent first: `npx skills add jeremylongshore/tons-of-skills-marketplace --skill granola-commitment-ledger` (skills.sh reads the root `skills/.curated` mirror; a test checks the named skill is in it), then Claude Code plugins (which add commands, agents and hooks), then the Claude app download. Small print says skills are built and tested in Claude Code first.
+  3. **The 48-second film is removed** with its files, source and Playwright spec (owner rejected it; its narration was Claude-only). The § 6 recorded-media rule stays for its replacement. The Umami video events go with it; `task_shortcut` stays.
 
 - **2026-12-20** — The homepage speaks to business owners first and shows a real result.
   1. **Plain language.** Headline "AI that does real work in your business, and shows its work."; the search box has a visible label ("What do you want help with?") and four task shortcuts in plain words, each dropped from the build if its search finds nothing. The version line and the six topic chips left the page.
