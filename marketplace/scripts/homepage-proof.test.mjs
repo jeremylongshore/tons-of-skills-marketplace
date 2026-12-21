@@ -5,11 +5,18 @@
 //     actually find (it reads the root skills/.curated mirror);
 //   - the homepage carries no offset shadow;
 //   - the "real result" panel in the built page shows exactly the counts in the Granola pack's
-//     answer key, so no number on it is typed in by hand.
+//     answer key, so no number on it is typed in by hand;
+//   - the film (2026-12-21, later) is press-to-play and small, and its one checkable claim holds:
+//     the ledger file every agent wrote has the hash printed on the page. The test rebuilds that
+//     file from this repository's skill and fixtures, so a change to the skill's output fails here
+//     until the film is re-recorded or taken down.
 // The built-page checks run when marketplace/dist exists (CI builds before this suite).
 
 import { strict as assert } from 'node:assert';
-import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -69,5 +76,40 @@ test('the example panel in the built page matches the answer key', (t) => {
   assert.equal(rows.filter((r) => r.includes('overdue')).length, overdue.length, 'every overdue promise is listed');
   assert.equal(rows.length, overdue.length + 2, 'plus the soonest open one and the latest kept one');
   assert.match(html, /npx skills add jeremylongshore\/tons-of-skills-marketplace --skill granola-commitment-ledger/);
-  assert.doesNotMatch(html, /<video/, 'the rejected film stays off the page until it is remade');
+  const videos = html.match(/<video\b[^>]*>/g) ?? [];
+  assert.equal(videos.length, 1, 'one film on the page');
+  assert.match(videos[0], /preload="none"/, 'no video bytes before the visitor presses play');
+  assert.doesNotMatch(videos[0], /autoplay/, 'never autoplays');
+  const poster = videos[0].match(/poster="([^"]+)"/)?.[1];
+  assert.ok(poster && existsSync(join(MARKETPLACE, 'dist', poster)), `poster ${poster} is in the build`);
+  const src = html.match(/<source src="([^"]+\.mp4)"/)?.[1];
+  assert.ok(src && existsSync(join(MARKETPLACE, 'dist', src)), `video ${src} is in the build`);
+  assert.ok(statSync(join(MARKETPLACE, 'dist', src)).size <= 1024 * 1024, 'the film stays under 1 MiB');
+});
+
+test('the film\'s hash claim still holds: the skill rebuilds the same ledger file', () => {
+  const claimed = markupOnly.match(/sha256sum out\/\*\.csv<\/code>\. All three print <code>([0-9a-f]{64})<\/code>/)?.[1];
+  assert.ok(claimed, 'the page states the hash all three agents printed');
+  // The commands the agents ran in the recordings, against the same fixtures (Larkspur, made up).
+  const skill = join(REPO, 'plugins/saas-packs/granola-pack/skills/granola-commitment-ledger/scripts');
+  const notes = join(REPO, 'plugins/saas-packs/granola-pack/fixtures/notes');
+  const out = mkdtempSync(join(tmpdir(), 'homepage-ledger-'));
+  const env = { ...process.env };
+  delete env.GRANOLA_API_KEY;
+  try {
+    // build_ledger.py exits 1 by design when anything is overdue or flagged, as here.
+    const run = (args, expected = 0) => {
+      const r = spawnSync('python3', ['-I', ...args], { env, encoding: 'utf8' });
+      assert.equal(r.status, expected, `${args[0]} exited ${r.status}: ${r.stderr}`);
+    };
+    run([join(skill, 'capture_ledger.py'), '--fixtures', notes, '--now', '2026-12-17T12:00:00Z',
+      '--since', '2026-11-23', '--until', '2026-12-17', '--coverage-query', 'warehouse',
+      '--out', join(out, 'ledger-receipt.json')]);
+    run([join(skill, 'build_ledger.py'), join(out, 'ledger-receipt.json'), '--as-of', '2026-12-17',
+      '--out-md', join(out, 'ledger.md'), '--out-csv', join(out, 'ledger.csv'), '--out-json', join(out, 'ledger.json')], 1);
+    const actual = createHash('sha256').update(readFileSync(join(out, 'ledger.csv'))).digest('hex');
+    assert.equal(actual, claimed, 'the skill no longer writes the file the film shows; re-record the film or take it down');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });
