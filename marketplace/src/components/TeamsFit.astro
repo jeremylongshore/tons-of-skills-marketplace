@@ -34,11 +34,13 @@ import {
 
 interface Props {
   placement: ServicesPlacement;
+  /** Overrides the heading. The homepage asks "Want this running in your business?". */
+  title?: string;
   /** The plugin, skill or post this block sits under. Picks the service it names. */
   artifact?: ArtifactInput;
 }
 
-const { placement, artifact } = Astro.props;
+const { placement, artifact, title = 'Want AI doing real work for you?' } = Astro.props;
 const headingId = `teams-fit-${placement}`;
 const context = contextFor(artifact);
 // A post has no catalog category, so it keeps the general wording and only carries its context.
@@ -51,7 +53,7 @@ const track = context
 
 <aside class="teams-fit" aria-labelledby={headingId}>
   <div class="teams-fit__inner">
-  <h2 class="teams-fit__title" id={headingId}>Want AI doing real work for you?</h2>
+  <h2 class="teams-fit__title" id={headingId}>{title}</h2>
   {matched ? (
     <p class="teams-fit__body">
       Intent Solutions builds it with you, whether you are one person, a small business or a

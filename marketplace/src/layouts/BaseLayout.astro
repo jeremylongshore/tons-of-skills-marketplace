@@ -321,20 +321,25 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             padding-bottom: 2px;
         }
 
-        /* nav-cta is the canonical primary CTA — signal yellow on near-black */
-        /* Selector is `.nav-links a.nav-cta`, not `.nav-cta`, deliberately.
+        /* nav-cta: the header's one button, "Get help setting up" (2026-12-21).
+           Outlined, not filled: the page's one filled action is its own (the
+           install on the homepage, search elsewhere), so the header asks for
+           attention without competing with it. Ink is var(--ink) on the page
+           background in both themes; the border is var(--ink) too, so the
+           control boundary clears 3:1 in both.
+           Selector is `.nav-links a.nav-cta`, not `.nav-cta`, deliberately.
            `.nav-links a` above is (0,1,1) and was out-specifying the bare
            `.nav-cta` (0,1,0), so this button's `color` silently lost to
            `var(--text-2)` — light grey on signal orange in dark theme, measured
            at roughly 1.1:1. That is a WCAG failure on the most prominent CTA on
            the site, and it was invisible in review because the LIGHT theme
            resolves --text-2 to a dark grey that happens to read fine.
-           Pre-existing; found by contrast-checking the rebrand and fixed here
-           rather than left, since it is a one-selector fix. DESIGN.md § 4 sets
-           near-black as the primary-button ink in BOTH themes. */
+           Fixed then by raising the selector; keep it raised, or the outlined
+           button's ink falls back to --text-2. */
         .nav-links a.nav-cta {
-            background: var(--signal);
-            color: #0a0a0c;
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
             padding: 0.5rem 1.25rem;
             border-radius: 0;
             font-weight: 600;
@@ -345,9 +350,8 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         }
 
         .nav-links a.nav-cta:hover {
-            background: var(--signal-light);
-            color: #0a0a0c;
-            transform: translateY(-1px);
+            background: var(--ink);
+            color: var(--bg);
         }
 
         /* Nav Right (toggle + hamburger) */
@@ -403,7 +407,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
         /* The fixed nav is 72px tall (64px on phones); main clears it. The
            "Built by" partner strip that used to sit here and carry this
            offset was removed on 2026-12-11: the company now appears in the
-           nav ("Get help"), the footer and at the end of pages where it is
+           nav ("Get help setting up"), the footer and at the end of pages where it is
            relevant, not as chrome above every page. */
         main {
             padding-top: 72px;
@@ -857,8 +861,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
             <li><a href="/learning/" aria-current={currentPath.startsWith('/learning') ? 'page' : undefined}>Learn</a></li>
             <li><a href="/cowork/" aria-current={currentPath.startsWith('/cowork') ? 'page' : undefined}>Cowork</a></li>
             <li><a href="/community/" aria-current={currentPath.startsWith('/community') ? 'page' : undefined}>Community</a></li>
-            <li><a href={servicesUrl(SERVICES_PATH, 'nav_teams')} data-services-cta="nav_teams">Get help</a></li>
-            <li><a href="/getting-started/" class="nav-cta">Get Started</a></li>
+            <li><a href={servicesUrl(SERVICES_PATH, 'nav_teams')} class="nav-cta" data-services-cta="nav_teams">Get help setting up</a></li>
         </ul>
         </div>
     </nav>
@@ -901,6 +904,7 @@ const canonicalUrl = canonical ?? `https://tonsofskills.com${currentPath}`;
                     <div class="footer-col">
                         <h2 class="footer-heading">Resources</h2>
                         <ul>
+                            <li><a href="/getting-started/">Getting started</a></li>
                             <li><a href="/docs/">Docs</a></li>
                             <li><a href="/blog/">Work Diary</a></li>
                             <li><a href="/changelog/">Changelog</a></li>
