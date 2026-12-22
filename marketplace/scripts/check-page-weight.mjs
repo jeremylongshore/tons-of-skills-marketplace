@@ -148,7 +148,7 @@ export function eagerMedia(html) {
     srcsetUrls(attr(tag, 'srcset')).forEach(add);
   }
   for (const [tag] of html.matchAll(/<source\b[^>]*>/gi)) srcsetUrls(attr(tag, 'srcset')).forEach(add);
-  for (const [block, open] of html.matchAll(/(<(?:video|audio)\b[^>]*>)[\s\S]*?<\/(?:video|audio)>/gi)) {
+  for (const [block, open] of html.matchAll(/(<(?:video|audio)\b[^>]*>)[\s\S]*?<\/(?:video|audio)\b[^>]*>/gi)) {
     add(attr(open, 'poster'));
     if ((attr(open, 'preload') ?? '').toLowerCase() === 'none') continue;
     add(attr(open, 'src'));
@@ -171,7 +171,7 @@ export function eagerMedia(html) {
 /** Inline script bodies that run as JavaScript (not JSON data blocks). */
 export function inlineScripts(html) {
   const bodies = [];
-  for (const [, open, body] of html.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+  for (const [, open, body] of html.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script\b[^>]*>/gi)) {
     if (attr(open, 'src')) continue;
     const type = (attr(open, 'type') ?? '').toLowerCase();
     if (type && !['module', 'text/javascript', 'application/javascript'].includes(type)) continue;

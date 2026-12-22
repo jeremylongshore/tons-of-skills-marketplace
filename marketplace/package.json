@@ -39,7 +39,10 @@
   },
   "overrides": {
     "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
-    "svgo": "4.1.0",
+    "svgo": {
+      ".": "4.1.0",
+      "css-select": "7.0.0"
+    },
     "brace-expansion@2": "2.1.7",
     "devalue": "5.9.3",
     "http-cache-semantics": "4.3.0",

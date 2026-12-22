@@ -108,7 +108,7 @@ test('media fetched on load: posters, eager images, preloads and CSS images; not
     <link rel="preload" href="/fonts/x.woff2" as="font">
     <link rel="preload" href="/hero.avif" as="image">
     <video controls preload="none" poster="/media/poster.jpg"><source src="/media/film.mp4" type="video/mp4"></video>
-    <video autoplay src="/media/loop.webm"></video>
+    <VIDEO autoplay src="/media/loop.webm"></VIDEO >
     <audio preload="metadata"><source src="/media/a.mp3"></audio>
     <img src="/eager.png" srcset="/eager-2x.png 2x">
     <img loading="lazy" src="/lazy.png">
@@ -136,8 +136,10 @@ test('inline scripts that run are counted; JSON data blocks and script files are
     <script type="module">run()</script>
     <script>go()</script>
     <script src="/a.js"></script>
-    <script type="module"> </script>`;
-  assert.deepEqual(inlineScripts(html), ['run()', 'go()']);
+    <script type="module"> </script>
+    <SCRIPT>shout()</SCRIPT >
+    <script>spaced()</script	>`;
+  assert.deepEqual(inlineScripts(html), ['run()', 'go()', 'shout()', 'spaced()']);
 });
 
 test('the homepage fails on unlisted media, a stale list entry, an oversized file and heavy own JavaScript', () => {
