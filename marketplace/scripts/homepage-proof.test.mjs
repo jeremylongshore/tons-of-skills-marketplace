@@ -113,3 +113,32 @@ test('the film\'s hash claim still holds: the skill rebuilds the same ledger fil
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+// ── "See what the skills produce" ──────────────────────────────────────────
+// output-gallery.json is written by generate-output-gallery.mjs from real runs of
+// three skills' scripts on their made-up test data. Whether it is still current
+// is checked by `generate-output-gallery.mjs --check`, a step in the
+// marketplace-validation job; this test checks the built page shows it.
+test('the built homepage shows every gallery example as generated', (t) => {
+  if (!existsSync(DIST_HOME)) {
+    t.skip('marketplace/dist not built');
+    return;
+  }
+  const gallery = JSON.parse(readFileSync(join(MARKETPLACE, 'src/data/output-gallery.json'), 'utf8'));
+  const html = readFileSync(DIST_HOME, 'utf8');
+  const decode = (s) =>
+    s.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const text = decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+  assert.doesNotMatch(text, /Picks we run/, 'the gallery replaced the old picks');
+  assert.match(text, /See what the skills produce/);
+  assert.ok(gallery.examples.length >= 3, 'three examples');
+  for (const e of gallery.examples) {
+    assert.match(html, new RegExp(`data-output="${e.id}"`), `${e.id} is on the page`);
+    for (const piece of [e.title, e.summary, ...e.table.head, ...e.table.rows.flat().filter(Boolean), ...e.facts.map((f) => f.value), e.run.sha256]) {
+      assert.ok(text.includes(piece.replace(/\s+/g, ' ')), `${e.id}: page shows "${piece}"`);
+    }
+    assert.match(html, new RegExp(`href="/plugins/${e.plugin}/"`), `${e.id} links its plugin page`);
+    assert.ok(existsSync(join(MARKETPLACE, 'dist/plugins', e.plugin, 'index.html')), `${e.plugin} has a page`);
+    assert.ok(existsSync(join(REPO, e.run.folder)) && existsSync(join(REPO, e.run.fixtures)), `${e.id}: the linked folders exist`);
+  }
+});

@@ -197,7 +197,7 @@ Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for o
 ## 7. Do
 
 - Use the accent once per page, on the primary action. The homepage is the exception: it fills orange on its two actions (Search and "Download skill packs") and uses it as a state colour for "Overdue" in the example result. Nothing else on it is orange.
-- Show real output before describing it. A featured example states where its data comes from (test data, a recorded run with its date, or a live run with its date) and is built from that source at build time, never typed in.
+- Show real output before describing it. A featured example states where its data comes from (test data, a recorded run with its date, or a live run with its date) and is built from that source at build time, never typed in. Beside it, in plain words: what it changes, what it needs, what was checked and what was not. An example generated from a run (the homepage gallery, `src/data/output-gallery.json`) is rerun by a test on every pull request; when the skill's output changes, the test fails until the example is regenerated or removed.
 - Separate with hairlines.
 - Set language in the sans and anything copied or compared in the mono.
 - Keep figures tabular; right-align numeric columns.
@@ -269,6 +269,11 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-22, later** — "See what the skills produce" replaces "Picks we run".
+  1. **Three real outputs on made-up data**, each from the skill's own scripts: which customer meetings never reached the CRM (`granola-crm-sync-auditor` on the Granola pack's fixtures and a made-up HubSpot export), a buyout model whose 247 formulas were recalculated outside Excel (`excel-lbo-modeler` on its example inputs), and the AI-vendor changes that will break a sample app (`mistral-model-sdk-drift-auditor` on its fixture repository). Each card shows the result table, a summary, and four facts: Changes, Needs, Checked, Not checked. "How this was produced" lists the exact commands, links the scripts and test data, and gives the SHA-256 of the output.
+  2. **Generated, never typed.** `scripts/generate-output-gallery.mjs` runs the scripts in a throwaway folder, refuses a result that differs from the skill's answer key, and writes `src/data/output-gallery.json`. The required `marketplace-validation` job runs it with `--check` and fails if the file is stale; `scripts/homepage-proof.test.mjs` checks every row, fact and hash appears on the built page. The step is in `validate-plugins.yml` because the Epic 1 scorecard counts a generated data file as gated only when a workflow runs its `--check`. An example whose plugin has no page is left out.
+  3. **Picked because a script can rebuild them exactly.** Langfuse was left out: its tests build their data in code, so there is no committed run to show. A skill whose answer comes from the model, not a script, needs a recorded run with its date instead.
 
 - **2026-12-22** — The header has one button, outlined.
   1. **"Get help setting up"** replaces the "Get help" link and the filled orange "Get Started" button. It links to the services page with the same `nav_teams` placement, so `services_click` counts carry on. It is outlined (`--ink` text and border; filled with `--ink` on hover) because § 4 allows one filled action per page and says services links are never filled; the filled header button broke both rules on every page.

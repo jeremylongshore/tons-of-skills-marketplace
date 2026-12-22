@@ -1372,6 +1372,11 @@ jobs:
       - name: Check retired-path redirect map is current
         run: node marketplace/scripts/build-retired-path-redirects.mjs --check
 
+      # The homepage gallery shows real runs of three skills on their test data.
+      # Rerun them; fail if the page would show a stale result.
+      - name: Check homepage output gallery matches a fresh run
+        run: node marketplace/scripts/generate-output-gallery.mjs --check
+
       - name: Run marketplace regression tests
         # The list lives in marketplace/package.json (test:scripts), so adding a
         # test does not edit this pinned workflow.
