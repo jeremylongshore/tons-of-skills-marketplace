@@ -116,20 +116,9 @@ test('the film\'s hash claim still holds: the skill rebuilds the same ledger fil
 
 // ── "See what the skills produce" ──────────────────────────────────────────
 // output-gallery.json is written by generate-output-gallery.mjs from real runs of
-// three skills' scripts on their made-up test data. Rerunning it must give the
-// same file, byte for byte: if a skill's output changes, this fails until the
-// example is regenerated (and its diff read) or removed.
-test('the output gallery still matches a fresh run of the skills', async () => {
-  const { generate, serialise, OUT } = await import('./generate-output-gallery.mjs');
-  const fresh = serialise(generate());
-  const current = readFileSync(OUT, 'utf8');
-  assert.equal(
-    current,
-    fresh,
-    'marketplace/src/data/output-gallery.json is stale: run `node marketplace/scripts/generate-output-gallery.mjs`, read the diff, commit it',
-  );
-});
-
+// three skills' scripts on their made-up test data. Whether it is still current
+// is checked by `generate-output-gallery.mjs --check`, a step in the
+// marketplace-validation job; this test checks the built page shows it.
 test('the built homepage shows every gallery example as generated', (t) => {
   if (!existsSync(DIST_HOME)) {
     t.skip('marketplace/dist not built');

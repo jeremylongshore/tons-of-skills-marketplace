@@ -89,9 +89,9 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 // "See what the skills produce": real runs of three skills' own scripts on the
 // made-up data each skill ships with. Every row, count and number comes from
 // output-gallery.json, which scripts/generate-output-gallery.mjs writes from
-// those runs after checking them against each skill's answer key;
-// scripts/homepage-proof.test.mjs reruns it on every pull request and fails if
-// the page would show a stale result. An example whose plugin has no page in
+// those runs after checking them against each skill's answer key; CI reruns it
+// with --check on every pull request and fails if the page would show a stale
+// result. An example whose plugin has no page in
 // this build is left out, so no link can lead to a 404.
 const pluginSlugs = new Set(
     searchIndex.items.filter((i: { type: string }) => i.type === 'plugin').map((i: { slug?: string; id?: string }) => i.slug ?? i.id),

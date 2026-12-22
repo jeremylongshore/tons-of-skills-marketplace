@@ -2468,6 +2468,7 @@
       "source": [
         "marketplace/scripts/build-retired-path-redirects.mjs",
         "marketplace/scripts/discover-skills.mjs",
+        "marketplace/scripts/generate-output-gallery.mjs",
         "marketplace/scripts/generate-unified-search.mjs",
         "marketplace/scripts/sync-catalog.mjs"
       ],
@@ -2479,6 +2480,12 @@
             "path": "marketplace/src/data/catalog.json",
             "producers": ["marketplace/scripts/sync-catalog.mjs"],
             "wired_checkers": ["marketplace/scripts/sync-catalog.mjs"]
+          },
+          {
+            "content_drift_gate": true,
+            "path": "marketplace/src/data/output-gallery.json",
+            "producers": ["marketplace/scripts/generate-output-gallery.mjs"],
+            "wired_checkers": ["marketplace/scripts/generate-output-gallery.mjs"]
           },
           {
             "content_drift_gate": true,
@@ -2521,6 +2528,7 @@
       ],
       "source": [
         "marketplace/src/data/catalog.json",
+        "marketplace/src/data/output-gallery.json",
         "marketplace/src/data/retired-path-redirects.json",
         "marketplace/src/data/skills-catalog.json",
         "marketplace/src/data/skills-index.json",
@@ -3433,13 +3441,13 @@
       "values": {
         "coverage": {
           "conditional_envelopes": 46,
-          "containers": 248,
+          "containers": 249,
           "containers_with_sites": 14,
           "counts_overlap": true,
           "jobs": 28,
           "opaque_actions": 75,
-          "run_containers": 173,
-          "unreviewed_run_containers": 159,
+          "run_containers": 174,
+          "unreviewed_run_containers": 160,
           "workflows": 3
         },
         "repository_unbounded_total": null,
