@@ -270,6 +270,11 @@ Follow marketplace/DESIGN.md. In short:
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
 
+- **2026-12-22** — The header has one button, outlined.
+  1. **"Get help setting up"** replaces the "Get help" link and the filled orange "Get Started" button. It links to the services page with the same `nav_teams` placement, so `services_click` counts carry on. It is outlined (`--ink` text and border; filled with `--ink` on hover) because § 4 allows one filled action per page and says services links are never filled; the filled header button broke both rules on every page.
+  2. **"Getting started"** moved to the footer's Resources column, so `/getting-started/` keeps an internal link.
+  3. **The homepage services band** is titled "Want this running in your business?" (`TeamsFit` takes an optional `title`; other pages keep "Want AI doing real work for you?").
+
 - **2026-12-21, later** — The film is back, remade from real runs.
   1. **One skill, three agents.** `granola-commitment-ledger` installed with the same skills.sh command into Claude Code (`-a claude-code`), Codex (`-a codex`) and Grok (`-a universal`; Grok also needs `--trust` to load folder skills), each asked "As of 17 December, which promises from my meetings are overdue?" on the made-up Larkspur notes. Each run ends with `sha256sum out/*.csv` and all three print the same hash. Terminal recordings (VHS) composed in HyperFrames; waits cut or sped up and labelled so; no voice and no music, the words are on screen.
   2. **Player as before**: round play button over the poster, `preload="none"`, chapters, Umami video events (video id `one-skill-any-agent`). "What happens in the video" replaces the transcript because there is no speech. Files: `public/media/one-skill-any-agent.mp4` (about 0.8 MB, 1280×720) and `-poster.jpg`. § 6 now says how a silent film and a product recording meet the rule.
