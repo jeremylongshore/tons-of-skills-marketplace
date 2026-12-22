@@ -36,6 +36,7 @@ Use `Read`, `Glob`, and `Grep` to inspect the repository, adapters, configuratio
 - The Taskade API allows 40 requests per 60 seconds for each IP address. Callers behind one IP share the budget, whatever token they use.
 - Each rate-limited response carries `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset` (whole seconds until the window resets), and legacy `X-Rate-Limit-Limit`, `X-Rate-Limit-Remaining`, and `X-Rate-Limit-Reset` (which can be fractional).
 - Over the limit, the API answers `429 TOO_MANY_REQUESTS` with a `Retry-After` header in seconds.
+- On a workspace of the Free plan, the calls of a personal access token share the daily limit of the hosted MCP calls of that person. Writes stop at 100 calls and reads at 200. The API then answers `429` with `"featureId": "mcp.call.limit.daily"` and `Retry-After`. Calls with an OAuth access token do not count.
 - Batch where the API allows it: `createTask` takes up to 20 tasks per call, and `listTasks` returns up to 1,000 tasks per call.
 
 ## Authentication
@@ -63,6 +64,7 @@ Return observed limit and reset, caller inventory, queue policy, headroom, test 
 
 | Condition | Response |
 |---|---|
+| `429` with `mcp.call.limit.daily` | Stop the job until the daily reset; the wait can be hours. |
 | `429` without `Retry-After` | Wait until `RateLimit-Reset`, else 60 seconds. |
 | Remaining drops faster than own traffic | Another caller shares the IP; coordinate one scheduler. |
 | Queue exceeds freshness target | Batch with `createTask` and `listTasks` limits, or reduce demand. |
