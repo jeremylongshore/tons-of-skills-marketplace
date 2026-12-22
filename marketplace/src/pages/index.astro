@@ -286,7 +286,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                             <strong class="home-status-overdue">{ledger.overdue} overdue</strong>, {ledger.done} done.
                             Status as of {ledger.asOf}.
                         </p>
-                        <details class="home-how">
+                        <details class="home-how" data-demo="meeting-ledger">
                             <summary>How we know this is right</summary>
                             <p>
                                 These are made-up companies from the skill's own test data. The skill's
@@ -365,6 +365,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                                 type="button"
                                 class="install-copy"
                                 data-copy={ANY_AGENT_CMD}
+                                data-step="any-agent"
                                 aria-label="Copy the any-agent install command to your clipboard"
                             >Copy</button>
                         </div>
@@ -383,6 +384,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                                 type="button"
                                 class="install-copy"
                                 data-copy={INSTALL_CMD}
+                                data-step="add-marketplace"
                                 aria-label="Copy the Claude Code install command to your clipboard"
                             >Copy</button>
                         </div>
@@ -437,7 +439,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                                         </tbody>
                                     </table>
                                 </div>
-                                <details class="home-how home-output-how" data-output-how={e.id}>
+                                <details class="home-how home-output-how" data-output-how={e.id} data-demo={e.id}>
                                     <summary>How this was produced</summary>
                                     <p>Run from <a href={`${REPO_TREE}/${e.run.folder}`}>the skill's scripts folder</a> on <a href={`${REPO_TREE}/${e.run.fixtures}`}>its test data</a>:</p>
                                     <pre class="home-output-cmd" tabindex="0" aria-label="Commands"><code>{e.run.commands.join('\n')}</code></pre>
@@ -1239,6 +1241,13 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
     </style>
 
     <script>
+        // Umami events go through the site's trackEvent helper (public/scripts/analytics.js).
+        type Track = (name: string, data?: Record<string, unknown>) => void;
+        const track: Track = (name, data) => {
+            const fn = (window as unknown as { trackEvent?: Track }).trackEvent;
+            if (typeof fn === 'function') fn(name, data);
+        };
+
         // Copy the install command. Falls back to a hidden textarea + execCommand
         // because navigator.clipboard is unavailable on non-secure origins, which
         // includes `astro dev` over a LAN address.
@@ -1263,6 +1272,7 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                 } catch {
                     return; // leave the label alone rather than claim a copy that failed
                 }
+                track('install_copied', { source: 'home', step: btn.dataset.step ?? '' });
                 const original = btn.textContent;
                 btn.dataset.copied = 'true';
                 btn.textContent = 'Copied';
@@ -1273,12 +1283,6 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
             });
         });
 
-        // Umami events go through the site's trackEvent helper (public/scripts/analytics.js).
-        type Track = (name: string, data?: Record<string, unknown>) => void;
-        const track: Track = (name, data) => {
-            const fn = (window as unknown as { trackEvent?: Track }).trackEvent;
-            if (typeof fn === 'function') fn(name, data);
-        };
         // The film: a big play button over the poster, chapters that jump the video, and
         // Umami events. Without JavaScript the button stays hidden and the native controls work.
         const player = document.querySelector<HTMLElement>('[data-tour-player]');
@@ -1344,6 +1348,17 @@ const ANY_AGENT_CMD = `npx skills add jeremylongshore/tons-of-skills-marketplace
                 if ((e.target as HTMLDetailsElement).open) track('video_transcript_open', { video: VIDEO_ID });
             });
         }
+
+        // Which example people open to check (once per example per visit).
+        document.querySelectorAll<HTMLDetailsElement>('details[data-demo]').forEach((d) => {
+            let sent = false;
+            d.addEventListener('toggle', () => {
+                if (d.open && !sent) {
+                    sent = true;
+                    track('demo_expand', { demo: d.dataset.demo ?? '' });
+                }
+            });
+        });
 
         // Which plain-language shortcut people pick (the label text only).
         document.querySelectorAll<HTMLAnchorElement>('[data-shortcut]').forEach((a) => {

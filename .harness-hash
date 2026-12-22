@@ -224,5 +224,5 @@ fcd0f10afc0c18c1012089ba9511abcbf16da5572d6d8a0bc65ff07c8aac1cf1  skills/.curate
 7c6d0af88c63cb864c53092c8a5d66e31eae4882719c2976486a8b470b354327  skills/.curated/snowflake-strong-auth-migration-pilot/eval-spec.yaml
 4f53213f21724766085a7a4d701b5e8ffd4f30782f67880c87bac7077c0f2796  skills/.curated/supabase-known-pitfalls/eval-spec.yaml
 b91ee2d8ee323ac9591cdad232d31dbf639d7d4b2d32cc105dfa4bb05ab83ec8  skills/.curated/validate-skillmd/eval-spec.yaml
-1da2730591143fdc60af27be5dd60d25cbff93c6a73ad2133d63227ac9f7bc75  tests/TESTING.md
+0fca109d2f597fcf15defb3a9312fe5cb57fb46610aac077281616553a141e79  tests/TESTING.md
 d5e9a97c946c3ac4fab3b6d6aa4d493e4907ddf4b833bb1bd5ec1b2fb0425062  tests/fixtures/pnpm-audit/pnpm-9-counts.json

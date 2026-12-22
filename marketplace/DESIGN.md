@@ -243,7 +243,7 @@ On Explore, filters collapse behind one "More filters" control on narrow screens
 
 A card on a phone shows its title and a one-line description. Other metadata sits behind a tap. No horizontal scroll; body copy never below `--text-sm`.
 
-Performance: the gzipped HTML of `/explore/` and `/skills/` stays under 250 KB each (`node scripts/check-performance.mjs --mobile`). Whole-site budgets live in the same script's `BUDGETS`, which is the authority for the numbers.
+Performance: `node scripts/check-performance.mjs` runs on every pull request (the required `marketplace-validation` job). It holds the whole-site budgets (`BUDGETS`) and, through `marketplace/scripts/check-page-weight.mjs`, the first-load weight of each landing page and the homepage's own rules: HTML at most 40 KB gzipped, at most 3 KB of JavaScript that only the homepage loads, and no image, video, audio or frame fetched before the visitor acts except the files on its media list (today, the film's poster). Those two files are the authority for the numbers. The gzipped HTML of `/explore/` and `/skills/` stays under 250 KB each (`--mobile`).
 
 ---
 
@@ -269,6 +269,11 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-22, evening** — Homepage limits in CI, and three more events.
+  1. **The landing-page budgets now block a merge.** `check-page-weight.mjs` existed but ran only in `npm run validate:dist`, which no CI job calls. `check-performance.mjs`, already a step of the required job, now runs it. No workflow file changed.
+  2. **Homepage rules** (§ 9): HTML 40 KB gzipped (measured 12.2 KB), JavaScript only the homepage loads 3 KB (0.9 KB), and a media list for anything fetched before a click. The film's poster is the one entry (80 KB cap, 70.8 KB): a browser fetches a poster on load, so it is listed, not hidden. Anything else that loads media up front fails, and so does a list entry the page no longer uses.
+  3. **Events:** `demo_expand` {demo} when a visitor opens an example's "How we know this is right" or "How this was produced" (once per example per visit), and `install_copied` {source: home, step} on the homepage's two copy buttons, which sent nothing before. `task_shortcut` was already there. `tests/homepage-events.spec.ts` checks all three against a stubbed Umami.
 
 - **2026-12-22, later** — "See what the skills produce" replaces "Picks we run".
   1. **Three real outputs on made-up data**, each from the skill's own scripts: which customer meetings never reached the CRM (`granola-crm-sync-auditor` on the Granola pack's fixtures and a made-up HubSpot export), a buyout model whose 247 formulas were recalculated outside Excel (`excel-lbo-modeler` on its example inputs), and the AI-vendor changes that will break a sample app (`mistral-model-sdk-drift-auditor` on its fixture repository). Each card shows the result table, a summary, and four facts: Changes, Needs, Checked, Not checked. "How this was produced" lists the exact commands, links the scripts and test data, and gives the SHA-256 of the output.
