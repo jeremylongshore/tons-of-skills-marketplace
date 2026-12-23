@@ -51,7 +51,7 @@ my-json-plugin/
   LICENSE
 ```
 
-Use Node22.12+ for this repository workflow. The example pins SDK1.32.1 and TypeScript5.9.3; the SDK's own floor is a separate package fact, not permission to run the full repository on an older Node version. Review dependencies and retain the generated lockfile. Do not install tutorial dependencies into an unrelated project.
+Use Node22.23.4+ for this repository workflow. The example pins SDK1.32.1 and TypeScript5.9.3; the SDK's own floor is a separate package fact, not permission to run the full repository on an older Node version. Review dependencies and retain the generated lockfile. Do not install tutorial dependencies into an unrelated project.
 
 ## Package and compiler configuration
 

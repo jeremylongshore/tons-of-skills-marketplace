@@ -45,7 +45,7 @@ ccpi install devops-automation-pack
 
 ### Development prerequisites
 
-Repository-level development and verification require Node.js `>=22.12.0`
+Repository-level development and verification require Node.js `>=22.23.4`
 and pnpm `>=9.15.9`. The tested Node version is recorded in `.node-version`.
 Run `node scripts/check-node-version.mjs` before installing dependencies when
 working on a fresh checkout. The independently consumable packages retain
