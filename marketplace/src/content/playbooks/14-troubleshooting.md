@@ -239,7 +239,7 @@ npm install</code></pre>
 
 <h3>3. Check Node.js version</h3>
 
-<pre><code class="language-bash"># Repository builds require Node.js 22.12+
+<pre><code class="language-bash"># Repository builds require Node.js 22.23.4+
 node --version
 
 # If outdated, update via nvm
