@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
-    "astro": "7.4.7",
+    "astro": "7.3.3",
     "minisearch": "7.2.0",
     "tailwindcss": "^4.3.0"
   },
@@ -58,6 +58,6 @@
     "undici@>=8.0.0 <8.12.2": "8.12.2"
   },
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=22.12.0"
   }
 }
