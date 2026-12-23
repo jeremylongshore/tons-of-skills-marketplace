@@ -12,7 +12,7 @@ Intent Solutions is a Claude Partner Network Select Services Partner.
 
 [![Release](https://img.shields.io/badge/release-v4.34.0-green)](https://github.com/jeremylongshore/tons-of-skills-marketplace/releases/latest)
 [![CLI](https://img.shields.io/badge/CLI-ccpi-blueviolet?logo=npm)](https://www.npmjs.com/package/@intentsolutionsio/ccpi)
-[![Plugins](https://img.shields.io/badge/plugins-430-blue)](https://tonsofskills.com/explore)
+[![Plugins](https://img.shields.io/badge/plugins-431-blue)](https://tonsofskills.com/explore)
 [![Skills](https://img.shields.io/badge/skills-2693-green)](https://tonsofskills.com/skills)
 [![GitHub Stars](https://img.shields.io/github/stars/jeremylongshore/tons-of-skills-marketplace?style=social)](https://github.com/jeremylongshore/tons-of-skills-marketplace)
 [![skills.sh](https://skills.sh/b/jeremylongshore/tons-of-skills-marketplace)](https://skills.sh/jeremylongshore/tons-of-skills-marketplace)
@@ -62,7 +62,7 @@ Every number below names the cohort it counts and the command that reproduces it
 
 | Count | Cohort                                 | Reproduce with                                                                                                          |
 | ----: | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-|   430 | catalog plugins (catalog-entry cohort) | `node scripts/generate-readme-toc.mjs` over `marketplace.extended.json`                                                 |
+|   431 | catalog plugins (catalog-entry cohort) | `node scripts/generate-readme-toc.mjs` over `marketplace.extended.json`                                                 |
 | 2,693 | marketplace-visible skills (distinct)  | `node -e "import('./scripts/corpus-resolver.mjs').then(m=>console.log(m.resolveCorpus('marketplace-visible').length))"` |
 |   355 | agent definitions in plugins           | `git ls-files 'plugins/**' \| grep '/agents/.*\.md'`                                                                    |
 |    19 | plugin categories                      | `ls -d plugins/*/`                                                                                                      |
@@ -135,7 +135,7 @@ The 19 categories below link into the live marketplace. Plugin counts are the ca
 | ⚡  | [Performance](https://tonsofskills.com/plugins#performance)         |      25 |
 | ✅  | [Productivity](https://tonsofskills.com/plugins#productivity)       |      28 |
 | 🎁  | [SaaS Skill Packs](https://tonsofskills.com/plugins#saas-packs)     |      96 |
-| 🔐  | [Security](https://tonsofskills.com/plugins#security)               |      28 |
+| 🔐  | [Security](https://tonsofskills.com/plugins#security)               |      29 |
 | ✨  | [Skill Enhancers](https://tonsofskills.com/plugins#skill-enhancers) |      10 |
 | 🧪  | [Testing](https://tonsofskills.com/plugins#testing)                 |      28 |
 | 📁  | [Analytics](https://tonsofskills.com/plugins#analytics)             |       1 |

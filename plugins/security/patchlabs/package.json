@@ -1,0 +1,34 @@
+{
+  "name": "@intentsolutionsio/patchlabs",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks. Runs the free PatchLabs checks, explains findings in plain English and drafts a fix migration you approve.",
+  "keywords": [
+    "security",
+    "supabase",
+    "rls",
+    "lovable",
+    "data-leak",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/security/patchlabs"
+  },
+  "homepage": "https://tonsofskills.com/plugins/patchlabs",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "PatchLabs",
+    "email": "manraj@patchlabs.dev",
+    "url": "https://patchlabs.dev"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

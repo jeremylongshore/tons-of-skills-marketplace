@@ -899,6 +899,18 @@
         "agents/coach.md": "sha256:8ff82a4ab6a2adc6d807f0bb0ed6709008236f1804ce4c42761d61906792dfda"
       }
     },
+    "patchlabs": {
+      "repo": "manra399/patchlabs-claude-plugin",
+      "resolved_ref": "92df006e8cf69f87a47c04794e097c0410bda3f8",
+      "locked_at": "2026-12-23T23:14:58.077Z",
+      "files": {
+        ".claude-plugin/plugin.json": "sha256:d25b174cf646deba9f8b3b183ef64f9faf3aef17031aae65673eb85c4d8ad369",
+        "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "README.md": "sha256:af57357ee50fb2d14304b63248f43c8345efc3ee71190377fa28a96d170497b7",
+        "skills/patchlabs-leak-check/SKILL.md": "sha256:be9f01850c09739bff3d83d7be0b16ee45511572bbd7b4146116ccfc2c927b61",
+        "skills/patchlabs-leak-check/references/fixes.md": "sha256:26e5cfc19d4cb2bd053d16dc23dc9fcd0391244d5c8b77f82275a5321a18da9e"
+      }
+    },
     "portaljs": {
       "repo": "datopian/portaljs",
       "resolved_ref": "d5c096aa6a4c24c19f28d112400d0489b18aeaf8",
