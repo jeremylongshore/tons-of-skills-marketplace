@@ -13,11 +13,14 @@ const repoRoot = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 
 test('accepts the repository minimum and newer Node releases', () => {
   assert.equal(isSupportedNodeVersion(MIN_NODE_VERSION), true);
-  assert.equal(isSupportedNodeVersion('22.12.1'), true);
+  assert.equal(isSupportedNodeVersion('22.23.5'), true);
+  assert.equal(isSupportedNodeVersion('22.24.0'), true);
   assert.equal(isSupportedNodeVersion('23.0.0'), true);
 });
 
 test('rejects Node versions below the repository minimum', () => {
+  assert.equal(isSupportedNodeVersion('22.23.3'), false);
+  assert.equal(isSupportedNodeVersion('22.12.0'), false);
   assert.equal(isSupportedNodeVersion('22.11.9'), false);
   assert.equal(isSupportedNodeVersion('20.20.2'), false);
   assert.equal(isSupportedNodeVersion('not-a-version'), false);
@@ -29,7 +32,7 @@ test('rejects Node versions below the repository minimum', () => {
 test('reports an actionable failure for an unsupported runtime', () => {
   assert.throws(
     () => assertSupportedNodeVersion('20.20.2'),
-    /Node\.js 20\.20\.2 is not supported.*require Node\.js >= 22\.12\.0.*\.node-version/,
+    /Node\.js 20\.20\.2 is not supported.*require Node\.js >= 22\.23\.4.*\.node-version/,
   );
 });
 
@@ -72,7 +75,7 @@ test('onboarding and repository troubleshooting recommend the repository Node li
     'marketplace/src/content/playbooks/14-troubleshooting.md',
   ]) {
     const source = readFileSync(join(repoRoot, path), 'utf8');
-    assert.match(source, /22\.12/, path);
+    assert.ok(source.includes(MIN_NODE_VERSION), `${path} names the .node-version floor`);
     assert.match(source, /nvm install 22/, path);
     assert.match(source, /nvm use 22/, path);
     assert.doesNotMatch(source, /nvm (?:install|use) (?:18|20)\b/, path);
