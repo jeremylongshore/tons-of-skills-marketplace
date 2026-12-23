@@ -189,15 +189,16 @@ def test_commit_and_pr_steps_are_not_gated_on_quarantine_count() -> None:
         "source (see #1164 — this caused a two-week outage). Drifted content "
         "cannot reach the working tree anyway, which the tests above pin, so "
         "the gate blocks only clean sources. Use the `Flag quarantined drift` "
-        "step to fail the run instead."
+        "step to report the held sources instead."
     )
 
 
 def test_drift_is_still_flagged_loudly() -> None:
-    """Removing the gate must not make drift silent.
+    """A hold is reported, never silent, and never fails the run.
 
-    The quarantine still has to red-fail the run and name the drifted sources;
-    only the collateral damage to other sources was removed.
+    Owner decision D14 (2026-12-06): only a supply-chain refusal or a partial
+    sync fails the run. A hold must still be named in the run and in one
+    maintained issue, or a green run would hide it.
     """
     doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
     steps = doc["jobs"]["sync"]["steps"]
@@ -207,10 +208,27 @@ def test_drift_is_still_flagged_loudly() -> None:
     assert "quarantined !=" in str(flag.get("if", "")), (
         "The drift-flagging step must still trigger on a non-zero quarantine count."
     )
-    assert "exit 1" in flag.get("run", ""), (
-        "The drift-flagging step must still fail the run — a quarantine that "
-        "reports success is indistinguishable from a clean run."
+    assert "exit 1" not in flag.get("run", ""), (
+        "A held source must not fail the run; only REFUSED or partial syncs do."
     )
+    assert "::warning::" in flag.get("run", "")
+    assert "$QUARANTINED_SOURCES" in flag.get("run", "")
+
+    names = [s.get("name") for s in steps]
+    issue = steps[names.index("Update the held-sources issue")]
+    assert "held-sources-issue.sh" in issue.get("run", "")
+    assert names.index("Update the held-sources issue") > names.index("Flag quarantined drift")
+
+
+def test_refused_and_partial_syncs_still_fail_the_run() -> None:
+    """Relaxing the hold step must not relax the security or partial-sync steps."""
+    doc = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    steps = {s.get("name"): s for s in doc["jobs"]["sync"]["steps"]}
+    for name in (
+        "Flag REFUSED sources (supply-chain security event)",
+        "Flag partial sync",
+    ):
+        assert "exit 1" in steps[name].get("run", ""), f"{name} must fail the run."
 
 
 def test_scheduled_workflow_alerts_on_failure() -> None:
