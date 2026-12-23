@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  semver@>=7.0.0 <7.8.6: 7.8.6
+
 importers:
 
   .:
@@ -19,11 +22,11 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(vitest@4.1.12)
       vite:
-        specifier: 6.4.4
-        version: 6.4.4
+        specifier: 6.4.6
+        version: 6.4.6
       vitest:
         specifier: 4.1.12
-        version: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.4)
+        version: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6)
 
 packages:
 
@@ -577,8 +580,8 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -625,8 +628,8 @@ packages:
   universal-user-agent@6.0.1:
     resolution: {integrity: sha512-yCzhz6FN2wU1NiiQRogkTQszlQSlpWaw8SvVegAc+bDxbzHgh1vX8uIe8OYyMH6DwH+sdTJsgMl36+mSMdRJIQ==}
 
-  vite@6.4.4:
-    resolution: {integrity: sha512-xGjU/SyjeNyb0E4KxXBvYz/1C+3JXuujvf2hXNOtnlcE+58o5ajd9N2/n2VhkiJvpCP2qQasnUpx5PXNeI+p1Q==}
+  vite@6.4.6:
+    resolution: {integrity: sha512-RtsraAwEG68idOA6iUOoIpOlcSKROnf815aIq9qHTSrDNpLoBrBa12suyfcEd8qn0xwOVQI1Yhm1GbmTjF600A==}
     engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
     hasBin: true
     peerDependencies:
@@ -984,7 +987,7 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.4)
+      vitest: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6)
 
   '@vitest/expect@4.1.12':
     dependencies:
@@ -995,13 +998,13 @@ snapshots:
       chai: 6.3.0
       tinyrainbow: 3.2.0
 
-  '@vitest/mocker@4.1.12(vite@6.4.4)':
+  '@vitest/mocker@4.1.12(vite@6.4.6)':
     dependencies:
       '@vitest/spy': 4.1.12
       estree-walker: 3.0.3
       magic-string: 0.30.21
     optionalDependencies:
-      vite: 6.4.4
+      vite: 6.4.6
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -1030,7 +1033,7 @@ snapshots:
       sirv: 3.0.2
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vitest: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.4)
+      vitest: 4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6)
 
   '@vitest/utils@4.1.12':
     dependencies:
@@ -1133,7 +1136,7 @@ snapshots:
 
   make-dir@4.0.0:
     dependencies:
-      semver: 7.8.5
+      semver: 7.8.6
 
   mrmime@2.0.1: {}
 
@@ -1189,7 +1192,7 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.63.1
       fsevents: 2.3.3
 
-  semver@7.8.5: {}
+  semver@7.8.6: {}
 
   siginfo@2.0.0: {}
 
@@ -1224,7 +1227,7 @@ snapshots:
 
   universal-user-agent@6.0.1: {}
 
-  vite@6.4.4:
+  vite@6.4.6:
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.7)
@@ -1235,10 +1238,10 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  vitest@4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.4):
+  vitest@4.1.12(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(vite@6.4.6):
     dependencies:
       '@vitest/expect': 4.1.12
-      '@vitest/mocker': 4.1.12(vite@6.4.4)
+      '@vitest/mocker': 4.1.12(vite@6.4.6)
       '@vitest/pretty-format': 4.1.12
       '@vitest/runner': 4.1.12
       '@vitest/snapshot': 4.1.12
@@ -1255,7 +1258,7 @@ snapshots:
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
       tinyrainbow: 3.2.0
-      vite: 6.4.4
+      vite: 6.4.6
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)

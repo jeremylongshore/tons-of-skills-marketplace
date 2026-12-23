@@ -48,8 +48,12 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Resolve archiver — available in both root and marketplace node_modules
 const require = createRequire(join(ROOT, 'marketplace', 'package.json'));
-const archiver = require('archiver');
-const ARCHIVER_VERSION = require('archiver/package.json').version;
+// archiver 8 is an ES module that exports archive classes and does not export its
+// package.json, so the version (part of the zip cache key) is read from beside its entry point.
+const { ZipArchive } = require('archiver');
+const ARCHIVER_VERSION = JSON.parse(
+  readFileSync(join(dirname(require.resolve('archiver')), 'package.json'), 'utf8'),
+).version;
 const ZLIB_LEVEL = 6;
 // Fixed entry date: with sorted entries this makes every zip a pure function of
 // its entries, which is what lets the cache below reuse one byte for byte.
@@ -268,7 +272,7 @@ function addDirToArchive(dirPath, archivePrefix, archiveName, context) {
 
 async function writeArchive(entries, outputPath) {
   const output = createWriteStream(outputPath);
-  const archive = archiver('zip', { zlib: { level: ZLIB_LEVEL } });
+  const archive = new ZipArchive({ zlib: { level: ZLIB_LEVEL } });
   const done = new Promise((res, rej) => {
     output.on('close', res);
     output.on('error', rej);
