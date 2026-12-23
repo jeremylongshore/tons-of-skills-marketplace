@@ -24,7 +24,7 @@
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.1",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "simple-git": "^4.0.2",
     "zod": "^4.6.6"
   },
@@ -35,7 +35,7 @@
     "eslint": "^9.39.4",
     "tsx": "^4.22.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.60.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "4.1.11"
   }
 }

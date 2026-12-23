@@ -64,7 +64,9 @@
   "pnpm": {
     "overrides": {
       "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
-      "hono@<4.13.11": "4.13.13",
+      "hono@<4.13.26": "4.13.26",
+      "@hono/node-server@<2.1.6": "2.1.6",
+      "qs@<6.16.1": "6.16.1",
       "body-parser@>=2.0.0 <2.4.0": "2.4.0",
       "express-rate-limit>ip-address": "10.7.4",
       "ajv>fast-uri": "3.1.9"
