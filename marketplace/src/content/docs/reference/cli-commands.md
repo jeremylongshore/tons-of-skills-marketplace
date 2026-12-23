@@ -34,7 +34,7 @@ ccpi --version
 ccpi --help
 ```
 
-Node.js 22+ is required by the standalone package. Repository commands require Node 22.12+. A global install or `npx` invocation executes package code; choose the package version and trust boundary deliberately.
+Node.js 22+ is required by the standalone package. Repository commands require Node 22.23.4+. A global install or `npx` invocation executes package code; choose the package version and trust boundary deliberately.
 
 ## Guided marketplace workflows
 
