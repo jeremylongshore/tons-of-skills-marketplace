@@ -91,3 +91,20 @@ test('the docs hub and Cowork pack list carry no typed catalog totals', () => {
 test('the Learn page links to the vendor guides', () => {
   assert.match(read('src/pages/learning/index.astro'), /href="\/learn\/"/);
 });
+
+test('llms.txt follows the llmstxt.org shape and prints no typed catalog totals', () => {
+  const text = read('public/llms.txt');
+  const lines = text.split('\n');
+  assert.match(lines[0], /^# \S/, 'starts with a one-line site name');
+  assert.match(lines[2], /^> \S/, 'summary blockquote follows the name');
+  assert.equal(lines.filter((line) => line.startsWith('# ')).length, 1, 'exactly one H1');
+  const sections = lines.filter((line) => line.startsWith('## '));
+  assert.equal(sections.at(-1), '## Optional', 'ends with the Optional section');
+  const items = lines.filter((line) => line.startsWith('- '));
+  assert.ok(items.length > 0);
+  for (const item of items) {
+    assert.match(item, /^- \[[^\]]+\]\(https:\/\/[^)\s]+\)(: .+)?$/, `list item is a link: ${item}`);
+  }
+  assert.doesNotMatch(text, /[\u2013\u2014]/, 'no em or en dashes');
+  assert.doesNotMatch(text, /\b\d[\d,]*\+? (skills|plugins|agents|categories)\b/i, 'no typed catalog totals');
+});
