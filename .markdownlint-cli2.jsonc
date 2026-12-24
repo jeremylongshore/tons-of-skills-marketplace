@@ -137,6 +137,7 @@
     "plugins/mcp/dolt-mcp-vcs/**",
     "plugins/mcp/governed-second-brain/**",
     "plugins/mcp/pr-to-spec/**",
+    "plugins/mcp/publora/**",
     "plugins/mcp/servicegraph/**",
     "plugins/mcp/slack-channel/**",
     "plugins/mcp/x-bug-triage/**",
