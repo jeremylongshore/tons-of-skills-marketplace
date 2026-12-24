@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@hono/node-server': 2.1.6
-  '@intentsolutions/core': 0.10.0
+  '@intentsolutions/core': 0.14.0
   ajv>fast-uri: 3.1.9
   axios: 1.22.0
   browserslist: 4.28.7
@@ -74,8 +74,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       '@intentsolutions/core':
-        specifier: 0.10.0
-        version: 0.10.0
+        specifier: 0.14.0
+        version: 0.14.0
       '@intentsolutions/jrig-cli':
         specifier: 0.3.0
         version: 0.3.0(bun-types@1.3.11)
@@ -1997,8 +1997,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@intentsolutions/core@0.10.0':
-    resolution: {integrity: sha512-6IF/A5qqrUdA/L4HB6YLd2/7+T3fA/1gY7rX1izkIhrx1E5+4XL/O3MIXvJafobQztPnm6ItYHbHLV1EpLnYOg==}
+  '@intentsolutions/core@0.14.0':
+    resolution: {integrity: sha512-WW+5aXrq+Nk49tkCyDoP0J3CkrPHxbPcy50IOXQQl9UVX+L9F0+Xy2mxNIjc487szZheYhK5f8PPd8warB0q2A==}
     engines: {node: '>=20.0.0', pnpm: '>=9.0.0'}
 
   '@intentsolutions/jrig-cli@0.3.0':
@@ -2009,7 +2009,7 @@ packages:
   '@intentsolutions/refiner-core@0.4.0':
     resolution: {integrity: sha512-TzfOxg5lB4+3eVvLmhXTLKUnvzhIKDfhIUHAqeraK9Q63WdqaD1VKmsBDzgKpbsIekIb0GW+HyIgM1/H74jOgw==}
     peerDependencies:
-      '@intentsolutions/core': 0.10.0
+      '@intentsolutions/core': 0.14.0
 
   '@intentsolutions/refiner@0.4.0':
     resolution: {integrity: sha512-+p4MYpqJ2iJb8yvfA3qJKbkaiK8/OZykDCh7aRrxzsiX7fq1MlwSDgfzVqj2dFhaWTppKpyjYLiGvvR06FJZcA==}
@@ -7069,14 +7069,14 @@ snapshots:
 
   '@intentsolutions/audit-harness@1.4.0': {}
 
-  '@intentsolutions/core@0.10.0':
+  '@intentsolutions/core@0.14.0':
     dependencies:
       zod: 4.6.6
 
   '@intentsolutions/jrig-cli@0.3.0(bun-types@1.3.11)':
     dependencies:
-      '@intentsolutions/core': 0.10.0
-      '@intentsolutions/refiner': 0.4.0(@intentsolutions/core@0.10.0)
+      '@intentsolutions/core': 0.14.0
+      '@intentsolutions/refiner': 0.4.0(@intentsolutions/core@0.14.0)
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/sdk-trace-base': 2.11.0(@opentelemetry/api@1.9.1)
       better-sqlite3: 13.0.3
@@ -7115,14 +7115,14 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@intentsolutions/refiner-core@0.4.0(@intentsolutions/core@0.10.0)':
+  '@intentsolutions/refiner-core@0.4.0(@intentsolutions/core@0.14.0)':
     dependencies:
-      '@intentsolutions/core': 0.10.0
+      '@intentsolutions/core': 0.14.0
       zod: 4.6.6
 
-  '@intentsolutions/refiner@0.4.0(@intentsolutions/core@0.10.0)':
+  '@intentsolutions/refiner@0.4.0(@intentsolutions/core@0.14.0)':
     dependencies:
-      '@intentsolutions/refiner-core': 0.4.0(@intentsolutions/core@0.10.0)
+      '@intentsolutions/refiner-core': 0.4.0(@intentsolutions/core@0.14.0)
       commander: 15.0.0
     transitivePeerDependencies:
       - '@intentsolutions/core'

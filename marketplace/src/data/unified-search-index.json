@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 432,
-    "totalSkills": 2710,
+    "totalPlugins": 431,
+    "totalSkills": 2701,
     "totalDocs": 25,
-    "totalItems": 3167,
+    "totalItems": 3157,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -379,18 +379,6 @@
       "mcp__governed-brain__brain_search",
       "mcp__governed-brain__brain_status",
       "mcp__governed-brain__brain_transition",
-      "mcp__plugin_publora_publora__account_context",
-      "mcp__plugin_publora_publora__get_post",
-      "mcp__plugin_publora_publora__list_connections",
-      "mcp__plugin_publora_publora__list_posts",
-      "mcp__plugin_publora_publora__post_stats",
-      "mcp__plugin_publora_publora__profile_stats",
-      "mcp__publora__account_context",
-      "mcp__publora__get_post",
-      "mcp__publora__list_connections",
-      "mcp__publora__list_posts",
-      "mcp__publora__post_stats",
-      "mcp__publora__profile_stats",
       "mcp__servicegraph__check_filter",
       "mcp__servicegraph__describe_dataset",
       "mcp__servicegraph__get_credit_balance",
@@ -1043,7 +1031,6 @@
       "inference",
       "infrastructure",
       "input-validation",
-      "instagram",
       "instantly",
       "institutional",
       "insurance",
@@ -1120,7 +1107,6 @@
       "lime",
       "lindy",
       "linear",
-      "linkedin",
       "linkerd",
       "linktree",
       "linter",
@@ -1394,7 +1380,6 @@
       "proxy-network",
       "pub-sub",
       "publishing",
-      "publora",
       "pull-request",
       "pulumi",
       "push-based",
@@ -1493,7 +1478,6 @@
       "scanning",
       "scenarios",
       "schedule",
-      "scheduling",
       "schema",
       "scorecard",
       "scraper",
@@ -1662,7 +1646,6 @@
       "throttling",
       "throughput",
       "thumbnails",
-      "tiktok",
       "time-series",
       "timezone",
       "titles",
@@ -1803,8 +1786,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 50,
-    "communityContributors": 40
+    "communityPlugins": 49,
+    "communityContributors": 39
   },
   "items": [
     {
@@ -3758,7 +3741,7 @@
         "email": "[email protected]"
       },
       "authorType": "official",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -7380,7 +7363,7 @@
         "email": "[email protected]"
       },
       "authorType": "official",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -15105,40 +15088,6 @@
       "searchText": "fiscal odoo spanish accounting and tax in odoo - invoices with the right vat and withholding, bank reconciliation and models 303, 111 and 349, always as drafts business-tools odoo contabilidad fiscalidad iva irpf modelo-303 modelo-111 modelo-349 conciliacion-bancaria pgc espana mcp"
     },
     {
-      "type": "plugin",
-      "id": "publora",
-      "slug": "publora",
-      "name": "publora",
-      "displayName": "publora",
-      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
-      "category": "mcp",
-      "keywords": [
-        "publora",
-        "social-media",
-        "scheduling",
-        "mcp",
-        "linkedin",
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "author": {
-        "name": "Publora",
-        "url": "https://publora.com",
-        "email": "support@publora.com"
-      },
-      "authorType": "community",
-      "version": "1.0.10",
-      "isFeatured": false,
-      "isNew": false,
-      "badges": [],
-      "skillCount": 9,
-      "verificationScore": 98,
-      "verificationGrade": "A",
-      "verificationBadge": "gold",
-      "searchText": "publora draft, schedule and publish social posts to linkedin, x, instagram, threads, tiktok, youtube, facebook, bluesky, mastodon and telegram through the publora mcp server mcp publora social-media scheduling mcp linkedin instagram tiktok youtube"
-    },
-    {
       "type": "skill",
       "id": "coreweave-gpu-cost-leak-hunter",
       "slug": "coreweave-gpu-cost-leak-hunter",
@@ -17909,7 +17858,7 @@
         "Bash(openssl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20766,7 +20715,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20787,7 +20736,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20809,7 +20758,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -21374,35 +21323,6 @@
         "category": "productivity"
       },
       "searchText": "blog-topic-research build a deduplicated editorial backlog from current, traceable demand and authoritative product evidence. use when deciding which long-tail topics are worth writing before drafting begins. trigger with \"research blog topics\" or \"find evidence-backed content ideas\". productivity read websearch webfetch write edit "
-    },
-    {
-      "type": "skill",
-      "id": "bluesky-post",
-      "slug": "bluesky-post",
-      "name": "bluesky-post",
-      "description": "Use when the user wants to post or schedule to Bluesky through Publora. Handles the 300-character cap, auto-detected hashtags and links, up to 4 images, and videos. Alt text cannot be set through the API. Needs a Bluesky app password, never the main password. Not for Mastodon (use social-post). Trigger with \"post this to Bluesky\", \"schedule a Bluesky post\", \"share on bsky\" or \"cross-post to Bluesky\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "bluesky-post use when the user wants to post or schedule to bluesky through publora. handles the 300-character cap, auto-detected hashtags and links, up to 4 images, and videos. alt text cannot be set through the api. needs a bluesky app password, never the main password. not for mastodon (use social-post). trigger with \"post this to bluesky\", \"schedule a bluesky post\", \"share on bsky\" or \"cross-post to bluesky\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
     },
     {
       "type": "skill",
@@ -23535,7 +23455,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -23580,7 +23500,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -27543,7 +27463,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -27657,7 +27577,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -30897,7 +30817,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31012,7 +30932,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31078,7 +30998,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31098,7 +31018,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31119,7 +31039,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31139,7 +31059,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31185,7 +31105,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31276,7 +31196,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31320,7 +31240,7 @@
         "Bash(openssl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31341,7 +31261,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -35625,7 +35545,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -39796,7 +39716,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -43203,35 +43123,6 @@
         "category": "ai-agency"
       },
       "searchText": "ink-seo seo strategy and keyword research — build topic clusters, keyword gap analysis, on-page audit, and prioritized seo roadmap. use when asked to \"improve our seo\", \"do keyword research\", \"build a topic cluster\", or \"why aren't we ranking\". ai-agency read bash glob grep webfetch websearch askuserquestion "
-    },
-    {
-      "type": "skill",
-      "id": "instagram-post",
-      "slug": "instagram-post",
-      "name": "instagram-post",
-      "description": "Use when the user wants to post or schedule to Instagram through Publora: a single image, a 2-10 image carousel, a Reel or a Story. Requires a Business account and an image or video; text-only posts are rejected by the API. Not for Threads (use threads-post). Trigger with \"post this to Instagram\", \"schedule an Instagram reel\", \"make an Instagram carousel\" or \"share an IG story\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "instagram-post use when the user wants to post or schedule to instagram through publora: a single image, a 2-10 image carousel, a reel or a story. requires a business account and an image or video; text-only posts are rejected by the api. not for threads (use threads-post). trigger with \"post this to instagram\", \"schedule an instagram reel\", \"make an instagram carousel\" or \"share an ig story\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
     },
     {
       "type": "skill",
@@ -48329,64 +48220,6 @@
     },
     {
       "type": "skill",
-      "id": "linkedin-analytics",
-      "slug": "linkedin-analytics",
-      "name": "linkedin-analytics",
-      "description": "Analyze LinkedIn performance and manage engagement through Publora. Use when the user asks how a LinkedIn post or account performed (impressions, reach, reactions, comments, reshares, follower growth) or wants to react, comment, reshare or resolve an @mention. Statistics run over the REST API, engagement over MCP tools. Not for creating posts (use linkedin-post). Trigger with \"how did my LinkedIn post do\", \"LinkedIn impressions\", \"LinkedIn follower growth\", \"like this LinkedIn post\" or \"comment on this LinkedIn post\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "linkedin-analytics analyze linkedin performance and manage engagement through publora. use when the user asks how a linkedin post or account performed (impressions, reach, reactions, comments, reshares, follower growth) or wants to react, comment, reshare or resolve an @mention. statistics run over the rest api, engagement over mcp tools. not for creating posts (use linkedin-post). trigger with \"how did my linkedin post do\", \"linkedin impressions\", \"linkedin follower growth\", \"like this linkedin post\" or \"comment on this linkedin post\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
-    },
-    {
-      "type": "skill",
-      "id": "linkedin-post",
-      "slug": "linkedin-post",
-      "name": "linkedin-post",
-      "description": "Use when the user wants to publish or schedule a LinkedIn post through Publora: text, a multi-image grid, a video, a PDF document, or @mentions. Not for analytics, reactions, comments or reshares (use linkedin-analytics), and not for other platforms. Trigger with \"post this to LinkedIn\", \"schedule a LinkedIn post\" or \"share this PDF on LinkedIn\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "linkedin-post use when the user wants to publish or schedule a linkedin post through publora: text, a multi-image grid, a video, a pdf document, or @mentions. not for analytics, reactions, comments or reshares (use linkedin-analytics), and not for other platforms. trigger with \"post this to linkedin\", \"schedule a linkedin post\" or \"share this pdf on linkedin\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
-    },
-    {
-      "type": "skill",
       "id": "linktree-ci-integration",
       "slug": "linktree-ci-integration",
       "name": "linktree-ci-integration",
@@ -50864,7 +50697,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -57519,7 +57352,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -59692,7 +59525,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -61569,7 +61402,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -64679,7 +64512,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -67290,35 +67123,6 @@
         "category": "saas-packs"
       },
       "searchText": "snowflake-strong-auth-migration-pilot pilot a snowflake authentication modernization without lockouts or credential exposure. inventory person, service, and legacy_service users; map named workloads to wif, key pair, oauth, or bounded pat; and audit managed mcp/oauth session controls. use when replacing snowflake passwords, reviewing service identities, planning workload identity federation, or scoping mcp oauth. trigger with phrases like \"snowflake auth migration\", \"service user password\", \"snowflake wif\", \"key pair rotation\", or \"mcp oauth role scope\". saas-packs read bash(python3:*) "
-    },
-    {
-      "type": "skill",
-      "id": "social-post",
-      "slug": "social-post",
-      "name": "social-post",
-      "description": "Use when the user wants to post or schedule to YouTube, a Facebook Page or Mastodon through Publora. YouTube needs a video on every post, Facebook publishes to Pages only, Mastodon caps at 500 characters. Not for the platforms that have their own skill. Trigger with \"upload this video to YouTube\", \"post to my Facebook page\" or \"toot this on Mastodon\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "social-post use when the user wants to post or schedule to youtube, a facebook page or mastodon through publora. youtube needs a video on every post, facebook publishes to pages only, mastodon caps at 500 characters. not for the platforms that have their own skill. trigger with \"upload this video to youtube\", \"post to my facebook page\" or \"toot this on mastodon\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
     },
     {
       "type": "skill",
@@ -70093,35 +69897,6 @@
     },
     {
       "type": "skill",
-      "id": "telegram-post",
-      "slug": "telegram-post",
-      "name": "telegram-post",
-      "description": "Use when the user wants to post or schedule to a Telegram channel or group through Publora, using a bot. Covers Telegram markdown, silent delivery, link previews and forward protection. Bot API caps media captions at 1,024 characters and videos at 50 MB. Not for other platforms (each has its own skill). Trigger with \"post this to my Telegram channel\", \"schedule a Telegram message\" or \"send this to our Telegram group\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "telegram-post use when the user wants to post or schedule to a telegram channel or group through publora, using a bot. covers telegram markdown, silent delivery, link previews and forward protection. bot api caps media captions at 1,024 characters and videos at 50 mb. not for other platforms (each has its own skill). trigger with \"post this to my telegram channel\", \"schedule a telegram message\" or \"send this to our telegram group\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
-    },
-    {
-      "type": "skill",
       "id": "terms-generator",
       "slug": "terms-generator",
       "name": "terms-generator",
@@ -70258,35 +70033,6 @@
     },
     {
       "type": "skill",
-      "id": "threads-post",
-      "slug": "threads-post",
-      "name": "threads-post",
-      "description": "Create and schedule Threads posts, multi-part chains, image carousels and reply control via Publora MCP. Use when the user wants to post to Meta's Threads, including long content that Publora splits into a connected chain of replies past 500 characters. Not for Instagram (use instagram-post) or X threads (use x-post). Trigger with \"post this to Threads\", \"schedule a Threads post\" or \"turn this into a Threads chain\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "threads-post create and schedule threads posts, multi-part chains, image carousels and reply control via publora mcp. use when the user wants to post to meta's threads, including long content that publora splits into a connected chain of replies past 500 characters. not for instagram (use instagram-post) or x threads (use x-post). trigger with \"post this to threads\", \"schedule a threads post\" or \"turn this into a threads chain\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
-    },
-    {
-      "type": "skill",
       "id": "throttling-apis",
       "slug": "throttling-apis",
       "name": "throttling-apis",
@@ -70307,35 +70053,6 @@
         "category": "api-development"
       },
       "searchText": "throttling-apis implement api throttling policies to protect backend services from overload. use when controlling api request rates. trigger with phrases like \"throttle api\", \"control request rate\", or \"add throttling\". api-development read write edit grep glob bash(api:throttle-*) "
-    },
-    {
-      "type": "skill",
-      "id": "tiktok-post",
-      "slug": "tiktok-post",
-      "name": "tiktok-post",
-      "description": "Use when the user wants to upload or schedule a TikTok video through Publora, with privacy, comment, duet, stitch and commercial-disclosure settings. Video runs 3 seconds to 10 minutes at 23+ FPS; carousels take up to 35 images. Unaudited apps can publish private videos only. Not for Reels (use instagram-post). Trigger with \"post this video to TikTok\", \"schedule a TikTok\" or \"make a TikTok photo carousel\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "tiktok-post use when the user wants to upload or schedule a tiktok video through publora, with privacy, comment, duet, stitch and commercial-disclosure settings. video runs 3 seconds to 10 minutes at 23+ fps; carousels take up to 35 images. unaudited apps can publish private videos only. not for reels (use instagram-post). trigger with \"post this video to tiktok\", \"schedule a tiktok\" or \"make a tiktok photo carousel\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
     },
     {
       "type": "skill",
@@ -70921,7 +70638,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -72072,16 +71789,15 @@
       "allowedTools": [
         "Read",
         "WebFetch",
-        "WebSearch",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.24.0",
+      "version": "1.25.0",
       "parentPlugin": {
         "name": "cors-policy-validator",
         "category": "security"
       },
-      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch websearch grep "
+      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch grep "
     },
     {
       "type": "skill",
@@ -75734,35 +75450,6 @@
         "category": "mcp"
       },
       "searchText": "x-bug-triage analyze bounded public x data through the live intake tools, then exercise the repository's local heuristic, synthetic evidence, routing, draft, and command contracts with explicit prototype labels. use when evaluating this triage system or collecting an approved x sample. trigger with \"/x-bug-triage\". mcp read bash(bun:*) mcp__triage__resolve_username mcp__triage__fetch_mentions mcp__triage__search_recent mcp__triage__search_archive mcp__triage__fetch_conversation mcp__triage__fetch_quote_tweets mcp__triage__search_issues mcp__triage__inspect_recent_commits mcp__triage__inspect_code_paths mcp__triage__check_recent_deploys mcp__triage__lookup_service_owner mcp__triage__lookup_oncall mcp__triage__parse_codeowners mcp__triage__lookup_recent_assignees mcp__triage__lookup_recent_committers mcp__triage__create_draft_issue mcp__triage__check_existing_issues mcp__triage__confirm_and_file mcp__triage__parse_review_command "
-    },
-    {
-      "type": "skill",
-      "id": "x-post",
-      "slug": "x-post",
-      "name": "x-post",
-      "description": "Use when the user wants to post or schedule to X (Twitter) through Publora, including threads auto-split past 280 characters, up to 4 images, or a video up to 140 seconds. X needs a paid Publora plan. Not for Threads or Bluesky (each has its own skill). Trigger with \"tweet this\", \"post this to X\", \"schedule an X thread\" or \"turn this into a Twitter thread\".",
-      "category": "mcp",
-      "allowedTools": [
-        "mcp__plugin_publora_publora__account_context",
-        "mcp__plugin_publora_publora__list_connections",
-        "mcp__plugin_publora_publora__list_posts",
-        "mcp__plugin_publora_publora__get_post",
-        "mcp__plugin_publora_publora__post_stats",
-        "mcp__plugin_publora_publora__profile_stats",
-        "mcp__publora__account_context",
-        "mcp__publora__list_connections",
-        "mcp__publora__list_posts",
-        "mcp__publora__get_post",
-        "mcp__publora__post_stats",
-        "mcp__publora__profile_stats"
-      ],
-      "compatibleWith": [],
-      "version": "1.0.5",
-      "parentPlugin": {
-        "name": "publora",
-        "category": "mcp"
-      },
-      "searchText": "x-post use when the user wants to post or schedule to x (twitter) through publora, including threads auto-split past 280 characters, up to 4 images, or a video up to 140 seconds. x needs a paid publora plan. not for threads or bluesky (each has its own skill). trigger with \"tweet this\", \"post this to x\", \"schedule an x thread\" or \"turn this into a twitter thread\". mcp mcp__plugin_publora_publora__account_context mcp__plugin_publora_publora__list_connections mcp__plugin_publora_publora__list_posts mcp__plugin_publora_publora__get_post mcp__plugin_publora_publora__post_stats mcp__plugin_publora_publora__profile_stats mcp__publora__account_context mcp__publora__list_connections mcp__publora__list_posts mcp__publora__get_post mcp__publora__post_stats mcp__publora__profile_stats "
     },
     {
       "type": "skill",

@@ -5,17 +5,17 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 432,
-    "totalSkills": 2710,
+    "totalPlugins": 431,
+    "totalSkills": 2701,
     "totalCommands": 82,
-    "pluginsWithSkills": 398,
+    "pluginsWithSkills": 397,
     "byCategory": {
       "productivity": 28,
       "security": 28,
       "testing": 28,
       "ai-agency": 9,
       "ai-ml": 36,
-      "mcp": 18,
+      "mcp": 17,
       "packages": 5,
       "performance": 25,
       "devops": 36,
@@ -1724,7 +1724,7 @@
       "name": "cors-policy-validator",
       "displayName": "cors policy validator",
       "description": "Validate CORS policies",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "category": "security",
       "keywords": [
         "security",
@@ -4895,7 +4895,7 @@
       "name": "penetration-tester",
       "displayName": "penetration tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "category": "security",
       "keywords": [
         "security",
@@ -11696,36 +11696,6 @@
       "author": {
         "name": "Bitclick",
         "url": "https://github.com/bitclick-solution"
-      },
-      "type": "instruction-plugin"
-    },
-    {
-      "slug": "publora",
-      "name": "publora",
-      "displayName": "publora",
-      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
-      "version": "1.0.10",
-      "category": "mcp",
-      "keywords": [
-        "publora",
-        "social-media",
-        "scheduling",
-        "mcp",
-        "linkedin",
-        "instagram",
-        "tiktok",
-        "youtube"
-      ],
-      "hasSkills": true,
-      "skillCount": 9,
-      "commandCount": 0,
-      "installCommand": "/plugin install publora@claude-code-plugins-plus",
-      "sourcePath": "./plugins/mcp/publora",
-      "isFeatured": false,
-      "author": {
-        "name": "Publora",
-        "url": "https://publora.com",
-        "email": "support@publora.com"
       },
       "type": "instruction-plugin"
     }

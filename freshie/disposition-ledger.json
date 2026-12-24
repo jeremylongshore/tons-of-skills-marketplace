@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "fa4f9cdb6c87144d161ca3eafdb34a925c5099671fe9b6c52beff36263ab9c5a",
-    "artifact_count": 3301
+    "sha256": "eab11b14eeee84b438718805a3da50a36db2ee1e0f1baec49fe0dbade9fa522a",
+    "artifact_count": 3292
   },
   "rule_order": [
     "G0",
@@ -24,7 +24,7 @@
     "CERTIFY-PENDING-EVIDENCE": 2907,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 1,
-    "QUARANTINE": 393
+    "QUARANTINE": 384
   },
   "artifacts": [
     {
@@ -8085,105 +8085,6 @@
       "path": "plugins/mcp/pr-to-spec/.claude/skills/pr-to-spec/SKILL.md",
       "grade": "A",
       "score": 95,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/bluesky-post/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/instagram-post/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/linkedin-analytics/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/linkedin-post/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/social-post/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/telegram-post/SKILL.md",
-      "grade": "A",
-      "score": 100,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/threads-post/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/tiktok-post/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "QUARANTINE",
-      "gate": "G1",
-      "reason_codes": [
-        "SOURCE_COMMIT_UNPINNED"
-      ]
-    },
-    {
-      "path": "plugins/mcp/publora/skills/x-post/SKILL.md",
-      "grade": "A",
-      "score": 100,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
