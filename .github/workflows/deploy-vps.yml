@@ -98,8 +98,6 @@ jobs:
       vps-user: intentsolutions
       smoke-validation: '.ok == true'
     secrets:
-      TS_OIDC_CLIENT_ID: ${{ secrets.TS_OIDC_CLIENT_ID }}
-      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
       VPS_DEPLOY_KEY: ${{ secrets.VPS_DEPLOY_KEY }}
       VPS_HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
 

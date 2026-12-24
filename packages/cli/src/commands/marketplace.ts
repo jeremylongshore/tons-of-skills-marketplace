@@ -2,7 +2,7 @@ import chalk from 'chalk';
 import { existsSync } from 'node:fs';
 import * as path from 'node:path';
 import type { ClaudePaths } from '../utils/paths.js';
-import { MARKETPLACE_REPO, MARKETPLACE_SLUG } from '../utils/constants.js';
+import { MARKETPLACE_REPO, MARKETPLACE_SLUG, EXPLORE_URL } from '../utils/constants.js';
 
 interface MarketplaceOptions {
   verify?: boolean;
@@ -58,7 +58,6 @@ async function verifyMarketplace(paths: ClaudePaths): Promise<void> {
   }
 
   console.log(chalk.bold('📚 Available Commands:\n'));
-  console.log(chalk.cyan('  ccpi search <query>') + chalk.gray('  - Search for plugins'));
   console.log(chalk.cyan('  ccpi install <name>') + chalk.gray('  - Install a plugin'));
   console.log(chalk.cyan('  ccpi list') + chalk.gray('            - List installed plugins'));
   console.log(chalk.cyan('  ccpi doctor') + chalk.gray('          - System diagnostics\n'));
@@ -108,12 +107,11 @@ function showMarketplaceInfo(isInstalled: boolean): void {
 
   if (isInstalled) {
     console.log(chalk.bold('🚀 Next Steps:\n'));
-    console.log(chalk.gray('1. Search for plugins:  ') + chalk.cyan('ccpi search <keyword>'));
-    console.log(chalk.gray('2. Install a plugin:    ') + chalk.cyan('ccpi install <name>'));
-    console.log(chalk.gray('3. Browse all plugins:  ') + chalk.cyan('https://tonsofskills.com\n'));
+    console.log(chalk.gray('1. Search for plugins:  ') + chalk.cyan(EXPLORE_URL));
+    console.log(chalk.gray('2. Install a plugin:    ') + chalk.cyan('ccpi install <name>\n'));
   } else {
     console.log(chalk.bold('🚀 After Setup:\n'));
-    console.log(chalk.gray('Run `ccpi search <keyword>` to find plugins'));
+    console.log(chalk.gray(`Search ${EXPLORE_URL} to find plugins`));
     console.log(chalk.gray('Run `ccpi install <name>` to install them\n'));
   }
 }
