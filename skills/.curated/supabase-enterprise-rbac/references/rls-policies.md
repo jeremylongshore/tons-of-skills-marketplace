@@ -7,18 +7,24 @@ Write Row Level Security policies that read `auth.jwt() ->> 'role'` and `auth.jw
 ```sql
 -- Create a helper function to extract role from JWT
 CREATE OR REPLACE FUNCTION public.get_user_role()
-RETURNS text AS $$
+RETURNS text
+LANGUAGE sql STABLE
+SET search_path = ''
+AS $$
   SELECT coalesce(
     auth.jwt() -> 'app_metadata' ->> 'role',
     'viewer'  -- default role if not set
   );
-$$ LANGUAGE sql STABLE SECURITY DEFINER;
+$$;
 
 -- Create a helper function to extract org_id from JWT
 CREATE OR REPLACE FUNCTION public.get_user_org_id()
-RETURNS text AS $$
-  SELECT auth.jwt() -> 'app_metadata' ->> 'org_id';
-$$ LANGUAGE sql STABLE SECURITY DEFINER;
+RETURNS uuid
+LANGUAGE sql STABLE
+SET search_path = ''
+AS $$
+  SELECT nullif(auth.jwt() -> 'app_metadata' ->> 'org_id', '')::uuid;
+$$;
 
 -- Enable RLS on all tables
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
@@ -28,58 +34,58 @@ ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
 -- Projects: org members can read, editors+ can create/update, admins can delete
 CREATE POLICY "org_members_read_projects" ON public.projects
   FOR SELECT USING (
-    org_id = get_user_org_id()
+    org_id = public.get_user_org_id()
   );
 
 CREATE POLICY "editors_create_projects" ON public.projects
   FOR INSERT WITH CHECK (
-    org_id = get_user_org_id()
-    AND get_user_role() IN ('admin', 'editor')
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() IN ('admin', 'editor')
   );
 
 CREATE POLICY "editors_update_projects" ON public.projects
   FOR UPDATE USING (
-    org_id = get_user_org_id()
-    AND get_user_role() IN ('admin', 'editor')
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() IN ('admin', 'editor')
   );
 
 CREATE POLICY "admins_delete_projects" ON public.projects
   FOR DELETE USING (
-    org_id = get_user_org_id()
-    AND get_user_role() = 'admin'
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() = 'admin'
   );
 
 -- Documents: org-scoped with role-based write access
 CREATE POLICY "org_read_documents" ON public.documents
   FOR SELECT USING (
-    org_id = get_user_org_id()
+    org_id = public.get_user_org_id()
   );
 
 CREATE POLICY "editors_write_documents" ON public.documents
   FOR INSERT WITH CHECK (
-    org_id = get_user_org_id()
-    AND get_user_role() IN ('admin', 'editor')
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() IN ('admin', 'editor')
   );
 
 CREATE POLICY "owner_or_admin_update_documents" ON public.documents
   FOR UPDATE USING (
-    org_id = get_user_org_id()
+    org_id = public.get_user_org_id()
     AND (
       created_by = auth.uid()
-      OR get_user_role() = 'admin'
+      OR public.get_user_role() = 'admin'
     )
   );
 
 -- Team members: admins manage team, members can read
 CREATE POLICY "org_read_team" ON public.team_members
   FOR SELECT USING (
-    org_id = get_user_org_id()
+    org_id = public.get_user_org_id()
   );
 
 CREATE POLICY "admins_manage_team" ON public.team_members
   FOR ALL USING (
-    org_id = get_user_org_id()
-    AND get_user_role() = 'admin'
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() = 'admin'
   );
 ```
 

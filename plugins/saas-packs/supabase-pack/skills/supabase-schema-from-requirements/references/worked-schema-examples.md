@@ -107,7 +107,7 @@ create policy "Store owners manage products"
   using (
     exists (
       select 1 from public.stores s
-      where s.id = store_id and s.owner_id = auth.uid()
+      where s.id = products.store_id and s.owner_id = auth.uid()
     )
   );
 

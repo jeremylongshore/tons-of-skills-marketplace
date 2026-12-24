@@ -10,7 +10,7 @@ description: |
   "supabase JWT claims", "supabase organization access", "supabase custom roles",
   "supabase app_metadata".
 allowed-tools: Read, Write, Edit, Bash(npx supabase:*), Bash(supabase:*), Bash(psql:*)
-version: 1.56.0
+version: 1.57.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -68,14 +68,17 @@ Write Row Level Security policies that read `auth.jwt() -> 'app_metadata' ->> 'r
 
 ```sql
 CREATE OR REPLACE FUNCTION public.get_user_role()
-RETURNS text AS $$
+RETURNS text
+LANGUAGE sql STABLE
+SET search_path = ''
+AS $$
   SELECT coalesce(auth.jwt() -> 'app_metadata' ->> 'role', 'viewer');
-$$ LANGUAGE sql STABLE SECURITY DEFINER;
+$$;
 
 CREATE POLICY "editors_create_projects" ON public.projects
   FOR INSERT WITH CHECK (
-    org_id = get_user_org_id()
-    AND get_user_role() IN ('admin', 'editor')
+    org_id = public.get_user_org_id()
+    AND public.get_user_role() IN ('admin', 'editor')
   );
 ```
 
@@ -103,7 +106,7 @@ Completing this skill produces:
 | ------- | ------- | ---------- |
 | `app_metadata.role` is null in JWT | Role not set or user needs to re-login | Call `admin.updateUserById()` to set role; user must refresh their session |
 | RLS policy returns empty results | JWT claims don't match policy conditions | Check `auth.jwt()` output in SQL Editor; verify `app_metadata` was set correctly |
-| `permission denied for function` | Helper function not created or wrong schema | Create `get_user_role()` in the `public` schema with `SECURITY DEFINER` |
+| `permission denied for function` | The calling role lacks `EXECUTE` | `GRANT EXECUTE ON FUNCTION public.get_user_role() TO authenticated;`. The helper only reads the caller's own JWT, so it does not need `SECURITY DEFINER` |
 | User role changes not reflected | JWT cached with old claims | User must sign out and sign in again, or call `supabase.auth.refreshSession()` |
 | `duplicate key value violates unique constraint` | User already in organization | Check `team_members` table for existing entry before inserting |
 | `foreign key violation` on team_members | User or org doesn't exist | Verify both `user_id` and `org_id` exist before inserting membership |

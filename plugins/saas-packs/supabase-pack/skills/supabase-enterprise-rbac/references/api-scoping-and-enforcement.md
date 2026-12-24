@@ -171,7 +171,7 @@ After completing this skill, you will have:
 |-------|-------|----------|
 | `app_metadata.role` is null in JWT | Role not set or user needs to re-login | Call `admin.updateUserById()` to set role; user must refresh their session |
 | RLS policy returns empty results | JWT claims don't match policy conditions | Check `auth.jwt()` output in SQL Editor; verify `app_metadata` was set correctly |
-| `permission denied for function` | Helper function not created or wrong schema | Create `get_user_role()` in the `public` schema with `SECURITY DEFINER` |
+| `permission denied for function` | The calling role lacks `EXECUTE` | `GRANT EXECUTE ON FUNCTION public.get_user_role() TO authenticated;`. The helper only reads the caller's own JWT, so it does not need `SECURITY DEFINER` |
 | User role changes not reflected | JWT cached with old claims | User must sign out and sign in again, or call `supabase.auth.refreshSession()` |
 | `duplicate key value violates unique constraint` | User already in organization | Check `team_members` table for existing entry before inserting |
 | `foreign key violation` on team_members | User or org doesn't exist | Verify both `user_id` and `org_id` exist before inserting membership |
