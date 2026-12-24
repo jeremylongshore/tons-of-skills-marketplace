@@ -14,7 +14,7 @@ name: Kernel Vendor Version Coupling (advisory)
 #   lag the kernel latest by <= 7 calendar days; beyond that, staleness is REPORTED.
 #
 # SOAK DISCIPLINE — INTENTIONALLY NON-AUTHORITATIVE
-#   The CCPI kernel pin tracks the latest published kernel (currently 0.10.0). This
+#   The CCPI kernel pin tracks the latest published kernel (currently 0.14.0). This
 #   gate is ORTHOGONAL to the advisory->blocking authority flip:
 #   it polices VERSION ORDERING + STALENESS only and must NEVER change validator
 #   authority or pressure a pin bump on its own. Therefore:
@@ -77,7 +77,7 @@ jobs:
         with:
           node-version: '22'
 
-      # Installs @intentsolutions/core@0.10.0 (exact pin) so the script can resolve
+      # Installs @intentsolutions/core@0.14.0 (exact pin) so the script can resolve
       # V from node_modules in the absence of a .kernel-vendor/ snapshot.
       - name: Install root dev dependencies
         run: pnpm install --frozen-lockfile --filter "claude-code-plugins-monorepo"

@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 430,
-    "totalSkills": 2693,
+    "totalPlugins": 431,
+    "totalSkills": 2701,
     "totalCommands": 82,
-    "pluginsWithSkills": 396,
+    "pluginsWithSkills": 397,
     "byCategory": {
       "productivity": 28,
       "security": 28,
@@ -26,7 +26,7 @@
       "business-tools": 5,
       "community": 20,
       "examples": 5,
-      "saas-packs": 96,
+      "saas-packs": 97,
       "analytics": 1,
       "design": 2
     },
@@ -1724,7 +1724,7 @@
       "name": "cors-policy-validator",
       "displayName": "cors policy validator",
       "description": "Validate CORS policies",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "category": "security",
       "keywords": [
         "security",
@@ -4895,7 +4895,7 @@
       "name": "penetration-tester",
       "displayName": "penetration tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "category": "security",
       "keywords": [
         "security",
@@ -11589,6 +11589,34 @@
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "taskade-pack",
+      "name": "taskade-pack",
+      "displayName": "taskade pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "hasSkills": true,
+      "skillCount": 8,
+      "commandCount": 0,
+      "installCommand": "/plugin install taskade-pack@claude-code-plugins-plus",
+      "sourcePath": "./plugins/saas-packs/taskade-pack",
+      "isFeatured": false,
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
       },
       "type": "instruction-plugin"
     },

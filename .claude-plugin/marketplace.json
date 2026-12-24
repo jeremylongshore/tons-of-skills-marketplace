@@ -1204,7 +1204,7 @@
       "name": "cors-policy-validator",
       "source": "./plugins/security/cors-policy-validator",
       "description": "Validate CORS policies",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "category": "security",
       "keywords": [
         "security",
@@ -3415,7 +3415,7 @@
       "name": "penetration-tester",
       "source": "./plugins/security/penetration-tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "category": "security",
       "keywords": [
         "security",
@@ -8281,6 +8281,26 @@
         "email": "jeremy@intentsolutions.io"
       },
       "license": "MIT"
+    },
+    {
+      "name": "taskade-pack",
+      "source": "./plugins/saas-packs/taskade-pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
+      }
     },
     {
       "name": "hol-guard",
