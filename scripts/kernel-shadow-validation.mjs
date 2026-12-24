@@ -7,7 +7,7 @@
  * WHAT THIS IS
  * ------------
  * Runs the kernel's published machine-specs — the authoring/v1 and strict
- * authoring/v2 `skill-frontmatter` JSON Schemas from @intentsolutions/core@0.10.0 —
+ * authoring/v2 `skill-frontmatter` JSON Schemas from @intentsolutions/core@0.14.0 —
  * over the SAME SKILL.md corpus the
  * existing prose-spec validator (scripts/validate-skills-schema.py) already grades,
  * and reports the per-file AGREE / DISAGREE rate between the two.
@@ -84,7 +84,7 @@
  *   and even then the calling workflow uses continue-on-error so it can NEVER fail
  *   the build. The deviation rate itself is REPORTED, never enforced.
  *
- * KERNEL PIN: @intentsolutions/core is pinned EXACTLY to 0.10.0 in package.json
+ * KERNEL PIN: @intentsolutions/core is pinned EXACTLY to 0.14.0 in package.json
  * (no ^/~). This shadow reads the schema straight out of node_modules so the
  * comparison is always against the pinned, published contract.
  *
@@ -103,7 +103,7 @@ import { collectRegistryShadow, registrySummaryLines } from './kernel-shadow-reg
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
-const KERNEL_PIN = '0.10.0';
+const KERNEL_PIN = '0.14.0';
 
 // Each composed skill-frontmatter contract is a pure allOf of three $ref'd layers.
 // ajv resolves $ref by $id, so every layer must be registered. marketplace-tier
