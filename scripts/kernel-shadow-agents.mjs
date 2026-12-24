@@ -16,7 +16,7 @@ import addFormats from 'ajv-formats';
 import yaml from 'js-yaml';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PIN = '0.10.0';
+const PIN = '0.14.0';
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const strings = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string');
 const hash = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
