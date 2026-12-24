@@ -17,7 +17,7 @@ description: 'Optimize Supabase query performance with indexes, EXPLAIN ANALYZE,
 
   '
 allowed-tools: Read, Write, Edit, Bash(npx supabase:*), Bash(supabase:*), Grep
-version: 1.56.0
+version: 1.57.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -303,7 +303,7 @@ After completing these steps, you will have:
 |---------|-------|-----|
 | `Seq Scan` in EXPLAIN output on large table | Missing index on filtered/sorted column | `CREATE INDEX` on the column(s) in the WHERE/ORDER BY clause |
 | `PGRST000: could not connect to server` | Connection pool exhausted | Switch to Supavisor pooled connection string; reduce `max` pool size in serverless |
-| Slow RLS policies (visible in `pg_stat_statements`) | Subquery in policy evaluates per row | Refactor to `security definer` function or use `EXISTS` instead of `IN` |
+| Slow RLS policies (visible in `pg_stat_statements`) | Subquery in policy evaluates per row | Wrap `auth.uid()` as `(select auth.uid())`, index the columns the policy filters on, and prefer `EXISTS` to `IN`. Or use a `security definer` helper, but only with `set search_path = ''` and `EXECUTE` revoked from `public` and `anon` |
 | Response payloads > 1MB | `select('*')` returning all columns/rows | Use `.select('col1, col2')` and `.range()` for pagination |
 | Stale materialized view data | View not refreshed after writes | Set up `pg_cron` or a cron Edge Function to run `REFRESH MATERIALIZED VIEW CONCURRENTLY` |
 | `cache-hit` ratio below 99% | Working set exceeds RAM (shared_buffers) | Upgrade compute add-on or optimize queries to access fewer pages |
