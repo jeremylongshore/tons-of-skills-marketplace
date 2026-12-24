@@ -21,13 +21,23 @@ create policy "Users can view own profile"
   using ((select auth.uid()) = id);
 ```
 
-If logged-out visitors must still see some columns (a public profile page), grant only those columns:
+If logged-out visitors must still see some columns (a public profile page), they need both a SELECT policy that
+lets them see the rows and a column grant that limits what they see. A column grant alone returns no rows, because
+the owner-only policy above does not apply to `anon`:
 
 ```sql
+-- PL-001, public profile page: rows stay visible, personal columns are withheld
+create policy "Public profile cards"
+  on public.profiles for select
+  to anon
+  using (true);
 revoke select on public.profiles from anon;
 grant select (id, full_name) on public.profiles to anon;
 -- The app must now select those columns by name; select('*') fails for anon.
 ```
+
+The grant is per role, not per user: signed-in users keep the table-level grant here, so their own policy decides
+what they read.
 
 ## PL-002: any signed-in user can read every row
 
@@ -73,20 +83,28 @@ create policy "Owners delete own notes" on public.notes
 
 ## PL-004: UPDATE policy without WITH CHECK
 
-Without `with check`, a user can change their own row into anything, including `role`, `plan` or `user_id`.
+Without `with check`, Postgres applies the `using` rule to the new row as well. When `using` is a strict ownership
+test (`(select auth.uid()) = id`), that already stops a user handing the row to someone else. It does not stop them
+changing other columns on their own row: `update profiles set role = 'admin' where id = auth.uid()` succeeds, with or
+without `with check`. The column grant is what protects `role`, `plan`, `credits` and similar columns, so it is part
+of the fix, not optional, whenever the table has such a column. (Tested on Postgres 17.11.)
 
 ```sql
--- PL-004
+-- PL-004: users may change only the columns they should control
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
+-- Optional, makes the rule explicit (it does not change behaviour when using is an ownership test):
 drop policy "Users can update own profile" on public.profiles;
 create policy "Users can update own profile"
   on public.profiles for update
   to authenticated
   using ((select auth.uid()) = id)
   with check ((select auth.uid()) = id);
--- Optional: allow only the columns users should edit
-revoke update on public.profiles from authenticated;
-grant update (full_name) on public.profiles to authenticated;
 ```
+
+`with check` matters on its own when `using` is broader than what a changed row may become (for example a team
+member may edit any team row, but must not move it to another team): then write the narrower rule in `with check`.
+If the table has no column the user should not set, and `using` is an ownership test, the finding is low risk; say so.
 
 ## PL-005: policy is always true
 

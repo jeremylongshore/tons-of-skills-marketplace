@@ -11510,7 +11510,7 @@
       "name": "patchlabs",
       "source": "./plugins/security/patchlabs",
       "description": "Check a Supabase, Lovable, Bolt, Replit or Cursor app for personal-data leaks (RLS mistakes, exposed keys, open views and buckets), explain each finding in plain English and draft a fix migration the user approves.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "security",
       "keywords": [
         "security",

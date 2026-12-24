@@ -901,14 +901,14 @@
     },
     "patchlabs": {
       "repo": "manra399/patchlabs-claude-plugin",
-      "resolved_ref": "92df006e8cf69f87a47c04794e097c0410bda3f8",
-      "locked_at": "2026-12-23T23:14:58.077Z",
+      "resolved_ref": "3577c09dc2e93da43c78eed6d77bd833a2587f0d",
+      "locked_at": "2026-12-24T05:14:58.318Z",
       "files": {
-        ".claude-plugin/plugin.json": "sha256:d25b174cf646deba9f8b3b183ef64f9faf3aef17031aae65673eb85c4d8ad369",
+        ".claude-plugin/plugin.json": "sha256:8be9cc0793a6211825c1d292b68d84f7446bc26904dcd6a542ee911966b82d17",
         "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-        "README.md": "sha256:af57357ee50fb2d14304b63248f43c8345efc3ee71190377fa28a96d170497b7",
-        "skills/patchlabs-leak-check/SKILL.md": "sha256:be9f01850c09739bff3d83d7be0b16ee45511572bbd7b4146116ccfc2c927b61",
-        "skills/patchlabs-leak-check/references/fixes.md": "sha256:26e5cfc19d4cb2bd053d16dc23dc9fcd0391244d5c8b77f82275a5321a18da9e"
+        "README.md": "sha256:a3742bcb67a32536cf04ab56406f585cdbf8f0a11d13b726a9c5125e3b96791a",
+        "skills/patchlabs-leak-check/SKILL.md": "sha256:b02c0da833109d2a6dc09f8ec7b096604a492e45e886e97433cc17df8171dc1a",
+        "skills/patchlabs-leak-check/references/fixes.md": "sha256:d4cc9b22f71fa981fc1363b03ac8f47eda50cebb1ab25056b857124ab9f88328"
       }
     },
     "portaljs": {

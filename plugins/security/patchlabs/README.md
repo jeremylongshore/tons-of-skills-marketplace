@@ -3,13 +3,18 @@
 A Claude Code plugin that checks apps built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks,
 explains each finding in plain English, and drafts a fix migration for you to approve.
 
-It bundles two things:
+What you get depends on where you install it from:
 
-- **Skill `patchlabs-leak-check`**: tells Claude how to scan (the free [patchlabs-cli](https://github.com/manra399/patchlabs-cli)
-  for a repo on your machine, the PatchLabs MCP server for a public repo or a live site), how to explain findings
-  without overstating them, how to write the fix as a new migration you approve, and to re-scan afterwards.
+- **Skill `patchlabs-leak-check`** (always): tells Claude how to scan (the free [patchlabs-cli](https://github.com/manra399/patchlabs-cli),
+  pinned to a reviewed commit, for a repo on your machine; the PatchLabs MCP tools for a public repo or a live site),
+  how to explain findings without overstating them, how to write the fix as a new migration you approve, and to
+  re-scan afterwards. Before each scan it tells you what is sent: package names and versions to OSV for a local
+  scan; the repo name, URL or email to PatchLabs for the remote tools.
 - **MCP server `patchlabs`** at `https://api.patchlabs.dev/mcp/public` (no key): `rls_check`, `headers_check`,
-  `vite_check`, `start_check`, `get_check`.
+  `vite_check`, `start_check`, `get_check`. It is bundled only when you install from this repository's own
+  marketplace (below). **Marketplaces that mirror the plugin, such as tonsofskills.com, do not bundle it: add it
+  separately** with `claude mcp add --transport http patchlabs https://api.patchlabs.dev/mcp/public`. The local scan
+  works without it.
 
 ## Install
 
@@ -28,8 +33,7 @@ or, for any public repo:
 
 > Run a PatchLabs RLS check on manra399/patchlabs-demo-app
 
-Using only the skill (for example from another marketplace that mirrors the skill without `.mcp.json`)? Add the
-MCP server yourself, no key needed:
+Installed from a mirror, or using only the skill? Add the MCP server yourself, no key needed:
 
 ```
 claude mcp add --transport http patchlabs https://api.patchlabs.dev/mcp/public
