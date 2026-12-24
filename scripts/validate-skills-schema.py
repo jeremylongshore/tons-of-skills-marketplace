@@ -55,7 +55,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import List, Tuple, Dict, Any, Optional
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 try:
     import yaml
@@ -549,6 +549,38 @@ RE_SECOND_PERSON = re.compile(r"\b(You can|You should|You will)\b", re.IGNORECAS
 FORBIDDEN_WORDS = ("anthropic", "claude")
 CODE_FENCE_PATTERN = re.compile(r"^\s*(```|~~~)")
 HEADING_PATTERN = re.compile(r"^\s*#{1,6}\s+")
+FENCE_LINE_PATTERN = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+# Languages whose fenced blocks get the embedded-script checks; "" is an untagged fence.
+SCRIPT_FENCE_LANGUAGES = frozenset({"", "bash", "sh", "python", "py"})
+
+
+def iter_fenced_blocks(text: str) -> Iterator[Tuple[str, str]]:
+    """Yield ``(language, content)`` for each fenced block, in document order.
+
+    A fence closes only on a bare run of the same character at least as long as
+    its opener, so the closing fence of one block is never read as the opener of
+    the next. An unclosed fence runs to the end of the text, as in CommonMark.
+    """
+    fence = ""
+    language = ""
+    content: List[str] = []
+    for line in text.splitlines():
+        match = FENCE_LINE_PATTERN.match(line)
+        if fence:
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+                yield language, "\n".join(content)
+                fence = ""
+            else:
+                content.append(line)
+        elif match and not (match[1][0] == "`" and "`" in match[2]):
+            fence = match[1]
+            info = match[2].split()
+            language = info[0].lower() if info else ""
+            content = []
+    if fence:
+        yield language, "\n".join(content)
+
+
 ABSOLUTE_PATH_PATTERNS = [
     (re.compile(r"/home/\w+/"), "/home/..."),
     (re.compile(r"/Users/\w+/"), "/Users/..."),
@@ -3270,6 +3302,29 @@ def validate_frontmatter(path: Path, fm: dict, tier: str = TIER_STANDARD) -> Tup
 
     # === NEW CLAUDE CODE SPEC FIELDS ===
 
+    # effort field (availability depends on the model, so only the value is checked)
+    if "effort" in fm and fm["effort"] not in SKILL_FIELDS["effort"]["valid"]:
+        warnings.append(
+            f"[frontmatter] 'effort' value '{fm['effort']}' not standard "
+            f"(use: {', '.join(SKILL_FIELDS['effort']['valid'])})"
+        )
+
+    # Either switch is valid alone. Together they close both invocation routes.
+    if fm.get("disable-model-invocation") is True and fm.get("user-invocable") is False:
+        warnings.append(
+            "[frontmatter] 'disable-model-invocation: true' with 'user-invocable: false' blocks both Claude "
+            "and the user from invoking this skill - confirm it is meant to be disabled"
+        )
+
+    # YAML-list members of these fields must be strings.
+    for list_field in ("arguments", "paths"):
+        if isinstance(fm.get(list_field), list):
+            for position, member in enumerate(fm[list_field], start=1):
+                if not isinstance(member, str):
+                    warnings.append(
+                        f"[frontmatter] '{list_field}' item {position} must be a string, got: {type(member).__name__}"
+                    )
+
     # context field (fork for subagent execution)
     if "context" in fm:
         ctx = fm["context"]
@@ -3885,7 +3940,7 @@ def validate_body(
 
     # === SCRIPT QUALITY CHECKS ===
     # Check embedded scripts for error handling
-    code_blocks = re.findall(r"```(?:bash|sh|python|py)?\n(.*?)```", body, re.DOTALL | re.IGNORECASE)
+    code_blocks = [content for language, content in iter_fenced_blocks(body) if language in SCRIPT_FENCE_LANGUAGES]
     for i, block in enumerate(code_blocks):
         # Check for error handling in bash scripts (only for substantial scripts, not examples)
         if "set -e" not in block and "|| " not in block and "if [" not in block:
@@ -5285,7 +5340,11 @@ def validate_plugin(plugin_dir: Path, tier: str = TIER_STANDARD, strict: bool = 
     if commands_dir.exists():
         cmd_files = list(commands_dir.glob("*.md"))
         if cmd_files:
-            infos.append(f"[plugin] commands/ directory has {len(cmd_files)} files — consider migrating to skills/")
+            infos.append(
+                f"[plugin] commands/ directory has {len(cmd_files)} files — still supported: custom commands have "
+                "been merged into skills, and both create the same /name. Prefer skills/ for new work that needs "
+                "supporting files"
+            )
         for cmd_md in cmd_files:
             result = validate_command(cmd_md)
             if result.get("errors"):

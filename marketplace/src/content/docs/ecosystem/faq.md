@@ -83,7 +83,7 @@ The tracked helper command is `ccpi upgrade`, not `ccpi update`. It currently pr
 
 ## Does CLI search work?
 
-`ccpi search <query>` currently prints a coming-soon message; it does not search catalog fields. Use the website search. `ccpi analytics` and `ccpi install --skills` are also placeholders. The separate `ccpi skills` subtree is delivered for portable skill inspection and bounded installation; it must not be confused with the placeholder flag.
+`ccpi search <query>` does not search catalog fields; it prints a website search link and exits with status 1. `ccpi install --skills` is a placeholder. The separate `ccpi skills` subtree is delivered for portable skill inspection and bounded installation; it must not be confused with the placeholder flag.
 
 ## Which runtime and site versions apply?
 

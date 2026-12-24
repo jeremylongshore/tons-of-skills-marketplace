@@ -60,8 +60,8 @@ plugins/community/skills-janitor/scripts/compare.sh:secret-exfil-cooccur  GITHUB
 # AJV's bundled schema compiler operating on the plugin's fixed schemas, not
 # user-provided source text. The upstream clean-install and full-chain smokes
 # exercise both modes, fail-closed dispatch, governance, and audit verification.
-plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:secret-exfil-cooccur  team-mode TEAMKB_API_TOKEN is sent only to its configured TEAMKB_API_URL service; reviewed upstream bundle 967fb70f
-plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:dynamic-exec  AJV schema compiler in the generated bundle compiles fixed plugin schemas, not user-provided source text; reviewed upstream bundle 967fb70f
+plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:secret-exfil-cooccur  team-mode TEAMKB_API_TOKEN is sent only to its configured TEAMKB_API_URL service; reviewed upstream bundle af8c8172
+plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:dynamic-exec  AJV schema compiler in the generated bundle compiles fixed plugin schemas, not user-provided source text; reviewed upstream bundle af8c8172
 
 # ── a2a-client cancellation guard — reviewed 2026-09-01 @ d359d70d. ──
 # The only hook is a blocking PreToolUse confirmation for the exact cancel_task
