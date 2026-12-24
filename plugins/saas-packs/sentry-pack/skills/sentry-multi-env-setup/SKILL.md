@@ -285,9 +285,9 @@ sentry-cli releases --org "$ORG" --project "$PROJECT" new "$VERSION"
 sentry-cli releases --org "$ORG" --project "$PROJECT" set-commits "$VERSION" --auto
 
 # Upload source maps (if applicable)
-if [ -d "./dist" ]; then
+if [ -d "dist" ]; then
   sentry-cli sourcemaps --org "$ORG" --project "$PROJECT" \
-    upload --release="$VERSION" ./dist
+    upload --release="$VERSION" dist
 fi
 
 # Finalize and record deployment
@@ -298,8 +298,8 @@ sentry-cli releases --org "$ORG" --project "$PROJECT" \
 echo "Release ${VERSION} deployed to ${ENVIRONMENT}"
 
 # Usage in CI:
-#   ./scripts/sentry-release.sh staging     # after staging deploy
-#   ./scripts/sentry-release.sh production  # after production deploy
+#   scripts/sentry-release.sh staging     # after staging deploy
+#   scripts/sentry-release.sh production  # after production deploy
 ```
 
 **GitHub Actions integration:**
@@ -313,7 +313,7 @@ echo "Release ${VERSION} deployed to ${ENVIRONMENT}"
     SENTRY_PROJECT: my-app
   run: |
     npm install -g @sentry/cli
-    ./scripts/sentry-release.sh ${{ github.event.inputs.environment || 'staging' }}
+    scripts/sentry-release.sh ${{ github.event.inputs.environment || 'staging' }}
 ```
 
 ## Output

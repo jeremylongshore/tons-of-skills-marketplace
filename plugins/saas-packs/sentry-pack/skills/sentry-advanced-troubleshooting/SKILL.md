@@ -162,7 +162,7 @@ sentry-cli sourcemaps upload \
   --url-prefix="~/static/js" \
   --validate \
   --dry-run \
-  ./dist
+  dist
 
 # If using a bundler plugin, verify it sets the correct prefix:
 # Webpack: devtool: 'source-map' (not 'eval-source-map')

@@ -82,7 +82,7 @@ sentry-cli releases new "$VERSION"
 sentry-cli releases set-commits "$VERSION" --auto
 
 # 3. Upload source maps with validation
-sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
+sentry-cli releases files "$VERSION" upload-sourcemaps dist \
   --url-prefix '~/' \
   --validate
 
@@ -260,7 +260,7 @@ jobs:
           VERSION="${{ github.sha }}"
           npx @sentry/cli releases new "$VERSION"
           npx @sentry/cli releases set-commits "$VERSION" --auto
-          npx @sentry/cli releases files "$VERSION" upload-sourcemaps ./dist \
+          npx @sentry/cli releases files "$VERSION" upload-sourcemaps dist \
             --url-prefix '~/' \
             --validate
           npx @sentry/cli releases finalize "$VERSION"
@@ -282,7 +282,7 @@ Using the official GitHub Action as a simpler alternative:
         with:
           environment: production
           version: ${{ github.sha }}
-          sourcemaps: ./dist
+          sourcemaps: dist
           url_prefix: '~/'
           set_commits: auto
 ```
@@ -380,7 +380,7 @@ sentry-release:
     - VERSION="$CI_COMMIT_SHA"
     - sentry-cli releases new "$VERSION"
     - sentry-cli releases set-commits "$VERSION" --auto
-    - sentry-cli releases files "$VERSION" upload-sourcemaps ./dist
+    - sentry-cli releases files "$VERSION" upload-sourcemaps dist
         --url-prefix '~/'
         --validate
     - sentry-cli releases finalize "$VERSION"
@@ -410,7 +410,7 @@ jobs:
             VERSION="$CIRCLE_SHA1"
             sentry-cli releases new "$VERSION"
             sentry-cli releases set-commits "$VERSION" --auto
-            sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
+            sentry-cli releases files "$VERSION" upload-sourcemaps dist \
               --url-prefix '~/' \
               --validate
             sentry-cli releases finalize "$VERSION"
@@ -445,7 +445,7 @@ jobs:
           VERSION="api@${{ github.sha }}"
           npx @sentry/cli releases new "$VERSION" --project api-backend
           npx @sentry/cli releases set-commits "$VERSION" --auto
-          npx @sentry/cli releases files "$VERSION" upload-sourcemaps ./api/dist \
+          npx @sentry/cli releases files "$VERSION" upload-sourcemaps api/dist \
             --project api-backend --validate
           npx @sentry/cli releases finalize "$VERSION"
           npx @sentry/cli releases deploys "$VERSION" new -e production
@@ -465,7 +465,7 @@ jobs:
           VERSION="web@${{ github.sha }}"
           npx @sentry/cli releases new "$VERSION" --project web-frontend
           npx @sentry/cli releases set-commits "$VERSION" --auto
-          npx @sentry/cli releases files "$VERSION" upload-sourcemaps ./web/dist \
+          npx @sentry/cli releases files "$VERSION" upload-sourcemaps web/dist \
             --project web-frontend --url-prefix '~/' --validate
           npx @sentry/cli releases finalize "$VERSION"
           npx @sentry/cli releases deploys "$VERSION" new -e production

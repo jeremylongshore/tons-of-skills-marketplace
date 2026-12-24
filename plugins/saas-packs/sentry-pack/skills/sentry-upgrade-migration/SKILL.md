@@ -37,7 +37,7 @@ Detect installed Sentry SDK versions, identify breaking API changes, apply autom
 
 ## Overview
 
-Sentry SDK upgrades require careful handling of breaking API changes. The v7 to v8 JavaScript migration is the most impactful, removing the Hub pattern, replacing Transaction/Span APIs with `startSpan()`, converting class-based integrations to functions, and requiring ESM-first initialization. Python SDK v1 to v2 similarly replaces `configure_scope()` with `get_current_scope()`. This skill automates version detection, runs the official `@sentry/migr8` codemod, applies manual fixes for patterns the codemod misses, and validates the upgrade with test events.
+Sentry SDK upgrades require careful handling of breaking API changes. The v7 to v8 JavaScript migration is the most impactful, removing the Hub pattern, replacing Transaction/Span APIs with `startSpan()`, converting class-based integrations to functions, and requiring ESM-first initialization. Python SDK v1 to v2 deprecates `configure_scope()` and `push_scope()` in favor of `get_current_scope()`, `get_isolation_scope()` and `new_scope()`; the old calls still work in 2.x. This skill automates version detection, runs the official `@sentry/migr8` codemod, applies manual fixes for patterns the codemod misses, and validates the upgrade with test events.
 
 ## Prerequisites
 
@@ -337,7 +337,7 @@ See [testing-after-upgrade.md](references/testing-after-upgrade.md) for the full
 | Mixed version runtime crash | Some `@sentry/*` at v7, others at v8 | Align all packages: `npm install @sentry/node@8 @sentry/browser@8` |
 | `ERR_MODULE_NOT_FOUND` on startup | ESM init file missing or wrong path | Create `instrument.mjs`, run with `node --import ./instrument.mjs` |
 | Source maps not resolving | Bundler plugin version incompatible | Update `@sentry/webpack-plugin` or `@sentry/vite-plugin` to v2.14.2+ |
-| Python `AttributeError: configure_scope` | API removed in Python SDK v2 | Use `sentry_sdk.get_current_scope()` instead |
+| Python code still calls `configure_scope` or `push_scope` | Deprecated in Python SDK 2.x, not removed; removal is planned for the next major release | Replace `configure_scope` with `get_current_scope()` or `get_isolation_scope()`, and `push_scope` with `new_scope()` or `isolation_scope()` |
 | `Transport.send must return object` | Custom transport missing return | Return `{ statusCode: 200 }` from `makeRequest()` |
 | Node.js version error | SDK v8 requires Node 18.19+ or 20.6+ | Upgrade Node.js: `nvm install 20 && nvm use 20` |
 
