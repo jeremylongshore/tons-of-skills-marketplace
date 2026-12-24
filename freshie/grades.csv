@@ -2497,6 +2497,14 @@ plugins/saas-packs/supabase-pack/skills/supabase-sdk-patterns,A,96
 plugins/saas-packs/supabase-pack/skills/supabase-security-basics,A,91
 plugins/saas-packs/supabase-pack/skills/supabase-upgrade-migration,A,91
 plugins/saas-packs/supabase-pack/skills/supabase-webhooks-events,A,93
+plugins/saas-packs/taskade-pack/skills/taskade-common-errors,A,99
+plugins/saas-packs/taskade-pack/skills/taskade-core-workflow-a,A,98
+plugins/saas-packs/taskade-pack/skills/taskade-core-workflow-b,A,97
+plugins/saas-packs/taskade-pack/skills/taskade-deploy-integration,A,100
+plugins/saas-packs/taskade-pack/skills/taskade-hello-world,A,99
+plugins/saas-packs/taskade-pack/skills/taskade-install-auth,A,98
+plugins/saas-packs/taskade-pack/skills/taskade-rate-limits,A,99
+plugins/saas-packs/taskade-pack/skills/taskade-webhooks-events,A,98
 plugins/saas-packs/techsmith-pack/skills/techsmith-ci-integration,A,100
 plugins/saas-packs/techsmith-pack/skills/techsmith-common-errors,A,95
 plugins/saas-packs/techsmith-pack/skills/techsmith-core-workflow-a,A,98
