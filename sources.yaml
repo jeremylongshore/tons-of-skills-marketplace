@@ -276,6 +276,11 @@ sources:
       - 'node_modules/**'
       - '.git/**'
       - '*.log'
+      # Helper bundles that only upstream's bin/ installer loads. bin/ is not
+      # mirrored, so these would ship as about 121,000 unused lines.
+      - '/plugin-runtime/local-review.cjs'
+      - '/plugin-runtime/qmd-command.cjs'
+      - '/plugin-runtime/local-recovery.cjs'
 
   # ============================================================
   # dolt-mcp-vcs (Jeremy Longshore / Intent Solutions)

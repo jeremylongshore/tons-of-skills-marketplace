@@ -28,7 +28,11 @@ Both modes return a JSON object containing the query, scope, result count, and `
 can contain `citation`, `snippet`, `score`, and `collection`. Cite only `citation` values actually
 returned by the tool. Never synthesize a `qmd://` URI.
 
-Local results identify the source as `local-qmd`. Team results come from the configured team service.
+Local results identify the source as `local-qmd` when a qmd command was selected, or `local-native-fts`
+(with a `note`) when no qmd command was found and the native FTS5 index served the query. `local-qmd`
+does not prove qmd answered: if the selected qmd fails, the hits come from the other arms under the
+same label. Team results come
+from the configured team service.
 Treat snippets as evidence for only the claims they state; provenance does not independently prove a
 claim true.
 
