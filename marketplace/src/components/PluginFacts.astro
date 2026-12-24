@@ -1,0 +1,107 @@
+---
+// Facts strip for plugin and skill pages. Labelled values only: no score, no
+// grade, no badge. See src/lib/plugin-facts.ts for where each value comes from.
+import type { PluginFacts } from '../lib/plugin-facts';
+
+interface Props {
+  facts: PluginFacts;
+  /** Shown as the first row on skill pages: the plugin that carries the skill. */
+  parent?: { name: string; href: string };
+}
+const { facts, parent } = Astro.props;
+const MAX_TOOLS = 8;
+const shownTools = facts.tools.slice(0, MAX_TOOLS);
+const moreTools = facts.tools.length - shownTools.length;
+---
+
+<dl class="facts" aria-label="Facts about this plugin">
+  {parent && (
+    <div>
+      <dt>Part of</dt>
+      <dd><a href={parent.href}>{parent.name}</a></dd>
+    </div>
+  )}
+  <div>
+    <dt>Version</dt>
+    <dd>{facts.version ?? 'Not declared'}</dd>
+  </div>
+  <div>
+    <dt>Licence</dt>
+    <dd>{facts.license ?? (facts.licenseFile ? 'See the LICENSE file' : 'Not declared')}</dd>
+  </div>
+  <div>
+    <dt>Maintained</dt>
+    <dd>
+      {facts.origin.kind === 'mirror' ? (
+        <>
+          Upstream, at <a href={`https://github.com/${facts.origin.repo}`} rel="noopener noreferrer">{facts.origin.repo}</a>
+          {facts.origin.lastSync && <span class="facts-quiet"> (copied here {facts.origin.lastSync})</span>}
+        </>
+      ) : (
+        <>In this marketplace's repository</>
+      )}
+    </dd>
+  </div>
+  {facts.installs.length > 0 && (
+    <div>
+      <dt>Installs</dt>
+      <dd>{facts.installs.map((item) => `${item.count} ${item.label}`).join(', ')}</dd>
+    </div>
+  )}
+  <div>
+    <dt>Tools its skills ask for</dt>
+    <dd>
+      {shownTools.length > 0 ? shownTools.join(', ') : 'None declared'}
+      {moreTools > 0 && <span class="facts-quiet"> and {moreTools} more</span>}
+    </dd>
+  </div>
+  {facts.sourceUrl && (
+    <div>
+      <dt>Source</dt>
+      <dd><a href={facts.sourceUrl} rel="noopener noreferrer">Read the files on GitHub</a></dd>
+    </div>
+  )}
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0;
+    margin: 0 0 2rem;
+    border: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+  .facts > div {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 0.2rem;
+  }
+  .facts dd {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .facts-quiet {
+    color: var(--ink-2);
+  }
+  .facts a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .facts a:hover,
+  .facts a:focus-visible {
+    color: var(--signal);
+  }
+</style>

@@ -1,0 +1,73 @@
+You are answering ten questions about the repository in your current working directory (a Claude Code plugins marketplace: plugins/, scripts/, .github/workflows/, marketplace/). It is checked out at commit de7c6a21e. Answer from the tracked files of this repository only. Do not read anything outside the current directory, do not use the network, and do not modify, create, stage or delete any file. Do not run generators or any command that writes files; commands with --check or --explain that write nothing are allowed.
+
+Conventions: "Paths are repository-relative. Line numbers refer to the pinned commit; +/-2 lines is accepted. Only tracked files count (git ls-files); untracked build output and anything outside the repository is ignored. The generated mirror skills/.curated/ is excluded from every listing: it is a byte copy of plugin skills, so a hit there is never a separate answer. The generated projections under marketplace/src/data/*.json are likewise never a 'skill' or 'agent' hit. 'Skill' means a tracked SKILL.md; 'agent' means a tracked agents/*.md file at any depth, including one nested inside a skill folder. 'Mirror' means a plugin directory that carries a tracked .source.json; 'curated' means its sources.yaml entry has curated: true; 'first-party' means neither. 'The required CI run' means the Validate Plugins workflow (.github/workflows/validate-plugins.yml) whose final job is ci-required. Statements about repository settings (branch protection, disabled workflows, variables) are graded as recorded in tracked files, not against live GitHub state. Where a prose document disagrees with tracked data or code, the data or code at the pinned commit is the authority; each such case is named in the question's answer.notes."
+<ARM INSTRUCTION, if any>
+
+Questions (JSON):
+[
+ {
+  "id": "Q1",
+  "category": "path-impact",
+  "question": "A same-repository pull request modifies exactly one existing file, `plugins/saas-packs/hubspot-pack/skills/hubspot-rate-limit-survival/SKILL.md` (a body-text edit; no frontmatter or version change). (a) Which lane does the change classifier of the required CI run select, and which of the aggregate's jobs may legitimately report `skipped`? (b) According to the repository's change-impact policy, which local checks apply to this path? List them by check id, split into those `pnpm run check:changed` runs by default and those that only run with `--slow`, and name the CI job that owns each. (c) Which CI jobs does that policy list as having no quick local equivalent for this path? (d) Which tracked generated files carry a copy or projection of this skill's body and so go stale, and which single command regenerates every projection in dependency order in a working checkout?",
+  "scope": "tracked files at the pinned commit: scripts/ci/change-impact.json, scripts/ci/fastlane.py, scripts/ci/check-changed.mjs, .github/CI_ROUTING.md, .github/workflows/validate-plugins.yml, scripts/regenerate-after-bump.mjs"
+ },
+ {
+  "id": "Q2",
+  "category": "ownership",
+  "question": "For each of these three plugin directories - `plugins/saas-packs/coreweave-pack`, `plugins/productivity/publishing-skills`, `plugins/saas-packs/hubspot-pack` - state: (1) whether it is first-party, a pure external mirror, or a curated (frozen) mirror; (2) the tracked evidence that decides it, with file and line; (3) where a defect in its files has to be fixed (in this repository, or upstream and where); (4) whether a local edit to its files is permitted, and what the weekly external sync would do to such an edit.",
+  "scope": "tracked files at the pinned commit: sources.yaml, the plugins' own directories, scripts/sync-external.mjs, CLAUDE.md"
+ },
+ {
+  "id": "Q3",
+  "category": "tool-usage",
+  "question": "The MCP server `databricks-workspace-mcp` exposes tools addressed as `mcp__databricks-workspace-mcp__<tool>`. List every skill and every agent in the repository whose frontmatter allows, or whose body names, one of those fully-qualified tool identifiers. Give each file's path and the exact set of tools it is granted. Then say which skills and agents of the Databricks pack are granted none of them.",
+  "scope": "tracked SKILL.md and agents/*.md files; skills/.curated/ and marketplace/src/data/ excluded; documentation files (docs/ADR.md and similar), commands and references are not skills or agents"
+ },
+ {
+  "id": "Q4",
+  "category": "regeneration",
+  "question": "`marketplace/src/data/skills-index.json` is a tracked file that is never edited by hand. (1) What are its sources of truth? (2) Which script writes it, and which other tracked file does the same invocation write by default? (3) Give a command that actually rewrites it, name the post-processing step the generated-artifact registry attaches to it, and say what the registry's own `regenerate` value for it does when run verbatim. (4) Which job of the required CI run detects drift in it, with which command, and what does that check compare the rendered bytes against? (5) Which package script runs the check locally, and how does its coverage differ from the CI job's?",
+  "scope": "tracked files at the pinned commit: scripts/generated-artifact-registry.mjs, scripts/regenerate-after-bump.mjs, marketplace/scripts/discover-skills.mjs, package.json, .github/workflows/validate-plugins.yml"
+ },
+ {
+  "id": "Q5",
+  "category": "decision-lane-off",
+  "question": "Tracked documentation records that three GitHub Actions workflows are switched off in repository settings. (1) Which three, by display name and file? (2) Since when? (3) Which kill-switch variables does the record name, and with what values? (4) What is the rule about turning any of them back on? (5) One of the three being off means contributors currently receive no commit status and no comment from an otherwise-running advisory lane: which one, what exactly is lost, and what still exists? (6) Are all three workflow files present in the tree at this commit?",
+  "scope": "tracked files at the pinned commit: CLAUDE.md, .github/workflows/"
+ },
+ {
+  "id": "Q6",
+  "category": "decision-mirrors",
+  "question": "(1) What is the rule for changing the files of a plugin that is mirrored from an external repository? (2) What exactly does `curated: true` on a source do to the sync, including for a forced or single-source run? (3) Which sources carry `curated: true` at this commit? Check the data, and say whether the prose documentation agrees. (4) Is `hyperflow` one of them, and why? (5) By what route does an improvement reach a mirrored plugin, and what happens to the flag afterwards?",
+  "scope": "tracked files at the pinned commit: sources.yaml, scripts/sync-external.mjs, CLAUDE.md, 000-docs/694-AT-DECR-external-sync-mirror-by-default-model.md"
+ },
+ {
+  "id": "Q7",
+  "category": "decision-required-check",
+  "question": "(1) Which status contexts does branch protection on `main` require, and which workflow file and job produces each? (2) How many jobs does the aggregate context depend on, and which may ever skip? (3) Why is `skill-conform` its own context rather than one of the aggregate's `needs:`, and what in the repository pins that? (4) What is the documented procedure for making a new check blocking, and what must never be done instead? (5) Which other tracked files have to change in the same pull request so that the aggregate's gate script, its contract test and the documentation-fact assertion stay green?",
+  "scope": "tracked files at the pinned commit: CLAUDE.md, AGENTS.md, .github/workflows/validate-plugins.yml, .github/workflows/skill-conform.yml, .github/workflows/secret-scan.yml, scripts/ci/fastlane.py, tests/ci/test_fastlane_workflow.py, scripts/check-doc-fact-assertions.mjs"
+ },
+ {
+  "id": "Q8",
+  "category": "change-workflow-edit",
+  "question": "You change the `run:` script of one existing step in `.github/workflows/validate-plugins.yml`. No job is added or removed and `ci-required`'s `needs:` is unchanged. Before you push, which other tracked records are now stale and must be updated or re-pinned? For each give the file, the command that brings it up to date, its place in the order, the local check that catches a miss, and the CI job that fails if it is skipped. What extra action is required when the step you edited is one the reviewed-steps register already tracks? Which single local command runs every applicable check, including the slow ones?",
+  "scope": "tracked files at the pinned commit: CLAUDE.md, AGENTS.md, .harness-hash, scripts/ci-correctness-swallows.json, scripts/refresh-ci-correctness-swallows.mjs, scripts/measure-epic-1.mjs, scripts/ci/change-impact.json, .github/workflows/validate-plugins.yml, .husky/pre-commit"
+ },
+ {
+  "id": "Q9",
+  "category": "change-new-plugin",
+  "question": "You add a new hand-authored first-party plugin at `plugins/devops/<name>/` in a same-repository pull request. It is not synced from any external repository and contains exactly two skills: no scripts, commands, agents, hooks or MCP server. Give an ordered plan: (1) every file you write or edit by hand; (2) which submission documents the intake gate requires for a plugin of this size, where they go, and which tier that is; (3) every command you run and the files each one generates, naming the ones you must never edit by hand; (4) what has to exist before the disposition-ledger check can pass for the two new skills; (5) which required status contexts judge the pull request, which lane the classifier picks, and which jobs of the aggregate are the ones that specifically examine a new plugin.",
+  "scope": "tracked files at the pinned commit: CLAUDE.md, AGENTS.md, templates/skill-docs/README.md, scripts/check-submission-docs.mjs, package.json, .husky/pre-commit, scripts/regenerate-after-bump.mjs, scripts/generate-disposition-ledger.mjs, freshie/README.md, .github/workflows/validate-plugins.yml"
+ },
+ {
+  "id": "Q10",
+  "category": "change-package-bump",
+  "question": "A same-repository pull request changes `plugins/saas-packs/hubspot-pack/package.json` from version 2.0.4 to 2.0.5 and is squash-merged to `main`. (1) What starts the publish run, and what must be true before any credential-capable job runs? (2) List every condition the candidate-selection step applies before this package is proposed, and say what the version is compared with. (3) In what order are the git tag, the GitHub Release and the npm publish performed? (4) What can stop the package from being published, and what does a later run do about each case? (5) What must a human do in the normal case and in each failure case?",
+  "scope": "tracked files at the pinned commit: .github/workflows/publish-changed-packages.yml, scripts/publish-candidate-report.mjs, scripts/ci/publish-window.json, scripts/publish-registry-check.mjs, scripts/npm-publication-preflight.mjs, scripts/publication-trigger-guard.mjs, RELEASING.md, CLAUDE.md"
+ }
+]
+
+Give exactly what each question asks for, as a list of short items. Cite the deciding evidence as path:line where it helps. Do not pad with guesses: a wrong extra item counts against you. Where two tracked sources disagree, say so and say which one you treated as the authority. If you are unsure, say so in notes and lower your confidence instead of guessing.
+
+Your FINAL message must be ONLY this JSON, nothing else:
+{"answers":[{"id":"Q1","items":["...", "..."],"notes":"short rationale","confidence":"high|medium|low"}, ...]}

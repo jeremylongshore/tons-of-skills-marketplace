@@ -251,6 +251,16 @@ const notebooks = {
     </section>
 
     <!-- Getting Started -->
+    <section class="vendor-guides">
+      <div class="container">
+        <h2 class="section-title">Guides by vendor</h2>
+        <p class="vendor-guides-lead">
+          Working with a specific service? Each SaaS skill pack has its own guide: what the pack covers, the order to learn it in, and the install command.
+        </p>
+        <p><a class="vendor-guides-link" href="/learn/">Browse the SaaS skill pack guides</a></p>
+      </div>
+    </section>
+
     <section class="getting-started">
       <div class="container">
         <h2 class="section-title">Getting Started</h2>
@@ -292,7 +302,7 @@ const notebooks = {
 <style>
   .learning-hub {
     min-height: 100vh;
-    background: var(--brand-light);
+    background: var(--panel);
   }
 
   .container {
@@ -305,7 +315,7 @@ const notebooks = {
   .hero {
     background: var(--primary);
     padding: 4rem 0;
-    border-bottom: 1px solid var(--brand-light-gray);
+    border-bottom: 1px solid var(--rule);
   }
 
   .hero-content {
@@ -317,20 +327,20 @@ const notebooks = {
   .hero-title {
     font-size: 3rem;
     font-weight: 700;
-    color: white;
+    color: var(--bg);
     margin: 0 0 1rem 0;
   }
 
   .hero-subtitle {
     font-size: 1.5rem;
-    color: oklch(100.000% 0 0 / 0.95);
+    color: var(--bg);
     margin: 0 0 1rem 0;
     font-weight: 500;
   }
 
   .hero-description {
     font-size: 1.125rem;
-    color: oklch(100.000% 0 0 / 0.9);
+    color: var(--bg);
     line-height: 1.6;
     margin: 0 0 2rem 0;
   }
@@ -352,13 +362,13 @@ const notebooks = {
   .stat-number {
     font-size: 2.5rem;
     font-weight: 700;
-    color: white;
+    color: var(--bg);
     font-family: var(--font-body);
   }
 
   .stat-label {
     font-size: 0.875rem;
-    color: oklch(100.000% 0 0 / 0.8);
+    color: var(--bg);
   }
 
   /* Sections */
@@ -372,14 +382,14 @@ const notebooks = {
   .section-title {
     font-size: 2rem;
     font-weight: 700;
-    color: var(--brand-dark);
+    color: var(--ink);
     margin: 0 0 1rem 0;
     text-align: center;
   }
 
   .section-subtitle {
     text-align: center;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-size: 1.125rem;
     margin: 0 0 3rem 0;
   }
@@ -394,7 +404,7 @@ const notebooks = {
 
   .learn-card {
     background: var(--card);
-    border: 2px solid var(--brand-light-gray);
+    border: 2px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
     text-align: center;
@@ -409,12 +419,12 @@ const notebooks = {
 
   .learn-card h3 {
     font-size: 1.25rem;
-    color: var(--brand-dark);
+    color: var(--ink);
     margin: 0 0 0.5rem 0;
   }
 
   .learn-card p {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-size: 0.875rem;
     line-height: 1.6;
     margin: 0;
@@ -430,7 +440,7 @@ const notebooks = {
 
   .path-card {
     background: var(--card);
-    border: 2px solid var(--brand-light-gray);
+    border: 2px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
   }
@@ -450,7 +460,7 @@ const notebooks = {
 
   .path-duration {
     border: 1px solid var(--rule);
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     padding: 2px 8px;
     border-radius: var(--radius-sm);
     font-size: 11px;
@@ -458,7 +468,7 @@ const notebooks = {
   }
 
   .path-description {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin: 0 0 1.5rem 0;
   }
 
@@ -476,10 +486,10 @@ const notebooks = {
     justify-content: space-between;
     align-items: center;
     padding: 0.75rem 1rem;
-    background: var(--brand-light);
-    border: 2px solid var(--brand-light-gray);
+    background: var(--panel);
+    border: 2px solid var(--rule);
     border-radius: 0;
-    color: var(--brand-dark);
+    color: var(--ink);
     text-decoration: none;
     transition: all 0.2s var(--transition-smooth);
   }
@@ -496,7 +506,7 @@ const notebooks = {
 
   .guide-time {
     font-size: 0.75rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-family: var(--font-body);
   }
 
@@ -507,10 +517,10 @@ const notebooks = {
 
   .category-title {
     font-size: 1.5rem;
-    color: var(--brand-dark);
+    color: var(--ink);
     margin: 0 0 1.5rem 0;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--brand-light-gray);
+    border-bottom: 2px solid var(--rule);
   }
 
   .notebook-grid {
@@ -521,7 +531,7 @@ const notebooks = {
 
   .notebook-card {
     background: var(--card);
-    border: 2px solid var(--brand-light-gray);
+    border: 2px solid var(--rule);
     border-radius: 0;
     padding: 1.5rem;
     transition: all 0.3s var(--transition-smooth);
@@ -542,7 +552,7 @@ const notebooks = {
 
   .notebook-header h4 {
     font-size: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
     margin: 0;
     line-height: 1.4;
   }
@@ -578,14 +588,14 @@ const notebooks = {
   }
 
   .github-button {
-    background: var(--brand-light-gray);
-    color: var(--brand-dark);
-    border: 2px solid var(--brand-light-gray);
+    background: var(--rule);
+    color: var(--ink);
+    border: 2px solid var(--rule);
   }
 
   .github-button:hover {
-    background: var(--brand-dark);
-    color: white;
+    background: var(--ink);
+    color: var(--bg);
   }
 
   /* Getting Started Checklist */
@@ -605,7 +615,7 @@ const notebooks = {
 
   .checklist-number {
     font-family: var(--font-mono);
-    color: var(--ink-2, var(--brand-mid-gray));
+    color: var(--ink-2);
     font-weight: 500;
     font-size: 1.25rem;
     flex-shrink: 0;
@@ -613,12 +623,12 @@ const notebooks = {
 
   .checklist-content h3 {
     font-size: 1.125rem;
-    color: var(--brand-dark);
+    color: var(--ink);
     margin: 0 0 0.5rem 0;
   }
 
   .checklist-content p {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin: 0;
     line-height: 1.6;
   }
@@ -626,12 +636,12 @@ const notebooks = {
   .checklist-content a {
     color: var(--primary);
     text-decoration: none;
-    border-bottom: 1px solid oklch(67.242% 0.1308 38.76 / 0.3);
+    border-bottom: 1px solid var(--signal-edge);
   }
 
   .checklist-content a:hover {
-    color: var(--primary-dark);
-    border-bottom-color: var(--primary-dark);
+    color: var(--ink);
+    border-bottom-color: var(--primary);
   }
 
   /* Responsive */
@@ -665,5 +675,29 @@ const notebooks = {
     .checklist-number {
       font-size: 1rem;
     }
+  }
+
+  .vendor-guides {
+    padding: 3rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .vendor-guides-lead {
+    max-width: 60ch;
+    margin: 0 0 1rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .vendor-guides-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--rule-bright);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .vendor-guides-link:hover,
+  .vendor-guides-link:focus-visible {
+    border-color: var(--signal-edge);
   }
 </style>

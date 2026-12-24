@@ -1,0 +1,29 @@
+{
+  "id": "not_SYNR03",
+  "object": "note",
+  "title": "Brindlewood Logistics: contract terms call",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-04T15:00:00Z",
+  "updated_at": "2026-12-04T17:00:00Z",
+  "summary_text": "Contract terms. Wren Halloway from Brindlewood Logistics joined the call.",
+  "summary_markdown": "### Overview\nContract terms. Wren Halloway from Brindlewood Logistics joined the call.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Wren Halloway",
+      "email": "wren.halloway@brindlewood.example.org"
+    }
+  ],
+  "folder_membership": [
+    {
+      "id": "fol_SYNbrindlewood",
+      "name": "Brindlewood Logistics"
+    }
+  ]
+}

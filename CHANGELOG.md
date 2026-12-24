@@ -1,170 +1,133 @@
 # Changelog
 
-## 2026-11-05
-
-- **fix(plugins-saas-packs):** review all 23 community CoreWeave skills against current primary sources; replace unsupported interfaces, benchmark/savings claims and unsafe operational examples. Harden offline fabric, Xid and cost review tools, retain reproducible regression receipts, and preserve unofficial naming and MIT licensing. Live-account and provider-backed behavioral validation remain unperformed.
-
-- **fix(coreweave):** rename the public CI skill title to “UNOFFICIAL CI INTEGRATION FOR COREWEAVE” across its source and marketplace. Preserve the stable install identifier, URL, MIT license, and community affiliation disclaimer.
-
-## 2026-10-26
-
-- **fix(anthropic):** retire the 30-skill Anthropic tutorial pack after its source
-  and value review found duplicate examples, broken cost and retry controls,
-  and overlap with maintained official resources. Remove active install entries
-  and legacy scaffolds; keep retired URLs at 404 with no automatic replacement
-  in this marketplace. Historical source remains in Git at
-  `95d9c91736284c2209fed3af74f3f82d9f534b9f`.
-  Refs bead `claude-juoz.3.11.58`.
-
-- **fix(framer):** retire the 18-skill Framer tutorial pack after its source and
-  value review found broken API contracts, unsafe write examples, and overlap
-  with maintained Framer documentation and native features. Remove active install
-  entries and legacy scaffolds; keep retired URLs at 404 without claiming a
-  verified replacement. Historical source remains in Git at
-  `572e8b1781a49ce89e6347bfea9faad541b0ebf3`.
-  Refs bead `claude-juoz.3.11.57`.
-
-- **fix(apple-notes):** retire the 24-skill Apple Notes tutorial pack after its
-  source and value review found unsupported automation and overlap with native
-  Notes import/export. Remove active installation entries and legacy scaffolds;
-  keep retired plugin, vendor, and skill URLs at 404 without claiming a verified
-  replacement. Historical source remains in Git at
-  `ac45dee05e8c08854a4864142dd1f4d0834886fa`.
-  Refs bead `claude-juoz.3.11.56`.
-
-## 2026-10-24
-
-- **fix(apple-notes):** retire the current 24-skill tutorial pack after full source
-  and value review. Remove active installation and legacy scaffolding; keep
-  retired plugin and skill routes at 404 without an unverified replacement.
-  Historical source remains in Git at `4279a871bccaca10f56f1c2304f7ba487b5a4cfe`.
-  Freshie run 148 verifies exactly 24 removed grade rows with all 3,352 surviving
-  scores unchanged; this is a retirement decision, not a skill-quality upgrade.
-  Review: [PR #1774](https://github.com/jeremylongshore/tons-of-skills-marketplace/pull/1774).
-  Refs bead `claude-juoz.3.11.56`.
-
-- **fix(gamma):** retire the 24-skill Gamma tutorial pack after reviewing its
-  source against current Gamma API and MCP documentation. Remove active install
-  entries and legacy scaffolds; keep retired plugin, vendor, and skill URLs at 404. Historical source remains in Git at
-  `1a55bc6251c5de1f10a3078d77072a432adfff7a`.
-  Refs bead `claude-juoz.3.11.55`.
-
-## 2026-10-12
-
-- **fix(currency):** retain the Python validator's advisory registry comparisons
-  in the kernel-shadow JSON report and job summary. Report missing, invalid,
-  unavailable, matching, and mismatching evidence separately from skill-corpus
-  verdicts; preserve validator authority and the advisory workflow.
-  Refs bead `bd_000-projects-n2k2.1`.
-
-- **fix(evidence):** emit kernel-validated in-toto statement arrays and bind the
-  complete payload digest in signed bundle metadata. Preserve the payload in
-  assembled manifests, reject inconsistent metadata or predicate projections,
-  and test the same interoperability vector consumed by the dashboard.
-  Refs bead `bd_000-projects-hqkq`.
-
-## 2026-10-05
-
-- **docs(docs-governance):** remove Discord community links from first-party
-  surfaces. Owner decision: Intent Solutions does not run a Discord. The issue
-  chooser's "Discord Community" contact link is gone (GitHub Discussions is
-  already listed there), and the support and community sections of the
-  first-party packs and plugins (`plugins/packages/*`, `plugins/devops`,
-  `plugins/api-development`, `plugins/ai-agency`, five `plugins/crypto` READMEs,
-  `jeremy-firebase`, `jeremy-firestore`, `project-health-auditor`, the
-  `research-to-deploy` README), the `claude-plugin-validator` README, the release
-  checklist and `000-docs/008` and `018` now point to GitHub Discussions. Three
-  of the removed invites were dead or led to an unrelated server
-  (`discord.gg/claude-code-plugins`, `discord.com/invite/claude-code`,
-  `discord.gg/claudecode`); the rest pointed at Anthropic's server under a
-  community heading that read as ours. Third-party plugin docs (PortalJS,
-  Kobiton, Obsidian, OpenBB, Ollama and the SaaS packs) and skills about
-  Discord itself are unchanged. Docs only: no plugin version changes. Two
-  path-scoped `scripts/scan-allowlist.txt` waivers cover pre-existing API-client
-  examples in two of the edited files (`secret-exfil-cooccur`, unchanged lines).
-
-## 2026-10-01
-
-### Changed
-
-- **`@intentsolutions/jrig-cli` 0.2.0 → 0.3.0** (root devDep, exact pin). Brings
-  eval headroom reporting (`metadata.headroom`), `j-rig scaffold-spec --draft`,
-  `j-rig eval --require-reviewed`, and replacements for the retired Groq and NVIDIA
-  default models; it now resolves `@intentsolutions/refiner` 0.4.0. The CLI depends on
-  exactly `@intentsolutions/core@0.10.0`, the kernel already pinned here, so this is a
-  coupling update only: no second kernel copy, no DR-049 soak re-baseline. The lockfile
-  also moves `plugins/mcp/x-bug-triage`'s MCP SDK zod peer from 4.5.4 to 4.6.5 (pnpm
-  dedupes to the copy jrig-cli brings). `.harness-hash` re-pinned for `package.json`.
-
-## 2026-09-27
-
-- **docs(docs-governance):** file `000-docs/815`, the incident record for the
-  tonsofskills.com security-warning reports. It covers a reputation matrix,
-  per-symptom root cause, and compromise checks for both the site and the VPS
-  (no evidence of compromise), with IPv4/IPv6, TLS and regional analysis. The
-  cause is domain classification: 12 VirusTotal engines plus 1 suspicious,
-  Cisco Talos "Untrusted", and DNS4EU/Whalebone and CIRA blocks. Appeals and
-  hardening proposals are prepared for owner approval, not submitted or
-  shipped.
-
-## 2026-09-26
-
-- **feat(cli)!: `@intentsolutionsio/ccpi` 3.0.0 requires Node.js 22 or later.**
-  Breaking: Node 18 and 20 are no longer supported (both are end of life);
-  `engines.node` is `>=22.0.0` and the CLI is tested on Node 22 and 24. On
-  Node 18 or 20, stay on `@intentsolutionsio/ccpi@2`. `ccpi doctor` now reports
-  those runtimes as unsupported and names the 2.x fallback. 3.0.0 also carries
-  every change made since the last published release, 2.0.3; versions 2.1.0
-  through 2.1.2 were never published.
-
-## 2026-08-18
-
-- **docs(governance):** correct every live documented number that disagreed
-  with the code (E2.6): the merge gate is three required contexts, the
-  aggregate needs twenty-one jobs, and ratified records received dated
-  correction appendices instead of rewritten baselines.
-- **feat(governance):** pin the documented `ci-required` contract and schema
-  version to the code with fail-loud prose-anchor assertions (E2.7+E2.8).
-- **docs(governance):** point STANDARDS, CLAUDE, and AGENTS at the blueprint's
-  one-owner-per-fact-class authority map instead of restating ownership
-  (E2.10).
-- **feat(governance):** rebuild the root README as a governed landing contract
-  — category-only TOC, byte budgets, cohort-labeled scale block, certification
-  honesty block, frozen install slug pinned by red-run tests (E2.13).
-- **fix(marketplace):** label search-result and entity-local skill counts with
-  their local population and provenance instead of presenting them as global
-  marketplace totals.
-- **fix(marketplace):** make spotlight, plugin, community, and plugin-detail
-  counts identify their entity-local population with fail-closed registry
-  contracts; numeric values are unchanged.
-- **fix(cowork):** label downloadable bundle, package, landing-page, and
-  archive counts as `Cowork-package-local` with exact fail-closed contracts.
-- **fix(learning):** label vendor pack and category counts as
-  `vendor-pack-local`, remove unscoped metadata totals, and register all 60
-  rendered claims with the fail-closed count contract.
-- **fix(learning):** separate learning-hub aggregate totals from per-pack
-  counts with four exact population-labeled contracts.
-- **docs(research):** mark the research index and published analyses as a
-  dated historical snapshot with an exact source-commit evidence boundary.
-- **docs(research):** distinguish the original index analysis claim from the
-  source commit's separately documented evidence-corpus size.
-- **docs(counts):** mark the documentation CTA's retained totals as historical
-  copy and distinguish grading thresholds from corpus counts.
-- **docs(counts):** record the completed E1.6 count-cohort inventory and
-  closure evidence.
-- **docs(governance):** classify every tracked `000-docs/*.md` file as
-  `canonical`, `generated`, `frozen`, or `record`; enforce frozen-body and
-  generated-index boundaries in the existing `doc-governance` gate.
-- **fix(marketplace):** label generated social-card counts with the
-  `marketplace-visible` cohort, canonical source, and reproducible resolver
-  command; reject unreadable or malformed count inputs.
-
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- **The CI collector measures where run time goes and what a pull request costs.**
+  `scripts/ci/measure-ci-runs.mjs` now splits each sampled run into queue, setup and work time, and reports,
+  for pull requests merged in the window, validated heads per pull request, the wait between the last green
+  validation and the merge, and merges whose head never had a green validation run. Result for the 30 days to
+  2026-12-10 (`000-docs/839-RA-DATA-ci-metrics-2026-12-11.json`): setup is 41% of measured job time (median
+  533 s of setup against 795 s of work per run), the longest queue wait is 33 s at the median, half of the 56
+  merged pull requests needed one validated head (90th percentile 3), the median wait from green to merge was
+  40 s, and none merged without a green validation run on its head.
+- **The documentation check now catches two kinds of guide drift.** `validate:doc-fact-assertions` (run in the
+  `doc-governance` job and by `pnpm run check:changed`) fails when a live guide cites, in backticks, a workflow
+  file that is not tracked, and when the curated sources `CLAUDE.md` names differ from the `curated: true`
+  entries in `sources.yaml`. Both happened on 2026-12-10 and were found by a person reading, not by a check.
+  To mention a file that was removed on purpose, name it without backticks.
+- **A frozen ten-question benchmark for agent context, with its baseline.** `scripts/context/benchmark/` holds
+  the questions and key, the prompt, the scorer instructions, the scores and the run recipe. Three sessions
+  with read, search and the shell scored 30 of 30, so no index is being built on accuracy grounds; the
+  summary says what the run did expose.
+- **One session-start pre-flight for both agent hosts.** `scripts/hooks/session-start.mjs` runs the local
+  pre-flight checks for Claude Code and now for Codex too, which had none. It reports each check as passed,
+  failed or could not run; the old inline hook printed "a plaintext credential sits on this box" for any
+  non-zero exit, including a check that never ran. It never blocks a session; the commit hook still does.
+- **A register of hooks and memory ownership** (`000-docs/837`): every session and git hook with its owner,
+  time budget and failure mode, and which system owns each kind of knowledge. Stored tracker notes are
+  retired for new knowledge; `CLAUDE.md` and `AGENTS.md` say where it goes instead.
+- **`node scripts/regenerate-after-bump.mjs --stage-written`**, for regenerating projections in a working
+  checkout. After each generator it stages exactly the files that generator created, changed or deleted, so
+  the generators that read the Git index (the curated mirror, the Epic 1 scorecard) see current inputs and
+  no untracked scratch file is swept in. It refuses to start while tracked files have unstaged changes and
+  lists them. `--stage`, which stages the whole tree, is unchanged and stays the mode for CI's disposable
+  checkout.
+- `swift-ship` (five skills for packaging and releasing Swift and macOS apps, by chsistrying) is mirrored into the catalog (#1932).
+- `pnpm run check:changed` gains two checks that previously failed only in CI: the pinned list of mirror package manifests (fast), and the marketplace compliance ratchet (with `--slow`, on a committed tree).
+- `scripts/ci/measure-ci-runs.mjs` reports what a window of Actions runs cost: volume and reruns per workflow, first-attempt wall clock for pull-request validation, scheduled-job failures, and per-job seconds from a sample of green runs. It reads only; it is the baseline later CI speed work is measured against.
+
+- `pnpm run check:changed` runs only the local checks that apply to the files you changed, and says why. `scripts/ci/change-impact.json` holds the path-to-check policy; each check names the CI job that owns the same assertion. It exits 0 only when every applicable check ran and passed, 1 on a failure, and 2 when a check could not run. A failure prints the requirement, the command to reproduce it and the fix. `--explain` lists what would run without running it; `--slow` adds the checks that take minutes; `--title` checks a pull request title.
+- `scripts/refresh-ci-correctness-swallows.mjs` re-binds the CI swallows register after a workflow or `CLAUDE.md` edit. It recomputes position (workflow hash, job hashes, step indexes, line numbers, step counts) and refuses to touch content: a reviewed step that changed needs `--accept-site <id>`, and a changed aggregate policy is always refused. Before this, any inserted workflow line meant refreshing those values by hand.
+
+### Changed
+
+- **Commits are a little faster.** The lint-staged tasks now call `prettier` and `eslint` directly instead of
+  through the package runner. On the eight files of a recent pull request the lint step went from 6.5 s to 4.9 s
+  (three rounds each). Same tools, same versions.
+- **`CLAUDE.md` lists the knowledge-base subject keys** maintainers use for this repository, and the fixed header
+  a captured lesson carries.
+- **The plugin-test job no longer builds the whole site.** On an ordinary pull request `test (mcp-plugins)` ran
+  the workspace-wide build, which rebuilt all 3,590 site pages that `marketplace-validation` builds and audits
+  anyway. It now builds every workspace package except the site. The plugin and package builds took 13 s of
+  that 50-second step; the rest was the duplicate. A new test fails if the site job ever becomes skippable.
+- **The curated-mirror refresh reads the Git index once per run.** `freshie/scripts/promote-to-curated.py`
+  used to start one `git ls-files` process for each of about 2,400 promoted skills. A build or a drift
+  check now lists the index once and answers each skill from memory; the selection, the copied files and
+  the manifest are unchanged. Measured on the dev box: `--check` 69 s to 6 s, full rebuild 108 s to 46 s.
+- **Whole-corpus validator runs use the runner's cores.** `scripts/validate-skills-schema.py` takes a new
+  `--jobs N` flag: `1` (the default) validates skills one after another exactly as before, `0` uses one
+  worker process per core up to four. Rules, tiers, grading and output are untouched: stdout, stderr and
+  the exit code are byte-identical for any job count on the full 3,312-skill corpus in JSON, text, verbose
+  and structural-metrics modes, and `tests/test_validator_parallel_jobs.py` holds that. The four
+  whole-corpus callers (evidence collector, disposition ledger, structural ratchet, verification
+  pipeline) pass `--jobs 0`. Measured on the dev box: one skills pass 52 s to 21 s; structural ratchet
+  72 s to 25 s; ledger check 66 s to 43 s; verification check 42 s to 23 s.
+- The Python test job installs only the requirements files its tests depend on, and installs them strictly. It used to install every `requirements.txt` under `plugins/` with failures ignored (169 packages, including the Google Cloud SDKs, about 55 seconds on each pull request), and one pinned test dependency arrived only through that ignored step. The BigQuery client one test exercises is now installed by name. One entry leaves the register of unresolved CI failure-swallowing sites.
+- The Epic 1 scorecard (`pnpm run measure:e1` and its `--check`) runs in about 90 seconds, down from about 175. One pattern that looks for Python write targets took time that grew with the square of a statement's length and ran once per source file per generated artifact; it now runs once per source and only on files that call `.write_text`. The scorecard is byte-identical.
+- `./scripts/quick-test.sh` now runs the changed-scope checks by default and fails when one fails. It used to install, build the whole workspace including the site, and print lint and validation failures as warnings. `--full` installs, builds the packages without the site, lints, then runs every applicable check including the slow ones. Logs go to a new directory per run instead of fixed names in `/tmp`.
+- The local commit hook applies the type, scope and subject-length rules from `.github/.commit-rules.json`, the same rules CI applies to the pull request title. It used to accept scopes that CI then rejected, and it rejected the `content` type that CI allows.
+- The Python test job runs on four workers instead of two, matching the four cores of the hosted runners.
+
+### Fixed
+
+- **Auto-bump works again on pull requests that change plugins.** Since 2026-12-01 the bump job read its
+  skip directive from a one-file sparse checkout of the base commit in the workspace root, then checked out the
+  pull request head into the same directory. Files equal in both commits stayed unwritten, so the job failed with
+  "Cannot find module scripts/auto-bump-changed-plugins.mjs" and the merge tool refused the pull request. The
+  base copy now goes in its own directory and is removed once read.
+- **The local generated-content check now covers the search index.** CI has checked the unified search
+  projection for drift since 2026-08-17, but `pnpm run validate:generated-content` (which
+  `pnpm run check:changed -- --slow` runs) never did, so a stale search index passed locally and failed in CI.
+  The local command now runs the same projection checks as the `generated-content-drift` job, and a test fails
+  if the two lists ever differ.
+- **Guides corrected where the repository had moved on.** `CLAUDE.md`: no automated reviewer posts here now
+  (Greptile's last review was 2026-08-26; the MiniMax workflow file was removed), four sources are frozen with
+  `curated: true`, 45 sources are registered and 40 directories carry a mirror marker. `CONTRIBUTING.md` no
+  longer promises an AI review or a Slack ping. `GOVERNANCE.md` no longer names a MiniMax coach lane.
+  `RELEASING.md` now shows tag, release, then npm publish, and says `packages/` is not released by this pipeline.
+- **Scheduled jobs name a bad bot token.** The daily stats refresh, the weekly curated-mirror refresh and the
+  weekly external sync push a branch and open a pull request with `BOT_PR_TOKEN`. An expired token used to fail
+  the stats job at checkout with a generic authentication error, and the other two fell back to the built-in
+  token, whose pull requests start no required checks and can never merge. All three now run
+  `scripts/ci/bot-token-preflight.sh` first: a missing, expired or revoked token fails the job by name with the
+  fix, and none falls back. It cannot tell whether a valid token has enough permissions. Auto-bump on pull
+  requests is unchanged.
+- **A failed title check recovers when you fix the title and re-run the job.** The check read the title from
+  the event that created the run, and a re-run reuses that event, so a corrected title was never seen without a
+  new push. It now reads the live title, and falls back to the event's title if that read fails.
+- **`skill-conform` no longer cancels its own run on `main`.** A newer push cancelled the run in progress. The
+  publish pre-flight needs that check to have succeeded on the exact commit, so a cancelled run blocked that
+  commit's publish (1 of the last 100 runs on `main`). Pull-request runs are still superseded.
+- **A package whose publish run never ran is no longer lost.** The automatic publisher compared each commit
+  with its parent, so a version bump was proposed once, by the run for its own commit. If that run was
+  cancelled, replaced or never approved, no later run looked again. It now compares with a fixed floor commit
+  (`scripts/ci/publish-window.json`) and leaves out versions that already carry a release tag or are already
+  on npm, so a bump stays a candidate until it is released. A version that was tagged but never reached npm,
+  and a package renamed since the floor, are reported as warnings for a person to handle. Versions last changed before the floor (181 packages bumped between August
+  and October 2026 and never published) are deliberately not picked up; releasing them is an owner decision
+  through the manual publish-all workflow. The run's summary page now lists what one approval will publish.
+- **Pull-request runs no longer cancel a queued publish.** The publish workflow started for every completion
+  of `Validate Plugins`, including pull-request runs that it then refused. Each of those starts cancelled the
+  publish run already queued behind the `npm-production` approval (86 of the last 100 runs were cancelled with
+  no job started). It now starts only for completions on `main`. A newer push to `main` still replaces the
+  queued run; that part is tracked separately.
+- **A required Python test no longer fails on a busy runner.** `tests/test_standalone_dependency_checker.py` gave the
+  checker a 0.2-second tool deadline in all seven of its outcomes, so a fake tool that took longer than that
+  to start was killed before it recorded its call, and the test failed on code nobody had changed (seen on
+  #1940). Only the timeout outcome now uses a short deadline. Under twelve competing busy processes the test
+  failed 8 of 8 runs before and 0 of 8 after.
+- `pnpm run check:changed` no longer fails on files inside an external mirror that CI does not grade that way. The marketplace validator and shellcheck now skip mirrored files and say where CI grades them instead, and ruff honours the exclude list in `ruff.toml`. On the six-source relock (#1934) the old behaviour reported four failures that CI did not have.
+- The external sync no longer appends a second catalog row for a source registered with capital letters. The lookup used the registered name while rows are written in lower case, so relocking `Claudebase` added a duplicate `claudebase` row (#1934).
+- `vercel-pack` no longer teaches the deprecated `@vercel/kv` package; its Redis examples use Upstash Redis (#1878, thanks @CahidArda). The same change corrects a `hootsuite-pack` example.
+- `vercel-pack` uses Vercel's current product names and links: Global Config (formerly Edge Config), Routing Middleware (formerly Edge Middleware), and Marketplace Redis and Postgres in place of the discontinued Vercel KV and Vercel Postgres (#1926).
+- `contributing-clanker`'s bundled test suites no longer report a wrong verdict at random. They checked gate output with `echo "$OUT" | grep -q` under `pipefail`; when `grep -q` matched early and exited, `echo` was killed by SIGPIPE and the check read as "gate did not run". On 6 KB of output that was 5 false failures per 1,000 runs. The suites now match with here-strings, and a test blocks the pattern from returning.
 
 ### Security
 
@@ -236,6 +199,169 @@ Outside contributors whose pull requests merged in this range: ejentum (#761), v
 - Site content security policy: no inline scripts or handlers, `'unsafe-inline'` removed from `script-src` and refused by the policy check, Fuse.js bundled locally, and Google script hosts dropped (#1642-#1646, #1661, #1648).
 - Supply chain: synced mirrors are pinned by content lockfile with drift quarantine, scanned for dangerous patterns, contained against links and path races, and required to carry license text (#968, #969).
 - Secret handling: unverifiable secrets are blocked on every pull request, file-type blanket allowances were removed from the secret-scan allowlist, and local MCP servers refuse to start on a plaintext credential (#1280, #1282, #1287). The Plane issue-sync workflow now HTML-escapes issue bodies before injecting them (#882).
+
+### Dated entries written before this release
+
+These entries were recorded by date between v4.33.0 and this release, before the release notes above were written. They are kept as the detailed record.
+
+#### 2026-11-05
+
+- **fix(plugins-saas-packs):** review all 23 community CoreWeave skills against current primary sources; replace unsupported interfaces, benchmark/savings claims and unsafe operational examples. Harden offline fabric, Xid and cost review tools, retain reproducible regression receipts, and preserve unofficial naming and MIT licensing. Live-account and provider-backed behavioral validation remain unperformed.
+
+- **fix(coreweave):** rename the public CI skill title to “UNOFFICIAL CI INTEGRATION FOR COREWEAVE” across its source and marketplace. Preserve the stable install identifier, URL, MIT license, and community affiliation disclaimer.
+
+#### 2026-10-26
+
+- **fix(anthropic):** retire the 30-skill Anthropic tutorial pack after its source
+  and value review found duplicate examples, broken cost and retry controls,
+  and overlap with maintained official resources. Remove active install entries
+  and legacy scaffolds; keep retired URLs at 404 with no automatic replacement
+  in this marketplace. Historical source remains in Git at
+  `95d9c91736284c2209fed3af74f3f82d9f534b9f`.
+  Refs bead `claude-juoz.3.11.58`.
+
+- **fix(framer):** retire the 18-skill Framer tutorial pack after its source and
+  value review found broken API contracts, unsafe write examples, and overlap
+  with maintained Framer documentation and native features. Remove active install
+  entries and legacy scaffolds; keep retired URLs at 404 without claiming a
+  verified replacement. Historical source remains in Git at
+  `572e8b1781a49ce89e6347bfea9faad541b0ebf3`.
+  Refs bead `claude-juoz.3.11.57`.
+
+- **fix(apple-notes):** retire the 24-skill Apple Notes tutorial pack after its
+  source and value review found unsupported automation and overlap with native
+  Notes import/export. Remove active installation entries and legacy scaffolds;
+  keep retired plugin, vendor, and skill URLs at 404 without claiming a verified
+  replacement. Historical source remains in Git at
+  `ac45dee05e8c08854a4864142dd1f4d0834886fa`.
+  Refs bead `claude-juoz.3.11.56`.
+
+#### 2026-10-24
+
+- **fix(apple-notes):** retire the current 24-skill tutorial pack after full source
+  and value review. Remove active installation and legacy scaffolding; keep
+  retired plugin and skill routes at 404 without an unverified replacement.
+  Historical source remains in Git at `4279a871bccaca10f56f1c2304f7ba487b5a4cfe`.
+  Freshie run 148 verifies exactly 24 removed grade rows with all 3,352 surviving
+  scores unchanged; this is a retirement decision, not a skill-quality upgrade.
+  Review: [PR #1774](https://github.com/jeremylongshore/tons-of-skills-marketplace/pull/1774).
+  Refs bead `claude-juoz.3.11.56`.
+
+- **fix(gamma):** retire the 24-skill Gamma tutorial pack after reviewing its
+  source against current Gamma API and MCP documentation. Remove active install
+  entries and legacy scaffolds; keep retired plugin, vendor, and skill URLs at 404. Historical source remains in Git at
+  `1a55bc6251c5de1f10a3078d77072a432adfff7a`.
+  Refs bead `claude-juoz.3.11.55`.
+
+#### 2026-10-12
+
+- **fix(currency):** retain the Python validator's advisory registry comparisons
+  in the kernel-shadow JSON report and job summary. Report missing, invalid,
+  unavailable, matching, and mismatching evidence separately from skill-corpus
+  verdicts; preserve validator authority and the advisory workflow.
+  Refs bead `bd_000-projects-n2k2.1`.
+
+- **fix(evidence):** emit kernel-validated in-toto statement arrays and bind the
+  complete payload digest in signed bundle metadata. Preserve the payload in
+  assembled manifests, reject inconsistent metadata or predicate projections,
+  and test the same interoperability vector consumed by the dashboard.
+  Refs bead `bd_000-projects-hqkq`.
+
+#### 2026-10-05
+
+- **docs(docs-governance):** remove Discord community links from first-party
+  surfaces. Owner decision: Intent Solutions does not run a Discord. The issue
+  chooser's "Discord Community" contact link is gone (GitHub Discussions is
+  already listed there), and the support and community sections of the
+  first-party packs and plugins (`plugins/packages/*`, `plugins/devops`,
+  `plugins/api-development`, `plugins/ai-agency`, five `plugins/crypto` READMEs,
+  `jeremy-firebase`, `jeremy-firestore`, `project-health-auditor`, the
+  `research-to-deploy` README), the `claude-plugin-validator` README, the release
+  checklist and `000-docs/008` and `018` now point to GitHub Discussions. Three
+  of the removed invites were dead or led to an unrelated server
+  (`discord.gg/claude-code-plugins`, `discord.com/invite/claude-code`,
+  `discord.gg/claudecode`); the rest pointed at Anthropic's server under a
+  community heading that read as ours. Third-party plugin docs (PortalJS,
+  Kobiton, Obsidian, OpenBB, Ollama and the SaaS packs) and skills about
+  Discord itself are unchanged. Docs only: no plugin version changes. Two
+  path-scoped `scripts/scan-allowlist.txt` waivers cover pre-existing API-client
+  examples in two of the edited files (`secret-exfil-cooccur`, unchanged lines).
+
+#### 2026-10-01
+
+**Changed**
+
+- **`@intentsolutions/jrig-cli` 0.2.0 → 0.3.0** (root devDep, exact pin). Brings
+  eval headroom reporting (`metadata.headroom`), `j-rig scaffold-spec --draft`,
+  `j-rig eval --require-reviewed`, and replacements for the retired Groq and NVIDIA
+  default models; it now resolves `@intentsolutions/refiner` 0.4.0. The CLI depends on
+  exactly `@intentsolutions/core@0.10.0`, the kernel already pinned here, so this is a
+  coupling update only: no second kernel copy, no DR-049 soak re-baseline. The lockfile
+  also moves `plugins/mcp/x-bug-triage`'s MCP SDK zod peer from 4.5.4 to 4.6.5 (pnpm
+  dedupes to the copy jrig-cli brings). `.harness-hash` re-pinned for `package.json`.
+
+#### 2026-09-27
+
+- **docs(docs-governance):** file `000-docs/815`, the incident record for the
+  tonsofskills.com security-warning reports. It covers a reputation matrix,
+  per-symptom root cause, and compromise checks for both the site and the VPS
+  (no evidence of compromise), with IPv4/IPv6, TLS and regional analysis. The
+  cause is domain classification: 12 VirusTotal engines plus 1 suspicious,
+  Cisco Talos "Untrusted", and DNS4EU/Whalebone and CIRA blocks. Appeals and
+  hardening proposals are prepared for owner approval, not submitted or
+  shipped.
+
+#### 2026-09-26
+
+- **feat(cli)!: `@intentsolutionsio/ccpi` 3.0.0 requires Node.js 22 or later.**
+  Breaking: Node 18 and 20 are no longer supported (both are end of life);
+  `engines.node` is `>=22.0.0` and the CLI is tested on Node 22 and 24. On
+  Node 18 or 20, stay on `@intentsolutionsio/ccpi@2`. `ccpi doctor` now reports
+  those runtimes as unsupported and names the 2.x fallback. 3.0.0 also carries
+  every change made since the last published release, 2.0.3; versions 2.1.0
+  through 2.1.2 were never published.
+
+#### 2026-08-18
+
+- **docs(governance):** correct every live documented number that disagreed
+  with the code (E2.6): the merge gate is three required contexts, the
+  aggregate needs twenty-one jobs, and ratified records received dated
+  correction appendices instead of rewritten baselines.
+- **feat(governance):** pin the documented `ci-required` contract and schema
+  version to the code with fail-loud prose-anchor assertions (E2.7+E2.8).
+- **docs(governance):** point STANDARDS, CLAUDE, and AGENTS at the blueprint's
+  one-owner-per-fact-class authority map instead of restating ownership
+  (E2.10).
+- **feat(governance):** rebuild the root README as a governed landing contract
+  — category-only TOC, byte budgets, cohort-labeled scale block, certification
+  honesty block, frozen install slug pinned by red-run tests (E2.13).
+- **fix(marketplace):** label search-result and entity-local skill counts with
+  their local population and provenance instead of presenting them as global
+  marketplace totals.
+- **fix(marketplace):** make spotlight, plugin, community, and plugin-detail
+  counts identify their entity-local population with fail-closed registry
+  contracts; numeric values are unchanged.
+- **fix(cowork):** label downloadable bundle, package, landing-page, and
+  archive counts as `Cowork-package-local` with exact fail-closed contracts.
+- **fix(learning):** label vendor pack and category counts as
+  `vendor-pack-local`, remove unscoped metadata totals, and register all 60
+  rendered claims with the fail-closed count contract.
+- **fix(learning):** separate learning-hub aggregate totals from per-pack
+  counts with four exact population-labeled contracts.
+- **docs(research):** mark the research index and published analyses as a
+  dated historical snapshot with an exact source-commit evidence boundary.
+- **docs(research):** distinguish the original index analysis claim from the
+  source commit's separately documented evidence-corpus size.
+- **docs(counts):** mark the documentation CTA's retained totals as historical
+  copy and distinguish grading thresholds from corpus counts.
+- **docs(counts):** record the completed E1.6 count-cohort inventory and
+  closure evidence.
+- **docs(governance):** classify every tracked `000-docs/*.md` file as
+  `canonical`, `generated`, `frozen`, or `record`; enforce frozen-body and
+  generated-index boundaries in the existing `doc-governance` gate.
+- **fix(marketplace):** label generated social-card counts with the
+  `marketplace-visible` cohort, canonical source, and reproducible resolver
+  command; reject unreadable or malformed count inputs.
 
 ## [4.33.0] - 2026-05-25
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PluginCard from '../../components/PluginCard.astro';
+import { installCommand } from '../../lib/install.js';
 
 // Load plugin catalog
 const catalogPath = join(process.cwd(), '../.claude-plugin/marketplace.extended.json');
@@ -43,7 +44,7 @@ const pageDescription = `Explore all ${publicPlugins.length} plugins for Claude 
               <PluginCard
                 name={plugin.name}
                 description={plugin.description}
-                installCommand={`/plugin install ${plugin.name}@claude-code-plugins-plus`}
+                installCommand={installCommand(plugin.name)}
                 href={`/plugins/${plugin.name}/`}
               />
             ))}

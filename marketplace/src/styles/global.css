@@ -53,7 +53,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-feature-settings: 'tnum' 1, 'cv11' 1;
+  /* Both faces have tabular figures by default; this holds for a fallback too. */
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.55;
@@ -174,7 +175,7 @@ pre code {
 
 /* Focus styles */
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

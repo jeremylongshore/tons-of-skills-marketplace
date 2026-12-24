@@ -176,7 +176,7 @@ target hook schema before adding a handler; an empty example is not a tested hoo
 To migrate existing skills, run:
 
 ```bash
-python3 ~/000-projects/claude-code-plugins/scripts/batch-remediate.py --migrate-compatible-with --root <skill-dir>
+python3 scripts/batch-remediate.py --migrate-compatible-with --root <skill-dir>
 ```
 
 **Description writing — maximize discoverability scoring:**

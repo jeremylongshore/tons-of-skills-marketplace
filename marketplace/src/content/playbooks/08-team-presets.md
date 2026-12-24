@@ -2,8 +2,6 @@
 title: "Team Presets & Workflows"
 description: "Team standardization and collaboration. Plugin bundles, workflow templates, automated onboarding, and multi-layer configuration hierarchy (org/team/project/individual)."
 category: "Operations"
-wordCount: 5000
-readTime: 25
 featured: false
 order: 8
 tags: ["team", "presets", "workflows", "onboarding", "collaboration"]
@@ -184,7 +182,7 @@ relatedPlaybooks: ["02-cost-caps", "07-compliance-audit"]
 <p># Install each plugin</p>
 <p>for plugin in $PLUGINS; do</p>
 <p>echo "Installing: $plugin"</p>
-<p>/plugin install $plugin</p>
+<p>claude plugin install "$plugin@claude-code-plugins-plus" --scope project</p>
 <p>done</p>
 
 <p># Verify installation</p>

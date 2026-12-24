@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "source_url": "https://docs.mistral.ai/inference/pricing",
+  "retrieved": "2026-12-16",
+  "stale_after_days": 30,
+  "notes": [
+    "Prices are per million tokens unless the unit says pages. Facts only, cited; see pack research 002 section 4.",
+    "Batch discount 50% from https://docs.mistral.ai/inference/batch-processing (retrieved 2026-12-16); the pricing page itself does not state it.",
+    "Cached input is listed only for Mistral Large 4. Other models' cached tokens are priced at the full input rate, so the estimate is an upper bound for them.",
+    "Ministral 3 is listed with one figure per model; it is applied to input and output alike.",
+    "Large price conflict (research question 9): https://mistral.ai/pricing shows Mistral Large at 0.5 in and 1.5 out. Both are applied and the range is reported."
+  ],
+  "batch_discount": "0.5",
+  "batch_discount_source": "https://docs.mistral.ai/inference/batch-processing",
+  "models": {
+    "mistral-large-latest": {"family": "Mistral Large 4", "unit": "tokens", "input": "0.70", "cached_input": "0.07", "output": "2.10", "alias": true,
+      "alternative": {"input": "0.5", "output": "1.5", "cached_input": null, "source_url": "https://mistral.ai/pricing", "retrieved": "2026-12-16"}},
+    "mistral-small-latest": {"family": "Mistral Small 4", "unit": "tokens", "input": "0.15", "output": "0.60", "alias": true},
+    "mistral-small-2603": {"family": "Mistral Small 4", "unit": "tokens", "input": "0.15", "output": "0.60"},
+    "ministral-14b-2512": {"family": "Ministral 3 14B", "unit": "tokens", "input": "0.20", "output": "0.20"},
+    "ministral-8b-2512": {"family": "Ministral 3 8B", "unit": "tokens", "input": "0.15", "output": "0.15"},
+    "ministral-3b-2512": {"family": "Ministral 3 3B", "unit": "tokens", "input": "0.10", "output": "0.10"},
+    "mistral-embed-2312": {"family": "Mistral Embed", "unit": "tokens", "input": "0.10", "output": "0"},
+    "codestral-embed-2505": {"family": "Codestral Embed", "unit": "tokens", "input": "0.15", "output": "0"},
+    "mistral-moderation-2603": {"family": "Moderation 2603", "unit": "tokens", "input": "0", "output": "0"},
+    "mistral-ocr-latest": {"family": "OCR 4.1", "unit": "pages", "per_1000_pages": "4", "alias": true}
+  },
+  "retired_ids": {
+    "source_url": "https://docs.mistral.ai/models",
+    "retrieved": "2026-12-16",
+    "note": "A retired ID either fails with 400/1500 invalid_model or is rerouted and billed at the replacement's price (https://docs.mistral.ai/inference/model-lifecycle). Rows naming one are left unpriced.",
+    "ids": ["pixtral-large-latest"]
+  }
+}

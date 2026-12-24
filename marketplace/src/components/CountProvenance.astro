@@ -1,21 +1,41 @@
 ---
+/**
+ * The visible "What does this count?" disclosure beside a published count.
+ *
+ * A count may carry a plain label ("2,411 skills") only when this disclosure,
+ * naming its cohort or local classification, sits beside it; the count gate
+ * (scripts/check-published-count-cohorts.mjs) checks that. Owner decision,
+ * 2026-12-11. Pass exactly one of `cohort` (a corpus cohort, reproducible with
+ * the corpus resolver) or `classification` (a local count: one plugin, one
+ * download, one search result).
+ */
 import registry from '../../../scripts/published-count-cohorts.json';
 
 type Cohort = keyof typeof registry.cohorts;
+type Classification = keyof typeof registry.classifications;
 
 interface Props {
-  cohort: Cohort;
+  cohort?: Cohort;
+  classification?: Classification;
   class?: string;
 }
 
-const { cohort, class: className } = Astro.props;
-const definition = registry.cohorts[cohort];
+const { cohort, classification, class: className } = Astro.props;
+if ((cohort === undefined) === (classification === undefined)) {
+  throw new Error('CountProvenance needs exactly one of cohort or classification');
+}
+const name = (cohort ?? classification) as string;
+const definition = cohort ? registry.cohorts[cohort] : registry.classifications[classification!];
 ---
 
-<details class:list={['count-provenance', className]} data-count-cohort={cohort}>
-  <summary>Count cohort: <code>{definition.label}</code></summary>
+<details
+  class:list={['count-provenance', className]}
+  data-count-cohort={cohort}
+  data-count-classification={classification}
+>
+  <summary>What does this count? <code>{name}</code></summary>
   <p>{definition.description}</p>
-  <p>Reproduce from the repository root:</p>
+  <p>{cohort ? 'Reproduce from the repository root:' : 'Checked from the repository root by:'}</p>
   <code class="count-command">{definition.command}</code>
 </details>
 
@@ -28,8 +48,16 @@ const definition = registry.cohorts[cohort];
     line-height: 1.5;
   }
 
+  /* For left-aligned page sections: sit on the content's left edge. */
+  .count-provenance--start {
+    margin-inline: 0;
+  }
+
   summary {
     cursor: pointer;
+    /* 24px target (WCAG 2.5.8) without leaving display: list-item, which
+       draws the disclosure marker. */
+    padding-block: 4px;
   }
 
   p {

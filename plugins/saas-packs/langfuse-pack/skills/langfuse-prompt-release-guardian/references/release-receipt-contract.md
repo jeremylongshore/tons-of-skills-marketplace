@@ -1,8 +1,12 @@
 # Prompt version and label review
 
-`scripts/inspect-release.py` compares two supplied native prompt snapshots against an explicit owner review policy. It proposes promotion or rollback by **version**, checks simple variable/placeholder name availability, and holds stale, changed or incompatible evidence. It does not fetch prompts, compile them, call a model, assign labels, change configuration or execute a release.
+`scripts/capture-release.py` collects the evidence with read-only GET requests and writes this receipt; `scripts/inspect-release.py` compares the two native prompt snapshots in it against an explicit owner review policy. The inspector proposes promotion or rollback by **version**, checks simple variable/placeholder name availability, and holds stale, changed or incompatible evidence. Neither script compiles a prompt, calls a model, assigns labels, changes configuration or executes a release.
 
 ```sh
+python3 scripts/capture-release.py --name reviewed-prompt --label production \
+  --candidate-version 3 --runtime-variables user --runtime-placeholders "" \
+  --out private-release-receipt.json
+python3 scripts/inspect-release.py --fingerprints private-release-receipt.json
 python3 scripts/inspect-release.py private-release-receipt.json
 ```
 
@@ -10,7 +14,7 @@ Exit 0 means `reviewable-proposal`, not approval or deployment. Exit 1 means inv
 
 ## Evidence wrapper
 
-This is an owned local format. The nested `request` and `response` retain actual native prompt API values; the wrapper itself is not a provider request.
+This is an owned local format. The nested `request` and `response` retain actual native prompt API values; the wrapper itself is not a provider request. The capture script fills `context`, `current`, `candidate` and the observed parts of `policy`, and adds a `capture` block (start/end times, host, auth form, request count and the raw v3 index pages) that the inspector ignores. It sets `reviewed_at` to the capture's completion time and `project_binding_review_ref` to the probe that proved the key reads that project; set `reviewed_at` to the actual sign-off time if review happens later, so staleness is measured honestly. The reviewer adds `review_ref`, `current_sha256` and `candidate_sha256`, and the runtime lists if they were not passed at capture.
 
 ```json
 {
@@ -72,7 +76,7 @@ The example's fingerprint placeholders are intentionally invalid. Preparation re
 
 The fingerprint is SHA-256 of UTF-8, sorted-key, compact Python JSON over exactly `name`, `version`, `type`, `prompt`, `config` and `resolutionGraph`, using `ensure_ascii=False` and `allow_nan=False`. Missing config/graph normalize to null. It is an **owned serialization**, not an SDK hash or RFC 8785 canonicalization. Preserve parsed numeric representations when reproducing it. Labels and tags are excluded from content hashes because they can change independently; the target label is checked separately. A resolved dependency graph, when returned, is included so a dependency change cannot silently reuse the same review hash.
 
-Capture the current version by the exact target label and the candidate by an explicit numeric version using the native v2 prompt GET API (`client.api.prompts.get(name, request)` in the JS SDK). `resolve: true` is required in both retained requests. Use a separately authorized read-only capture, bypassing high-level prompt caches/fallbacks; high-level SDK prompt-client objects are not these native responses. Preserve the returned fields and timestamp rather than constructing success-shaped snapshots. Native responses do not themselves establish project binding, so retain the reviewed account/region/credential binding reference separately. The tool checks correspondence of supplied declarations, not provider authentication.
+`capture-release.py` reads the current version by the exact target label and the candidate by an explicit numeric version through `GET /api/public/v2/prompts/{promptName}` (folder names URL-encoded), with `resolve=true` in both requests, after confirming the prompt exists via `GET /api/public/v3/prompts?name=…`. It does not use the deprecated `GET /api/public/v2/prompts` list. A label with no version returns `label-not-found`; the script never substitutes another label. Any other capture must also use the native API and bypass high-level SDK prompt caches/fallbacks (Python SDK v5 `get_prompt`, JS/TS SDK v6 `@langfuse/client`); their prompt-client objects are not these native responses. Preserve the returned fields and timestamp rather than constructing success-shaped snapshots. Native responses do not themselves establish project binding, so retain the reviewed account/region/credential binding reference separately. The tool checks correspondence of supplied declarations, not provider authentication.
 
 The current response must retain the target label and match the reviewed current version. The candidate must match its explicit requested version and must not already carry that label in this pre-change review. Same-version changes are held. The automatically maintained `latest` label is not a manual release target. Missing labels never justify substituting `latest` or another environment. A rollback selects an older explicit version and applies the same runtime compatibility checks; “it worked before” is insufficient.
 
@@ -88,4 +92,4 @@ Before release authority is exercised, attach case-level experiment evidence tie
 
 Related evidence: [webhook-verification.md](webhook-verification.md). A verified webhook can motivate a fresh snapshot capture; it cannot replace it.
 
-Primary contracts: [version and label resolution](https://langfuse.com/docs/prompt-management/features/prompt-version-control), [variables](https://langfuse.com/docs/prompt-management/features/variables), [message placeholders](https://langfuse.com/docs/prompt-management/features/message-placeholders), and the [API reference](https://api.reference.langfuse.com/). SDK native request/response fixture checks use `@langfuse/client` 6.0.2; they are not provider calls.
+Primary contracts: [version and label resolution](https://langfuse.com/docs/prompt-management/features/prompt-version-control), [variables](https://langfuse.com/docs/prompt-management/features/variables), [message placeholders](https://langfuse.com/docs/prompt-management/features/message-placeholders), and the [API reference](https://api.reference.langfuse.com/). Current SDK majors: Python `langfuse>=5`, JS/TS `@langfuse/client@6`. The repository tests use synthetic fixtures and a fake transport; they make no provider calls.

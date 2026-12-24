@@ -1,0 +1,9 @@
+{
+  "__capture__": {
+    "status": 403,
+    "headers": {},
+    "body": {
+      "detail": "SYNTHETIC: admin key lacks access"
+    }
+  }
+}

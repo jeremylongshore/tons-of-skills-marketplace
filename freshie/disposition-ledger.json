@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "a491743b00fec0e91aded0e5f3ceafa4f1fdace9ea2f7e28d7a146bf6728a1e2",
-    "artifact_count": 3307
+    "sha256": "7821223c00f60c21646ccabced315e10b89c3ef4fc7b07d7ec0b345cb0626af1",
+    "artifact_count": 3284
   },
   "rule_order": [
     "G0",
@@ -21,10 +21,10 @@
   "counts": {
     "AUTO-MIGRATE": 0,
     "CERTIFY": 0,
-    "CERTIFY-PENDING-EVIDENCE": 2933,
+    "CERTIFY-PENDING-EVIDENCE": 2899,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 1,
-    "QUARANTINE": 373
+    "QUARANTINE": 384
   },
   "artifacts": [
     {
@@ -6162,7 +6162,7 @@
     {
       "path": "plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/SKILL.md",
       "grade": "A",
-      "score": 96,
+      "score": 94,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -6190,6 +6190,72 @@
       "gate": "G7",
       "reason_codes": [
         "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-cierre/SKILL.md",
+      "grade": "B",
+      "score": 83,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-conciliacion/SKILL.md",
+      "grade": "B",
+      "score": 88,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-facturas/SKILL.md",
+      "grade": "B",
+      "score": 87,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-modelos/SKILL.md",
+      "grade": "C",
+      "score": 78,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-odoo/SKILL.md",
+      "grade": "B",
+      "score": 81,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/business-tools/fiscal-odoo/skills/fiscal-perfil/SKILL.md",
+      "grade": "B",
+      "score": 89,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
       ]
     },
     {
@@ -6837,9 +6903,64 @@
       ]
     },
     {
+      "path": "plugins/community/swift-ship/skills/macos-app-icon/SKILL.md",
+      "grade": "B",
+      "score": 85,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/oss-readiness-audit/SKILL.md",
+      "grade": "C",
+      "score": 77,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swift-ci-portability/SKILL.md",
+      "grade": "A",
+      "score": 91,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swift-release-flow/SKILL.md",
+      "grade": "C",
+      "score": 79,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/community/swift-ship/skills/swiftpm-app-bundle/SKILL.md",
+      "grade": "A",
+      "score": 91,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
       "path": "plugins/crypto/aomi/skills/transact/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 95,
       "diagnostics": [
         "[frontmatter] 'compatibility' exceeds 500 characters (agentskills.io/specification limit): 640 chars"
       ],
@@ -7600,7 +7721,7 @@
     {
       "path": "plugins/devops/engineer-design-diagram/skills/engineer-design-diagram/SKILL.md",
       "grade": "A",
-      "score": 96,
+      "score": 97,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -9098,7 +9219,7 @@
     {
       "path": "plugins/productivity/intent-labs-pack/skills/audit-tests/SKILL.md",
       "grade": "A",
-      "score": 91,
+      "score": 90,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -14426,7 +14547,7 @@
     {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics/SKILL.md",
       "grade": "A",
-      "score": 98,
+      "score": 97,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -18626,20 +18747,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-ci-integration/SKILL.md",
-      "grade": "B",
-      "score": 88,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-common-errors/SKILL.md",
+      "path": "plugins/saas-packs/granola-pack/skills/granola-commitment-ledger/SKILL.md",
       "grade": "A",
-      "score": 93,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -18648,9 +18758,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-core-workflow-a/SKILL.md",
+      "path": "plugins/saas-packs/granola-pack/skills/granola-consent-readiness/SKILL.md",
       "grade": "A",
-      "score": 90,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -18659,18 +18769,7 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-core-workflow-b/SKILL.md",
-      "grade": "B",
-      "score": 86,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-cost-tuning/SKILL.md",
+      "path": "plugins/saas-packs/granola-pack/skills/granola-crm-sync-auditor/SKILL.md",
       "grade": "A",
       "score": 94,
       "diagnostics": [],
@@ -18681,7 +18780,7 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-data-handling/SKILL.md",
+      "path": "plugins/saas-packs/granola-pack/skills/granola-retention-desk/SKILL.md",
       "grade": "A",
       "score": 95,
       "diagnostics": [],
@@ -18692,196 +18791,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-debug-bundle/SKILL.md",
-      "grade": "A",
-      "score": 92,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-deploy-integration/SKILL.md",
+      "path": "plugins/saas-packs/granola-pack/skills/granola-workspace-exposure-auditor/SKILL.md",
       "grade": "A",
       "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-enterprise-rbac/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-hello-world/SKILL.md",
-      "grade": "A",
-      "score": 91,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-incident-runbook/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-install-auth/SKILL.md",
-      "grade": "B",
-      "score": 89,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-local-dev-loop/SKILL.md",
-      "grade": "C",
-      "score": 77,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-migration-deep-dive/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-multi-env-setup/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-observability/SKILL.md",
-      "grade": "A",
-      "score": 91,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-performance-tuning/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-prod-checklist/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-rate-limits/SKILL.md",
-      "grade": "B",
-      "score": 87,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-reference-architecture/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-sdk-patterns/SKILL.md",
-      "grade": "C",
-      "score": 79,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-security-basics/SKILL.md",
-      "grade": "A",
-      "score": 91,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-upgrade-migration/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/granola-pack/skills/granola-webhooks-events/SKILL.md",
-      "grade": "A",
-      "score": 90,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -20971,7 +20883,7 @@
     {
       "path": "plugins/saas-packs/klaviyo-pack/skills/klaviyo-migration-deep-dive/SKILL.md",
       "grade": "A",
-      "score": 97,
+      "score": 98,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21059,7 +20971,7 @@
     {
       "path": "plugins/saas-packs/klaviyo-pack/skills/klaviyo-security-basics/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21785,7 +21697,7 @@
     {
       "path": "plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/SKILL.md",
       "grade": "A",
-      "score": 93,
+      "score": 96,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21796,7 +21708,7 @@
     {
       "path": "plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 96,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21807,7 +21719,7 @@
     {
       "path": "plugins/saas-packs/langfuse-pack/skills/langfuse-experiment-guardian/SKILL.md",
       "grade": "A",
-      "score": 94,
+      "score": 100,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21818,7 +21730,7 @@
     {
       "path": "plugins/saas-packs/langfuse-pack/skills/langfuse-prompt-release-guardian/SKILL.md",
       "grade": "A",
-      "score": 93,
+      "score": 96,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -21829,7 +21741,7 @@
     {
       "path": "plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic/SKILL.md",
       "grade": "A",
-      "score": 92,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -23752,9 +23664,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-ci-integration/SKILL.md",
+      "path": "plugins/saas-packs/mistral-pack/skills/mistral-batch-file-reconciler/SKILL.md",
       "grade": "A",
-      "score": 98,
+      "score": 96,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -23763,9 +23675,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-common-errors/SKILL.md",
+      "path": "plugins/saas-packs/mistral-pack/skills/mistral-data-boundary-auditor/SKILL.md",
       "grade": "A",
-      "score": 99,
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -23774,18 +23686,7 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-core-workflow-a/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-core-workflow-b/SKILL.md",
+      "path": "plugins/saas-packs/mistral-pack/skills/mistral-failure-triage/SKILL.md",
       "grade": "A",
       "score": 94,
       "diagnostics": [],
@@ -23796,9 +23697,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-cost-tuning/SKILL.md",
+      "path": "plugins/saas-packs/mistral-pack/skills/mistral-model-sdk-drift-auditor/SKILL.md",
       "grade": "A",
-      "score": 96,
+      "score": 94,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -23807,207 +23708,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-data-handling/SKILL.md",
+      "path": "plugins/saas-packs/mistral-pack/skills/mistral-spend-forensics/SKILL.md",
       "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-debug-bundle/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-deploy-integration/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-enterprise-rbac/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-hello-world/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-incident-runbook/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-install-auth/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-local-dev-loop/SKILL.md",
-      "grade": "A",
-      "score": 100,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-migration-deep-dive/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-multi-env-setup/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-observability/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-performance-tuning/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-prod-checklist/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-rate-limits/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-reference-architecture/SKILL.md",
-      "grade": "A",
-      "score": 99,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-sdk-patterns/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-security-basics/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-upgrade-migration/SKILL.md",
-      "grade": "A",
-      "score": 98,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/mistral-pack/skills/mistral-webhooks-events/SKILL.md",
-      "grade": "A",
-      "score": 97,
+      "score": 92,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -28871,7 +28574,7 @@
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-incident-runbook/SKILL.md",
       "grade": "A",
-      "score": 100,
+      "score": 99,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -29003,7 +28706,7 @@
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-rate-limits/SKILL.md",
       "grade": "B",
-      "score": 88,
+      "score": 87,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -29057,8 +28760,8 @@
     },
     {
       "path": "plugins/saas-packs/sentry-pack/skills/sentry-security-basics/SKILL.md",
-      "grade": "B",
-      "score": 86,
+      "grade": "A",
+      "score": 91,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -30521,7 +30224,7 @@
     {
       "path": "plugins/saas-packs/supabase-pack/skills/supabase-architecture-variants/SKILL.md",
       "grade": "A",
-      "score": 95,
+      "score": 94,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -30586,8 +30289,8 @@
     },
     {
       "path": "plugins/saas-packs/supabase-pack/skills/supabase-debug-bundle/SKILL.md",
-      "grade": "B",
-      "score": 89,
+      "grade": "A",
+      "score": 92,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -30741,7 +30444,7 @@
     {
       "path": "plugins/saas-packs/supabase-pack/skills/supabase-prod-checklist/SKILL.md",
       "grade": "A",
-      "score": 92,
+      "score": 90,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -33555,9 +33258,53 @@
       ]
     },
     {
+      "path": "plugins/skill-enhancers/validate-plugin/skills/validate-agent/SKILL.md",
+      "grade": "A",
+      "score": 94,
+      "diagnostics": [],
+      "disposition": "CERTIFY-PENDING-EVIDENCE",
+      "gate": "G7",
+      "reason_codes": [
+        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/skill-enhancers/validate-plugin/skills/validate-hook/SKILL.md",
+      "grade": "A",
+      "score": 91,
+      "diagnostics": [],
+      "disposition": "CERTIFY-PENDING-EVIDENCE",
+      "gate": "G7",
+      "reason_codes": [
+        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/skill-enhancers/validate-plugin/skills/validate-marketplace/SKILL.md",
+      "grade": "A",
+      "score": 92,
+      "diagnostics": [],
+      "disposition": "CERTIFY-PENDING-EVIDENCE",
+      "gate": "G7",
+      "reason_codes": [
+        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/skill-enhancers/validate-plugin/skills/validate-mcp/SKILL.md",
+      "grade": "A",
+      "score": 92,
+      "diagnostics": [],
+      "disposition": "CERTIFY-PENDING-EVIDENCE",
+      "gate": "G7",
+      "reason_codes": [
+        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
       "path": "plugins/skill-enhancers/validate-plugin/skills/validate-plugin/SKILL.md",
       "grade": "A",
-      "score": 97,
+      "score": 93,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -33772,7 +33519,7 @@
     {
       "path": "plugins/testing/kobiton-automate/skills/run-automation-suite/SKILL.md",
       "grade": "B",
-      "score": 88,
+      "score": 89,
       "diagnostics": [
         "[relative-link] Link escapes skill directory: [Sample prompt patterns](../../docs/examples.md)"
       ],
@@ -33785,7 +33532,7 @@
     {
       "path": "plugins/testing/kobiton-automate/skills/run-interactive-session/SKILL.md",
       "grade": "A",
-      "score": 90,
+      "score": 91,
       "diagnostics": [
         "[frontmatter] 'compatibility' exceeds 500 characters (agentskills.io/specification limit): 659 chars",
         "[relative-link] Link escapes skill directory: [](../run-automation-suite/SKILL.md)"

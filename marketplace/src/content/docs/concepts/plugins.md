@@ -71,7 +71,7 @@ Replace the example homepage and author with truthful project metadata. `author`
 The canonical marketplace repository is `jeremylongshore/tons-of-skills-marketplace`; the marketplace slug is `claude-code-plugins-plus`.
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install api-test-automation@claude-code-plugins-plus --scope project
 ```
 

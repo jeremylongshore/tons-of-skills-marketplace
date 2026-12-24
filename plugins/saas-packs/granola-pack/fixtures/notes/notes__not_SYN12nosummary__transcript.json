@@ -1,0 +1,45 @@
+{
+  "note_id": "not_SYN12nosummary",
+  "segments": [
+    {
+      "id": "seg_N12_001",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Calling back about the warehouse process document.",
+      "start_time": "2026-12-16T15:00:00Z",
+      "end_time": "2026-12-16T15:00:17Z"
+    },
+    {
+      "id": "seg_N12_002",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Thanks. Still waiting on it.",
+      "start_time": "2026-12-16T15:00:20Z",
+      "end_time": "2026-12-16T15:00:37Z"
+    },
+    {
+      "id": "seg_N12_003",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Sorry. Our team lead will finish it soon.",
+      "start_time": "2026-12-16T15:00:40Z",
+      "end_time": "2026-12-16T15:00:57Z"
+    },
+    {
+      "id": "seg_N12_004",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll check back with Tobias by Monday the twenty-first of December.",
+      "start_time": "2026-12-16T15:01:00Z",
+      "end_time": "2026-12-16T15:01:17Z"
+    },
+    {
+      "id": "seg_N12_005",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Fine.",
+      "start_time": "2026-12-16T15:01:20Z",
+      "end_time": "2026-12-16T15:01:37Z"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+---
+/**
+ * ServicesNote — a quiet, secondary pointer to Intent Solutions services.
+ *
+ * DESIGN.md: the page's one signal-yellow CTA belongs to install, so this is
+ * a hairline-ruled text line with an underlined link, never a button.
+ * Copy must not claim authorship of third-party plugins ("help deploying
+ * this", not "we built this").
+ */
+import { servicesUrl, type ServicesPlacement } from '../lib/services-links';
+
+interface Props {
+  placement: ServicesPlacement;
+  /** Sentence before the link. */
+  lead: string;
+  /** Link text. */
+  label: string;
+  /** Path on intentsolutions.io. */
+  path: string;
+  /** Optional second link in the same note, e.g. the readiness assessment. */
+  extra?: { label: string; path: string; content: string };
+}
+
+const { placement, lead, label, path, extra } = Astro.props;
+---
+
+<p class="services-note">
+  {lead}
+  <a href={servicesUrl(path, placement)} data-services-cta={placement} rel="noopener">{label}</a>{extra && (
+    <>
+      <span class="services-note__sep" aria-hidden="true"> · </span>
+      <a href={servicesUrl(extra.path, placement, extra.content)} data-services-cta={`${placement}_${extra.content}`} rel="noopener">{extra.label}</a>
+    </>
+  )}
+</p>
+
+<style>
+  .services-note {
+    max-width: 48rem;
+    margin: 1.5rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-align: center;
+  }
+
+  .services-note a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .services-note a:hover,
+  .services-note a:focus-visible {
+    color: var(--ink-link-hover, var(--ink));
+    text-decoration-thickness: 2px;
+  }
+</style>

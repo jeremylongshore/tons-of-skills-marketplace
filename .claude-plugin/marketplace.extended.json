@@ -30,7 +30,7 @@
       "name": "000-jeremy-content-consistency-validator",
       "source": "./plugins/productivity/000-jeremy-content-consistency-validator",
       "description": "Consistency audit across docs, code, tests and CI with per-fact authority and advisory-only LLM findings. Audit probes are instructed to leave project inputs unchanged; each local run attempts disclosure-approved report and index writes in a separate Intent OS checkout, reporting held filing explicitly. Invoked by /release Phase 1.6.",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "category": "productivity",
       "maintainer": "@jeremylongshore",
       "keywords": [
@@ -2950,8 +2950,8 @@
     {
       "name": "excel-analyst-pro",
       "source": "./plugins/business-tools/excel-analyst-pro",
-      "description": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills and Excel MCP integration. Build DCF models, LBO analysis, variance reports, and pivot tables using natural language.",
-      "version": "1.22.0",
+      "description": "Financial modeling skills for Claude Code: DCF, LBO, variance analysis and pivot tables. The LBO modeler builds a fully formula-linked Excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes.",
+      "version": "1.23.0",
       "category": "business-tools",
       "keywords": [
         "excel",
@@ -2978,10 +2978,10 @@
         "commands": 3
       },
       "verification": {
-        "score": 96,
+        "score": 95,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-15T00:00:00.000Z"
       }
     },
     {
@@ -6569,7 +6569,7 @@
       "name": "jeremy-github-actions-gcp",
       "source": "./plugins/devops/jeremy-github-actions-gcp",
       "description": "GitHub Actions CI/CD workflows for Google Cloud and Vertex AI deployments",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "category": "devops",
       "keywords": [
         "github-actions",
@@ -6661,7 +6661,7 @@
       "name": "skill-creator",
       "source": "./plugins/skill-enhancers/skill-creator",
       "description": "Create and validate production-grade agent skills with 100-point marketplace grading. Supports creation workflows, eval-driven development, and auto-fix for spec compliance.",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "category": "skill-enhancers",
       "keywords": [
         "skill-creation",
@@ -6977,7 +6977,7 @@
       "name": "supabase-pack",
       "source": "./plugins/saas-packs/supabase-pack",
       "description": "Complete Supabase integration skill pack with 30 skills covering authentication, database, storage, realtime, edge functions, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.55.0",
+      "version": "1.56.0",
       "category": "saas-packs",
       "keywords": [
         "supabase",
@@ -7012,7 +7012,7 @@
       "name": "vercel-pack",
       "source": "./plugins/saas-packs/vercel-pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.18.0",
+      "version": "1.20.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -7676,17 +7676,18 @@
     {
       "name": "granola-pack",
       "source": "./plugins/saas-packs/granola-pack",
-      "description": "Complete Granola integration skill pack with 24 skills covering AI meeting notes, transcription, summaries, and meeting intelligence. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests. Each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "granola",
         "meeting-notes",
-        "transcription",
-        "summaries",
-        "meetings",
-        "ai-notes",
-        "meeting-intelligence"
+        "commitments",
+        "crm-sync",
+        "audit",
+        "consent",
+        "retention",
+        "legal-hold"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -7694,13 +7695,13 @@
         "url": "https://github.com/jeremylongshore"
       },
       "components": {
-        "skills": 24
+        "skills": 5
       },
       "verification": {
-        "score": 91,
+        "score": 95,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-18T00:00:00.000Z"
       }
     },
     {
@@ -7828,17 +7829,17 @@
     {
       "name": "mistral-pack",
       "source": "./plugins/saas-packs/mistral-pack",
-      "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
-      "version": "1.14.0",
+      "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
+      "version": "2.1.0",
       "category": "saas-packs",
       "keywords": [
         "mistral",
         "llm",
-        "inference",
-        "embeddings",
-        "workflows",
-        "ai",
-        "machine-learning"
+        "model-retirement",
+        "incident-triage",
+        "cost",
+        "batch",
+        "zero-data-retention"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -7846,20 +7847,20 @@
         "url": "https://github.com/jeremylongshore"
       },
       "components": {
-        "skills": 24
+        "skills": 5
       },
       "verification": {
-        "score": 97,
+        "score": 94,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-12T00:00:00.000Z"
+        "lastValidated": "2026-12-17T00:00:00.000Z"
       }
     },
     {
       "name": "langfuse-pack",
       "source": "./plugins/saas-packs/langfuse-pack",
-      "description": "Five executable Langfuse operator workflows for trace ingestion, experiment regressions, prompt release review, recorded cost and data-boundary evidence. Offline receipt analysis without provider calls.",
-      "version": "2.0.0",
+      "description": "Five Langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. Each probes access, captures read-only evidence from the current public API, and analyses it with tested scripts.",
+      "version": "2.3.0",
       "category": "saas-packs",
       "keywords": [
         "langfuse",
@@ -7879,10 +7880,10 @@
         "skills": 5
       },
       "verification": {
-        "score": 93,
+        "score": 97,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-10-24T00:00:00.000Z"
+        "lastValidated": "2026-12-15T00:00:00.000Z"
       }
     },
     {
@@ -9072,7 +9073,7 @@
       "name": "hootsuite-pack",
       "source": "./plugins/saas-packs/hootsuite-pack",
       "description": "Claude Code skill pack for Hootsuite (18 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "hootsuite",
@@ -9947,30 +9948,34 @@
     {
       "name": "validate-plugin",
       "source": "./plugins/skill-enhancers/validate-plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
-      "version": "1.8.0",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
+      "version": "1.10.0",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "components": {
-        "skills": 1,
+        "skills": 5,
         "commands": 0,
         "agents": 0,
-        "total": 1
+        "total": 5
       },
       "verification": {
-        "score": 97,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-12T00:00:00.000Z"
       }
     },
     {
@@ -10604,7 +10609,7 @@
         "score": 70,
         "grade": "C",
         "badge": "bronze",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-10T00:00:00.000Z"
       }
     },
     {
@@ -10754,7 +10759,7 @@
       "name": "governed-second-brain",
       "source": "./plugins/mcp/governed-second-brain",
       "description": "Bob's Big Brain — governed, cited memory with local and team modes, deterministic promotion, and a tamper-evident audit trail.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "mcp",
       "keywords": [
         "memory",
@@ -11477,6 +11482,57 @@
         "grade": "A",
         "badge": "gold",
         "lastValidated": "2026-10-01T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "swift-ship",
+      "source": "./plugins/community/swift-ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "version": "1.1.0",
+      "category": "community",
+      "author": {
+        "name": "chsistrying"
+      },
+      "license": "MIT",
+      "verification": {
+        "score": 85,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-10T00:00:00.000Z"
+      }
+    },
+    {
+      "name": "fiscal-odoo",
+      "source": "./plugins/business-tools/fiscal-odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "version": "1.0.6",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "homepage": "https://github.com/bitclick-solution/fiscal-odoo",
+      "repository": "https://github.com/bitclick-solution/fiscal-odoo",
+      "license": "MIT",
+      "verification": {
+        "score": 84,
+        "grade": "B",
+        "badge": "silver",
+        "lastValidated": "2026-12-12T00:00:00.000Z"
       }
     }
   ]

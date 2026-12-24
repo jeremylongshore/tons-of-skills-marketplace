@@ -13,7 +13,7 @@ description: 'Configure Vercel enterprise RBAC, access groups, SSO integration, 
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -211,7 +211,7 @@ curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
 - Team roles configured with least-privilege access
 - Access Groups scoping members to specific projects
 - SSO/SAML enforced for all team authentication
-- Application-level RBAC in Edge Middleware
+- Application-level RBAC in Routing Middleware
 - Audit logs exported for compliance
 
 ## Error Handling

@@ -31,7 +31,10 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Build Sentry integrations that never take your application down via three pillars: safe initialization with graceful degradation, a circuit breaker that stops hammering Sentry when unreachable, and an offline event queue that buffers errors during outages. Every pattern prioritizes application uptime over telemetry completeness.
+Contain local initialization and event-hook failures with a tested safe-init
+recipe and sanitized fallback status. Review native transport/circuit, storage
+and shutdown boundaries separately. This skill does not ship a transport breaker,
+durable queue or custom retry adapter, and does not promise uptime or lossless delivery.
 
 ## Prerequisites
 
@@ -44,7 +47,10 @@ Build Sentry integrations that never take your application down via three pillar
 
 ### Step 1 — Safe Initialization with Graceful Degradation
 
-Wrap `Sentry.init()` in try/catch so an invalid DSN, network error, or SDK bug never crashes the app. Track initialization state with a boolean flag. Protect `beforeSend` callbacks with their own error boundary.
+Contain synchronous initialization and callback failures while preserving the
+application's own error contract. Network/ingestion failures can be asynchronous
+and need their actual version-specific signals; a local capture wrapper is not
+proof that they are contained. Verify SDK compatibility before using the recipe.
 
 Create `lib/sentry-safe.ts` with `initSentrySafe()` and `captureError()`. See [graceful-degradation.md](references/graceful-degradation.md) for full implementation.
 
@@ -52,48 +58,47 @@ Key rules:
 
 - Never let `Sentry.init()` crash the process — wrap in try/catch, set `sentryAvailable = false` on failure
 - Verify client creation with `Sentry.getClient()` — invalid DSNs silently produce no client
-- Always log errors locally as baseline before attempting Sentry capture
-- Wrap user-supplied `beforeSend` hooks in nested try/catch — return raw event on hook failure
+- Keep fallback diagnostics to fixed status messages; raw errors, stacks and context may contain restricted data
+- Preserve an intentional `null` hook drop; on invalid results or hook failure, drop the event and emit only a fixed diagnostic
+- Await supported asynchronous JavaScript hooks; keep the wrapper after caller options so it cannot be overwritten
+- A created client is local initialization evidence, not proof of ingestion or complete privacy coverage
 
 ### Step 2 — Circuit Breaker for Sentry Outages
 
-When Sentry is unreachable, continued attempts waste resources and add latency. Track consecutive failures and trip open after a threshold. After cooldown, enter half-open state and send a single probe.
-
-Implement `SentryCircuitBreaker` class with closed/open/half-open states. See [circuit-breaker-pattern.md](references/circuit-breaker-pattern.md) for full implementation. Expose state via [health-checks.md](references/health-checks.md) endpoint.
+Identify the installed SDK's actual send, buffering and cooldown signals before
+proposing an outage breaker. `captureException` returning or not throwing cannot
+establish network health. See [circuit review](references/circuit-breaker-pattern.md)
+for state/acceptance requirements and [local state](references/health-checks.md)
+for diagnostics that do not send a probe on every health request.
 
 Key rules:
 
-- Default: 5 failures to trip open, 60-second cooldown before half-open probe
-- In open state, skip Sentry calls entirely and log to fallback
-- On half-open success, reset to closed with zero failure count
-- Expose `getStatus()` for health check endpoints and monitoring dashboards
+- Preserve native SDK/category cooldown and bound probes, concurrency and deadlines
+- Select thresholds from workload evidence; example constants are not provider guarantees
+- Reset only from the specified real signal, not a locally returned event ID
+- Keep local state, remote ingestion and application liveness distinct
 
 ### Step 3 — Offline Queue, Custom Transport, and Graceful Shutdown
 
-Buffer events when network is unavailable and replay on reconnect. Use bounded file-based queue to survive restarts. Pair with signal handlers that flush via `Sentry.close()` before process exit.
-
-Implement three modules:
-
-- `lib/sentry-offline-queue.ts` — `enqueueEvent()` and `drainQueue()`. See [network-failure-handling.md](references/network-failure-handling.md)
-- `lib/sentry-transport.ts` — Custom transport with exponential backoff retry. See [timeout-handling.md](references/timeout-handling.md)
-- `lib/sentry-shutdown.ts` — `SIGTERM`/`SIGINT` handlers calling `Sentry.close(2000)`. See [timeout-handling.md](references/timeout-handling.md)
+Keep additional persistence and forwarding disabled until its data projection,
+access, retention and failure behavior are approved. The former raw `/tmp` queue
+and unverified adapter sketches are withdrawn. Review [storage admission](references/network-failure-handling.md)
+and [transport/shutdown boundaries](references/timeout-handling.md) before implementation.
 
 Key rules:
 
-- Cap offline queue at 1000 events, evict oldest when full
-- Drain queue on startup and when connectivity restores
-- Call `Sentry.close(timeout)` before `process.exit()` — without it, in-flight events are silently dropped
-- For critical errors, use [dual-write-pattern.md](references/dual-write-pattern.md) to send to multiple destinations via `Promise.allSettled`
+- Bound bytes, count, size, age, attempts, concurrency and shutdown time; a count cap alone is insufficient
+- Define overflow, corruption and acknowledgement handling; do not delete queued evidence merely because a flush completes
+- Preserve existing application shutdown/error behavior; use version-documented lifecycle APIs
+- Apply the same privacy/retention review to [alternate destinations](references/dual-write-pattern.md); no automatic raw-payload fallback
 
 ## Output
 
 - Safe init wrapper catching SDK failures, starting app in degraded mode
-- `captureError()` with automatic fallback to local logging
-- Circuit breaker stopping sends after repeated failures, self-healing after cooldown
-- Health check endpoint exposing SDK status and circuit breaker state
-- File-based offline queue buffering events during outages, draining on reconnect
-- Signal handlers flushing in-flight events before process exit
-- Custom transport with exponential-backoff retry logic
+- `captureError()` with fixed, sanitized fallback status when capture is unavailable
+- Explicit local-client versus remote-ingestion observations
+- Circuit, storage, alternate-destination and lifecycle admission requirements
+- Synthetic fixture findings and unresolved version/runtime/production evidence
 
 ## Error Handling
 
@@ -101,17 +106,18 @@ Key rules:
 |-------|-------|----------|
 | App crashes on `Sentry.init()` | Invalid DSN or SDK bug | Wrap in try/catch via `initSentrySafe()` |
 | Events lost on `SIGTERM` | No `Sentry.close()` before exit | Register signal handlers with `Sentry.close(2000)` |
-| Sentry outage cascades latency | Every error path hits Sentry HTTP | Circuit breaker trips after 5 failures |
-| Events lost during network blip | SDK drops events silently | Retry transport + offline queue |
-| Silent event loss | SDK fails without throwing | Health check probes with `captureMessage` + `flush` |
-| Queue grows unbounded | Never drained, Sentry permanently down | Cap at 1000 events, drain on startup |
-| `beforeSend` crashes pipeline | User hook throws | Nested try/catch, return raw event |
+| Suspected transport outage | Async failure or cooldown signal unverified | Inspect documented transport/drop evidence; local capture is not a network breaker |
+| Events lost during network blip | SDK/transport behavior unknown | Record loss/unknowns and review native behavior before adding storage or retries |
+| Silent event loss | Capture returns without ingestion evidence | Keep remote state unverified; do not turn capture/flush into a healthy verdict |
+| Queue growth | Size, age or recovery unbounded | Hold persistence until byte/count/TTL, access and acknowledgement controls are designed and tested |
+| `beforeSend` crashes pipeline | User hook throws | Drop the event, preserve intentional drops, and emit only a fixed diagnostic; never return raw data as recovery |
 
 See [errors.md](references/errors.md) for extended troubleshooting.
 
 ## Examples
 
-See [examples.md](references/examples.md) for complete TypeScript and Python integration examples including full-stack wiring of all three patterns.
+See [examples.md](references/examples.md) for synthetic recipe checks and bounded
+operator reviews. They are not full-stack production integration evidence.
 
 ## Resources
 
@@ -123,8 +129,7 @@ See [examples.md](references/examples.md) for complete TypeScript and Python int
 
 ## Next Steps
 
-- Emit circuit breaker state changes to observability platform (Datadog, Prometheus) for outage alerting
-- Set up periodic `drainQueue()` via `setInterval` (Node) or cron (Python) instead of startup-only
-- Apply retry transport pattern to Python via `sentry_sdk.init(transport=...)` parameter
-- Test failure modes in staging — simulate Sentry failures with `beforeSend` to verify circuit breaker behavior
-- Add [dual-write](references/dual-write-pattern.md) for P0/fatal errors to secondary destinations (CloudWatch, PagerDuty)
+- Verify installed SDK compatibility with the safe-init recipe and review fixture failures
+- Investigate real transport signals before selecting an adapter or circuit policy
+- Review storage/forwarding admission and lifecycle deadlines before implementing them
+- Keep live probes, account changes and additional destinations behind explicit owner authorization

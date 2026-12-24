@@ -185,6 +185,29 @@ class ContributingClankerPortabilityTests(unittest.TestCase):
         self.assertEqual(invalid.returncode, 64)
         self.assertIn("usage:", invalid.stderr)
 
+    def test_bundled_suites_never_pipe_into_grep_q(self) -> None:
+        """A pipeline into `grep -q` gives the wrong verdict under pipefail.
+
+        grep -q exits on its first match. When the writer still has output to
+        send it dies with SIGPIPE (141), pipefail makes the pipeline non-zero,
+        and the assertion reports "not found" for text that was present (or
+        "absent" passes for text that was present, behind a `!`). Measured on
+        6 KB of gate output: 5 false failures per 1,000 runs, 19 per 1,000 on
+        one CPU. The suites match with here-strings or process substitution.
+        """
+        pipe_into_grep_q = re.compile(r"\|\s*(?:/usr/bin/)?grep\s+-[A-Za-z]*q")
+        offenders = []
+        scripts = SKILLS / "contribute-prepare/scripts"
+        suites = sorted(scripts.glob("test-*.sh"))
+        self.assertGreaterEqual(len(suites), 5)
+        for suite in suites:
+            for number, line in enumerate(suite.read_text(encoding="utf-8").splitlines(), 1):
+                if line.lstrip().startswith("#"):
+                    continue
+                if pipe_into_grep_q.search(line):
+                    offenders.append(f"{suite.name}:{number}: {line.strip()}")
+        self.assertEqual(offenders, [])
+
 
 class HermeticContributingShellTests(unittest.TestCase):
     """Exercise audited mocked-gh callsites, not OS-wide network containment."""

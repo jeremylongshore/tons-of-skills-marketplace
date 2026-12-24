@@ -13,7 +13,7 @@ description: 'Build and deploy Vercel Edge Functions for ultra-low latency at th
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Grep
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -84,7 +84,7 @@ export default function handler(request: Request): Response {
 }
 ```
 
-### Step 3: Edge Middleware (middleware.ts)
+### Step 3: Routing Middleware (middleware.ts)
 
 Middleware runs before every request and can rewrite, redirect, or add headers:
 
@@ -150,16 +150,16 @@ export default function handler(): Response {
 }
 ```
 
-### Step 5: Edge Config (Key-Value Store)
+### Step 5: Global Config (Runtime Configuration)
 
 ```typescript
 // api/feature-flags.ts
-import { get } from '@vercel/edge-config';
+import { get } from '@vercel/global-config';
 
 export const config = { runtime: 'edge' };
 
 export default async function handler(): Promise<Response> {
-  // Read from Edge Config — sub-millisecond reads at the edge
+  // Read from Global Config — reads typically complete in under a millisecond
   const maintenanceMode = await get<boolean>('maintenance_mode');
   const featureFlags = await get<Record<string, boolean>>('feature_flags');
 
@@ -171,7 +171,9 @@ export default async function handler(): Promise<Response> {
 }
 ```
 
-Install: `npm install @vercel/edge-config`
+Install: `npm install @vercel/global-config`
+
+Global Config was previously called Edge Config. The store is unchanged, and the older `@vercel/edge-config` package and `EDGE_CONFIG` variable still work, but a store connected after the rename sets `GLOBAL_CONFIG`, which only the new package reads by default. It suits data that is read often and updated rarely, such as feature flags and redirects; use Redis for data that changes on every request.
 
 ## Edge vs Serverless Comparison
 
@@ -217,8 +219,8 @@ Implement an allow-listed middleware matcher that excludes static assets and hea
 ## Resources
 
 - [Edge Functions Documentation](https://vercel.com/docs/functions/runtimes/edge)
-- [Edge Middleware](https://vercel.com/docs/functions/edge-middleware)
-- [Edge Config](https://vercel.com/docs/edge-config)
+- [Routing Middleware](https://vercel.com/docs/routing-middleware)
+- [Global Config](https://vercel.com/docs/global-config)
 - [Edge Runtime API](https://vercel.com/docs/functions/runtimes/edge)
 - [Vercel Geolocation Headers](https://vercel.com/docs/headers/request-headers)
 

@@ -663,7 +663,10 @@ class OwnedHookDocumentationTests(unittest.TestCase):
                 with self.subTest(plugin=relative, event=event):
                     group = document["hooks"][event][0]
                     handler = group["hooks"][0]
-                    self.assertIs(group["enabled"], enabled)
+                    # Intent is tracked on the handler. A group-level "enabled" is optional:
+                    # Claude Code ignores matcher-group keys other than matcher and hooks.
+                    if "enabled" in group:
+                        self.assertIs(group["enabled"], enabled)
                     self.assertIs(handler["enabled"], enabled)
                     self.assertIs(handler["blocking"], blocking)
                     self.assertIs(handler["continueOnError"], not blocking)

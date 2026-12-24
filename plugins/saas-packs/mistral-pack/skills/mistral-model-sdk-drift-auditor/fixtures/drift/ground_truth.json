@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "seed_record": "plugins/saas-packs/mistral-pack/000-docs/004-DR-STND-mistral-seed-sources.md (rows drift/repo-mixed, drift/repo-openai-compat, drift/models-list.json)",
+  "as_of": "2026-12-16",
+  "live_models_capture": "captures/v1__models.json",
+  "repo-mixed": {
+    "finding_count": 8,
+    "findings": [
+      {"file": "app/fim.py", "line": 11, "kind": "model_id", "value": "codestral-latest", "status": "retiring", "retirement_date": "2026-12-31", "days_to_retirement": 15, "replacement": "no documented replacement", "certainty_without_live": "reference_table", "certainty_with_live": "confirmed"},
+      {"file": "app/chat.py", "line": 5, "kind": "model_id", "value": "mistral-medium-latest", "status": "alias-at-risk", "retirement_date": "2027-04-30", "days_to_retirement": 135, "certainty_without_live": "at_risk", "certainty_with_live": "at_risk"},
+      {"file": "app/fim.py", "line": 5, "kind": "import_style_old", "value": "from mistralai import", "status": "breaking-SDK-change", "certainty_without_live": "confirmed", "certainty_with_live": "confirmed", "decided_by": "uv.lock mistralai 3.12.0"},
+      {"file": "app/chat.py", "line": 13, "kind": "removed_chat_tool", "value": "web_search", "status": "breaking-SDK-change", "certainty_without_live": "confirmed", "certainty_with_live": "confirmed", "decided_by": "uv.lock mistralai 3.12.0"},
+      {"file": "app/agent.py", "line": 5, "kind": "beta_conversations", "value": ".beta.conversations", "status": "pending-deprecation", "certainty_without_live": "reference_table", "certainty_with_live": "reference_table"},
+      {"file": "requirements.txt", "line": 3, "kind": "sdk_pin", "value": "mistralai 2.4.6", "status": "compromised", "certainty_without_live": "confirmed", "certainty_with_live": "confirmed"},
+      {"file": "web/package-lock.json", "line": 12, "kind": "sdk_pin", "value": "@mistralai/mistralai 2.2.3", "status": "compromised", "certainty_without_live": "confirmed", "certainty_with_live": "confirmed"},
+      {"file": "app/chat.py", "line": 14, "kind": "safe_prompt", "value": "safe_prompt=", "status": "deprecated", "certainty_without_live": "reference_table", "certainty_with_live": "reference_table"}
+    ],
+    "decoys_not_flagged": [
+      {"file": "app/chat.py", "line": 6, "value": "mistral-small-latest", "reason": "current model"},
+      {"file": "web/src/client.ts", "line": 5, "value": "mistral-small-latest", "reason": "current model"},
+      {"file": "app/chat.py", "line": 3, "value": "from mistralai.client import", "reason": "current import style"},
+      {"file": "web/package.json", "line": 5, "value": "^2.2.0", "reason": "a range, not an installed version; the lockfile decides"}
+    ]
+  },
+  "repo-openai-compat": {
+    "finding_count": 1,
+    "findings": [
+      {"file": "app/vision.py", "line": 12, "kind": "model_id", "value": "pixtral-large-latest", "status": "retired", "via_openai_compatible_client": true, "absent_from_live_list": true, "certainty_without_live": "reference_table", "certainty_with_live": "confirmed"}
+    ]
+  },
+  "models-list": {
+    "models": 6,
+    "models_with_deprecation": 2,
+    "ids_with_deprecation": ["codestral-2508", "mistral-medium-latest"],
+    "id_in_code_absent_from_list": "pixtral-large-latest",
+    "doc_only_fields": ["deprecation", "deprecation_replacement_model", "deprecation date format"]
+  },
+  "time_bound": {
+    "as_of": "2027-01-01",
+    "expectation": "codestral-latest becomes status retired (1 day after 2026-12-31); no other status changes"
+  },
+  "stale_table": {
+    "as_of": "2027-01-20",
+    "expectation": "warning reference_table_stale (35 days, limit 30)"
+  }
+}

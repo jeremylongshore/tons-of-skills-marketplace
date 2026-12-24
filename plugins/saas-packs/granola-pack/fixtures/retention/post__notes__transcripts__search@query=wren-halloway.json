@@ -1,0 +1,123 @@
+{
+  "results": [
+    {
+      "note_id": "not_SYNR01",
+      "title": "Brindlewood Logistics: pilot kickoff",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R01_001",
+        "speaker": "them",
+        "text": "Wren Halloway will look at that.",
+        "start_time": "2026-11-25T15:01:00Z",
+        "end_time": "2026-11-25T15:01:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR01",
+      "title": "Brindlewood Logistics: pilot kickoff",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R01_002",
+        "speaker": "me",
+        "text": "Thanks Wren, that helps.",
+        "start_time": "2026-11-25T15:02:00Z",
+        "end_time": "2026-11-25T15:02:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR02",
+      "title": "Brindlewood Logistics: integration scoping",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R02_001",
+        "speaker": "them",
+        "text": "Wren Halloway will look at that.",
+        "start_time": "2026-12-02T15:01:00Z",
+        "end_time": "2026-12-02T15:01:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR03",
+      "title": "Brindlewood Logistics: contract terms call",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R03_001",
+        "speaker": "them",
+        "text": "Wren Halloway will look at that.",
+        "start_time": "2026-12-04T15:01:00Z",
+        "end_time": "2026-12-04T15:01:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR03",
+      "title": "Brindlewood Logistics: contract terms call",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R03_002",
+        "speaker": "me",
+        "text": "Thanks Wren, that helps.",
+        "start_time": "2026-12-04T15:02:00Z",
+        "end_time": "2026-12-04T15:02:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR04",
+      "title": "Brindlewood Logistics: weekly sync",
+      "folder_membership": [
+        {
+          "id": "fol_SYNbrindlewood",
+          "name": "Brindlewood Logistics"
+        }
+      ],
+      "segment": {
+        "id": "seg_R04_001",
+        "speaker": "them",
+        "text": "Wren Halloway will look at that.",
+        "start_time": "2026-12-11T15:01:00Z",
+        "end_time": "2026-12-11T15:01:15Z"
+      }
+    },
+    {
+      "note_id": "not_SYNR05",
+      "title": "Larkspur weekly planning",
+      "folder_membership": [
+        {
+          "id": "fol_SYNinternal",
+          "name": "Internal"
+        }
+      ],
+      "segment": {
+        "id": "seg_R05_001",
+        "speaker": "them",
+        "text": "Wren Halloway will look at that.",
+        "start_time": "2026-12-15T15:01:00Z",
+        "end_time": "2026-12-15T15:01:15Z"
+      }
+    }
+  ]
+}

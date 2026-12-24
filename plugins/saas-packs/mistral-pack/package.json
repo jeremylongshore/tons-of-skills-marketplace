@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/mistral-pack",
-  "version": "1.14.0",
-  "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
+  "version": "2.0.1",
+  "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries",
   "main": "README.md",
   "type": "module",
   "files": [
@@ -15,9 +15,11 @@
     "mistral",
     "mistral-ai",
     "llm",
-    "workflows",
-    "governance",
-    "ai-skills",
+    "model-retirement",
+    "incident",
+    "cost",
+    "batch",
+    "zero-data-retention",
     "saas-pack"
   ],
   "author": {

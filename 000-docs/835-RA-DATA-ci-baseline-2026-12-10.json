@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "repo": "jeremylongshore/tons-of-skills-marketplace",
+  "window": {
+    "from": "2026-11-10T00:00:00Z",
+    "to": "2026-12-09T23:59:59Z",
+    "days": 30
+  },
+  "method": "Runs enumerated per UTC day by created time. Wall clock is run_started_at to updated_at on attempt 1 only. Job seconds come from the newest green first-attempt pull-request validation runs. Not measured: bot-written heads without checks (the bump job does not record whether it pushed).",
+  "total_runs": 1999,
+  "by_workflow": {
+    ".github/workflows/publish-changed-packages.yml": {
+      "name": "Publish changed @intentsolutionsio packages",
+      "runs": 195,
+      "reruns": 0,
+      "conclusions": {
+        "cancelled": 105,
+        "skipped": 67,
+        "failure": 3,
+        "success": 20
+      }
+    },
+    ".github/workflows/ci-failure-explainer.yml": {
+      "name": "CI Failure Explainer",
+      "runs": 195,
+      "reruns": 0,
+      "conclusions": {
+        "skipped": 195
+      }
+    },
+    ".github/workflows/codeql.yml": {
+      "name": "CodeQL Security Analysis",
+      "runs": 150,
+      "reruns": 0,
+      "conclusions": {
+        "success": 141,
+        "cancelled": 5,
+        "failure": 1,
+        "action_required": 3
+      }
+    },
+    ".github/workflows/validate-plugins.yml": {
+      "name": "Validate Plugins",
+      "runs": 194,
+      "reruns": 14,
+      "conclusions": {
+        "failure": 93,
+        "cancelled": 8,
+        "success": 87,
+        "action_required": 6
+      }
+    },
+    ".github/workflows/check-links.yml": {
+      "name": "Check Markdown Links",
+      "runs": 101,
+      "reruns": 8,
+      "conclusions": {
+        "success": 95,
+        "failure": 2,
+        "action_required": 4
+      }
+    },
+    ".github/workflows/skill-conform.yml": {
+      "name": "Skill Conform",
+      "runs": 193,
+      "reruns": 12,
+      "conclusions": {
+        "success": 184,
+        "failure": 3,
+        "cancelled": 1,
+        "action_required": 5
+      }
+    },
+    ".github/workflows/secret-scan.yml": {
+      "name": "Secret Scan",
+      "runs": 198,
+      "reruns": 13,
+      "conclusions": {
+        "success": 185,
+        "failure": 7,
+        "action_required": 6
+      }
+    },
+    ".github/workflows/windows-path-contract.yml": {
+      "name": "Windows path contracts",
+      "runs": 47,
+      "reruns": 0,
+      "conclusions": {
+        "success": 42,
+        "cancelled": 2,
+        "action_required": 3
+      }
+    },
+    ".github/workflows/actionlint.yml": {
+      "name": "Actionlint",
+      "runs": 44,
+      "reruns": 0,
+      "conclusions": {
+        "success": 44
+      }
+    },
+    ".github/workflows/auto-bump-on-pr.yml": {
+      "name": "Auto-bump changed plugin patch versions",
+      "runs": 63,
+      "reruns": 9,
+      "conclusions": {
+        "skipped": 29,
+        "success": 12,
+        "failure": 18,
+        "action_required": 4
+      }
+    },
+    ".github/workflows/pr-prescreen.yml": {
+      "name": "PR Pre-screen #1853",
+      "runs": 126,
+      "reruns": 13,
+      "conclusions": {
+        "success": 118,
+        "failure": 2,
+        "action_required": 6
+      }
+    },
+    ".github/workflows/kernel-shadow-validation.yml": {
+      "name": "Kernel Shadow Validation (advisory)",
+      "runs": 67,
+      "reruns": 7,
+      "conclusions": {
+        "success": 61,
+        "failure": 2,
+        "action_required": 4
+      }
+    },
+    ".github/workflows/forge-api-drift.yml": {
+      "name": "Forge API Surface Watch",
+      "runs": 5,
+      "reruns": 0,
+      "conclusions": {
+        "failure": 5
+      }
+    },
+    ".github/workflows/kernel-vendor-hash.yml": {
+      "name": "Kernel Vendor Version Coupling (advisory)",
+      "runs": 51,
+      "reruns": 0,
+      "conclusions": {
+        "success": 49,
+        "failure": 2
+      }
+    },
+    ".github/workflows/certification-expiry.yml": {
+      "name": "Certification expiry sweep",
+      "runs": 29,
+      "reruns": 0,
+      "conclusions": {
+        "success": 27,
+        "failure": 2
+      }
+    },
+    ".github/workflows/update-npm-stats.yml": {
+      "name": "Update marketplace stats (daily)",
+      "runs": 29,
+      "reruns": 0,
+      "conclusions": {
+        "success": 8,
+        "failure": 21
+      }
+    },
+    ".github/workflows/plane-sync.yml": {
+      "name": "Plane Sync (quiet mode)",
+      "runs": 64,
+      "reruns": 0,
+      "conclusions": {
+        "success": 30,
+        "skipped": 21,
+        "failure": 2,
+        "startup_failure": 11
+      }
+    },
+    ".github/workflows/auto-bump-test.yml": {
+      "name": "Auto-bump idempotency (unit corpus)",
+      "runs": 3,
+      "reruns": 0,
+      "conclusions": {
+        "success": 2,
+        "failure": 1
+      }
+    },
+    ".github/workflows/emit-evidence.yml": {
+      "name": "Emit signed evidence manifest",
+      "runs": 86,
+      "reruns": 0,
+      "conclusions": {
+        "skipped": 29,
+        "success": 55,
+        "failure": 2
+      }
+    },
+    ".github/workflows/e2e-tests.yml": {
+      "name": "E2E Tests",
+      "runs": 57,
+      "reruns": 0,
+      "conclusions": {
+        "skipped": 9,
+        "success": 47,
+        "cancelled": 1
+      }
+    },
+    ".github/workflows/deploy-vps.yml": {
+      "name": "Deploy tonsofskills.com to VPS",
+      "runs": 51,
+      "reruns": 0,
+      "conclusions": {
+        "failure": 9,
+        "success": 42
+      }
+    },
+    ".github/workflows/sync-lockfile-test.yml": {
+      "name": "Sync Lockfile Pinning (unit corpus)",
+      "runs": 14,
+      "reruns": 5,
+      "conclusions": {
+        "success": 13,
+        "action_required": 1
+      }
+    },
+    "dynamic/dependabot/update-graph": {
+      "name": "Graph Update: pip in /skills/.curated/coreweave-fabric-diagnostics/scripts #1703886542",
+      "runs": 1,
+      "reruns": 0,
+      "conclusions": {
+        "success": 1
+      }
+    },
+    ".github/workflows/promote-curated.yml": {
+      "name": "Promote curated skills (skills.sh mirror)",
+      "runs": 4,
+      "reruns": 0,
+      "conclusions": {
+        "success": 1,
+        "failure": 3
+      }
+    },
+    ".github/workflows/sync-external.yml": {
+      "name": "Sync External Plugins",
+      "runs": 22,
+      "reruns": 0,
+      "conclusions": {
+        "failure": 22
+      }
+    },
+    ".github/workflows/check-issue-body-links.yml": {
+      "name": "Check Live Issue/PR Body Links",
+      "runs": 4,
+      "reruns": 0,
+      "conclusions": {
+        "success": 4
+      }
+    },
+    ".github/workflows/cli-test.yml": {
+      "name": "CLI Cross-Platform Testing",
+      "runs": 3,
+      "reruns": 0,
+      "conclusions": {
+        "success": 2,
+        "failure": 1
+      }
+    },
+    ".github/workflows/verify-npm-production-credential.yml": {
+      "name": "Verify npm production credential",
+      "runs": 1,
+      "reruns": 0,
+      "conclusions": {
+        "success": 1
+      }
+    },
+    ".github/workflows/publish-all-packages.yml": {
+      "name": "[Manual] Publish All @intentsolutionsio Packages",
+      "runs": 1,
+      "reruns": 0,
+      "conclusions": {
+        "success": 1
+      }
+    },
+    "dynamic/agents/copilot-pull-request-reviewer": {
+      "name": "Running Copilot Code Review",
+      "runs": 1,
+      "reruns": 0,
+      "conclusions": {
+        "success": 1
+      }
+    }
+  },
+  "pull_request_validation": {
+    "runs": 126,
+    "decided": 112,
+    "failed": 68,
+    "rerun": 14,
+    "awaiting_fork_approval": 6,
+    "cancelled": 8,
+    "first_attempt_seconds": {
+      "n": 98,
+      "p50": 300,
+      "p90": 354,
+      "max": 35917
+    }
+  },
+  "scheduled": {
+    ".github/workflows/forge-api-drift.yml": {
+      "name": "Forge API Surface Watch",
+      "runs": 5,
+      "failures": 5
+    },
+    ".github/workflows/kernel-vendor-hash.yml": {
+      "name": "Kernel Vendor Version Coupling (advisory)",
+      "runs": 29,
+      "failures": 2
+    },
+    ".github/workflows/certification-expiry.yml": {
+      "name": "Certification expiry sweep",
+      "runs": 29,
+      "failures": 2
+    },
+    ".github/workflows/update-npm-stats.yml": {
+      "name": "Update marketplace stats (daily)",
+      "runs": 29,
+      "failures": 21
+    },
+    ".github/workflows/secret-scan.yml": {
+      "name": "Secret Scan",
+      "runs": 4,
+      "failures": 4
+    },
+    ".github/workflows/promote-curated.yml": {
+      "name": "Promote curated skills (skills.sh mirror)",
+      "runs": 4,
+      "failures": 3
+    },
+    ".github/workflows/sync-external.yml": {
+      "name": "Sync External Plugins",
+      "runs": 4,
+      "failures": 4
+    },
+    ".github/workflows/check-issue-body-links.yml": {
+      "name": "Check Live Issue/PR Body Links",
+      "runs": 4,
+      "failures": 0
+    },
+    ".github/workflows/check-links.yml": {
+      "name": "Check Markdown Links",
+      "runs": 4,
+      "failures": 0
+    }
+  },
+  "job_sample": {
+    "sampled_runs": 30,
+    "runner_seconds_per_run": {
+      "p50": 1446,
+      "p90": 1528
+    },
+    "jobs": [
+      {
+        "name": "test (python-tests)",
+        "samples": 30,
+        "median_seconds": 267
+      },
+      {
+        "name": "validate",
+        "samples": 30,
+        "median_seconds": 202
+      },
+      {
+        "name": "doc-governance",
+        "samples": 30,
+        "median_seconds": 147
+      },
+      {
+        "name": "test (mcp-plugins)",
+        "samples": 30,
+        "median_seconds": 121
+      },
+      {
+        "name": "marketplace-compliance-ratchet",
+        "samples": 30,
+        "median_seconds": 70
+      },
+      {
+        "name": "secret-diff-scan (unverified, PR diff)",
+        "samples": 30,
+        "median_seconds": 64
+      },
+      {
+        "name": "markdownlint",
+        "samples": 30,
+        "median_seconds": 60
+      },
+      {
+        "name": "test (validation-scripts)",
+        "samples": 30,
+        "median_seconds": 60
+      },
+      {
+        "name": "marketplace-validation",
+        "samples": 30,
+        "median_seconds": 58
+      },
+      {
+        "name": "verify",
+        "samples": 30,
+        "median_seconds": 43
+      },
+      {
+        "name": "scan-synced-content (supply-chain)",
+        "samples": 30,
+        "median_seconds": 36
+      },
+      {
+        "name": "check-submission-docs (intake gate)",
+        "samples": 30,
+        "median_seconds": 35
+      },
+      {
+        "name": "generated-content-drift",
+        "samples": 30,
+        "median_seconds": 34
+      },
+      {
+        "name": "format-check",
+        "samples": 30,
+        "median_seconds": 30
+      },
+      {
+        "name": "promote-curated-check",
+        "samples": 30,
+        "median_seconds": 28
+      },
+      {
+        "name": "eslint-check",
+        "samples": 30,
+        "median_seconds": 25
+      },
+      {
+        "name": "cli-smoke-tests",
+        "samples": 30,
+        "median_seconds": 24
+      },
+      {
+        "name": "shellcheck-skills",
+        "samples": 30,
+        "median_seconds": 20
+      },
+      {
+        "name": "skill-codeblock-syntax",
+        "samples": 30,
+        "median_seconds": 19
+      },
+      {
+        "name": "classify-changes",
+        "samples": 30,
+        "median_seconds": 15
+      },
+      {
+        "name": "check-package-manager",
+        "samples": 30,
+        "median_seconds": 13
+      },
+      {
+        "name": "codeowners-drift",
+        "samples": 30,
+        "median_seconds": 13
+      },
+      {
+        "name": "ruff-format-check",
+        "samples": 30,
+        "median_seconds": 12
+      },
+      {
+        "name": "commit-scope-check",
+        "samples": 30,
+        "median_seconds": 11
+      },
+      {
+        "name": "ruff-check",
+        "samples": 30,
+        "median_seconds": 11
+      },
+      {
+        "name": "ci-required",
+        "samples": 30,
+        "median_seconds": 9
+      },
+      {
+        "name": "typescript-coverage-audit",
+        "samples": 30,
+        "median_seconds": 8
+      }
+    ]
+  }
+}

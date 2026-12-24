@@ -92,7 +92,8 @@ test.describe('Search Results', () => {
 
     // Find first skill result link (anchored to the /skills/ prefix so
     // docs URLs like /docs/concepts/skills/ don't substring-match)
-    const skillLink = page.locator('a[href^="/skills/"]').first();
+    // The navigation's own link to the skills index is not a result.
+    const skillLink = page.locator('a[href^="/skills/"]:not([href="/skills/"])').first();
 
     // Click if found
     const isVisible = await skillLink.isVisible({ timeout: 2000 }).catch(() => false);

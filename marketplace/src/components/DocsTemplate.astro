@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DocsSidebar from './DocsSidebar.astro';
+import TeamsFit from './TeamsFit.astro';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -81,6 +82,8 @@ const jsonLd = {
         <article class="docs-content" id="docs-content">
           <slot />
         </article>
+
+        <TeamsFit placement="docs_end" />
 
         <!-- Official Links Callout -->
         {officialLinks && officialLinks.length > 0 && (

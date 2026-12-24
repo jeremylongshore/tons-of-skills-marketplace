@@ -1,0 +1,5 @@
+"""SYNTHETIC fixture: a support conversation. Not real application code."""
+
+
+def start_conversation(client, agent_id: str, text: str):
+    return client.beta.conversations.start(agent_id=agent_id, inputs=text)

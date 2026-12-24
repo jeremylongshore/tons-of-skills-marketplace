@@ -139,7 +139,7 @@ class ScanFailureTests(unittest.TestCase):
             [
                 "-v",
                 "-n",
-                "2",
+                "4",
                 "--dist=loadfile",
                 "--durations=25",
                 "--deselect=tests/test_freshie_hermetic_cycle.py::HermeticFreshieCycleTests::test_full_cycle_uses_only_scratch_state_and_refuses_live_server",

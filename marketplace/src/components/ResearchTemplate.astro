@@ -4,7 +4,6 @@ interface Props {
   description: string;
   domain: string;
   domainSlug: string;
-  wordCount: number;
 }
 
 // tokens.css FIRST, then global.css. Both are bundled by Astro into a hashed
@@ -22,9 +21,13 @@ interface Props {
 // <style>; this template does not use BaseLayout, so it has to ask for them.
 import '../styles/tokens.css';
 import '../styles/global.css';
+import { countWords, readingMinutes } from '../lib/reading.js';
 
-const { title, description, domain, domainSlug, wordCount } = Astro.props;
-const readTime = Math.round(wordCount / 200);
+const { title, description, domain, domainSlug } = Astro.props;
+// Length is measured from the article as rendered, never typed by hand.
+const articleHtml = await Astro.slots.render('default');
+const wordCount = countWords(articleHtml);
+const readTime = readingMinutes(wordCount);
 const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 ---
 
@@ -35,6 +38,11 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} | Research | Claude Code Plugins</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={currentUrl}>
+  <meta property="og:url" content={currentUrl}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="article">
 
   <!-- This template does NOT use BaseLayout, so everything below has to be
        declared here. Three things were missing, all found by auditing the built
@@ -44,14 +52,14 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
           so all six /research/ pages fired a 404 for their stylesheet on every
           visit and rendered without the global styles they were written against.
           Astro bundles the import below instead, which cannot 404.
-       2. No webfont, so these pages rendered in a system font while the rest of
-          the site is JetBrains Mono (DESIGN.md § 3).
+       2. No webfont, so these pages rendered in a system font. The faces now
+          come from tokens.css and this site's own /fonts/ (DESIGN.md § 3).
        3. No analytics tag, so /research/ traffic was invisible in Umami — these
           pages were absent from the numbers any traffic decision was based on. -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Follow the visitor's saved or system theme, as every other page does. -->
+  <script is:inline src="/scripts/theme-init.js"></script>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <script defer src="https://analytics.intentsolutions.io/script.js" data-website-id="0cee47ed-bee5-48da-8fed-46b3d8a2ddd3" data-domains="tonsofskills.com,www.tonsofskills.com"></script>
 </head>
@@ -73,7 +81,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
           <h1 class="research-title">{title}</h1>
           <p class="research-description">{description}</p>
           <div class="research-meta">
-            <span class="meta-item">~{readTime} min read</span>
+            <span class="meta-item">{readTime} min read</span>
             <span class="meta-divider">&bull;</span>
             <span class="meta-item">{wordCount.toLocaleString()} words</span>
           </div>
@@ -102,7 +110,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
               <code>256db0b3eabc0669ffe75bc16f19053820c3e91c</code>. Values are historical evidence,
               not live corpus totals.
             </p>
-            <slot />
+            <Fragment set:html={articleHtml} />
 
             <!-- Cite This Block -->
             <div class="cite-block">
@@ -143,7 +151,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     /* Header Styles */
     .research-header {
-      background: var(--brand-light);
+      background: var(--panel);
       border-bottom: 1px solid var(--brand-light-gray);
       padding: 2rem 0;
     }
@@ -173,7 +181,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     }
 
     .breadcrumb-current {
-      color: var(--brand-dark);
+      color: var(--ink);
     }
 
     .research-hero {
@@ -195,7 +203,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-title {
       font-size: clamp(2rem, 4vw, 3rem);
       font-weight: 900;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-bottom: 1rem;
       line-height: 1.1;
       font-family: var(--font-body);
@@ -229,7 +237,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     .research-layout {
       display: grid;
-      grid-template-columns: 250px 1fr;
+      grid-template-columns: 250px minmax(0, 1fr);
       gap: 3rem;
       align-items: start;
     }
@@ -297,7 +305,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(h2) {
       font-size: 2rem;
       font-weight: 800;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-top: 3rem;
       margin-bottom: 1.5rem;
       padding-bottom: 0.5rem;
@@ -309,7 +317,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(h3) {
       font-size: 1.5rem;
       font-weight: 700;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-top: 2rem;
       margin-bottom: 1rem;
       scroll-margin-top: 2rem;
@@ -319,7 +327,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(h4) {
       font-size: 1.25rem;
       font-weight: 600;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-top: 1.5rem;
       margin-bottom: 0.75rem;
       scroll-margin-top: 2rem;
@@ -329,7 +337,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(p) {
       margin-bottom: 1.25rem;
       line-height: 1.7;
-      color: var(--brand-dark);
+      color: var(--ink);
     }
 
     .research-content :global(ul),
@@ -341,14 +349,22 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(li) {
       margin-bottom: 0.5rem;
       line-height: 1.7;
-      color: var(--brand-dark);
+      color: var(--ink);
+    }
+
+    /* A table or long token must not make the page wider than the screen: cells wrap. */
+    .research-content :global(th),
+    .research-content :global(td),
+    .research-content :global(p),
+    .research-content :global(li) {
+      overflow-wrap: anywhere;
     }
 
     .research-content :global(table) {
       width: 100%;
       margin: 2rem 0;
       border-collapse: collapse;
-      background: var(--brand-light);
+      background: var(--panel);
       border: 1px solid var(--brand-light-gray);
       border-radius: 0;
       overflow: hidden;
@@ -356,7 +372,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     .research-content :global(th) {
       background: var(--brand-light-gray);
-      color: var(--brand-dark);
+      color: var(--ink);
       font-weight: 600;
       text-align: left;
       padding: 0.75rem 1rem;
@@ -367,7 +383,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     .research-content :global(td) {
       padding: 0.75rem 1rem;
       border-bottom: 1px solid var(--brand-light-gray);
-      color: var(--brand-dark);
+      color: var(--ink);
     }
 
     .research-content :global(tr:last-child td) {
@@ -375,7 +391,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     }
 
     .research-content :global(pre) {
-      background: var(--brand-light);
+      background: var(--panel);
       border: 1px solid var(--brand-light-gray);
       border-radius: 0;
       padding: 1.5rem;
@@ -386,16 +402,16 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     }
 
     .research-content :global(code) {
-      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-family: var(--font-mono);
       font-size: 0.875em;
     }
 
     .research-content :global(blockquote) {
-      border-left: 4px solid var(--brand-green);
-      background: oklch(61.184% 0.0713 127.12 / 0.05);
+      border-left: 4px solid var(--primary);
+      background: var(--panel);
       padding: 1rem 1.5rem;
       margin: 1.5rem 0;
-      color: var(--brand-dark);
+      color: var(--ink);
       font-style: italic;
     }
 
@@ -407,22 +423,23 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     /* Data highlight boxes */
     .research-content :global(.data-point) {
-      background: oklch(61.184% 0.0713 127.12 / 0.08);
-      border: 1px solid oklch(61.184% 0.0713 127.12 / 0.2);
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--primary);
       border-radius: 0;
       padding: 1.25rem 1.5rem;
       margin: 1.5rem 0;
     }
 
     .research-content :global(.data-point strong) {
-      color: var(--brand-green);
+      color: var(--ink);
     }
 
     /* Cite Block */
     .cite-block {
       margin-top: 4rem;
       padding: 1.5rem;
-      background: var(--brand-light);
+      background: var(--panel);
       border: 1px solid var(--brand-light-gray);
       border-radius: 0;
     }
@@ -444,7 +461,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     /* Footer Navigation */
     .research-footer {
-      background: var(--brand-light);
+      background: var(--panel);
       border-top: 1px solid var(--brand-light-gray);
       padding: 2rem 0;
       margin-top: 4rem;
@@ -477,7 +494,7 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
     /* Responsive Design */
     @media (max-width: 1024px) {
       .research-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
       }
 
@@ -544,5 +561,6 @@ const currentUrl = `https://tonsofskills.com${Astro.url.pathname}`;
 
     document.addEventListener('DOMContentLoaded', generateTOC);
   </script>
+  <script is:inline src="/scripts/scroll-regions.js"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 | Events lost during network blip | SDK silently drops events with no retry | Use `makeRetryTransport` with exponential backoff + offline queue |
 | Silent event loss, no alerts | Sentry SDK fails without throwing | Health check endpoint probes with `captureMessage` + `flush` |
 | Queue file grows unbounded | Never drained or Sentry permanently down | Cap at `MAX_QUEUED_EVENTS` (1000); call `drainQueue()` on startup |
-| `beforeSend` hook crashes pipeline | User-supplied callback throws | Wrap in nested try/catch, return raw event on failure |
+| `beforeSend` hook crashes pipeline | User-supplied callback throws or rejects | Drop the event and emit a fixed diagnostic; preserve `null` drops and do not log the original event or exception |
 | Corrupt offline queue file | Partial write or disk error | Parse in try/catch, delete corrupt file, log warning |
 | Client not created after init | DSN is empty string or malformed | Check `Sentry.getClient()` after init; log warning if null |
 | Events queued but never replayed | `drainQueue()` only called at startup | Add periodic drain via `setInterval` or cron |

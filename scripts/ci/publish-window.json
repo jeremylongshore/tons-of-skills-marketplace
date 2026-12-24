@@ -1,0 +1,6 @@
+{
+  "floor": "6ea46b08dce892944db7c16f28d0b5308d402402",
+  "floorDate": "2026-11-01",
+  "why": "The automatic publisher compares package versions at the publication commit with this commit. A version changed after it stays a publish candidate until it carries a release tag. Versions last changed before it are never picked up automatically: on 2026-12-10 that was 181 packages whose versions were bumped between August and October and never published, and releasing those is an owner decision made through the manual publish-all workflow.",
+  "moving": "Leave it alone in normal use. Move it forward only in a reviewed pull request, to a commit on main, after confirming that no package changed version between the old and new floor without being released."
+}

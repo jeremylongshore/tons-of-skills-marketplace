@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { addMarketplaceCommand, MARKETPLACE_ID } from '../lib/install.js';
 
 const title = 'Getting Started | Claude Code Plugins';
 const description = 'New to Claude Code plugins? Learn what plugins and skills are, install in 60 seconds, and start using AI-powered developer tools.';
@@ -43,14 +44,14 @@ const description = 'New to Claude Code plugins? Learn what plugins and skills a
             <div class="gs-code-block">
               <code>pnpm add -g @intentsolutionsio/ccpi</code>
             </div>
-            <p class="gs-note">Also works with npm, yarn, or bun. Then run <code>ccpi install &lt;plugin-name&gt;</code> to add plugins.</p>
+            <p class="gs-note">Also works with npm, yarn, or bun. Then run <code>ccpi install &lt;plugin-name&gt;</code>. It does not install anything itself: it prints the command to paste into Claude Code.</p>
           </div>
           <div class="gs-install-path">
             <div class="gs-path-label">Option B: Inside Claude Code</div>
             <div class="gs-code-block">
-              <code>/plugin marketplace add jeremylongshore/claude-code-plugins</code>
+              <code>{addMarketplaceCommand()}</code>
             </div>
-            <p class="gs-note">Adds the full marketplace. Then use <code>/plugin install &lt;name&gt;</code> to add individual plugins.</p>
+            <p class="gs-note">Adds this marketplace once. Then install any plugin with <code>/plugin install &lt;name&gt;@{MARKETPLACE_ID}</code>.</p>
           </div>
         </div>
       </section>
@@ -111,7 +112,7 @@ const description = 'New to Claude Code plugins? Learn what plugins and skills a
         <h2>Need Help?</h2>
         <p>Got questions or stuck on something? The community is here to help.</p>
         <a href="https://github.com/jeremylongshore/claude-code-plugins/discussions" class="gs-help-link" target="_blank" rel="noopener noreferrer">
-          Join the Discussion on GitHub &rarr;
+          Ask in GitHub Discussions
         </a>
       </section>
 
@@ -120,56 +121,56 @@ const description = 'New to Claude Code plugins? Learn what plugins and skills a
 </BaseLayout>
 
 <style>
-.gs-page{min-height:100vh;background:var(--brand-light)}
+/* Semantic tokens only (tokens.css): --bg/--panel/--rule for surfaces,
+   --ink/--ink-2 for text. The legacy --brand-* aliases were used inverted here
+   (--brand-light is the TEXT colour), which put dark headings on dark cards. */
+:global(body:has(.gs-page)){background:var(--bg)} /* the footer's top margin shows the body; match the page canvas */
+.gs-page{min-height:100vh;background:var(--bg);color:var(--ink)}
 .gs-container{max-width:900px;margin:0 auto;padding:2rem 1rem 4rem}
 
 /* Hero */
-.gs-hero{text-align:center;padding:3rem 0 2rem}
-.gs-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--brand-dark);margin-bottom:1rem}
-.gs-subtitle{font-family:'Lora',Georgia,serif;font-size:1.2rem;color:var(--brand-mid-gray);max-width:600px;margin:0 auto;line-height:1.7}
+.gs-hero{padding:3rem 0 2rem}
+.gs-hero h1,.gs-section h2{text-wrap:balance}
+.gs-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;color:var(--ink);margin-bottom:1rem;line-height:1.15}
+.gs-subtitle{font-family:var(--font-body);font-size:var(--text-lg);color:var(--ink-2);max-width:62ch;margin:0;line-height:1.6}
 
 /* Sections */
 .gs-section{margin-top:3rem}
-.gs-section h2{font-size:1.75rem;color:var(--brand-dark);margin-bottom:1.5rem;border-bottom:2px solid var(--brand-light-gray);padding-bottom:.5rem}
+.gs-section h2{font-size:1.75rem;color:var(--ink);margin-bottom:1.5rem;border-bottom:1px solid var(--rule);padding-bottom:.5rem}
 
 /* Cards */
 .gs-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
-.gs-card{background:var(--brand-light-gray);border:1px solid var(--brand-light-gray);border-radius:0;padding:2rem;text-align:center}
-.gs-card h3{font-size:1.1rem;color:var(--brand-dark);margin-bottom:.5rem}
-.gs-card p{font-size:.9rem;color:var(--brand-mid-gray);line-height:1.6}
-.gs-card code{background:oklch(67.242% 0.1308 38.76 / .1);padding:.15rem .4rem;border-radius:0;font-size:.85em;color:var(--primary-dark)}
+.gs-card{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:1.5rem}
+.gs-card h3{font-size:1.1rem;color:var(--ink);margin-bottom:.5rem}
+.gs-card p{font-size:.9rem;color:var(--ink-2);line-height:1.6}
+.gs-page code{background:var(--panel-2);border:1px solid var(--rule);padding:.1rem .35rem;border-radius:0;font-family:var(--font-mono);font-size:.85em;color:var(--ink)}
 
 /* Install paths */
 .gs-install-paths{display:grid;gap:1.5rem}
-.gs-install-path{background:var(--brand-dark);border-radius:0;padding:1.5rem 2rem}
-.gs-path-label{font-family:'JetBrains Mono','SF Mono',monospace;font-size:11px;font-weight:500;color:var(--primary);margin-bottom:.75rem}
-.gs-code-block{background:oklch(100.000% 0 0 / .08);border:1px solid oklch(100.000% 0 0 / .15);border-radius:0;padding:.75rem 1rem;margin-bottom:.5rem}
-.gs-code-block code{font-family:'SF Mono','Fira Code',monospace;font-size:.95rem;color:var(--brand-light)}
-.gs-note{font-size:.8rem;color:var(--brand-mid-gray);margin:0}
-.gs-note code{background:oklch(100.000% 0 0 / .1);padding:.1rem .3rem;border-radius:0;font-size:.85em;color:var(--brand-light-gray)}
+.gs-install-path{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:1.5rem}
+.gs-path-label{font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;color:var(--ink-2);margin-bottom:.75rem}
+.gs-code-block{background:var(--bg);border:1px solid var(--rule);border-radius:0;padding:.75rem 1rem;margin-bottom:.75rem;overflow-x:auto}
+.gs-page .gs-code-block code{background:none;border:0;padding:0;font-size:.95rem;color:var(--ink);white-space:pre}
+.gs-note{font-size:.85rem;color:var(--ink-2);margin:0;line-height:1.6}
 
 /* Steps */
-.gs-steps{display:flex;align-items:flex-start;gap:1rem;flex-wrap:wrap;justify-content:center}
-.gs-step{flex:1;min-width:200px;background:var(--brand-light-gray);border-radius:0;padding:1.5rem;text-align:center}
-.gs-step-number{color:var(--brand-mid-gray);display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono','SF Mono',monospace;font-weight:500;font-size:1.1rem;margin-bottom:.75rem}
-.gs-step-content h3{font-size:1rem;color:var(--brand-dark);margin-bottom:.5rem}
-.gs-step-content p{font-size:.85rem;color:var(--brand-mid-gray);line-height:1.6}
+.gs-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.gs-step{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:1.5rem}
+.gs-step-number{color:var(--ink-2);font-family:var(--font-mono);font-weight:500;font-size:1.1rem;margin-bottom:.75rem}
+.gs-step-content h3{font-size:1rem;color:var(--ink);margin-bottom:.5rem}
+.gs-step-content p{font-size:.85rem;color:var(--ink-2);line-height:1.6}
 
 /* Explore grid */
 .gs-explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-.gs-explore-link{display:block;background:var(--brand-light-gray);border:1px solid var(--brand-light-gray);border-radius:0;padding:1.25rem;text-decoration:none;transition:border-color .3s}
-.gs-explore-link:hover{border-color:var(--primary)}
-.gs-explore-link strong{display:block;font-family:var(--font-body);font-size:.95rem;color:var(--brand-dark);margin-bottom:.25rem}
-.gs-explore-link span{font-size:.85rem;color:var(--brand-mid-gray)}
+.gs-explore-link{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:1.25rem;text-decoration:none;transition:border-color .2s}
+.gs-explore-link:hover,.gs-explore-link:focus-visible{border-color:var(--signal-edge)}
+.gs-explore-link strong{display:block;font-family:var(--font-body);font-size:.95rem;color:var(--ink);margin-bottom:.25rem}
+.gs-explore-link span{font-size:.85rem;color:var(--ink-2)}
 
 /* Help */
-.gs-help{text-align:center;padding:2rem;background:var(--brand-light-gray);border-radius:0}
-.gs-help p{color:var(--brand-mid-gray);margin-bottom:1rem}
-.gs-help-link{display:inline-block;padding:.75rem 1.5rem;background:var(--primary);color:#0a0a0c;text-decoration:none;border-radius:0;font-family:var(--font-body);font-weight:600;font-size:.9rem}
-.gs-help-link:hover{background:var(--primary-dark)}
-
-@media(max-width:768px){
-  .gs-steps{flex-direction:column}
-  .gs-cards{grid-template-columns:1fr}
-}
+.gs-help{padding:2rem;background:var(--panel);border:1px solid var(--rule);border-radius:0}
+.gs-help h2{border-bottom:0;padding-bottom:0;margin-bottom:.75rem}
+.gs-help p{color:var(--ink-2);margin-bottom:1rem}
+.gs-help-link{display:inline-flex;align-items:center;min-height:44px;padding:.75rem 1.5rem;background:transparent;color:var(--ink);border:1px solid var(--rule-bright);text-decoration:none;border-radius:0;font-family:var(--font-body);font-weight:600;font-size:.9rem}
+.gs-help-link:hover,.gs-help-link:focus-visible{border-color:var(--signal-edge);background:var(--signal-tint)}
 </style>

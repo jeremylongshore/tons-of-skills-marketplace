@@ -1,0 +1,69 @@
+{
+  "note_id": "not_SYN02weekly",
+  "segments": [
+    {
+      "id": "seg_N02_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Quick weekly planning. Where are we on the roadmap?",
+      "start_time": "2026-11-30T16:00:00Z",
+      "end_time": "2026-11-30T16:00:17Z"
+    },
+    {
+      "id": "seg_N02_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "We have three feature tickets still open and the pilot work is stacking up.",
+      "start_time": "2026-11-30T16:00:20Z",
+      "end_time": "2026-11-30T16:00:37Z"
+    },
+    {
+      "id": "seg_N02_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Let's freeze the roadmap through year end except for pilot work.",
+      "start_time": "2026-11-30T16:00:40Z",
+      "end_time": "2026-11-30T16:00:57Z"
+    },
+    {
+      "id": "seg_N02_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Fine by me. That frees Odalys to focus on the integrations.",
+      "start_time": "2026-11-30T16:01:00Z",
+      "end_time": "2026-11-30T16:01:17Z"
+    },
+    {
+      "id": "seg_N02_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Tessellate sends their security questionnaire tomorrow. Who prepares for it?",
+      "start_time": "2026-11-30T16:01:20Z",
+      "end_time": "2026-11-30T16:01:37Z"
+    },
+    {
+      "id": "seg_N02_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Sorrel will prepare the standard security answer pack by Thursday the third of December.",
+      "start_time": "2026-11-30T16:01:40Z",
+      "end_time": "2026-11-30T16:01:57Z"
+    },
+    {
+      "id": "seg_N02_007",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Great. Anything else blocking us?",
+      "start_time": "2026-11-30T16:02:00Z",
+      "end_time": "2026-11-30T16:02:17Z"
+    },
+    {
+      "id": "seg_N02_008",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "No, that's everything.",
+      "start_time": "2026-11-30T16:02:20Z",
+      "end_time": "2026-11-30T16:02:37Z"
+    }
+  ]
+}

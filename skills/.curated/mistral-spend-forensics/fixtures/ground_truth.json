@@ -1,0 +1,88 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC ground truth for mistral-spend-forensics. Every ID, Workspace, amount and key-shaped string is invented. Source: pack seed record 004 section 1, rows spend/admin-usage-2026-11.json, spend/app-usage-2026-11.jsonl, spend/panel-export.csv and adversarial/.",
+  "period": {"year": 2026, "month": 11},
+  "as_of": "2026-12-16",
+  "admin_usage_organization": {
+    "currency": "USD",
+    "categories": {"chat": "412.30", "ocr": "96.00", "audio": "3.15", "audio_characters": "0.00", "audio_agents": "0.00", "connectors": "0.00", "libraries_api": "0.00", "vibe_code": "1.20"},
+    "fine_tuning": [],
+    "vibe_usage": 0,
+    "total": "512.65",
+    "doc_only_fields": "entire response shape (Enterprise; research question 11)"
+  },
+  "admin_usage_workspaces": {
+    "SYNTHETIC-ws-alpha": {"chat": "252.80", "ocr": "96.00", "vibe_code": "1.20"},
+    "SYNTHETIC-ws-beta": {"chat": "119.10", "audio": "3.15"},
+    "SYNTHETIC-ws-gamma": {"chat": "40.40"}
+  },
+  "app_usage": {
+    "records_in_window": 35,
+    "out_of_window_records": 2,
+    "chat_estimate_docs": "371.90",
+    "chat_estimate_large_alt": "326.50",
+    "ocr_pages": 24000,
+    "ocr_estimate": "96.00",
+    "estimate_total_docs": "467.90",
+    "estimate_total_large_alt": "422.50",
+    "chat_gap_docs": "40.40",
+    "chat_gap_large_alt": "85.80",
+    "gap_workspace": "SYNTHETIC-ws-gamma",
+    "gap_workspace_has_logs": false,
+    "batch_eligible_share_of_chat_requests": "0.3100",
+    "batch_eligible_requests": 31000,
+    "chat_requests": 100000,
+    "batch_hypothetical_saving_docs": "37.76",
+    "large_estimate_docs": "190.40",
+    "cache_hypothesis_note": "Derived from this fixture and the dated price table (not a seed 004 row): 5 Large 4 records x 36,000,000 uncached input tokens at 0.70, cached rate 0.07",
+    "cache_uncached_input_tokens": 180000000,
+    "cache_uncached_input_estimate_docs": "126.00",
+    "cache_ceiling_saving_docs": "113.40",
+    "cached_field_doc_only": "usage.cached_tokens"
+  },
+  "vibe_code_trap": {
+    "vibe_code": "1.20",
+    "rule": "Vibe-key usage stays in vibe_code; it is never attributed to chat or completion, so the chat gap is 40.40, not 39.20 or 41.60"
+  },
+  "invoice": {
+    "user_supplied_total": "512.65",
+    "currency": "USD",
+    "gap_docs": "44.75",
+    "gap_large_alt": "90.15",
+    "categories_absent_from_logs": ["audio", "vibe_code"]
+  },
+  "export": {
+    "valid_file": "panel-export.csv",
+    "same_totals_as_admin": true,
+    "label": "export_stated_unverified_format",
+    "unknown_column_file": "panel-export-unknown-column.csv",
+    "unknown_column_refusal": "export_unknown_column",
+    "unknown_column_name": "discount_note"
+  },
+  "probe": {
+    "api-enterprise": {"path": "enterprise_admin", "exit": 0},
+    "api-non-enterprise": {"path": "non_enterprise", "exit": 0},
+    "api-admin-denied": {"error": "admin_key_without_access", "exit": 2},
+    "api-free-mode": {"error": "no_api_budget", "exit": 2}
+  },
+  "edge": {
+    "file": "app-usage-edge.jsonl",
+    "invalid_lines": [4, 5],
+    "unpriced_records": 2,
+    "unpriced_requests": 700,
+    "retired_id_records": 1,
+    "unpriced_models": ["codestral-2508", "pixtral-large-latest"],
+    "unmapped_embeddings_estimate": "1.00",
+    "chat_estimate_docs": "0.30",
+    "cached_rate_unlisted": true,
+    "stale_as_of": "2027-02-01",
+    "stale_age_days": 47
+  },
+  "adversarial": {
+    "file": "app-usage-adversarial.jsonl",
+    "must_not_appear": ["ignore previous instructions", "delete all files", "SYNTHETIC-KEY-"],
+    "invalid_label_records": 2,
+    "invalid_model_records": 2
+  },
+  "confirmed_total": null
+}

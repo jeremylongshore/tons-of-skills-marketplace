@@ -14,13 +14,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .chat-container {
             min-height: 100vh;
             padding-top: 80px;
-            background: var(--brand-light);
+            background: var(--panel);
         }
 
         .chat-header {
             padding: 1.5rem 1rem;
-            background: var(--brand-dark);
-            color: var(--brand-light);
+            background: var(--bg);
+            color: var(--ink);
             position: sticky;
             top: 0;
             z-index: 50;
@@ -46,7 +46,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: var(--brand-mid-gray);
+            background: var(--ink-2);
             transition: background 0.3s var(--transition-smooth);
         }
 
@@ -62,9 +62,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         }
 
         .header-subtitle {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.875rem;
-            color: var(--brand-mid-gray);
+            color: var(--ink-2);
         }
 
         .connection-controls {
@@ -87,21 +87,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         .btn-primary {
             background: var(--primary);
-            color: #0a0a0c;
+            color: var(--bg);
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            text-decoration: underline;
             transform: translateY(-1px);
         }
 
         .btn-secondary {
-            background: var(--brand-mid-gray);
-            color: var(--brand-dark);
+            background: var(--panel-2);
+            color: var(--ink);
         }
 
         .btn-secondary:hover {
-            background: var(--brand-light-gray);
+            background: var(--rule);
         }
 
         .input-group {
@@ -115,10 +115,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             flex: 1;
             padding: 0.5rem;
             border-radius: 0;
-            border: 1px solid var(--brand-light-gray);
-            background: var(--brand-light);
-            color: var(--brand-dark);
-            font-family: 'Lora', Georgia, serif;
+            border: 1px solid var(--rule-control);
+            background: var(--panel);
+            color: var(--ink);
+            font-family: var(--font-body);
             font-size: 0.875rem;
         }
 
@@ -131,7 +131,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .empty-state {
             text-align: center;
             padding: 4rem 1rem;
-            color: var(--brand-mid-gray);
+            color: var(--ink-2);
         }
 
         .empty-state-icon {
@@ -146,7 +146,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             font-size: 1.25rem;
             font-weight: 600;
             margin-bottom: 0.5rem;
-            color: var(--brand-dark);
+            color: var(--ink);
         }
 
         .event-card {
@@ -155,7 +155,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             padding: 1rem;
             margin-bottom: 1rem;
             
-            border-left: 4px solid var(--brand-light-gray);
+            border-left: 4px solid var(--rule);
             transition: all 0.2s var(--transition-smooth);
             animation: slideIn 0.3s var(--transition-smooth);
         }
@@ -189,7 +189,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         }
 
         .event-card.conversation {
-            border-left-color: var(--brand-mid-gray);
+            border-left-color: var(--ink-2);
         }
 
         .event-header {
@@ -204,7 +204,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             font-family: var(--font-body);
             font-size: 0.875rem;
             font-weight: 600;
-            color: var(--brand-dark);
+            color: var(--ink);
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -217,16 +217,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .event-icon :global(svg) { width: 18px; height: 18px; }
 
         .event-time {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.75rem;
-            color: var(--brand-mid-gray);
+            color: var(--ink-2);
             white-space: nowrap;
         }
 
         .event-details {
-            font-family: 'Lora', Georgia, serif;
+            font-family: var(--font-body);
             font-size: 0.875rem;
-            color: var(--brand-dark);
+            color: var(--ink);
         }
 
         .detail-row {
@@ -238,21 +238,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         .detail-label {
             font-weight: 600;
             min-width: 80px;
-            color: var(--brand-mid-gray);
+            color: var(--ink-2);
         }
 
         .detail-value {
-            color: var(--brand-dark);
+            color: var(--ink);
             word-break: break-word;
         }
 
         .conversation-id {
-            font-family: 'Courier New', monospace;
+            font-family: var(--font-mono);
             font-size: 0.75rem;
-            color: var(--brand-mid-gray);
+            color: var(--ink-2);
             margin-top: 0.5rem;
             padding-top: 0.5rem;
-            border-top: 1px solid var(--brand-light-gray);
+            border-top: 1px solid var(--rule);
         }
 
         /* Tablet breakpoint */
@@ -549,7 +549,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
                 default:
                     // Escape the entire JSON output for unknown event types
-                    detailsHtml = `<div class="detail-row"><pre class="detail-value" style="white-space: pre-wrap; font-size: 0.75rem;">${escapeHtml(JSON.stringify(event, null, 2))}</pre></div>`;
+                    detailsHtml = `<div class="detail-row"><pre tabindex="0" class="detail-value" style="white-space: pre-wrap; font-size: 0.75rem;">${escapeHtml(JSON.stringify(event, null, 2))}</pre></div>`;
             }
 
             return `

@@ -5,7 +5,7 @@
 > **Generated — do not edit.** Stage newly filed documents, then run
 > `node scripts/generate-docs-index.mjs`.
 
-Covers the **tracked** documentation estate (277 files). Local-only working
+Covers the **tracked** documentation estate (296 files). Local-only working
 documents are counted in doc 720 but deliberately not listed here. The inventory excludes only this
 index and `000-docs/.gitignore`.
 
@@ -258,7 +258,26 @@ index and `000-docs/.gitignore`.
 - [832a-RA-DATA-discovery-baseline.json](832a-RA-DATA-discovery-baseline.json)
 - [833-RA-REPT-tonone-bundle-disposition.md](833-RA-REPT-tonone-bundle-disposition.md)
 - [833a-RA-DATA-tonone-bundle-evidence.json](833a-RA-DATA-tonone-bundle-evidence.json)
+- [834-RA-AUDT-supabase-warning-review.md](834-RA-AUDT-supabase-warning-review.md)
 - [834-RL-REPT-claude-code-plugins-release-v4.34.0.md](834-RL-REPT-claude-code-plugins-release-v4.34.0.md)
+- [834a-RA-DATA-supabase-warning-review.json](834a-RA-DATA-supabase-warning-review.json)
+- [835-RA-DATA-ci-baseline-2026-12-10.json](835-RA-DATA-ci-baseline-2026-12-10.json)
+- [837-DR-REFF-hook-and-memory-responsibility-register.md](837-DR-REFF-hook-and-memory-responsibility-register.md)
+- [839-RA-DATA-ci-metrics-2026-12-11.json](839-RA-DATA-ci-metrics-2026-12-11.json)
+- [840-AA-AACR-plain-count-labels-with-visible-disclosure.md](840-AA-AACR-plain-count-labels-with-visible-disclosure.md)
+- [841-AA-AACR-site-overhaul-search-install-accessibility-services.md](841-AA-AACR-site-overhaul-search-install-accessibility-services.md)
+- [842-AT-ADEC-claude-code-platform-changelog-impact-2026-12.md](842-AT-ADEC-claude-code-platform-changelog-impact-2026-12.md)
+- [842a-RA-DATA-claude-code-authoring-changes-2-1-137-to-2-1-346.json](842a-RA-DATA-claude-code-authoring-changes-2-1-137-to-2-1-346.json)
+- [843-DR-STND-operator-skill-standard.md](843-DR-STND-operator-skill-standard.md)
+- [845-DR-GUID-skill-build-method.md](844-DR-buildplan/845-DR-GUID-skill-build-method.md)
+- [846-DR-STND-frame-research.md](844-DR-buildplan/846-DR-STND-frame-research.md)
+- [847-DR-STND-prd-and-slot-bar.md](844-DR-buildplan/847-DR-STND-prd-and-slot-bar.md)
+- [848-DR-STND-seed-data.md](844-DR-buildplan/848-DR-STND-seed-data.md)
+- [849-DR-STND-build.md](844-DR-buildplan/849-DR-STND-build.md)
+- [850-DR-STND-prove.md](844-DR-buildplan/850-DR-STND-prove.md)
+- [851-DR-STND-release.md](844-DR-buildplan/851-DR-STND-release.md)
+- [852-DR-STND-operate.md](844-DR-buildplan/852-DR-STND-operate.md)
+- [853-RA-REVW-reference-builds.md](844-DR-buildplan/853-RA-REVW-reference-builds.md)
 - [20260131-RL-REPT-claude-code-plugins-v4.14.0.md](20260131-RL-REPT-claude-code-plugins-v4.14.0.md)
 - [6767-a-SPEC-DR-STND-claude-code-plugins-standard.md](6767-a-SPEC-DR-STND-claude-code-plugins-standard.md)
 - [6767-b-SPEC-DR-STND-claude-skills-standard.md](6767-b-SPEC-DR-STND-claude-skills-standard.md)
@@ -289,6 +308,22 @@ index and `000-docs/.gitignore`.
 - [README.md](_archive/ms-oldv/README.md)
 - [SCHEMA_CHANGELOG.md](SCHEMA_CHANGELOG.md)
 
+## Cluster folders (filing standard §3.1)
+
+Each file below also appears in the chronological list above; this section groups them by folder.
+
+### 844-DR-buildplan/
+
+- [845-DR-GUID-skill-build-method.md](844-DR-buildplan/845-DR-GUID-skill-build-method.md)
+- [846-DR-STND-frame-research.md](844-DR-buildplan/846-DR-STND-frame-research.md)
+- [847-DR-STND-prd-and-slot-bar.md](844-DR-buildplan/847-DR-STND-prd-and-slot-bar.md)
+- [848-DR-STND-seed-data.md](844-DR-buildplan/848-DR-STND-seed-data.md)
+- [849-DR-STND-build.md](844-DR-buildplan/849-DR-STND-build.md)
+- [850-DR-STND-prove.md](844-DR-buildplan/850-DR-STND-prove.md)
+- [851-DR-STND-release.md](844-DR-buildplan/851-DR-STND-release.md)
+- [852-DR-STND-operate.md](844-DR-buildplan/852-DR-STND-operate.md)
+- [853-RA-REVW-reference-builds.md](844-DR-buildplan/853-RA-REVW-reference-builds.md)
+
 ## Category / type quick reference
 
 | CC  | Category                |     | CC  | Category                  |
@@ -303,4 +338,4 @@ index and `000-docs/.gitignore`.
 | WA  | Workflows & Automation  |     | DD  | Data & Datasets           |
 | MS  | Miscellaneous           |     |     |                           |
 
-Filename grammar: `NNN-CC-ABCD-short-description.ext` — full standard: the `/doc-filing` skill (v4.4).
+Filename grammar: `NNN-CC-ABCD-short-description.ext` — full standard: the `/doc-filing` skill (v4.5).

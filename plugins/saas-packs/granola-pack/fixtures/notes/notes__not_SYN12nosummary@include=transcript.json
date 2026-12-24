@@ -1,0 +1,76 @@
+{
+  "id": "not_SYN12nosummary",
+  "object": "note",
+  "title": "Hollin Mills: follow-up call",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-16T15:00:00Z",
+  "updated_at": "2026-12-16T17:00:00Z",
+  "summary_text": null,
+  "summary_markdown": null,
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Tobias Fenn",
+      "email": "tobias.fenn@hollinmills.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Hollin Mills: follow-up call",
+    "scheduled_start_time": "2026-12-16T15:00:00Z",
+    "scheduled_end_time": "2026-12-16T15:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ],
+  "transcript": [
+    {
+      "id": "seg_N12_001",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Calling back about the warehouse process document.",
+      "start_time": "2026-12-16T15:00:00Z",
+      "end_time": "2026-12-16T15:00:17Z"
+    },
+    {
+      "id": "seg_N12_002",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Thanks. Still waiting on it.",
+      "start_time": "2026-12-16T15:00:20Z",
+      "end_time": "2026-12-16T15:00:37Z"
+    },
+    {
+      "id": "seg_N12_003",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Sorry. Our team lead will finish it soon.",
+      "start_time": "2026-12-16T15:00:40Z",
+      "end_time": "2026-12-16T15:00:57Z"
+    },
+    {
+      "id": "seg_N12_004",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll check back with Tobias by Monday the twenty-first of December.",
+      "start_time": "2026-12-16T15:01:00Z",
+      "end_time": "2026-12-16T15:01:17Z"
+    },
+    {
+      "id": "seg_N12_005",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Fine.",
+      "start_time": "2026-12-16T15:01:20Z",
+      "end_time": "2026-12-16T15:01:37Z"
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Verification Steps
 
+Use synthetic intercepted checks by default. Any later live canary needs owner
+authorization, exact project/environment/release scope and a bounded operation.
+Keep missing observations UNKNOWN and distinguish local capture from ingestion.
+
 ## Verification Steps
 
 ### Test Error Capture
@@ -12,7 +16,7 @@ async function verifySentry() {
     tags: { test: 'production-verify' },
   });
 
-  console.log(`Test event sent: ${eventId}`);
+  console.log(`Local capture ID: ${eventId}; remote arrival unverified`);
   console.log('Check Sentry dashboard for this event');
 }
 ```
@@ -24,8 +28,8 @@ async function verifySentry() {
 sentry-cli releases list
 sentry-cli releases files $VERSION list
 
-# Test with a real error
-# Stack trace should show original source, not minified
+# Use an approved synthetic exception, not real customer payloads.
+# Verify the exact event/build mapping before claiming source-map resolution.
 ```
 
 ### Check Connectivity

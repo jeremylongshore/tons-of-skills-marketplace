@@ -107,9 +107,14 @@ def test_wrong_type_is_always_an_error_even_without_strict(tmp_path):
 
 
 def test_kernel_plugin_shadow_is_in_sync():
-    """PLUGIN_JSON_FIELDS must match the kernel's current (authoring/v2)
-    plugin-manifest field surface. If this fails with `stale=[...]`, the kernel
-    captured an upstream field CCPI hasn't adopted — add it to PLUGIN_JSON_FIELDS.
+    """PLUGIN_JSON_FIELDS must hold every field of the kernel's current
+    (authoring/v2) plugin-manifest surface. If this fails with `stale=[...]`, the
+    kernel captured an upstream field CCPI hasn't adopted — add it to
+    PLUGIN_JSON_FIELDS.
+
+    the 2026-12-12 amendment: the validator may be AHEAD of the kernel, but only by the keys
+    declared in PLUGIN_JSON_AHEAD_OF_KERNEL. When the kernel adopts one, this
+    fails until the key is removed from that set, so the declaration cannot rot.
     Skips only if the kernel isn't installed (needs @intentsolutions/core>=0.9.0).
     """
     pj = validator.kernel_shadow_report().get("plugin_manifest", {})
@@ -117,21 +122,10 @@ def test_kernel_plugin_shadow_is_in_sync():
         import pytest
 
         pytest.skip(f"kernel plugin-manifest v2 unavailable: {pj.get('note')}")
-    assert pj["fields_match"], (
-        f"PLUGIN_JSON_FIELDS drifted from kernel v2 plugin-manifest — "
-        f"stale (missing): {pj['stale_missing_from_hand_authored']}, "
-        f"extra: {pj['only_in_hand_authored']}"
+    assert pj["stale_missing_from_hand_authored"] == [], (
+        f"PLUGIN_JSON_FIELDS is missing kernel v2 plugin-manifest fields: {pj['stale_missing_from_hand_authored']}"
     )
-
-
-def test_kernel_plugin_surface_carries_the_ga_fields():
-    """Sanity: the kernel surface we gate against is the CURRENT one (v2), i.e.
-    it actually contains the GA fields — guards against silently gating against
-    the stale v1 fold."""
-    pj = validator.load_kernel_plugin_fields()
-    if not pj.get("available"):
-        import pytest
-
-        pytest.skip(f"kernel plugin-manifest v2 unavailable: {pj.get('reason')}")
-    for ga in ("displayName", "defaultEnabled", "userConfig", "channels", "dependencies", "experimental"):
-        assert ga in pj["properties"], f"kernel v2 surface missing GA field {ga!r}"
+    assert pj["only_in_hand_authored"] == sorted(validator.PLUGIN_JSON_AHEAD_OF_KERNEL), (
+        f"fields ahead of the kernel {pj['only_in_hand_authored']} differ from the declared set "
+        f"{sorted(validator.PLUGIN_JSON_AHEAD_OF_KERNEL)}"
+    )

@@ -82,6 +82,10 @@ def parse_payload(raw: bytes) -> tuple[str, str]:
             repair_lines.append(f"**{label}:**")
             repair_lines.extend("> " + line for line in text.splitlines())
             repair_lines.append("")
+    # Each repair block ends with a spacer line; drop the last one so the body ends in a
+    # single newline and the receipt heading follows exactly one blank line (MD012).
+    while repair_lines and not repair_lines[-1]:
+        repair_lines.pop()
     return report.rstrip() + "\n\n" + "\n".join(repair_lines) + "\n", "\n".join(raw_strings)
 
 

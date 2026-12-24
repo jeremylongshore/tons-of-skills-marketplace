@@ -50,7 +50,7 @@ Repository-level commands follow the runtime contract in `AGENTS.md`; independen
 | `ccpi skills doctor`                          | Diagnose installed portable skill receipt/source integrity                               |
 | `ccpi skills install <source>`                | Bounded local portable skill installation with a receipt                                 |
 
-There are no delivered `ccpi update`, `remove`, `info`, or `init` commands. `ccpi search <query>` currently prints a coming-soon message rather than searching names or descriptions. Use the website [Explore](/explore) and search interface. `ccpi analytics` and the `ccpi install --skills` flag are also placeholders; the delivered `ccpi skills` subtree is separate.
+There are no delivered `ccpi update`, `remove`, `info`, `init`, or `analytics` commands. `ccpi search <query>` does not search: it prints a website search link and exits with status 1. Use the website [Explore](/explore) and search interface. The `ccpi install --skills` flag is a placeholder; the delivered `ccpi skills` subtree is separate.
 
 ## Plugin guidance versus native installation
 
@@ -63,7 +63,7 @@ ccpi install api-test-automation
 The helper currently prints legacy native scope flags. Do not copy those flags as authoritative current Claude syntax. The native route is:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install api-test-automation@claude-code-plugins-plus --scope project
 ```
 

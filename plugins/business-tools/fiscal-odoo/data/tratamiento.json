@@ -1,0 +1,237 @@
+{
+  "version": "0.1.0",
+  "fuente": "Localización española de Odoo 19.0 (l10n_es): nombres técnicos de impuestos y posiciones fiscales, y etiquetas de casillas de sus líneas de reparto.",
+  "verificado_el": "2026-12-04",
+  "como_resolver": "El nombre técnico de un impuesto o una posición fiscal es el sufijo de su id externo. En Odoo 16 a 19 el id externo completo es <modulo>.<id_empresa>_<sufijo>, por ejemplo account.1_account_tax_template_p_iva21_sc. Busca en ir.model.data con name =like '%_<sufijo>' y comprueba la empresa.",
+  "como_leer_casillas": "Las casillas que alimenta un impuesto son las etiquetas de sus líneas de reparto (account.tax.repartition.line, campo tag_ids, document_type invoice). El nombre de la etiqueta tiene la forma mod303[NN], mod111[NN], mod115[NN] o mod390[NN]. En Odoo 16 puede llevar un signo delante (+mod303[28]). Si casillas es null en esta tabla, léelas siempre de Odoo.",
+  "casos": [
+    {
+      "caso": "IVA_21_S",
+      "uso": "compra",
+      "descripcion": "Servicio de proveedor con IVA español al 21 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_sc", "nombre": "21% S", "nombre_es": "21% S"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "28", "cuota": "29"}, "390": {"base": "605", "cuota": "606"}},
+      "verificado": true
+    },
+    {
+      "caso": "IVA_21_G",
+      "uso": "compra",
+      "descripcion": "Bien corriente con IVA español al 21 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_bc", "nombre": "21% G", "nombre_es": "21% B"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "28", "cuota": "29"}, "390": {"base": "605", "cuota": "606"}},
+      "verificado": true
+    },
+    {
+      "caso": "IVA_21_IG",
+      "uso": "compra",
+      "descripcion": "Bien de inversión con IVA español al 21 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_bi", "nombre": "21% IG", "nombre_es": "21% BI"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": null,
+      "verificado": false
+    },
+    {
+      "caso": "IVA_10_S",
+      "uso": "compra",
+      "descripcion": "Servicio con IVA español al 10 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva10_sc", "nombre": "10% S", "nombre_es": "10% S"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "28", "cuota": "29"}, "390": {"base": "603", "cuota": "604"}},
+      "verificado": true
+    },
+    {
+      "caso": "IVA_10_G",
+      "uso": "compra",
+      "descripcion": "Bien corriente con IVA español al 10 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva10_bc", "nombre": "10% G", "nombre_es": "10% B"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": null,
+      "verificado": false
+    },
+    {
+      "caso": "IVA_4_S",
+      "uso": "compra",
+      "descripcion": "Servicio con IVA español al 4 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva4_sc", "nombre": "4% S", "nombre_es": "4% S"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "28", "cuota": "29"}, "390": {"base": "190", "cuota": "191"}},
+      "verificado": true
+    },
+    {
+      "caso": "IVA_4_G",
+      "uso": "compra",
+      "descripcion": "Bien corriente con IVA español al 4 %",
+      "impuesto": {"sufijo": "account_tax_template_p_iva4_bc", "nombre": "4% G", "nombre_es": "4% B"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": null,
+      "verificado": false
+    },
+    {
+      "caso": "EXENTO",
+      "uso": "compra",
+      "descripcion": "Operación exenta del art. 20 LIVA (seguros, sanidad, formación reglada, servicios financieros)",
+      "impuesto": {"sufijo": "account_tax_template_p_iva0_bc", "nombre": "0% EXEMPT OP", "nombre_es": "0% Exent OP"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": null, "390": {"base": "230"}},
+      "verificado": true,
+      "nota": "No alimenta ninguna casilla del 303."
+    },
+    {
+      "caso": "NO_SUJETO_S",
+      "uso": "compra",
+      "descripcion": "Servicio no sujeto o localizado fuera de España, sin IVA y sin inversión del sujeto pasivo",
+      "impuesto": {"sufijo": "account_tax_template_p_iva0_ns", "nombre": "0% S EXEMPT NS", "nombre_es": "0% S Exent NS"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": null, "390": {"base": "232"}},
+      "verificado": true,
+      "nota": "No alimenta ninguna casilla del 303."
+    },
+    {
+      "caso": "ISP_INTRACOM_S",
+      "uso": "compra",
+      "descripcion": "Servicio de proveedor de la UE con NIF-IVA, sin IVA en factura e inversión del sujeto pasivo",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_sp_in", "nombre": "21% EU S", "nombre_es": "21% UE S"},
+      "posicion_fiscal": "fp_intra",
+      "casillas": {"303": {"base_devengada": "10", "cuota_devengada": "11", "base_deducible": "36", "cuota_deducible": "37"}, "390": {"base_devengada": "551", "cuota_devengada": "552", "base_deducible": "637", "cuota_deducible": "638"}},
+      "verificado": true,
+      "modelo_349": "Sí: adquisición intracomunitaria de servicios. Confirma la clave con el gestor."
+    },
+    {
+      "caso": "ISP_INTRACOM_G",
+      "uso": "compra",
+      "descripcion": "Bien adquirido a proveedor de la UE, sin IVA en factura",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_ic_bc", "nombre": "21% EU G", "nombre_es": "21% UE B"},
+      "posicion_fiscal": "fp_intra",
+      "casillas": null,
+      "verificado": false,
+      "modelo_349": "Sí: adquisición intracomunitaria de bienes. Confirma la clave con el gestor."
+    },
+    {
+      "caso": "ISP_EXTRACOM_S",
+      "uso": "compra",
+      "descripcion": "Servicio de proveedor de fuera de la UE, sin IVA español en factura; la empresa se autorrepercute el IVA (art. 84.Uno.2.º LIVA)",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_sp_ex", "nombre": "21% EX S", "nombre_es": "21% EX S"},
+      "posicion_fiscal": "fp_extra",
+      "casillas": {"303": {"base_devengada": "12", "cuota_devengada": "13", "base_deducible": "28", "cuota_deducible": "29"}, "390": {"base": "605", "cuota": "606"}},
+      "verificado": true
+    },
+    {
+      "caso": "IMPORTACION",
+      "uso": "compra",
+      "descripcion": "Bien de fuera de la UE con DUA e IVA liquidado en aduana",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_ibc", "nombre": "21% EX G", "nombre_es": "21% EX B"},
+      "posicion_fiscal": "fp_extra",
+      "casillas": null,
+      "verificado": false
+    },
+    {
+      "caso": "ISP_NACIONAL",
+      "uso": "compra",
+      "descripcion": "Inversión del sujeto pasivo entre empresas españolas (obras, chatarra, ciertos productos electrónicos)",
+      "impuesto": {"sufijo": "account_tax_template_p_iva21_isp", "nombre": "21% RC", "nombre_es": "21% ISP"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base_devengada": "12", "cuota_devengada": "13", "base_deducible": "28", "cuota_deducible": "29"}},
+      "verificado": true,
+      "escalar": true
+    },
+    {
+      "caso": "SUPLIDO",
+      "uso": "compra",
+      "descripcion": "Importe pagado por cuenta de la empresa, sin IVA, identificado como suplido",
+      "impuesto": null,
+      "posicion_fiscal": null,
+      "casillas": null,
+      "verificado": true,
+      "nota": "Sin impuesto."
+    },
+    {
+      "caso": "IRPF_15",
+      "uso": "compra",
+      "descripcion": "Retención del 15 % a profesionales (abogados, notaría, registro, consultores autónomos)",
+      "impuesto": {"sufijo": "account_tax_template_p_irpf15", "nombre": "15% WHI", "nombre_es": "15% Ret IRPF"},
+      "posicion_fiscal": null,
+      "casillas": {"111": {"base": "08", "retencion": "09"}},
+      "verificado": true,
+      "nota": "Es una línea de impuesto adicional, junto al IVA. No uses las retenciones del trabajo (p_irpf21t*): llevan a las casillas 02 y 03 del 111."
+    },
+    {
+      "caso": "IRPF_7",
+      "uso": "compra",
+      "descripcion": "Retención del 7 % a profesionales en el periodo de inicio de actividad y los dos siguientes",
+      "impuesto": {"sufijo": "account_tax_template_p_irpf7", "nombre": "7% WHI", "nombre_es": "7% Ret IRPF"},
+      "posicion_fiscal": null,
+      "casillas": {"111": {"base": "08", "retencion": "09"}},
+      "verificado": true
+    },
+    {
+      "caso": "IRPF_ALQUILER",
+      "uso": "compra",
+      "descripcion": "Retención por alquiler de local de negocio",
+      "impuesto": {"sufijo": "account_tax_template_p_irpf19a", "nombre": "19% WH lease", "nombre_es": "19% Ret Arrend"},
+      "posicion_fiscal": null,
+      "casillas": null,
+      "verificado": false,
+      "nota": "Va al modelo 115. Lee las etiquetas y confirma el tipo vigente."
+    },
+    {
+      "caso": "VENTA_21_S",
+      "uso": "venta",
+      "descripcion": "Venta de servicios en España con IVA al 21 %",
+      "impuesto": {"sufijo": "account_tax_template_s_iva21s", "nombre": "21% S", "nombre_es": "21% S"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "07", "cuota": "09"}},
+      "verificado": true,
+      "nota": "La casilla 08 es el tipo; no lleva importe."
+    },
+    {
+      "caso": "VENTA_21_G",
+      "uso": "venta",
+      "descripcion": "Venta de bienes en España con IVA al 21 %",
+      "impuesto": {"sufijo": "account_tax_template_s_iva21b", "nombre": "21% G", "nombre_es": "21% B"},
+      "posicion_fiscal": "l10n_es_domestic_fiscal_position",
+      "casillas": {"303": {"base": "07", "cuota": "09"}},
+      "verificado": true
+    },
+    {
+      "caso": "VENTA_UE_S",
+      "uso": "venta",
+      "descripcion": "Servicio a empresa de otro Estado de la UE con NIF-IVA válido (inversión del sujeto pasivo en destino)",
+      "impuesto": {"sufijo": "account_tax_template_s_iva0_sp_i", "nombre": "0% EU S", "nombre_es": "0% UE S"},
+      "posicion_fiscal": "fp_intra",
+      "casillas": {"303": {"base": "59"}, "390": {"base": "103"}},
+      "verificado": true,
+      "modelo_349": "Sí: prestación intracomunitaria de servicios."
+    },
+    {
+      "caso": "VENTA_UE_G",
+      "uso": "venta",
+      "descripcion": "Entrega intracomunitaria de bienes exenta",
+      "impuesto": {"sufijo": "account_tax_template_s_iva0_g_i", "nombre": "0% EU G", "nombre_es": "0% UE B"},
+      "posicion_fiscal": "fp_intra",
+      "casillas": {"303": {"base": "59"}, "390": {"base": "103"}},
+      "verificado": true,
+      "modelo_349": "Sí: entrega intracomunitaria de bienes."
+    },
+    {
+      "caso": "VENTA_EXTRA_S",
+      "uso": "venta",
+      "descripcion": "Servicio a empresa de fuera de la UE, no sujeto por reglas de localización (art. 69 LIVA)",
+      "impuesto": {"sufijo": "account_tax_template_s_iva_ns", "nombre": "0% S NS", "nombre_es": "0% S NS", "alternativa": {"sufijo": "account_tax_template_s_iva_e", "nombre": "0% EX S", "nombre_es": "0% EX S"}},
+      "posicion_fiscal": "fp_extra",
+      "casillas": {"303": {"base": "120"}, "390": {"base": "110"}},
+      "verificado": true,
+      "nota": "No uses 0% EX G (s_iva0_g_e): es exportación de bienes y lleva a la casilla 60."
+    },
+    {
+      "caso": "EXPORTACION_G",
+      "uso": "venta",
+      "descripcion": "Exportación de bienes fuera de la UE",
+      "impuesto": {"sufijo": "account_tax_template_s_iva0_g_e", "nombre": "0% EX G", "nombre_es": "0% EX B"},
+      "posicion_fiscal": "fp_extra",
+      "casillas": {"303": {"base": "60"}, "390": {"base": "104"}},
+      "verificado": true
+    }
+  ]
+}

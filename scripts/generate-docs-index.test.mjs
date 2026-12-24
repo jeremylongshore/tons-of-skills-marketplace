@@ -87,6 +87,26 @@ test('rendered index owns its marker, count, archived target, reference tail, an
   match(rendered, /## Category \/ type quick reference/);
   match(rendered, /Filename grammar:/);
   equal(rendered.endsWith('\n'), true);
+  equal(rendered.includes('## Cluster folders'), false);
+});
+
+test('coded cluster folders are grouped; uncoded folders and deeper nesting are not', () => {
+  const rendered = renderDocsIndex([
+    docsPath('001-AA-AACR-root.md'),
+    docsPath('010-DR-method/012-DR-STND-step-two.md'),
+    docsPath('010-DR-method/011-DR-GUID-overview.md'),
+    docsPath('_archive/ms-oldv/002-MS-OLDV-old.md'),
+    docsPath('scratch/003-MS-MISC-loose.md'),
+  ]);
+  match(rendered, /## Cluster folders/);
+  match(
+    rendered,
+    /### 010-DR-method\/\n\n- \[011-DR-GUID-overview\.md\]\(010-DR-method\/011-DR-GUID-overview\.md\)\n- \[012-DR-STND-step-two\.md\]/,
+  );
+  equal(rendered.includes('### _archive'), false);
+  equal(rendered.includes('### scratch'), false);
+  // Grouped files stay in the global chronological list as well.
+  match(rendered, /## Files[\s\S]*011-DR-GUID-overview\.md[\s\S]*## Cluster folders/);
 });
 
 test('unsafe, duplicate, outside, and empty inventories fail closed', () => {

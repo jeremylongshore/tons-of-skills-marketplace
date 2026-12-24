@@ -1,0 +1,117 @@
+{
+  "_note": "SYNTHETIC Business notes list for the consent meetings (shape of GET /v1/notes). not_SYNC00early is a decoy outside the 2026-12-01..2026-12-16 window. No attendees field: it is unconfirmed live (research question 2).",
+  "notes": [
+    {
+      "id": "not_SYNC09",
+      "object": "note",
+      "title": "Pricing call: Hollin Mills",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-14T15:00:00Z",
+      "updated_at": "2026-12-14T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC08",
+      "object": "note",
+      "title": "Deal desk",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-11T15:00:00Z",
+      "updated_at": "2026-12-11T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC07",
+      "object": "note",
+      "title": "Onboarding: Brindlewood Logistics",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-10T15:00:00Z",
+      "updated_at": "2026-12-10T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC06",
+      "object": "note",
+      "title": "Forecast review",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-09T15:00:00Z",
+      "updated_at": "2026-12-09T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC05",
+      "object": "note",
+      "title": "Renewal call: Tessellate Dairy",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-08T15:00:00Z",
+      "updated_at": "2026-12-08T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC04",
+      "object": "note",
+      "title": "Discovery: Hollin Mills",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-04T15:00:00Z",
+      "updated_at": "2026-12-04T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC03",
+      "object": "note",
+      "title": "Pipeline review",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-03T15:00:00Z",
+      "updated_at": "2026-12-03T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC02",
+      "object": "note",
+      "title": "Quarterly review: Brindlewood Logistics",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-02T15:00:00Z",
+      "updated_at": "2026-12-02T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC01",
+      "object": "note",
+      "title": "Revenue sync",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-12-01T15:00:00Z",
+      "updated_at": "2026-12-01T16:00:00Z"
+    },
+    {
+      "id": "not_SYNC00early",
+      "object": "note",
+      "title": "Discovery: Brindlewood Logistics",
+      "owner": {
+        "name": "Alder Quince",
+        "email": "alder.quince@example.com"
+      },
+      "created_at": "2026-11-27T15:00:00Z",
+      "updated_at": "2026-11-27T16:00:00Z"
+    }
+  ],
+  "hasMore": false,
+  "cursor": null
+}
