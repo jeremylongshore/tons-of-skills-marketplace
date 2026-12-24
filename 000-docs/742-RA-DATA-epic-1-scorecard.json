@@ -91,7 +91,7 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2053,
+          "fully_compliant_surfaces": 2055,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "90ecb6357caf2a435a27561895827cd53800e666295b629a2f9c66e022d43350"
+        "validator_sha256": "cde16cf7b7a6afd133bc953c216d4527b5cac4278453e353efe8216c6b573894"
       }
     },
     "8": {
