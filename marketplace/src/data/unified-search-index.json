@@ -3741,7 +3741,7 @@
         "email": "[email protected]"
       },
       "authorType": "official",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -7363,7 +7363,7 @@
         "email": "[email protected]"
       },
       "authorType": "official",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -17858,7 +17858,7 @@
         "Bash(openssl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20715,7 +20715,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20736,7 +20736,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -20758,7 +20758,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -23455,7 +23455,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -23500,7 +23500,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -27463,7 +27463,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -27577,7 +27577,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -30817,7 +30817,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -30932,7 +30932,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -30998,7 +30998,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31018,7 +31018,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31039,7 +31039,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31059,7 +31059,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31105,7 +31105,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31196,7 +31196,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31240,7 +31240,7 @@
         "Bash(openssl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -31261,7 +31261,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -35545,7 +35545,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -39716,7 +39716,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -50697,7 +50697,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -57352,7 +57352,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -59525,7 +59525,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -61402,7 +61402,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -64512,7 +64512,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -70638,7 +70638,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "3.33.0",
+      "version": "3.34.0",
       "parentPlugin": {
         "name": "penetration-tester",
         "category": "security"
@@ -71789,16 +71789,15 @@
       "allowedTools": [
         "Read",
         "WebFetch",
-        "WebSearch",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.24.0",
+      "version": "1.25.0",
       "parentPlugin": {
         "name": "cors-policy-validator",
         "category": "security"
       },
-      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch websearch grep "
+      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch grep "
     },
     {
       "type": "skill",
