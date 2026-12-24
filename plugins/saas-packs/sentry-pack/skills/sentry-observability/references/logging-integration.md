@@ -69,7 +69,7 @@ import sentry_sdk
 def sentry_processor(logger, method_name, event_dict):
     if method_name in ('error', 'critical', 'fatal'):
         exc_info = event_dict.get('exc_info')
-        with sentry_sdk.push_scope() as scope:
+        with sentry_sdk.new_scope() as scope:
             scope.set_tag('logger', 'structlog')
             scope.set_context('log_entry', {
                 k: str(v) for k, v in event_dict.items()

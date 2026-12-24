@@ -1,16 +1,9 @@
 ---
 name: hootsuite-rate-limits
-description: 'Implement Hootsuite rate limiting, backoff, and idempotency patterns.
-
-  Use when handling rate limit errors, implementing retry logic,
-
-  or optimizing API request throughput for Hootsuite.
-
-  Trigger with phrases like "hootsuite rate limit", "hootsuite throttling",
-
-  "hootsuite 429", "hootsuite retry", "hootsuite backoff".
-
-  '
+description: |
+  Implement Retry-After handling and a paced Hootsuite request queue, and check quota use before replaying posts.
+  Use when Hootsuite returns 429s or bulk scheduling runs too fast.
+  Trigger with "Hootsuite 429 error", "queue Hootsuite requests".
 allowed-tools: Read, Write, Edit
 version: 1.7.0
 license: MIT

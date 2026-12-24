@@ -61,6 +61,9 @@ boundaries and a concrete synthetic coverage matrix. Do not infer that
 Remove unnecessary collection at its source and propose controls for each
 remaining approved surface. Existing SDKs may use `sendDefaultPii` /
 `send_default_pii`; newer collection-category options have different semantics.
+In Python, `send_default_pii` applies to `sentry-sdk` 2.x only. SDK 3.0 removed it
+in favor of `data_collection`, whose defaults collect more than `False` did, so
+unwanted categories must be turned off explicitly.
 Keep automatic PII collection disabled with the controls supported by the
 actual version, and review explicit `setUser`, contexts and custom integrations.
 If the SDK/version or surface coverage is unknown, request that evidence before

@@ -85,7 +85,7 @@ Sentry.init({
 });
 ```
 
-Python equivalent using `before_send`:
+Python equivalent using `before_send` (`sentry-sdk` 2.x):
 
 ```python
 import re
@@ -122,10 +122,36 @@ def before_send(event, hint):
 
 sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],
-    send_default_pii=False,
+    send_default_pii=False,  # sentry-sdk 2.x only
     before_send=before_send,
 )
 ```
+
+**`sentry-sdk` 3.x:** `send_default_pii` was removed, and passing it raises `TypeError`.
+`data_collection` replaces it with more permissive defaults, so a 3.x config must turn
+off what `send_default_pii=False` used to exclude:
+
+```python
+sentry_sdk.init(
+    dsn=os.environ["SENTRY_DSN"],
+    data_collection={
+        "user_info": False,
+        "http_bodies": [],
+        "graphql": {"document": False, "variables": False},
+        "gen_ai": {"inputs": False, "outputs": False},
+        "mcp": {"inputs": False, "outputs": False},
+        "database_query_data": False,
+        "queues": False,
+        # 3.x no longer scrubs local variables unless this is set
+        "stack_frame_variables": {"mode": "denylist"},
+    },
+    before_send=before_send,
+)
+```
+
+The [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/)
+also lists header, cookie and query-parameter denylist terms needed for close parity.
+Verify the result with synthetic canaries.
 
 ## Verification Boundaries
 

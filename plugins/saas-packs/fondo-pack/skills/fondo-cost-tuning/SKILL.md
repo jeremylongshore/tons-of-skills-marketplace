@@ -1,13 +1,10 @@
 ---
 name: fondo-cost-tuning
-description: 'Optimize Fondo costs by maximizing R&D tax credits, choosing the right
-  plan,
-
-  and reducing unnecessary bookkeeping complexity.
-
-  Trigger: "fondo costs", "fondo pricing", "maximize R&D credit", "fondo ROI".
-
-  '
+description: |
+  Review what Fondo costs against its R&D tax credit value, compare plans and optimize bookkeeping
+  effort.
+  Use when choosing a plan or preparing a cost review for the finance owner.
+  Trigger with "is fondo worth it", "fondo pricing", "which fondo plan", "fondo ROI".
 allowed-tools: Read, Write, Edit
 version: 1.6.0
 license: MIT

@@ -1,0 +1,37 @@
+{
+  "name": "@intentsolutionsio/publora",
+  "private": true,
+  "version": "1.0.7",
+  "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram from Claude Code through the Publora MCP server, with 9 platform ",
+  "keywords": [
+    "publora",
+    "social-media",
+    "scheduling",
+    "mcp",
+    "linkedin",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/mcp/publora"
+  },
+  "homepage": "https://tonsofskills.com/plugins/publora",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Publora",
+    "email": "support@publora.com",
+    "url": "https://publora.com"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

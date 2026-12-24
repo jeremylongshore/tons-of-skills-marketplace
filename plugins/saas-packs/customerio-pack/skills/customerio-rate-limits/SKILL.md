@@ -1,16 +1,10 @@
 ---
 name: customerio-rate-limits
-description: 'Implement Customer.io rate limiting and backoff.
-
-  Use when handling high-volume API calls, implementing
-
-  retry logic, or hitting 429 errors.
-
-  Trigger: "customer.io rate limit", "customer.io throttle",
-
-  "customer.io 429", "customer.io backoff", "customer.io too many requests".
-
-  '
+description: |
+  Implement Customer.io throttling with a token bucket, jittered backoff that honors Retry-After,
+  and a p-queue worker.
+  Use when fixing 429 errors or running a bulk user import.
+  Trigger with "customer.io rate limit", "customer.io 429", "customer.io bulk import".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
 version: 1.14.0
 license: MIT

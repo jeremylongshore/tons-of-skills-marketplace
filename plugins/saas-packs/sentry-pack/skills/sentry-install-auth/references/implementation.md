@@ -10,7 +10,7 @@ npm install @sentry/node
 npm install @sentry/react
 
 # Python
-pip install sentry-sdk
+pip install "sentry-sdk>=2,<3"
 ```
 
 ### Step 2: Configure DSN
