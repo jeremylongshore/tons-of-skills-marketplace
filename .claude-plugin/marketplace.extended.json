@@ -11558,7 +11558,13 @@
       },
       "homepage": "https://publora.com",
       "repository": "https://github.com/publora-team/claude-code-publora",
-      "license": "MIT"
+      "license": "MIT",
+      "verification": {
+        "score": 98,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-24T00:00:00.000Z"
+      }
     }
   ]
 }

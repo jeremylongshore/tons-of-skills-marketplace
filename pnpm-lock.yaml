@@ -516,6 +516,8 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@25.9.1)(@vitest/coverage-v8@4.1.12)(vite@8.4.5(@types/node@25.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.22.3)(yaml@2.9.1))
 
+  plugins/mcp/publora: {}
+
   plugins/mcp/servicegraph: {}
 
   plugins/mcp/slack-channel:
@@ -774,6 +776,8 @@ importers:
   plugins/saas-packs/stackblitz-pack: {}
 
   plugins/saas-packs/supabase-pack: {}
+
+  plugins/saas-packs/taskade-pack: {}
 
   plugins/saas-packs/techsmith-pack: {}
 
