@@ -71579,7 +71579,6 @@
       "allowedTools": [
         "Read",
         "WebFetch",
-        "WebSearch",
         "Grep"
       ],
       "compatibleWith": [],
@@ -71588,7 +71587,7 @@
         "name": "cors-policy-validator",
         "category": "security"
       },
-      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch websearch grep "
+      "searchText": "validating-cors-policies validate cors policies for security issues and misconfigurations. use when reviewing cross-origin resource sharing. trigger with 'validate cors', 'check cors policy', or 'review cross-origin'. security read webfetch grep "
     },
     {
       "type": "skill",
