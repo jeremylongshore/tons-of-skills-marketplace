@@ -8797,7 +8797,7 @@
       "name": "coreweave-pack",
       "source": "./plugins/saas-packs/coreweave-pack",
       "description": "Community CoreWeave GPU operations pack (12 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
-      "version": "1.15.0",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "coreweave",
@@ -8816,10 +8816,10 @@
         "skills": 12
       },
       "verification": {
-        "score": 98,
+        "score": 99,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-11-05T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
