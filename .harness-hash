@@ -54,11 +54,12 @@ bbe42d47b933ebd25f5a0b7f9afa828036d0f33ebcdfc1194682447fa4f0252b  plugins/saas-p
 d548e472f27c6f6def7cba8a8bd40b77d4a86c11400caef261b2b555e3e10865  plugins/saas-packs/coreweave-pack/skills/coreweave-cks-provisioning/eval-spec.yaml
 baccdc097f18bbb85bdcc3142f26c02002b63de4a27dc277a00a74890113d9c1  plugins/saas-packs/coreweave-pack/skills/coreweave-core-workflow-a/eval-spec.yaml
 899736c37a0288e24d183caf8792f219c2acb27e46f61b528bc9c7337b2c70cc  plugins/saas-packs/coreweave-pack/skills/coreweave-core-workflow-b/eval-spec.yaml
-a03d9754bdbe4a9908887ba6e5391e31fc640ffb56475a6c75631dac371b40c4  plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/eval-spec.yaml
-3f87d8161884dabd8a15a7ea91887cefbf9c52b54be8da251bf0b66a876c6fdb  plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics/eval-spec.yaml
-3a3b2fd711547c3cd2863b2cd394ffbedd8137ae8c82cb83bd23c1c81f17f99e  plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-cost-leak-hunter/eval-spec.yaml
-ce18721b968e92fd1d97a8e59d15acbfdf31095977131525d0d8e77d90807be3  plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-node-forensics/eval-spec.yaml
-0157fa398f7749bd39c7e68ea2c53e17ae5c52bf803e82c0ff5b8abe566cb447  plugins/saas-packs/coreweave-pack/skills/coreweave-incident-runbook/eval-spec.yaml
+0dd927bc1a062abfff3687bd8bb93fa92db0bd6146113f7be70625d5da3b0d1e  plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/eval-spec.yaml
+164debcc9a5b2e3d1b85830a87d0dab546736355e870809f9de04cf69325676d  plugins/saas-packs/coreweave-pack/skills/coreweave-fabric-diagnostics/eval-spec.yaml
+714a312f428c22044aa3331a4c04c48838581595bb67930b08ceb857af9dcaf4  plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-cost-leak-hunter/eval-spec.yaml
+1fad58a636ba5f22e921e8090cd6054b8ffa223273445df9e9e0a42390c56d40  plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-node-forensics/eval-spec.yaml
+54a998c8079fe01738096264d22f0c556495ffe43775331e8609931c623596bb  plugins/saas-packs/coreweave-pack/skills/coreweave-incident-runbook/eval-spec.yaml
+1c9d66856d1985106c1603436ed417c49c7d1173b90d8245cb11d9643185583c  plugins/saas-packs/coreweave-pack/skills/coreweave-observability/eval-spec.yaml
 688af470d2f6cc86438ed00ff872c97346023cf4715aed2a553a488ea89aa7c6  plugins/saas-packs/coreweave-pack/skills/coreweave-workload-health/eval-spec.yaml
 c981c39992716a9c8dfd678952ff45a237574e4192f26a3ccbd603471b3c9d5d  plugins/saas-packs/databricks-pack/skills/databricks-bundle-medic/eval-spec.yaml
 74a4324aa580cadd5db54db6af3d3ce8dba7ece90b98426c8567f3602a40d210  plugins/saas-packs/databricks-pack/skills/databricks-cluster-forensics/eval-spec.yaml

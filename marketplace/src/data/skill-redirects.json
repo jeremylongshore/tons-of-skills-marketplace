@@ -535,6 +535,76 @@
       "from": "granola-webhooks-events",
       "to": "granola-crm-sync-auditor",
       "status": 301
+    },
+    {
+      "from": "coreweave-common-errors",
+      "to": "coreweave-incident-runbook",
+      "status": 301
+    },
+    {
+      "from": "coreweave-cost-tuning",
+      "to": "coreweave-gpu-cost-leak-hunter",
+      "status": 301
+    },
+    {
+      "from": "coreweave-data-handling",
+      "to": "coreweave-caios-stage-model",
+      "status": 301
+    },
+    {
+      "from": "coreweave-debug-bundle",
+      "to": "coreweave-incident-runbook",
+      "status": 301
+    },
+    {
+      "from": "coreweave-deploy-integration",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-hello-world",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-install-auth",
+      "to": "coreweave-enterprise-rbac",
+      "status": 301
+    },
+    {
+      "from": "coreweave-local-dev-loop",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-multi-env-setup",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-performance-tuning",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-prod-checklist",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-sdk-patterns",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
+    },
+    {
+      "from": "coreweave-security-basics",
+      "to": "coreweave-enterprise-rbac",
+      "status": 301
+    },
+    {
+      "from": "coreweave-upgrade-migration",
+      "to": "coreweave-core-workflow-a",
+      "status": 301
     }
   ]
 }

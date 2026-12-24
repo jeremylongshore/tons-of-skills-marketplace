@@ -19,11 +19,11 @@
 
 ## Objective and evidence boundary
 
-OBJ-CW-1: deliver original, useful Day-2 diagnostics and safe operator workflows, with a reviewable explanation of each skill's value and limits. The expected inventory is 23 existing plus three new skills. The 24 database stubs are not 24 additional product capabilities.
+OBJ-CW-1: deliver original, useful Day-2 diagnostics and safe operator workflows, with a reviewable explanation of each skill's value and limits. The original scope was 23 existing plus three new skills. The current inventory is 12 after the [operator consolidation decisions](PORTFOLIO.md). The 24 database stubs are not 24 additional product capabilities.
 
-Existing in this review branch: 26 skill guides, three original diagnostic helpers, eight added offline reviewers, shared cost gates, three restricted agent definitions and per-skill blueprints. In development: PR validation and review. Proposed/unverified: runtime agent composition, live platform compatibility and acceptance criteria beyond the retained offline evidence. No live CoreWeave account validation, paid model evaluation, measured savings, certification, endorsement or partnership is established by this work.
+Existing in this repository: 12 skill guides, three original diagnostic helpers, twelve offline reviewer commands across nine workflows, shared cost gates, three restricted agent definitions and per-skill blueprints. In development: implementation/release acceptance beyond the retained checks. Proposed/unverified: runtime agent composition, live platform compatibility and acceptance criteria beyond the retained offline evidence. No live CoreWeave account validation, paid model evaluation, measured savings, certification, endorsement or partnership is established by this work.
 
-Each skill receives its own integrated blueprint under `skills/<name>/docs/BLUEPRINT.md`, covering requirements, architecture decision, controls, risks, acceptance and evidence. This is the smallest useful Blueprint Docs selection for one skill, not 22 empty workbooks. Existing PRD/ARD records will be reconciled explicitly; pack submission documents `docs/PRD.md`, `docs/ADR.md` and `docs/ONE-PAGER.md` will summarize and link the authoritative designs rather than duplicate their requirements.
+Each retained skill has an integrated blueprint under `skills/<name>/docs/BLUEPRINT.md`, covering requirements, architecture decision, controls, risks, acceptance and evidence. Existing PRD/ARD records will be reconciled explicitly; pack submission documents `docs/PRD.md`, `docs/ADR.md` and `docs/ONE-PAGER.md` will summarize and link the authoritative designs rather than duplicate their requirements.
 
 ## Source register and authority
 
@@ -118,36 +118,36 @@ REL-CW-1: close a skill issue only with its accepted implementation/design decis
 
 ## Skill inventory and traceability
 
-Each entry below has a distinct objective, input/output contract, failure criteria and proposed test IDs. The GitHub child issue supplies live execution status; these files are design records, not a parallel task tracker.
+Each retained entry below has a distinct objective, input/output contract, failure criteria and proposed test IDs. The GitHub child issue supplies live execution status; these files are design records, not a parallel task tracker.
 
 | ID | Skill blueprint | Issue | Maximum workflow effect |
 | --- | --- | --- | --- |
-| CW-S01 | [coreweave-install-auth](../skills/coreweave-install-auth/docs/BLUEPRINT.md) | [#1820](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1820) | read-only |
-| CW-S02 | [coreweave-hello-world](../skills/coreweave-hello-world/docs/BLUEPRINT.md) | [#1821](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1821) | creates billable resources |
-| CW-S03 | [coreweave-local-dev-loop](../skills/coreweave-local-dev-loop/docs/BLUEPRINT.md) | [#1822](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1822) | read-only |
-| CW-S04 | [coreweave-sdk-patterns](../skills/coreweave-sdk-patterns/docs/BLUEPRINT.md) | [#1823](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1823) | read-only |
-| CW-S05 | [coreweave-core-workflow-a](../skills/coreweave-core-workflow-a/docs/BLUEPRINT.md) | [#1824](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1824) | creates billable resources |
-| CW-S06 | [coreweave-core-workflow-b](../skills/coreweave-core-workflow-b/docs/BLUEPRINT.md) | [#1825](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1825) | creates billable resources |
-| CW-S07 | [coreweave-common-errors](../skills/coreweave-common-errors/docs/BLUEPRINT.md) | [#1826](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1826) | read-only |
-| CW-S08 | [coreweave-debug-bundle](../skills/coreweave-debug-bundle/docs/BLUEPRINT.md) | [#1827](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1827) | read-only |
-| CW-S09 | [coreweave-security-basics](../skills/coreweave-security-basics/docs/BLUEPRINT.md) | [#1828](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1828) | read-only |
-| CW-S10 | [coreweave-prod-checklist](../skills/coreweave-prod-checklist/docs/BLUEPRINT.md) | [#1829](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1829) | read-only |
-| CW-S11 | [coreweave-upgrade-migration](../skills/coreweave-upgrade-migration/docs/BLUEPRINT.md) | [#1830](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1830) | creates billable resources |
-| CW-S12 | [coreweave-deploy-integration](../skills/coreweave-deploy-integration/docs/BLUEPRINT.md) | [#1831](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1831) | creates billable resources |
-| CW-S13 | [coreweave-performance-tuning](../skills/coreweave-performance-tuning/docs/BLUEPRINT.md) | [#1832](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1832) | creates billable resources |
-| CW-S14 | [coreweave-cost-tuning](../skills/coreweave-cost-tuning/docs/BLUEPRINT.md) | [#1833](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1833) | read-only |
-| CW-S15 | [coreweave-multi-env-setup](../skills/coreweave-multi-env-setup/docs/BLUEPRINT.md) | [#1834](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1834) | creates billable resources |
-| CW-S16 | [coreweave-observability](../skills/coreweave-observability/docs/BLUEPRINT.md) | [#1835](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1835) | read-only |
-| CW-S17 | [coreweave-incident-runbook](../skills/coreweave-incident-runbook/docs/BLUEPRINT.md) | [#1836](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1836) | read-only |
-| CW-S18 | [coreweave-data-handling](../skills/coreweave-data-handling/docs/BLUEPRINT.md) | [#1837](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1837) | read-only |
-| CW-S19 | [coreweave-enterprise-rbac](../skills/coreweave-enterprise-rbac/docs/BLUEPRINT.md) | [#1838](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1838) | read-only |
-| CW-S20 | [coreweave-ci-integration](../skills/coreweave-ci-integration/docs/BLUEPRINT.md) | [#1839](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1839) | creates billable resources |
-| CW-S21 | [coreweave-gpu-node-forensics](../skills/coreweave-gpu-node-forensics/docs/BLUEPRINT.md) | [#1840](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1840) | read-only |
-| CW-S22 | [coreweave-fabric-diagnostics](../skills/coreweave-fabric-diagnostics/docs/BLUEPRINT.md) | [#1841](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1841) | read-only |
-| CW-S23 | [coreweave-gpu-cost-leak-hunter](../skills/coreweave-gpu-cost-leak-hunter/docs/BLUEPRINT.md) | [#1842](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1842) | read-only |
-| CW-S24 | [coreweave-cks-provisioning](../skills/coreweave-cks-provisioning/docs/BLUEPRINT.md) | [#1843](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1843) | creates billable resources |
-| CW-S25 | [coreweave-caios-stage-model](../skills/coreweave-caios-stage-model/docs/BLUEPRINT.md) | [#1844](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1844) | creates billable resources |
-| CW-S26 | [coreweave-workload-health](../skills/coreweave-workload-health/docs/BLUEPRINT.md) | [#1845](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1845) | read-only |
+| CW-S01 | Consolidated; [identity review in the RBAC operator](../skills/coreweave-enterprise-rbac/references/identity-evidence.md#migrated-cw-s01-trace) | [#14](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/14) | no standalone workflow |
+| CW-S02 | Retired; [smoke-test checks in inference preflight](../skills/coreweave-core-workflow-a/references/operator-notes.md#optional-bounded-gpu-runtime-check) | [#15](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/15) | no standalone workflow |
+| CW-S03 | Retired; [local-to-staging review in inference preflight](../skills/coreweave-core-workflow-a/references/operator-notes.md#local-to-staging-evidence-review) | [#16](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/16) | no standalone workflow |
+| CW-S04 | Consolidated; [client/collection review in inference preflight](../skills/coreweave-core-workflow-a/references/client-boundaries.md#sources-and-migrated-requirements) | [#17](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/17) | no standalone workflow |
+| CW-S05 | [coreweave-core-workflow-a](../skills/coreweave-core-workflow-a/docs/BLUEPRINT.md) | [#18](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/18) | creates billable resources |
+| CW-S06 | [coreweave-core-workflow-b](../skills/coreweave-core-workflow-b/docs/BLUEPRINT.md) | [#19](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/19) | creates billable resources |
+| CW-S07 | Consolidated; [incident evidence](../skills/coreweave-incident-runbook/references/pod-triage.md#source-register-and-cw-s07-trace) | [#20](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/20) | no standalone workflow |
+| CW-S08 | Consolidated; [incident evidence](../skills/coreweave-incident-runbook/references/support-evidence.md#migrated-cw-s08-requirements) | [#21](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/21) | no standalone workflow |
+| CW-S09 | Consolidated; [workload security in RBAC review](../skills/coreweave-enterprise-rbac/references/workload-security.md) | [#22](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/22) | no standalone workflow |
+| CW-S10 | Consolidated; [workload promotion review](../skills/coreweave-core-workflow-a/references/promotion-review.md#sources-and-migrated-requirements) | [#23](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/23) | no standalone workflow |
+| CW-S11 | Consolidated; [inference/training migration review](../skills/coreweave-core-workflow-a/references/migration-review.md#sources-and-migrated-cw-s11-requirements) | [#24](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/24) | no standalone workflow |
+| CW-S12 | Consolidated; [workload promotion review](../skills/coreweave-core-workflow-a/references/promotion-review.md#sources-and-migrated-requirements) | [#25](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/25) | no standalone workflow |
+| CW-S13 | Consolidated; [inference](../skills/coreweave-core-workflow-a/references/performance-review.md) and [training](../skills/coreweave-core-workflow-b/references/performance-review.md) experiment review | [#26](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/26) | no standalone workflow |
+| CW-S14 | Retired; [capacity and contract review in the cost operator](../skills/coreweave-gpu-cost-leak-hunter/references/capacity-review.md) | [#27](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/27) | no standalone workflow |
+| CW-S15 | Consolidated; [workload promotion review](../skills/coreweave-core-workflow-a/references/promotion-review.md#sources-and-migrated-requirements) | [#28](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/28) | no standalone workflow |
+| CW-S16 | [coreweave-observability](../skills/coreweave-observability/docs/BLUEPRINT.md) | [#29](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/29) | read-only |
+| CW-S17 | [coreweave-incident-runbook](../skills/coreweave-incident-runbook/docs/BLUEPRINT.md) | [#30](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/30) | read-only |
+| CW-S18 | Consolidated; [artifact/retention review in staging and training](../skills/coreweave-caios-stage-model/references/artifact-boundaries.md#sources-and-migrated-cw-s18-requirements) | [#31](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/31) | no standalone workflow |
+| CW-S19 | [coreweave-enterprise-rbac](../skills/coreweave-enterprise-rbac/docs/BLUEPRINT.md) | [#32](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/32) | read-only |
+| CW-S20 | [coreweave-ci-integration](../skills/coreweave-ci-integration/docs/BLUEPRINT.md) | [#33](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/33) | creates billable resources |
+| CW-S21 | [coreweave-gpu-node-forensics](../skills/coreweave-gpu-node-forensics/docs/BLUEPRINT.md) | [#34](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/34) | read-only |
+| CW-S22 | [coreweave-fabric-diagnostics](../skills/coreweave-fabric-diagnostics/docs/BLUEPRINT.md) | [#35](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/35) | read-only |
+| CW-S23 | [coreweave-gpu-cost-leak-hunter](../skills/coreweave-gpu-cost-leak-hunter/docs/BLUEPRINT.md) | [#36](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/36) | read-only |
+| CW-S24 | [coreweave-cks-provisioning](../skills/coreweave-cks-provisioning/docs/BLUEPRINT.md) | [#37](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/37) | creates billable resources |
+| CW-S25 | [coreweave-caios-stage-model](../skills/coreweave-caios-stage-model/docs/BLUEPRINT.md) | [#38](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/38) | creates billable resources |
+| CW-S26 | [coreweave-workload-health](../skills/coreweave-workload-health/docs/BLUEPRINT.md) | [#39](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/issues/39) | read-only |
 
 ## Review state and next decisions
 
@@ -155,4 +155,4 @@ Scope approval is recorded in the conversation; it is not reviewer acceptance of
 
 ## Implementation evidence — 2026-11-05
 
-The expanded implementation is present for review. [QUALITY.md](../QUALITY.md) and [offline-results.json](../offline-results.json) retain the actual offline coverage and source hashes. GitHub parent #1732 and its 26 child issues remain open for acceptance; a static grade is not a behavioral pass.
+The expanded implementation is present for review. [QUALITY.md](../QUALITY.md) and [offline-results.json](../offline-results.json) retain the actual offline coverage and source hashes. The original parent #1732 and its transferred skill issues track acceptance. The portfolio record documents retirement decisions; a static grade is not a behavioral pass.

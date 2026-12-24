@@ -1031,3 +1031,6 @@ plugins/saas-packs/granola-pack/shared/granola_api.py:secret-exfil-cooccur  GRAN
 plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:outbound-network  generated copy of shared/granola_api.py; read-only to Granola only — reviewed 2026-12-18
 plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:secret-exfil-cooccur  generated copy of shared/granola_api.py; keys go only to Granola — reviewed 2026-12-18
 plugins/saas-packs/granola-pack/skills/granola-retention-desk/scripts/write_transport.py:outbound-network  two allowlisted DELETEs to public-api.granola.ai only, behind a hashed dry-run plan and drift check — reviewed 2026-12-18
+
+# CoreWeave pack (our own repository). Reviewed 2026-12-23 under owner decision D15.
+plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/scripts/review-identity.py:outbound-network  False positive: line 9 imports urlsplit only to parse a supplied URL; the script reads a local file and opens no connection. Signed: delegated maintainer review, D15.

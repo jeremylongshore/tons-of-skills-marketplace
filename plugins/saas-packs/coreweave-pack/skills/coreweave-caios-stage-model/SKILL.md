@@ -5,7 +5,7 @@ description: Plan CAIOS model transfers and verify exact object sizes, checksums
   model or checking supplied operational evidence. Trigger with "coreweave caios stage
   model".
 allowed-tools: Read, Write, Edit, Bash(python3:*), Grep
-version: 1.15.0
+version: 2.0.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Portable local Python 3.12+ fixture workflow; optional platform commands
@@ -63,6 +63,8 @@ A JSON report with status, findings, observations, input SHA-256 and evidence bo
 | Unsupported platform shape | Use a reviewed adapter before claiming compatibility. |
 
 ## Resources
+
+- [Artifact identity, data flow and retention review](references/artifact-boundaries.md)
 
 - [Primary platform reference](https://docs.coreweave.com/products/storage/object-storage/using-object-storage/manage-objects)
 - [CoreWeave official skills](https://github.com/coreweave/skills) for vendor-maintained workflows.

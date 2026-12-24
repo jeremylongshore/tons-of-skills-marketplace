@@ -12,7 +12,7 @@ description: 'Run distributed GPU training jobs on CoreWeave with multi-node PyT
 
   '
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -60,6 +60,17 @@ Default to offline inspection; server dry-run and Terraform plan are account cal
 
 5. Use bounded logs and the fabric diagnostic skill for observed transport. Never relabel stateful distributed training as interruptible merely to clear a maintenance block; agree the checkpoint-aware interruption policy.
 
+Use [promotion and environment boundaries](references/promotion-boundaries.md)
+when moving a training revision between environments. Keep target identities,
+cost approvals, exact artifacts and checkpoint-restoration evidence separate;
+a prior revision's pass does not establish this launch's acceptance.
+
+For tuning, use the [training performance review](references/performance-review.md).
+Preserve comparable workload/topology/windows, failed work, quality and checkpoint
+effects alongside the proposed budget and stop conditions. This supporting
+CW-S13 review launches no benchmark and does not expand the training helper's
+fixture verdicts.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -91,7 +102,12 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Training performance experiment review](references/performance-review.md)
+- [Training data and checkpoint boundaries](references/checkpoint-data-boundaries.md)
+- [Runtime and checkpoint migration review](references/migration-review.md)
+
 - [Operator details and evidence boundaries](references/operator-notes.md)
+- [Promotion, environment and checkpoint boundaries](references/promotion-boundaries.md)
 - [Primary reference 1](https://docs.coreweave.com/products/cks/clusters/scheduling/workload-scheduling)
 - [Primary reference 2](https://docs.coreweave.com/products/storage/distributed-file-storage/create-volumes)
 - [Primary reference 3](https://github.com/coreweave/nccl-tests)

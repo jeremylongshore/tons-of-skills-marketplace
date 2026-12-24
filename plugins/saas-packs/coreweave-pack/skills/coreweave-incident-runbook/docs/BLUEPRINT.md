@@ -81,3 +81,34 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Pod triage and support consolidation — 2026-12-01
+
+The incident operator owns failure routing and the scoped escalation packet.
+The separate common-errors and debug-bundle guides are consolidated here.
+[Pod triage](../references/pod-triage.md) and
+[support evidence](../references/support-evidence.md) preserve CW-S07/CW-S08
+requirements and immutable original design links.
+
+`review-triage.py` adds original offline classification of supported native
+Pod/container/Event and bound application-excerpt observations. UID, namespace,
+container/attempt and freshness gaps suppress classifications. Host-memory
+termination and reported CUDA allocation failures stay separate; root cause,
+health and recovery authority remain unconfirmed. The original timeline/recovery
+helper and all its original eval cases/criteria remain unchanged.
+
+Verification uses `triage-cases.json`, appended eval cases, CLI side-effect and
+isolated-skill tests. These do not establish model behavior or live compatibility.
+The support-packet reference specifies manual minimization, path/filename/content
+review and no automatic upload. No archive builder, sanitizer, collector or
+uploader is added; original archive-canary/runtime acceptance remains NOT RUN.
+The retained incident issue remains open for broader acceptance.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

@@ -81,3 +81,24 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+
+## Consolidated data and migration review — 2026-12-01
+
+Supporting manual review now belongs to this operator rather than generic
+standalone data-handling or upgrade-migration entrypoints. The installed local
+references preserve the relevant CW-S18/CW-S11 requirements, explicit scope,
+unknown evidence and cost/recovery boundaries. Original designs remain in Git.
+No new command, permission, parser or execution path is introduced; this does
+not expand the existing helper/eval contract or pass the migrated criteria.
+Model/runtime/live acceptance and the original checkpoint/storage implementation
+requirements remain open.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.
