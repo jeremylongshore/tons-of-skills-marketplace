@@ -138,7 +138,7 @@ async function checkConnectionPool() {
 }
 
 // Database function for the RPC call:
-// CREATE OR REPLACE FUNCTION get_connection_health()
+// CREATE OR REPLACE FUNCTION public.get_connection_health()
 // RETURNS json AS $$
 //   SELECT json_build_object(
 //     'active', (SELECT count(*) FROM pg_stat_activity WHERE state = 'active' AND datname = current_database()),
@@ -147,5 +147,8 @@ async function checkConnectionPool() {
 //     'total', (SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()),
 //     'max_connections', (SELECT setting::int FROM pg_settings WHERE name = 'max_connections')
 //   );
-// $$ LANGUAGE sql SECURITY DEFINER;
+// $$ LANGUAGE sql SECURITY DEFINER SET search_path = '';
+// -- Server-only: without this, anyone holding the public key can call it.
+// REVOKE EXECUTE ON FUNCTION public.get_connection_health() FROM public, anon, authenticated;
+// GRANT EXECUTE ON FUNCTION public.get_connection_health() TO service_role;
 ```

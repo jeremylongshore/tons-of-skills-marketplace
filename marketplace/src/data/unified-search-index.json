@@ -10224,7 +10224,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.56.0",
+      "version": "1.57.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -68176,7 +68176,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68199,7 +68199,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68222,7 +68222,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68242,7 +68242,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68264,7 +68264,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68286,7 +68286,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68311,7 +68311,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68333,7 +68333,7 @@
         "Bash(npm list:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68356,7 +68356,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68379,7 +68379,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68402,7 +68402,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68425,7 +68425,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68452,7 +68452,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68471,7 +68471,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68495,7 +68495,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68520,7 +68520,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68545,7 +68545,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68568,7 +68568,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68591,7 +68591,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68614,7 +68614,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68638,7 +68638,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68660,7 +68660,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68684,7 +68684,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68709,7 +68709,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68732,7 +68732,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68753,7 +68753,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68774,7 +68774,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68797,7 +68797,7 @@
         "Bash(npx supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68823,7 +68823,7 @@
         "Bash(git diff:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68844,7 +68844,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.56.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"

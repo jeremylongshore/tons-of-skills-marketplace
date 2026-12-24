@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "991a638c4211ca555952eef209660e370171c1c7c940b4127cc057049a7b48a0",
+    "catalog_sha256": "faba2ce5c254f855018e43b740c27773cebb3077c2094299377ebe2e11e8e32f",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "8446c7a2d5c5bebdd670e812c154024b1ea5196b4b1ded99601333a87c7b7ae2",
-    "tracked_inventory_sha256": "e36e67f3043c4407d637be5c2979f0dd8e5b1cbdf6ec1d0c8dec11a0644be279"
+    "tracked_inventory_sha256": "e2b9aa40ba09df89b6d1cac555189661dca9f251f11d37f7d88278cd61d3c4c0"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -1038,8 +1038,8 @@
       "candidate_basis_points": 9333,
       "verification_grade": "A",
       "verification_score": 94,
-      "pack_inventory_sha256": "605e29ea617fcf529aab9da3fe7737855494f951d870ca91aa6c1e6e26aa6f89",
-      "candidate_set_sha256": "07a8695ba675d31473f5a515802a6ee0994af8fc9e8cfd5db0fc5a549bbe056c",
+      "pack_inventory_sha256": "e3b74a70490db8ace5e46cf92b96998e762e768eaf8835ab6d69641df23a941c",
+      "candidate_set_sha256": "bb8cc7c9f18cf3110fc237274ddb339970fa633ea032029a94c5b18dbe95e16f",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -30198,14 +30198,14 @@
     {
       "name": "supabase-pack",
       "source": "plugins/saas-packs/supabase-pack",
-      "version": "1.56.0",
+      "version": "1.57.0",
       "verification": {
         "grade": "A",
         "score": 94
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/supabase-pack",
-        "version": "1.0.7",
+        "version": "1.0.8",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -30214,8 +30214,8 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "605e29ea617fcf529aab9da3fe7737855494f951d870ca91aa6c1e6e26aa6f89",
-      "candidate_set_sha256": "07a8695ba675d31473f5a515802a6ee0994af8fc9e8cfd5db0fc5a549bbe056c",
+      "pack_inventory_sha256": "e3b74a70490db8ace5e46cf92b96998e762e768eaf8835ab6d69641df23a941c",
+      "candidate_set_sha256": "bb8cc7c9f18cf3110fc237274ddb339970fa633ea032029a94c5b18dbe95e16f",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
       "tutorial_lattice_count": 28,

@@ -223,7 +223,7 @@ begin
 
   return coalesce(NEW, OLD);
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = '';
 
 -- Attach to any table
 create trigger audit_projects
