@@ -1230,14 +1230,6 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; ships with the bobs-big-brain (governed-brain) plugin, which auto-wires the governed-brain MCP server. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
-          },
-          {
-            "count": 1,
-            "value": "Designed for Claude Code; ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
-          },
-          {
-            "count": 1,
             "value": "Designed for Claude Code; submission requires network access, a project key, training data, and funded Together AI usage"
           },
           {
@@ -2175,6 +2167,14 @@
           {
             "count": 1,
             "value": "Swift Package Manager projects on GitHub Actions (macOS runners)"
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name (brain_search) because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
           },
           {
             "count": 1,
@@ -3949,6 +3949,8 @@
       "reproduce": "pnpm run measure:e1 --row=57 --stdout",
       "source": [
         "plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain-save/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml",
@@ -4116,11 +4118,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.16,
+        "adoption_percent": 3.23,
         "curated_copies": 77,
         "plugin_skill_rows": 2784,
-        "source_eval_specs": 88,
-        "tracked_eval_specs": 165
+        "source_eval_specs": 90,
+        "tracked_eval_specs": 167
       }
     },
     "58": {
