@@ -1,10 +1,9 @@
 ---
 name: juicebox-hello-world
-description: 'Create a minimal Juicebox people search example.
-
-  Trigger: "juicebox hello world", "first people search", "test juicebox".
-
-  '
+description: >-
+  Create first Juicebox API calls that test a natural language people search, a profile enrichment
+  and a contact lookup. Use when trying Juicebox for the first time or confirming a new key returns
+  results. Trigger with "juicebox hello world", "first people search", "test juicebox".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
 version: 1.16.0
 license: MIT

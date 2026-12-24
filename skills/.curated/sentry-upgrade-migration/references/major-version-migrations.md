@@ -219,14 +219,15 @@ import sentry_sdk
 sentry_sdk.init(dsn="...")
 ```
 
-### Removed APIs
+### Deprecated in 2.x, removed in 3.0
 
-| v1 API | v2 Replacement |
+| v1 API | Replacement (2.x and 3.x) |
 |--------|---------------|
 | `configure_scope()` | `get_current_scope()` |
 | `push_scope()` | `new_scope()` |
 | `Hub.current` | `sentry_sdk.get_current_scope()` |
-| `last_event_id()` | `sentry_sdk.last_event_id()` (same) |
+
+`sentry_sdk.last_event_id()` needs no replacement. It was missing from 2.0.0 until 2.2.0 restored it, and it is still present in 3.x.
 
 ---
 *[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io) | [jeremylongshore.com](https://jeremylongshore.com)*

@@ -163,7 +163,7 @@ sentry-cli releases new "$VERSION"
 sentry-cli releases set-commits "$VERSION" --auto
 
 # Upload source maps from build output
-sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
+sentry-cli releases files "$VERSION" upload-sourcemaps dist \
   --url-prefix '~/static/js' \
   --validate
 
@@ -429,7 +429,7 @@ Sentry.init({
   run: |
     npx sentry-cli releases new "$VERSION"
     npx sentry-cli releases set-commits "$VERSION" --auto
-    npx sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
+    npx sentry-cli releases files "$VERSION" upload-sourcemaps dist \
       --url-prefix '~/static/js' --validate
     npx sentry-cli releases finalize "$VERSION"
     # Upload/finalization is not an application deployment.

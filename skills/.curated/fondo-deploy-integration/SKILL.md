@@ -1,13 +1,10 @@
 ---
 name: fondo-deploy-integration
-description: 'Deploy financial dashboards and reporting tools that consume Fondo data
-
-  to Vercel, Fly.io, or internal infrastructure.
-
-  Trigger: "fondo dashboard deploy", "fondo financial dashboard", "deploy finance
-  app".
-
-  '
+description: |
+  Build and deploy a Docker container for a service that connects to Fondo, with environment
+  variables, a health endpoint and an update step.
+  Use when shipping an internal Fondo integration.
+  Trigger with "deploy fondo integration", "fondo docker", "fondo health check".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
 version: 1.6.0
 license: MIT

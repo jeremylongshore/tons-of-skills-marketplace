@@ -1,17 +1,9 @@
 ---
 name: obsidian-reference-architecture
-description: 'Implement Obsidian reference architecture with best-practice project
-  layout.
-
-  Use when designing new plugins, reviewing project structure,
-
-  or establishing architecture standards for Obsidian development.
-
-  Trigger with phrases like "obsidian architecture", "obsidian project structure",
-
-  "obsidian best practices", "organize obsidian plugin".
-
-  '
+description: >-
+  Review or build an Obsidian plugin layout with a thin main file, command registry, views, vault
+  service, settings, scoped CSS and shared state. Use when a plugin outgrows one file. Trigger with
+  "obsidian plugin architecture", "organize obsidian plugin", "obsidian project structure".
 allowed-tools: Read, Grep
 version: 1.13.0
 license: MIT

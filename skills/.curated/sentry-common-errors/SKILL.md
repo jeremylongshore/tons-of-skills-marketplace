@@ -220,7 +220,7 @@ Sentry.init({ dsn: process.env.SENTRY_DSN, release: 'my-app@1.2.3' });
 # During build/deploy — same version string
 export VERSION="my-app@1.2.3"
 sentry-cli releases new "$VERSION"
-sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
+sentry-cli releases files "$VERSION" upload-sourcemaps dist \
   --url-prefix '~/static/js'   # Must match how browser loads the files
 sentry-cli releases finalize "$VERSION"
 ```

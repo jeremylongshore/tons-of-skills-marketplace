@@ -1,16 +1,9 @@
 ---
 name: hex-local-dev-loop
-description: 'Configure Hex local development with hot reload and testing.
-
-  Use when setting up a development environment, configuring test workflows,
-
-  or establishing a fast iteration cycle with Hex.
-
-  Trigger with phrases like "hex dev setup", "hex local development",
-
-  "hex dev environment", "develop with hex".
-
-  '
+description: |
+  Build a local Hex API project with a typed TypeScript client and Vitest tests that mock every response.
+  Use when developing Hex run automation without calling the live workspace.
+  Trigger with "set up Hex local development", "mock Hex API calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pnpm:*), Grep
 version: 1.6.0
 license: MIT

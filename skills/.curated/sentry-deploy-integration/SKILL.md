@@ -64,7 +64,7 @@ sentry-cli sourcemaps upload \
   --release="$VERSION" \
   --url-prefix="~/static/js" \
   --validate \
-  ./dist
+  dist
 
 # Finalize marks the release as ready
 sentry-cli releases finalize "$VERSION"
@@ -296,11 +296,11 @@ jobs:
           VERSION="my-app@${{ github.sha }}"
           npx @sentry/cli releases new "$VERSION"
           npx @sentry/cli releases set-commits "$VERSION" --auto
-          npx @sentry/cli sourcemaps upload --release="$VERSION" ./dist
+          npx @sentry/cli sourcemaps upload --release="$VERSION" dist
           npx @sentry/cli releases finalize "$VERSION"
 
       - name: Deploy to production
-        run: ./scripts/deploy.sh
+        run: scripts/deploy.sh
 
       - name: Record deploy in Sentry
         run: |

@@ -7244,10 +7244,10 @@
         "skills": 30
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -7544,10 +7544,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 89,
-        "grade": "B",
-        "badge": "silver",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "score": 91,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -7574,10 +7574,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 92,
+        "score": 93,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -7605,10 +7605,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 90,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -7910,10 +7910,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 90,
+        "score": 91,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -8030,10 +8030,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 89,
-        "grade": "B",
-        "badge": "silver",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "score": 90,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -8870,10 +8870,10 @@
         "skills": 18
       },
       "verification": {
-        "score": 90,
+        "score": 91,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -8924,10 +8924,10 @@
         "skills": 18
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -9008,10 +9008,10 @@
         "skills": 18
       },
       "verification": {
-        "score": 88,
-        "grade": "B",
-        "badge": "silver",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "score": 92,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -9117,10 +9117,10 @@
         "skills": 10
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -9401,10 +9401,10 @@
         "skills": 26
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-24T00:00:00.000Z"
       }
     },
     {
@@ -11558,7 +11558,13 @@
       },
       "homepage": "https://publora.com",
       "repository": "https://github.com/publora-team/claude-code-publora",
-      "license": "MIT"
+      "license": "MIT",
+      "verification": {
+        "score": 98,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-24T00:00:00.000Z"
+      }
     }
   ]
 }

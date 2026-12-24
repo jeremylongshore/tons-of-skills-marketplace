@@ -32,7 +32,7 @@ def capture_errors(operation: str, **context):
     try:
         yield
     except Exception as e:
-        with sentry_sdk.push_scope() as scope:
+        with sentry_sdk.new_scope() as scope:
             scope.set_tag('operation', operation)
             for key, value in context.items():
                 scope.set_extra(key, value)
