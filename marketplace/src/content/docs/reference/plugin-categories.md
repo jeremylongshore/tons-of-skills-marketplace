@@ -76,7 +76,7 @@ These are JSON property fragments, not complete manifest files:
 
 Use specific technologies and operator tasks. Synonyms can help readers; a fixed keyword count or ranking order is not an enforced acceptance rule. Do not claim that a particular number of keywords guarantees traffic or featured placement.
 
-The shipped website search is distinct from `ccpi search`, which currently prints a coming-soon message. No companion fuzzy ranking or cache implementation should be inferred from the website index.
+The shipped website search is distinct from `ccpi search`, which only prints a link to it and exits with status 1. No companion fuzzy ranking or cache implementation should be inferred from the website index.
 
 ## Catalog entry fragment
 
