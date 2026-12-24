@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tonsofskills:source-provenance:v1",
+  "title": "Observed source provenance, not a rights attestation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_name",
+    "observed_at",
+    "observed_repository_commit",
+    "upstream",
+    "mirror",
+    "authorship",
+    "license",
+    "scope",
+    "sync",
+    "rights_review"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source_name": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "observed_repository_commit": { "$ref": "#/$defs/commit" },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "source_path", "resolved_ref"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "source_path": { "$ref": "#/$defs/text" },
+        "resolved_ref": { "$ref": "#/$defs/commit" }
+      }
+    },
+    "mirror": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_path", "marker_path", "marker_sha256", "content_sha256", "files_count"],
+      "properties": {
+        "target_path": { "$ref": "#/$defs/text" },
+        "marker_path": { "$ref": "#/$defs/text" },
+        "marker_sha256": { "$ref": "#/$defs/digest" },
+        "content_sha256": { "$ref": "#/$defs/digest" },
+        "files_count": { "type": "integer", "minimum": 1, "maximum": 10000 }
+      }
+    },
+    "authorship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "github"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "github": { "type": ["string", "null"], "maxLength": 128 }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_identifier",
+        "observed_root_identifier",
+        "upstream_path",
+        "local_path",
+        "sha256",
+        "url",
+        "applicability"
+      ],
+      "properties": {
+        "declared_identifier": { "$ref": "#/$defs/text" },
+        "observed_root_identifier": { "$ref": "#/$defs/text" },
+        "upstream_path": { "$ref": "#/$defs/text" },
+        "local_path": { "$ref": "#/$defs/text" },
+        "sha256": { "$ref": "#/$defs/digest" },
+        "url": { "type": "string", "format": "uri", "maxLength": 2048 },
+        "applicability": { "const": "not_assessed" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "include",
+        "exclude",
+        "locked_files_count",
+        "lock_entry_sha256",
+        "snapshot_scope"
+      ],
+      "properties": {
+        "include": { "$ref": "#/$defs/globs" },
+        "exclude": { "$ref": "#/$defs/globs" },
+        "locked_files_count": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "lock_entry_sha256": { "$ref": "#/$defs/digest" },
+        "snapshot_scope": { "const": "source_marker_files_bytes_and_paths" }
+      }
+    },
+    "sync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["last_sync", "locked_at"],
+      "properties": {
+        "last_sync": { "type": "string", "format": "date-time" },
+        "locked_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "rights_review": { "const": "not_assessed" }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 2048 },
+    "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "globs": { "type": "array", "maxItems": 1000, "items": { "$ref": "#/$defs/text" } }
+  }
+}

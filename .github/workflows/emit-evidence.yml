@@ -6,7 +6,9 @@
 #
 # Run after main validation completes, rather than allocating a runner while
 # validation runs. workflow_run must be this repository's main push at the same
-# immutable SHA as the emitting workflow context. Fork/PR/stale completions skip.
+# immutable SHA as the emitting workflow context for gate-only evidence.
+# Cowork observations may use an older main deployment under current controls;
+# they require the exact authenticated deployment attempt and served source.
 # Why protected-main identity (not tag/release triggered):
 #   (a) release.yml here is workflow_dispatch-only and pushes its tags/releases
 #       with GITHUB_TOKEN — and GITHUB_TOKEN-created refs SUPPRESS downstream
@@ -39,7 +41,7 @@ name: Emit signed evidence manifest
 
 on:
   workflow_run:
-    workflows: [Validate Plugins]
+    workflows: [Validate Plugins, Deploy tonsofskills.com to VPS]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -56,8 +58,8 @@ on:
         required: false
 
 concurrency:
-  group: ${{ github.event_name == 'workflow_dispatch' && inputs.cosign_v3_trial && format('cosign-v3-trial-{0}', github.run_id) || 'emit-evidence' }}
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/deploy-vps.yml' && format('cowork-publication-{0}-{1}', github.event.workflow_run.id, github.event.workflow_run.run_attempt) || github.event_name == 'workflow_dispatch' && inputs.cosign_v3_trial && format('cosign-v3-trial-{0}', github.run_id) || 'emit-evidence' }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.path != '.github/workflows/deploy-vps.yml' }}
 
 permissions: {} # default-deny; the job grants exactly what it needs
 
@@ -70,7 +72,9 @@ jobs:
       github.ref == 'refs/heads/main' &&
       !(github.event_name == 'workflow_dispatch' && inputs.cosign_v3_trial) &&
       (github.event_name != 'workflow_run' ||
-       (github.event.workflow_run.event == 'push' &&
+       (github.event.workflow_run.name == 'Validate Plugins' &&
+        github.event.workflow_run.path == '.github/workflows/validate-plugins.yml' &&
+        github.event.workflow_run.event == 'push' &&
         github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.head_branch == 'main' &&
         github.event.workflow_run.head_repository.full_name == github.repository &&
@@ -234,6 +238,185 @@ jobs:
           gh release upload evidence-latest build/evidence/report-manifest.json \
             --repo "${GITHUB_REPOSITORY}" --clobber
           echo "report-manifest.json published to the evidence-latest rolling prerelease"
+
+  collect-cowork:
+    name: Confirm every served Cowork publication
+    if: >-
+      github.event_name == 'workflow_run' && github.ref == 'refs/heads/main' &&
+      github.event.workflow_run.path == '.github/workflows/deploy-vps.yml' &&
+      github.event.workflow_run.name == 'Deploy tonsofskills.com to VPS' &&
+      github.event.workflow_run.status == 'completed' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      publication_report_sha256: ${{ steps.confirm.outputs.publication_report_sha256 }}
+      sbom_artifact_id: ${{ steps.sbom-files.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.12'
+      - name: Read authenticated completed deployment receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
+          DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$DEPLOY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${DEPLOY_RUN_ID}/attempts/${DEPLOY_ATTEMPT}" > /tmp/cowork-deployment.json
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs/${DEPLOY_RUN_ID}/attempts/${DEPLOY_ATTEMPT}/jobs?per_page=100" > /tmp/cowork-deployment-jobs.json
+      - name: Confirm actual served source, ZIP and bill bytes
+        id: confirm
+        env:
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          node scripts/collect-cowork-publication.mjs \
+            --run /tmp/cowork-deployment.json --jobs /tmp/cowork-deployment-jobs.json \
+            --run-id "$DEPLOY_RUN_ID" --source-sha "$SOURCE_SHA" \
+            --sbom-dir /tmp/cowork-publication/sboms --report /tmp/cowork-publication/report.json
+          if [ -f /tmp/cowork-publication/report.json ]; then
+            report_sha=$(sha256sum /tmp/cowork-publication/report.json | cut -d ' ' -f 1)
+            echo "publication_report_sha256=${report_sha}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Hand off confirmed served bill bytes
+        id: sbom-files
+        if: steps.confirm.outputs.publication_report_sha256 != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/cowork-publication/
+          if-no-files-found: error
+          overwrite: false
+          retention-days: 7
+
+  emit-cowork:
+    name: Sign and retain confirmed Cowork publications
+    needs: collect-cowork
+    env:
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+    if: needs['collect-cowork'].outputs.publication_report_sha256 != '' && needs['collect-cowork'].outputs.sbom_artifact_id != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      checks: read
+      contents: write
+      id-token: write
+    steps:
+      # Keep this job in the already pinned emit-evidence workflow identity.
+      # A reusable workflow's separate signing identity is not implicitly trusted.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Bind bill artifact to this exact workflow run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SBOM_ARTIFACT_ID: ${{ needs.collect-cowork.outputs.sbom_artifact_id }}
+          WORKFLOW_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SBOM_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${SBOM_ARTIFACT_ID}" > /tmp/cowork-bill-artifact.json
+          node scripts/retain-publication-sboms.mjs --artifact /tmp/cowork-bill-artifact.json \
+            --artifact-id "$SBOM_ARTIFACT_ID" --run-id "$GITHUB_RUN_ID" --head-sha "$WORKFLOW_HEAD"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.collect-cowork.outputs.sbom_artifact_id }}
+          path: ${{ runner.temp }}/cowork-publication
+          digest-mismatch: error
+      - name: Verify all confirmed bill bytes before requesting signing credentials
+        env:
+          PUBLICATION_REPORT_SHA256: ${{ needs.collect-cowork.outputs.publication_report_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$PUBLICATION_REPORT_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          printf '%s  %s\n' "$PUBLICATION_REPORT_SHA256" "${RUNNER_TEMP}/cowork-publication/report.json" | sha256sum --check --status
+          node scripts/retain-publication-sboms.mjs --report "${RUNNER_TEMP}/cowork-publication/report.json" --sboms "${RUNNER_TEMP}/cowork-publication/sboms"
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        with:
+          cosign-release: 'v2.5.2'
+      - name: Install existing pinned kernel validators
+        working-directory: ci/emit-evidence
+        run: pnpm install --frozen-lockfile --ignore-workspace --ignore-scripts
+      - name: Await exact-source protected contexts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 30); do
+            if gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs > /tmp/required-checks.json; then
+              if jq -e '.check_runs as $runs | ["ci-required", "gitleaks", "skill-conform"] | all(. as $name | ($runs | map(select(.name == $name and .status == "completed")) | length) == 1)' /tmp/required-checks.json >/dev/null; then
+                exit 0
+              fi
+            fi
+            echo "waiting for exact-source contexts (attempt $attempt/30)"
+            sleep 20
+          done
+          echo '::error::Required contexts did not complete; no publication evidence signed'
+          exit 1
+      - name: Build every publication statement with bounded grouping
+        run: |
+          node --experimental-strip-types ci/emit-evidence/emit-evidence.ts \
+            --out build/cowork-evidence --ref "$GITHUB_REF" --workflow-ref "$GITHUB_WORKFLOW_REF" \
+            --commit-sha "$SOURCE_SHA" --publication-only --batch-size 64 \
+            --publication-report "${RUNNER_TEMP}/cowork-publication/report.json" --required-checks-report /tmp/required-checks.json
+      - name: Sign and verify every grouped payload
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          count=0
+          for bundle in build/cowork-evidence/bundle-*.json; do
+            case "$bundle" in *.sigstore.json) continue;; esac
+            sig="${bundle%.json}.sigstore.json"
+            cosign sign-blob --yes --new-bundle-format --bundle "$sig" "$bundle"
+            cosign verify-blob --new-bundle-format --bundle "$sig" \
+              --certificate-identity "https://github.com/${GITHUB_WORKFLOW_REF}" \
+              --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' "$bundle"
+            count=$((count + 1))
+          done
+          expected=$(jq '.rows | length' build/cowork-evidence/manifest-skeleton.json)
+          test "$count" -gt 0
+          test "$count" -eq "$expected"
+      - name: Assemble and bind retained archive bills
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types ci/emit-evidence/assemble-manifest.ts --dir build/cowork-evidence --out build/cowork-evidence/report-manifest.json
+          node scripts/retain-publication-sboms.mjs --report "${RUNNER_TEMP}/cowork-publication/report.json" \
+            --sboms "${RUNNER_TEMP}/cowork-publication/sboms" --manifest build/cowork-evidence/report-manifest.json --source-sha "$SOURCE_SHA"
+      - name: Retain the immutable publication evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view evidence-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create evidence-latest --repo "$GITHUB_REPOSITORY" --prerelease \
+              --title 'Evidence manifest (rolling)' --notes 'Signed evidence retained by the release workflows.'
+          fi
+          asset="cowork-publication-manifest-${SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          cp -- build/cowork-evidence/report-manifest.json "build/cowork-evidence/${asset}"
+          gh release upload evidence-latest "build/cowork-evidence/${asset}" --repo "$GITHUB_REPOSITORY"
 
   approve-cosign-v3-trial:
     name: Owner approval for exact Cosign v3 trial source

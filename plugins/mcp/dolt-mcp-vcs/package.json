@@ -37,8 +37,5 @@
     "skills",
     "agents",
     "scripts"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install dolt-mcp-vcs\\\\n  or /plugin install dolt-mcp-vcs@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

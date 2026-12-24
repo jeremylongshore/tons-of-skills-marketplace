@@ -65,7 +65,10 @@ green() { /usr/bin/printf '\033[32m%s\033[0m' "$1"; }
 
 /usr/bin/printf '\n=== gate-runner plug-in discovery regression ===\n\n'
 
-# Run transition with stderr captured (gate output goes to stderr)
+# Run transition with stderr captured (gate output goes to stderr).
+# Assertions below match with here-strings, never `echo "$OUT" | grep -q`:
+# under pipefail an early grep -q match kills echo with SIGPIPE (141) and the
+# check reports the wrong verdict.
 TRANSITION_OUT=$("$SCRIPT_DIR/transition.sh" "shortlist→claimed" "$SYNTH" --dry-run 2>&1 || true)
 
 if [[ "$VERBOSE" == "--verbose" ]] ; then
@@ -74,7 +77,7 @@ fi
 
 # Test 1: the plug-in gate appears in the output
 /usr/bin/printf '  %-60s ' "1. user-override gate AZZ99 was discovered"
-if /usr/bin/echo "$TRANSITION_OUT" | /usr/bin/grep -q "AZZ99"; then
+if /usr/bin/grep -q "AZZ99" <<<"$TRANSITION_OUT"; then
   green "PASS"; /usr/bin/echo; PASS=$((PASS+1))
 else
   red "FAIL"; /usr/bin/echo; FAIL=$((FAIL+1))
@@ -82,7 +85,7 @@ fi
 
 # Test 2: the plug-in gate emitted PASS (proves the gate ran, not just listed)
 /usr/bin/printf '  %-60s ' "2. plug-in gate executed and emitted PASS"
-if /usr/bin/echo "$TRANSITION_OUT" | /usr/bin/grep -qE "AZZ99.*PASS"; then
+if /usr/bin/grep -qE "AZZ99.*PASS" <<<"$TRANSITION_OUT"; then
   green "PASS"; /usr/bin/echo; PASS=$((PASS+1))
 else
   red "FAIL"; /usr/bin/echo; FAIL=$((FAIL+1))
@@ -90,7 +93,7 @@ fi
 
 # Test 3: bundled canonical gates still ran (a01 should appear)
 /usr/bin/printf '  %-60s ' "3. bundled canonical gate A01 still ran (dual-dir)"
-if /usr/bin/echo "$TRANSITION_OUT" | /usr/bin/grep -q "A01"; then
+if /usr/bin/grep -q "A01" <<<"$TRANSITION_OUT"; then
   green "PASS"; /usr/bin/echo; PASS=$((PASS+1))
 else
   red "FAIL"; /usr/bin/echo; FAIL=$((FAIL+1))
@@ -100,7 +103,7 @@ fi
 /usr/bin/rm -f "$PLUGIN_GATE"
 TRANSITION_OUT2=$("$SCRIPT_DIR/transition.sh" "shortlist→claimed" "$SYNTH" --dry-run 2>&1 || true)
 /usr/bin/printf '  %-60s ' "4. removing the plug-in gate stops it from running"
-if ! /usr/bin/echo "$TRANSITION_OUT2" | /usr/bin/grep -q "AZZ99"; then
+if ! /usr/bin/grep -q "AZZ99" <<<"$TRANSITION_OUT2"; then
   green "PASS"; /usr/bin/echo; PASS=$((PASS+1))
 else
   red "FAIL"; /usr/bin/echo; FAIL=$((FAIL+1))

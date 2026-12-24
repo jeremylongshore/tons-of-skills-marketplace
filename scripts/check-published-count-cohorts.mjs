@@ -10,6 +10,13 @@ const DISCOVERY_ROOTS = Object.freeze(['marketplace/src/pages', 'marketplace/src
 const DISCOVERY_DYNAMIC_EXPRESSION_POLICY = 'any-braced-expression';
 const DISCOVERY_IGNORED_PHRASES = Object.freeze(['Tons of Skills']);
 const LABEL_LINE_WINDOW = 4;
+// Owner decision 2026-12-11: a count's visible label may be plain words ("2,411
+// skills") instead of naming its cohort, but only when the count still carries its
+// cohort tag and a visible "What does this count?" disclosure naming the cohort
+// sits beside it. For an enforced surface, beside = the disclosure tag within this
+// many lines of every occurrence of the count expression.
+const DISCLOSURE_LINE_WINDOW = 12;
+const LOCAL_COMMAND = 'node scripts/check-published-count-cohorts.mjs --json';
 const CANONICAL_COHORTS = Object.freeze([
   'marketplace-visible',
   'graded',
@@ -233,6 +240,18 @@ function maskMarkupTags(source) {
 
 function exactRenderedTagOccurrences(source, expected) {
   return topLevelMarkupTags(source).filter((tag) => tag.text.trim() === expected).length;
+}
+
+// A rendered `<CountProvenance cohort="x" />` or `<CountProvenance
+// classification="x" />` tag, optionally with a class attribute for layout. Only
+// rendered markup counts: callers pass source with comments, frontmatter and
+// scripts already masked.
+function disclosureTags(source, kind, name) {
+  const pattern = new RegExp(
+    `^<CountProvenance ${kind}="${escapeRegExp(name)}"(?: class="[^"{}]*")? />$`,
+    'u',
+  );
+  return topLevelMarkupTags(source).filter((tag) => pattern.test(tag.text.trim()));
 }
 
 function enclosingHeadingRange(tags, offset) {
@@ -511,6 +530,132 @@ function validateCohorts(registry) {
   }
 }
 
+// Local count classifications (a number that counts one plugin, one download,
+// one query result) that a plain label may lean on. Optional: without an entry a
+// local label must name its classification, as before.
+function validateClassifications(registry) {
+  const classifications = new Map();
+  if (registry.classifications === undefined) return classifications;
+  if (
+    !registry.classifications ||
+    typeof registry.classifications !== 'object' ||
+    Array.isArray(registry.classifications)
+  ) {
+    refuse('INVALID_REGISTRY', 'classifications must be an object when provided');
+  }
+  for (const [name, entry] of Object.entries(registry.classifications)) {
+    if (CANONICAL_COHORTS.includes(name)) {
+      refuse('INVALID_CLASSIFICATION', `classifications.${name} duplicates a cohort`);
+    }
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      refuse('INVALID_CLASSIFICATION', `classifications.${name} must be an object`);
+    }
+    if (entry.label !== name) {
+      refuse(
+        'INVALID_CLASSIFICATION',
+        `classifications.${name}.label must equal ${JSON.stringify(name)}`,
+      );
+    }
+    nonemptyString(entry.description, `classifications.${name}.description`);
+    if (entry.command !== LOCAL_COMMAND) {
+      refuse(
+        'INVALID_CLASSIFICATION',
+        `classifications.${name}.command must equal ${JSON.stringify(LOCAL_COMMAND)}`,
+      );
+    }
+    classifications.set(name, entry);
+  }
+  return classifications;
+}
+
+function listDiscoveryFiles(root, io) {
+  const files = [];
+  const pending = [...DISCOVERY_ROOTS];
+  while (pending.length > 0) {
+    const directory = pending.shift();
+    const absolute = safeRepositoryEntry(root, directory, 'directory', io);
+    for (const entry of io
+      .readdirSync(absolute, { withFileTypes: true })
+      .sort((left, right) => left.name.localeCompare(right.name, 'en'))) {
+      const relativePath = `${directory}/${entry.name}`;
+      if (entry.isSymbolicLink()) {
+        refuse('SYMLINK_PATH', `${relativePath} is a symbolic link inside the discovery tree`);
+      }
+      if (entry.isDirectory()) pending.push(relativePath);
+      else if (entry.name.endsWith('.astro')) files.push(relativePath);
+    }
+  }
+  return files;
+}
+
+// A local label that does not name its classification is allowed only when a
+// visible disclosure for that classification is rendered: by the surface itself,
+// or, for a component, by every page or component that renders it (listed in
+// `disclosedBy`, and checked to be complete).
+function validateLocalLabel({
+  claim,
+  claimField,
+  claimLabel,
+  surfacePath,
+  visibleSource,
+  context,
+}) {
+  const classification = claim.classification;
+  if (foldedText(claimLabel).includes(foldedText(classification))) return;
+  if (!context.classifications.has(classification)) {
+    refuse(
+      'LOCAL_LABEL_MISMATCH',
+      `${claimField}.label must name classification ${JSON.stringify(classification)} unless the classification is registered and disclosed`,
+    );
+  }
+  if (disclosureTags(visibleSource, 'classification', classification).length > 0) {
+    if (claim.disclosedBy !== undefined) {
+      refuse(
+        'INVALID_LOCAL_DISCLOSURE',
+        `${claimField}.disclosedBy is only for components that do not render their own disclosure`,
+      );
+    }
+    return;
+  }
+  if (!Array.isArray(claim.disclosedBy) || claim.disclosedBy.length === 0) {
+    refuse(
+      'LOCAL_LABEL_UNDISCLOSED',
+      `${claimField}.label does not name ${JSON.stringify(classification)}, and ${surfacePath} renders no <CountProvenance classification="${classification}" /> and declares no disclosedBy`,
+    );
+  }
+  if (!surfacePath.startsWith('marketplace/src/components/') || !surfacePath.endsWith('.astro')) {
+    refuse(
+      'INVALID_LOCAL_DISCLOSURE',
+      `${claimField}.disclosedBy is only for Astro components; a page must render its own disclosure`,
+    );
+  }
+  const declared = new Set();
+  for (const [index, candidate] of claim.disclosedBy.entries()) {
+    const disclosurePath = validateRepositoryPath(candidate, `${claimField}.disclosedBy[${index}]`);
+    const rawSource = context.read(disclosurePath);
+    const disclosureSource = stripComments(maskNonRenderedAstroRegions(rawSource));
+    if (disclosureTags(disclosureSource, 'classification', classification).length === 0) {
+      refuse(
+        'LOCAL_DISCLOSURE_MISSING',
+        `${disclosurePath} is listed in ${claimField}.disclosedBy but renders no <CountProvenance classification="${classification}" />`,
+      );
+    }
+    declared.add(disclosurePath);
+  }
+  const component = path.posix.basename(surfacePath, '.astro');
+  const usage = new RegExp(`<${escapeRegExp(component)}[\\s/>]`, 'u');
+  for (const candidate of context.discoveryFiles()) {
+    if (candidate === surfacePath) continue;
+    const renderedSource = stripComments(maskNonRenderedAstroRegions(context.read(candidate)));
+    if (usage.test(renderedSource) && !declared.has(candidate)) {
+      refuse(
+        'LOCAL_DISCLOSURE_NOT_COVERED',
+        `${candidate} renders <${component}> but is not in ${claimField}.disclosedBy`,
+      );
+    }
+  }
+}
+
 function literalOccurrences(source, literal) {
   const occurrences = [];
   let offset = 0;
@@ -651,6 +796,7 @@ function validateDeferredClaim({
   rawSource,
   visibleSource,
   expressions,
+  context,
 }) {
   if (!claim || typeof claim !== 'object' || Array.isArray(claim)) {
     refuse('INVALID_DEFERRED_GROUP_CLAIM', `${claimField} must be an object`);
@@ -666,18 +812,13 @@ function validateDeferredClaim({
   const claimSink = nonemptyString(claim.sink, `${claimField}.sink`);
   const claimFunction = nonemptyString(claim.function, `${claimField}.function`);
   const claimCall = nonemptyString(claim.call, `${claimField}.call`);
-  if (claimCommand !== 'node scripts/check-published-count-cohorts.mjs --json') {
+  if (claimCommand !== LOCAL_COMMAND) {
     refuse(
       'INVALID_LOCAL_COMMAND',
       `${claimField}.command must be the executable local-count checker command`,
     );
   }
-  if (!foldedText(claimLabel).includes(foldedText(claim.classification))) {
-    refuse(
-      'LOCAL_LABEL_MISMATCH',
-      `${claimField}.label must name classification ${JSON.stringify(claim.classification)}`,
-    );
-  }
+  validateLocalLabel({ claim, claimField, claimLabel, surfacePath, visibleSource, context });
   if (!claimProvenance.includes(claim.classification)) {
     refuse(
       'LOCAL_PROVENANCE_MISMATCH',
@@ -764,8 +905,15 @@ function validateDiscovery(registry) {
   return expected;
 }
 
-function validateSurfaces(registry, root, io) {
+function validateSurfaces(registry, root, io, classifications = new Map()) {
   if (!Array.isArray(registry.surfaces)) refuse('INVALID_REGISTRY', 'surfaces must be an array');
+
+  let discoveryFileList;
+  const context = {
+    classifications,
+    read: (relativePath) => safeRead(root, relativePath, io),
+    discoveryFiles: () => (discoveryFileList ??= listDiscoveryFiles(root, io)),
+  };
 
   const knownCohorts = new Set(CANONICAL_COHORTS);
   const exactPaths = new Set();
@@ -821,12 +969,7 @@ function validateSurfaces(registry, root, io) {
     const expression = nonemptyString(surface.expression, `${field}.expression`);
     const label = nonemptyString(surface.label, `${field}.label`);
     const provenance = nonemptyString(surface.provenance, `${field}.provenance`);
-    if (!foldedText(label).includes(foldedText(surface.cohort))) {
-      refuse(
-        'COHORT_LABEL_MISMATCH',
-        `${field}.label must name cohort ${JSON.stringify(surface.cohort)}`,
-      );
-    }
+    const labelNamesCohort = foldedText(label).includes(foldedText(surface.cohort));
     if (!provenance.includes(surface.cohort)) {
       refuse(
         'COHORT_PROVENANCE_MISMATCH',
@@ -866,18 +1009,20 @@ function validateSurfaces(registry, root, io) {
         ) {
           continue;
         }
-        if (claimCommand !== 'node scripts/check-published-count-cohorts.mjs --json') {
+        if (claimCommand !== LOCAL_COMMAND) {
           refuse(
             'INVALID_LOCAL_COMMAND',
             `${claimField}.command must be the executable local-count checker command`,
           );
         }
-        if (!foldedText(claimLabel).includes(foldedText(claim.classification))) {
-          refuse(
-            'LOCAL_LABEL_MISMATCH',
-            `${claimField}.label must name classification ${JSON.stringify(claim.classification)}`,
-          );
-        }
+        validateLocalLabel({
+          claim,
+          claimField,
+          claimLabel,
+          surfacePath,
+          visibleSource,
+          context,
+        });
         if (!claimProvenance.includes(claim.classification)) {
           refuse(
             'LOCAL_PROVENANCE_MISMATCH',
@@ -956,6 +1101,31 @@ function validateSurfaces(registry, root, io) {
         `${surfacePath} must contain provenance marker exactly once (found ${provenanceCount})`,
       );
     }
+    if (!labelNamesCohort) {
+      // Plain label: the cohort disclosure must sit beside every occurrence.
+      const disclosures = disclosureTags(visibleSource, 'cohort', surface.cohort);
+      if (disclosures.length === 0 || provenance !== disclosures[0].text.trim()) {
+        refuse(
+          'COHORT_LABEL_MISMATCH',
+          `${field}.label must name cohort ${JSON.stringify(surface.cohort)} unless its provenance is the visible <CountProvenance cohort="${surface.cohort}" /> disclosure`,
+        );
+      }
+      // Per occurrence: the disclosure sits beside it, or the cohort is named
+      // in the visible text beside it (a repeat further down the page).
+      const disclosureLine = lineAtOffset(visibleSource, disclosures[0].start);
+      for (const offset of expressionOffsets) {
+        const line = lineAtOffset(renderedTextSource, offset);
+        if (
+          Math.abs(line - disclosureLine) > DISCLOSURE_LINE_WINDOW &&
+          !hasLabelNearLine(lines, surface.cohort, line)
+        ) {
+          refuse(
+            'COHORT_DISCLOSURE_NOT_BESIDE_COUNT',
+            `${surfacePath}:${line} uses the plain label ${JSON.stringify(label)}, so it must name ${JSON.stringify(surface.cohort)} or sit within ${DISCLOSURE_LINE_WINDOW} lines of its disclosure (line ${disclosureLine})`,
+          );
+        }
+      }
+    }
     enforced += 1;
   }
 
@@ -1013,6 +1183,7 @@ function validateSurfaces(registry, root, io) {
         rawSource,
         visibleSource,
         expressions,
+        context,
       });
       expressions.push(claimExpression);
       registeredExpressions.set(surfacePath, expressions);
@@ -1425,9 +1596,10 @@ export function checkPublishedCountCohorts({ root = process.cwd(), io = fs } = {
 
     const registry = parseRegistry(repositoryRoot, io);
     validateCohorts(registry);
+    const classifications = validateClassifications(registry);
     const discovery = validateDiscovery(registry);
     report.cohorts = CANONICAL_COHORTS.length;
-    const surfaces = validateSurfaces(registry, repositoryRoot, io);
+    const surfaces = validateSurfaces(registry, repositoryRoot, io, classifications);
     report.enforced = surfaces.enforced;
     report.deferred = surfaces.deferred;
     report.discovered = discoverPublicCountSources(

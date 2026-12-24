@@ -39,8 +39,5 @@
     ".claude-plugin",
     "skills",
     "agents"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install tonone\\\\n  or /plugin install tonone@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

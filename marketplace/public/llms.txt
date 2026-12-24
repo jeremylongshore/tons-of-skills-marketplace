@@ -1,0 +1,82 @@
+# Tons of Skills
+
+> Tons of Skills is a free, open-source marketplace of skills, plugins and agents for AI coding agents, including Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot. It is published by Intent Solutions (intentsolutions.io LLC), an applied AI engineering company.
+
+Skills are portable SKILL.md files that teach an agent a repeatable job, such as meeting follow-ups, financial models or code review. Plugins bundle skills, commands, agents and MCP servers. Every plugin is scored against a public grading rubric. Install from Claude Code with `/plugin marketplace add jeremylongshore/claude-code-plugins`, or install the ccpi command line tool with `npm install -g @intentsolutionsio/ccpi`.
+
+## Start here
+
+- [Home](https://tonsofskills.com/): Free skills for AI agents that do real work and show it.
+- [Getting started](https://tonsofskills.com/getting-started/): What plugins and skills are, how to install them and how to start using them.
+- [Install Claude Code plugins](https://tonsofskills.com/docs/getting-started/installation/): Set up the ccpi CLI, connect to the marketplace and install your first plugins.
+- [Install your first plugin](https://tonsofskills.com/docs/getting-started/first-plugin/): Browse the marketplace, install a plugin, use its skills and commands, and remove it.
+- [About](https://tonsofskills.com/about/): What the marketplace is, who publishes it and how it is built.
+
+## Catalog
+
+- [Explore](https://tonsofskills.com/explore/): Search every catalog plugin and agent skill in one place.
+- [Plugins](https://tonsofskills.com/plugins/): Browse all plugins by category. Each plugin has its own page under /plugins/.
+- [Skills](https://tonsofskills.com/skills/): Browse the agent skills embedded in plugins. Each skill has its own page under /skills/.
+- [Collections](https://tonsofskills.com/collections/): Curated plugin bundles for DevOps, security, AI and ML, and more.
+- [Skill enhancers](https://tonsofskills.com/skill-enhancers/): Plugins that extend Claude with automation, such as turning research into GitHub issues or Slack digests.
+- [Compare plugins](https://tonsofskills.com/compare/): Compare plugins and skills side by side.
+- [Compare marketplaces](https://tonsofskills.com/compare-marketplaces/): How Tons of Skills compares with other Claude Code plugin marketplaces.
+- [Claude Cowork downloads](https://tonsofskills.com/cowork/): Plugin and skill packs as zip files for Claude Cowork users, with no terminal needed.
+- [Cowork download manifest (JSON)](https://tonsofskills.com/downloads/manifest.json): Machine-readable list of the downloadable plugin and bundle zips with file sizes and checksums.
+- [Grading rubric](https://tonsofskills.com/grading/): The public 100-point rubric every plugin is scored against.
+
+## Documentation
+
+- [Documentation home](https://tonsofskills.com/docs/): Getting started guides, concept explainers, build tutorials and references.
+- [What are Claude Code plugins?](https://tonsofskills.com/docs/concepts/plugins/): What plugins are and how they extend Claude Code.
+- [Understanding agent skills](https://tonsofskills.com/docs/concepts/skills/): How skill discovery, invocation, marketplace metadata and supporting resources fit together.
+- [Agents and subagents](https://tonsofskills.com/docs/concepts/agents/): How plugin agents use delegated context and tool controls.
+- [MCP servers in plugins](https://tonsofskills.com/docs/concepts/mcp-servers/): How MCP servers connect Claude Code to tools and data.
+- [Write a skill](https://tonsofskills.com/docs/guides/write-a-skill/): Plan, structure and test a SKILL.md file with frontmatter, allowed tools and supporting files.
+- [Build a plugin](https://tonsofskills.com/docs/guides/build-a-plugin/): Build a plugin from scratch, including plugin.json, commands, skills, agents, validation and testing.
+- [Create an agent](https://tonsofskills.com/docs/guides/create-an-agent/): Write agent frontmatter, set tools and limits, and test agent behavior.
+- [Build an MCP server plugin](https://tonsofskills.com/docs/guides/mcp-server-plugin/): TypeScript setup, tool implementation, .mcp.json configuration and testing.
+- [Publish to the marketplace](https://tonsofskills.com/docs/guides/publish-to-marketplace/): Requirements, validation, submission process and versioning.
+- [SaaS skill packs](https://tonsofskills.com/docs/guides/saas-skill-packs/): How platform-specific skill packs are structured and used.
+- [SKILL.md frontmatter reference](https://tonsofskills.com/docs/reference/skill-frontmatter/): Field-by-field reference for SKILL.md frontmatter.
+- [plugin.json schema reference](https://tonsofskills.com/docs/reference/plugin-json-schema/): Native plugin.json metadata and the stricter marketplace publication fields.
+- [Allowed tools reference](https://tonsofskills.com/docs/reference/allowed-tools/): Valid tools in the plugin system and least-privilege patterns.
+- [Plugin categories and tags](https://tonsofskills.com/docs/reference/plugin-categories/): Allowed plugin categories and guidance on tagging.
+- [ccpi command reference](https://tonsofskills.com/docs/reference/cli-commands/): Syntax, options and examples for installing, managing and validating plugins.
+- [ccpi quick reference](https://tonsofskills.com/docs/getting-started/cli-reference/): The delivered ccpi command surface and its current limits.
+- [FAQ](https://tonsofskills.com/docs/ecosystem/faq/): Answers on plugins, skills, agents, MCP servers, installation, troubleshooting and publishing.
+- [Marketplace guide](https://tonsofskills.com/docs/ecosystem/marketplace-overview/): The generated public catalog, installation, quality projections and build boundaries.
+
+## Learn and guides
+
+- [Learn hub](https://tonsofskills.com/learn/): Deep-integration skill packs for SaaS platforms, with a guide for each vendor under /learn/.
+- [Learning Lab](https://tonsofskills.com/learning/): Guided learning paths and interactive notebooks for production agent workflows.
+- [Playbooks](https://tonsofskills.com/playbooks/): Technical guides for running Claude Code plugins in production: cost, infrastructure, operations and security.
+- [Research](https://tonsofskills.com/research/): Analysis of the catalog: skill design patterns, plugin architecture, security models and performance.
+- [CLI tools](https://tonsofskills.com/tools/): Command line tools for plugin management, including diagnostics, analytics and a mobile chat monitor.
+
+## Blog and releases
+
+- [Work diary](https://tonsofskills.com/blog/): Technical write-ups and lessons from shipping Claude Code plugins.
+- [Changelog](https://tonsofskills.com/changelog/): Release notes and plugin updates.
+
+## Help and services
+
+- [Community](https://tonsofskills.com/community/): Contributors who build and share plugins for the Claude Code ecosystem.
+- [Sponsor](https://tonsofskills.com/sponsor/): Custom skill and plugin development, and how to get in touch.
+- [Intent Solutions services](https://intentsolutions.io/services/): Applied AI engineering services from the company that publishes this marketplace.
+- [Report an issue](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues): Bug reports and requests on GitHub.
+- [Source repository](https://github.com/jeremylongshore/claude-code-plugins): The open-source repository behind the marketplace.
+
+## Policies
+
+- [Privacy policy](https://tonsofskills.com/privacy/)
+- [Terms of service](https://tonsofskills.com/terms/)
+- [Acceptable use policy](https://tonsofskills.com/acceptable-use/)
+
+## Optional
+
+- [Sitemap](https://tonsofskills.com/sitemap.xml): Every public page on the site.
+- [Live chats](https://tonsofskills.com/chats/): Monitor Claude Code conversations in real time from a mobile-friendly page.
+- [Official Anthropic documentation links](https://tonsofskills.com/docs/ecosystem/official-anthropic-docs/): A directory of official Anthropic documentation for Claude Code.
+- [Community resources](https://tonsofskills.com/docs/ecosystem/community-resources/): Where to contribute, file issues, join discussions and find learning resources.

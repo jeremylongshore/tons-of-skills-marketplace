@@ -31,8 +31,5 @@
     ".claude-plugin",
     "skills",
     "LICENSE"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install publishing-skills\\\\n  or /plugin install publishing-skills@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

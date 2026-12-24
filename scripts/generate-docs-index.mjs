@@ -25,7 +25,7 @@ const REFERENCE_TAIL = `## Category / type quick reference
 | WA  | Workflows & Automation  |     | DD  | Data & Datasets           |
 | MS  | Miscellaneous           |     |     |                           |
 
-Filename grammar: \`NNN-CC-ABCD-short-description.ext\` — full standard: the \`/doc-filing\` skill (v4.4).`;
+Filename grammar: \`NNN-CC-ABCD-short-description.ext\` — full standard: the \`/doc-filing\` skill (v4.5).`;
 
 function compareAscii(left, right) {
   if (left < right) return -1;
@@ -90,6 +90,37 @@ export function indexedDocuments(trackedPaths) {
   });
 }
 
+// Filing standard v4.4 §3.1.1: a cluster folder is coded NNN-CC-cluster-name. Uncoded folders
+// (for example the legacy _archive tree) are not clusters and are not grouped.
+const CLUSTER_FOLDER = /^\d{3}[a-z]?-[A-Z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function clusterGroups(documents) {
+  const groups = new Map();
+  for (const path of documents) {
+    const segments = path.slice('000-docs/'.length).split('/');
+    if (segments.length !== 2 || !CLUSTER_FOLDER.test(segments[0])) continue;
+    if (!groups.has(segments[0])) groups.set(segments[0], []);
+    groups.get(segments[0]).push(path);
+  }
+  return [...groups.entries()].sort(([left], [right]) => compareAscii(left, right));
+}
+
+function renderClusterSection(documents) {
+  const groups = clusterGroups(documents);
+  if (groups.length === 0) return '';
+  const blocks = groups.map(([folder, paths]) => {
+    const rows = paths.map((path) => `- [${basename(path)}](${path.slice('000-docs/'.length)})`);
+    return `### ${folder}/\n\n${rows.join('\n')}`;
+  });
+  return `## Cluster folders (filing standard §3.1)
+
+Each file below also appears in the chronological list above; this section groups them by folder.
+
+${blocks.join('\n\n')}
+
+`;
+}
+
 export function renderDocsIndex(trackedPaths) {
   const documents = indexedDocuments(trackedPaths);
   const rows = documents.map((path) => {
@@ -112,7 +143,7 @@ index and \`000-docs/.gitignore\`.
 
 ${rows.join('\n')}
 
-${REFERENCE_TAIL}
+${renderClusterSection(documents)}${REFERENCE_TAIL}
 `;
 }
 

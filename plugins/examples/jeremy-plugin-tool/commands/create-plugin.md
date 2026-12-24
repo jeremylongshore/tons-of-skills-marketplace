@@ -192,7 +192,7 @@ Result: [expected output]
 After creating all files, run:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/skills/plugin-validator/scripts/validate_plugin_marketplace.py plugins/[category]/[plugin-name]/
+python3 scripts/validate-skills-schema.py --marketplace plugins/[category]/[plugin-name]/
 ```
 
 **Requirements for passing validation:**
@@ -212,7 +212,7 @@ python3 ${CLAUDE_SKILL_DIR}/skills/plugin-validator/scripts/validate_plugin_mark
 
 1. Add entry to `.claude-plugin/marketplace.extended.json`
 2. Run `pnpm run sync-marketplace`
-3. Validate: `./scripts/validate-all-plugins.sh plugins/[category]/[plugin-name]/`
+3. Re-run the Step 5 validation to confirm the catalog entry and the plugin still agree
 
 ## Step 7: Report Results
 

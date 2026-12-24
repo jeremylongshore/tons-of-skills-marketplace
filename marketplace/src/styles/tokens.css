@@ -6,6 +6,54 @@
    All components reference these — never raw values.
    ══════════════════════════════════════════════════════ */
 
+/* ── Fonts, served by this site ──
+   Latin subsets of two variable fonts, copied unmodified from the packages
+   named in public/fonts/README.md. No request leaves the site for a font. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Fallback faces sized to the real ones, so text set in the system font before
+   the swap occupies the same lines. Measured from the font files: average
+   advance of English text 0.454 em (Plex) against 0.447 em (Arial); ascent
+   1.025 em, descent 0.275 em. JetBrains Mono and Courier New share a 0.6 em
+   advance; ascent 1.02 em, descent 0.3 em. */
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 101.6%;
+  ascent-override: 100.9%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('Menlo');
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* ── Canvas + structure (dark, default) ── */
   --bg:           oklch(14.574% 0.0043 285.86);  /* page canvas; near-black */
@@ -24,7 +72,7 @@
   --signal-tint:  oklch(76.542% 0.1509 47.74 / 0.08);
   --signal-edge:  oklch(76.542% 0.1509 47.74 / 0.25);
   --signal-light: oklch(84.500% 0.0928 47.74);  /* lighter step for hover on the signal CTA */
-  --signal-deep:  oklch(57.031% 0.1566 47.49);  /* AA-compliant variant for use ON light bg (4.54:1) */
+  --signal-deep:  oklch(54.5% 0.154 47.49);  /* the accent on light surfaces: 4.83:1 or better as text, 5.04:1 under --bg text */
 
   /* ── Semantic accents (used sparingly) ── */
   --alert:    oklch(66.512% 0.2278 11.90);  /* errors, destructive — sparing */
@@ -38,6 +86,11 @@
   /* ── Color System aliases (preserved token names; remapped to new family) ── */
 
   /* Primary — was warm terracotta, then signal yellow; now signal orange (hue 47.6) */
+  /* Focus ring and control boundary. Both must reach 3:1 against every surface
+     (WCAG 2.2 1.4.11, 2.4.11), which a hairline --rule does not. */
+  --focus-ring:   var(--signal);
+  --rule-control: var(--ink-3);
+
   --primary:        var(--signal);
   --primary-light:  var(--signal-edge);
   --primary-dark:   var(--signal-deep);
@@ -73,16 +126,18 @@
   --text-4xl:  clamp(3rem, 2.5rem + 3vw, 5rem);
 
   /* ── Type stack ──
-     Mono is the PRIMARY typeface, not an accent. Display and body both resolve
-     to JetBrains Mono; the fallback chain degrades to whatever monospace the
-     platform has rather than to a sans, so a font-load failure changes the
-     texture but never the character of the page. --font-sans is retained as a
-     token name (components reference it) and now also resolves mono, so no
-     component has to be edited to inherit the change. */
-  --font-display: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
-  --font-body:    'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
-  --font-sans:    var(--font-body);
-  --font-mono:    'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+     Two faces, each with one job (DESIGN.md § 3):
+       IBM Plex Sans   everything a person reads as language: headings, prose,
+                       navigation, buttons, descriptions.
+       JetBrains Mono  everything a person copies or compares: commands, code,
+                       identifiers, versions, counts and other tabular metadata.
+     Both are served from /fonts/ (see the @font-face rules above). Each stack
+     starts with a metric-matched fallback so the swap from the system face
+     does not move the layout. */
+  --font-sans:    'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body:    var(--font-sans);
+  --font-mono:    'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* ── 4pt Spacing Grid ── */
   --space-1: 0.25rem;  /* 4px */
@@ -180,8 +235,8 @@
 
   /* Signal orange has insufficient contrast on white for text use; --signal-deep is the
      WCAG-AA variant used wherever signal needs to read against light bg */
-  --signal-tint:  oklch(57.031% 0.1566 47.49 / 0.12);
-  --signal-edge:  oklch(57.031% 0.1566 47.49 / 0.4);
+  --signal-tint:  oklch(54.5% 0.154 47.49 / 0.12);
+  --signal-edge:  oklch(54.5% 0.154 47.49 / 0.4);
 
   /* Preserved alias remap */
   --primary:        var(--signal-deep);
@@ -191,8 +246,15 @@
   --primary-tint:   var(--signal-tint);
 
   /* Inline-link reads dark cyan on light bg */
-  --ink-link:       oklch(58.762% 0.1389 241.97);
-  --ink-link-hover: oklch(49.998% 0.1193 242.75);
+  --ink-link:       oklch(49.998% 0.1193 242.75);
+  --ink-link-hover: oklch(44.300% 0.1010 240.79);
+
+  /* The dark-theme state colours are 1.2:1 and 3.4:1 on white. These read at AA. */
+  --alert:    oklch(50.5% 0.193 16);
+  --positive: oklch(52.7% 0.137 150.07);
+
+  /* Raw signal orange is 2.2:1 on the light canvas; the ring uses the deep step. */
+  --focus-ring:     var(--signal-deep);
 
   --neutral-50:  oklch(98.483% 0.0013 106.42);
   --neutral-100: oklch(96.987% 0.0013 106.42);

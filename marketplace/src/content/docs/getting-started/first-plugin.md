@@ -29,7 +29,7 @@ Before installing, you need Claude Code, a project you are authorized to work in
 
 ## Step 1: Find and inspect the plugin
 
-Use [Explore](/explore) or the website search. Inspect the description, author, skill list, prerequisites, and source. `ccpi search` is currently a coming-soon stub, so do not expect it to return working catalog matches.
+Use [Explore](/explore) or the website search. Inspect the description, author, skill list, prerequisites, and source. `ccpi search` does not search: it prints a link to the website search and exits with status 1.
 
 The helper recognizes the catalog name:
 
@@ -44,7 +44,7 @@ This currently displays guidance rather than performing a complete native instal
 Run this in a terminal with the intended Claude Code installation:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 The canonical repository is `jeremylongshore/tons-of-skills-marketplace`; the marketplace slug used by plugin installation is `claude-code-plugins-plus`. The native `/plugin` interface also provides marketplace management.

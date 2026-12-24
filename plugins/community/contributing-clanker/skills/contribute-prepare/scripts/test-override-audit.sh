@@ -96,7 +96,7 @@ assert "5. log.jsonl grew (new event lines appended)" \
   '[[ "$LOG_AFTER_LINES" -gt "$LOG_BEFORE_LINES" ]]'
 
 assert "6. log.jsonl contains a gate_override event for A05" \
-  '/usr/bin/tail -20 "$SYS/log.jsonl" | /usr/bin/grep -q "\"event\":\"gate_override\".*\"gate\":\"A05\""'
+  '/usr/bin/grep -q "\"event\":\"gate_override\".*\"gate\":\"A05\"" <(/usr/bin/tail -20 "$SYS/log.jsonl")'
 
 /usr/bin/echo
 /usr/bin/printf '=== summary: %s passed · %s failed ===\n\n' \

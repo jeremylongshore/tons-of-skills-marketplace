@@ -84,8 +84,9 @@ const options = {
   // refused. NOTE: sync-external.yml does NOT pass --strict — the workflow's
   // human-routing lives in its "Flag partial sync" / "Flag quarantined drift" /
   // "Flag REFUSED sources" steps, which read the errors/quarantined/refused
-  // counts from GITHUB_OUTPUT and exit 1 themselves (so the run goes visibly
-  // red without walling the commit/PR of clean co-synced sources). Do NOT
+  // counts from GITHUB_OUTPUT. The partial and REFUSED steps exit 1 themselves
+  // (so the run goes visibly red without walling the commit/PR of clean
+  // co-synced sources); the drift step warns and updates one issue. Do NOT
   // remove those Flag steps on the assumption --strict covers them; without
   // --strict this process exits 0 on a partial/quarantined run. --strict is
   // for local/manual runs; promoting it into the workflow is a deliberate
@@ -742,7 +743,10 @@ export function ensureCatalogEntry(
   source,
   { root = ROOT_DIR, catalogFile = CATALOG_FILE, dryRun = options.dryRun } = {},
 ) {
-  const existing = catalogEntry(source.name, catalogFile, root);
+  // Entries are written with a lower-case name (see below), so the lookup
+  // must use the same form. Looking up the registered name as written made a
+  // source registered with capitals gain a duplicate entry on every relock.
+  const existing = catalogEntry(source.name.toLowerCase(), catalogFile, root);
   const publishable = assertCatalogPublicationParity(source, existing);
   if (existing) {
     return false; // already present, no action

@@ -1,466 +1,169 @@
 # Jeremy Plugin Tool
 
-**Production-grade plugin creator with marketplace-validated quality standards** - Includes 4 Agent Skills that automatically create, validate, audit, and version plugins for the claude-code-plugins marketplace.
+A meta-plugin for building plugins in the Tons of Skills marketplace repository. It ships 4 Agent Skills and 2 slash commands that create, validate, audit and version plugins to the marketplace standard.
 
-[![Version](https://img.shields.io/badge/version-2.0.0-brightgreen)](.)
 [![Skills](https://img.shields.io/badge/skills-4-blue)](.)
 [![Type](https://img.shields.io/badge/type-meta--plugin-purple)](.)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
-
-## What Is This?
-
-**Skills Powerkit is a "meta-plugin"** - a plugin specifically designed to help you CREATE, VALIDATE, AUDIT, and VERSION plugins within the claude-code-plugins repository.
-
-**Think of it as your AI assistant FOR building plugins** - it knows the repository structure, standards, and workflows, and automatically handles all the tedious tasks.
-
----
-
-## 4 Included Agent Skills
-
-### 1. 🛠️ Plugin Creator
-
-**Automatically scaffolds new plugins from scratch**
-
-**Activates when you say:**
-
-- "Create a new plugin"
-- "Scaffold a plugin for [purpose]"
-- "Add new plugin to marketplace"
-
-**What it does:**
-
-- Creates complete directory structure
-- Generates plugin.json with proper schema
-- Creates README, LICENSE, component files
-- Adds entry to marketplace catalog
-- Syncs marketplace.json
-- Validates everything
-
-**Example:** "Create a security plugin called 'owasp-scanner' with commands"
-
----
-
-### 2. ✅ Plugin Validator
-
-**Automatically validates plugin structure and compliance**
-
-**Activates when you say:**
-
-- "Validate this plugin"
-- "Check plugin for errors"
-- "Is my plugin ready to commit?"
-
-**What it does:**
-
-- Validates plugin.json schema
-- Checks required files exist
-- Validates markdown frontmatter
-- Verifies script permissions
-- Checks marketplace compliance
-- Runs comprehensive validation suite
-
-**Example:** "Validate the skills-powerkit plugin"
-
----
-
-### 3. 🔍 Plugin Auditor
-
-**Automatically audits plugins for security and quality**
-
-**Activates when you say:**
-
-- "Audit this plugin"
-- "Security review"
-- "Check best practices"
-
-**What it does:**
-
-- Scans for security vulnerabilities
-- Checks hardcoded secrets
-- Validates best practices
-- Verifies CLAUDE.md compliance
-- Generates quality score
-- Provides recommendations
-
-**Example:** "Audit the security-scanner plugin for production"
-
----
-
-### 4. 🔢 Version Bumper
-
-**Automatically handles semantic version updates**
-
-**Activates when you say:**
-
-- "Bump version to patch/minor/major"
-- "Release version [x.y.z]"
-- "Update plugin version"
-
-**What it does:**
-
-- Calculates new semantic version
-- Updates plugin.json
-- Updates marketplace catalog
-- Syncs marketplace.json
-- Updates CHANGELOG.md (if exists)
-- Creates git tags (optional)
-
-**Example:** "Bump the security-scanner plugin to patch version"
-
----
-
-## Who Is This For?
-
-### For Repository Maintainers
-
-- Create new plugins quickly with proper structure
-- Validate plugins before merging PRs
-- Audit plugins for quality and security
-- Manage marketplace catalog efficiently
-
-### For Plugin Contributors
-
-- Ensure your plugin meets all standards
-- Validate before submitting PR
-- Check compliance with CLAUDE.md
-- Get quality recommendations
-
-### For This Repository Specifically
-
-This plugin is **optimized for claude-code-plugins** workflow:
-
-- Knows the two-catalog system (extended vs CLI)
-- Understands repository structure
-- Follows CLAUDE.md standards
-- Handles Skills, Commands, Agents, MCP plugins
-- Manages marketplace sync automatically
+Formerly published as `skills-powerkit`. That name is retired and no longer installs; see [CHANGELOG.md](CHANGELOG.md) for the migration note.
 
 ---
 
 ## Installation
 
 ```bash
-# Add marketplace (if not already added)
+# Add the marketplace (once)
 /plugin marketplace add jeremylongshore/claude-code-plugins
 
-# Install Skills Powerkit
-/plugin install skills-powerkit@claude-code-plugins-plus
+# Install the plugin
+/plugin install jeremy-plugin-tool@claude-code-plugins-plus
 ```
 
-**That's it!** All 5 skills are now active in this repository.
+All 4 skills and both commands are available after install.
 
 ---
 
-## How to Use
+## What it is for
 
-**Just talk naturally while working on plugins!**
-
-### Example Workflows
-
-**Workflow 1: Create New Plugin**
-
-```
-You: "I need to create a new DevOps plugin called 'docker-optimizer' with commands"
-
-Skills Powerkit automatically:
-1. Recognizes "create new plugin" → Invokes Plugin Creator
-2. Scaffolds plugins/devops/docker-optimizer/
-3. Generates plugin.json, README, LICENSE, commands/
-4. Adds to marketplace.extended.json
-5. Syncs marketplace.json
-6. Validates everything
-7. Reports: "✅ Plugin created and ready!"
-```
-
-**Workflow 2: Validate Before Commit**
-
-```
-You: "Is my owasp-scanner plugin ready to commit?"
-
-Skills Powerkit automatically:
-1. Recognizes "ready to commit" → Invokes Plugin Validator
-2. Checks plugin.json schema
-3. Validates frontmatter
-4. Verifies marketplace entry
-5. Checks permissions
-6. Reports: "✅ PASSED - Ready to commit!"
-```
-
-**Workflow 3: Security Audit**
-
-```
-You: "Security audit on the new password-manager plugin"
-
-Skills Powerkit automatically:
-1. Recognizes "security audit" → Invokes Plugin Auditor
-2. Scans for hardcoded secrets
-3. Checks dangerous commands
-4. Validates security patterns
-5. Generates audit report
-6. Reports: "⚠️ Found 2 issues - no hardcoded credentials allowed"
-```
-
-**Workflow 4: Release Management**
-
-```
-You: "Bump docker-optimizer to minor version and update marketplace"
-
-Skills Powerkit automatically:
-1. Recognizes "bump to minor" → Invokes Version Bumper
-2. Calculates new version (1.0.0 → 1.1.0)
-3. Updates plugin.json
-4. Recognizes "update marketplace" → Invokes Marketplace Manager
-5. Updates marketplace.extended.json
-6. Syncs marketplace.json
-7. Reports: "✅ Version bumped to 1.1.0, marketplace updated"
-```
+The skills know this repository's layout and rules: the two-catalog system, the `plugins/[category]/[plugin-name]/` structure, the required files, and the marketplace validator. They are written for work **inside a checkout of the marketplace repository**. The validation steps call scripts at the repository root, so they do not run from an unrelated project.
 
 ---
 
-## Why Is This Powerful?
+## Usage
 
-### Auto-Invoked Intelligence
+Run one of the two commands, or describe the task and let the matching skill pick it up.
 
-- **You don't run commands** - Skills activate based on what you say
-- **Context-aware** - Knows you're working in claude-code-plugins
-- **Workflow understanding** - Knows the two-catalog system
-- **Repository-specific** - Follows CLAUDE.md standards
+### `/create-plugin`
 
-### Complete Automation
+An interactive plugin creator. It asks three questions (plugin type, purpose, category), generates the plugin with a marketplace-compliant `SKILL.md` template, validates the result, and adds the catalog entry.
 
-- Creates plugins in seconds
-- Validates before you forget
-- Audits for security automatically
-- Manages marketplace with zero effort
-- Handles versioning correctly
+```
+You: /create-plugin
 
-### Quality Assurance
+1. What type of plugin?      → Commands only, Agent only, Skills only, or Full plugin
+2. What should it do?        → purpose, trigger phrases, key features
+3. Which category?           → productivity, security, devops, testing, ...
 
-- Ensures CLAUDE.md compliance
-- Validates against CI standards
-- Checks marketplace integrity
-- Enforces best practices
-- Prevents common mistakes
+Result: plugins/[category]/[plugin-name]/ created, validated, and added to the catalog
+```
+
+### `/demo-skills`
+
+A walkthrough of the four skills with example requests for each.
 
 ---
 
-## Skills vs Manual Work
+## The 4 skills
 
-| Task | Manual | With Skills Powerkit |
-|------|--------|---------------------|
-| **Create Plugin** | 15-30 min (create dirs, write JSON, update catalog, sync) | Say "create plugin X" → Done in seconds |
-| **Validate Plugin** | 5-10 min (run scripts, check files, review) | Say "validate plugin" → Instant report |
-| **Update Marketplace** | 3-5 min (edit JSON, sync, validate) | Say "add to marketplace" → Auto-synced |
-| **Version Bump** | 5 min (update 3 files, sync, validate) | Say "bump version" → All files updated |
-| **Security Audit** | 10-15 min (grep patterns, check secrets) | Say "audit plugin" → Full report |
+Skills are model-invoked: describe the task and the matching skill activates.
 
-**Time saved per plugin:** ~40-60 minutes
+### 1. Plugin Creator
 
----
+Scaffolds a new plugin: directory structure, `plugin.json`, `README.md`, `LICENSE`, component files with correct frontmatter, the catalog entry, and a validation run.
 
-## Technical Details
+- "Create a new security plugin called 'owasp-scanner' with commands"
+- "Scaffold a skills plugin for code review"
 
-### Skill Restrictions
+### 2. Plugin Validator
 
-All skills use appropriate tool access:
+Checks a plugin before you commit: required files, `plugin.json` schema, frontmatter, directory structure, script permissions, secrets and dangerous-command patterns, catalog consistency, README sections and hook paths. Reports each failure with a fix command.
 
-| Skill | Allowed Tools | Purpose |
-|-------|--------------|---------|
-| Plugin Creator | Read, Write, Grep, Bash | Full creation capabilities |
-| Plugin Validator | Read, Grep, Bash | Read-only validation |
-| Marketplace Manager | Read, Write, Edit, Grep, Bash | Catalog management |
-| Plugin Auditor | Read, Grep, Bash | Read-only auditing |
-| Version Bumper | Read, Write, Edit, Grep, Bash | Version management |
+- "Validate the jeremy-plugin-tool plugin"
+- "Is my plugin ready to commit?"
+- "Why is my plugin failing CI?"
 
-### Repository Knowledge
+### 3. Plugin Auditor
 
-Skills Powerkit understands:
+Produces a scored audit across eight categories: security, best practices, repository-standard compliance, marketplace compliance, git hygiene, MCP-specific checks, performance and UX.
 
-- **Two-catalog system**: marketplace.extended.json (source) → marketplace.json (generated)
-- **Directory structure**: plugins/[category]/[plugin-name]/
-- **Required files**: plugin.json, README.md, LICENSE
-- **Validation scripts**: ./scripts/validate-all.sh, check-frontmatter.py
-- **Sync command**: npm run sync-marketplace
-- **Valid categories**: 14 plugin categories
-- **CLAUDE.md standards**: All repository conventions
+- "Audit the security-scanner plugin"
+- "Is this plugin safe to publish?"
+
+### 4. Version Bumper
+
+Applies a semantic version bump to `plugin.json` and the catalog entry, regenerates `marketplace.json`, and confirms all three agree. Can prepare a git tag.
+
+- "Bump the security-scanner plugin to patch version"
+- "Release version 2.0.0 of plugin-name"
 
 ---
 
-## Example Conversations
+## Tool access
 
-### Creating a Plugin
+| Skill | Allowed tools |
+|-------|---------------|
+| Plugin Creator | Write, Read, Grep, Bash(cmd:*) |
+| Plugin Validator | Read, Grep, Bash(cmd:*) |
+| Plugin Auditor | Read, Grep, Bash(cmd:*) |
+| Version Bumper | Read, Write, Edit, Grep, Bash(cmd:*) |
 
-**You:** "I want to create a new testing plugin for Jest test generation"
-
-**Skills Powerkit:**
-
-1. Activates Plugin Creator skill
-2. "I'll create a testing plugin called 'jest-test-generator'. What should it include - commands, agents, or both?"
-
-**You:** "Both commands and agents"
-
-**Skills Powerkit:**
-
-```
-✅ Created plugin: jest-test-generator
-📁 Location: plugins/testing/jest-test-generator/
-📝 Files created:
-   - .claude-plugin/plugin.json
-   - README.md
-   - LICENSE
-   - commands/generate.md
-   - agents/jest-expert.md
-🔍 Validation: PASSED
-📦 Marketplace: UPDATED (synced)
-✨ Ready to customize and commit!
-```
-
-### Validating a Plugin
-
-**You:** "Check if my jest-test-generator plugin is valid"
-
-**Skills Powerkit:**
-
-```
-🔍 PLUGIN VALIDATION REPORT
-Plugin: jest-test-generator
-
-✅ PASSED (9/10)
-- Required files present
-- Valid plugin.json
-- Proper frontmatter
-- Marketplace entry exists
-- No security issues
-
-⚠️ WARNINGS (1)
-- 1 script missing execute permission
-  Fix: chmod +x scripts/generate.sh
-
-OVERALL: PASSED with warnings
-```
+The validator and the auditor are not granted the Write or Edit tools.
 
 ---
 
-## Integration with Repository Workflow
+## What the validation enforces
 
-### Works With Existing Tools
+`/create-plugin` and the Plugin Creator generate skills that are meant to pass the marketplace tier of the repository validator:
 
-Skills Powerkit **enhances** existing tools:
+- A description with a "Use when ..." phrase and a "Trigger with ..." phrase, in third person
+- Scoped Bash permissions such as `Bash(git:*)`, never bare `Bash`
+- The required body sections: Overview, Prerequisites, Instructions, Output, Error Handling, Examples, Resources
+- Numbered, non-empty instructions and a body under 500 lines
+- A kebab-case name that matches the folder, and a semver version
 
-- Uses `./scripts/validate-all.sh` under the hood
-- Calls `npm run sync-marketplace` automatically
-- Validates with `jq` and `python3 scripts/check-frontmatter.py`
-- Follows same standards as CI/CD
+Run the validator yourself at any time from the repository root:
 
-### CI/CD Compatibility
+```bash
+python3 scripts/validate-skills-schema.py --marketplace plugins/[category]/[plugin-name]/
+```
 
-Skills run the **same checks as GitHub Actions**:
+The bundled `skills/plugin-validator/scripts/validate_plugin_marketplace.py` is a thin wrapper around that same script, kept for older instructions that call it.
 
-- `.github/workflows/validate-plugins.yml` checks
-- Security scans match CI patterns
-- Validation matches CI requirements
-- **Fix issues before CI fails**
+---
+
+## Repository knowledge the skills rely on
+
+- **Two catalogs**: `.claude-plugin/marketplace.extended.json` is the source you edit; `.claude-plugin/marketplace.json` is generated and never edited by hand
+- **Sync command**: `pnpm run sync-marketplace`
+- **Layout**: `plugins/[category]/[plugin-name]/` with `.claude-plugin/plugin.json`, `README.md` and `LICENSE`
+- **Validator**: `scripts/validate-skills-schema.py`, the same script CI runs
 
 ---
 
 ## Requirements
 
-- Claude Code CLI with Skills support (October 2025+)
-- Working in `claude-code-plugins` repository
-- Node.js for `npm run sync-marketplace`
-- Python 3 for frontmatter validation
-- `jq` for JSON validation
-
----
-
-## Pro Tips
-
-### 💡 Tip 1: Chain Skills
-
-Say: "Create a security plugin, validate it, and add to marketplace"
-→ All 3 skills activate automatically in sequence
-
-### 💡 Tip 2: Pre-Commit Check
-
-Say: "Is everything ready to commit?"
-→ Validator runs comprehensive check
-
-### 💡 Tip 3: Quality Assurance
-
-Say: "Full audit for featured plugin status"
-→ Auditor runs with higher quality thresholds
-
-### 💡 Tip 4: Version Releases
-
-Say: "Bump to minor and update marketplace"
-→ Version Bumper + Marketplace Manager work together
+- Claude Code with Agent Skills support
+- A checkout of the marketplace repository, with Node.js and `pnpm` for the sync command
+- Python 3 with PyYAML for the validator
+- `jq` for JSON checks
 
 ---
 
 ## Troubleshooting
 
-### "Skills not activating"
+### A skill does not activate
 
-- Ensure you're in claude-code-plugins repository
-- Check you said trigger keywords ("create plugin", "validate", etc.)
-- Verify Skills Powerkit is installed: `/plugin list`
+Confirm the plugin is installed with `/plugin list`, and phrase the request with the task in it ("create a plugin", "validate", "audit", "bump version").
 
-### "Marketplace sync fails"
+### Marketplace sync fails
 
-- Run manually: `npm run sync-marketplace`
-- Check marketplace.extended.json syntax with `jq`
-- Verify no duplicate plugin names
+Run `pnpm run sync-marketplace` yourself and read the error. Check `.claude-plugin/marketplace.extended.json` with `jq empty`, and look for a duplicate plugin name.
 
-### "Validation fails"
+### Validation fails
 
-- Check error message for specific issue
-- Run: `./scripts/validate-all.sh plugins/your-plugin/`
-- Fix reported issues
+Run the validator command above against the plugin directory. Each error names the file and the rule.
 
 ---
 
 ## Contributing
 
-Found a bug or want to improve Skills Powerkit?
-
-**Report issues:** https://github.com/jeremylongshore/claude-code-plugins/issues
-
-**Improve skills:** Fork, enhance SKILL.md files, submit PR
-
----
+Report issues at https://github.com/jeremylongshore/claude-code-plugins/issues. To improve a skill, edit its `SKILL.md` and open a pull request.
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) file
-
----
-
-## Learn More
-
-- **Agent Skills Documentation:** https://docs.claude.com/en/docs/claude-code/skills
-- **Plugin Guide:** https://docs.claude.com/en/docs/claude-code/plugins
-- **Repository CLAUDE.md:** View CLAUDE.md
-
----
+MIT. See [LICENSE](LICENSE).
 
 ## Changelog
 
-### v1.0.0 (2025-10-16)
-
-- Initial release
-- 5 repository-specific Agent Skills
-- Plugin Creator, Validator, Marketplace Manager, Auditor, Version Bumper
-- Optimized for claude-code-plugins workflow
-- Auto-invoked based on conversation context
-
----
-
-**Ready to supercharge your plugin development workflow?**
-
-```bash
-/plugin install skills-powerkit@claude-code-plugins-plus
-```
-
-Then just start working on plugins - the skills will help automatically! 🚀
+See [CHANGELOG.md](CHANGELOG.md).

@@ -31,6 +31,12 @@
             "command": "bd codex-hook SessionStart",
             "statusMessage": "Loading Beads context",
             "type": "command"
+          },
+          {
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/hooks/session-start.mjs\" --host codex",
+            "statusMessage": "Checking for plaintext MCP credentials",
+            "timeout": 10,
+            "type": "command"
           }
         ],
         "matcher": "startup|resume|clear"

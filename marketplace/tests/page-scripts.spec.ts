@@ -21,15 +21,17 @@ async function recordClipboard(page: Page) {
 }
 
 test.describe('page scripts', () => {
-  test('skill page: install command copies its data-copy text', async ({ page }) => {
+  test('skill page: Copy button copies the install command', async ({ page }) => {
     await recordClipboard(page);
     await page.goto('/skills/');
     const href = await page.locator('.skills-grid a[href^="/skills/"]').first().getAttribute('href');
     await page.goto(href!);
-    const cmd = page.locator('.install-command[data-copy]').first();
-    const text = await cmd.getAttribute('data-copy');
-    await cmd.click();
-    await expect(cmd).toHaveText('Copied to clipboard!');
+    const btn = page.locator('.install-steps .copy-btn[data-step="install"]');
+    const text = await btn.getAttribute('data-copy');
+    expect(text).toMatch(/^\/plugin install \S+@claude-code-plugins-plus$/);
+    await expect(page.locator('.install-steps [data-install-primary]')).toHaveText(text!);
+    await btn.click();
+    await expect(btn).toHaveText('Copied');
     expect(await page.evaluate(() => (window as unknown as { __copied: string[] }).__copied)).toEqual([text]);
   });
 
@@ -60,13 +62,16 @@ test.describe('page scripts', () => {
 
   test('community: contributor card expands and collapses', async ({ page }) => {
     await page.goto('/community/');
+    // The disclosure state lives on the card's header button, not the card:
+    // the card holds plugin links, so it must not itself be a control.
     const card = page.locator('.contributor-card').first();
+    const toggle = card.locator('.contributor-toggle');
     await card.scrollIntoViewIfNeeded();
-    const before = await card.getAttribute('aria-expanded');
+    const before = await toggle.getAttribute('aria-expanded');
     await card.locator('.contributor-name').click();
-    await expect(card).toHaveAttribute('aria-expanded', before === 'true' ? 'false' : 'true');
-    await card.press('Enter');
-    await expect(card).toHaveAttribute('aria-expanded', before === 'true' ? 'true' : 'false');
+    await expect(toggle).toHaveAttribute('aria-expanded', before === 'true' ? 'false' : 'true');
+    await toggle.press('Enter');
+    await expect(toggle).toHaveAttribute('aria-expanded', before === 'true' ? 'true' : 'false');
   });
 
   test('collections: killer skill card opens its link', async ({ page, context }) => {
@@ -103,7 +108,7 @@ test.describe('page scripts', () => {
   });
 
   for (const path of ['/explore/', '/skills/']) {
-    test(`${path} search works when the Fuse.js CDN is unavailable`, async ({ page }) => {
+    test(`${path} search works when a third-party CDN is unavailable`, async ({ page }) => {
       // Refuse the former runtime dependency before navigation: a CDN outage
       // must not prevent the page module from loading its same-origin index.
       await page.route('https://cdn.jsdelivr.net/**', (route) => route.abort('failed'));
@@ -116,9 +121,16 @@ test.describe('page scripts', () => {
       const search = page.locator(path === '/explore/' ? '#main-search' : '#search-input');
       const cards = page.locator(path === '/explore/' ? '.pcard' : '.skills-grid a[href^="/skills/"]');
       await expect(cards.first()).toBeVisible();
-      const before = await cards.count();
+      // The first page holds 60 cards before and after a broad query, so the
+      // proof that search ran is the result total, not the card count.
+      const info = page.locator(path === '/explore/' ? '#results-info' : '#results-count');
+      const total = (text: string) => Number((text.match(/of ([\d,]+)/)?.[1] ?? '0').replace(/,/g, ''));
+      const before = total((await info.textContent()) ?? '');
+      expect(before).toBeGreaterThan(0);
       await search.fill('kubernetes');
-      await expect.poll(async () => cards.count()).toBeLessThan(before);
+      const matched = (text: string) => Number((text.match(/Showing ([\d,]+)/)?.[1] ?? '0').replace(/,/g, ''));
+      await expect.poll(async () => matched((await info.textContent()) ?? '')).toBeLessThan(before);
+      expect(matched((await info.textContent()) ?? '')).toBeGreaterThan(0);
       expect(await cards.count()).toBeGreaterThan(0);
       expect(cdn).toEqual([]);
     });

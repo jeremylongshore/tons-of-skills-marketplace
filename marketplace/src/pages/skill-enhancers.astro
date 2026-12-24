@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const seo = {
   title: "Skill Enhancers - AI Automation Plugins for Claude Code Tools",
   description: "Discover Skill Enhancer plugins that extend Claude's AI capabilities with automation. Convert research to GitHub issues, Slack digests, and production code.",
-  canonical: "https://tonsofskills.com/skill-enhancers",
+  canonical: "https://tonsofskills.com/skill-enhancers/",
   keywords: "Claude Skill Enhancers, AI automation plugins, Claude Code extensions, web search to GitHub, research automation, AI developer tools, Claude AI plugins, workflow automation",
   ogImage: "https://tonsofskills.com/images/skill-enhancers-og-image.png",
   twitterImage: "https://tonsofskills.com/images/skill-enhancers-twitter-card.png",
@@ -33,7 +33,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 3,
       "name": "Skill Enhancers",
-      "item": "https://tonsofskills.com/skill-enhancers"
+      "item": "https://tonsofskills.com/skill-enhancers/"
     }
   ]
 };
@@ -43,7 +43,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   "name": "Skill Enhancers - Claude Code Plugins",
   "description": "AI automation plugins that extend Claude's Skills with workflow automation. Convert research to actionable outputs like GitHub issues, Slack digests, and production code.",
-  "url": "https://tonsofskills.com/skill-enhancers",
+  "url": "https://tonsofskills.com/skill-enhancers/",
   "mainEntity": {
     "@type": "ItemList",
     "name": "Skill Enhancer Plugins",
@@ -282,7 +282,7 @@ const collectionSchema = {
 
           <div class="install-section">
             <h4 class="install-title">Installation</h4>
-            <pre class="install-code"><code># Add marketplace
+            <pre tabindex="0" class="install-code"><code># Add marketplace
 /plugin marketplace add jeremylongshore/claude-code-plugins
 
 # Install plugin
@@ -518,7 +518,7 @@ const collectionSchema = {
           <div class="step-number">2</div>
           <div class="step-content">
             <h3 class="step-title">Add Marketplace</h3>
-            <pre class="step-code"><code>/plugin marketplace add jeremylongshore/claude-code-plugins</code></pre>
+            <pre class="step-code" tabindex="0"><code>/plugin marketplace add jeremylongshore/claude-code-plugins</code></pre>
           </div>
         </div>
 
@@ -526,7 +526,7 @@ const collectionSchema = {
           <div class="step-number">3</div>
           <div class="step-content">
             <h3 class="step-title">Install Free Plugin</h3>
-            <pre class="step-code"><code>/plugin install web-to-github-issue@claude-code-plugins-plus</code></pre>
+            <pre class="step-code" tabindex="0"><code>/plugin install web-to-github-issue@claude-code-plugins-plus</code></pre>
           </div>
         </div>
 
@@ -534,7 +534,7 @@ const collectionSchema = {
           <div class="step-number">4</div>
           <div class="step-content">
             <h3 class="step-title">Configure</h3>
-            <pre class="step-code"><code>export GITHUB_TOKEN=ghp_your_token_here
+            <pre class="step-code" tabindex="0"><code>export GITHUB_TOKEN=ghp_your_token_here
 export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
           </div>
         </div>
@@ -543,7 +543,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
           <div class="step-number">5</div>
           <div class="step-content">
             <h3 class="step-title">Use It!</h3>
-            <pre class="step-code"><code>claude: "research Docker security and create a ticket"</code></pre>
+            <pre class="step-code" tabindex="0"><code>claude: "research Docker security and create a ticket"</code></pre>
           </div>
         </div>
       </div>
@@ -568,7 +568,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .hero {
     padding: 6rem 1rem 4rem;
     background: var(--panel);
-    border-bottom: 1px solid var(--brand-light-gray);
+    border-bottom: 1px solid var(--rule);
   }
 
   .hero-title {
@@ -581,7 +581,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
 
   .hero-description {
     font-size: 1.25rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     text-align: center;
     max-width: 50rem;
     margin: 0 auto 3rem;
@@ -598,8 +598,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
 
   .btn-primary {
     padding: 1rem 2rem;
-    background: var(--primary); color: #0a0a0c;
-    color: #0a0a0c;
+    background: var(--primary);
+    color: var(--bg);
     border-radius: 0;
     font-weight: 600;
     font-size: 1rem;
@@ -628,7 +628,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .btn-secondary:hover {
-    background: oklch(67.242% 0.1308 38.76 / 0.1);
+    background: var(--signal-tint);
     transform: translateY(-2px);
   }
 
@@ -646,7 +646,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .stat-value {
     font-size: 3rem;
     font-weight: 800;
-    background: var(--primary); color: #0a0a0c;
+    background: var(--primary);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -655,7 +655,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
 
   .stat-label {
     font-size: 0.875rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-top: 0.5rem;
   }
 
@@ -667,7 +667,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .section-use-cases,
   .section-install {
     padding: 4rem 1rem;
-    border-bottom: 1px solid var(--brand-light-gray);
+    border-bottom: 1px solid var(--rule);
   }
 
   .section-title {
@@ -675,12 +675,12 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-weight: 700;
     text-align: center;
     margin-bottom: 1.5rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .section-intro {
     font-size: 1.125rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     text-align: center;
     max-width: 45rem;
     margin: 0 auto 3rem;
@@ -696,8 +696,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .concept-card {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
     text-align: center;
@@ -714,11 +714,11 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .concept-description {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     line-height: 1.6;
   }
 
@@ -733,8 +733,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .flow-step {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
     flex: 1;
@@ -745,8 +745,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .flow-number {
     width: 3rem;
     height: 3rem;
-    background: var(--primary); color: #0a0a0c;
-    color: #0a0a0c;
+    background: var(--primary);
+    color: var(--bg);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -760,11 +760,11 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .flow-description {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-bottom: 1rem;
     line-height: 1.6;
   }
@@ -772,18 +772,18 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .flow-example {
     display: block;
     padding: 0.75rem;
-    background: var(--brand-light-gray);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--rule);
+    border: 1px solid var(--rule);
     border-radius: 0;
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--primary);
+    color: var(--ink);
     overflow-x: auto;
   }
 
   .flow-arrow {
     font-size: 2rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-weight: 700;
   }
 
@@ -809,12 +809,12 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.75rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .featured-description {
     font-size: 1.125rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     line-height: 1.6;
     margin-bottom: 2rem;
   }
@@ -830,12 +830,12 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .install-section {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
     margin-top: 2rem;
@@ -845,12 +845,12 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .install-code {
-    background: var(--brand-dark);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--bg);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 1rem;
     margin-bottom: 1.5rem;
@@ -860,7 +860,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .install-code code {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--primary);
+    color: var(--ink);
     background: transparent;
     border: none;
     padding: 0;
@@ -873,8 +873,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .demo-card {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 1.5rem;
   }
@@ -890,30 +890,30 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     align-items: center;
     margin-bottom: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--brand-light-gray);
+    border-bottom: 1px solid var(--rule);
   }
 
   .demo-label {
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
   }
 
   .demo-time {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
   }
 
   .demo-time-saved {
-    color: var(--primary);
+    color: var(--ink);
     font-weight: 600;
   }
 
   .demo-steps {
     list-style: decimal;
     padding-left: 1.5rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     line-height: 1.8;
   }
 
@@ -926,8 +926,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .premium-card {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
     transition: all var(--transition-base);
@@ -951,12 +951,12 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
     font-family: var(--font-mono);
   }
 
   .premium-description {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     line-height: 1.6;
     margin-bottom: 1.5rem;
   }
@@ -969,7 +969,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
 
   .premium-features li {
     padding: 0.5rem 0;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     padding-left: 1.5rem;
     position: relative;
   }
@@ -986,21 +986,21 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     text-align: center;
     margin-top: 3rem;
     padding: 2rem;
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
   }
 
   .sponsor-text {
     font-size: 1.125rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-bottom: 1.5rem;
   }
 
   .btn-sponsor {
     padding: 1rem 2rem;
-    background: var(--primary); color: #0a0a0c;
-    color: #0a0a0c;
+    background: var(--primary);
+    color: var(--bg);
     border-radius: 0;
     font-weight: 600;
     font-size: 1rem;
@@ -1021,8 +1021,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .use-case-card {
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
   }
@@ -1030,8 +1030,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .use-case-number {
     width: 2.5rem;
     height: 2.5rem;
-    background: var(--primary); color: #0a0a0c;
-    color: #0a0a0c;
+    background: var(--primary);
+    color: var(--bg);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1045,11 +1045,11 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .use-case-scenario {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-bottom: 1.5rem;
     line-height: 1.6;
   }
@@ -1067,8 +1067,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   }
 
   .comparison-item {
-    background: var(--brand-dark);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--bg);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 1.5rem;
   }
@@ -1081,14 +1081,14 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .comparison-label {
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-bottom: 1rem;
   }
 
   .comparison-steps {
     list-style: disc;
     padding-left: 1.5rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     margin-bottom: 1rem;
     line-height: 1.8;
   }
@@ -1096,15 +1096,15 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .comparison-time {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     padding: 0.5rem 1rem;
-    border: 1px solid var(--rule, var(--brand-light-gray));
+    border: 1px solid var(--rule);
     border-radius: 0;
     display: inline-block;
   }
 
   .comparison-time-saved {
-    color: var(--primary);
+    color: var(--ink);
     font-weight: 600;
   }
 
@@ -1119,8 +1119,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .step-card {
     display: flex;
     gap: 1.5rem;
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 2rem;
   }
@@ -1128,8 +1128,8 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .step-number {
     width: 3rem;
     height: 3rem;
-    background: var(--primary); color: #0a0a0c;
-    color: #0a0a0c;
+    background: var(--primary);
+    color: var(--bg);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -1147,19 +1147,19 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    color: var(--brand-dark);
+    color: var(--ink);
   }
 
   .step-list {
     list-style: disc;
     padding-left: 1.5rem;
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     line-height: 1.8;
   }
 
   .step-code {
-    background: var(--brand-dark);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--bg);
+    border: 1px solid var(--rule);
     border-radius: 0;
     padding: 1rem;
     overflow-x: auto;
@@ -1168,7 +1168,7 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
   .step-code code {
     font-family: var(--font-mono);
     font-size: 0.875rem;
-    color: var(--primary);
+    color: var(--ink);
     background: transparent;
     border: none;
     padding: 0;
@@ -1178,23 +1178,24 @@ export GITHUB_DEFAULT_REPO=owner/repo</code></pre>
     text-align: center;
     margin-top: 3rem;
     padding: 2rem;
-    background: var(--brand-light);
-    border: 1px solid var(--brand-light-gray);
+    background: var(--panel-2);
+    border: 1px solid var(--rule);
     border-radius: 0;
   }
 
   .help-text {
-    color: var(--brand-mid-gray);
+    color: var(--ink-2);
     font-size: 1rem;
   }
 
   .help-text a {
-    color: var(--primary);
+    color: var(--ink);
     text-decoration: underline;
+    text-decoration-color: var(--primary);
   }
 
   .help-text a:hover {
-    color: var(--primary-light);
+    color: var(--ink-2);
   }
 
   /* Responsive Adjustments */

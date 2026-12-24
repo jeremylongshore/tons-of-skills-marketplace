@@ -14,7 +14,7 @@ description: 'Configure Supabase local development with the CLI, Docker, and mig
   '
 allowed-tools: Read, Write, Edit, Bash(npx:*), Bash(supabase:*), Bash(docker:*), Bash(curl:*),
   Grep
-version: 1.55.0
+version: 1.57.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -130,7 +130,7 @@ begin
   values (new.id, new.raw_user_meta_data->>'username');
   return new;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = '';
 
 create trigger on_auth_user_created
   after insert on auth.users
@@ -313,4 +313,4 @@ curl -X POST http://localhost:54321/functions/v1/hello-world \
 
 ## Next Steps
 
-Proceed to `supabase-sdk-patterns` for production-ready client initialization, typed queries, and real-time subscriptions.
+Rebuild the disposable local database from committed migrations and synthetic seed data, then verify the application can authenticate and perform its intended queries. Confirm that the diff contains no local credentials or production data before review. Use `supabase-sdk-patterns` for typed client initialization; remote deployment remains a separate approval and target-selection step.

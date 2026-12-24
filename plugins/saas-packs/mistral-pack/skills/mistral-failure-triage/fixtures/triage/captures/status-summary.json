@@ -1,0 +1,114 @@
+{
+  "_synthetic": true,
+  "page": {
+    "id": "SYNTHETIC-page",
+    "name": "Mistral AI (SYNTHETIC copy)",
+    "url": "https://status.mistral.ai",
+    "time_zone": "Etc/UTC",
+    "updated_at": "2026-12-15T15:04:00.000Z"
+  },
+  "components": [
+    {
+      "id": "SYNTHETIC-comp-01",
+      "name": "Completion API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-02",
+      "name": "Embedding API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-03",
+      "name": "OCR API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-04",
+      "name": "Agents API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-05",
+      "name": "Conversations API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-06",
+      "name": "Fine-Tuning API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-07",
+      "name": "Audio API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-08",
+      "name": "Integrations API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-09",
+      "name": "Files API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-10",
+      "name": "Batch API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-11",
+      "name": "Workflows API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-12",
+      "name": "Console",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-13",
+      "name": "Prompts API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-14",
+      "name": "Responses API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-15",
+      "name": "Skills API",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    },
+    {
+      "id": "SYNTHETIC-comp-16",
+      "name": "Vibe",
+      "status": "operational",
+      "updated_at": "2026-12-15T14:45:00.000Z"
+    }
+  ],
+  "incidents": [],
+  "scheduled_maintenances": [],
+  "status": {
+    "indicator": "none",
+    "description": "All Systems Operational"
+  }
+}

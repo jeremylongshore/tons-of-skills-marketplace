@@ -26,16 +26,22 @@ const DIST_DIR = join(__dirname, '../dist');
 // Known broken links to ignore (pre-existing issues, tracked separately)
 const KNOWN_ISSUES = [];
 
-// Seed pages to scan for internal links
-const SEED_PAGES = [
-  'index.html',
-  'playbooks/index.html',
-  'explore/index.html',
-  'skills/index.html',
-  'cowork/index.html',
-  'research/index.html',
-  'docs/index.html',
-];
+// Every built page is scanned, except skill and plugin detail pages: those
+// are crawled in full by validate-detail-page-links.mjs. A fixed seed list is
+// how whole families (playbooks, learn, research, changelog, blog) went
+// unchecked.
+function builtPages(dir, base = '') {
+  const pages = [];
+  if (!existsSync(dir)) return pages;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const relativePath = base ? `${base}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) pages.push(...builtPages(join(dir, entry.name), relativePath));
+    else if (entry.name.endsWith('.html')) pages.push(relativePath);
+  }
+  return pages;
+}
+const DETAIL_PAGE = /^(skills|plugins)\/[^/]+\/index\.html$/;
+const SEED_PAGES = builtPages(DIST_DIR).filter((page) => !DETAIL_PAGE.test(page)).sort();
 
 console.log('🔗 Validating internal links...\n');
 

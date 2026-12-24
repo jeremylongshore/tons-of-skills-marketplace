@@ -193,10 +193,10 @@ test('Topic-column and later prose links cannot grant authority', () => {
 test('live repository has only linked effective claimants', () => {
   const result = scanRepository(repositoryRoot);
   deepEqual(result.findings, []);
-  // 16 after the certification standard joined the public authority index;
+  // 17 after the skill build method (845) joined the public authority index;
   // this intentionally tracks the governed STANDARDS.md table, not an old
   // historical snapshot of the authority graph.
-  equal(result.canonicalLinks.size, 16);
+  equal(result.canonicalLinks.size, 17);
   deepEqual(result.claimants.map((item) => item.path).sort(), [
     '000-docs/6767-b-SPEC-DR-STND-claude-skills-standard.md',
     '000-docs/727-AT-ARCH-master-modernization-blueprint.md',
@@ -204,6 +204,7 @@ test('live repository has only linked effective claimants', () => {
     '000-docs/806-AT-ARCH-cross-repo-authority-contract.md',
     '000-docs/807-DR-STND-evaluation-evidence.md',
     '000-docs/808-DR-STND-certification-standard.md',
+    '000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md',
   ]);
   equal(
     result.claimants.find((item) => item.path.startsWith('000-docs/727-')).kind,

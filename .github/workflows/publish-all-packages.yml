@@ -185,6 +185,7 @@ jobs:
     environment: npm-production
     outputs:
       publication_report: ${{ steps.publish.outputs.publication_report }}
+      sbom_artifact_id: ${{ steps.sbom-files.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -194,6 +195,24 @@ jobs:
         with:
           node-version: 22
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Setup pnpm for the frozen publication dependency graph
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
+
+      - name: Install only selected publication workspaces without lifecycle scripts
+        env:
+          PACKAGES_JSON: ${{ needs.enumerate.outputs.packages_json }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PACKAGES_JSON" | jq -er 'if type == "array" and length > 0 and all(.[]; (.dir | type) == "string") then .[].dir else error("invalid publication workspaces") end' > /tmp/publication-directories.txt
+          filters=()
+          while read -r directory; do
+            [[ "$directory" =~ ^(plugins|packages)/[A-Za-z0-9_./-]+$ ]]
+            [[ "$directory" != *..* ]]
+            filters+=(--filter "./${directory}...")
+          done < /tmp/publication-directories.txt
+          test "${#filters[@]}" -gt 0
+          pnpm install --frozen-lockfile --ignore-scripts "${filters[@]}"
 
       - name: Publish every package (skip already-published versions)
         id: publish
@@ -246,12 +265,6 @@ jobs:
           echo "  published: $PUBLISHED"
           echo "  skipped (already on npm): $SKIPPED"
           echo "  failed: $FAILED"
-          if [ "$FAILED" -gt 0 ]; then
-            echo ""
-            echo "Failed packages (investigate individually):"
-            printf '  - %s\n' "${FAIL_NAMES[@]}"
-            exit 1
-          fi
           if [ "$PUBLISHED" -gt 0 ]; then
             printf '%s' "$PUBLISHED_JSON" > /tmp/completed-publications.json
             node scripts/build-publication-report.mjs \
@@ -261,10 +274,28 @@ jobs:
             echo "publication_report=$(jq -c . /tmp/publication-report.json)" >> "$GITHUB_OUTPUT"
           fi
 
+          if [ "$FAILED" -gt 0 ]; then
+            echo ""
+            echo "Failed packages (investigate individually):"
+            printf '  - %s\n' "${FAIL_NAMES[@]}"
+            exit 1
+          fi
+
+      - name: Hand off completed publication SBOM bytes
+        id: sbom-files
+        if: ${{ always() && steps.publish.outputs.publication_report != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: publication-sboms-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publication-sboms/*.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: false
+
   emit-publication-evidence:
     name: Emit signed evidence for every completed mass publication
     needs: [guard, publish]
-    if: ${{ needs.publish.result == 'success' && needs.publish.outputs.publication_report != '' }}
+    if: ${{ always() && needs.publish.outputs.publication_report != '' && needs.publish.outputs.sbom_artifact_id != '' }}
     uses: ./.github/workflows/emit-publication-evidence.yml
     permissions:
       actions: read
@@ -274,3 +305,4 @@ jobs:
     with:
       source_sha: ${{ needs.guard.outputs.sha }}
       publication_report: ${{ needs.publish.outputs.publication_report }}
+      sbom_artifact_id: ${{ needs.publish.outputs.sbom_artifact_id }}

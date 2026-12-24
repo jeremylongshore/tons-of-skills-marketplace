@@ -1,0 +1,11 @@
+{
+  "object": "list",
+  "data": [
+    {"id": "mistral-small-2603", "object": "model", "owned_by": "mistralai", "aliases": ["mistral-small-latest"], "description": "SYNTHETIC", "capabilities": {"completion_chat": true, "function_calling": true}, "deprecation": null, "deprecation_replacement_model": null},
+    {"id": "codestral-2508", "object": "model", "owned_by": "mistralai", "aliases": ["codestral-latest"], "description": "SYNTHETIC", "capabilities": {"completion_chat": true, "completion_fim": true}, "deprecation": "2026-12-31T00:00:00Z", "deprecation_replacement_model": null},
+    {"id": "mistral-medium-latest", "object": "model", "owned_by": "mistralai", "aliases": [], "description": "SYNTHETIC", "capabilities": {"completion_chat": true}, "deprecation": "2027-04-30T00:00:00Z", "deprecation_replacement_model": null},
+    {"id": "mistral-large-latest", "object": "model", "owned_by": "mistralai", "aliases": [], "description": "SYNTHETIC", "capabilities": {"completion_chat": true}, "deprecation": null, "deprecation_replacement_model": null},
+    {"id": "mistral-embed-2312", "object": "model", "owned_by": "mistralai", "aliases": ["mistral-embed"], "description": "SYNTHETIC", "capabilities": {"completion_chat": false}, "deprecation": null, "deprecation_replacement_model": null},
+    {"id": "mistral-moderation-2603", "object": "model", "owned_by": "mistralai", "aliases": [], "description": "SYNTHETIC", "capabilities": {"moderation": true}, "deprecation": null, "deprecation_replacement_model": null}
+  ]
+}

@@ -1,0 +1,275 @@
+---
+// The one install block. Every page that tells a visitor how to install a
+// plugin renders this, so the steps and syntax cannot drift apart again.
+// Commands come from src/lib/install.ts.
+import {
+  addMarketplaceCommand,
+  installCommand,
+  uninstallCommand,
+  skillInvocation,
+  LIST_COMMAND,
+  RELOAD_COMMAND,
+} from '../lib/install.js';
+
+interface Props {
+  plugin: string;
+  /** Analytics source for the copy event, for example "plugin_detail". */
+  source: string;
+  /** A skill inside the plugin, used for the "try it" line. */
+  skill?: string;
+  /** Link to the plugin's source, shown beside the trust note. */
+  sourceUrl?: string;
+  heading?: string;
+}
+
+const { plugin, source, skill, sourceUrl, heading = 'Install' } = Astro.props;
+// A skill is called by its declared name; show the example only when that
+// name is a plain identifier, so the page never prints an unusable command.
+const example = skill && /^[a-z0-9][a-z0-9-]*$/.test(skill) ? skillInvocation(plugin, skill) : null;
+const add = addMarketplaceCommand('session');
+const install = installCommand(plugin, 'session');
+const terminal = [addMarketplaceCommand('terminal'), installCommand(plugin, 'terminal')];
+const projectScope = `${installCommand(plugin, 'terminal')} --scope project`;
+const remove = uninstallCommand(plugin, 'session');
+---
+
+<section class="install-steps" data-install-plugin={plugin} data-install-source={source} aria-labelledby={`install-${plugin}`}>
+  <h2 id={`install-${plugin}`}>{heading}</h2>
+  <p class="install-pre">
+    You need <a href="https://code.claude.com/docs/en/overview" rel="noopener noreferrer">Claude Code</a>. Type these in a Claude Code session,
+    not in your shell.
+  </p>
+
+  <ol class="install-list">
+    <li>
+      <p class="install-step-title">Add this marketplace <span class="install-once">once per computer</span></p>
+      <div class="install-box">
+        <code class="install-command">{add}</code>
+        <button type="button" class="copy-btn" data-copy={add} data-step="add-marketplace" aria-label="Copy the add-marketplace command">Copy</button>
+      </div>
+    </li>
+    <li>
+      <p class="install-step-title">Install <strong>{plugin}</strong></p>
+      <div class="install-box">
+        <code class="install-command" data-install-primary>{install}</code>
+        <button type="button" class="copy-btn" data-copy={install} data-step="install" aria-label={`Copy the install command for ${plugin}`}>Copy</button>
+      </div>
+    </li>
+    <li>
+      <p class="install-step-title">Check that it loaded</p>
+      <p class="install-note">
+        If the install message asks for it, run <code>{RELOAD_COMMAND}</code>. Then open <code>/plugin</code> and look under Installed.
+        {example && (
+          <>
+            Its skills are called by name, for example <code>{example}</code>.
+          </>
+        )}
+      </p>
+    </li>
+  </ol>
+
+  <details class="install-more">
+    <summary>Terminal, one project only, and removing it</summary>
+    <dl>
+      <dt>From a terminal instead of a session</dt>
+      <dd>
+        {terminal.map((command) => <code class="install-line">{command}</code>)}
+        <span class="install-note">Check with <code>{LIST_COMMAND}</code>.</span>
+      </dd>
+      <dt>Install for one project instead of your whole account</dt>
+      <dd>
+        <code class="install-line">{projectScope}</code>
+        <span class="install-note">The default scope is your user account. The scopes are user, project and local.</span>
+      </dd>
+      <dt>Remove it</dt>
+      <dd><code class="install-line">{remove}</code></dd>
+    </dl>
+  </details>
+
+  <p class="install-trust">
+    Plugins can run code on your computer with access to your files and shell. Read what you install.
+    {sourceUrl && <a class="source-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">Read this plugin's source</a>}
+  </p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.install-steps').forEach((block) => {
+    block.querySelectorAll<HTMLButtonElement>('.copy-btn[data-copy]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const label = button.textContent;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+          button.textContent = 'Copied';
+          button.classList.add('copied');
+          (window as any).trackEvent?.('install_copied', {
+            plugin_name: block.dataset.installPlugin ?? '',
+            source: block.dataset.installSource ?? '',
+            step: button.dataset.step ?? '',
+          });
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+        setTimeout(() => {
+          button.textContent = label;
+          button.classList.remove('copied');
+        }, 2000);
+      });
+    });
+  });
+</script>
+
+<style>
+  .install-steps {
+    margin-bottom: 2.5rem;
+  }
+  .install-pre,
+  .install-note,
+  .install-trust {
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .install-pre {
+    margin-bottom: 1rem;
+  }
+  .install-list {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .install-list > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  .install-list > li::before {
+    content: counter(step);
+    grid-row: span 2;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule-bright);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+  .install-list > li > * {
+    grid-column: 2;
+  }
+  .install-step-title {
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 2rem;
+  }
+  .install-once {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--rule-bright);
+    color: var(--ink-2);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .install-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--rule-bright);
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  .install-command {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink);
+    user-select: all;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .copy-btn {
+    flex: none;
+    min-height: 44px;
+    min-width: 64px;
+    background: var(--panel-2);
+    border: 1px solid var(--rule-bright);
+    border-radius: 0;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .copy-btn:hover,
+  .copy-btn:focus-visible {
+    border-color: var(--signal-edge);
+  }
+  .copy-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .copy-btn.copied {
+    border-color: var(--positive);
+  }
+  .install-more {
+    border: 1px solid var(--rule);
+    padding: 0.25rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .install-more summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+  .install-more dl {
+    margin: 0.5rem 0 1rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .install-more dt {
+    color: var(--ink);
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+  }
+  .install-more dd {
+    margin: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .install-line {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 0.5rem 0.75rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .install-steps code:not(.install-command):not(.install-line) {
+    font-family: var(--font-mono);
+    color: var(--ink);
+  }
+  .install-steps a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .install-steps a:hover,
+  .install-steps a:focus-visible {
+    color: var(--signal);
+  }
+  .install-trust .source-link {
+    margin-left: 0.25rem;
+  }
+</style>

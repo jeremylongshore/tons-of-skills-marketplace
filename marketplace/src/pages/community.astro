@@ -1,6 +1,8 @@
 ---
+import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PluginCard from '../components/PluginCard.astro';
+import { installCommand } from '../lib/install.js';
 import PartnerBar from '../components/PartnerBar.astro';
 import searchIndex from '../data/unified-search-index.json';
 import spotlightData from '../data/spotlights.json';
@@ -137,9 +139,27 @@ function getContributionSummary(plugins: any[]): string {
       
     }
 
-    .contributor-card:focus-visible {
+    .contributor-toggle {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .contributor-toggle:focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
+    }
+
+    .contributor-info,
+    .contributor-name,
+    .contributor-summary {
+      display: block;
     }
 
     .contributor-card.expanded {
@@ -204,8 +224,17 @@ function getContributionSummary(plugins: any[]): string {
       grid-template-rows: 1fr;
     }
 
+    .contributor-card.expanded .contributor-plugin-list {
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
     .contributor-plugin-list {
       overflow: hidden;
+      /* Collapsed rows are clipped to zero height; hide them from the tab
+         order and the accessibility tree too, after the collapse finishes. */
+      visibility: hidden;
+      transition: visibility 0s linear var(--duration-normal);
       margin-top: 1rem;
       border-top: 1px solid var(--border);
       padding-top: 0.75rem;
@@ -322,7 +351,7 @@ function getContributionSummary(plugins: any[]): string {
 
     .cta-btn-primary {
       background: var(--primary);
-      color: #0a0a0c;
+      color: var(--bg);
     }
 
     .cta-btn-primary:hover {
@@ -539,7 +568,7 @@ function getContributionSummary(plugins: any[]): string {
           const hasItemSkillCount = typeof itemSkillCount === 'number' && itemSkillCount > 0;
           return (
             <article class="hof-card">
-              {hasItemSkillCount && <span class="hof-skills" data-count-provenance="entity-local">{itemSkillCount.toLocaleString()} entity-local skills</span>}
+              {hasItemSkillCount && <span class="hof-skills" data-count-provenance="entity-local">{itemSkillCount.toLocaleString()} skills</span>}
               <div class="hof-top">
                 <span class="hof-grade">{item.grade}</span>
                 <span class="hof-week">{item.week}</span>
@@ -561,32 +590,33 @@ function getContributionSummary(plugins: any[]): string {
       </div>
     </div>
   )}
+  <CountProvenance classification="entity-local" />
 
   <!-- Contributors Section -->
   <div class="section-container">
     <h2 class="section-heading">Contributors</h2>
+    <CountProvenance classification="contributor-local" />
     <div class="contributors-grid">
-      {contributors.map(contrib => {
+      {contributors.map((contrib, contribIndex) => {
         const contributorPluginCount = contrib.plugins.length;
         return (
-        <div
-          class="contributor-card"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-          aria-label={`${contrib.name}, ${contributorPluginCount} plugins`}
-        >
-          <div class="contributor-header">
-            <div class="contributor-info">
-              <div class="contributor-name">{contrib.name}</div>
-              <div class="contributor-summary">{getContributionSummary(contrib.plugins)}</div>
-            </div>
-            <div class="contributor-count">
-              <span data-count-provenance="contributor-local">{contributorPluginCount.toLocaleString()} contributor-local plugin{contributorPluginCount !== 1 ? 's' : ''}</span>
-            </div>
+        <div class="contributor-card">
+          <button
+            type="button"
+            class="contributor-header contributor-toggle"
+            aria-expanded="false"
+            aria-controls={`contributor-plugins-${contribIndex}`}
+          >
+            <span class="contributor-info">
+              <span class="contributor-name">{contrib.name}</span>
+              <span class="contributor-summary">{getContributionSummary(contrib.plugins)}</span>
+            </span>
+            <span class="contributor-count">
+              <span data-count-provenance="contributor-local">{contributorPluginCount.toLocaleString()} plugin{contributorPluginCount !== 1 ? 's' : ''}</span>
+            </span>
             <span class="toggle-chevron" aria-hidden="true">&#9656;</span>
-          </div>
-          <div class="contributor-detail">
+          </button>
+          <div class="contributor-detail" id={`contributor-plugins-${contribIndex}`}>
             <div class="contributor-plugin-list">
               {contrib.plugins.map(p => (
                 <a href={`/plugins/${p.name}/`} class="contributor-plugin-row">
@@ -611,7 +641,7 @@ function getContributionSummary(plugins: any[]): string {
         <PluginCard
           name={plugin.displayName || plugin.name}
           description={plugin.description}
-          installCommand={`/plugin install ${plugin.name}@claude-code-plugins-plus`}
+          installCommand={installCommand(plugin.name)}
           author={plugin.author?.name || 'Community'}
           href={`/plugins/${plugin.name}/`}
         />
@@ -637,22 +667,22 @@ function getContributionSummary(plugins: any[]): string {
 
   <!-- Expand/Collapse Script -->
   <script>
+    // The card is a plain container; its header is a real <button> (a
+    // disclosure) so the plugin links inside are never nested in another
+    // interactive control. Enter and Space reach the button natively and its
+    // click bubbles here, so one listener serves mouse and keyboard; a click
+    // anywhere else on the card still toggles, as before.
     document.querySelectorAll('.contributor-card').forEach(function(card) {
-      function toggle(e) {
+      var button = card.querySelector('.contributor-toggle');
+      if (!button) return;
+
+      card.addEventListener('click', function(e) {
         // Don't toggle when clicking plugin links
         if (e.target.closest('a')) return;
 
         var expanded = card.classList.contains('expanded');
         card.classList.toggle('expanded', !expanded);
-        card.setAttribute('aria-expanded', String(!expanded));
-      }
-
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle(e);
-        }
+        button.setAttribute('aria-expanded', String(!expanded));
       });
     });
   </script>

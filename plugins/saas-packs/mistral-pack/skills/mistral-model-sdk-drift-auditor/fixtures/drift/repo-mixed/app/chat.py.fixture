@@ -1,0 +1,19 @@
+"""SYNTHETIC fixture: chat answers and summaries. Not real application code."""
+
+from mistralai.client import Mistral
+
+SUMMARY_MODEL = "mistral-medium-latest"
+DEFAULT_MODEL = "mistral-small-latest"
+
+
+def answer(client: Mistral, question: str):
+    return client.chat.complete(
+        model=DEFAULT_MODEL,
+        messages=[{"role": "user", "content": question}],
+        tools=[{"type": "web_search"}],
+        safe_prompt=True,
+    )
+
+
+def summarise(client: Mistral, text: str):
+    return client.chat.complete(model=SUMMARY_MODEL, messages=[{"role": "user", "content": text}])

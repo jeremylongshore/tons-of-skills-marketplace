@@ -29,6 +29,8 @@ export function buildReport(completed, { sbomDir }) {
         throw new Error(
           `publication name ${name} does not match ${packagePath} (${manifest.name})`,
         );
+      if (channel === 'npm' && facts.version !== manifest.version)
+        throw new Error('completed npm version does not match its package manifest');
       if (names.has(name)) throw new Error(`duplicate completed publication ${name}`);
       names.add(name);
       const sbomPath = resolve(

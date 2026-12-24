@@ -31,6 +31,6 @@
 ### 3. Sync CLI Catalog
 
 ```bash
-npm run sync-marketplace
+pnpm run sync-marketplace
 # Regenerates marketplace.json with new version
 ```

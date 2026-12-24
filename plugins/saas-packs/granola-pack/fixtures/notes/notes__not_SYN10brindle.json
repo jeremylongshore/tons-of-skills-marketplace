@@ -1,0 +1,38 @@
+{
+  "id": "not_SYN10brindle",
+  "object": "note",
+  "title": "Brindlewood Logistics: weekly sync",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-11T14:00:00Z",
+  "updated_at": "2026-12-11T16:00:00Z",
+  "summary_text": "Weekly sync with Brindlewood about go-live timing for the Leeds depot.\nDecisions: Brindlewood go-live waits until the Leeds holiday freeze ends.\nNext steps: Brindlewood to confirm the go-live date once the freeze calendar is final.",
+  "summary_markdown": "### Overview\nWeekly sync with Brindlewood about go-live timing for the Leeds depot.\n\n### Decisions\n- Brindlewood go-live waits until the Leeds holiday freeze ends.\n\n### Next steps\n- Brindlewood to confirm the go-live date once the freeze calendar is final.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Wren Halloway",
+      "email": "wren.halloway@brindlewood.example.org"
+    },
+    {
+      "name": "Calder Voss",
+      "email": "calder.voss@brindlewood.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Brindlewood Logistics: weekly sync",
+    "scheduled_start_time": "2026-12-11T14:00:00Z",
+    "scheduled_end_time": "2026-12-11T14:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ]
+}

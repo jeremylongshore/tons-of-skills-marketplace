@@ -1,4 +1,5 @@
 ---
+import CountProvenance from '../components/CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CoworkGrid from '../components/CoworkGrid.astro';
 
@@ -34,7 +35,7 @@ const allPlugins = manifest.plugins;
   <style>
     .cowork-hero {
       background: var(--panel);
-      color: white;
+      color: var(--ink);
       padding: 4rem 2rem 3rem;
       text-align: center;
     }
@@ -82,7 +83,7 @@ const allPlugins = manifest.plugins;
     /* Mega download banner */
     .mega-banner {
       background: var(--card);
-      border: 3px solid var(--brand-blue, #6a9bcc);
+      border: 3px solid var(--primary);
       border-radius: 0;
       padding: 2rem;
       max-width: 800px;
@@ -104,7 +105,7 @@ const allPlugins = manifest.plugins;
     }
 
     .mega-info p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0;
       font-size: 0.95rem;
     }
@@ -122,7 +123,7 @@ const allPlugins = manifest.plugins;
       font-size: 11px;
       font-weight: 500;
       font-family: var(--font-mono);
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
     }
 
     .mega-download-btn {
@@ -130,9 +131,9 @@ const allPlugins = manifest.plugins;
       align-items: center;
       gap: 0.5rem;
       padding: 1rem 2rem;
-      background: var(--brand-blue, #6a9bcc);
-      color: white;
-      border: none;
+      background: transparent;
+      color: var(--ink);
+      border: 2px solid var(--primary);
       border-radius: 0;
       font-size: 1rem;
       font-weight: 700;
@@ -145,7 +146,7 @@ const allPlugins = manifest.plugins;
     }
 
     .mega-download-btn:hover {
-      background: #4a7db0;
+      background: var(--signal-tint);
       transform: scale(1.03);
     }
 
@@ -164,7 +165,7 @@ const allPlugins = manifest.plugins;
     }
 
     .cowork-section-subtitle {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 2rem;
       font-size: 1rem;
     }
@@ -196,13 +197,13 @@ const allPlugins = manifest.plugins;
     }
 
     .security-list li {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-size: 0.9rem;
     }
 
     /* Setup guide */
     .setup-guide {
-      background: var(--brand-light, #f8f9fa);
+      background: var(--panel-2);
       border-radius: 0;
       padding: 2.5rem;
       margin-top: 2rem;
@@ -220,18 +221,18 @@ const allPlugins = manifest.plugins;
       padding: 1.5rem;
       background: var(--card);
       border-radius: 0;
-      border: 1px solid var(--brand-light-gray, #e5e7eb);
+      border: 1px solid var(--rule);
     }
 
     .step-number {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-weight: 500;
       font-size: 1.1rem;
       margin-bottom: 0.75rem;
       font-family: var(--font-mono);
     }
 
-    .setup-step h4 {
+    .setup-step h3 {
       font-size: 1rem;
       font-weight: 700;
       margin: 0 0 0.5rem;
@@ -239,10 +240,15 @@ const allPlugins = manifest.plugins;
     }
 
     .setup-step p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       font-size: 0.85rem;
       margin: 0;
       line-height: 1.5;
+    }
+
+    .setup-step p a {
+      color: var(--ink);
+      text-decoration-color: var(--primary);
     }
 
     /* Learning path */
@@ -261,7 +267,7 @@ const allPlugins = manifest.plugins;
     }
 
     .learning-path p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 1.5rem;
     }
 
@@ -277,8 +283,8 @@ const allPlugins = manifest.plugins;
       gap: 0.5rem;
       padding: 0.6rem 1.2rem;
       background: var(--card);
-      color: #92400e;
-      border: 2px solid #f59e0b;
+      color: var(--ink);
+      border: 2px solid var(--primary);
       border-radius: 0;
       text-decoration: none;
       font-weight: 600;
@@ -288,8 +294,8 @@ const allPlugins = manifest.plugins;
     }
 
     .learning-link:hover {
-      background: #f59e0b;
-      color: white;
+      background: var(--signal-tint);
+      color: var(--ink);
     }
 
     /* Individual plugin search */
@@ -301,7 +307,7 @@ const allPlugins = manifest.plugins;
       width: 100%;
       max-width: 500px;
       padding: 0.75rem 1rem 0.75rem 2.5rem;
-      border: 2px solid var(--brand-light-gray, #e5e7eb);
+      border: 1px solid var(--rule-control);
       border-radius: 0;
       font-size: 1rem;
       outline: none;
@@ -310,7 +316,7 @@ const allPlugins = manifest.plugins;
     }
 
     .plugin-search-input:focus {
-      border-color: #3b82f6;
+      border-color: var(--primary);
     }
 
     .plugin-list {
@@ -328,7 +334,7 @@ const allPlugins = manifest.plugins;
       justify-content: space-between;
       padding: 0.75rem 1rem;
       background: var(--card);
-      border: 1px solid var(--brand-light-gray, #e5e7eb);
+      border: 1px solid var(--rule);
       border-radius: 0;
       gap: 0.5rem;
     }
@@ -344,7 +350,7 @@ const allPlugins = manifest.plugins;
 
     .plugin-item-meta {
       font-size: 0.75rem;
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       white-space: nowrap;
     }
 
@@ -353,9 +359,9 @@ const allPlugins = manifest.plugins;
       align-items: center;
       gap: 0.25rem;
       padding: 0.3rem 0.6rem;
-      background: var(--brand-blue, #6a9bcc);
-      color: white;
-      border: none;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--primary);
       border-radius: 0;
       font-size: 0.75rem;
       font-weight: 600;
@@ -366,11 +372,11 @@ const allPlugins = manifest.plugins;
     }
 
     .plugin-dl-btn:hover {
-      background: #4a7db0;
+      background: var(--signal-tint);
     }
 
     .plugin-count-label {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       font-size: 0.85rem;
       margin-top: 0.5rem;
     }
@@ -423,7 +429,7 @@ const allPlugins = manifest.plugins;
       border-top: 1px solid var(--rule, var(--brand-light-gray));
       border-bottom: 1px solid var(--rule, var(--brand-light-gray));
       padding: 0.9rem 1.5rem;
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
       font-size: 0.95rem;
       line-height: 1.5;
     }
@@ -445,13 +451,13 @@ const allPlugins = manifest.plugins;
     }
 
     .cowork-prereq a:hover {
-      color: var(--ink-2, var(--brand-mid-gray));
+      color: var(--ink-2);
     }
 
     /* Official Cowork resources block */
     .official-resources {
       background: var(--surface-2);
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--rule-bright);
       border-radius: 0;
       padding: 1.75rem 2rem;
       max-width: 1200px;
@@ -466,7 +472,7 @@ const allPlugins = manifest.plugins;
     }
 
     .official-resources > p {
-      color: var(--brand-mid-gray, #6b7280);
+      color: var(--ink-2);
       margin: 0 0 1rem;
       font-size: 0.95rem;
     }
@@ -485,13 +491,14 @@ const allPlugins = manifest.plugins;
     }
 
     .official-resources a {
-      color: #1e40af;
+      color: var(--ink);
       font-weight: 600;
       text-decoration: underline;
+      text-decoration-color: var(--primary);
     }
 
     .official-resources a:hover {
-      color: #1e3a8a;
+      color: var(--ink-2);
     }
   </style>
 
@@ -517,17 +524,18 @@ const allPlugins = manifest.plugins;
     <div class="cowork-hero-stats">
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{heroPluginCount.toLocaleString()}+</span>
-        <span class="stat-label">Cowork-package-local plugins</span>
+        <span class="stat-label">Plugins</span>
       </div>
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{heroSkillCount.toLocaleString()}+</span>
-        <span class="stat-label">Cowork-package-local skills</span>
+        <span class="stat-label">Skills</span>
       </div>
       <div class="cowork-hero-stat">
         <span class="stat-number" data-count-provenance="cowork-package-local">{categoryPackCount.toLocaleString()}</span>
-        <span class="stat-label">Cowork-package-local category packs</span>
+        <span class="stat-label">Category packs</span>
       </div>
     </div>
+    <CountProvenance classification="cowork-package-local" />
   </section>
 
   <!-- Mega download banner -->
@@ -535,7 +543,7 @@ const allPlugins = manifest.plugins;
     <div class="mega-banner">
       <div class="mega-info">
         <h2>Download Everything</h2>
-        <p>All <span data-count-provenance="cowork-package-local">{megaPluginCount.toLocaleString()} Cowork-package-local plugins</span> and <span data-count-provenance="cowork-package-local">{megaSkillCount.toLocaleString()} Cowork-package-local skills</span> in one zip</p>
+        <p>All <span data-count-provenance="cowork-package-local">{megaPluginCount.toLocaleString()} plugins</span> and <span data-count-provenance="cowork-package-local">{megaSkillCount.toLocaleString()} skills</span> in one zip</p>
         <div class="mega-stats">
           {megaZip && <span class="mega-stat">{megaZip.sizeFormatted}</span>}
         </div>
@@ -588,7 +596,7 @@ const allPlugins = manifest.plugins;
         autocomplete="off"
         aria-label="Search plugins by name"
       />
-      <p class="plugin-count-label" id="plugin-count" data-count-provenance="cowork-package-local">Showing all {allPlugins.length.toLocaleString()} Cowork-package-local plugins</p>
+      <p class="plugin-count-label" id="plugin-count" data-count-provenance="cowork-package-local">Showing all {allPlugins.length.toLocaleString()} plugins</p>
 
       <div class="plugin-list" id="plugin-list">
         {allPlugins.map(plugin => (
@@ -618,22 +626,22 @@ const allPlugins = manifest.plugins;
       <div class="setup-steps">
         <div class="setup-step">
           <div class="step-number">01</div>
-          <h4>Download</h4>
+          <h3>Download</h3>
           <p>Click any download button above. Your browser will save a .zip file to your Downloads folder.</p>
         </div>
         <div class="setup-step">
           <div class="step-number">02</div>
-          <h4>Unzip</h4>
+          <h3>Unzip</h3>
           <p>Double-click the .zip file to extract it. Keep the unzipped folder somewhere you can find it.</p>
         </div>
         <div class="setup-step">
           <div class="step-number">03</div>
-          <h4>Open Cowork &rarr; Customize</h4>
+          <h3>Open Cowork &rarr; Customize</h3>
           <p>In the Claude desktop app, switch to the <strong>Cowork</strong> tab, then click <strong>Customize</strong> in the left sidebar and choose <strong>Browse plugins</strong>. Use the upload-a-custom-plugin option to add your unzipped folder. See <a href="https://support.claude.com/en/articles/13837440-use-plugins-in-claude-cowork" target="_blank" rel="noopener">Use plugins in Claude Cowork</a> for the canonical walkthrough.</p>
         </div>
         <div class="setup-step">
           <div class="step-number">04</div>
-          <h4>Restart if prompted</h4>
+          <h3>Restart if prompted</h3>
           <p>The plugin's skills, agents, and commands appear in your Cowork workspace once installed.</p>
         </div>
       </div>
@@ -715,8 +723,8 @@ const allPlugins = manifest.plugins;
 
         if (pluginCount) {
           pluginCount.textContent = query
-            ? `Showing ${visible.toLocaleString()} of ${items.length.toLocaleString()} Cowork-package-local plugins`
-            : `Showing all ${items.length.toLocaleString()} Cowork-package-local plugins`;
+            ? `Showing ${visible.toLocaleString()} of ${items.length.toLocaleString()} plugins`
+            : `Showing all ${items.length.toLocaleString()} plugins`;
         }
       });
     }

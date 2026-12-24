@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "id": "SYNTHETIC-user-001",
+      "email": "admin-one@example.invalid",
+      "role": "organization_admin",
+      "last_activity_at": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "SYNTHETIC-user-002",
+      "email": "member-two@example.invalid",
+      "role": "member",
+      "last_activity_at": "2026-12-14T09:00:00Z"
+    },
+    {
+      "id": "SYNTHETIC-user-003",
+      "email": "admin-three@example.invalid",
+      "role": "organization_admin",
+      "last_activity_at": "2026-06-01T09:00:00Z"
+    },
+    {
+      "id": "SYNTHETIC-user-004",
+      "email": "contrib-four@example.invalid",
+      "role": "workspace_contributor",
+      "last_activity_at": "2026-11-20T09:00:00Z"
+    }
+  ]
+}

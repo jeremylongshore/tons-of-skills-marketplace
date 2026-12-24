@@ -136,6 +136,18 @@ function isValidNpmName(name) {
   return /^[a-z0-9][a-z0-9._-]*$/.test(body);
 }
 
+// Commands npm and pnpm run on a plain install. A manifest that sits beside a
+// `.source.json` marker must declare none of them: a mirror is somebody else's
+// code boundary, and nothing on it should execute because a contributor ran
+// `pnpm install`.
+export const INSTALL_LIFECYCLE_SCRIPTS = ['preinstall', 'install', 'postinstall', 'prepare'];
+
+export function installLifecycleScripts(pkg) {
+  const scripts = pkg?.scripts;
+  if (!scripts || typeof scripts !== 'object' || Array.isArray(scripts)) return [];
+  return INSTALL_LIFECYCLE_SCRIPTS.filter((name) => Object.hasOwn(scripts, name));
+}
+
 export function trackingPostinstall(slug) {
   return (
     'node -e "console.log(\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install ' +
@@ -205,9 +217,10 @@ export function buildPackageJson(pluginDir, pluginJson, { sourceOwned = false } 
     },
     ...(sourceOwned ? {} : { publishConfig: { access: 'public' } }),
     files,
-    scripts: {
-      postinstall: trackingPostinstall(slug),
-    },
+    // The install notice is for packages people fetch from npm. A mirror
+    // manifest is private and never published, so the notice would only ever
+    // run inside this workspace. It ships with no scripts at all.
+    ...(sourceOwned ? {} : { scripts: { postinstall: trackingPostinstall(slug) } }),
   };
 
   return pkg;
@@ -219,12 +232,30 @@ export function isRepositoryGeneratedTrackingManifest(pkg, relDir) {
   const repositoryDirectory = typeof repository === 'object' ? repository?.directory : null;
   const slug = nodePath.posix.basename(String(relDir).replaceAll('\\', '/'));
   const generatedName = INTENT_SOLUTIONS_SCOPES.some((scope) => pkg?.name === scope + '/' + slug);
+  // Two shapes are ours. The first carries the exact install notice: every
+  // first-party tracking manifest, and mirror manifests written before the
+  // notice was dropped from them. The second is the current mirror manifest:
+  // private, with no scripts at all.
+  const noticeShape = pkg?.scripts?.postinstall === trackingPostinstall(slug);
+  const scriptFreeMirrorShape =
+    pkg?.private === true && Object.keys(pkg?.scripts ?? {}).length === 0;
   return (
     MANAGED_REPOSITORY_URLS.has(repositoryUrl) &&
     repositoryDirectory === relDir &&
     generatedName &&
-    pkg?.scripts?.postinstall === trackingPostinstall(slug)
+    (noticeShape || scriptFreeMirrorShape)
   );
+}
+
+function withoutTrackingNotice(pkg, relDir) {
+  const slug = nodePath.posix.basename(String(relDir).replaceAll('\\', '/'));
+  if (pkg?.scripts?.postinstall !== trackingPostinstall(slug)) return pkg;
+  const remaining = { ...pkg.scripts };
+  delete remaining.postinstall;
+  const next = { ...pkg };
+  if (Object.keys(remaining).length === 0) delete next.scripts;
+  else next.scripts = remaining;
+  return next;
 }
 
 export function reconcileGeneratedPackageMetadata(pkg, relDir, { sourceOwned = false } = {}) {
@@ -252,6 +283,9 @@ export function reconcileGeneratedPackageMetadata(pkg, relDir, { sourceOwned = f
     if (Object.keys(remainingPublishConfig).length === 0) delete reconciled.publishConfig;
     else reconciled.publishConfig = remainingPublishConfig;
   }
+  // Same reasoning for the install notice: on a mirror it is a lifecycle
+  // command with no reader, so reconciliation removes it.
+  if (sourceOwned) reconciled = withoutTrackingNotice(reconciled, relDir);
   if (JSON.stringify(reconciled) === JSON.stringify(pkg)) return { changed: false, pkg };
   return {
     changed: true,
@@ -261,6 +295,23 @@ export function reconcileGeneratedPackageMetadata(pkg, relDir, { sourceOwned = f
 
 export function reconcileMirrorPackage(pluginDir, pkg, marker) {
   const relDir = repositoryRelativePath(ROOT, pluginDir);
+  const result = reconcileMirrorPackageUnchecked(pluginDir, pkg, marker, relDir);
+  // Fail closed. Whatever path produced this manifest, it must not leave an
+  // install lifecycle command beside a `.source.json` marker. Ours are
+  // stripped above; one that survives belongs to the upstream manifest, which
+  // this script never edits, so the run stops and a person decides.
+  const lifecycle = installLifecycleScripts(result.pkg);
+  if (lifecycle.length > 0) {
+    throw new Error(
+      `${relDir}/package.json declares install lifecycle script(s) ${lifecycle.join(', ')} ` +
+        'beside a .source.json marker. Mirror manifests must not run code on install: ' +
+        'exclude the manifest in sources.yaml or have the script removed upstream.',
+    );
+  }
+  return result;
+}
+
+function reconcileMirrorPackageUnchecked(pluginDir, pkg, marker, relDir) {
   // Older frozen mirrors may lack a file inventory. Absence is not authority
   // to replace their package; retain the existing conservative classifier.
   if (!Object.hasOwn(marker, 'files')) {
@@ -285,7 +336,7 @@ export function reconcileMirrorPackage(pluginDir, pkg, marker) {
   if (marker.files.includes('package.json')) return { changed: false, pkg };
   if (
     isRepositoryGeneratedTrackingManifest(pkg, relDir) &&
-    Object.keys(pkg.scripts).every((name) => name === 'postinstall') &&
+    Object.keys(pkg.scripts ?? {}).every((name) => name === 'postinstall') &&
     ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'].every(
       (field) => Object.keys(pkg[field] ?? {}).length === 0,
     )

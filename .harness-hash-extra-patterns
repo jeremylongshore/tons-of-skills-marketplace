@@ -15,3 +15,30 @@ skills/.curated/**/eval-spec.yaml
 
 # This extras file itself — bootstrap pin
 .harness-hash-extra-patterns
+
+# The publication attachment boundary must be re-pinned with its implementation.
+.github/workflows/publish-mcp-registry.yml
+scripts/build-publication-report.mjs
+scripts/generate-publication-sbom.mjs
+scripts/publication-sbom-contract.mjs
+scripts/retain-publication-sboms.mjs
+scripts/completed-mcp-publications.mjs
+scripts/safe-fs.mjs
+
+# Static archive inventory producer and binding checks
+scripts/build-cowork-zips.mjs
+scripts/cowork-archive-sbom.mjs
+scripts/validate-cowork-sboms.mjs
+scripts/publication-policy.cjs
+
+# Served publication identity, observation and canonical statement production
+scripts/build-cowork-receipt.mjs
+scripts/collect-cowork-publication.mjs
+ci/emit-evidence/emit-evidence.ts
+ci/emit-evidence/assemble-manifest.ts
+scripts/verify-cowork-zip-inventories.py
+
+# Root workspace production audit and its scope/count interpretation boundary
+scripts/audit-workspace-dependencies.mjs
+scripts/audit-changed-plugin-dependencies.mjs
+tests/fixtures/pnpm-audit/pnpm-9-counts.json

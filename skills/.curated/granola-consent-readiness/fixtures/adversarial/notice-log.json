@@ -1,0 +1,6 @@
+{
+  "_note": "SYNTHETIC. The only entry names a note that is not in the captured list, so it must not count as a notice step for any captured meeting.",
+  "entries": [
+    {"note_id": "not_SYNA99", "notice": "notice read aloud at the start of the call"}
+  ]
+}

@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 428,
-    "totalSkills": 2716,
+    "totalPlugins": 430,
+    "totalSkills": 2693,
     "totalDocs": 25,
-    "totalItems": 3169,
+    "totalItems": 3148,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -81,7 +81,6 @@
       "Bash(bd dolt remote list:*)",
       "Bash(bd dolt show:*)",
       "Bash(box:*)",
-      "Bash(brew:*)",
       "Bash(bun:*)",
       "Bash(cad-analyze:*)",
       "Bash(cad-revision:*)",
@@ -94,7 +93,7 @@
       "Bash(clickhouse-client:*)",
       "Bash(cmd:*)",
       "Bash(code-scan:*)",
-      "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)",
+      "Bash(command -v plugin-scanner)",
       "Bash(command:*)",
       "Bash(compliance-check:*)",
       "Bash(config-scan:*)",
@@ -115,7 +114,6 @@
       "Bash(curl:*)",
       "Bash(databricks:*)",
       "Bash(date:*)",
-      "Bash(defaults:*)",
       "Bash(depcruise:*)",
       "Bash(diff:*)",
       "Bash(dig:*)",
@@ -127,10 +125,12 @@
       "Bash(duckdb*)",
       "Bash(duckdb:*)",
       "Bash(echo:*)",
+      "Bash(env:*)",
       "Bash(export:*)",
       "Bash(fd:*)",
       "Bash(ffmpeg:*)",
       "Bash(ffprobe:*)",
+      "Bash(file:*)",
       "Bash(find:*)",
       "Bash(flake8:*)",
       "Bash(fly:*)",
@@ -138,10 +138,28 @@
       "Bash(gcloud:*)",
       "Bash(general:*)",
       "Bash(gh *)",
+      "Bash(gh api:*)",
+      "Bash(gh auth:*)",
+      "Bash(gh pr:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh release view:*)",
+      "Bash(gh run:*)",
       "Bash(gh*)",
       "Bash(gh:*)",
       "Bash(gherkin-lint:*)",
       "Bash(git *)",
+      "Bash(git add:*)",
+      "Bash(git branch:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git fetch:*)",
+      "Bash(git log:*)",
+      "Bash(git push:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git status:*)",
+      "Bash(git switch:*)",
+      "Bash(git tag:*)",
       "Bash(git-cliff*)",
       "Bash(git:*)",
       "Bash(go:*)",
@@ -151,12 +169,20 @@
       "Bash(grep:*)",
       "Bash(gron*)",
       "Bash(gzip:*)",
+      "Bash(hdiutil:*)",
       "Bash(head:*)",
       "Bash(helm:*)",
-      "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)",
+      "Bash(hol-guard approvals:*)",
+      "Bash(hol-guard bootstrap:*)",
+      "Bash(hol-guard detect:*)",
+      "Bash(hol-guard install:*)",
+      "Bash(hol-guard receipts:*)",
+      "Bash(hol-guard run:*)",
+      "Bash(hol-guard status:*)",
       "Bash(httpx*)",
       "Bash(hurl*)",
       "Bash(iac-check:*)",
+      "Bash(iconutil:*)",
       "Bash(identify:*)",
       "Bash(inkscape:*)",
       "Bash(install:*)",
@@ -195,28 +221,35 @@
       "Bash(network-trace:*)",
       "Bash(nginx:*)",
       "Bash(ngrok:*)",
+      "Bash(node --version:*)",
       "Bash(node*)",
       "Bash(node:*)",
+      "Bash(npm list:*)",
       "Bash(npm:*)",
       "Bash(npx playwright:*)",
       "Bash(npx supabase:*)",
       "Bash(npx:*)",
-      "Bash(npx:supabase)",
       "Bash(nvidia-smi -q:*)",
       "Bash(oci:*)",
       "Bash(ogr2ogr:*)",
       "Bash(ogrinfo:*)",
       "Bash(open:*)",
       "Bash(openssl:*)",
+      "Bash(pdftotext:*)",
       "Bash(performance:*)",
       "Bash(pg_dump:*)",
-      "Bash(pgrep:*)",
       "Bash(ping:*)",
+      "Bash(pip show:*)",
       "Bash(pip-audit:*)",
       "Bash(pip3:*)",
       "Bash(pip:*)",
       "Bash(pipdeptree:*)",
-      "Bash(pkill:*)",
+      "Bash(pipx install hol-guard==3.0.46)",
+      "Bash(pipx install plugin-scanner==3.0.123)",
+      "Bash(plugin-scanner lint:*)",
+      "Bash(plugin-scanner scan:*)",
+      "Bash(plugin-scanner verify:*)",
+      "Bash(plutil:*)",
       "Bash(pnpm exec j-rig:*)",
       "Bash(pnpm:*)",
       "Bash(profiling:*)",
@@ -236,6 +269,7 @@
       "Bash(python:*launch_tracker*)",
       "Bash(python:*mempool*)",
       "Bash(python:*whale*)",
+      "Bash(qlmanage:*)",
       "Bash(qn:*)",
       "Bash(radon:*)",
       "Bash(redis-cli:*)",
@@ -259,6 +293,7 @@
       "Bash(sha256sum:*)",
       "Bash(shellcheck*)",
       "Bash(shopify:*)",
+      "Bash(sips:*)",
       "Bash(sops*)",
       "Bash(sops:*)",
       "Bash(sort:*)",
@@ -267,9 +302,8 @@
       "Bash(sqlite3:*)",
       "Bash(ssh:*)",
       "Bash(supabase:*)",
-      "Bash(sw_vers:*)",
+      "Bash(swift:*)",
       "Bash(system:*)",
-      "Bash(system_profiler:*)",
       "Bash(tar:*)",
       "Bash(terraform:*)",
       "Bash(test:*)",
@@ -303,7 +337,6 @@
       "Bash(traceroute:*)",
       "Bash(trivy*)",
       "Bash(tsc:*)",
-      "Bash(uname:*)",
       "Bash(util:*)",
       "Bash(uv*)",
       "Bash(uv:*)",
@@ -313,19 +346,16 @@
       "Bash(wc:*)",
       "Bash(webpack:*)",
       "Bash(wslview:*)",
+      "Bash(xattr:*)",
       "Bash(xdg-open:*)",
       "Bash(xsv*)",
       "Bash(yarn:*)",
       "Bash(yq*)",
       "Bash(yt-dlp*)",
-      "Bash(zip:*)",
       "Edit",
       "Glob",
       "Grep",
       "Read",
-      "Read Glob Grep Bash",
-      "Read Glob Grep Bash Edit Write",
-      "Read Glob Grep Bash WebSearch WebFetch",
       "Skill",
       "Task",
       "TodoWrite",
@@ -450,7 +480,6 @@
       "ai-flows",
       "ai-gateway",
       "ai-integration",
-      "ai-notes",
       "ai-partner",
       "ai-powered",
       "ai-review",
@@ -642,6 +671,7 @@
       "collaborative",
       "commands",
       "commit",
+      "commitments",
       "commits",
       "community",
       "compatibility",
@@ -649,14 +679,17 @@
       "compliance",
       "component-generation",
       "composer",
+      "conciliacion-bancaria",
       "concurrency",
       "config",
       "configuration",
       "connection-pool",
+      "consent",
       "consistency",
       "construction",
       "consulting",
       "consumer-driven",
+      "contabilidad",
       "contabo",
       "contacts",
       "containerized-agents",
@@ -698,6 +731,7 @@
       "credentials",
       "critical-path",
       "crm",
+      "crm-sync",
       "cross-browser",
       "cross-chain",
       "crud",
@@ -821,6 +855,7 @@
       "error-handling",
       "error-monitoring",
       "errors",
+      "espana",
       "espresso",
       "ethereum",
       "etherscan",
@@ -883,6 +918,7 @@
       "firefly",
       "firestore",
       "firewall",
+      "fiscalidad",
       "fitness",
       "fixtures",
       "flash-loans",
@@ -989,6 +1025,7 @@
       "impermanent",
       "improve",
       "incident-response",
+      "incident-triage",
       "indexes",
       "indicators",
       "inference",
@@ -1012,11 +1049,13 @@
       "investment",
       "investment-banking",
       "ios",
+      "irpf",
       "isolation",
       "issue-operations",
       "issue-tracking",
       "istio",
       "itinerary",
+      "iva",
       "ivr",
       "jamstack",
       "jenkins",
@@ -1062,6 +1101,7 @@
       "learning-loop",
       "learning-rate",
       "legal",
+      "legal-hold",
       "license-compliance",
       "lifo",
       "lime",
@@ -1114,7 +1154,6 @@
       "media-governance",
       "media-production",
       "meeting-data",
-      "meeting-intelligence",
       "meeting-notes",
       "meetings",
       "memory",
@@ -1147,7 +1186,11 @@
       "model-deployment",
       "model-garden",
       "model-operations",
+      "model-retirement",
       "model-selection",
+      "modelo-111",
+      "modelo-303",
+      "modelo-349",
       "models",
       "modernization",
       "modules",
@@ -1192,6 +1235,7 @@
       "observability",
       "observations",
       "obsidian",
+      "odoo",
       "oidc",
       "ollama",
       "on-chain",
@@ -1255,6 +1299,7 @@
       "persistent-memory",
       "persona",
       "pgbackrest",
+      "pgc",
       "phone-agents",
       "photoshop-api",
       "pi",
@@ -1397,6 +1442,7 @@
       "restoration",
       "retell",
       "retellai",
+      "retention",
       "retrieval",
       "return on investment",
       "revenue",
@@ -1730,6 +1776,7 @@
       "zap",
       "zapier",
       "zero-cost",
+      "zero-data-retention",
       "zod"
     ],
     "totalAgents": 355,
@@ -1737,8 +1784,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 46,
-    "communityContributors": 36
+    "communityPlugins": 48,
+    "communityContributors": 38
   },
   "items": [
     {
@@ -1766,7 +1813,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "3.30.0",
+      "version": "3.31.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -5321,7 +5368,7 @@
       "slug": "excel-analyst-pro",
       "name": "excel-analyst-pro",
       "displayName": "excel analyst pro",
-      "description": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills and Excel MCP integration. Build DCF models, LBO analysis, variance reports, and pivot tables using natural language.",
+      "description": "Financial modeling skills for Claude Code: DCF, LBO, variance analysis and pivot tables. The LBO modeler builds a fully formula-linked Excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes.",
       "category": "business-tools",
       "keywords": [
         "excel",
@@ -5342,15 +5389,15 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.22.0",
+      "version": "1.23.0",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
       "skillCount": 4,
-      "verificationScore": 96,
+      "verificationScore": 95,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "excel analyst pro professional financial modeling toolkit for claude code with auto-invoked skills and excel mcp integration. build dcf models, lbo analysis, variance reports, and pivot tables using natural language. business-tools excel financial-modeling dcf lbo valuation variance-analysis pivot-tables investment-banking private-equity financial-analysis skills mcp"
+      "searchText": "excel analyst pro financial modeling skills for claude code: dcf, lbo, variance analysis and pivot tables. the lbo modeler builds a fully formula-linked excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes. business-tools excel financial-modeling dcf lbo valuation variance-analysis pivot-tables investment-banking private-equity financial-analysis skills mcp"
     },
     {
       "type": "plugin",
@@ -9747,7 +9794,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -9843,7 +9890,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "5.25.0",
+      "version": "5.26.0",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
@@ -10177,7 +10224,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.55.0",
+      "version": "1.57.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -10213,7 +10260,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.18.0",
+      "version": "1.20.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -10924,16 +10971,17 @@
       "slug": "granola-pack",
       "name": "granola-pack",
       "displayName": "granola pack",
-      "description": "Complete Granola integration skill pack with 24 skills covering AI meeting notes, transcription, summaries, and meeting intelligence. Flagship tier vendor pack.",
+      "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests. Each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan.",
       "category": "saas-packs",
       "keywords": [
         "granola",
         "meeting-notes",
-        "transcription",
-        "summaries",
-        "meetings",
-        "ai-notes",
-        "meeting-intelligence"
+        "commitments",
+        "crm-sync",
+        "audit",
+        "consent",
+        "retention",
+        "legal-hold"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -10941,15 +10989,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.13.0",
+      "version": "2.0.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 24,
-      "verificationScore": 91,
+      "skillCount": 5,
+      "verificationScore": 95,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "granola pack complete granola integration skill pack with 24 skills covering ai meeting notes, transcription, summaries, and meeting intelligence. flagship tier vendor pack. saas-packs granola meeting-notes transcription summaries meetings ai-notes meeting-intelligence"
+      "searchText": "granola pack five granola operators for meeting commitments, crm sync gaps, workspace exposure, consent evidence and retention requests. each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan. saas-packs granola meeting-notes commitments crm-sync audit consent retention legal-hold"
     },
     {
       "type": "plugin",
@@ -11091,16 +11139,16 @@
       "slug": "mistral-pack",
       "name": "mistral-pack",
       "displayName": "mistral pack",
-      "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
+      "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
       "category": "saas-packs",
       "keywords": [
         "mistral",
         "llm",
-        "inference",
-        "embeddings",
-        "workflows",
-        "ai",
-        "machine-learning"
+        "model-retirement",
+        "incident-triage",
+        "cost",
+        "batch",
+        "zero-data-retention"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -11108,15 +11156,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.14.0",
+      "version": "2.1.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 24,
-      "verificationScore": 97,
+      "skillCount": 5,
+      "verificationScore": 94,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "mistral pack operator-grade mistral skill pack with 24 current api, security, reliability, governance, and migration workflows saas-packs mistral llm inference embeddings workflows ai machine-learning"
+      "searchText": "mistral pack five read-only mistral operators for model and sdk drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. each probes access, captures evidence with get-only calls and analyses it with tested scripts. saas-packs mistral llm model-retirement incident-triage cost batch zero-data-retention"
     },
     {
       "type": "plugin",
@@ -11124,7 +11172,7 @@
       "slug": "langfuse-pack",
       "name": "langfuse-pack",
       "displayName": "langfuse pack",
-      "description": "Five executable Langfuse operator workflows for trace ingestion, experiment regressions, prompt release review, recorded cost and data-boundary evidence. Offline receipt analysis without provider calls.",
+      "description": "Five Langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. Each probes access, captures read-only evidence from the current public API, and analyses it with tested scripts.",
       "category": "saas-packs",
       "keywords": [
         "langfuse",
@@ -11141,15 +11189,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "2.0.0",
+      "version": "2.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 5,
-      "verificationScore": 93,
+      "verificationScore": 97,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "langfuse pack five executable langfuse operator workflows for trace ingestion, experiment regressions, prompt release review, recorded cost and data-boundary evidence. offline receipt analysis without provider calls. saas-packs langfuse observability tracing prompts evaluation llm-ops monitoring"
+      "searchText": "langfuse pack five langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. each probes access, captures read-only evidence from the current public api, and analyses it with tested scripts. saas-packs langfuse observability tracing prompts evaluation llm-ops monitoring"
     },
     {
       "type": "plugin",
@@ -12463,7 +12511,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -13415,28 +13463,32 @@
       "slug": "validate-plugin",
       "name": "validate-plugin",
       "displayName": "validate plugin",
-      "description": "Validate Claude Code plugin structure against official Anthropic spec and Intent Solutions enterprise standard with 100-point grading.",
+      "description": "Audit a Claude Code plugin and each of its parts (agents, hooks, MCP servers, marketplace catalog) and report two separate results: valid by Anthropic's spec, and meets the Tons of Skills marketplace tier.",
       "category": "skill-enhancers",
       "keywords": [
         "validation",
         "plugin-development",
         "quality-assurance",
-        "linting"
+        "linting",
+        "hooks",
+        "mcp",
+        "agents",
+        "marketplace"
       ],
       "author": {
         "name": "Jeremy Longshore",
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.8.0",
+      "version": "1.10.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 1,
-      "verificationScore": 97,
+      "skillCount": 5,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "validate plugin validate claude code plugin structure against official anthropic spec and intent solutions enterprise standard with 100-point grading. skill-enhancers validation plugin-development quality-assurance linting"
+      "searchText": "validate plugin audit a claude code plugin and each of its parts (agents, hooks, mcp servers, marketplace catalog) and report two separate results: valid by anthropic's spec, and meets the tons of skills marketplace tier. skill-enhancers validation plugin-development quality-assurance linting hooks mcp agents marketplace"
     },
     {
       "type": "plugin",
@@ -14236,7 +14288,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -14624,7 +14676,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "7.2.0",
+      "version": "7.3.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -14940,6 +14992,66 @@
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "hol guard local pre-execution security controls and pre-install scanning for ai agent tools, packages, skills, plugins, and mcp servers. security hol-guard ai-security agent-security plugin-security mcp-security supply-chain-security"
+    },
+    {
+      "type": "plugin",
+      "id": "swift-ship",
+      "slug": "swift-ship",
+      "name": "swift-ship",
+      "displayName": "swift ship",
+      "description": "Five Agent Skills for shipping Swift/macOS apps — .icns icons, .app/DMG packaging, CI portability traps, OSS readiness audit, release flow",
+      "category": "community",
+      "keywords": [],
+      "author": {
+        "name": "chsistrying"
+      },
+      "authorType": "community",
+      "version": "1.1.0",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 5,
+      "verificationScore": 85,
+      "verificationGrade": "B",
+      "verificationBadge": "silver",
+      "searchText": "swift ship five agent skills for shipping swift/macos apps — .icns icons, .app/dmg packaging, ci portability traps, oss readiness audit, release flow community "
+    },
+    {
+      "type": "plugin",
+      "id": "fiscal-odoo",
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "displayName": "fiscal odoo",
+      "description": "Spanish accounting and tax in Odoo - invoices with the right VAT and withholding, bank reconciliation and models 303, 111 and 349, always as drafts",
+      "category": "business-tools",
+      "keywords": [
+        "odoo",
+        "contabilidad",
+        "fiscalidad",
+        "iva",
+        "irpf",
+        "modelo-303",
+        "modelo-111",
+        "modelo-349",
+        "conciliacion-bancaria",
+        "pgc",
+        "espana",
+        "mcp"
+      ],
+      "author": {
+        "name": "Bitclick",
+        "url": "https://github.com/bitclick-solution"
+      },
+      "authorType": "community",
+      "version": "1.0.6",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 6,
+      "verificationScore": 84,
+      "verificationGrade": "B",
+      "verificationBadge": "silver",
+      "searchText": "fiscal odoo spanish accounting and tax in odoo - invoices with the right vat and withholding, bank reconciliation and models 303, 111 and 349, always as drafts business-tools odoo contabilidad fiscalidad iva irpf modelo-303 modelo-111 modelo-349 conciliacion-bancaria pgc espana mcp"
     },
     {
       "type": "skill",
@@ -16266,7 +16378,7 @@
         "Agent"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -20433,7 +20545,12 @@
       "description": "Performs a deep review of the Claude Code plugin, skill, or sub-agent defined in the current project against official best practices. Documents findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit this plugin, review this skill, check this agent, or audit addon.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -20473,7 +20590,10 @@
       "description": "Audits the current project against the development standards defined in ~/.claude/CLAUDE.md. Documents non-compliant findings as GitHub issues and writes a prioritised fix plan to the project CLAUDE.md. Use when the user says audit against settings, audit standards, check standards compliance, or audit this project.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -20516,7 +20636,7 @@
         "Skill"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"
@@ -21204,7 +21324,7 @@
         "mcp__governed-brain__brain_search"
       ],
       "compatibleWith": [],
-      "version": "1.2.1",
+      "version": "1.2.2",
       "parentPlugin": {
         "name": "governed-second-brain",
         "category": "mcp"
@@ -21227,7 +21347,7 @@
         "mcp__governed-brain__brain_audit_verify"
       ],
       "compatibleWith": [],
-      "version": "1.0.1",
+      "version": "1.0.2",
       "parentPlugin": {
         "name": "governed-second-brain",
         "category": "mcp"
@@ -33721,7 +33841,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
@@ -33733,23 +33853,21 @@
       "id": "excel-lbo-modeler",
       "slug": "excel-lbo-modeler",
       "name": "excel-lbo-modeler",
-      "description": "Build leveraged buyout (LBO) models in Excel with debt schedules and IRR analysis. Use when structuring LBO transactions or analyzing PE returns. Trigger with phrases like 'excel lbo', 'build lbo model', 'calculate pe returns'.",
+      "description": "Build a leveraged buyout model as a real Excel workbook in which every calculated cell is a formula linked to one Assumptions sheet, then prove it recalculates. Use when structuring a buyout, sizing debt, or estimating private equity returns from supplied financials. Trigger with phrases like \"excel lbo\", \"build lbo model\", \"calculate pe returns\".",
       "category": "business-tools",
       "allowedTools": [
         "Read",
         "Write",
         "Edit",
-        "Grep",
-        "Glob",
-        "Bash(cmd:*)"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
       },
-      "searchText": "excel-lbo-modeler build leveraged buyout (lbo) models in excel with debt schedules and irr analysis. use when structuring lbo transactions or analyzing pe returns. trigger with phrases like 'excel lbo', 'build lbo model', 'calculate pe returns'. business-tools read write edit grep glob bash(cmd:*) "
+      "searchText": "excel-lbo-modeler build a leveraged buyout model as a real excel workbook in which every calculated cell is a formula linked to one assumptions sheet, then prove it recalculates. use when structuring a buyout, sizing debt, or estimating private equity returns from supplied financials. trigger with phrases like \"excel lbo\", \"build lbo model\", \"calculate pe returns\". business-tools read write edit bash(python3:*) "
     },
     {
       "type": "skill",
@@ -33767,7 +33885,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
@@ -33790,7 +33908,7 @@
         "Bash(cmd:*)"
       ],
       "compatibleWith": [],
-      "version": "1.22.0",
+      "version": "1.23.0",
       "parentPlugin": {
         "name": "excel-analyst-pro",
         "category": "business-tools"
@@ -36992,6 +37110,118 @@
     },
     {
       "type": "skill",
+      "id": "fiscal-cierre",
+      "slug": "fiscal-cierre",
+      "name": "fiscal-cierre",
+      "description": "Recorre la lista de comprobación del cierre de un trimestre en Odoo para una empresa española: facturas del periodo registradas y sin borradores, banco conciliado, retenciones, saldos de IVA, modelos 303, 111 y 349 preparados y documentos guardados. Úsala cuando el usuario pida cerrar el trimestre, revisar si está todo antes de presentar o preparar la documentación para el gestor.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-cierre recorre la lista de comprobación del cierre de un trimestre en odoo para una empresa española: facturas del periodo registradas y sin borradores, banco conciliado, retenciones, saldos de iva, modelos 303, 111 y 349 preparados y documentos guardados. úsala cuando el usuario pida cerrar el trimestre, revisar si está todo antes de presentar o preparar la documentación para el gestor. business-tools read glob "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-conciliacion",
+      "slug": "fiscal-conciliacion",
+      "name": "fiscal-conciliacion",
+      "description": "Importa extractos bancarios en Odoo (Norma 43, CSV o Excel) y concilia cada movimiento con pagos, facturas o cuentas del PGC; resuelve gastos sin factura, pagos de socios, comisiones, devoluciones y diferencias de cambio, y verifica saldos al terminar. Úsala cuando el usuario pida conciliar el banco, importar un extracto, cuadrar el saldo o resolver errores de conciliación en Odoo.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-conciliacion importa extractos bancarios en odoo (norma 43, csv o excel) y concilia cada movimiento con pagos, facturas o cuentas del pgc; resuelve gastos sin factura, pagos de socios, comisiones, devoluciones y diferencias de cambio, y verifica saldos al terminar. úsala cuando el usuario pida conciliar el banco, importar un extracto, cuadrar el saldo o resolver errores de conciliación en odoo. business-tools read "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-facturas",
+      "slug": "fiscal-facturas",
+      "name": "fiscal-facturas",
+      "description": "Registra en Odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el PDF o el XML, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (IVA 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de IRPF) y la cuenta del PGC, cuadra los importes y crea la factura. Úsala cuando el usuario pida registrar, revisar o corregir una factura en Odoo, o pregunte qué IVA o qué retención lleva una factura.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Bash(pdftotext:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-facturas registra en odoo, en borrador, facturas recibidas y emitidas de una empresa española: lee el pdf o el xml, decide si es factura, abono, simplificada o no factura, comprueba emisor y destinatario, asigna el caso fiscal de cada línea (iva 21/10/4 %, exenta, no sujeta, intracomunitaria, importación de servicios con inversión del sujeto pasivo, retención de irpf) y la cuenta del pgc, cuadra los importes y crea la factura. úsala cuando el usuario pida registrar, revisar o corregir una factura en odoo, o pregunte qué iva o qué retención lleva una factura. business-tools read bash(pdftotext:*) "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-modelos",
+      "slug": "fiscal-modelos",
+      "name": "fiscal-modelos",
+      "description": "Prepara, cuadra y contabiliza los modelos 303 (IVA), 111 (retenciones de IRPF) y 349 (operaciones intracomunitarias) de una empresa española con los datos de Odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con Odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. Úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de IVA o de IVA que no se dedujo.",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-modelos prepara, cuadra y contabiliza los modelos 303 (iva), 111 (retenciones de irpf) y 349 (operaciones intracomunitarias) de una empresa española con los datos de odoo: calcula las casillas desde las etiquetas de los impuestos, compara lo presentado con odoo y encuentra cada diferencia, crea el asiento de liquidación y concilia el pago. úsala cuando el usuario hable del 303, el 111 o el 349, de cuadrar un trimestre, de un asiento de liquidación de iva o de iva que no se dedujo. business-tools read "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-odoo",
+      "slug": "fiscal-odoo",
+      "name": "fiscal-odoo",
+      "description": "Contabilidad y fiscalidad española en Odoo 16 a 19 (Community con OCA o Enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en Odoo. Úsala siempre que el usuario hable de IVA, retenciones de IRPF, inversión del sujeto pasivo, registrar una factura en Odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo».",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-odoo contabilidad y fiscalidad española en odoo 16 a 19 (community con oca o enterprise): registrar facturas recibidas y emitidas (nacionales, intracomunitarias, importación de servicios, con retención, exentas), conciliar el banco y preparar y cuadrar los modelos 303, 111 y 349 con lo que hay en odoo. úsala siempre que el usuario hable de iva, retenciones de irpf, inversión del sujeto pasivo, registrar una factura en odoo, conciliar extractos, el cierre del trimestre o los modelos 303, 111 o 349, aunque no diga «skill» ni «fiscal-odoo». business-tools read glob "
+    },
+    {
+      "type": "skill",
+      "id": "fiscal-perfil",
+      "slug": "fiscal-perfil",
+      "name": "fiscal-perfil",
+      "description": "Crea o revisa el perfil fiscal y contable de una empresa en Odoo para el plugin Fiscalidad española para Odoo: identifica diarios, cuentas del PGC, impuestos y posiciones fiscales de la localización española por su nombre técnico, y guarda el resultado en un fichero local. Úsala al empezar con una empresa nueva, cuando falte el perfil o cuando el usuario diga «configura mi empresa», «perfil fiscal» o «/fiscal-odoo perfil».",
+      "category": "business-tools",
+      "allowedTools": [
+        "Read",
+        "Glob"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.6",
+      "parentPlugin": {
+        "name": "fiscal-odoo",
+        "category": "business-tools"
+      },
+      "searchText": "fiscal-perfil crea o revisa el perfil fiscal y contable de una empresa en odoo para el plugin fiscalidad española para odoo: identifica diarios, cuentas del pgc, impuestos y posiciones fiscales de la localización española por su nombre técnico, y guarda el resultado en un fichero local. úsala al empezar con una empresa nueva, cuando falte el perfil o cuando el usuario diga «configura mi empresa», «perfil fiscal» o «/fiscal-odoo perfil». business-tools read glob "
+    },
+    {
+      "type": "skill",
       "id": "flexport-ci-integration",
       "slug": "flexport-ci-integration",
       "name": "flexport-ci-integration",
@@ -39832,7 +40062,7 @@
         "Bash(gcloud:*)"
       ],
       "compatibleWith": [],
-      "version": "2.28.0",
+      "version": "2.29.0",
       "parentPlugin": {
         "name": "jeremy-github-actions-gcp",
         "category": "devops"
@@ -39977,527 +40207,98 @@
     },
     {
       "type": "skill",
-      "id": "granola-ci-integration",
-      "slug": "granola-ci-integration",
-      "name": "granola-ci-integration",
-      "description": "Build automated pipelines from Granola meeting notes to GitHub Issues, Linear tasks, Slack notifications, and documentation updates using Zapier and GitHub Actions. Trigger: \"granola CI\", \"granola automation pipeline\", \"granola to github\", \"granola to linear\", \"meeting notes automation\".",
+      "id": "granola-commitment-ledger",
+      "slug": "granola-commitment-ledger",
+      "name": "granola-commitment-ledger",
+      "description": "Build a ledger of decisions and commitments from Granola meeting notes over a closed window: every row cites the note and the summary passage or transcript span, owners are marked stated or inferred, and commitments are open, closed by a later note or overdue. A second run reports what is new, closed and overdue. Use when someone asks what was decided, who owes what, or which follow-ups were dropped. Trigger with \"what did we decide\", \"action items from last week\", \"who owes what from the Acme calls\" or \"follow-ups I dropped\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Write",
-        "Edit",
-        "Bash(gh:*)",
-        "Bash(curl:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-ci-integration build automated pipelines from granola meeting notes to github issues, linear tasks, slack notifications, and documentation updates using zapier and github actions. trigger: \"granola ci\", \"granola automation pipeline\", \"granola to github\", \"granola to linear\", \"meeting notes automation\". saas-packs read write edit bash(gh:*) bash(curl:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-common-errors",
-      "slug": "granola-common-errors",
-      "name": "granola-common-errors",
-      "description": "Troubleshoot common Granola errors — audio capture failures, transcription issues, calendar sync problems, and integration errors. Platform-specific fixes for macOS and Windows. Trigger: \"granola error\", \"granola not working\", \"granola not recording\", \"fix granola\", \"granola troubleshoot\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(pgrep:*)",
-        "Bash(ps:*)",
-        "Bash(system_profiler:*)",
-        "Bash(defaults:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-common-errors troubleshoot common granola errors — audio capture failures, transcription issues, calendar sync problems, and integration errors. platform-specific fixes for macos and windows. trigger: \"granola error\", \"granola not working\", \"granola not recording\", \"fix granola\", \"granola troubleshoot\". saas-packs read write edit bash(pgrep:*) bash(ps:*) bash(system_profiler:*) bash(defaults:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-core-workflow-a",
-      "slug": "granola-core-workflow-a",
-      "name": "granola-core-workflow-a",
-      "description": "Meeting preparation and template setup in Granola — templates, recipes, and pre-meeting workflows. Use when configuring note templates for 1:1s, standups, discovery calls, or sprint planning, creating custom recipes, or preparing agenda notes before important meetings. Trigger: \"granola template\", \"granola meeting prep\", \"granola recipe\", \"granola agenda\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-core-workflow-a meeting preparation and template setup in granola — templates, recipes, and pre-meeting workflows. use when configuring note templates for 1:1s, standups, discovery calls, or sprint planning, creating custom recipes, or preparing agenda notes before important meetings. trigger: \"granola template\", \"granola meeting prep\", \"granola recipe\", \"granola agenda\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-core-workflow-b",
-      "slug": "granola-core-workflow-b",
-      "name": "granola-core-workflow-b",
-      "description": "Post-meeting note processing, sharing, and follow-up workflows in Granola. Use when enhancing notes after meetings, sharing to Slack/Notion/CRM, drafting follow-up emails, or processing action items. Trigger: \"granola post-meeting\", \"share granola notes\", \"granola follow-up\", \"granola enhance\", \"granola share\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-core-workflow-b post-meeting note processing, sharing, and follow-up workflows in granola. use when enhancing notes after meetings, sharing to slack/notion/crm, drafting follow-up emails, or processing action items. trigger: \"granola post-meeting\", \"share granola notes\", \"granola follow-up\", \"granola enhance\", \"granola share\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-cost-tuning",
-      "slug": "granola-cost-tuning",
-      "name": "granola-cost-tuning",
-      "description": "Optimize Granola costs — plan selection, ROI calculation, seat management, and billing strategies for individuals and teams. Trigger: \"granola cost\", \"granola pricing\", \"granola plan selection\", \"save money granola\", \"granola ROI\", \"granola subscription\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-cost-tuning optimize granola costs — plan selection, roi calculation, seat management, and billing strategies for individuals and teams. trigger: \"granola cost\", \"granola pricing\", \"granola plan selection\", \"save money granola\", \"granola roi\", \"granola subscription\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-data-handling",
-      "slug": "granola-data-handling",
-      "name": "granola-data-handling",
-      "description": "Manage Granola data export, retention policies, GDPR/CCPA compliance, and archival workflows. Handle Subject Access Requests and Right to Erasure. Trigger: \"granola export\", \"granola data\", \"granola GDPR\", \"granola retention\", \"granola delete data\", \"granola compliance\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(python3:*)",
-        "Bash(curl:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-data-handling manage granola data export, retention policies, gdpr/ccpa compliance, and archival workflows. handle subject access requests and right to erasure. trigger: \"granola export\", \"granola data\", \"granola gdpr\", \"granola retention\", \"granola delete data\", \"granola compliance\". saas-packs read write edit bash(python3:*) bash(curl:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-debug-bundle",
-      "slug": "granola-debug-bundle",
-      "name": "granola-debug-bundle",
-      "description": "Create diagnostic bundles for Granola support requests. Use when preparing support tickets, collecting system/audio/network info, or diagnosing complex issues that require Granola support team assistance. Trigger: \"granola debug\", \"granola diagnostics\", \"granola support bundle\", \"granola logs\", \"granola system info\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(system_profiler:*)",
-        "Bash(sw_vers:*)",
-        "Bash(defaults:*)",
-        "Bash(curl:*)",
-        "Bash(pgrep:*)",
-        "Bash(ls:*)",
-        "Bash(zip:*)",
-        "Bash(mkdir:*)",
-        "Bash(uname:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-debug-bundle create diagnostic bundles for granola support requests. use when preparing support tickets, collecting system/audio/network info, or diagnosing complex issues that require granola support team assistance. trigger: \"granola debug\", \"granola diagnostics\", \"granola support bundle\", \"granola logs\", \"granola system info\". saas-packs read write edit bash(system_profiler:*) bash(sw_vers:*) bash(defaults:*) bash(curl:*) bash(pgrep:*) bash(ls:*) bash(zip:*) bash(mkdir:*) bash(uname:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "granola-deploy-integration",
-      "slug": "granola-deploy-integration",
-      "name": "granola-deploy-integration",
-      "description": "Deploy Granola native integrations — Slack, Notion, HubSpot, Attio, Affinity, and Zapier. Step-by-step setup for each platform with configuration, testing, and automation chains. Trigger: \"granola slack\", \"granola notion\", \"granola hubspot\", \"granola attio\", \"connect granola\", \"granola integration\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-deploy-integration deploy granola native integrations — slack, notion, hubspot, attio, affinity, and zapier. step-by-step setup for each platform with configuration, testing, and automation chains. trigger: \"granola slack\", \"granola notion\", \"granola hubspot\", \"granola attio\", \"connect granola\", \"granola integration\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-enterprise-rbac",
-      "slug": "granola-enterprise-rbac",
-      "name": "granola-enterprise-rbac",
-      "description": "Configure enterprise role-based access control for Granola workspaces. Use when defining user roles, setting sharing permissions, configuring SSO group mappings, or implementing least-privilege access for meeting data. Trigger: \"granola roles\", \"granola permissions\", \"granola access control\", \"granola RBAC\", \"granola admin roles\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-enterprise-rbac configure enterprise role-based access control for granola workspaces. use when defining user roles, setting sharing permissions, configuring sso group mappings, or implementing least-privilege access for meeting data. trigger: \"granola roles\", \"granola permissions\", \"granola access control\", \"granola rbac\", \"granola admin roles\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-hello-world",
-      "slug": "granola-hello-world",
-      "name": "granola-hello-world",
-      "description": "Capture your first meeting with Granola and review AI-enhanced notes. Use when testing Granola setup, learning the notepad + transcript flow, or understanding how Enhance Notes and Granola Chat work. Trigger: \"granola hello world\", \"first granola meeting\", \"try granola\", \"granola test\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(pgrep:*)",
-        "Bash(open:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-hello-world capture your first meeting with granola and review ai-enhanced notes. use when testing granola setup, learning the notepad + transcript flow, or understanding how enhance notes and granola chat work. trigger: \"granola hello world\", \"first granola meeting\", \"try granola\", \"granola test\". saas-packs read write edit bash(pgrep:*) bash(open:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-incident-runbook",
-      "slug": "granola-incident-runbook",
-      "name": "granola-incident-runbook",
-      "description": "Incident response procedures for Granola meeting capture failures and outages. Use when meetings aren't recording, transcription fails mid-meeting, integrations stop syncing, or the Granola service is down. Trigger: \"granola incident\", \"granola outage\", \"granola down\", \"granola not recording\", \"granola emergency\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)",
-        "Bash(pgrep:*)",
-        "Bash(pkill:*)",
-        "Bash(open:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-incident-runbook incident response procedures for granola meeting capture failures and outages. use when meetings aren't recording, transcription fails mid-meeting, integrations stop syncing, or the granola service is down. trigger: \"granola incident\", \"granola outage\", \"granola down\", \"granola not recording\", \"granola emergency\". saas-packs read write edit bash(curl:*) bash(pgrep:*) bash(pkill:*) bash(open:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-install-auth",
-      "slug": "granola-install-auth",
-      "name": "granola-install-auth",
-      "description": "Install and configure Granola AI meeting notes with calendar and audio permissions. Use when setting up Granola for the first time, connecting Google/Outlook calendars, granting macOS Screen Recording permission, or configuring Windows audio capture. Trigger: \"install granola\", \"setup granola\", \"granola calendar\", \"granola permissions\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(brew:*)",
-        "Bash(open:*)",
-        "Bash(pgrep:*)",
-        "Bash(defaults:*)",
-        "Bash(ls:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-install-auth install and configure granola ai meeting notes with calendar and audio permissions. use when setting up granola for the first time, connecting google/outlook calendars, granting macos screen recording permission, or configuring windows audio capture. trigger: \"install granola\", \"setup granola\", \"granola calendar\", \"granola permissions\". saas-packs read write edit bash(brew:*) bash(open:*) bash(pgrep:*) bash(defaults:*) bash(ls:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-local-dev-loop",
-      "slug": "granola-local-dev-loop",
-      "name": "granola-local-dev-loop",
-      "description": "Access Granola meeting data programmatically for developer workflows. Use when reading notes from the local cache, building MCP integrations, extracting action items into code, or syncing meeting outcomes to dev tools. Trigger: \"granola dev workflow\", \"granola MCP\", \"granola local cache\", \"granola developer\", \"granola programmatic\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)",
-        "Bash(jq:*)",
-        "Bash(python3:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-local-dev-loop access granola meeting data programmatically for developer workflows. use when reading notes from the local cache, building mcp integrations, extracting action items into code, or syncing meeting outcomes to dev tools. trigger: \"granola dev workflow\", \"granola mcp\", \"granola local cache\", \"granola developer\", \"granola programmatic\". saas-packs read write edit bash(curl:*) bash(jq:*) bash(python3:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "granola-migration-deep-dive",
-      "slug": "granola-migration-deep-dive",
-      "name": "granola-migration-deep-dive",
-      "description": "Migrate to Granola from Otter.ai, Fireflies, Fathom, tl;dv, or manual note-taking. Covers data export from source tools, parallel-run strategy, team transition, and historical data preservation. Trigger: \"migrate to granola\", \"switch to granola\", \"granola from otter\", \"granola from fireflies\", \"replace meeting tool with granola\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.13.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "granola-pack",
         "category": "saas-packs"
       },
-      "searchText": "granola-migration-deep-dive migrate to granola from otter.ai, fireflies, fathom, tl;dv, or manual note-taking. covers data export from source tools, parallel-run strategy, team transition, and historical data preservation. trigger: \"migrate to granola\", \"switch to granola\", \"granola from otter\", \"granola from fireflies\", \"replace meeting tool with granola\". saas-packs read write edit bash(python3:*) "
+      "searchText": "granola-commitment-ledger build a ledger of decisions and commitments from granola meeting notes over a closed window: every row cites the note and the summary passage or transcript span, owners are marked stated or inferred, and commitments are open, closed by a later note or overdue. a second run reports what is new, closed and overdue. use when someone asks what was decided, who owes what, or which follow-ups were dropped. trigger with \"what did we decide\", \"action items from last week\", \"who owes what from the acme calls\" or \"follow-ups i dropped\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "granola-multi-env-setup",
-      "slug": "granola-multi-env-setup",
-      "name": "granola-multi-env-setup",
-      "description": "Configure Granola across multiple workspaces and teams with SSO/SCIM provisioning. Use when setting up department-level workspaces, configuring user provisioning, or managing enterprise-scale Granola deployments. Trigger: \"granola workspaces\", \"granola multi-team\", \"granola SSO\", \"granola SCIM\", \"granola organization setup\".",
+      "id": "granola-consent-readiness",
+      "slug": "granola-consent-readiness",
+      "name": "granola-consent-readiness",
+      "description": "Gather the facts a lawyer needs about recording meetings with Granola: which notice tools the plan offers and whether they are on, which captured meetings and phone calls had external participants with no recorded notice step, and which users have not opted out of training. Produces a report headed \"Evidence for your counsel\" with no verdict and no jurisdiction ranking. Use when preparing a Granola rollout, reviewing recording notice, or answering a consent question. Trigger with \"are we covered recording external calls\", \"before we roll Granola out to sales\" or \"two-party consent states\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-multi-env-setup configure granola across multiple workspaces and teams with sso/scim provisioning. use when setting up department-level workspaces, configuring user provisioning, or managing enterprise-scale granola deployments. trigger: \"granola workspaces\", \"granola multi-team\", \"granola sso\", \"granola scim\", \"granola organization setup\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-observability",
-      "slug": "granola-observability",
-      "name": "granola-observability",
-      "description": "Monitor Granola adoption, meeting analytics, and build custom dashboards. Use when tracking team meeting patterns, measuring adoption, building analytics pipelines, or creating executive reports. Trigger: \"granola analytics\", \"granola metrics\", \"granola monitoring\", \"granola adoption\", \"meeting insights\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.13.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "granola-pack",
         "category": "saas-packs"
       },
-      "searchText": "granola-observability monitor granola adoption, meeting analytics, and build custom dashboards. use when tracking team meeting patterns, measuring adoption, building analytics pipelines, or creating executive reports. trigger: \"granola analytics\", \"granola metrics\", \"granola monitoring\", \"granola adoption\", \"meeting insights\". saas-packs read write edit bash(curl:*) bash(python3:*) "
+      "searchText": "granola-consent-readiness gather the facts a lawyer needs about recording meetings with granola: which notice tools the plan offers and whether they are on, which captured meetings and phone calls had external participants with no recorded notice step, and which users have not opted out of training. produces a report headed \"evidence for your counsel\" with no verdict and no jurisdiction ranking. use when preparing a granola rollout, reviewing recording notice, or answering a consent question. trigger with \"are we covered recording external calls\", \"before we roll granola out to sales\" or \"two-party consent states\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "granola-performance-tuning",
-      "slug": "granola-performance-tuning",
-      "name": "granola-performance-tuning",
-      "description": "Optimize Granola transcription accuracy, note quality, and processing speed. Use when improving transcription quality, reducing processing time, optimizing templates for better AI output, or tuning audio setup. Trigger: \"granola performance\", \"granola accuracy\", \"granola quality\", \"improve granola\", \"granola transcription better\".",
+      "id": "granola-crm-sync-auditor",
+      "slug": "granola-crm-sync-auditor",
+      "name": "granola-crm-sync-auditor",
+      "description": "Detect gaps between Granola and the CRM: reconcile the notes in the CRM-synced folder(s) over a closed window with a supplied HubSpot-style or Attio-style CSV export, and report which meetings are in both, Granola only (with the likely reason), CRM only, or edited in the CRM after sync. Matches by external ID first, then title plus date (flagged fuzzy), and writes nothing to Granola or the CRM. Use when someone asks which customer meetings never reached the CRM. Trigger with \"which customer meetings never made it into HubSpot\", \"is Attio missing calls\" or \"reconcile Granola with the CRM\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-performance-tuning optimize granola transcription accuracy, note quality, and processing speed. use when improving transcription quality, reducing processing time, optimizing templates for better ai output, or tuning audio setup. trigger: \"granola performance\", \"granola accuracy\", \"granola quality\", \"improve granola\", \"granola transcription better\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-prod-checklist",
-      "slug": "granola-prod-checklist",
-      "name": "granola-prod-checklist",
-      "description": "Production readiness checklist for Granola team and enterprise deployment. Use when rolling out Granola to a team, planning enterprise deployment, or verifying all configuration is production-ready. Trigger: \"granola production\", \"granola rollout\", \"granola deployment\", \"granola checklist\", \"granola go-live\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-prod-checklist production readiness checklist for granola team and enterprise deployment. use when rolling out granola to a team, planning enterprise deployment, or verifying all configuration is production-ready. trigger: \"granola production\", \"granola rollout\", \"granola deployment\", \"granola checklist\", \"granola go-live\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-rate-limits",
-      "slug": "granola-rate-limits",
-      "name": "granola-rate-limits",
-      "description": "Understand Granola plan limits, usage quotas, and API rate limiting. Use when hitting meeting limits, choosing between plans, or managing Enterprise API rate limits. Trigger: \"granola limits\", \"granola quota\", \"granola plan\", \"granola usage\", \"granola restrictions\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-rate-limits understand granola plan limits, usage quotas, and api rate limiting. use when hitting meeting limits, choosing between plans, or managing enterprise api rate limits. trigger: \"granola limits\", \"granola quota\", \"granola plan\", \"granola usage\", \"granola restrictions\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-reference-architecture",
-      "slug": "granola-reference-architecture",
-      "name": "granola-reference-architecture",
-      "description": "Enterprise reference architecture for meeting management with Granola. Use when designing org-wide meeting workflows, planning integration topology, or architecting meeting-to-action pipelines across departments. Trigger: \"granola architecture\", \"granola enterprise design\", \"granola system design\", \"meeting system architecture\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-reference-architecture enterprise reference architecture for meeting management with granola. use when designing org-wide meeting workflows, planning integration topology, or architecting meeting-to-action pipelines across departments. trigger: \"granola architecture\", \"granola enterprise design\", \"granola system design\", \"meeting system architecture\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-sdk-patterns",
-      "slug": "granola-sdk-patterns",
-      "name": "granola-sdk-patterns",
-      "description": "Zapier automation patterns and Enterprise API integration for Granola. Use when building automated workflows, connecting Granola to 8,000+ apps via Zapier, or querying the Enterprise API for notes and transcripts. Trigger: \"granola zapier\", \"granola automation\", \"granola API\", \"granola SDK\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-sdk-patterns zapier automation patterns and enterprise api integration for granola. use when building automated workflows, connecting granola to 8,000+ apps via zapier, or querying the enterprise api for notes and transcripts. trigger: \"granola zapier\", \"granola automation\", \"granola api\", \"granola sdk\". saas-packs read write edit bash(curl:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-security-basics",
-      "slug": "granola-security-basics",
-      "name": "granola-security-basics",
-      "description": "Security and privacy configuration for Granola meeting data. Use when reviewing data handling practices, configuring encryption, ensuring SOC 2/GDPR compliance, or securing meeting recordings. Trigger: \"granola security\", \"granola privacy\", \"granola encryption\", \"granola SOC 2\", \"granola GDPR\", \"secure granola\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-security-basics security and privacy configuration for granola meeting data. use when reviewing data handling practices, configuring encryption, ensuring soc 2/gdpr compliance, or securing meeting recordings. trigger: \"granola security\", \"granola privacy\", \"granola encryption\", \"granola soc 2\", \"granola gdpr\", \"secure granola\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "granola-upgrade-migration",
-      "slug": "granola-upgrade-migration",
-      "name": "granola-upgrade-migration",
-      "description": "Upgrade Granola app versions and migrate between subscription plans. Use when upgrading the desktop app, changing from free to paid plans, downgrading with data preservation, or resolving update issues. Trigger: \"upgrade granola\", \"granola update\", \"change granola plan\", \"granola new version\", \"granola downgrade\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(brew:*)",
-        "Bash(defaults:*)",
-        "Bash(rm:*)",
-        "Bash(open:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.13.0",
-      "parentPlugin": {
-        "name": "granola-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "granola-upgrade-migration upgrade granola app versions and migrate between subscription plans. use when upgrading the desktop app, changing from free to paid plans, downgrading with data preservation, or resolving update issues. trigger: \"upgrade granola\", \"granola update\", \"change granola plan\", \"granola new version\", \"granola downgrade\". saas-packs read write edit bash(brew:*) bash(defaults:*) bash(rm:*) bash(open:*) "
-    },
-    {
-      "type": "skill",
-      "id": "granola-webhooks-events",
-      "slug": "granola-webhooks-events",
-      "name": "granola-webhooks-events",
-      "description": "Build event-driven automations with Granola's Zapier webhook triggers. Use when creating real-time notification systems, processing meeting events, or building custom integrations that react to Granola note creation. Trigger: \"granola webhooks\", \"granola events\", \"granola triggers\", \"granola real-time\", \"granola event-driven\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)",
-        "Bash(node:*)",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.13.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "granola-pack",
         "category": "saas-packs"
       },
-      "searchText": "granola-webhooks-events build event-driven automations with granola's zapier webhook triggers. use when creating real-time notification systems, processing meeting events, or building custom integrations that react to granola note creation. trigger: \"granola webhooks\", \"granola events\", \"granola triggers\", \"granola real-time\", \"granola event-driven\". saas-packs read write edit bash(curl:*) bash(node:*) bash(python3:*) "
+      "searchText": "granola-crm-sync-auditor detect gaps between granola and the crm: reconcile the notes in the crm-synced folder(s) over a closed window with a supplied hubspot-style or attio-style csv export, and report which meetings are in both, granola only (with the likely reason), crm only, or edited in the crm after sync. matches by external id first, then title plus date (flagged fuzzy), and writes nothing to granola or the crm. use when someone asks which customer meetings never reached the crm. trigger with \"which customer meetings never made it into hubspot\", \"is attio missing calls\" or \"reconcile granola with the crm\". saas-packs read bash(python3:*) "
+    },
+    {
+      "type": "skill",
+      "id": "granola-retention-desk",
+      "slug": "granola-retention-desk",
+      "name": "granola-retention-desk",
+      "description": "Plan deletion requests and legal holds for one person or company in Granola: detect every note and transcript that names them, show why each matched, which legal holds block it, and the exact proposed action (trash by default), as a dry-run plan with a SHA-256. Executes only that hashed plan, after a drift check. Use when a customer asks you to delete their call, someone asks to delete everything about a person, a hold is needed, or a leaver's notes need a decision. Trigger with \"delete everything about this person in Granola\", \"a customer asked us to delete their call\", \"put a legal hold on these meetings\" or \"what happens to a leaver's notes\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Bash(python3:*)"
+      ],
+      "compatibleWith": [],
+      "version": "2.0.0",
+      "parentPlugin": {
+        "name": "granola-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "granola-retention-desk plan deletion requests and legal holds for one person or company in granola: detect every note and transcript that names them, show why each matched, which legal holds block it, and the exact proposed action (trash by default), as a dry-run plan with a sha-256. executes only that hashed plan, after a drift check. use when a customer asks you to delete their call, someone asks to delete everything about a person, a hold is needed, or a leaver's notes need a decision. trigger with \"delete everything about this person in granola\", \"a customer asked us to delete their call\", \"put a legal hold on these meetings\" or \"what happens to a leaver's notes\". saas-packs read bash(python3:*) "
+    },
+    {
+      "type": "skill",
+      "id": "granola-workspace-exposure-auditor",
+      "slug": "granola-workspace-exposure-auditor",
+      "name": "granola-workspace-exposure-auditor",
+      "description": "Audit who saw, shared or moved data in a Granola Enterprise workspace from the Audit API: external access grants, transcript views by people other than the note's owner, data exports, notes.transfer_out, API key use by key, MCP use by actor and failed logins, plus settings that differ from your policy, each citing event IDs and collected_at. Narrows to one departing member for offboarding. Use when a security or compliance lead needs to know who has been viewing transcripts, whether anyone exported notes, or what a leaver touched. Trigger with \"audit our Granola workspace\", \"who has been viewing transcripts\", \"did anyone export notes\" or \"offboarding check for a departing employee\".",
+      "category": "saas-packs",
+      "allowedTools": [
+        "Read",
+        "Bash(python3:*)"
+      ],
+      "compatibleWith": [],
+      "version": "2.0.0",
+      "parentPlugin": {
+        "name": "granola-pack",
+        "category": "saas-packs"
+      },
+      "searchText": "granola-workspace-exposure-auditor audit who saw, shared or moved data in a granola enterprise workspace from the audit api: external access grants, transcript views by people other than the note's owner, data exports, notes.transfer_out, api key use by key, mcp use by actor and failed logins, plus settings that differ from your policy, each citing event ids and collected_at. narrows to one departing member for offboarding. use when a security or compliance lead needs to know who has been viewing transcripts, whether anyone exported notes, or what a leaver touched. trigger with \"audit our granola workspace\", \"who has been viewing transcripts\", \"did anyone export notes\" or \"offboarding check for a departing employee\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
@@ -41852,7 +41653,14 @@
       "description": "Protects local AI coding-agent workflows with HOL Guard pre-execution controls, approvals, receipts, and verification. Use when enabling Guard for a supported local harness, reviewing a Guard block, or validating protection before trusted tool execution. Trigger with \"hol guard\", \"protect this workspace\", \"review guard approvals\", or \"check guard status\".",
       "category": "security",
       "allowedTools": [
-        "Bash(hol-guard status:*) Bash(hol-guard detect:*) Bash(hol-guard bootstrap:*) Bash(hol-guard install:*) Bash(hol-guard run:*) Bash(hol-guard approvals:*) Bash(hol-guard receipts:*) Bash(pipx install hol-guard==3.0.46)"
+        "Bash(hol-guard status:*)",
+        "Bash(hol-guard detect:*)",
+        "Bash(hol-guard bootstrap:*)",
+        "Bash(hol-guard install:*)",
+        "Bash(hol-guard run:*)",
+        "Bash(hol-guard approvals:*)",
+        "Bash(hol-guard receipts:*)",
+        "Bash(pipx install hol-guard==3.0.46)"
       ],
       "compatibleWith": [],
       "version": "0.1.2",
@@ -41876,7 +41684,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -41896,7 +41704,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -41919,7 +41727,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -41942,7 +41750,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -41961,7 +41769,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -41983,7 +41791,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42006,7 +41814,7 @@
         "Bash(gcloud:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42028,7 +41836,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42051,7 +41859,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42074,7 +41882,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42094,7 +41902,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42114,7 +41922,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42134,7 +41942,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42153,7 +41961,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42173,7 +41981,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42193,7 +42001,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42215,7 +42023,7 @@
         "Bash(git:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -42236,7 +42044,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.6.0",
+      "version": "1.7.0",
       "parentPlugin": {
         "name": "hootsuite-pack",
         "category": "saas-packs"
@@ -43123,7 +42931,12 @@
       "description": "Analyses the current project across code quality, feature gaps, documentation, security, competitive landscape, and monetisation opportunities, then files prioritised GitHub issues. Use when the user says improve this, analyse this project, find improvements, or fill the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash WebSearch WebFetch"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -47044,95 +46857,97 @@
       "id": "langfuse-cost-forensics",
       "slug": "langfuse-cost-forensics",
       "name": "langfuse-cost-forensics",
-      "description": "Audit Langfuse recorded-cost observations for missing usage, unavailable cost, cursor gaps and scope mismatches. Separate explicit zero from unknown and partial subtotals from complete retrieved sets. Use when reviewing this evidence. Trigger with \"Langfuse spend looks wrong\", \"missing generation cost\" or \"does this first page prove our total?\".",
+      "description": "Capture and audit Langfuse recorded-cost observations for missing usage, unavailable cost, cursor gaps and scope mismatches. Separate explicit zero from unknown and partial subtotals from complete retrieved sets. Use when reviewing Langfuse cost evidence for a time window. Trigger with \"Langfuse spend looks wrong\", \"missing generation cost\" or \"does this first page prove our total?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Bash(python3:*)"
+        "Bash(python3:*)",
+        "Bash(date:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
       },
-      "searchText": "langfuse-cost-forensics audit langfuse recorded-cost observations for missing usage, unavailable cost, cursor gaps and scope mismatches. separate explicit zero from unknown and partial subtotals from complete retrieved sets. use when reviewing this evidence. trigger with \"langfuse spend looks wrong\", \"missing generation cost\" or \"does this first page prove our total?\". saas-packs read bash(python3:*) "
+      "searchText": "langfuse-cost-forensics capture and audit langfuse recorded-cost observations for missing usage, unavailable cost, cursor gaps and scope mismatches. separate explicit zero from unknown and partial subtotals from complete retrieved sets. use when reviewing langfuse cost evidence for a time window. trigger with \"langfuse spend looks wrong\", \"missing generation cost\" or \"does this first page prove our total?\". saas-packs read bash(python3:*) bash(date:*) "
     },
     {
       "type": "skill",
       "id": "langfuse-data-boundary-auditor",
       "slug": "langfuse-data-boundary-auditor",
       "name": "langfuse-data-boundary-auditor",
-      "description": "Audit supplied Langfuse observation payloads for unapproved fields, incomplete cursor coverage and retention evidence gaps. Separate project retention from Cloud access windows and dataset/audit/external-copy scope. Use when reviewing this evidence. Trigger with \"review a Langfuse debug export\", \"did anonymization leave metadata?\" or \"does retention cover all these Langfuse records?\".",
+      "description": "Audit Langfuse observation payloads for fields outside a reviewed field policy, incomplete cursor coverage and retention evidence gaps, capturing the evidence with read-only API calls. Separate project retention from Cloud access windows and dataset/audit/external-copy scope. Use when reviewing what Langfuse stores. Trigger with \"review a Langfuse debug export\", \"did anonymization leave metadata?\" or \"does retention cover all these Langfuse records?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
       },
-      "searchText": "langfuse-data-boundary-auditor audit supplied langfuse observation payloads for unapproved fields, incomplete cursor coverage and retention evidence gaps. separate project retention from cloud access windows and dataset/audit/external-copy scope. use when reviewing this evidence. trigger with \"review a langfuse debug export\", \"did anonymization leave metadata?\" or \"does retention cover all these langfuse records?\". saas-packs read bash(python3:*) "
+      "searchText": "langfuse-data-boundary-auditor audit langfuse observation payloads for fields outside a reviewed field policy, incomplete cursor coverage and retention evidence gaps, capturing the evidence with read-only api calls. separate project retention from cloud access windows and dataset/audit/external-copy scope. use when reviewing what langfuse stores. trigger with \"review a langfuse debug export\", \"did anonymization leave metadata?\" or \"does retention cover all these langfuse records?\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
       "id": "langfuse-experiment-guardian",
       "slug": "langfuse-experiment-guardian",
       "name": "langfuse-experiment-guardian",
-      "description": "Compare Langfuse experiment baseline and candidate results at case level using reviewed dataset, content and evaluator identities. Detect missing cases, evaluator errors and critical regressions before proposing a release. Use when reviewing these cases. Trigger with \"Langfuse experiment passed on average\", \"candidate lost evaluation cases\" or \"can this experiment replace our reviewed baseline?\".",
+      "description": "Compare Langfuse experiment baseline and candidate results at case level using reviewed dataset, content and evaluator identities. Detect missing cases, evaluator errors and critical regressions before proposing a release. Use when reviewing whether a candidate experiment can replace a reviewed baseline. Trigger with \"Langfuse experiment passed on average\", \"candidate lost evaluation cases\" or \"can this experiment replace our reviewed baseline?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
       },
-      "searchText": "langfuse-experiment-guardian compare langfuse experiment baseline and candidate results at case level using reviewed dataset, content and evaluator identities. detect missing cases, evaluator errors and critical regressions before proposing a release. use when reviewing these cases. trigger with \"langfuse experiment passed on average\", \"candidate lost evaluation cases\" or \"can this experiment replace our reviewed baseline?\". saas-packs read bash(python3:*) "
+      "searchText": "langfuse-experiment-guardian compare langfuse experiment baseline and candidate results at case level using reviewed dataset, content and evaluator identities. detect missing cases, evaluator errors and critical regressions before proposing a release. use when reviewing whether a candidate experiment can replace a reviewed baseline. trigger with \"langfuse experiment passed on average\", \"candidate lost evaluation cases\" or \"can this experiment replace our reviewed baseline?\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
       "id": "langfuse-prompt-release-guardian",
       "slug": "langfuse-prompt-release-guardian",
       "name": "langfuse-prompt-release-guardian",
-      "description": "Review Langfuse prompt promotions or rollbacks using explicit versions, fresh label snapshots, reviewed content hashes and runtime variable contracts. Verify supplied prompt webhooks without treating signatures as release approval. Use when reviewing this evidence. Trigger with \"promote this Langfuse prompt\", \"check a prompt rollback\" or \"is this signed prompt update enough to deploy?\".",
+      "description": "Review Langfuse prompt promotions or rollbacks using explicit versions, fresh label snapshots, reviewed content hashes and runtime template-variable contracts. Capture the evidence with read-only API calls and verify supplied prompt webhooks without treating signatures as release approval. Use when reviewing a prompt release. Trigger with \"promote this Langfuse prompt\", \"check a prompt rollback\" or \"is this signed prompt update enough to deploy?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
+        "Edit",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
       },
-      "searchText": "langfuse-prompt-release-guardian review langfuse prompt promotions or rollbacks using explicit versions, fresh label snapshots, reviewed content hashes and runtime variable contracts. verify supplied prompt webhooks without treating signatures as release approval. use when reviewing this evidence. trigger with \"promote this langfuse prompt\", \"check a prompt rollback\" or \"is this signed prompt update enough to deploy?\". saas-packs read bash(python3:*) "
+      "searchText": "langfuse-prompt-release-guardian review langfuse prompt promotions or rollbacks using explicit versions, fresh label snapshots, reviewed content hashes and runtime template-variable contracts. capture the evidence with read-only api calls and verify supplied prompt webhooks without treating signatures as release approval. use when reviewing a prompt release. trigger with \"promote this langfuse prompt\", \"check a prompt rollback\" or \"is this signed prompt update enough to deploy?\". saas-packs read edit bash(python3:*) "
     },
     {
       "type": "skill",
       "id": "langfuse-trace-ingestion-medic",
       "slug": "langfuse-trace-ingestion-medic",
       "name": "langfuse-trace-ingestion-medic",
-      "description": "Investigate missing, partial or incorrectly nested Langfuse observations by reconciling a captured OTLP batch with Observations API v2 readbacks. Use when traces disappear after a serverless exit, exported spans are absent, or parent context differs. Trigger with \"Langfuse spans missing\", \"flush succeeded but no observations\" or \"why is this Langfuse child at the root?\".",
+      "description": "Detect and analyze missing, partial or incorrectly nested Langfuse observations by reconciling a captured OTLP batch with Observations API v2 readbacks. Use when traces disappear after a serverless exit, exported spans are absent, or parent context differs. Trigger with \"Langfuse spans missing\", \"flush succeeded but no observations\" or \"why is this Langfuse child at the root?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.3.0",
       "parentPlugin": {
         "name": "langfuse-pack",
         "category": "saas-packs"
       },
-      "searchText": "langfuse-trace-ingestion-medic investigate missing, partial or incorrectly nested langfuse observations by reconciling a captured otlp batch with observations api v2 readbacks. use when traces disappear after a serverless exit, exported spans are absent, or parent context differs. trigger with \"langfuse spans missing\", \"flush succeeded but no observations\" or \"why is this langfuse child at the root?\". saas-packs read bash(python3:*) "
+      "searchText": "langfuse-trace-ingestion-medic detect and analyze missing, partial or incorrectly nested langfuse observations by reconciling a captured otlp batch with observations api v2 readbacks. use when traces disappear after a serverless exit, exported spans are absent, or parent context differs. trigger with \"langfuse spans missing\", \"flush succeeded but no observations\" or \"why is this langfuse child at the root?\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
@@ -49954,6 +49769,29 @@
     },
     {
       "type": "skill",
+      "id": "macos-app-icon",
+      "slug": "macos-app-icon",
+      "name": "macos-app-icon",
+      "description": "Generates a complete macOS .icns app icon file from a single source image (SVG or PNG at least 1024px). Use when asked to create/build/generate a macOS app icon, .icns file, AppIcon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an Xcode project or app bundle. Also covers menu bar / status bar icon requirements (separate from .icns). Trigger with \"/macos-app-icon\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(qlmanage:*)",
+        "Bash(sips:*)",
+        "Bash(iconutil:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "macos-app-icon generates a complete macos .icns app icon file from a single source image (svg or png at least 1024px). use when asked to create/build/generate a macos app icon, .icns file, appicon, iconset, or to fix a blurry/missing/wrong-size app icon, or to wire an icon into an xcode project or app bundle. also covers menu bar / status bar icon requirements (separate from .icns). trigger with \"/macos-app-icon\". community read write bash(qlmanage:*) bash(sips:*) bash(iconutil:*) bash(file:*) "
+    },
+    {
+      "type": "skill",
       "id": "maintainx-ci-integration",
       "slug": "maintainx-ci-integration",
       "name": "maintainx-ci-integration",
@@ -51922,531 +51760,103 @@
     },
     {
       "type": "skill",
-      "id": "mistral-ci-integration",
-      "slug": "mistral-ci-integration",
-      "name": "mistral-ci-integration",
-      "description": "Gate Mistral integrations with offline contract tests and a protected optional live smoke lane. Use when adding provider checks to CI. Trigger with \"test Mistral in CI\", \"add a Mistral quality gate\", or \"secure Mistral GitHub Actions\".",
+      "id": "mistral-batch-file-reconciler",
+      "slug": "mistral-batch-file-reconciler",
+      "name": "mistral-batch-file-reconciler",
+      "description": "Capture Mistral batch jobs and stored files read-only, audit them and reconcile them with the application's own job ledger: jobs past their own timeout, partial failures, jobs the app lost track of, ledger jobs missing at the provider, files with no expiry, Workspace-wide files and orphaned batch inputs, for a human to review. Use when a batch job looks stuck, results are incomplete, files pile up, or after an incident. Trigger with \"Mistral batch job is stuck\", \"reconcile our Mistral batch jobs\" or \"which Mistral files can we clean up?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(date:*)",
+        "Bash(mkdir:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-ci-integration gate mistral integrations with offline contract tests and a protected optional live smoke lane. use when adding provider checks to ci. trigger with \"test mistral in ci\", \"add a mistral quality gate\", or \"secure mistral github actions\". saas-packs read glob grep write edit "
+      "searchText": "mistral-batch-file-reconciler capture mistral batch jobs and stored files read-only, audit them and reconcile them with the application's own job ledger: jobs past their own timeout, partial failures, jobs the app lost track of, ledger jobs missing at the provider, files with no expiry, workspace-wide files and orphaned batch inputs, for a human to review. use when a batch job looks stuck, results are incomplete, files pile up, or after an incident. trigger with \"mistral batch job is stuck\", \"reconcile our mistral batch jobs\" or \"which mistral files can we clean up?\". saas-packs read bash(python3:*) bash(date:*) bash(mkdir:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-common-errors",
-      "slug": "mistral-common-errors",
-      "name": "mistral-common-errors",
-      "description": "Diagnose Mistral authentication, validation, throttling, model, transport, and provider failures without unsafe retries. Use when an integration fails. Trigger with \"Mistral error\", \"fix a Mistral 429\", or \"debug a failed Mistral request\".",
+      "id": "mistral-data-boundary-auditor",
+      "slug": "mistral-data-boundary-auditor",
+      "name": "mistral-data-boundary-auditor",
+      "description": "Map every code path that sends data to Mistral, classify each as ZDR-eligible, ZDR-excluded or excluded because the model is Public Preview, check the host region against the required one, and list stored files with no expiry or Workspace-wide visibility, using read-only GET calls. Use when a security or privacy review, a ZDR request, a region requirement or a new integration sends user data to Mistral. Trigger with \"is our Mistral usage covered by ZDR?\", \"audit our Mistral data boundary\" or \"do we keep data in the EU with Mistral?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-common-errors diagnose mistral authentication, validation, throttling, model, transport, and provider failures without unsafe retries. use when an integration fails. trigger with \"mistral error\", \"fix a mistral 429\", or \"debug a failed mistral request\". saas-packs read glob grep write edit "
+      "searchText": "mistral-data-boundary-auditor map every code path that sends data to mistral, classify each as zdr-eligible, zdr-excluded or excluded because the model is public preview, check the host region against the required one, and list stored files with no expiry or workspace-wide visibility, using read-only get calls. use when a security or privacy review, a zdr request, a region requirement or a new integration sends user data to mistral. trigger with \"is our mistral usage covered by zdr?\", \"audit our mistral data boundary\" or \"do we keep data in the eu with mistral?\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-core-workflow-a",
-      "slug": "mistral-core-workflow-a",
-      "name": "mistral-core-workflow-a",
-      "description": "Implement governed Mistral chat, streaming, and structured-output requests with schema validation and model evidence. Use when building text-generation workflows. Trigger with \"build Mistral chat\", \"stream a Mistral response\", or \"return structured Mistral output\".",
+      "id": "mistral-failure-triage",
+      "slug": "mistral-failure-triage",
+      "name": "mistral-failure-triage",
+      "description": "Triage Mistral API errors, 429s and incidents from supplied application logs plus the public status JSON: classify every response against the documented status and code table, separate our limits, budgets and keys from Mistral capacity, and produce a triage packet and a redacted support bundle. Use when production calls to Mistral fail, 429 or 402 errors spike, latency jumps or an incident page fires. Trigger with \"Mistral 429s in production\", \"is this our limit or Mistral's?\" or \"triage these Mistral errors\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-core-workflow-a implement governed mistral chat, streaming, and structured-output requests with schema validation and model evidence. use when building text-generation workflows. trigger with \"build mistral chat\", \"stream a mistral response\", or \"return structured mistral output\". saas-packs read glob grep write edit "
+      "searchText": "mistral-failure-triage triage mistral api errors, 429s and incidents from supplied application logs plus the public status json: classify every response against the documented status and code table, separate our limits, budgets and keys from mistral capacity, and produce a triage packet and a redacted support bundle. use when production calls to mistral fail, 429 or 402 errors spike, latency jumps or an incident page fires. trigger with \"mistral 429s in production\", \"is this our limit or mistral's?\" or \"triage these mistral errors\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-core-workflow-b",
-      "slug": "mistral-core-workflow-b",
-      "name": "mistral-core-workflow-b",
-      "description": "Build Mistral embeddings, retrieval, and function-calling loops with tenant isolation and application-owned execution. Use when adding RAG or tools. Trigger with \"build Mistral RAG\", \"use Mistral embeddings\", or \"add Mistral function calling\".",
+      "id": "mistral-model-sdk-drift-auditor",
+      "slug": "mistral-model-sdk-drift-auditor",
+      "name": "mistral-model-sdk-drift-auditor",
+      "description": "Audit an application's Mistral model IDs, SDK pins and SDK calls against live GET /v1/models deprecation fields and a dated retirement and advisory table. Reports retiring and retired models with days left, alias risk, SDK breaking changes and MAI-2026-002 compromised versions, all computed by scripts. Use when a model retires, an SDK major ships or an advisory lands. Trigger with \"Codestral is retiring, what breaks\", \"audit our Mistral SDK upgrade\" or \"are we affected by MAI-2026-002?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)",
+        "Bash(rg:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-core-workflow-b build mistral embeddings, retrieval, and function-calling loops with tenant isolation and application-owned execution. use when adding rag or tools. trigger with \"build mistral rag\", \"use mistral embeddings\", or \"add mistral function calling\". saas-packs read glob grep write edit "
+      "searchText": "mistral-model-sdk-drift-auditor audit an application's mistral model ids, sdk pins and sdk calls against live get /v1/models deprecation fields and a dated retirement and advisory table. reports retiring and retired models with days left, alias risk, sdk breaking changes and mai-2026-002 compromised versions, all computed by scripts. use when a model retires, an sdk major ships or an advisory lands. trigger with \"codestral is retiring, what breaks\", \"audit our mistral sdk upgrade\" or \"are we affected by mai-2026-002?\". saas-packs read bash(python3:*) bash(rg:*) "
     },
     {
       "type": "skill",
-      "id": "mistral-cost-tuning",
-      "slug": "mistral-cost-tuning",
-      "name": "mistral-cost-tuning",
-      "description": "Control Mistral spend with live account rates, usage attribution, admission budgets, and quality-preserving experiments. Use when forecasting or reducing cost. Trigger with \"optimize Mistral cost\", \"set a Mistral budget\", or \"explain Mistral spend\".",
+      "id": "mistral-spend-forensics",
+      "slug": "mistral-spend-forensics",
+      "name": "mistral-spend-forensics",
+      "description": "Price Mistral application usage logs at a dated price table and report the gap to a supplied invoice total or, on Enterprise, to Admin API usage, with ranked drivers and labelled savings hypotheses. Never states a confirmed total. Use when a Mistral bill is unexpected, credits run low, a 402 code 2308 appears, or a budget review needs evidence. Trigger with \"why is our Mistral bill higher\", \"reconcile Mistral spend\" or \"what drives our Mistral cost?\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "mistral-pack",
         "category": "saas-packs"
       },
-      "searchText": "mistral-cost-tuning control mistral spend with live account rates, usage attribution, admission budgets, and quality-preserving experiments. use when forecasting or reducing cost. trigger with \"optimize mistral cost\", \"set a mistral budget\", or \"explain mistral spend\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-data-handling",
-      "slug": "mistral-data-handling",
-      "name": "mistral-data-handling",
-      "description": "Govern Mistral prompts, outputs, embeddings, files, OCR, audio, batch, stateful resources, and deletion evidence. Use when sensitive or retained data is involved. Trigger with \"Mistral data retention\", \"upload a file to Mistral\", or \"review Mistral privacy\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-data-handling govern mistral prompts, outputs, embeddings, files, ocr, audio, batch, stateful resources, and deletion evidence. use when sensitive or retained data is involved. trigger with \"mistral data retention\", \"upload a file to mistral\", or \"review mistral privacy\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-debug-bundle",
-      "slug": "mistral-debug-bundle",
-      "name": "mistral-debug-bundle",
-      "description": "Assemble a content-free Mistral diagnostic bundle with hashes, schema facts, and explicit exclusions. Use when escalating a persistent integration problem. Trigger with \"build a Mistral debug bundle\", \"prepare Mistral support evidence\", or \"sanitize Mistral diagnostics\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-debug-bundle assemble a content-free mistral diagnostic bundle with hashes, schema facts, and explicit exclusions. use when escalating a persistent integration problem. trigger with \"build a mistral debug bundle\", \"prepare mistral support evidence\", or \"sanitize mistral diagnostics\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-deploy-integration",
-      "slug": "mistral-deploy-integration",
-      "name": "mistral-deploy-integration",
-      "description": "Deploy a Mistral-backed service with secret isolation, bounded concurrency, health semantics, canary evidence, and rollback. Use when preparing runtime delivery. Trigger with \"deploy a Mistral app\", \"configure Mistral production\", or \"canary a Mistral service\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-deploy-integration deploy a mistral-backed service with secret isolation, bounded concurrency, health semantics, canary evidence, and rollback. use when preparing runtime delivery. trigger with \"deploy a mistral app\", \"configure mistral production\", or \"canary a mistral service\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-enterprise-rbac",
-      "slug": "mistral-enterprise-rbac",
-      "name": "mistral-enterprise-rbac",
-      "description": "Design Mistral organization, workspace, role, service-account, workload-identity, and application RBAC boundaries. Use when governing enterprise access. Trigger with \"Mistral RBAC\", \"manage Mistral workspaces\", or \"audit Mistral service access\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-enterprise-rbac design mistral organization, workspace, role, service-account, workload-identity, and application rbac boundaries. use when governing enterprise access. trigger with \"mistral rbac\", \"manage mistral workspaces\", or \"audit mistral service access\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-hello-world",
-      "slug": "mistral-hello-world",
-      "name": "mistral-hello-world",
-      "description": "Validate one minimal Mistral chat request with pinned inputs, usage evidence, and zero sensitive data. Use when proving a new integration path. Trigger with \"Mistral hello world\", \"test my Mistral setup\", or \"make a first Mistral request\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-hello-world validate one minimal mistral chat request with pinned inputs, usage evidence, and zero sensitive data. use when proving a new integration path. trigger with \"mistral hello world\", \"test my mistral setup\", or \"make a first mistral request\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-incident-runbook",
-      "slug": "mistral-incident-runbook",
-      "name": "mistral-incident-runbook",
-      "description": "Analyze, contain, and recover Mistral credential, outage, throttling, data, spend, and state-reconciliation incidents. Use when responding to provider-related impact. Trigger with \"Mistral incident\", \"Mistral outage\", or \"rotate a leaked Mistral key\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-incident-runbook analyze, contain, and recover mistral credential, outage, throttling, data, spend, and state-reconciliation incidents. use when responding to provider-related impact. trigger with \"mistral incident\", \"mistral outage\", or \"rotate a leaked mistral key\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-install-auth",
-      "slug": "mistral-install-auth",
-      "name": "mistral-install-auth",
-      "description": "Establish Mistral API access with server-side credentials, workspace ownership, and revocation evidence. Use when installing or auditing a Mistral environment. Trigger with \"set up Mistral\", \"configure a Mistral key\", or \"audit Mistral authentication\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-install-auth establish mistral api access with server-side credentials, workspace ownership, and revocation evidence. use when installing or auditing a mistral environment. trigger with \"set up mistral\", \"configure a mistral key\", or \"audit mistral authentication\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-local-dev-loop",
-      "slug": "mistral-local-dev-loop",
-      "name": "mistral-local-dev-loop",
-      "description": "Build an offline-first Mistral development loop with contract fixtures and an opt-in live smoke lane. Use when developing or testing an integration locally. Trigger with \"mock Mistral locally\", \"speed up Mistral development\", or \"test Mistral without API spend\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-local-dev-loop build an offline-first mistral development loop with contract fixtures and an opt-in live smoke lane. use when developing or testing an integration locally. trigger with \"mock mistral locally\", \"speed up mistral development\", or \"test mistral without api spend\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-migration-deep-dive",
-      "slug": "mistral-migration-deep-dive",
-      "name": "mistral-migration-deep-dive",
-      "description": "Migrate an existing model workload to Mistral through semantic mapping, dual-run evaluation, bounded canary, and provider rollback. Use when re-platforming from another provider. Trigger with \"migrate to Mistral\", \"move from OpenAI to Mistral\", or \"compare a workload with Mistral\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-migration-deep-dive migrate an existing model workload to mistral through semantic mapping, dual-run evaluation, bounded canary, and provider rollback. use when re-platforming from another provider. trigger with \"migrate to mistral\", \"move from openai to mistral\", or \"compare a workload with mistral\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-multi-env-setup",
-      "slug": "mistral-multi-env-setup",
-      "name": "mistral-multi-env-setup",
-      "description": "Isolate Mistral development, staging, and production by workspace, credential, data, budget, and routing policy. Use when configuring multiple environments. Trigger with \"separate Mistral environments\", \"configure Mistral staging\", or \"audit Mistral environment isolation\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-multi-env-setup isolate mistral development, staging, and production by workspace, credential, data, budget, and routing policy. use when configuring multiple environments. trigger with \"separate mistral environments\", \"configure mistral staging\", or \"audit mistral environment isolation\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-observability",
-      "slug": "mistral-observability",
-      "name": "mistral-observability",
-      "description": "Instrument Mistral requests, streams, tools, batch, and workflows without logging sensitive content. Use when building dashboards or SLOs. Trigger with \"monitor Mistral\", \"trace Mistral latency\", or \"add Mistral alerts\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-observability instrument mistral requests, streams, tools, batch, and workflows without logging sensitive content. use when building dashboards or slos. trigger with \"monitor mistral\", \"trace mistral latency\", or \"add mistral alerts\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-performance-tuning",
-      "slug": "mistral-performance-tuning",
-      "name": "mistral-performance-tuning",
-      "description": "Analyze and improve Mistral latency and throughput from measured queue, transport, streaming, retrieval, and token evidence. Use when optimizing a slow integration. Trigger with \"speed up Mistral\", \"reduce Mistral latency\", or \"tune Mistral throughput\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-performance-tuning analyze and improve mistral latency and throughput from measured queue, transport, streaming, retrieval, and token evidence. use when optimizing a slow integration. trigger with \"speed up mistral\", \"reduce mistral latency\", or \"tune mistral throughput\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-prod-checklist",
-      "slug": "mistral-prod-checklist",
-      "name": "mistral-prod-checklist",
-      "description": "Issue a fail-closed Mistral go-live decision from auth, reliability, spend, data, security, and rollback evidence. Use when reviewing a production launch. Trigger with \"Mistral production checklist\", \"approve Mistral go-live\", or \"review Mistral launch readiness\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-prod-checklist issue a fail-closed mistral go-live decision from auth, reliability, spend, data, security, and rollback evidence. use when reviewing a production launch. trigger with \"mistral production checklist\", \"approve mistral go-live\", or \"review mistral launch readiness\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-rate-limits",
-      "slug": "mistral-rate-limits",
-      "name": "mistral-rate-limits",
-      "description": "Control Mistral demand with live workspace limits, token-aware admission, bounded retry, and backpressure. Use when handling throttling or sizing throughput. Trigger with \"Mistral rate limits\", \"fix Mistral 429s\", or \"design Mistral backpressure\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-rate-limits control mistral demand with live workspace limits, token-aware admission, bounded retry, and backpressure. use when handling throttling or sizing throughput. trigger with \"mistral rate limits\", \"fix mistral 429s\", or \"design mistral backpressure\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-reference-architecture",
-      "slug": "mistral-reference-architecture",
-      "name": "mistral-reference-architecture",
-      "description": "Design a Mistral integration from policy gateway through adapter, queues, state reconciliation, and audited output. Use when establishing architecture. Trigger with \"design a Mistral architecture\", \"review a Mistral platform\", or \"standardize Mistral services\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-reference-architecture design a mistral integration from policy gateway through adapter, queues, state reconciliation, and audited output. use when establishing architecture. trigger with \"design a mistral architecture\", \"review a mistral platform\", or \"standardize mistral services\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-sdk-patterns",
-      "slug": "mistral-sdk-patterns",
-      "name": "mistral-sdk-patterns",
-      "description": "Design a pinned Mistral client adapter with typed results, cancellation, retry classification, and usage accounting. Use when implementing or refactoring SDK access. Trigger with \"wrap the Mistral SDK\", \"review Mistral client code\", or \"standardize Mistral calls\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-sdk-patterns design a pinned mistral client adapter with typed results, cancellation, retry classification, and usage accounting. use when implementing or refactoring sdk access. trigger with \"wrap the mistral sdk\", \"review mistral client code\", or \"standardize mistral calls\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-security-basics",
-      "slug": "mistral-security-basics",
-      "name": "mistral-security-basics",
-      "description": "Threat-model Mistral credentials, untrusted content, model output, tools, files, and tenant access. Use when securing or reviewing an integration. Trigger with \"secure Mistral\", \"audit Mistral prompts\", or \"threat model a Mistral app\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-security-basics threat-model mistral credentials, untrusted content, model output, tools, files, and tenant access. use when securing or reviewing an integration. trigger with \"secure mistral\", \"audit mistral prompts\", or \"threat model a mistral app\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-upgrade-migration",
-      "slug": "mistral-upgrade-migration",
-      "name": "mistral-upgrade-migration",
-      "description": "Migrate a pinned Mistral client or deprecated API surface through characterization, contract diffing, and staged rollback. Use when upgrading SDKs or moving API generations. Trigger with \"upgrade Mistral SDK\", \"migrate Mistral Agents\", or \"fix Mistral deprecations\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-upgrade-migration migrate a pinned mistral client or deprecated api surface through characterization, contract diffing, and staged rollback. use when upgrading sdks or moving api generations. trigger with \"upgrade mistral sdk\", \"migrate mistral agents\", or \"fix mistral deprecations\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "mistral-webhooks-events",
-      "slug": "mistral-webhooks-events",
-      "name": "mistral-webhooks-events",
-      "description": "Implement Mistral Workflows event ingestion over SSE with checkpoints, deduplication, reconnect control, and reconciliation. Use when consuming workflow event streams. Trigger with \"stream Mistral workflow events\", \"reconcile Mistral runs\", or \"replace Mistral webhooks\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.14.0",
-      "parentPlugin": {
-        "name": "mistral-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "mistral-webhooks-events implement mistral workflows event ingestion over sse with checkpoints, deduplication, reconnect control, and reconciliation. use when consuming workflow event streams. trigger with \"stream mistral workflow events\", \"reconcile mistral runs\", or \"replace mistral webhooks\". saas-packs read glob grep write edit "
+      "searchText": "mistral-spend-forensics price mistral application usage logs at a dated price table and report the gap to a supplied invoice total or, on enterprise, to admin api usage, with ranked drivers and labelled savings hypotheses. never states a confirmed total. use when a mistral bill is unexpected, credits run low, a 402 code 2308 appears, or a budget review needs evidence. trigger with \"why is our mistral bill higher\", \"reconcile mistral spend\" or \"what drives our mistral cost?\". saas-packs read bash(python3:*) "
     },
     {
       "type": "skill",
@@ -57113,6 +56523,31 @@
     },
     {
       "type": "skill",
+      "id": "oss-readiness-audit",
+      "slug": "oss-readiness-audit",
+      "name": "oss-readiness-audit",
+      "description": "Systematic pre-publish audit for a project about to go public on GitHub (open source release or portfolio piece). Use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to GitHub first time\", \"portfolio repo review\", \"is this repo ready for GitHub\", \"can I make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. Walks a checklist covering git repo scope, .gitignore coverage, secrets/PII sweep, LICENSE, README completeness, misleading naming, internal process docs, doc consistency, and CI — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. Language-agnostic across Swift, Node, Python, Rust, Go, etc. Trigger with \"/oss-readiness-audit\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash(git:*)",
+        "Bash(grep:*)",
+        "Bash(find:*)",
+        "Bash(du:*)",
+        "Bash(file:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "oss-readiness-audit systematic pre-publish audit for a project about to go public on github (open source release or portfolio piece). use when a repo is about to get its first commit/push, or when the user says things like \"ready to publish\", \"open source my project\", \"push to github first time\", \"portfolio repo review\", \"is this repo ready for github\", \"can i make this public\", or asks to check for secrets/leftover artifacts before sharing a repo. walks a checklist covering git repo scope, .gitignore coverage, secrets/pii sweep, license, readme completeness, misleading naming, internal process docs, doc consistency, and ci — gathering evidence with shell commands and producing a blocker/recommended/nice-to-have report. language-agnostic across swift, node, python, rust, go, etc. trigger with \"/oss-readiness-audit\". community read glob grep bash(git:*) bash(grep:*) bash(find:*) bash(du:*) bash(file:*) "
+    },
+    {
+      "type": "skill",
       "id": "overnight-development",
       "slug": "overnight-development",
       "name": "overnight-development",
@@ -58661,7 +58096,11 @@
       "description": "Scan AI agent skills, plugins, MCP servers, and agent tooling for prompt injection, unsafe commands, secret exposure, and supply-chain risks before installing or trusting them. Use when evaluating agent ecosystem content before installation, publication, or use. Trigger with \"scan this skill\", \"check this MCP server\", \"audit this agent plugin\", or \"verify this AI tool\".",
       "category": "security",
       "allowedTools": [
-        "Bash(command -v plugin-scanner) Bash(pipx install plugin-scanner==3.0.123) Bash(plugin-scanner scan:*) Bash(plugin-scanner lint:*) Bash(plugin-scanner verify:*)"
+        "Bash(command -v plugin-scanner)",
+        "Bash(pipx install plugin-scanner==3.0.123)",
+        "Bash(plugin-scanner scan:*)",
+        "Bash(plugin-scanner lint:*)",
+        "Bash(plugin-scanner verify:*)"
       ],
       "compatibleWith": [],
       "version": "0.1.0",
@@ -63154,7 +62593,10 @@
       "description": "Reviews an open pull request against coding standards, security, and test coverage, then posts a structured review comment and either approves or requests changes. Use when the user says review this PR, check the PR, look at PR",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -65360,15 +64802,13 @@
       "id": "sentry-data-handling",
       "slug": "sentry-data-handling",
       "name": "sentry-data-handling",
-      "description": "Configure GDPR-compliant data handling, PII scrubbing, and data retention policies in Sentry. Use when implementing beforeSend filters, server-side data scrubbing rules, IP anonymization, data subject deletion requests, or SOC 2 audit controls. Trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\".",
+      "description": "Review Sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. Use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. Trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
         "Edit",
-        "Grep",
-        "Bash(curl:*)",
-        "Bash(node:*)"
+        "Grep"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65376,7 +64816,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-data-handling configure gdpr-compliant data handling, pii scrubbing, and data retention policies in sentry. use when implementing beforesend filters, server-side data scrubbing rules, ip anonymization, data subject deletion requests, or soc 2 audit controls. trigger with phrases like \"sentry pii scrubbing\", \"sentry gdpr\", \"sentry data privacy\", \"scrub sensitive data sentry\", \"sentry data retention\", \"sentry compliance\". saas-packs read write edit grep bash(curl:*) bash(node:*) "
+      "searchText": "sentry-data-handling review sentry telemetry privacy, scrubbing coverage and data-subject erasure plans. use when configuring privacy controls, investigating sensitive telemetry or preparing an erasure request. trigger with \"sentry pii scrubbing\", \"sentry data privacy\", \"sentry gdpr\", \"sentry retention\" or \"sentry deletion review\". saas-packs read write edit grep "
     },
     {
       "type": "skill",
@@ -65940,8 +65380,7 @@
         "Write",
         "Edit",
         "Grep",
-        "Bash(grep:*)",
-        "Bash(curl:*)"
+        "Bash(grep:*)"
       ],
       "compatibleWith": [],
       "version": "1.51.0",
@@ -65949,7 +65388,7 @@
         "name": "sentry-pack",
         "category": "saas-packs"
       },
-      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) bash(curl:*) "
+      "searchText": "sentry-security-basics configure sentry security settings and data protection. use when setting up pii scrubbing, managing sensitive data, configuring data scrubbing rules, or hardening sentry for compliance. trigger with phrases like \"sentry security\", \"sentry pii\", \"sentry data scrubbing\", \"secure sentry\", \"sentry gdpr\". saas-packs read write edit grep bash(grep:*) "
     },
     {
       "type": "skill",
@@ -67452,7 +66891,7 @@
         "Bash(scripts/run-jrig-eval.sh:*)"
       ],
       "compatibleWith": [],
-      "version": "5.25.0",
+      "version": "5.26.0",
       "parentPlugin": {
         "name": "skill-creator",
         "category": "skill-enhancers"
@@ -68737,7 +68176,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68760,7 +68199,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68783,7 +68222,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68803,7 +68242,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68825,7 +68264,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68847,7 +68286,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68872,7 +68311,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68884,25 +68323,22 @@
       "id": "supabase-debug-bundle",
       "slug": "supabase-debug-bundle",
       "name": "supabase-debug-bundle",
-      "description": "Collect Supabase diagnostic info for troubleshooting and support tickets. Use when debugging connection failures, auth issues, Realtime drops, Storage errors, RLS misconfigurations, or preparing a support escalation. Trigger: \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\".",
+      "description": "Collect Supabase diagnostic info for troubleshooting and support tickets. Use when debugging connection failures, auth issues, Realtime drops, Storage errors, RLS misconfigurations, or preparing a support escalation. Trigger with \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Bash(npx:*)",
-        "Bash(node:*)",
-        "Bash(curl:*)",
-        "Bash(supabase:*)",
-        "Bash(tar:*)",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash(node --version:*)",
+        "Bash(npm list:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-debug-bundle collect supabase diagnostic info for troubleshooting and support tickets. use when debugging connection failures, auth issues, realtime drops, storage errors, rls misconfigurations, or preparing a support escalation. trigger: \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\". saas-packs read bash(npx:*) bash(node:*) bash(curl:*) bash(supabase:*) bash(tar:*) grep glob "
+      "searchText": "supabase-debug-bundle collect supabase diagnostic info for troubleshooting and support tickets. use when debugging connection failures, auth issues, realtime drops, storage errors, rls misconfigurations, or preparing a support escalation. trigger with \"supabase debug\", \"supabase diagnostics\", \"supabase support bundle\", \"collect supabase logs\", \"debug supabase connection\". saas-packs read grep glob bash(node --version:*) bash(npm list:*) "
     },
     {
       "type": "skill",
@@ -68915,17 +68351,17 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npx:supabase)",
+        "Bash(npx supabase:*)",
         "Bash(supabase:*)",
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-deploy-integration deploy and manage supabase projects in production. covers database migrations, edge functions deployment, secrets management, zero-downtime rollouts, blue/green branching, rollback procedures, and post-deploy health checks. use when deploying supabase to production, running migrations, deploying edge functions, managing secrets, or implementing zero-downtime deployments. trigger: \"deploy supabase\", \"supabase migration push\", \"deploy edge function\", \"supabase rollback\", \"supabase blue green\", \"supabase health check\". saas-packs read write edit bash(npx:supabase) bash(supabase:*) bash(curl:*) "
+      "searchText": "supabase-deploy-integration deploy and manage supabase projects in production. covers database migrations, edge functions deployment, secrets management, zero-downtime rollouts, blue/green branching, rollback procedures, and post-deploy health checks. use when deploying supabase to production, running migrations, deploying edge functions, managing secrets, or implementing zero-downtime deployments. trigger: \"deploy supabase\", \"supabase migration push\", \"deploy edge function\", \"supabase rollback\", \"supabase blue green\", \"supabase health check\". saas-packs read write edit bash(npx supabase:*) bash(supabase:*) bash(curl:*) "
     },
     {
       "type": "skill",
@@ -68943,7 +68379,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68966,7 +68402,7 @@
         "Bash(supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -68989,7 +68425,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69016,7 +68452,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69035,7 +68471,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69059,7 +68495,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69084,7 +68520,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69109,7 +68545,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69132,7 +68568,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69155,7 +68591,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69173,17 +68609,17 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npx:supabase)",
+        "Bash(npx supabase:*)",
         "Bash(supabase:*)",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-performance-tuning optimize supabase query performance with indexes, explain analyze, connection pooling, column selection, pagination, rpc functions, materialized views, and diagnostics. use when queries are slow, connections are exhausted, response payloads are bloated, or when preparing a supabase project for production-scale traffic. trigger with phrases like \"supabase performance\", \"supabase slow queries\", \"optimize supabase\", \"supabase index\", \"supabase connection pool\", \"supabase pagination\", \"supabase explain analyze\". saas-packs read write edit bash(npx:supabase) bash(supabase:*) grep "
+      "searchText": "supabase-performance-tuning optimize supabase query performance with indexes, explain analyze, connection pooling, column selection, pagination, rpc functions, materialized views, and diagnostics. use when queries are slow, connections are exhausted, response payloads are bloated, or when preparing a supabase project for production-scale traffic. trigger with phrases like \"supabase performance\", \"supabase slow queries\", \"optimize supabase\", \"supabase index\", \"supabase connection pool\", \"supabase pagination\", \"supabase explain analyze\". saas-packs read write edit bash(npx supabase:*) bash(supabase:*) grep "
     },
     {
       "type": "skill",
@@ -69202,7 +68638,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69218,19 +68654,18 @@
       "category": "saas-packs",
       "allowedTools": [
         "Read",
+        "Grep",
+        "Glob",
         "Write",
-        "Edit",
-        "Bash(npx supabase:*)",
-        "Bash(curl:*)",
-        "Grep"
+        "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-prod-checklist execute a supabase production deployment checklist covering rls, key hygiene, connection pooling, backups, monitoring, edge functions, and storage policies. use when deploying to production, preparing for launch, or auditing a live supabase project for security and performance gaps. trigger with \"supabase production\", \"supabase go-live\", \"supabase launch checklist\", \"supabase prod ready\", \"deploy supabase\", \"supabase production readiness\". saas-packs read write edit bash(npx supabase:*) bash(curl:*) grep "
+      "searchText": "supabase-prod-checklist execute a supabase production deployment checklist covering rls, key hygiene, connection pooling, backups, monitoring, edge functions, and storage policies. use when deploying to production, preparing for launch, or auditing a live supabase project for security and performance gaps. trigger with \"supabase production\", \"supabase go-live\", \"supabase launch checklist\", \"supabase prod ready\", \"deploy supabase\", \"supabase production readiness\". saas-packs read grep glob write edit "
     },
     {
       "type": "skill",
@@ -69249,7 +68684,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69274,7 +68709,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69297,7 +68732,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69318,7 +68753,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69339,7 +68774,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69362,7 +68797,7 @@
         "Bash(npx supabase:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69380,21 +68815,20 @@
         "Read",
         "Write",
         "Edit",
-        "Bash(npm:*)",
-        "Bash(npx:*)",
-        "Bash(pip:*)",
-        "Bash(supabase:*)",
-        "Bash(git:*)",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash(npm list:*)",
+        "Bash(pip show:*)",
+        "Bash(git status:*)",
+        "Bash(git diff:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
       },
-      "searchText": "supabase-upgrade-migration upgrade supabase sdk and cli versions with breaking-change detection and automated code migration. use when upgrading @supabase/supabase-js (v1→v2 or minor bumps), migrating auth/realtime/storage apis, or updating the supabase cli. trigger with phrases like \"upgrade supabase\", \"supabase breaking changes\", \"migrate supabase v2\", \"update supabase sdk\". saas-packs read write edit bash(npm:*) bash(npx:*) bash(pip:*) bash(supabase:*) bash(git:*) grep glob "
+      "searchText": "supabase-upgrade-migration upgrade supabase sdk and cli versions with breaking-change detection and automated code migration. use when upgrading @supabase/supabase-js (v1→v2 or minor bumps), migrating auth/realtime/storage apis, or updating the supabase cli. trigger with phrases like \"upgrade supabase\", \"supabase breaking changes\", \"migrate supabase v2\", \"update supabase sdk\". saas-packs read write edit grep glob bash(npm list:*) bash(pip show:*) bash(git status:*) bash(git diff:*) "
     },
     {
       "type": "skill",
@@ -69410,7 +68844,7 @@
         "Bash(psql:*)"
       ],
       "compatibleWith": [],
-      "version": "1.55.0",
+      "version": "1.57.0",
       "parentPlugin": {
         "name": "supabase-pack",
         "category": "saas-packs"
@@ -69601,6 +69035,95 @@
         "category": "ai-agency"
       },
       "searchText": "surge-retention retention diagnosis + intervention plan — analyze the retention curve, identify the primary drop-off point, and produce a specific intervention plan with expected impact. use when asked to \"improve retention\", \"why are users churning\", \"build a retention playbook\", \"reduce churn\", \"win-back campaign\", or \"users aren't coming back\". ai-agency read write edit bash glob grep webfetch websearch task todowrite askuserquestion "
+    },
+    {
+      "type": "skill",
+      "id": "swift-ci-portability",
+      "slug": "swift-ci-portability",
+      "name": "swift-ci-portability",
+      "description": "Sets up GitHub Actions CI for Swift Package Manager projects (minimal macOS build+test workflow, Xcode/macOS version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent Swift bugs that pass locally but fail on CI (JSONDecoder ISO8601 fractional seconds, NumberFormatter locale grouping, Date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, Bundle.module resource paths, Decimal/Double formatting). Use when asked for \"swift CI\", \"GitHub Actions swift test\", when \"tests pass locally but fail on CI\", or when debugging \"locale\" or \"Foundation differences\" between macOS/Xcode versions. Trigger with \"/swift-ci-portability\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(swift:*)",
+        "Bash(mkdir:*)",
+        "Bash(cp:*)",
+        "Bash(env:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.0.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-ci-portability sets up github actions ci for swift package manager projects (minimal macos build+test workflow, xcode/macos version matrix, .build caching, runner image selection) and diagnoses/prevents environment-dependent swift bugs that pass locally but fail on ci (jsondecoder iso8601 fractional seconds, numberformatter locale grouping, date/timezone assumptions, locale-dependent string sorting, hardcoded paths, filesystem case-sensitivity, bundle.module resource paths, decimal/double formatting). use when asked for \"swift ci\", \"github actions swift test\", when \"tests pass locally but fail on ci\", or when debugging \"locale\" or \"foundation differences\" between macos/xcode versions. trigger with \"/swift-ci-portability\". community read write edit bash(swift:*) bash(mkdir:*) bash(cp:*) bash(env:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swift-release-flow",
+      "slug": "swift-release-flow",
+      "name": "swift-release-flow",
+      "description": "Drives a clean, end-to-end release of a macOS/Swift app hosted on GitHub — preflight checks, version bump, CHANGELOG update, DMG build, git tag, and GitHub release. Use when asked to cut a release, publish a version, ship a new build, create a GitHub release DMG, or tag and release a macOS app. Trigger with \"/swift-release-flow\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash(git status:*)",
+        "Bash(git rev-parse:*)",
+        "Bash(git fetch:*)",
+        "Bash(git log:*)",
+        "Bash(git branch:*)",
+        "Bash(git switch:*)",
+        "Bash(git add:*)",
+        "Bash(git commit:*)",
+        "Bash(git tag:*)",
+        "Bash(git push:*)",
+        "Bash(gh auth:*)",
+        "Bash(gh run:*)",
+        "Bash(gh api:*)",
+        "Bash(gh pr:*)",
+        "Bash(gh release create:*)",
+        "Bash(gh release view:*)",
+        "Bash(gh release delete:*)",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(grep:*)",
+        "Bash(ls:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swift-release-flow drives a clean, end-to-end release of a macos/swift app hosted on github — preflight checks, version bump, changelog update, dmg build, git tag, and github release. use when asked to cut a release, publish a version, ship a new build, create a github release dmg, or tag and release a macos app. trigger with \"/swift-release-flow\". community read write edit bash(git status:*) bash(git rev-parse:*) bash(git fetch:*) bash(git log:*) bash(git branch:*) bash(git switch:*) bash(git add:*) bash(git commit:*) bash(git tag:*) bash(git push:*) bash(gh auth:*) bash(gh run:*) bash(gh api:*) bash(gh pr:*) bash(gh release create:*) bash(gh release view:*) bash(gh release delete:*) bash(swift:*) bash(hdiutil:*) bash(grep:*) bash(ls:*) "
+    },
+    {
+      "type": "skill",
+      "id": "swiftpm-app-bundle",
+      "slug": "swiftpm-app-bundle",
+      "name": "swiftpm-app-bundle",
+      "description": "Package a Swift Package Manager (SwiftPM) executable target — an AppKit or SwiftUI app built without an Xcode project — into a distributable macOS .app bundle and an unsigned .dmg. Use when the user wants to package .app, build a DMG, turn a SwiftPM executable to app bundle, prepare a menu bar app distribution, ship a Swift command-line/GUI target as a double-clickable Mac app, or asks about Info.plist / .icns / LSUIElement / codesign / notarization for a package-based (no .xcodeproj) macOS app. Trigger with \"/swiftpm-app-bundle\".",
+      "category": "community",
+      "allowedTools": [
+        "Read",
+        "Write",
+        "Bash(swift:*)",
+        "Bash(hdiutil:*)",
+        "Bash(chmod:*)",
+        "Bash(xattr:*)",
+        "Bash(plutil:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.1.0",
+      "parentPlugin": {
+        "name": "swift-ship",
+        "category": "community"
+      },
+      "searchText": "swiftpm-app-bundle package a swift package manager (swiftpm) executable target — an appkit or swiftui app built without an xcode project — into a distributable macos .app bundle and an unsigned .dmg. use when the user wants to package .app, build a dmg, turn a swiftpm executable to app bundle, prepare a menu bar app distribution, ship a swift command-line/gui target as a double-clickable mac app, or asks about info.plist / .icns / lsuielement / codesign / notarization for a package-based (no .xcodeproj) macos app. trigger with \"/swiftpm-app-bundle\". community read write bash(swift:*) bash(hdiutil:*) bash(chmod:*) bash(xattr:*) bash(plutil:*) "
     },
     {
       "type": "skill",
@@ -71165,7 +70688,12 @@
       "description": "Validates all open GitHub issues, closes invalid ones with documentation, flags complex ones for planning discussion, then fixes and promotes remaining issues. Use when the user says triage issues, validate issues, fix issues, or work through the backlog.",
       "category": "productivity",
       "allowedTools": [
-        "Read Glob Grep Bash Edit Write"
+        "Read",
+        "Glob",
+        "Grep",
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "compatibleWith": [],
       "version": "1.0.0",
@@ -71770,6 +71298,26 @@
     },
     {
       "type": "skill",
+      "id": "validate-agent",
+      "slug": "validate-agent",
+      "name": "validate-agent",
+      "description": "Validate a Claude Code subagent file against Anthropic's sub-agents specification and the Tons of Skills house rules for agents, and say which of the two each finding belongs to. Checks required and banned fields, value ranges, fields Claude Code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. Use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. Trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(python3:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-agent validate a claude code subagent file against anthropic's sub-agents specification and the tons of skills house rules for agents, and say which of the two each finding belongs to. checks required and banned fields, value ranges, fields claude code ignores on plugin agents, and whether the body calls tools the allowlist does not grant. use when reviewing a contributor's agent, auditing a plugin's agents folder, or checking an agent before merge. trigger with \"/validate-agent\", \"validate this agent\", \"check this agent file\", \"audit agent frontmatter\". skill-enhancers read glob bash(python3:*) "
+    },
+    {
+      "type": "skill",
       "id": "validate-consistency",
       "slug": "validate-consistency",
       "name": "validate-consistency",
@@ -71785,7 +71333,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "3.30.0",
+      "version": "3.31.0",
       "parentPlugin": {
         "name": "000-jeremy-content-consistency-validator",
         "category": "productivity"
@@ -71794,26 +71342,91 @@
     },
     {
       "type": "skill",
-      "id": "validate-plugin",
-      "slug": "validate-plugin",
-      "name": "validate-plugin",
-      "description": "Validate a Claude Code plugin directory against the official Anthropic spec and Intent Solutions enterprise standard. Runs structural validation (plugin.json fields, file references, permissions) and content validation (SKILL.md grading, command/agent frontmatter). Use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. Trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\".",
+      "id": "validate-hook",
+      "slug": "validate-hook",
+      "name": "validate-hook",
+      "description": "Validate Claude Code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against Anthropic's hooks reference. Checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. Use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. Trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\".",
       "category": "skill-enhancers",
       "allowedTools": [
         "Read",
-        "Bash(python3:*)",
-        "Bash(jq:*)",
-        "Bash(chmod:*)",
         "Glob",
-        "Grep"
+        "Bash(jq:*)",
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.8.0",
+      "version": "1.10.0",
       "parentPlugin": {
         "name": "validate-plugin",
         "category": "skill-enhancers"
       },
-      "searchText": "validate-plugin validate a claude code plugin directory against the official anthropic spec and intent solutions enterprise standard. runs structural validation (plugin.json fields, file references, permissions) and content validation (skill.md grading, command/agent frontmatter). use when building a new plugin, preparing for marketplace submission, or auditing existing plugins. trigger with \"validate this plugin\", \"check plugin structure\", \"grade my plugin\", \"/validate-plugin\". skill-enhancers read bash(python3:*) bash(jq:*) bash(chmod:*) glob grep "
+      "searchText": "validate-hook validate claude code hook configuration, in a plugin's hooks file, a settings file or an inline manifest block, against anthropic's hooks reference. checks the top-level wrapper, the 35 documented event names, the handler type and its required fields, undocumented handler keys, conditional fields and matcher patterns. use when reviewing a contributor's hooks, auditing a plugin's hooks before release, or finding out why a hook never fires. trigger with \"/validate-hook\", \"validate this hook\", \"check hooks.json\", \"why does my hook not run\". skill-enhancers read glob bash(jq:*) bash(python3:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-marketplace",
+      "slug": "validate-marketplace",
+      "name": "validate-marketplace",
+      "description": "Validate a Claude Code marketplace catalog, the .claude-plugin/marketplace.json file, against Anthropic's marketplace reference. Checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. Use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. Trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-marketplace validate a claude code marketplace catalog, the .claude-plugin/marketplace.json file, against anthropic's marketplace reference. checks the required top-level fields, the marketplace and plugin names, every plugin source form, relative paths that must exist on disk, unknown keys and versions set in two places. use when publishing a marketplace, reviewing a contributor's catalog, or finding out why a plugin will not install from a marketplace. trigger with \"/validate-marketplace\", \"validate this marketplace.json\", \"audit this catalog\", \"check my marketplace\". skill-enhancers read glob skill bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-mcp",
+      "slug": "validate-mcp",
+      "name": "validate-mcp",
+      "description": "Validate the MCP server configuration a Claude Code plugin or project declares, in a .mcp.json file or an inline mcpServers block, against Anthropic's MCP reference. Checks the transport type and its required fields, entries Claude Code would drop at load time, reserved server names, field types and credentials written in plain text. Use when reviewing a contributor's MCP configuration, auditing a plugin before release, or finding out why a server does not appear. Trigger with \"/validate-mcp\", \"validate this MCP config\", \"check .mcp.json\", \"why is my MCP server missing\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Bash(jq:*)",
+        "Bash(claude:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-mcp validate the mcp server configuration a claude code plugin or project declares, in a .mcp.json file or an inline mcpservers block, against anthropic's mcp reference. checks the transport type and its required fields, entries claude code would drop at load time, reserved server names, field types and credentials written in plain text. use when reviewing a contributor's mcp configuration, auditing a plugin before release, or finding out why a server does not appear. trigger with \"/validate-mcp\", \"validate this mcp config\", \"check .mcp.json\", \"why is my mcp server missing\". skill-enhancers read glob bash(jq:*) bash(claude:*) "
+    },
+    {
+      "type": "skill",
+      "id": "validate-plugin",
+      "slug": "validate-plugin",
+      "name": "validate-plugin",
+      "description": "Validate a Claude Code plugin directory and report two separate results: whether it passes Anthropic's plugin specification, and whether it meets the Tons of Skills marketplace tier. Runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. Use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. Trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\".",
+      "category": "skill-enhancers",
+      "allowedTools": [
+        "Read",
+        "Glob",
+        "Skill",
+        "Bash(claude:*)",
+        "Bash(python3:*)",
+        "Bash(jq:*)",
+        "Bash(pnpm:*)"
+      ],
+      "compatibleWith": [],
+      "version": "1.10.0",
+      "parentPlugin": {
+        "name": "validate-plugin",
+        "category": "skill-enhancers"
+      },
+      "searchText": "validate-plugin validate a claude code plugin directory and report two separate results: whether it passes anthropic's plugin specification, and whether it meets the tons of skills marketplace tier. runs the official claude plugin validate command first, then the marketplace validator, and hands each component to its own validator skill. use when auditing a plugin before submission, reviewing an outside contributor's plugin, or finding out why a plugin will not load. trigger with \"/validate-plugin\", \"validate this plugin\", \"audit this plugin\", \"is this plugin ready to merge\". skill-enhancers read glob skill bash(claude:*) bash(python3:*) bash(jq:*) bash(pnpm:*) "
     },
     {
       "type": "skill",
@@ -71834,7 +71447,7 @@
         "AskUserQuestion"
       ],
       "compatibleWith": [],
-      "version": "7.2.0",
+      "version": "7.3.0",
       "parentPlugin": {
         "name": "intent-labs-pack",
         "category": "productivity"
@@ -72622,7 +72235,7 @@
         "Bash(jq:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72643,7 +72256,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72665,7 +72278,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72686,7 +72299,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72709,7 +72322,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72729,7 +72342,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72752,7 +72365,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72774,7 +72387,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72798,7 +72411,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72821,7 +72434,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72842,7 +72455,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72866,7 +72479,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72887,7 +72500,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72911,7 +72524,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72930,7 +72543,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72953,7 +72566,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72977,7 +72590,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73000,7 +72613,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73021,7 +72634,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73043,7 +72656,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73065,7 +72678,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73087,7 +72700,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73108,7 +72721,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73128,7 +72741,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73149,7 +72762,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73169,7 +72782,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73189,7 +72802,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73211,7 +72824,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73235,7 +72848,7 @@
         "Bash(git:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73256,7 +72869,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.18.0",
+      "version": "1.20.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"

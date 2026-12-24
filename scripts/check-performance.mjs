@@ -11,6 +11,8 @@ import { promisify } from 'util';
 import { exec } from 'child_process';
 import zlib from 'zlib';
 
+import { checkBuiltSite } from '../marketplace/scripts/check-page-weight.mjs';
+
 const execAsync = promisify(exec);
 
 const __filename = fileURLToPath(import.meta.url);
@@ -338,8 +340,23 @@ async function main() {
     log(`   ✓ Within expected range`, 'green');
   }
 
-  // 4. Build Time Check (note in output, but can't measure retroactively)
-  log('\n4. Build time check...', 'bold');
+  // 4. First-load weight of the landing pages, and the homepage's own rules. Budgets and
+  // their measurements live in marketplace/scripts/check-page-weight.mjs.
+  log('\n4. Page weight (first load) and homepage rules...', 'bold');
+  const pageWeight = checkBuiltSite(path.join(DIST_DIR, path.sep));
+  for (const line of pageWeight.lines) log(`   ${line}`, 'blue');
+  for (const problem of pageWeight.problems) {
+    log(`   ✗ ${problem}`, 'red');
+    violations.push({
+      check: 'Page weight',
+      budget: 'see marketplace/scripts/check-page-weight.mjs',
+      actual: problem,
+    });
+  }
+  if (pageWeight.problems.length === 0) log('   ✓ Within budget', 'green');
+
+  // 5. Build Time Check (note in output, but can't measure retroactively)
+  log('\n5. Build time check...', 'bold');
   log('   Note: Build time must be measured externally', 'yellow');
   log(`   Budget: < ${BUDGETS.buildTime / 1000}s`, 'blue');
   log('   To measure: time npm run build', 'blue');

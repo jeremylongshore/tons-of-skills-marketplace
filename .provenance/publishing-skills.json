@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_name": "publishing-skills",
+  "observed_at": "2026-12-01T14:18:37.909Z",
+  "observed_repository_commit": "78d25fdce40dbc52c41174ebb8a9ac956aedf1b8",
+  "upstream": {
+    "repo": "AutomateLab-tech/publishing-skills",
+    "source_path": ".",
+    "resolved_ref": "43fbe3d700d0c658ed71acf51b8a26188b719e11"
+  },
+  "mirror": {
+    "target_path": "plugins/productivity/publishing-skills",
+    "marker_path": "plugins/productivity/publishing-skills/.source.json",
+    "marker_sha256": "sha256:103f3be9683f324429dd8aa5a811ff63ce8ee3417578ea82d3180f52cbcbd77e",
+    "content_sha256": "sha256:b77aee569f86e12501ba26a59a5e8882d837756ea8889934cbc097482ba61afc",
+    "files_count": 10
+  },
+  "authorship": {
+    "name": "AutomateLab",
+    "github": "AutomateLab-tech"
+  },
+  "license": {
+    "declared_identifier": "MIT-0",
+    "observed_root_identifier": "MIT-0",
+    "upstream_path": "LICENSE",
+    "local_path": "plugins/productivity/publishing-skills/LICENSE",
+    "sha256": "sha256:5c834194363978efbddf5743728ed4cabff58bffb824fecccf45118d31c265e5",
+    "url": "https://github.com/AutomateLab-tech/publishing-skills/blob/43fbe3d700d0c658ed71acf51b8a26188b719e11/LICENSE",
+    "applicability": "not_assessed"
+  },
+  "scope": {
+    "include": ["skills/**", "README.md", "LICENSE"],
+    "exclude": ["node_modules/**", ".git/**", "*.log", "scripts/**"],
+    "locked_files_count": 10,
+    "lock_entry_sha256": "sha256:3d1b553d53a34ecfe7dbdcbc063686f4f87483175fa544a999db14e6b3e81a11",
+    "snapshot_scope": "source_marker_files_bytes_and_paths"
+  },
+  "sync": {
+    "last_sync": "2026-07-13T17:27:07.428Z",
+    "locked_at": "2026-07-07T02:39:20.747Z"
+  },
+  "rights_review": "not_assessed"
+}

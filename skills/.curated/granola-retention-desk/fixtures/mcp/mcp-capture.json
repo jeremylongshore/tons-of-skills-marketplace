@@ -1,0 +1,35 @@
+{
+  "_note": "SYNTHETIC hits Claude recorded through the hosted MCP on a Basic plan, after tools/list.",
+  "plan": "basic",
+  "tools_listed": [
+    "search_meetings",
+    "get_meetings",
+    "list_meeting_folders"
+  ],
+  "hits": [
+    {
+      "note_id": "not_SYNR01",
+      "title": "Brindlewood Logistics: pilot kickoff",
+      "created_at": "2026-11-25T15:00:00Z",
+      "quote": "Wren Halloway from Brindlewood Logistics joined the call."
+    },
+    {
+      "note_id": "not_SYNR02",
+      "title": "Brindlewood Logistics: integration scoping",
+      "created_at": "2026-12-02T15:00:00Z",
+      "quote": "Wren Halloway from Brindlewood Logistics joined the call."
+    },
+    {
+      "note_id": "not_SYNR03",
+      "title": "Brindlewood Logistics: contract terms call",
+      "created_at": "2026-12-04T15:00:00Z",
+      "quote": "Wren Halloway from Brindlewood Logistics joined the call."
+    },
+    {
+      "note_id": "not_SYNR04",
+      "title": "Brindlewood Logistics: weekly sync",
+      "created_at": "2026-12-11T15:00:00Z",
+      "quote": "Wren Halloway from Brindlewood Logistics joined the call."
+    }
+  ]
+}

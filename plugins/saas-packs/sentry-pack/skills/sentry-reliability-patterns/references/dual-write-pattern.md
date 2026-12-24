@@ -1,118 +1,29 @@
-# Dual-Write Pattern
+# Alternate-Destination Review
 
-For mission-critical errors, write to multiple destinations simultaneously. Use `Promise.allSettled` so one destination's failure never blocks the others.
+Multiple destinations create additional disclosure and retention paths. They do
+not automatically make delivery reliable. The former raw console/file payload
+copies are withdrawn; the safe-init recipe uses fixed status diagnostics only.
 
-## TypeScript Implementation
+## Before Adding a Destination
 
-```typescript
-import * as Sentry from '@sentry/node';
+Document its owner, purpose, authorization, exact minimized data projection,
+credential placement, retention/deletion controls and access evidence. Apply a
+reviewed minimizer at every destination; do not copy raw events, exception text,
+stacks or contexts when the Sentry privacy hook fails. Keep additional payload
+storage and forwarding disabled until those controls are approved.
 
-interface ErrorDestination {
-  name: string;
-  capture: (error: Error, context: Record<string, unknown>) => void | Promise<void>;
-}
+## Bound Failure and Acknowledgement
 
-const destinations: ErrorDestination[] = [
-  {
-    name: 'sentry',
-    capture: (error, context) => {
-      Sentry.withScope((scope) => {
-        scope.setLevel('fatal');
-        scope.setContext('critical', context);
-        Sentry.captureException(error);
-      });
-    },
-  },
-  {
-    name: 'structured-log',
-    capture: (error, context) => {
-      console.error(JSON.stringify({
-        level: 'FATAL',
-        error: error.message,
-        stack: error.stack,
-        context,
-        timestamp: new Date().toISOString(),
-      }));
-    },
-  },
-  {
-    name: 'file-log',
-    capture: (error, context) => {
-      const fs = require('fs');
-      fs.appendFileSync(
-        '/var/log/app-errors.log',
-        JSON.stringify({
-          error: error.message,
-          context,
-          timestamp: new Date().toISOString(),
-        }) + '\n',
-      );
-    },
-  },
-];
+Specify each destination's deadline, concurrency, capacity, backoff and overflow
+behavior. `Promise.allSettled` or a completed thread reports local task outcomes,
+not proof of remote retention or delivery. Keep destination receipts and missing
+acknowledgements distinct; one successful destination does not establish the
+others. Never print exception details when a destination rejects.
 
-/** Capture a critical error to all destinations in parallel. */
-async function captureCritical(
-  error: Error,
-  context: Record<string, unknown>,
-): Promise<void> {
-  const results = await Promise.allSettled(
-    destinations.map(async (dest) => {
-      try {
-        await dest.capture(error, context);
-      } catch (e) {
-        console.error(`[DualWrite] ${dest.name} failed:`, e);
-        throw e;
-      }
-    }),
-  );
+## Synthetic Checks
 
-  const failed = results
-    .map((r, i) => (r.status === 'rejected' ? destinations[i].name : null))
-    .filter(Boolean);
-
-  if (failed.length > 0) {
-    console.warn(`[DualWrite] Failed destinations: ${failed.join(', ')}`);
-  }
-}
-```
-
-## Python Implementation
-
-```python
-import json
-import time
-import sentry_sdk
-from concurrent.futures import ThreadPoolExecutor, as_completed
-
-def capture_critical(error: Exception, context: dict) -> None:
-    """Send critical error to all destinations in parallel."""
-    def to_sentry():
-        with sentry_sdk.push_scope() as scope:
-            scope.set_level("fatal")
-            scope.set_context("critical", context)
-            sentry_sdk.capture_exception(error)
-
-    def to_structured_log():
-        print(json.dumps({
-            "level": "FATAL",
-            "error": str(error),
-            "context": context,
-            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        }))
-
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        futures = {
-            pool.submit(to_sentry): "sentry",
-            pool.submit(to_structured_log): "structured-log",
-        }
-        for future in as_completed(futures):
-            name = futures[future]
-            try:
-                future.result()
-            except Exception as e:
-                print(f"[DualWrite] {name} failed: {e}")
-```
-
----
-*[Tons of Skills](https://tonsofskills.com) by [Intent Solutions](https://intentsolutions.io)*
+Test one destination failing, slow or unavailable while others return; exercise
+minimizer exceptions, rejected/duplicate/partial acknowledgements, queue limits
+and shutdown deadlines. Use only synthetic data and inert adapters. These are
+review criteria, not a shipped multi-destination implementation or permission to
+send real payloads to a new service.

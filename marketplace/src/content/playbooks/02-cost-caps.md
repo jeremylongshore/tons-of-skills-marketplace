@@ -2,8 +2,6 @@
 title: "Cost Caps & Budget Management"
 description: "Hard budget controls for AI spending. Real-time spend tracking, automatic shutoffs, team quotas, and financial safeguards to prevent runaway costs."
 category: "Cost"
-wordCount: 3200
-readTime: 16
 featured: false
 order: 2
 tags: ["cost", "budget", "spending", "quotas", "optimization"]

@@ -1,0 +1,11 @@
+"""SYNTHETIC fixture: code completion through the FIM endpoint. Not real application code."""
+
+import os
+
+from mistralai import Mistral
+
+client = Mistral(api_key=os.environ.get("MISTRAL_API_KEY", ""))
+
+
+def complete(prefix: str, suffix: str):
+    return client.fim.complete(model="codestral-latest", prompt=prefix, suffix=suffix)

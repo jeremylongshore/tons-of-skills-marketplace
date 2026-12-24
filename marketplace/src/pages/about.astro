@@ -1,6 +1,7 @@
 ---
 // Company narrative: https://startaitools.com/deployment-thesis/; preserve product-specific claims below.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { servicesUrl, CODING_AGENTS_PATH } from '../lib/services-links';
 import CountProvenance from '../components/CountProvenance.astro';
 import searchIndex from '../data/unified-search-index.json';
 
@@ -12,7 +13,7 @@ const title = 'About Tons of Skills';
 const description = `Tons of Skills is an open-source marketplace of ${fmt(totalSkills)} portable skills, ${fmt(totalPlugins)} plugins, and ${fmt(totalAgents)} agents for AI coding agents.`;
 
 const faq = [
-  { question: 'What is Tons of Skills, exactly?', answer: `Tons of Skills is a public marketplace for AI coding-agent extensions. Its current catalog contains ${fmt(totalSkills)} marketplace-visible skills, ${fmt(totalPlugins)} plugins, and ${fmt(totalAgents)} agents, with the source and validation machinery available on GitHub.` },
+  { question: 'What is Tons of Skills, exactly?', answer: `Tons of Skills is a public marketplace for AI coding-agent extensions. Its current catalog lists ${fmt(totalSkills)} skills, ${fmt(totalPlugins)} plugins, and ${fmt(totalAgents)} agents, with the source and validation machinery available on GitHub.` },
   { question: 'Who is Tons of Skills for?', answer: 'It is for engineers and teams that want inspectable agent capabilities they can evaluate before installation. It is a poor fit for buyers who need a managed, closed-box automation service with no interest in source or operating details.' },
   { question: 'How is this different from a prompt library?', answer: 'A prompt library usually stops at reusable text. Tons of Skills catalogs structured SKILL.md instructions plus plugins, agents, hooks, and MCP integrations, then exposes source, metadata, installation paths, and validation evidence.' },
   { question: 'How do I start?', answer: 'Browse the catalog, inspect the source and metadata, and install the marketplace from inside Claude Code. Claude Code is the current verified-native harness; portability to other agent systems depends on the integration evidence available for that harness.' },
@@ -38,7 +39,7 @@ const faq = [
     <section aria-labelledby="what-we-do">
       <h2 id="what-we-do">What Tons of Skills does</h2>
       <div class="section-grid">
-        <div><h3>Catalogs agent-native work</h3><p>The marketplace indexes {fmt(totalSkills)} marketplace-visible skills across {fmt(totalPlugins)} plugins, plus {fmt(totalAgents)} agent definitions. Search and category filters help practitioners find an artifact by the job it performs instead of scrolling through repository lists.</p></div>
+        <div><h3>Catalogs agent-native work</h3><p>The marketplace indexes skills, plugins and agent definitions. Search and category filters help practitioners find an artifact by the job it performs instead of scrolling through repository lists.</p></div>
         <div><h3>Makes source inspectable</h3><p>Each listing connects the install path to source, metadata, and related documentation. A buyer or maintainer can inspect what an artifact tells the agent to do before adding it to a working environment.</p></div>
         <div><h3>Validates marketplace submissions</h3><p>The repository applies schema, frontmatter, content, and secret checks through its public CI lanes. That produces reviewable evidence about conformance while leaving runtime suitability for each team to evaluate in its own environment.</p></div>
         <div><h3>Documents the operating model</h3><p>Guides explain skills, plugins, agents, hooks, MCP servers, installation, and contribution. Teams can use those references to adopt an existing capability or build one that fits the same inspectable structure.</p></div>
@@ -49,7 +50,7 @@ const faq = [
       <h2 id="different">What makes Tons of Skills different</h2>
       <div class="ruled-list">
         <div><h3>Portable skills, with verified harness claims</h3><p>SKILL.md instructions are designed as portable operating knowledge rather than model-specific marketing copy. Claude Code is the current verified-native harness, and the site does not claim equal support for another harness without corresponding integration evidence.</p></div>
-        <div><h3>Current counts come from the catalog</h3><p>This page reads {fmt(totalSkills)} marketplace-visible skills, {fmt(totalPlugins)} catalog plugins, and {fmt(totalAgents)} catalog agents from the generated search index at build time. The numbers update with the catalog instead of becoming stale claims in page copy.</p></div>
+        <div><h3>Current counts come from the catalog</h3><p>This page reads {fmt(totalSkills)} skills, {fmt(totalPlugins)} catalog plugins, and {fmt(totalAgents)} catalog agents from the generated search index at build time. The numbers update with the catalog instead of becoming stale claims in page copy.</p></div>
         <div><h3>Eight-field manifest discipline</h3><p>Plugin manifests use a strict eight-field schema, and CI rejects fields outside the allowlist. The smaller contract limits metadata drift and keeps the catalog compatible with its installation and indexing tools.</p></div>
         <div><h3>Source before installation</h3><p>The repository, validators, documentation, and marketplace site are publicly inspectable. Users can judge instructions, tools, permissions, and maintenance signals before introducing an artifact into a project.</p></div>
         <div><h3>Skills, agents, plugins, hooks, and MCP in one system</h3><p>The marketplace treats these artifact types as parts of an operating workflow instead of isolated prompts. That lets a team connect durable instructions to specialized agents, event hooks, and external tools while retaining a source trail.</p></div>
@@ -74,6 +75,13 @@ const faq = [
       <p>Jeremy Longshore founded Intent Solutions in Gulf Shores, Alabama, and built Tons of Skills from his work on production AI systems and the Claude Code ecosystem. He develops the marketplace in public, including its skill conventions, validation system, catalog, and operating documentation.</p>
       <h3>Built by Intent Solutions</h3>
       <p>Tons of Skills distributes reusable agent capabilities as part of Intent Solutions’ connected engineering work. Its public contributors and maintainers work through <a href="https://github.com/jeremylongshore/tons-of-skills-marketplace" target="_blank" rel="noopener noreferrer">GitHub</a>, while the <a href="https://startaitools.com/deployment-thesis/">deployment method</a> connects the tools to evaluations, teaching, and customer operating capability at <a href="https://intentsolutions.io/about/">Intent Solutions</a>.</p>
+      <p>Intent Solutions is a model-agnostic applied AI engineering company and a Select Services Partner in the Claude Partner Network. It helps businesses of any size turn AI capability into dependable production workflows, from <a href={servicesUrl(CODING_AGENTS_PATH, 'about')} data-services-cta="about">AI coding agent setup</a> to automating everyday operations.</p>
+      <div class="about-credentials">
+        <img src="/assets/claude-select-partner.svg" alt="Select Services Partner in the Claude Partner Network" width="600" height="190" loading="lazy" decoding="async" class="about-partner" />
+        <a href="https://www.credly.com/badges/ddf22fb4-0aa6-46b3-a93b-0b45b509e471/public_url" target="_blank" rel="noopener noreferrer" class="about-credly">
+          <img src="/claude-partner-badge.png" width="64" height="64" loading="lazy" decoding="async" alt="Claude Partner Badge for Claude Code, issued by Anthropic to Jeremy Longshore" />
+        </a>
+      </div>
       <p class="network-links"><strong>Related properties:</strong> <a href="https://oma.intentsolutions.io/about/">OMA</a>, <a href="https://learn.intentsolutions.io/page/about-us">Learn</a>, <a href="https://demos.intentsolutions.io/about/">Demos</a>, <a href="https://startaitools.com/about/">Start AI Tools</a>, <a href="https://diagnosticpro.io/about/">DiagnosticPro</a>, and <a href="https://hustlestats.io/about/">HustleStats</a>.</p>
     </section>
 
@@ -115,6 +123,10 @@ const faq = [
 </BaseLayout>
 
 <style>
+  .about-credentials { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem; }
+  .about-partner { width: 220px; max-width: 100%; height: auto; display: block; }
+  .about-credly { display: inline-flex; line-height: 0; border: 1px solid var(--rule); padding: 0.5rem; }
+
   .about-page { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-5) var(--space-10); }
   .about-hero { padding: clamp(3rem, 8vw, 7rem) 0 var(--space-10); border-bottom: 1px solid var(--rule); }
   h1 { max-width: 16ch; margin: var(--space-3) 0; font-size: var(--text-3xl); line-height: 1.05; }

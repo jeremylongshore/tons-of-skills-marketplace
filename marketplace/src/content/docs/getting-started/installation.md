@@ -31,7 +31,7 @@ Browse the current [marketplace](/explore) rather than relying on a fixed plugin
 ## Prerequisites
 
 - Install and authenticate [Claude Code](https://code.claude.com/docs/en/setup) using a supported account or provider configuration. An API key is one option, not a requirement for subscription login. Do not paste credentials into source files or shared logs.
-- The independently installed `ccpi` CLI also requires Node.js 22 or later. Repository development and website builds require Node 22.12+ and the repository's pinned package-manager versions; see the [runtime contract](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/000-docs/814-DR-STND-node-runtime-contract.md).
+- The independently installed `ccpi` CLI also requires Node.js 22 or later. Repository development and website builds require Node 22.23.4+ and the repository's pinned package-manager versions; see the [runtime contract](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/000-docs/814-DR-STND-node-runtime-contract.md).
 - Review the plugin's ownership, dependencies, permissions, and supported runtime before installing it. A listing or structural validation result is not a behavioral security certification.
 
 Check the tools you intend to use:
@@ -42,7 +42,7 @@ npm --version
 claude --version
 ```
 
-If you already use `nvm`, select the repository's Node 22 line and verify that the installed patch version is at least 22.12:
+If you already use `nvm`, select the repository's Node 22 line and verify that the installed patch version is at least 22.23.4:
 
 ```bash
 nvm install 22
@@ -64,13 +64,13 @@ Do not use `sudo` to work around npm permission problems; follow the setup guide
 Run this in a terminal:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 The equivalent interactive command, inside Claude Code, is:
 
 ```text
-/plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+/plugin marketplace add jeremylongshore/claude-code-plugins
 ```
 
 Use the [native plugin manager](https://code.claude.com/docs/en/discover-plugins) to inspect configured marketplaces and installed plugins. Do not treat a printed setup command as evidence it ran.
@@ -124,7 +124,7 @@ npx @intentsolutionsio/ccpi --help
 | `ccpi doctor`                              | Inspect the supported environment, directories, installation registry, and catalog integrity  |
 | `ccpi validate <path>`                     | Run companion authoring checks; use the repository Python validator for authoritative grading |
 
-`ccpi search` and `ccpi analytics` currently report that their features are coming soon. Use the website for search. There are no `ccpi update`, `ccpi remove`, or `ccpi info` commands in this version.
+`ccpi search` prints a website search link and exits with status 1. Use the website for search. There are no `ccpi update`, `ccpi remove`, `ccpi info`, or `ccpi analytics` commands in this version.
 
 The companion's legacy guided output can contain `--project` or `--global`; those are not the native `--scope` syntax above. Use the native help rather than copying unsupported flags. This documentation does not change the companion implementation.
 

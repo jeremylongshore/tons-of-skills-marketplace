@@ -12,7 +12,7 @@ User Request ("Create a security plugin with skills")
 [Plugin Creator]
   ├── Creates: directory structure, plugin.json, README, LICENSE, components
   ├── Updates: marketplace.extended.json
-  └── Runs: sync-marketplace, validate-all-plugins.sh
+  └── Runs: sync-marketplace, validate-skills-schema.py
        ↓
 CI-Ready Plugin
   ├── plugins/[category]/[name]/
@@ -45,7 +45,7 @@ CI-Ready Plugin
 | Write | Create all plugin files: plugin.json, README.md, LICENSE, component files (commands/agents/skills/MCP) |
 | Read | Check existing plugins for name conflicts; read marketplace.extended.json for entry addition |
 | Grep | Search catalog for duplicate plugin names; verify naming conventions |
-| Bash(cmd:*) | Run `jq` for JSON validation, `pnpm run sync-marketplace`, `./scripts/validate-all-plugins.sh`, `chmod +x` |
+| Bash(cmd:*) | Run `jq` for JSON validation, `pnpm run sync-marketplace`, `python3 scripts/validate-skills-schema.py --marketplace`, `chmod +x` |
 
 ## Error Handling Strategy
 
@@ -55,7 +55,7 @@ CI-Ready Plugin
 | Invalid category | Category not in the allowed set | List valid categories; suggest the closest match |
 | JSON syntax error in generated files | `jq empty` returns non-zero | Re-generate the JSON file; parse the jq error to identify the broken field |
 | Marketplace sync failure | `pnpm run sync-marketplace` exits non-zero | Check for schema violations in the new entry; verify required fields |
-| Validation failure | `validate-all-plugins.sh` reports errors | Parse the validation output; fix each flagged issue; re-validate |
+| Validation failure | `validate-skills-schema.py` reports errors | Parse the validation output; fix each flagged issue; re-validate |
 
 ## Extension Points
 

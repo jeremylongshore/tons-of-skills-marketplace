@@ -28,8 +28,5 @@
     "README.md",
     ".claude-plugin",
     "skills"
-  ],
-  "scripts": {
-    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install schedule-after-usage-reset\\\\n  or /plugin install schedule-after-usage-reset@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
-  }
+  ]
 }

@@ -1,11 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://tonsofskills.com/sitemap.xml
-
-# Optimize for Claude Skills searches
-User-agent: Googlebot
-Allow: /
-
-# Skills-focused pages priority
-Allow: /skill-enhancers
-Allow: /plugins/skill-enhancers/

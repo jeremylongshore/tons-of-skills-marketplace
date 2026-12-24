@@ -22,7 +22,7 @@ Creating a new Claude Code plugin requires generating multiple interdependent fi
 
 ## Success Criteria
 
-1. Generated plugin passes `./scripts/validate-all-plugins.sh` without modifications
+1. Generated plugin passes `python3 scripts/validate-skills-schema.py --marketplace` without modifications
 2. All required files created: `plugin.json`, `README.md`, `LICENSE`, and at least one component directory
 3. Marketplace entry added to `marketplace.extended.json` and `marketplace.json` regenerated via sync
 4. Plugin structure matches the category and type (commands/agents/skills/MCP) specified in the request
@@ -37,7 +37,7 @@ Creating a new Claude Code plugin requires generating multiple interdependent fi
 6. Generate component files with proper YAML frontmatter based on plugin type
 7. Add the plugin entry to `.claude-plugin/marketplace.extended.json`
 8. Run `pnpm run sync-marketplace` to regenerate `marketplace.json`
-9. Validate with `./scripts/validate-all-plugins.sh plugins/[category]/[plugin-name]/`
+9. Validate with `python3 scripts/validate-skills-schema.py --marketplace plugins/[category]/[plugin-name]/`
 
 ## Non-Functional Requirements
 
@@ -54,7 +54,7 @@ Creating a new Claude Code plugin requires generating multiple interdependent fi
 - Write access to the `plugins/` directory and `.claude-plugin/marketplace.extended.json`
 - `jq` installed for JSON generation and validation
 - `pnpm run sync-marketplace` available at the repository root
-- `./scripts/validate-all-plugins.sh` available for validation
+- `python3 scripts/validate-skills-schema.py --marketplace` available for validation
 
 ## Out of Scope
 

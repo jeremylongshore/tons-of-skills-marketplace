@@ -1,0 +1,43 @@
+{
+  "_note": "SYNTHETIC rollout profile supplied by the user. Business plan: Heads Up is Enterprise-only, so it is unavailable.",
+  "team": "Revenue team",
+  "plan": "business",
+  "regions": [
+    "California",
+    "Florida",
+    "Illinois",
+    "Texas"
+  ],
+  "claimed_external_call_share": 0.4,
+  "window": {
+    "from": "2026-12-01",
+    "to": "2026-12-16"
+  },
+  "workspace_domain": "example.com",
+  "users": [
+    {
+      "email": "alder.quince@example.com",
+      "training_opt_out": true
+    },
+    {
+      "email": "sorrel.vandt@example.com",
+      "training_opt_out": true
+    },
+    {
+      "email": "odalys.brennick@example.com",
+      "training_opt_out": false
+    },
+    {
+      "email": "marlowe.tesh@example.com",
+      "training_opt_out": false
+    },
+    {
+      "email": "tamsin.rookwood@example.com",
+      "training_opt_out": true
+    },
+    {
+      "email": "ines.valmont@example.com",
+      "training_opt_out": true
+    }
+  ]
+}

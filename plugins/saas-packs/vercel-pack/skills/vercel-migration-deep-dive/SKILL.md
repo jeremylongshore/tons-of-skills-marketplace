@@ -13,7 +13,7 @@ description: 'Migrate to Vercel from other platforms or re-architecture existing
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Bash(npx:*)
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -52,7 +52,7 @@ Migrate applications to Vercel from Netlify, AWS (Lambda/CloudFront/S3), Cloudfl
 | `netlify.toml` | `vercel.json` |
 | `_redirects` / `_headers` | `vercel.json` redirects/headers |
 | Netlify Functions (`netlify/functions/`) | API routes (`api/`) |
-| Netlify Edge Functions | Edge Middleware or Edge Functions |
+| Netlify Edge Functions | Routing Middleware or Edge Functions |
 | `NETLIFY_ENV` | `VERCEL_ENV` |
 | Deploy previews | Preview deployments (automatic) |
 | Branch deploys | Branch preview URLs |
@@ -113,11 +113,11 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 
 | Cloudflare | Vercel Equivalent |
 |------------|-------------------|
-| Workers | Edge Functions |
+| Workers | Vercel Functions |
 | Pages Functions | API routes |
-| KV | Vercel KV or Edge Config |
+| KV | Marketplace Redis (for example Upstash Redis) or Global Config |
 | R2 | Vercel Blob |
-| D1 | Vercel Postgres |
+| D1 | Marketplace Postgres (for example Neon) |
 | `wrangler.toml` | `vercel.json` |
 
 ### Step 2: Migrate Functions

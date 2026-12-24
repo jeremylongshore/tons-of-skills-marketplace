@@ -1,16 +1,9 @@
 {
   "description": "Automatically validates GitHub Actions workflows for GCP deployments with Workload Identity Federation best practices",
-  "version": "2.0.0",
-  "author": "Jeremy Longshore",
-  "lastUpdated": "2025-12-22",
   "hooks": {
     "PreToolUse": [
       {
-        "description": "Validate GitHub Actions workflow files before writing",
         "matcher": "Write|Edit",
-        "if": "Write(.github/workflows/*.yml)|Write(.github/workflows/*.yaml)|Edit(.github/workflows/*.yml)|Edit(.github/workflows/*.yaml)",
-        "priority": 100,
-        "enabled": true,
         "hooks": [
           {
             "type": "command",
@@ -18,7 +11,7 @@
             "enabled": true,
             "blocking": true,
             "description": "Validates GCP Workload Identity Federation configuration and best practices",
-            "timeout": 10000,
+            "timeout": 10,
             "continueOnError": false
           }
         ]

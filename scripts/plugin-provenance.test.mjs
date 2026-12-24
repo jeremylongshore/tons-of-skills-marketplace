@@ -189,6 +189,284 @@ test('version gate compares the merge first parent, not the side branch or a mov
   assert.equal(report.unchangedVersionSkipped.length, 1);
 });
 
+// The floor comparison. `sinceFloor` replaces "this commit against its parent"
+// with "this commit against one fixed older commit on main".
+function floorReport(f, floor, sha = f.git('rev-parse', 'HEAD')) {
+  return buildPublishCandidateReport({
+    root: f.root,
+    all: true,
+    scope: '@intentsolutionsio/',
+    requireVersionChange: sha,
+    sinceFloor: floor,
+  });
+}
+
+function touch(f, text) {
+  fs.writeFileSync(path.join(f.directory, 'README.md'), text);
+  return f.commit();
+}
+
+test('a version changed two commits ago is lost by the parent rule and kept by the floor', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  touch(f, 'a later, unrelated commit');
+  const head = touch(f, 'and another');
+
+  const parentRule = f.report(head);
+  assert.deepEqual(parentRule.firstPartyCandidates, []);
+  assert.equal(parentRule.unchangedVersionSkipped.length, 1);
+
+  const floorRule = floorReport(f, f.base, head);
+  assert.deepEqual(floorRule.refused, []);
+  assert.deepEqual(
+    floorRule.firstPartyCandidates.map((row) => [row.name, row.version, row.versionIntent]),
+    [['@intentsolutionsio/example', '1.0.1', 'VERSION_CHANGED']],
+  );
+  assert.deepEqual(floorRule.versionIntent, {
+    headSha: head,
+    baseSha: f.base,
+    mode: 'SINCE_FLOOR',
+  });
+});
+
+test('the floor keeps a candidate on every run until its release tag exists', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  touch(f, 'next commit');
+  assert.equal(floorReport(f, f.base).firstPartyCandidates.length, 1);
+  touch(f, 'the run for the earlier commit was cancelled');
+  assert.equal(floorReport(f, f.base).firstPartyCandidates.length, 1);
+
+  f.git('tag', '-a', '@intentsolutionsio/example@1.0.1', '-m', 'release');
+  const released = floorReport(f, f.base);
+  assert.deepEqual(released.firstPartyCandidates, []);
+  assert.deepEqual(
+    released.releaseTagSkipped.map((row) => [row.name, row.version, row.reasonCode]),
+    [['@intentsolutionsio/example', '1.0.1', 'RELEASE_TAG_EXISTS']],
+  );
+
+  // A later bump is a new release: the old tag does not cover it.
+  f.changeVersion('1.0.2');
+  f.commit();
+  assert.deepEqual(
+    floorReport(f, f.base).firstPartyCandidates.map((row) => row.version),
+    ['1.0.2'],
+  );
+});
+
+test('a tag for another version or another package does not hide a candidate', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  f.git('tag', '-a', '@intentsolutionsio/example@1.0.10', '-m', 'other version');
+  f.git('tag', '-a', '@intentsolutionsio/example-two@1.0.1', '-m', 'other package');
+  f.git('tag', '-a', 'v1.0.1', '-m', 'repository release');
+  assert.equal(floorReport(f, f.base).firstPartyCandidates.length, 1);
+});
+
+test('a version last changed before the floor is never a candidate', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  const floor = f.commit();
+  touch(f, 'after the floor');
+  const report = floorReport(f, floor);
+  assert.deepEqual(report.firstPartyCandidates, []);
+  assert.equal(report.unchangedVersionSkipped.length, 1);
+});
+
+test('a version changed and changed back since the floor is not a candidate', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  f.changeVersion('1.0.0');
+  f.commit();
+  assert.deepEqual(floorReport(f, f.base).firstPartyCandidates, []);
+});
+
+test('a package added since the floor is a new-package candidate', (t) => {
+  const f = versionFixture(t);
+  packageFixture(f.root, 'plugins/security/new', { name: '@intentsolutionsio/new' });
+  f.commit();
+  touch(f, 'later');
+  assert.deepEqual(
+    floorReport(f, f.base).firstPartyCandidates.map((row) => [row.name, row.versionIntent]),
+    [['@intentsolutionsio/new', 'NEW_PACKAGE']],
+  );
+});
+
+test('a package renamed since the floor is set aside, not refused, and never a candidate', (t) => {
+  const f = versionFixture(t);
+  packageFixture(f.root, 'plugins/security/other', { name: '@intentsolutionsio/other' });
+  const floor = f.commit();
+  writeJson(f.manifest, { name: '@intentsolutionsio/renamed', version: '2.0.0' });
+  writeJson(path.join(f.root, 'plugins/security/other/package.json'), {
+    name: '@intentsolutionsio/other',
+    version: '1.0.1',
+    private: false,
+  });
+  const head = f.commit();
+
+  // Against the parent commit a rename still refuses the run, as before.
+  assert.deepEqual(
+    f.report(head).refused.map((row) => [row.name, row.reasonCode]),
+    [['@intentsolutionsio/renamed', 'VERSION_INTENT_REFUSED']],
+  );
+
+  // Against the floor it is reported and the other package is still proposed.
+  const report = floorReport(f, floor, head);
+  assert.deepEqual(report.refused, []);
+  assert.deepEqual(
+    report.identityChangedSkipped.map((row) => [row.name, row.version, row.reasonCode]),
+    [['@intentsolutionsio/renamed', '2.0.0', 'PACKAGE_IDENTITY_CHANGED']],
+  );
+  assert.deepEqual(
+    report.firstPartyCandidates.map((row) => row.name),
+    ['@intentsolutionsio/other'],
+  );
+
+  // Once a person has released it under the new name, it is reported as released.
+  f.git('tag', '-a', '@intentsolutionsio/renamed@2.0.0', '-m', 'released by hand');
+  const after = floorReport(f, floor, head);
+  assert.deepEqual(after.identityChangedSkipped, []);
+  assert.deepEqual(
+    after.releaseTagSkipped.map((row) => row.name),
+    ['@intentsolutionsio/renamed'],
+  );
+});
+
+test('a lightweight release tag counts the same as an annotated one', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  f.git('tag', '@intentsolutionsio/example@1.0.1');
+  const report = floorReport(f, f.base);
+  assert.deepEqual(report.firstPartyCandidates, []);
+  assert.equal(report.releaseTagSkipped.length, 1);
+});
+
+test('the floor may equal the publication commit and then nothing is a candidate', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  const head = f.commit();
+  assert.deepEqual(floorReport(f, head, head).firstPartyCandidates, []);
+});
+
+test('a floor that is not on the first-parent line is refused', (t) => {
+  const f = versionFixture(t);
+  f.git('branch', 'side');
+  f.changeVersion('1.0.1');
+  f.commit();
+  f.git('checkout', '-q', 'side');
+  const sideCommit = touch(f, 'side branch work');
+  f.git('checkout', '-q', 'main');
+  // Unrelated to main: refused.
+  assert.throws(() => floorReport(f, sideCommit), /first-parent line/);
+  // Merged into main, so reachable, but still not main's own line: refused.
+  f.git('merge', '-q', '--no-ff', 'side', '-m', 'fixture merge');
+  assert.throws(() => floorReport(f, sideCommit), /first-parent line/);
+  // A commit newer than the publication commit: refused.
+  const older = f.git('rev-parse', 'HEAD~1');
+  const newest = f.git('rev-parse', 'HEAD');
+  f.git('checkout', '-q', older);
+  assert.throws(() => floorReport(f, newest, older), /first-parent line/);
+});
+
+test('an abbreviated, malformed or unknown floor is refused', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  assert.throws(() => floorReport(f, f.base.slice(0, 12)), /full floor commit SHA/);
+  assert.throws(() => floorReport(f, 'main'), /full floor commit SHA/);
+  assert.throws(() => floorReport(f, 'f'.repeat(40)), /first-parent line/);
+  assert.throws(
+    () =>
+      buildPublishCandidateReport({
+        root: f.root,
+        all: true,
+        scope: '@intentsolutionsio/',
+        sinceFloor: f.base,
+      }),
+    /needs a publication commit/,
+  );
+});
+
+test('the floor comparison still refuses shallow history', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  const head = touch(f, 'later');
+  const shallow = fixture();
+  t.after(() => fs.rmSync(shallow, { recursive: true, force: true }));
+  execFileSync('git', ['clone', '-q', '--depth', '1', `file://${f.root}`, shallow], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  assert.throws(
+    () =>
+      buildPublishCandidateReport({
+        root: shallow,
+        all: true,
+        scope: '@intentsolutionsio/',
+        requireVersionChange: head,
+        sinceFloor: f.base,
+      }),
+    /complete Git history/,
+  );
+});
+
+test('publisher CLI takes the floor and refuses it without a publication commit', (t) => {
+  const f = versionFixture(t);
+  f.changeVersion('1.0.1');
+  f.commit();
+  const head = touch(f, 'later');
+  const run = (...extra) =>
+    spawnSync(
+      process.execPath,
+      [publisherPath, '--all', '--scope', '@intentsolutionsio/', '--json', ...extra],
+      { cwd: f.root, encoding: 'utf8' },
+    );
+  const withFloor = run('--require-version-change', head, '--since-floor', f.base);
+  assert.equal(withFloor.status, 0, withFloor.stderr);
+  assert.deepEqual(
+    JSON.parse(withFloor.stdout).firstPartyCandidates.map((row) => row.version),
+    ['1.0.1'],
+  );
+  const alone = run('--since-floor', f.base);
+  assert.notEqual(alone.status, 0);
+  assert.match(alone.stderr, /--since-floor needs --require-version-change/);
+  assert.equal(alone.stdout, '');
+});
+
+test('the recorded floor is a full commit id and, with full history, on the line of HEAD', () => {
+  const record = JSON.parse(fs.readFileSync('scripts/ci/publish-window.json', 'utf8'));
+  assert.match(record.floor, /^[a-f0-9]{40}$/);
+  const git = (...args) =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  if (git('rev-parse', '--is-shallow-repository') !== 'false') {
+    // A shallow checkout cannot answer this. The publish job checks out full
+    // history and the script refuses a floor that is off the line.
+    console.log('# shallow checkout: floor ancestry not checked here');
+    return;
+  }
+  assert.ok(git('rev-list', '--first-parent', 'HEAD').split('\n').includes(record.floor));
+});
+
+test('the automatic publisher compares with the recorded floor and fetches tags', () => {
+  const workflow = fs.readFileSync('.github/workflows/publish-changed-packages.yml', 'utf8');
+  const detect = workflow.slice(workflow.indexOf('\n  detect:'), workflow.indexOf('\n  publish:'));
+  assert.match(detect, /fetch-depth: 0/);
+  assert.match(detect, /fetch-tags: true/);
+  assert.match(detect, /scripts\/ci\/publish-window\.json/);
+  assert.match(detect, /git diff --name-only "\$FLOOR" "\$PUBLISH_SHA"/);
+  assert.match(detect, /--require-version-change "\$PUBLISH_SHA" \\\n\s+--since-floor "\$FLOOR"/);
+  assert.match(detect, /releaseTagSkipped/);
+  assert.match(detect, /identityChangedSkipped/);
+  assert.match(detect, /taggedNotOnNpm/);
+  assert.match(detect, /alreadyOnNpm/);
+  assert.doesNotMatch(detect, /PUBLISH_SHA\^1/);
+});
+
 test('publisher CLI applies the gate and exits nonzero for refused evidence', (t) => {
   const f = versionFixture(t);
   fs.writeFileSync(path.join(f.directory, 'README.md'), 'Metadata edit');
@@ -219,9 +497,15 @@ test('publisher CLI applies the gate and exits nonzero for refused evidence', (t
 test('automatic publisher filters exact-SHA version intent before emitting job candidates', () => {
   const workflow = fs.readFileSync('.github/workflows/publish-changed-packages.yml', 'utf8');
   const filter = workflow.indexOf('--require-version-change "$PUBLISH_SHA"');
-  const output = workflow.indexOf("jq -c '.firstPartyCandidates' /tmp/publish-report.json");
-  assert.ok(filter > 0 && output > filter);
+  const registry = workflow.indexOf(
+    'node scripts/publish-registry-check.mjs /tmp/publish-report.json',
+  );
+  const output = workflow.indexOf("jq -c '.publish' /tmp/registry-check.json");
+  assert.ok(filter > 0 && registry > filter && output > registry);
   assert.match(workflow.slice(filter, output), /unchangedVersionSkipped/);
+  // The job list is built only from the registry check's output, which can
+  // remove a Git-decided candidate and can never add one.
+  assert.doesNotMatch(workflow, /jq -c '\.firstPartyCandidates' \/tmp\/publish-report\.json/);
 });
 
 function fixture() {

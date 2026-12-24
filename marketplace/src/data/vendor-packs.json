@@ -577,16 +577,20 @@
       "id": "granola",
       "name": "Granola",
       "tier": "flagship",
-      "skillCount": 24,
+      "skillCount": 5,
       "description": "AI meeting notes with automatic transcription and summaries",
       "icon": "file-text",
       "color": "#10B981",
       "installCommand": "/plugin install granola-pack@claude-code-plugins-plus",
       "categories": [
-        { "name": "Onboarding & Foundations", "skills": ["granola-install-auth", "granola-hello-world", "granola-local-dev-loop", "granola-sdk-patterns", "granola-core-workflow-a", "granola-core-workflow-b"] },
-        { "name": "Operations & Debugging", "skills": ["granola-common-errors", "granola-debug-bundle", "granola-rate-limits", "granola-security-basics", "granola-prod-checklist", "granola-upgrade-migration"] },
-        { "name": "CI/CD & Deployment", "skills": ["granola-ci-integration", "granola-deploy-integration", "granola-webhooks-events", "granola-performance-tuning", "granola-cost-tuning", "granola-reference-architecture"] },
-        { "name": "Enterprise & Compliance", "skills": ["granola-multi-env-setup", "granola-observability", "granola-incident-runbook", "granola-data-handling", "granola-enterprise-rbac", "granola-migration-deep-dive"] }
+        {
+          "name": "Meetings and follow-up",
+          "skills": ["granola-commitment-ledger", "granola-crm-sync-auditor"]
+        },
+        {
+          "name": "Privacy and compliance",
+          "skills": ["granola-consent-readiness", "granola-retention-desk", "granola-workspace-exposure-auditor"]
+        }
       ],
       "docsUrl": "https://docs.granola.ai/help-center",
       "dashboardUrl": "https://notes.granola.ai/download",

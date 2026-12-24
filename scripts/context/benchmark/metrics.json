@@ -1,0 +1,51 @@
+{
+  "baseline-1": {
+    "calls": 49,
+    "tools": {
+      "Bash": 49
+    },
+    "s": 241.6,
+    "turns": 50,
+    "tokens_in": 7498950,
+    "tokens_out": 30874,
+    "usd": 1.843,
+    "model": "claude-sonnet-5-5",
+    "client": "2.1.345",
+    "answers_parsed": true,
+    "answered": 10,
+    "is_error": false
+  },
+  "baseline-2": {
+    "calls": 48,
+    "tools": {
+      "Bash": 48
+    },
+    "s": 284.4,
+    "turns": 49,
+    "tokens_in": 7584255,
+    "tokens_out": 32314,
+    "usd": 1.526,
+    "model": "claude-sonnet-5-5",
+    "client": "2.1.345",
+    "answers_parsed": true,
+    "answered": 10,
+    "is_error": false
+  },
+  "baseline-3": {
+    "calls": 59,
+    "tools": {
+      "Bash": 58,
+      "ReportFindings": 1
+    },
+    "s": 265.6,
+    "turns": 60,
+    "tokens_in": 8677750,
+    "tokens_out": 32076,
+    "usd": 1.66,
+    "model": "claude-sonnet-5-5",
+    "client": "2.1.345",
+    "answers_parsed": true,
+    "answered": 10,
+    "is_error": false
+  }
+}

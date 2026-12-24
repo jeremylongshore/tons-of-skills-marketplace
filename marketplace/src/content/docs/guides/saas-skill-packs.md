@@ -44,7 +44,7 @@ Examples such as `stripe-pack`, `github-pack`, `netlify-pack`, and `square-pack`
 After reviewing the actual pack, use native marketplace installation. For a registered example:
 
 ```bash
-claude plugin marketplace add jeremylongshore/tons-of-skills-marketplace
+claude plugin marketplace add jeremylongshore/claude-code-plugins
 claude plugin install claude-pack@claude-code-plugins-plus --scope project
 ```
 

@@ -1,0 +1,21 @@
+{
+ "id": "SYNTHETIC-job-0004",
+ "object": "batch",
+ "input_files": [
+  "SYNTHETIC-file-0004"
+ ],
+ "metadata": null,
+ "endpoint": "/v1/chat/completions",
+ "model": "mistral-small-latest",
+ "output_file": null,
+ "error_file": null,
+ "errors": [],
+ "status": "RUNNING",
+ "created_at": 1797228000,
+ "total_requests": 500,
+ "completed_requests": 300,
+ "succeeded_requests": 300,
+ "failed_requests": 0,
+ "started_at": 1797228060,
+ "completed_at": null
+}

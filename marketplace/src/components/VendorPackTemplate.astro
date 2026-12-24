@@ -1,4 +1,5 @@
 ---
+import CountProvenance from './CountProvenance.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import vendorPacks from '../data/vendor-packs.json';
 
@@ -92,7 +93,7 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
     }
 
     .install-command {
-      font-family: monospace;
+      font-family: var(--font-mono);
       font-size: 1rem;
       background: var(--bg); border: 1px solid var(--rule);
       padding: 0.75rem 1rem;
@@ -104,7 +105,7 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
 
     .copy-btn {
       background: var(--primary);
-      color: var(--brand-dark);
+      color: var(--bg);
       border: none;
       padding: 0.5rem 1rem;
       border-radius: 0;
@@ -131,7 +132,7 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
       font-size: 1.25rem;
       font-weight: 600;
       margin-bottom: 1rem;
-      color: var(--brand-dark);
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -167,14 +168,14 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
 
     .skill-name {
       font-weight: 600;
-      color: var(--brand-dark);
+      color: var(--ink);
       margin-bottom: 0.25rem;
     }
 
     .skill-slot {
       font-size: 0.75rem;
       color: var(--brand-mid-gray);
-      font-family: monospace;
+      font-family: var(--font-mono);
     }
 
     .links-section {
@@ -225,34 +226,7 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
       }
     }
 
-    /* Preserve the five incumbent treatments; this extraction does not redesign them. */
-    .vendor-purple .copy-btn,
-    .vendor-openrouter .copy-btn {
-      background: #8b5cf6;
-      color: var(--ink);
-    }
-    .vendor-purple .copy-btn:hover,
-    .vendor-openrouter .copy-btn:hover {
-      background: #7c3aed;
-    }
-    .vendor-purple .skill-card:hover { border-color: #8b5cf6; }
-    .vendor-purple .link-url { color: #8b5cf6; }
-    .vendor-openrouter .skill-card:hover { border-color: #6366f1; }
-    .vendor-openrouter .link-url { color: #6366f1; }
-    .vendor-klingai .copy-btn {
-      background: #FF6B35;
-      color: var(--ink);
-    }
-    .vendor-klingai .copy-btn:hover { background: #e55a2b; }
-    .vendor-klingai .skill-card:hover { border-color: #FF6B35; }
-    .vendor-klingai .link-url { color: #FF6B35; }
-    .vendor-vercel .copy-btn {
-      background: var(--card);
-      color: black;
-    }
-    .vendor-vercel .copy-btn:hover { background: #e0e0e0; }
-    .vendor-vercel .skill-card:hover { border-color: black; }
-    .vendor-vercel .link-url { color: black; }
+    /* One accent on every vendor page (DESIGN.md § 1). The per-vendor colours are gone. */
     .vendor-purple .skill-name,
     .vendor-klingai .skill-name,
     .vendor-openrouter .skill-name,
@@ -271,7 +245,7 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
         <div>
           <h1 class="pack-title">{vendor.name} Pack</h1>
           <p class="pack-subtitle">{vendor.description}</p>
-          <span class={tierBadgeClass} data-count-provenance="vendor-pack-local">{badgeMode === "tier-and-count" && `${vendor.tier} - `}{vendor.skillCount} vendor-pack-local skills</span>
+          <span class={tierBadgeClass} data-count-provenance="vendor-pack-local">{vendor.skillCount} skills{badgeMode === "tier-and-count" && ` · ${vendor.tier}`}</span>
         </div>
       </div>
 
@@ -288,11 +262,12 @@ const tierBadgeClass = badgeMode === 'count-only' ? 'tier-badge' :
   </section>
 
   <section class:list={["skills-section", `vendor-${variant}`]}>
+    <CountProvenance classification="vendor-pack-local" />
     {vendor.categories.map((category) => (
       <div class="category-section">
         <h2 class="category-title">
           {category.name}
-          <span class="category-badge" data-count-provenance="vendor-pack-local">{category.skills.length} vendor-pack-local skills</span>
+          <span class="category-badge" data-count-provenance="vendor-pack-local">{category.skills.length} skills</span>
         </h2>
         <div class="skills-grid">
           {category.skills.map((skill) => (

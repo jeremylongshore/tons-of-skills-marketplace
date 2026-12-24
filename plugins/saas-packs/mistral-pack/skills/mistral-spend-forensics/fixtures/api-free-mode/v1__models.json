@@ -1,0 +1,12 @@
+{
+  "__capture__": {
+    "status": 402,
+    "headers": {},
+    "body": {
+      "object": "error",
+      "message": "SYNTHETIC: You need a subscription to access this API",
+      "type": "billing_no_api_budget_configured",
+      "code": "2314"
+    }
+  }
+}

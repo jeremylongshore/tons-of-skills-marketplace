@@ -15,6 +15,10 @@ on:
         description: Exact 40-character commit SHA whose required contexts are attested.
         required: true
         type: string
+      sbom_artifact_id:
+        description: Immutable SBOM artifact produced by this same workflow run.
+        required: true
+        type: string
 
 permissions: {}
 
@@ -39,9 +43,11 @@ jobs:
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
           PUBLICATION_REPORT: ${{ inputs.publication_report }}
+          SBOM_ARTIFACT_ID: ${{ inputs.sbom_artifact_id }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$SBOM_ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
           printf '%s' "$PUBLICATION_REPORT" > /tmp/publication-report.json
           jq -e '.schema_version == "publication-report/v1" and (.publications | type == "array" and length > 0)' /tmp/publication-report.json >/dev/null
 
@@ -53,7 +59,12 @@ jobs:
           ref: ${{ github.sha }}
           path: .evidence-controls
           persist-credentials: false
-          sparse-checkout: ci/emit-evidence/merge-check-pages.mjs
+          sparse-checkout: |
+            ci/emit-evidence/merge-check-pages.mjs
+            scripts/retain-publication-sboms.mjs
+            scripts/publication-sbom-contract.mjs
+            scripts/cowork-archive-sbom.mjs
+            scripts/safe-fs.mjs
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
@@ -88,6 +99,31 @@ jobs:
           done
           echo "::error::required contexts did not complete for ${SOURCE_SHA}"
           exit 1
+
+      - name: Bind the SBOM artifact to this workflow run before download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SBOM_ARTIFACT_ID: ${{ inputs.sbom_artifact_id }}
+          WORKFLOW_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${SBOM_ARTIFACT_ID}" > /tmp/publication-sbom-artifact.json
+          node .evidence-controls/scripts/retain-publication-sboms.mjs \
+            --artifact /tmp/publication-sbom-artifact.json \
+            --artifact-id "$SBOM_ARTIFACT_ID" --run-id "$GITHUB_RUN_ID" --head-sha "$WORKFLOW_HEAD"
+
+      - name: Download exactly the publisher SBOM artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ inputs.sbom_artifact_id }}
+          path: ${{ runner.temp }}/publication-sboms
+          digest-mismatch: error
+
+      - name: Verify SBOM bytes and publication identity before signing
+        run: |
+          set -euo pipefail
+          node .evidence-controls/scripts/retain-publication-sboms.mjs \
+            --report /tmp/publication-report.json --sboms "${RUNNER_TEMP}/publication-sboms"
 
       - name: Setup pnpm
         uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6
@@ -135,6 +171,15 @@ jobs:
       - name: Assemble signed manifest
         run: node --experimental-strip-types ci/emit-evidence/assemble-manifest.ts --dir build/evidence --out build/evidence/report-manifest.json
 
+      - name: Embed SBOM text after checking its signed digest bindings
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          node .evidence-controls/scripts/retain-publication-sboms.mjs \
+            --report /tmp/publication-report.json --sboms "${RUNNER_TEMP}/publication-sboms" \
+            --manifest build/evidence/report-manifest.json --source-sha "$SOURCE_SHA"
+
       - name: Retain immutable publication manifest
         env:
           GH_TOKEN: ${{ github.token }}
@@ -146,5 +191,6 @@ jobs:
               --title "Evidence manifest (rolling)" \
               --notes "Signed evidence retained by the release workflows."
           fi
-          asset="publication-manifest-${SOURCE_SHA}-${GITHUB_RUN_ID}.json"
-          gh release upload evidence-latest build/evidence/report-manifest.json#"${asset}" --repo "$GITHUB_REPOSITORY"
+          asset="publication-manifest-${SOURCE_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          cp -- build/evidence/report-manifest.json "build/evidence/${asset}"
+          gh release upload evidence-latest "build/evidence/${asset}" --repo "$GITHUB_REPOSITORY"

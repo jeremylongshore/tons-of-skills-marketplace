@@ -1,6 +1,6 @@
 # Experiment comparison receipts
 
-This is an owned normalized evidence format, not a Langfuse response schema.
+This is an owned normalized evidence format, not a Langfuse response schema. Capture it from the API with `scripts/capture-experiments.py` (below) or project an SDK result with `scripts/project-result.mjs`.
 The analyzer consumes supplied receipts without executing tasks, contacting a
 provider, creating scores, or changing a baseline. A supplied approval reference
 is evidence to review; the script does not authenticate an approver.
@@ -41,6 +41,47 @@ are rejected. Map categorical results through a reviewed, versioned numeric
 evaluator before using this comparator. Missing or null scores are unavailable,
 not zero. Two selected scores with the same name are ambiguous and rejected.
 Unselected evaluator results do not affect the decision.
+
+## Capturing from the Langfuse API
+
+`scripts/capture-experiments.py` builds this receipt from existing experiments with GET requests
+only, through the pack's shared client (`scripts/langfuse_api.py`). It probes
+`GET /api/public/projects` first. For each run it then reads:
+
+| Endpoint                           | Parameters sent                                                            | Used for                                     |
+| ---------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------- |
+| `GET /api/public/experiments`      | `fromStartTime` (required), `toStartTime`, `id` or `name`, `fields=core,metadata`, `limit=100`, `cursor` | `run_id`, `dataset_id`, `itemCount`, metadata |
+| `GET /api/public/experiment-items` | `fromStartTime`, `toStartTime`, `experimentId`, `fields=core,dataset,io,itemMetadata`, `limit=100`, `cursor` | case id, content hash, task state            |
+| `GET /api/public/v3/scores`        | `experimentId`, `name` (policy evaluators), `fields=subject`, `fromTimestamp`, `limit=100`, `cursor` | per-case evaluator values                    |
+
+The legacy v1 reads (`/api/public/datasets/{name}/runs`, `/api/public/dataset-run-items`,
+`/api/public/scores`, `/api/public/traces`) were removed from Langfuse Cloud on 2026-11-16 and are
+not used.
+
+Field mapping, all in `map_experiment_item()`, `score_target()` and `score_value()`:
+
+- `case_id` is the item's `experimentItemId` (assumed to be the dataset item id, as
+  `project-result.mjs` uses `item.id`).
+- `content_sha256` is the canonical digest of `input`, `expectedOutput` and
+  `experimentItemMetadata` (as `metadata`), byte-identical to `caseContentDigest()`; a test pins
+  the two implementations together. Build the policy manifest with the same digest.
+- `task_state` is `error` for level `ERROR`, `unknown` with no `endTime` or when one case ran more
+  than once, otherwise `ok`. It is Langfuse's record, not the application's execution boundary.
+- A score maps to a case through its `subject` (trace id, or observation id / parent trace id).
+  `NUMERIC` values are kept; `BOOLEAN` becomes 1 or 0; categorical, text and correction scores,
+  and two scores of one name on one case, are left out, so the case reads as missing.
+- `project_id` comes from the probe when the key sees exactly one project.
+- `application_ref`, `dataset_version` and `evaluator_versions` come from the experiment's
+  `metadata` keys of the same names, else from the optional `--context` file. If both are set and
+  disagree the value is left empty. An empty value makes the comparison inconclusive.
+- `export_complete` is true only when no page walk hit `--max-pages`, no case repeated, every item
+  had an id, and the rows read equal the experiment's `itemCount`.
+
+Each run also gets a `capture` object (collection start and end in UTC, pages read, truncation,
+score counts and where each context value came from), and the top level records the window,
+endpoints and request count. `compare.py` ignores these fields. The policy object is copied from
+the caller's file unchanged. The receipt is written with mode 0600 and never overwrites an
+existing file without `--force`; raw inputs, outputs and score comments are never written.
 
 ## Mapping current SDK results
 

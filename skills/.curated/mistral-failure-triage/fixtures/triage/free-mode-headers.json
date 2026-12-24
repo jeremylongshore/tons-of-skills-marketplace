@@ -1,0 +1,56 @@
+[
+  {
+    "_synthetic": true,
+    "ts": "2026-12-15T09:12:05Z",
+    "status": 429,
+    "model": "mistral-small-latest",
+    "headers": {
+      "x-ratelimit-limit-req-minute": "0",
+      "x-ratelimit-remaining-req-minute": "0"
+    },
+    "body": {
+      "object": "error",
+      "message": "Rate limit exceeded",
+      "type": "rate_limited",
+      "param": null,
+      "code": "1300"
+    },
+    "request_id": "SYNTHETIC-free-0001"
+  },
+  {
+    "_synthetic": true,
+    "ts": "2026-12-15T09:12:25Z",
+    "status": 429,
+    "model": "mistral-small-latest",
+    "headers": {
+      "x-ratelimit-limit-req-minute": "0",
+      "x-ratelimit-remaining-req-minute": "0"
+    },
+    "body": {
+      "object": "error",
+      "message": "Rate limit exceeded",
+      "type": "rate_limited",
+      "param": null,
+      "code": "1300"
+    },
+    "request_id": "SYNTHETIC-free-0002"
+  },
+  {
+    "_synthetic": true,
+    "ts": "2026-12-15T09:12:45Z",
+    "status": 429,
+    "model": "mistral-small-latest",
+    "headers": {
+      "x-ratelimit-limit-req-minute": "0",
+      "x-ratelimit-remaining-req-minute": "0"
+    },
+    "body": {
+      "object": "error",
+      "message": "Rate limit exceeded",
+      "type": "rate_limited",
+      "param": null,
+      "code": "1300"
+    },
+    "request_id": "SYNTHETIC-free-0003"
+  }
+]

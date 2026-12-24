@@ -55,7 +55,7 @@ The CI pipeline for claude-code-plugins runs 10+ validation checks across JSON s
 - Read access to the target plugin directory and `.claude-plugin/marketplace.extended.json`
 - `jq` installed for JSON validation
 - `grep` and `find` available on PATH for pattern scanning
-- `./scripts/validate-all-plugins.sh` available at the repository root (for comparison)
+- `python3 scripts/validate-skills-schema.py --marketplace` available at the repository root (for comparison)
 
 ## Out of Scope
 

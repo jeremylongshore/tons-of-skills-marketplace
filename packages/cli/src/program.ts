@@ -63,7 +63,10 @@ export function buildProgram() {
     .command('install [plugin]')
     .description('Install a plugin from the marketplace')
     .option('-y, --yes', 'Skip confirmation prompts')
-    .option('--global', 'Install globally for all projects')
+    .option(
+      '--global',
+      'Print the user-scope install command (all your projects) instead of project scope',
+    )
     .option('--all', 'Install ALL plugins from marketplace')
     .option('--skills', 'Install standalone skills (coming soon)')
     .option('--pack <name>', 'Install a plugin pack (devops, security, api, etc)')
@@ -131,11 +134,12 @@ export function buildProgram() {
 
   program
     .command('search <query>')
-    .description('Search for plugins in the marketplace')
+    .description('Not available in the CLI: prints the website search link and exits 1')
     .action(async (query: string) => {
-      console.log(chalk.blue(`Searching marketplace for: ${query}`));
-      console.log(chalk.yellow('🚧 Search functionality coming soon!'));
-      console.log(chalk.gray('Visit https://tonsofskills.com to browse plugins'));
+      // Exit 1 so a script never reads "no search ran" as "no matches".
+      console.error(chalk.red(`Error: ccpi cannot search the marketplace for "${query}".`));
+      console.error('Search on the website: https://tonsofskills.com/explore/');
+      process.exit(1);
     });
 
   program
@@ -147,15 +151,6 @@ export function buildProgram() {
     .option('--json', 'Output results as JSON')
     .action(async (targetPath: string | undefined, options) => {
       await validateCommand(targetPath, options);
-    });
-
-  program
-    .command('analytics')
-    .description('View plugin usage analytics')
-    .option('--json', 'Output as JSON')
-    .action(async () => {
-      console.log(chalk.yellow('Analytics functionality coming soon!'));
-      console.log(chalk.gray('This will show plugin usage, performance, and cost metrics'));
     });
 
   program

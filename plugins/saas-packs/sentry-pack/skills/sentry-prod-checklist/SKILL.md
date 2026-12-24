@@ -50,6 +50,12 @@ Walk through every production-critical Sentry configuration item before a deploy
 
 Work through each section in order. Check off each item as you verify it.
 
+Default to supplied evidence and synthetic intercepted tests. Record PASS,
+FAIL or UNKNOWN with its scope and source; an unavailable account, producer or
+deployment observation is UNKNOWN. Obtain explicit approval before account
+changes, live probes, deploy actions or notifications. Never print credentials
+or use real customer data as a test.
+
 ### Step 1 — DSN and Environment Variables
 
 - [ ] **DSN set via environment variable, not hardcoded in source code**
@@ -100,24 +106,18 @@ The release value must match exactly what you pass to `sentry-cli releases new`.
 
 ### Step 4 — Error Sample Rate
 
-- [ ] **`sampleRate` tuned — not 1.0 in high-traffic production**
+- [ ] **Error coverage/loss budget reviewed separately from trace volume**
 
 ```typescript
 Sentry.init({
-  // For most apps: 0.1 to 0.25 captures enough to spot trends
-  // without burning through your event quota
-  sampleRate: 0.25, // 25% of errors captured
-
-  // For low-traffic apps or critical services, 1.0 is fine
-  // sampleRate: 1.0,
+  sampleRate: 1.0, // No random error sampling; not a delivery guarantee
 });
 ```
 
-| Traffic level | Recommended `sampleRate` |
-|---------------|--------------------------|
-| < 10K errors/day | 1.0 |
-| 10K-100K errors/day | 0.25 |
-| > 100K errors/day | 0.1 |
+Lower error sampling can miss rare or critical failures. A later `beforeSend`
+cannot restore an earlier sampling/filter drop. Require a deliberate loss
+decision and synthetic critical-path checks before changing it; traffic count
+alone does not establish acceptable coverage or invoice savings.
 
 ### Step 5 — Traces Sample Rate
 
@@ -125,11 +125,9 @@ Sentry.init({
 
 ```typescript
 Sentry.init({
-  tracesSampleRate: 0.1, // 10% of transactions traced
-
-  // Or use tracesSampler for endpoint-specific rates
+  // Endpoint-specific trace example; check the installed callback contract.
   tracesSampler: (samplingContext) => {
-    const name = samplingContext.transactionContext?.name || '';
+    const name = samplingContext.name || '';
 
     // Never trace health checks
     if (name.includes('/health') || name.includes('/ready')) return 0;
@@ -143,7 +141,9 @@ Sentry.init({
 });
 ```
 
-Never ship `tracesSampleRate: 1.0` in production — it generates massive event volume and will exhaust your quota within hours on any real workload.
+Choose trace rates from actual workload, parent-context handling, category
+contract and useful coverage. There is no universal safe rate or quota-exhaustion
+deadline implied by a configuration value alone.
 
 ### Step 6 — Source Map Upload
 
@@ -167,14 +167,15 @@ sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
   --url-prefix '~/static/js' \
   --validate
 
-# Mark release as deployed
+# Finalization updates Sentry release metadata; it does not deploy the app.
 sentry-cli releases finalize "$VERSION"
-sentry-cli releases deploys "$VERSION" new -e production
+# Record a deploy marker separately after the actual authorized deployment
+# and running-artifact/recovery verification.
 ```
 
 - [ ] `--url-prefix` matches the path where assets are served (e.g., `~/static/js` or `~/assets`)
 - [ ] `--validate` flag is used to catch malformed maps at build time
-- [ ] Source maps are NOT served to browsers (add to `.gitignore` or strip from deploy artifact)
+- [ ] Source-map exposure checked in the actual deployment artifact and serving configuration; `.gitignore` does not remove already built, deployed or committed files
 
 Verify upload succeeded:
 
@@ -193,7 +194,7 @@ Sentry.init({
     const error = hint?.originalException;
     const message = typeof error === 'string' ? error : error?.message || '';
 
-    // Drop browser noise that is never actionable
+    // Illustrative candidates only: review against supported users and critical cases.
     const noise = [
       'ResizeObserver loop',
       'Non-Error promise rejection captured',
@@ -224,18 +225,21 @@ Sentry.init({
 
 ### Step 8 — PII Scrubbing
 
-- [ ] **PII scrubbing enabled: `sendDefaultPii: false`**
+- [ ] **Installed-version collection controls and each enabled producer reviewed**
 
 ```typescript
 Sentry.init({
-  sendDefaultPii: false, // Do NOT send cookies, user IPs, or auth headers
+  sendDefaultPii: false, // Legacy SDK option only; not universal privacy coverage
 
-  // If you need user context, set it explicitly with scrubbed data
-  // Sentry.setUser({ id: user.id }); // ID only, no email/name
+  // Explicit identifiers can remain personal data and need a policy basis.
 });
 ```
 
 Also verify in Sentry project settings:
+
+Use supported `dataCollection` or legacy controls for the installed version.
+An error hook/flag does not prove coverage of logs, replay, attachments or explicit
+context. Server-side scrubbing does not prove restricted data was never transmitted.
 
 - **Settings > Security & Privacy > Data Scrubbing** is enabled
 - **IP Address** collection is disabled if not needed
@@ -266,26 +270,32 @@ For serverless functions, CLI tools, or any short-lived process, events may be l
 
 ```typescript
 // AWS Lambda / serverless
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/aws-serverless';
 
 export const handler = Sentry.wrapHandler(async (event) => {
   // Your handler logic
   return { statusCode: 200 };
 });
+```
 
-// CLI tool / script
+CLI lifecycle example using the installed Node SDK:
+
+```typescript
+import * as Sentry from '@sentry/node';
+
 async function main() {
   try {
     await doWork();
   } catch (err) {
     Sentry.captureException(err);
-    await Sentry.flush(2000); // 2000ms timeout — enough for network round-trip
+    await Sentry.flush(2000); // Example lifecycle budget, not proof of ingestion
     process.exit(1);
   }
 }
 ```
 
-For long-running servers (Express, Fastify), this is handled automatically — skip this step.
+Verify termination deadlines and the installed platform's shutdown contract for
+long-running servers too. Do not assume a client ID or flush result proves arrival.
 
 ### Step 11 — Test Error Verification
 
@@ -300,7 +310,7 @@ Sentry.captureException(new Error('Production deploy verification — safe to ig
 //   const Sentry = require('@sentry/node');
 //   Sentry.init({ dsn: process.env.SENTRY_DSN, environment: 'production' });
 //   Sentry.captureMessage('Deploy verification test');
-//   Sentry.flush(2000).then(() => console.log('Test event sent')); // 2s flush timeout
+//   Sentry.flush(2000).then(ok => console.log('Local flush result:', ok));
 // "
 ```
 
@@ -322,54 +332,25 @@ In Sentry dashboard under **Settings > Inbound Filters**, enable:
 - **Filter out localhost events** (stray dev events)
 - **Custom inbound filters** for domains you don't control
 
-These filters drop events server-side before they count against your quota, unlike `beforeSend` which drops client-side after the network request.
+`beforeSend` drops its supported error events before transmission. Server-side
+inbound filters act after data reaches the service. Verify category-specific
+billing treatment and useful visibility; neither layer proves complete privacy
+coverage, and a server filter cannot undo transmission.
 
-### Verification Script
+### Verification Record
 
-Run this after completing all checklist items:
+Report each relevant item as PASS, FAIL or UNKNOWN with its evidence source,
+release/build, environment and observation time. In particular:
 
-```bash
-#!/bin/bash
-# scripts/verify-sentry-prod.sh
-set -euo pipefail
+- SDK initialization/collection and synthetic intercepted payload checks
+- Exact deployed artifact and source-map identity/exposure evidence
+- Alert destination/delivery evidence and approved routing
+- Lifecycle/transport observations, distinct from remotely observed arrival
+- Untested producers, denied reads, partial inventory and unresolved owner decisions
 
-echo "=== Sentry Production Verification ==="
-
-PASS=0; FAIL=0
-
-check() {
-  if eval "$2" > /dev/null 2>&1; then
-    echo "  PASS: $1"; ((PASS++))
-  else
-    echo "  FAIL: $1"; ((FAIL++))
-  fi
-}
-
-# Environment variables
-for var in SENTRY_DSN SENTRY_ORG SENTRY_PROJECT SENTRY_AUTH_TOKEN; do
-  check "$var is set" "[ -n \"\${$var:-}\" ]"
-done
-
-# CLI authentication
-check "sentry-cli authenticated" "sentry-cli info"
-
-# Source maps uploaded
-RELEASE="${SENTRY_RELEASE:-$(git rev-parse --short HEAD)}"
-check "Source maps for $RELEASE" \
-  "[ \$(sentry-cli releases files \"$RELEASE\" list 2>/dev/null | wc -l) -gt 1 ]"
-
-# Network connectivity
-check "sentry.io reachable" \
-  "[ \$(curl -s -o /dev/null -w '%{http_code}' https://sentry.io/api/0/) = '200' ]"
-
-# No hardcoded DSN in source
-check "No hardcoded DSN in src/" \
-  "! grep -r 'ingest.sentry.io' src/ --include='*.ts' --include='*.js' --include='*.tsx' 2>/dev/null | grep -v node_modules"
-
-echo ""
-echo "=== Results: $PASS passed, $FAIL failed ==="
-[ "$FAIL" -eq 0 ] && echo "All checks passed." || exit 1
-```
+Environment variables, a reachable endpoint, an upload listing, an event ID or
+one error fixture cannot certify production readiness. Keep absent evidence
+UNKNOWN. This review performs no account operations or notifications.
 
 ## Output
 
@@ -390,14 +371,14 @@ After completing this checklist, you will have:
 | Events not appearing in dashboard | Wrong DSN or network blocked | Verify `SENTRY_DSN` is the production DSN; check firewall allows `*.ingest.sentry.io` on HTTPS |
 | `release` mismatch warning | SDK release differs from CLI release | Ensure `Sentry.init({ release })` matches `sentry-cli releases new $VERSION` exactly |
 | Events from wrong environment | `environment` not set in SDK init | Explicitly set `environment: 'production'` — do not rely on defaults |
-| Excessive event volume / quota exhausted | `sampleRate: 1.0` on high-traffic service | Lower to 0.1-0.25; add `beforeSend` filters; enable server-side inbound filters |
+| Excessive event volume / quota exhausted | Category volumes, filters or rates unreviewed | Identify the category/drop stage and actual contract; review error-loss tradeoffs separately from trace sampling |
 | Alerts not firing | Alert rules scoped to wrong environment | Edit alert: filter to `environment:production`; test with `Sentry.captureMessage()` |
 | Events lost in serverless / CLI | Process exits before flush | Call `await Sentry.flush(2000)` before `process.exit()` or use `Sentry.wrapHandler()` |
-| `beforeSend` dropping real errors | Overly broad noise filter | Audit filter patterns; log dropped events to a secondary sink during rollout |
+| `beforeSend` dropping real errors | Overly broad noise filter | Audit rules with synthetic critical-path cases; do not dump raw dropped payloads to another sink |
 
 ## Examples
 
-**Example 1: Full production init (Node.js / Express)**
+**Example 1: Illustrative Node.js configuration requiring version/coverage review**
 
 ```typescript
 import * as Sentry from '@sentry/node';
@@ -408,8 +389,7 @@ Sentry.init({
   release: process.env.SENTRY_RELEASE,
   debug: false,
   sendDefaultPii: false,
-  sampleRate: 0.25,
-  tracesSampleRate: 0.1,
+  sampleRate: 1.0, // Any lower rate needs an explicit error-loss decision
   maxBreadcrumbs: 50,
   attachStacktrace: true,
 
@@ -428,7 +408,7 @@ Sentry.init({
   },
 
   tracesSampler: (ctx) => {
-    const name = ctx.transactionContext?.name || '';
+    const name = ctx.name || '';
     if (name.includes('/health')) return 0;
     if (name.includes('/payment')) return 1.0;
     return 0.1;
@@ -452,13 +432,14 @@ Sentry.init({
     npx sentry-cli releases files "$VERSION" upload-sourcemaps ./dist \
       --url-prefix '~/static/js' --validate
     npx sentry-cli releases finalize "$VERSION"
-    npx sentry-cli releases deploys "$VERSION" new -e production
+    # Upload/finalization is not an application deployment.
+    # Record deploy metadata separately after the actual verified deployment.
 ```
 
 **Example 3: Serverless flush pattern (AWS Lambda)**
 
 ```typescript
-import * as Sentry from '@sentry/node';
+import * as Sentry from '@sentry/aws-serverless';
 
 Sentry.init({
   dsn: process.env.SENTRY_DSN,

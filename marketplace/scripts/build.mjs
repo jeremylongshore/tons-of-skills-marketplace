@@ -28,6 +28,8 @@ run('catalog:sync', 'node', ['scripts/sync-catalog.mjs']);
 run('search:generate', 'node', ['scripts/generate-unified-search.mjs']);
 run('cowork:zips', 'node', [resolve(repoRoot, 'scripts/build-cowork-zips.mjs')]);
 run('cowork:validate', 'node', [resolve(repoRoot, 'scripts/validate-cowork-manifest.mjs')]);
+run('cowork:sboms', 'node', [resolve(repoRoot, 'scripts/validate-cowork-sboms.mjs')]);
+run('cowork:receipt', 'node', [resolve(repoRoot, 'scripts/build-cowork-receipt.mjs')]);
 
 // Project the large generated data files into public/data/ so Astro serves them
 // as static assets at runtime. src/data/ stays canonical; public/data/ is an
@@ -35,3 +37,7 @@ run('cowork:validate', 'node', [resolve(repoRoot, 'scripts/validate-cowork-manif
 run('data:copy', 'node', [resolve(__dirname, 'copy-public-data.mjs')]);
 
 run('astro build', 'astro', ['build']);
+
+// The sitemap lists the pages that were just built and declare themselves
+// canonical, so it runs last and reads dist/.
+run('sitemap:build', 'node', [resolve(__dirname, 'build-sitemap.mjs')]);

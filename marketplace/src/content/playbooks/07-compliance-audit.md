@@ -2,8 +2,6 @@
 title: "Compliance & Audit Guide"
 description: "SOC 2, GDPR, HIPAA, PCI DSS implementation. Audit logging with immutable signatures, RBAC, data privacy (PII redaction), and regulatory compliance."
 category: "Security"
-wordCount: 6000
-readTime: 30
 featured: false
 order: 7
 tags: ["compliance", "audit", "gdpr", "hipaa", "soc2", "security"]

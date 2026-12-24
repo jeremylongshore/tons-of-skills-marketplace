@@ -1,0 +1,104 @@
+{
+  "id": "not_SYN04scoping",
+  "object": "note",
+  "title": "Brindlewood Logistics: integration scoping",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-02T14:00:00Z",
+  "updated_at": "2026-12-02T16:00:00Z",
+  "summary_text": "Brindlewood confirmed it received the pilot plan and the depot export; integration approach agreed.\nDecisions: Integrate through a webhook receiver rather than polling.\nNext steps: Brindlewood to confirm its API contact by Mon 7 Dec. Odalys Brennick to scope the webhook receiver by Thu 10 Dec.",
+  "summary_markdown": "### Overview\nBrindlewood confirmed it received the pilot plan and the depot export; integration approach agreed.\n\n### Decisions\n- Integrate through a webhook receiver rather than polling.\n\n### Next steps\n- Brindlewood to confirm its API contact by Mon 7 Dec.\n- Odalys Brennick to scope the webhook receiver by Thu 10 Dec.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Wren Halloway",
+      "email": "wren.halloway@brindlewood.example.org"
+    },
+    {
+      "name": "Calder Voss",
+      "email": "calder.voss@brindlewood.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Brindlewood Logistics: integration scoping",
+    "scheduled_start_time": "2026-12-02T14:00:00Z",
+    "scheduled_end_time": "2026-12-02T14:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ],
+  "transcript": [
+    {
+      "id": "seg_N04_001",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "We received your pilot plan yesterday. It reads well.",
+      "start_time": "2026-12-02T14:00:00Z",
+      "end_time": "2026-12-02T14:00:17Z"
+    },
+    {
+      "id": "seg_N04_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "The depot export also went out this morning, so you should have it.",
+      "start_time": "2026-12-02T14:00:20Z",
+      "end_time": "2026-12-02T14:00:37Z"
+    },
+    {
+      "id": "seg_N04_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "We do. Thank you, it landed an hour ago.",
+      "start_time": "2026-12-02T14:00:40Z",
+      "end_time": "2026-12-02T14:00:57Z"
+    },
+    {
+      "id": "seg_N04_004",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "For the integration, polling your system every few minutes would be heavy. Let's use a webhook receiver instead.",
+      "start_time": "2026-12-02T14:01:00Z",
+      "end_time": "2026-12-02T14:01:17Z"
+    },
+    {
+      "id": "seg_N04_005",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "A webhook receiver suits us. We can post events when a load changes state.",
+      "start_time": "2026-12-02T14:01:20Z",
+      "end_time": "2026-12-02T14:01:37Z"
+    },
+    {
+      "id": "seg_N04_006",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Odalys will scope the webhook receiver by Thursday the tenth of December.",
+      "start_time": "2026-12-02T14:01:40Z",
+      "end_time": "2026-12-02T14:01:57Z"
+    },
+    {
+      "id": "seg_N04_007",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "We'll confirm our API contact for the integration by the seventh of December.",
+      "start_time": "2026-12-02T14:02:00Z",
+      "end_time": "2026-12-02T14:02:17Z"
+    },
+    {
+      "id": "seg_N04_008",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Good. That gives Odalys a name to work with.",
+      "start_time": "2026-12-02T14:02:20Z",
+      "end_time": "2026-12-02T14:02:37Z"
+    }
+  ]
+}

@@ -14,7 +14,7 @@ description: 'Choose and implement Vercel architecture blueprints for different 
 
   '
 allowed-tools: Read, Write, Edit, Grep
-version: 1.18.0
+version: 1.20.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -114,7 +114,7 @@ project/
 
 - Mixed rendering: SSG for marketing, SSR for dashboard
 - API routes in `app/api/` for backend logic
-- Edge Middleware for auth (runs before every request)
+- Routing Middleware for auth (runs before every request)
 - Database in same region as functions
 
 ### Variant 3: API-Only Backend
@@ -242,7 +242,7 @@ module.exports = {
 **Key decisions:**
 
 - Independent deploy cycles per team
-- Shared auth via Edge Middleware or external IdP
+- Shared auth via Routing Middleware or external IdP
 - Consistent design system via shared npm packages
 - Each zone has its own env vars and scaling
 
