@@ -64,7 +64,7 @@ CMD ["node", "dist/index.js"]
 
 ```bash
 export FINTA_API_KEY="finta_live_xxxxxxxxxxxx"
-export FINTA_BASE_URL="https://api.trustfinta.com/v1"
+export FINTA_BASE_URL=""   # the API address Finta gives you; never guess it
 export FINTA_WORKSPACE_ID="ws_xxxxxxxxxxxx"
 export LOG_LEVEL="info"
 export PORT="3000"
