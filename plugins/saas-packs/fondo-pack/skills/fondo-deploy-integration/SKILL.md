@@ -6,7 +6,7 @@ description: |
   Use when shipping an internal Fondo integration.
   Trigger with "deploy fondo integration", "fondo docker", "fondo health check".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

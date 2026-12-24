@@ -12,7 +12,7 @@ description: 'Implement Documenso template-based workflows and direct signing li
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

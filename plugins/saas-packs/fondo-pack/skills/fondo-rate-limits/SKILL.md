@@ -6,7 +6,7 @@ description: |
   Use when debugging 429 errors in a parallel integration.
   Trigger with "gusto rate limit", "quickbooks 429", "fondo sync api limits".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

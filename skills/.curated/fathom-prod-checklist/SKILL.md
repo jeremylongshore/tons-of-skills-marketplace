@@ -1,12 +1,11 @@
 ---
 name: fathom-prod-checklist
-description: 'Production readiness checklist for Fathom API integrations.
-
-  Trigger with phrases like "fathom production", "fathom go-live", "fathom checklist".
-
-  '
+description: |
+  Review a Fathom integration before launch: check secrets, consent, retention, webhooks, retries, alerts and rollback.
+  Use when deciding whether a Fathom integration is ready for production.
+  Trigger with "Fathom go-live checklist", "is my Fathom integration ready".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

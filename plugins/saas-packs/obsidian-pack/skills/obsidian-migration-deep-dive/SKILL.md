@@ -5,7 +5,7 @@ description: >-
   links, tags and attachments, then check for broken links. Use when moving notes into an Obsidian
   vault. Trigger with "migrate to obsidian", "notion to obsidian", "import evernote to obsidian".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

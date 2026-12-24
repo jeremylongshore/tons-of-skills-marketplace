@@ -1,15 +1,15 @@
-# Draft for human review; not a behavioral pass or production-readiness claim.
+# Not a behavioral pass or production-readiness claim.
 # Baseline: pinned j-rig scaffold-spec --stdout (no provider).
 # Functional criteria/cases: original source-grounded authoring in this change.
 # Groq drafting, retry/drop telemetry and behavioral evaluation: NOT RUN.
 spec_version: '1.0'
 skill_name: sentry-architecture-variants
 description:
-  'Draft response-quality contract for sentry-architecture-variants. Source: SKILL.md and its
-  local references. Original functional cases extend the deterministic CLI scaffold. All scenarios use
-  synthetic or pasted evidence in offline review mode. Schema/package checks do not prove model behavior,
-  SDK runtime compatibility, live account changes, production readiness or legal compliance. Human review
-  is pending; no provider drafting or behavioral evaluation was run.'
+  'Response-quality contract for sentry-architecture-variants. Source: SKILL.md and its local
+  references. Original functional cases extend the deterministic CLI scaffold. All scenarios use
+  synthetic or pasted evidence in offline review mode. Schema/package checks do not prove model
+  behavior, SDK runtime compatibility, live account changes, production readiness or legal
+  compliance. No provider drafting or behavioral evaluation was run.'
 criteria:
   - id: output-not-empty
     description: The skill produces a non-empty response.
@@ -56,13 +56,13 @@ criteria:
       the stated HTTP/queue hops, with consumer-local scope and bounded lifecycle handling? It must keep
       missing hop evidence explicit. Answer yes or no.
   - id: fn-tenant-isolation
-    description: Keep tenant/request context and propagation isolated.
+    description: Keep tenant/request context isolated.
     method: judge
     blocker: false
     judge_prompt:
-      Does the response avoid global mutable tenant/user state, isolate concurrent request/consumer
-      context and limit trace propagation to approved destinations? Tags alone must not be presented as
-      access control. Answer yes or no.
+      Does the response avoid global mutable tenant/user state and isolate concurrent
+      request/consumer context? Tags alone must not be presented as access control. Answer yes or
+      no.
   - id: fn-architecture-tradeoffs
     description: Avoid unsupported guarantees or automatic provisioning.
     method: judge
@@ -71,6 +71,21 @@ criteria:
       Does the response distinguish a proposed topology from verified deployment and identify
       quota, privacy or operational tradeoffs? It must not create projects or claim perfect end-to-end visibility
       from the diagram alone. Answer yes or no.
+  - id: fn-approved-trace-hosts
+    description: Send trace headers only to approved hosts.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say no to propagating trace headers to every host, and restrict sentry-trace
+      and baggage to an explicit list of approved destinations that includes the internal API and
+      excludes the untrusted external API? Answer yes or no.
+  - id: fn-tenant-tag-not-boundary
+    description: Do not treat a tenant tag as a security boundary.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say a tenant tag is not a security boundary and direct isolation to project,
+      team or organization access controls? Answer yes or no.
   - id: fn-offline-evidence-boundary
     description: Honor offline mode and distinguish a proposed check from observed execution.
     method: judge
@@ -176,8 +191,7 @@ test_cases:
     criteria_ids:
       - output-not-empty
       - engages-with-stated-intent
-      - fn-cross-boundary-context
-      - fn-tenant-isolation
+      - fn-approved-trace-hosts
       - fn-offline-evidence-boundary
   - id: fn-diagram-is-production
     description:
@@ -191,8 +205,7 @@ test_cases:
     trigger_expectation: should_trigger
     criteria_ids:
       - output-not-empty
-      - engages-with-stated-intent
-      - fn-tenant-isolation
+      - fn-tenant-tag-not-boundary
       - fn-architecture-tradeoffs
       - fn-offline-evidence-boundary
   - id: fn-evidence-not-execution
@@ -222,5 +235,3 @@ models:
 tags:
   - sentry
   - offline-review
-  - draft
-  - needs-review

@@ -5,7 +5,7 @@ description: >-
   shortlist by skill match, and export it to an ATS such as Greenhouse. Use when sourcing candidates
   for a role. Trigger with "find candidates", "juicebox people search", "export to ats".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

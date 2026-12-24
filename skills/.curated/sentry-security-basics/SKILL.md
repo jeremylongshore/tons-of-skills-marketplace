@@ -12,7 +12,7 @@ description: 'Configure Sentry security settings and data protection.
 
   '
 allowed-tools: Read, Write, Edit, Grep, Bash(grep:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -97,14 +97,16 @@ An identifier or hash may remain personal data; do not label it anonymous merely
 because it is not an email address. Check the Python version's contract separately.
 
 ```python
-# Python equivalent
+# Python equivalent, sentry-sdk 2.x only
 import sentry_sdk
 
 sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],
-    send_default_pii=False,  # default, but be explicit
+    send_default_pii=False,  # 2.x default, but be explicit
 )
 ```
+
+SDK 3.x removed `send_default_pii` and raises `TypeError` for it. On 3.x use `data_collection` instead: its defaults collect user info, HTTP bodies and more, so turn off the categories you do not want (for example `data_collection={"user_info": False, "http_bodies": []}`). The [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/) lists every setting that matches the old `False` behavior. A 3.x example is in [data scrubbing](references/data-scrubbing.md).
 
 ### Step 3 — Client-Side PII Scrubbing with beforeSend
 
@@ -322,7 +324,9 @@ Sentry.init({
 });
 ```
 
-### Python — Django with PII Scrubbing
+### Python — Django with PII Scrubbing (`sentry-sdk` 2.x)
+
+On 3.x, replace `send_default_pii` with `data_collection` as shown in [data scrubbing](references/data-scrubbing.md).
 
 ```python
 import os
@@ -355,7 +359,7 @@ def before_send(event, hint):
 sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],
     integrations=[DjangoIntegration()],
-    send_default_pii=False,
+    send_default_pii=False,  # sentry-sdk 2.x only
     before_send=before_send,
     traces_sample_rate=0.1,
 )

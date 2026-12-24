@@ -1,18 +1,12 @@
 ---
 name: deepgram-webhooks-events
-description: 'Implement Deepgram callback and webhook handling for async transcription.
-
-  Use when implementing callback URLs, processing async transcription results,
-
-  or handling Deepgram event notifications.
-
-  Trigger: "deepgram callback", "deepgram webhook", "async transcription",
-
-  "deepgram events", "deepgram notifications", "deepgram async".
-
-  '
+description: |
+  Build async Deepgram transcription with a callback server, signature checks, Redis job tracking
+  and duplicate handling.
+  Use when transcribing long recordings or testing callbacks locally with ngrok.
+  Trigger with "deepgram callback", "deepgram webhook", "async transcription".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

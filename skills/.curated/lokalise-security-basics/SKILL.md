@@ -1,18 +1,11 @@
 ---
 name: lokalise-security-basics
-description: 'Apply Lokalise security best practices for API tokens and access control.
-
-  Use when securing API tokens, implementing least privilege access,
-
-  or auditing Lokalise security configuration.
-
-  Trigger with phrases like "lokalise security", "lokalise secrets",
-
-  "secure lokalise", "lokalise API token security".
-
-  '
+description: |
+  Audit Lokalise token exposure, separate read and write tokens, validate translations for script injection, and verify webhook secrets.
+  Use when securing a Lokalise integration or its CI pipeline.
+  Trigger with "secure my Lokalise tokens", "scan for Lokalise secrets".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

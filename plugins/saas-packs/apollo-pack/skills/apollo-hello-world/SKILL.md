@@ -6,7 +6,7 @@ description: |
   Use when testing a new API key or learning the request and response shape before building more.
   Trigger with "apollo hello world", "test apollo api", "first apollo request".
 allowed-tools: Read, Write, Edit
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

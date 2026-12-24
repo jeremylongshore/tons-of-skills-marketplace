@@ -6,7 +6,7 @@ description: |
   Use when reviewing an integration's security or handling an erasure request.
   Trigger with "customer.io security", "customer.io gdpr delete", "rotate customer.io keys".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

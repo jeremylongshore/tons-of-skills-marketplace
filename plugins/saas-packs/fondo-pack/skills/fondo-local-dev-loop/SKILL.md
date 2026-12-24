@@ -6,7 +6,7 @@ description: |
   Use when developing burn-rate dashboards or debugging export parsing errors.
   Trigger with "fondo local dev", "fondo mock data", "parse fondo csv export".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

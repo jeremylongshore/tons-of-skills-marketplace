@@ -6,7 +6,7 @@ description: |
   Use when adding Customer.io to a Node.js project or debugging a 401 or region mismatch.
   Trigger with "install customer.io", "customer.io api key", "customer.io 401".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: |
   Use when choosing a plan or preparing a cost review for the finance owner.
   Trigger with "is fondo worth it", "fondo pricing", "which fondo plan", "fondo ROI".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: |
   Use when creating revenue tracking or payroll cost alerts.
   Trigger with "fondo webhooks", "stripe revenue webhook", "gusto payroll webhook".
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

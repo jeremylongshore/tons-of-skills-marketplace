@@ -1,18 +1,11 @@
 ---
 name: hootsuite-core-workflow-b
-description: 'Execute Hootsuite secondary workflow: Core Workflow B.
-
-  Use when implementing secondary use case,
-
-  or complementing primary workflow.
-
-  Trigger with phrases like "hootsuite secondary workflow",
-
-  "secondary task with hootsuite".
-
-  '
+description: |
+  Create Ow.ly short links, list sent Hootsuite posts, and check message state and social profile details.
+  Use when shortening campaign links or reviewing what was sent.
+  Trigger with "shorten a link with Hootsuite", "list sent Hootsuite posts".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

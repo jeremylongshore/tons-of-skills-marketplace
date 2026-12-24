@@ -5,7 +5,7 @@ description: "Migrate to OCI Autonomous Database \u2014 wallet setup, mTLS, Data
   \ or migrating data with Data Pump.\nTrigger with \"autonomous database\", \"oci\
   \ adb\", \"wallet download\", \"data pump oci\", \"mtls oracle\".\n"
 allowed-tools: Read, Write, Edit, Bash(pip:*), Grep
-version: 1.8.0
+version: 1.9.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

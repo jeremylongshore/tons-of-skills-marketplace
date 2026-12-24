@@ -6,7 +6,7 @@ description: |
   Use when implementing tracking of latency, errors, audio minutes or estimated cost.
   Trigger with "monitor deepgram", "deepgram metrics", "deepgram grafana dashboard".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

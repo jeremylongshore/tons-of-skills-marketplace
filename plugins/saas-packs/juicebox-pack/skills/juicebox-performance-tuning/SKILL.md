@@ -5,7 +5,7 @@ description: >-
   429 handling, and monitor latency and queue waits. Use when searches or bulk enrichment run
   slowly. Trigger with "juicebox slow", "optimize juicebox", "juicebox caching".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

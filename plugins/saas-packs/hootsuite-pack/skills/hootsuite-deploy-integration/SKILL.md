@@ -5,7 +5,7 @@ description: |
   Use when hosting a Hootsuite backend or losing tokens after a deploy.
   Trigger with "deploy Hootsuite to Vercel", "store Hootsuite refresh tokens".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(fly:*), Bash(gcloud:*)
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

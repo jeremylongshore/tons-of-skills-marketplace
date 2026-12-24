@@ -6,7 +6,7 @@ description: |
   Use when creating an internal tool that reads transactions or R&D credit data.
   Trigger with "fondo typescript client", "fondo api wrapper", "fondo data types".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

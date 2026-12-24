@@ -1,18 +1,13 @@
 ---
 name: customerio-cost-tuning
-description: 'Optimize Customer.io costs and usage efficiency.
-
-  Use when reducing profile count, cleaning inactive users,
-
-  deduplicating events, or right-sizing your plan.
-
-  Trigger: "customer.io cost", "reduce customer.io spend",
-
-  "customer.io billing", "customer.io pricing", "customer.io cleanup".
-
-  '
+description: |
+  Audit Customer.io profiles and event volume, then remove inactive people, deduplicate events and
+  sample noisy ones.
+  Use when the bill is rising or profile count needs a review.
+  Trigger with "reduce customer.io cost", "customer.io bill too high", "clean up customer.io
+  profiles".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,18 +1,12 @@
 ---
 name: deepgram-ci-integration
-description: 'Configure Deepgram CI/CD integration for automated testing and deployment.
-
-  Use when setting up continuous integration pipelines, automated testing,
-
-  or deployment workflows for Deepgram integrations.
-
-  Trigger: "deepgram CI", "deepgram CD", "deepgram pipeline",
-
-  "deepgram github actions", "deepgram automated testing".
-
-  '
+description: |
+  Build a GitHub Actions pipeline for Deepgram code: mocked unit tests, live integration tests, a
+  smoke test and scheduled key rotation.
+  Use when adding CI or testing speech calls on each change.
+  Trigger with "deepgram ci", "deepgram github actions", "deepgram smoke test".
 allowed-tools: Read, Write, Edit, Bash(gh:*), Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

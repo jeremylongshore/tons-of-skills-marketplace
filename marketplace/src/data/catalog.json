@@ -5,17 +5,17 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 431,
-    "totalSkills": 2701,
+    "totalPlugins": 432,
+    "totalSkills": 2710,
     "totalCommands": 82,
-    "pluginsWithSkills": 397,
+    "pluginsWithSkills": 398,
     "byCategory": {
       "productivity": 28,
       "security": 28,
       "testing": 28,
       "ai-agency": 9,
       "ai-ml": 36,
-      "mcp": 17,
+      "mcp": 18,
       "packages": 5,
       "performance": 25,
       "devops": 36,
@@ -4895,7 +4895,7 @@
       "name": "penetration-tester",
       "displayName": "penetration tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.34.0",
+      "version": "3.35.0",
       "category": "security",
       "keywords": [
         "security",
@@ -7453,7 +7453,7 @@
       "name": "vercel-pack",
       "displayName": "vercel pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.20.0",
+      "version": "1.21.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -7629,7 +7629,7 @@
       "name": "retellai-pack",
       "displayName": "retellai pack",
       "description": "Complete Retell AI integration skill pack with 30 skills covering AI voice agents, phone automation, conversational AI, and call center solutions. Flagship+ tier vendor pack.",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "saas-packs",
       "keywords": [
         "retellai",
@@ -7658,7 +7658,7 @@
       "name": "sentry-pack",
       "displayName": "sentry pack",
       "description": "Complete Sentry integration skill pack with 30 skills covering error monitoring, performance tracking, session replay, and observability. Flagship+ tier vendor pack.",
-      "version": "1.51.0",
+      "version": "1.52.0",
       "category": "saas-packs",
       "keywords": [
         "sentry",
@@ -7917,7 +7917,7 @@
       "name": "apollo-pack",
       "displayName": "apollo pack",
       "description": "Complete Apollo integration skill pack with 24 skills covering sales engagement, prospecting, sequencing, analytics, and outbound automation. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "category": "saas-packs",
       "keywords": [
         "apollo",
@@ -7947,7 +7947,7 @@
       "name": "deepgram-pack",
       "displayName": "deepgram pack",
       "description": "Complete Deepgram integration skill pack with 24 skills covering speech-to-text, real-time transcription, voice intelligence, and audio processing. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "category": "saas-packs",
       "keywords": [
         "deepgram",
@@ -7977,7 +7977,7 @@
       "name": "juicebox-pack",
       "displayName": "juicebox pack",
       "description": "Complete Juicebox integration skill pack with 24 skills covering people data, enrichment, contact search, and AI-powered discovery. Flagship tier vendor pack.",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "category": "saas-packs",
       "keywords": [
         "juicebox",
@@ -8006,7 +8006,7 @@
       "name": "customerio-pack",
       "displayName": "customerio pack",
       "description": "Complete Customer.io integration skill pack with 24 skills covering marketing automation, email campaigns, SMS, push notifications, and customer journeys. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "customerio",
@@ -8214,7 +8214,7 @@
       "name": "databricks-pack",
       "displayName": "databricks pack",
       "description": "5 live-detection Databricks skills — cost-leak-hunter, cluster-forensics, uc-migration-pilot, streaming-guardian, bundle-medic — backed by the databricks-workspace-mcp server (npm). The v2 rebuild: real workspace detection over static docs.",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "category": "saas-packs",
       "keywords": [
         "databricks",
@@ -8302,7 +8302,7 @@
       "name": "obsidian-pack",
       "displayName": "obsidian pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -8331,7 +8331,7 @@
       "name": "documenso-pack",
       "displayName": "documenso pack",
       "description": "Complete Documenso integration skill pack with 24 skills covering document signing, templates, workflows, and e-signature automation. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "documenso",
@@ -8418,7 +8418,7 @@
       "name": "lokalise-pack",
       "displayName": "lokalise pack",
       "description": "Complete Lokalise integration skill pack with 24 skills covering translation management, localization workflows, and i18n automation. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "lokalise",
@@ -8447,7 +8447,7 @@
       "name": "maintainx-pack",
       "displayName": "maintainx pack",
       "description": "Complete MaintainX integration skill pack with 24 skills covering work orders, preventive maintenance, asset management, and CMMS workflows. Flagship tier vendor pack.",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "category": "saas-packs",
       "keywords": [
         "maintainx",
@@ -8533,7 +8533,7 @@
       "name": "twinmind-pack",
       "displayName": "twinmind pack",
       "description": "Complete TwinMind integration skill pack with 24 skills covering AI meeting assistant, transcription, summaries, and productivity automation. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "version": "1.14.0",
       "category": "saas-packs",
       "keywords": [
         "twinmind",
@@ -9218,7 +9218,7 @@
       "name": "fathom-pack",
       "displayName": "fathom pack",
       "description": "Claude Code skill pack for Fathom (18 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "fathom",
@@ -9244,7 +9244,7 @@
       "name": "figma-pack",
       "displayName": "figma pack",
       "description": "Claude Code skill pack for Figma (30 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "figma",
@@ -9270,7 +9270,7 @@
       "name": "finta-pack",
       "displayName": "finta pack",
       "description": "Claude Code skill pack for Finta (18 skills)",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "category": "saas-packs",
       "keywords": [
         "finta",
@@ -9351,7 +9351,7 @@
       "name": "fondo-pack",
       "displayName": "fondo pack",
       "description": "Claude Code skill pack for Fondo (18 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "fondo",
@@ -9404,7 +9404,7 @@
       "name": "hex-pack",
       "displayName": "hex pack",
       "description": "Claude Code skill pack for Hex (18 skills)",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "category": "saas-packs",
       "keywords": [
         "hex",
@@ -9430,7 +9430,7 @@
       "name": "hootsuite-pack",
       "displayName": "hootsuite pack",
       "description": "Claude Code skill pack for Hootsuite (18 skills)",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "category": "saas-packs",
       "keywords": [
         "hootsuite",
@@ -9456,7 +9456,7 @@
       "name": "hubspot-pack",
       "displayName": "hubspot pack",
       "description": "Claude Code skill pack for HubSpot (10 production-engineer skills)",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "category": "saas-packs",
       "keywords": [
         "hubspot",
@@ -9729,7 +9729,7 @@
       "name": "oraclecloud-pack",
       "displayName": "oraclecloud pack",
       "description": "Claude Code skill pack for Oracle Cloud (26 skills)",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "category": "saas-packs",
       "keywords": [
         "oraclecloud",
@@ -11696,6 +11696,36 @@
       "author": {
         "name": "Bitclick",
         "url": "https://github.com/bitclick-solution"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "publora",
+      "name": "publora",
+      "displayName": "publora",
+      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
+      "version": "1.0.10",
+      "category": "mcp",
+      "keywords": [
+        "publora",
+        "social-media",
+        "scheduling",
+        "mcp",
+        "linkedin",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "hasSkills": true,
+      "skillCount": 9,
+      "commandCount": 0,
+      "installCommand": "/plugin install publora@claude-code-plugins-plus",
+      "sourcePath": "./plugins/mcp/publora",
+      "isFeatured": false,
+      "author": {
+        "name": "Publora",
+        "url": "https://publora.com",
+        "email": "support@publora.com"
       },
       "type": "instruction-plugin"
     }

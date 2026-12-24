@@ -1,15 +1,12 @@
 ---
 name: fondo-security-basics
-description: 'Apply security best practices for Fondo including OAuth token management,
-
-  financial data protection, SOC 2 compliance, and access control.
-
-  Trigger: "fondo security", "fondo data protection", "fondo SOC 2", "fondo access
-  control".
-
-  '
+description: |
+  Implement Fondo API key handling, filing input validation and log redaction for Social Security,
+  employer ID and bank data.
+  Use when reviewing access to tax records or securing exports.
+  Trigger with "fondo security", "redact tax data in logs", "protect fondo exports".
 allowed-tools: Read, Write, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

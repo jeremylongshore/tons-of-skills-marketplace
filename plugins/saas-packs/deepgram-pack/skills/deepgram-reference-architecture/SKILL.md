@@ -7,7 +7,7 @@ description: |
   Trigger with "deepgram architecture", "design a transcription pipeline", "deepgram websocket
   proxy".
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

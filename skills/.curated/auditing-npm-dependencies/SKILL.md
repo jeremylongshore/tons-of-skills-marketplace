@@ -29,7 +29,7 @@ disallowed-tools:
   - Edit(.env)
   - Bash(npm publish:*)
   - Bash(npm install:*)
-version: 3.34.0
+version: 3.35.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

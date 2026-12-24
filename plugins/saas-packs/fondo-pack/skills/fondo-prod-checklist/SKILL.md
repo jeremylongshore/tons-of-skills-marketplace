@@ -6,7 +6,7 @@ description: |
   Use when going live or preparing for tax season.
   Trigger with "fondo production checklist", "fondo go live", "fondo tax season readiness".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: |
   Use when developing Hootsuite code without posting to real profiles.
   Trigger with "set up Hootsuite local development", "mock Hootsuite API calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pnpm:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,6 +1,6 @@
 {
   "name": "hubspot-pack",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Claude Code skill pack for HubSpot (10 production-engineer skills)",
   "author": {
     "name": "Jeremy Longshore",

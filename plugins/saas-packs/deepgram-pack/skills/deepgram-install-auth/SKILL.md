@@ -6,7 +6,7 @@ description: |
   Use when starting a Deepgram project or fixing 401, 403 or createClient errors.
   Trigger with "install deepgram", "deepgram api key", "createClient is not a function".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

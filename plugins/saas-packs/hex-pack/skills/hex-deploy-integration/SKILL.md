@@ -5,7 +5,7 @@ description: |
   Use when hosting on-demand or scheduled Hex refreshes.
   Trigger with "deploy Hex trigger to Vercel", "Hex on Cloud Run".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(fly:*), Bash(gcloud:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

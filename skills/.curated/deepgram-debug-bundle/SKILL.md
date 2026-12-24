@@ -12,7 +12,7 @@ description: 'Collect Deepgram debug evidence for support and troubleshooting.
 
   '
 allowed-tools: Read, Grep, Bash(curl:*), Bash(ffprobe:*), Bash(npm:*), Bash(tar:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

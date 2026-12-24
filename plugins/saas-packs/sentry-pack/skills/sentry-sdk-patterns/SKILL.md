@@ -5,7 +5,7 @@ description: |
   Use when errors lack context or group badly.
   Trigger with "Sentry best practices", "Sentry fingerprinting".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

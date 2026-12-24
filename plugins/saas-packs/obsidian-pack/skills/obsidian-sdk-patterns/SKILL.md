@@ -5,7 +5,7 @@ description: >-
   event cleanup, metadata cache queries and debounced handlers. Use when fixing leaks, lost settings
   or null file crashes. Trigger with "obsidian plugin patterns", "obsidian settings migration".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

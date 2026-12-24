@@ -6,7 +6,7 @@ description: |
   Use when exposing Deepgram to browsers or handling sensitive audio.
   Trigger with "secure deepgram", "deepgram temporary key", "deepgram pii redaction".
 allowed-tools: Read, Write, Edit, Grep, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

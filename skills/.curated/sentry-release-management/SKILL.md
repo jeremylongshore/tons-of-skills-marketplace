@@ -14,7 +14,7 @@ description: 'Manage Sentry releases with versioning, commit association, and so
   '
 allowed-tools: Read, Write, Edit, Bash(sentry-cli:*), Bash(npx:*), Bash(node:*), Bash(git:*),
   Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -85,7 +85,7 @@ sentry-cli sourcemaps upload \
   --release="$VERSION" \
   --url-prefix="~/static/js" \
   --validate \
-  ./dist
+  dist
 ```
 
 The `--url-prefix` must match how your JS files are served. The `~/` prefix is a wildcard that matches any scheme and host:
@@ -102,7 +102,7 @@ For multiple output directories (e.g., SSR apps):
 sentry-cli sourcemaps upload \
   --release="$VERSION" \
   --url-prefix="~/" \
-  ./dist/client ./dist/server
+  dist/client dist/server
 ```
 
 **Managing release artifacts** — list, inspect, and clean up uploaded files:
@@ -115,7 +115,7 @@ sentry-cli releases files "$VERSION" list
 sentry-cli releases files "$VERSION" delete --all
 
 # Upload a single file manually
-sentry-cli releases files "$VERSION" upload ./dist/app.js.map
+sentry-cli releases files "$VERSION" upload dist/app.js.map
 ```
 
 **Build tool plugins** (alternative to CLI uploads) — handle release creation, commit association, and source map upload automatically:
@@ -246,7 +246,7 @@ sentry-cli sourcemaps upload \
   --release="$VERSION" \
   --url-prefix="~/static/js" \
   --validate \
-  ./dist
+  dist
 sentry-cli releases finalize "$VERSION"
 sentry-cli releases deploys "$VERSION" new --env "$ENVIRONMENT"
 
@@ -261,8 +261,8 @@ sentry-cli releases new "api@$SHA" --project api-backend
 sentry-cli releases new "web@$SHA" --project web-frontend
 
 # Upload source maps per project
-SENTRY_PROJECT=api-backend sentry-cli sourcemaps upload --release="api@$SHA" ./api/dist
-SENTRY_PROJECT=web-frontend sentry-cli sourcemaps upload --release="web@$SHA" ./web/dist
+SENTRY_PROJECT=api-backend sentry-cli sourcemaps upload --release="api@$SHA" api/dist
+SENTRY_PROJECT=web-frontend sentry-cli sourcemaps upload --release="web@$SHA" web/dist
 ```
 
 **Query release health via API:**

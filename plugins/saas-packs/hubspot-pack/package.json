@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/hubspot-pack",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Claude Code skill pack for HubSpot - 10 production-engineer skills covering auth, dedup, lifecycle, deal pipeline, warehouse sync, product events, webhooks, bulk migration, rate limits, and multi-portal agency ops",
   "main": "README.md",
   "type": "module",

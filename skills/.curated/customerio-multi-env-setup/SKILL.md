@@ -1,18 +1,13 @@
 ---
 name: customerio-multi-env-setup
-description: 'Configure Customer.io multi-environment setup with workspace isolation.
-
-  Use when setting up dev/staging/prod workspaces, environment-aware
-
-  clients, or Kubernetes config overlays.
-
-  Trigger: "customer.io environments", "customer.io staging",
-
-  "customer.io dev prod", "customer.io workspace isolation".
-
-  '
+description: |
+  Build separate Customer.io dev, staging and production setups with validated config, Kubernetes
+  overlays and a connection check.
+  Use when splitting workspaces or keeping test events out of production.
+  Trigger with "customer.io staging", "customer.io environments", "separate customer.io
+  workspaces".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(kubectl:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: >-
   and context menus, and create notes through the Vault API. Use when adding interface features to a
   working plugin. Trigger with "obsidian modal", "obsidian sidebar view", "obsidian context menu".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

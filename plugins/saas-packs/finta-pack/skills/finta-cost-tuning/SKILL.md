@@ -5,7 +5,7 @@ description: >-
   with change-only syncs and budget alerts. Use when a Finta bill grows or a round closes. Trigger
   with "reduce finta costs", "finta pricing", "which finta plan do we need".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

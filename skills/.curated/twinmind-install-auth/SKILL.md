@@ -1,19 +1,11 @@
 ---
 name: twinmind-install-auth
-description: 'Install and configure TwinMind Chrome extension, mobile app, and API
-  access.
-
-  Use when setting up TwinMind for meeting transcription, configuring calendar
-
-  integration, or initializing TwinMind in your workflow.
-
-  Trigger with phrases like "install twinmind", "setup twinmind",
-
-  "twinmind auth", "configure twinmind", "twinmind chrome extension".
-
-  '
+description: >-
+  Install the TwinMind Chrome extension and mobile apps, connect calendars, allow microphone access,
+  check the API key and test a transcription. Use when setting up TwinMind on a new device or
+  account. Trigger with "install twinmind", "twinmind chrome extension", "twinmind api key".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

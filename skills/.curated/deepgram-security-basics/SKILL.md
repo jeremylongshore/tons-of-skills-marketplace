@@ -1,19 +1,12 @@
 ---
 name: deepgram-security-basics
-description: 'Apply Deepgram security best practices for API key management and data
-  protection.
-
-  Use when securing Deepgram integrations, implementing key rotation,
-
-  or auditing security configurations.
-
-  Trigger: "deepgram security", "deepgram API key security", "secure deepgram",
-
-  "deepgram key rotation", "deepgram data protection", "deepgram PII redaction".
-
-  '
+description: |
+  Implement scoped and temporary Deepgram keys, rotation, transcript redaction, audio URL
+  validation and audit logs.
+  Use when exposing Deepgram to browsers or handling sensitive audio.
+  Trigger with "secure deepgram", "deepgram temporary key", "deepgram pii redaction".
 allowed-tools: Read, Write, Edit, Grep, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

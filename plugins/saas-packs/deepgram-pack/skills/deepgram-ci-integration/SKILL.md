@@ -6,7 +6,7 @@ description: |
   Use when adding CI or testing speech calls on each change.
   Trigger with "deepgram ci", "deepgram github actions", "deepgram smoke test".
 allowed-tools: Read, Write, Edit, Bash(gh:*), Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

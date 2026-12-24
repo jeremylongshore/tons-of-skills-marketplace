@@ -5,7 +5,7 @@ description: |
   Use when developing Hex run automation without calling the live workspace.
   Trigger with "set up Hex local development", "mock Hex API calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pnpm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: |
   Use when a data pipeline must start Hex projects.
   Trigger with "trigger a Hex project run", "chain Hex projects".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

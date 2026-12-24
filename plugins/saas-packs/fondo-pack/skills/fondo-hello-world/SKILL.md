@@ -6,7 +6,7 @@ description: |
   Use when reviewing the first sync in the dashboard or finding missing transactions.
   Trigger with "fondo first sync", "verify fondo setup", "fondo transactions missing".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

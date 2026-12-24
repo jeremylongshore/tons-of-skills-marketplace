@@ -5,7 +5,7 @@ description: |
   Use when Hootsuite returns 429s or bulk scheduling runs too fast.
   Trigger with "Hootsuite 429 error", "queue Hootsuite requests".
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

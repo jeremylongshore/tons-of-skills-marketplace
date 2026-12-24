@@ -5,7 +5,7 @@ description: |
   Use when transcripts are missing or a support case needs evidence.
   Trigger with "debug Fathom errors", "collect Fathom diagnostics".
 allowed-tools: Read, Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

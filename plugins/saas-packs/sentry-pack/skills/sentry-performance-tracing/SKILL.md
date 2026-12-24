@@ -5,7 +5,7 @@ description: |
   Use when finding slow requests with Sentry.
   Trigger with "add Sentry tracing", "create custom Sentry spans".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

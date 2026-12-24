@@ -5,7 +5,7 @@ description: >-
   onboarding and token rotation. Use when an agency adds client portals or must audit API calls by
   client. Trigger with "hubspot agency", "bulk onboard hubspot portals", "rotate hubspot tokens".
 allowed-tools: Read, Write, Bash(curl:*), Bash(jq:*), Bash(python3:*)
-version: 2.9.0
+version: 2.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 compatibility: Designed for Claude Code

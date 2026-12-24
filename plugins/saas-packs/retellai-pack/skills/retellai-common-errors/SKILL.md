@@ -5,7 +5,7 @@ description: >-
   timeouts, missing webhooks and poor voice quality. Use when a Retell call fails or an agent does
   not respond. Trigger with "retell error", "retell call failed", "voice agent not working".
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

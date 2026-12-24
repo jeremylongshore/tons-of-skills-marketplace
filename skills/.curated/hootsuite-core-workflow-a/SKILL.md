@@ -1,18 +1,11 @@
 ---
 name: hootsuite-core-workflow-a
-description: 'Execute Hootsuite primary workflow: Core Workflow A.
-
-  Use when implementing primary use case,
-
-  building main features, or core integration tasks.
-
-  Trigger with phrases like "hootsuite main workflow",
-
-  "primary task with hootsuite".
-
-  '
+description: |
+  Build Hootsuite publishing code that uploads media, checks processing status, and schedules single or bulk posts.
+  Use when scheduling social posts with images from code.
+  Trigger with "schedule a Hootsuite post", "bulk schedule Hootsuite".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

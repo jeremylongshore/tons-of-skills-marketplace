@@ -1,18 +1,11 @@
 ---
 name: twinmind-rate-limits
-description: 'Implement TwinMind rate limiting, backoff, and optimization patterns.
-
-  Use when handling rate limit errors, implementing retry logic,
-
-  or optimizing API request throughput for TwinMind.
-
-  Trigger with phrases like "twinmind rate limit", "twinmind throttling",
-
-  "twinmind 429", "twinmind retry", "twinmind backoff".
-
-  '
+description: >-
+  Implement TwinMind retries with backoff and jitter, a request queue, adaptive throttling and
+  batching, and monitor remaining quota. Use when TwinMind returns 429 or transcription jobs exceed
+  plan limits. Trigger with "twinmind rate limit", "twinmind 429", "twinmind retry".
 allowed-tools: Read, Write, Edit
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

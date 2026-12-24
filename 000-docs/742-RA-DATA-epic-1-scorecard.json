@@ -16,19 +16,19 @@
     "values": {
       "a_error_total": 23,
       "a_failing": 7,
-      "ab_error_total": 163,
-      "ab_failing": 20,
-      "b_failing": 13,
-      "error_files": 277,
-      "error_total": 2791,
+      "ab_error_total": 162,
+      "ab_failing": 19,
+      "b_failing": 12,
+      "error_files": 276,
+      "error_total": 2790,
       "grade_distribution": {
-        "A": 2851,
-        "B": 160,
+        "A": 2942,
+        "B": 78,
         "C": 123,
         "D": 154,
         "F": 4
       },
-      "rows": 3292
+      "rows": 3301
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2792
+        "raw_tracked_plugin_skill_files": 2801
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 434,
+        "distinct_names": 435,
         "duplicate_names": [],
-        "entries": 434
+        "entries": 435
       }
     },
     "3": {
@@ -80,45 +80,45 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 755,
+          "fully_compliant_surfaces": 756,
           "terminal_denominator": {
             "agents": 366,
-            "files": 951,
+            "files": 952,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 585
+            "plugin_manifests": 586
           },
           "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
-          "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2064,
+          "error_total_all_validated_surfaces": 3021,
+          "fully_compliant_surfaces": 2065,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4613,
+            "files": 4623,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 585,
-            "skills": 3292
+            "plugin_manifests": 586,
+            "skills": 3301
           },
-          "validated_plugin_manifests": 593,
+          "validated_plugin_manifests": 594,
           "validator_reported_mixed_denominator_percent": 44.7
         },
         "skill_rows": {
           "a_error_total": 23,
           "a_failing": 7,
-          "ab_error_total": 163,
-          "ab_failing": 20,
-          "b_failing": 13,
-          "error_files": 277,
-          "error_total": 2791,
+          "ab_error_total": 162,
+          "ab_failing": 19,
+          "b_failing": 12,
+          "error_files": 276,
+          "error_total": 2790,
           "grade_distribution": {
-            "A": 2851,
-            "B": 160,
+            "A": 2942,
+            "B": 78,
             "C": 123,
             "D": 154,
             "F": 4
           },
-          "rows": 3292
+          "rows": 3301
         }
       }
     },
@@ -129,22 +129,22 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.2,
+        "average_score": 92.3,
         "grade_distribution": {
-          "A": 2851,
-          "B": 160,
+          "A": 2942,
+          "B": 78,
           "C": 123,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.6,
-          "B": 4.9,
+          "A": 89.1,
+          "B": 2.4,
           "C": 3.7,
           "D": 4.7,
           "F": 0.1
         },
-        "rows": 3292
+        "rows": 3301
       }
     },
     "6": {
@@ -156,12 +156,12 @@
       "values": {
         "a_error_total": 23,
         "a_failing": 7,
-        "ab_error_total": 163,
-        "ab_failing": 20,
-        "b_error_total": 140,
-        "b_failing": 13,
+        "ab_error_total": 162,
+        "ab_failing": 19,
+        "b_error_total": 139,
+        "b_failing": 12,
         "certified_target": 0,
-        "skill_summary_rows": 3292
+        "skill_summary_rows": 3301
       }
     },
     "7": {
@@ -183,14 +183,14 @@
       "target_status": "fail",
       "values": {
         "affected_skills": 273,
-        "all_skill_error_occurrences": 2791,
+        "all_skill_error_occurrences": 2790,
         "measurement_schema_version": 1,
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
-        "other_skill_error_occurrences": 577,
-        "skill_rows": 3292,
+        "other_skill_error_occurrences": 576,
+        "skill_rows": 3301,
         "structural_occurrences": 2214,
-        "structural_share_of_skill_errors_pct": 79.3264,
+        "structural_share_of_skill_errors_pct": 79.3548,
         "target": 0,
         "target_met": false,
         "unique_structural_triples": 846,
@@ -251,7 +251,7 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "candidate_count": 35,
+        "candidate_count": 36,
         "mismatch_count": 0,
         "mismatch_paths": []
       }
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3281,
+        "declared": 3290,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3292,
+        "rows": 3301,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 481,
+        "distinct_values": 483,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -439,6 +439,14 @@
           {
             "count": 1,
             "value": "Designed for Claude Code with Bun, the bundled triage MCP server, and X_BEARER_TOKEN for live X intake. GitHub scanning, owner lookup, filing, severity automation, Slack delivery, and unified orchestration are not live."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key); if its tools are not available yet, add it with the command claude mcp add --transport http publora https://mcp.publora.com/mcp. Requires a Publora account with the target social account connected; X posting needs a paid Publora plan (X is not on the free Starter plan)."
+          },
+          {
+            "count": 8,
+            "value": "Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key); if its tools are not available yet, add it with the command claude mcp add --transport http publora https://mcp.publora.com/mcp. Requires a Publora account with the target social account connected; the free Starter plan includes MCP access."
           },
           {
             "count": 1,
@@ -2596,11 +2604,11 @@
           },
           {
             "cohort": "graded",
-            "value": 3292
+            "value": 3301
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2701
+            "value": 2710
           }
         ],
         "distinct_numeric_answers": 5,
@@ -2661,10 +2669,10 @@
       "source": ["sources.lock.json", "sources.yaml"],
       "status": "measured",
       "values": {
-        "lock_keys": 46,
+        "lock_keys": 47,
         "lock_only": [],
         "target_equal": true,
-        "yaml_keys": 46,
+        "yaml_keys": 47,
         "yaml_only": []
       }
     },
@@ -2696,6 +2704,7 @@
         "plugins/mcp/dolt-mcp-vcs/.source.json",
         "plugins/mcp/governed-second-brain/.source.json",
         "plugins/mcp/pr-to-spec/.source.json",
+        "plugins/mcp/publora/.source.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/slack-channel/.source.json",
         "plugins/mcp/x-bug-triage/.source.json",
@@ -2717,17 +2726,17 @@
       ],
       "status": "measured",
       "values": {
-        "mirrors_shipping_license_text": 41,
+        "mirrors_shipping_license_text": 42,
         "missing_license_text": [],
-        "provenance_marked_mirrors": 41,
-        "target_shipping_license_text": 41
+        "provenance_marked_mirrors": 42,
+        "target_shipping_license_text": 42
       }
     },
     "29": {
       "cohort": "provenance-marked mirrors",
       "dimension": "Mirror SKILL.md contradicting upstream license",
       "measured_proxy": {
-        "local_source_records_with_parseable_json": 41
+        "local_source_records_with_parseable_json": 42
       },
       "reason_code": "MISSING_PINNED_UPSTREAM_LICENSE_EVIDENCE",
       "reproduce": "pnpm run measure:e1 --row=29 --stdout",
@@ -2759,6 +2768,7 @@
         "plugins/mcp/dolt-mcp-vcs/.source.json",
         "plugins/mcp/governed-second-brain/.source.json",
         "plugins/mcp/pr-to-spec/.source.json",
+        "plugins/mcp/publora/.source.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/slack-channel/.source.json",
         "plugins/mcp/x-bug-triage/.source.json",
@@ -2835,6 +2845,8 @@
         "plugins/mcp/governed-second-brain/package.json",
         "plugins/mcp/pr-to-spec/.source.json",
         "plugins/mcp/pr-to-spec/package.json",
+        "plugins/mcp/publora/.source.json",
+        "plugins/mcp/publora/package.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/servicegraph/package.json",
         "plugins/mcp/slack-channel/.source.json",
@@ -2875,9 +2887,9 @@
       "status": "partial",
       "values": {
         "non_private": [],
-        "private_packages": 41,
-        "repository_package_mirrors": 41,
-        "scoped_packages": 37,
+        "private_packages": 42,
+        "repository_package_mirrors": 42,
+        "scoped_packages": 38,
         "target_publishable": 0
       }
     },
@@ -2935,6 +2947,8 @@
         "plugins/mcp/governed-second-brain/package.json",
         "plugins/mcp/pr-to-spec/.source.json",
         "plugins/mcp/pr-to-spec/package.json",
+        "plugins/mcp/publora/.source.json",
+        "plugins/mcp/publora/package.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/servicegraph/package.json",
         "plugins/mcp/slack-channel/.source.json",
@@ -3850,17 +3864,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-170.json",
+        "freshie/reports/run-delta-172.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
-        "header_total_skills": 2715,
-        "run_id": 170,
+        "dolt_commit": "hh575r1jbn7d088i9ojmpuimts6nh9cl",
+        "header_total_skills": 2724,
+        "run_id": 172,
         "skill_row_delta": 0,
-        "skill_rows": 2715,
+        "skill_rows": 2724,
         "target_skill_row_delta": 0
       }
     },
@@ -3871,32 +3885,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-170.json"
+        "freshie/reports/run-delta-172.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3292,
-        "export_dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
-        "export_run_id": 170,
-        "grades_csv_rows": 3292,
-        "grades_csv_sha256": "eab11b14eeee84b438718805a3da50a36db2ee1e0f1baec49fe0dbade9fa522a",
+        "compliance_rows": 3301,
+        "export_dolt_commit": "hh575r1jbn7d088i9ojmpuimts6nh9cl",
+        "export_run_id": 172,
+        "grades_csv_rows": 3301,
+        "grades_csv_sha256": "ef4f41bf74dd02756cd59a85aa03d5e537f5aa6a0149df4741e89a3f3c95364e",
         "histogram_grades": {
-          "A": 2851,
-          "B": 160,
+          "A": 2942,
+          "B": 78,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3292,
+        "histogram_total": 3301,
         "immutable_grade_counts": {
-          "A": 2851,
-          "B": 160,
+          "A": 2942,
+          "B": 78,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
-        "inventory_run_id": 170,
+        "inventory_dolt_commit": "hh575r1jbn7d088i9ojmpuimts6nh9cl",
+        "inventory_run_id": 172,
         "target_lag_runs": 0
       }
     },
@@ -3906,7 +3920,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-170.json",
+        "freshie/reports/run-delta-172.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3920,7 +3934,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 170,
+        "current_run_id": 172,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3944,7 +3958,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-170.json",
+        "freshie/reports/run-delta-172.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4151,9 +4165,9 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.22,
+        "adoption_percent": 3.21,
         "curated_copies": 77,
-        "plugin_skill_rows": 2792,
+        "plugin_skill_rows": 2801,
         "source_eval_specs": 90,
         "tracked_eval_specs": 167
       }

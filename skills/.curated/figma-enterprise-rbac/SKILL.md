@@ -13,7 +13,7 @@ description: 'Configure Figma Enterprise features: OAuth 2.0, team management, a
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

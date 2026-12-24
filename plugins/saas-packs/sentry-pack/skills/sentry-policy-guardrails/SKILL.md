@@ -6,7 +6,7 @@ description: |
   Trigger with "enforce Sentry standards", "audit Sentry config drift".
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(node:*), Bash(npm:*), Bash(npx:*),
   Bash(curl:*), Bash(grep:*), Bash(git:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: >-
   download a whole icon frame named by component. Use when a project must generate image assets from
   Figma. Trigger with "export figma icons", "download figma images", "render figma frame to png".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

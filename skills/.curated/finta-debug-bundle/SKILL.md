@@ -1,12 +1,11 @@
 ---
 name: finta-debug-bundle
-description: 'Collect Finta diagnostic information for support.
-
-  Trigger with phrases like "finta debug", "finta support".
-
-  '
+description: >-
+  Build a Finta diagnostic archive of API status, rate headers and record counts for rounds,
+  investors and integrations, with no investor details. Use when a Finta sync fails or support needs evidence.
+  Trigger with "debug finta", "finta support bundle", "finta investors not syncing".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -49,7 +48,7 @@ Create a redacted incident bundle index with correlation ID, artifacts, access o
 
 For a synthetic sync failure, retain the service version, an opaque event ID, and aggregate retry count. Verify the bundle contains neither contact emails nor tokens, grant access only to the incident owner, and remove it at the documented retention date.
 
-Collect Finta API connectivity status, fundraising round data, investor pipeline health, and integration state into a single diagnostic archive. This bundle helps troubleshoot CRM sync failures, missing investor records, round update errors, and authentication problems. Attach the output to Finta support tickets for faster resolution of fundraising workflow issues.
+Collect Finta API connectivity status and record counts for rounds, investors and integrations into a single diagnostic archive. This bundle helps troubleshoot CRM sync failures, missing investor records, round update errors, and authentication problems. Attach the output to Finta support tickets for faster resolution of fundraising workflow issues.
 
 ## Debug Collection Script
 
@@ -70,20 +69,19 @@ HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
   https://api.finta.io/v1/rounds 2>/dev/null || echo "000")
 echo "API Status: HTTP $HTTP" >> "$BUNDLE/summary.txt"
 
-# Fundraising rounds summary
-curl -s -H "Authorization: Bearer ${FINTA_API_KEY}" \
-  "https://api.finta.io/v1/rounds" \
-  > "$BUNDLE/rounds.json" 2>&1 || true
-
-# Investor records (limited)
-curl -s -H "Authorization: Bearer ${FINTA_API_KEY}" \
-  "https://api.finta.io/v1/investors?limit=10" \
-  > "$BUNDLE/investors-sample.json" 2>&1 || true
-
-# Connected integrations status
-curl -s -H "Authorization: Bearer ${FINTA_API_KEY}" \
-  "https://api.finta.io/v1/integrations" \
-  > "$BUNDLE/integrations.json" 2>&1 || true
+# Status and record count only. Round terms and investor details must not enter the bundle.
+count_only() {
+  local body code
+  body="$(mktemp)"
+  code=$(curl -s -o "$body" -w "%{http_code}" \
+    -H "Authorization: Bearer ${FINTA_API_KEY}" "https://api.finta.io/v1/$2" 2>/dev/null || echo "000")
+  echo "$1: HTTP $code, records: $(jq 'if type == "array" then length else "not a list" end' "$body" 2>/dev/null || echo unknown)" \
+    >> "$BUNDLE/summary.txt"
+  rm -f "$body"
+}
+count_only "Rounds" "rounds"
+count_only "Investors (first 10)" "investors?limit=10"
+count_only "Integrations" "integrations"
 
 # Rate limit headers
 curl -s -D "$BUNDLE/rate-headers.txt" -o /dev/null \
@@ -99,8 +97,6 @@ echo "Bundle: $BUNDLE.tar.gz"
 ```bash
 tar -xzf debug-finta-*.tar.gz
 cat debug-finta-*/summary.txt                  # Auth + connectivity overview
-jq '.[] | {id, name, status}' debug-finta-*/rounds.json  # Active rounds
-jq 'length' debug-finta-*/investors-sample.json          # Investor count check
 grep -i "ratelimit\|retry" debug-finta-*/rate-headers.txt
 ```
 
@@ -109,9 +105,9 @@ grep -i "ratelimit\|retry" debug-finta-*/rate-headers.txt
 | Symptom | Check in Bundle | Fix |
 |---------|----------------|-----|
 | API returns 401 | `summary.txt` shows HTTP 401 | Regenerate API key in Finta Settings > API Keys |
-| Rounds list empty | `rounds.json` returns empty array | Verify rounds exist in Finta dashboard; check workspace permissions |
-| Investor sync missing | `investors-sample.json` has fewer records than expected | Check CRM integration in `integrations.json`; re-authorize connection |
-| Integration disconnected | `integrations.json` shows error status | Re-authenticate the integration from Finta Settings > Integrations |
+| Rounds list empty | `summary.txt` shows `Rounds` with 0 records | Verify rounds exist in Finta dashboard; check workspace permissions |
+| Investor sync missing | `summary.txt` shows fewer `Investors` records than expected | Check the CRM integration in Finta Settings; re-authorize connection |
+| Integration disconnected | `summary.txt` shows `Integrations` with a status other than 200 | Re-authenticate the integration from Finta Settings > Integrations |
 | Rate limited (429) | `rate-headers.txt` shows Retry-After | Reduce polling frequency; batch investor lookups |
 
 ## Automated Health Check

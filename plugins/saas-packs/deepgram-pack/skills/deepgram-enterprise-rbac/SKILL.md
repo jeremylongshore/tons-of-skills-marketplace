@@ -6,7 +6,7 @@ description: |
   Use when building team permissions or fixing a 403 scope error.
   Trigger with "deepgram rbac", "deepgram key scopes", "deepgram team permissions".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

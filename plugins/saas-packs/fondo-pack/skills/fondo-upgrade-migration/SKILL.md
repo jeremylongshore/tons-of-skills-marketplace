@@ -6,7 +6,7 @@ description: |
   Use when switching bookkeepers or reviewing a plan upgrade.
   Trigger with "switch to fondo", "migrate from bench", "change accountant".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

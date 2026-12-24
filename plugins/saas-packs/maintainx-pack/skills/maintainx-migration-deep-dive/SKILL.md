@@ -5,7 +5,7 @@ description: >-
   then validate counts and samples. Use when moving from Maximo, UpKeep, Fiix or spreadsheets.
   Trigger with "migrate to maintainx", "cmms migration", "import work orders to maintainx".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*)
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

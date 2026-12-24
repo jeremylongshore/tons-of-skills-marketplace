@@ -6,7 +6,7 @@ description: |
   Trigger with "Sentry GitHub Actions", "upload Sentry source maps from CI builds".
 allowed-tools: Read, Write, Edit, Bash(gh:*), Bash(sentry-cli:*), Bash(npm:*), Bash(npx:*),
   Grep, Glob
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
