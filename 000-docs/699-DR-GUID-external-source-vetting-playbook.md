@@ -163,7 +163,11 @@ see the `feat/sync-security-scan` PR):
    documented in their README"), the reviewer's handle, and the date.
 3. The allowlist is code: it changes only by reviewed PR, and the sign-off entry should land
    in the same PR as the content it excuses, so approval and evidence stay attached.
-4. **Prune it.** An allowlist that only grows becomes a rubber stamp (threat model, residual
+4. **Who may sign.** The owner, or a reviewer the owner has delegated, may sign a one-file
+   entry for this repository's own plugins (owner decision, 2026-12-06). The entry names the
+   delegated reviewer. This never covers an outside contributor's content, a scanner rule
+   change or a REFUSE finding.
+5. **Prune it.** An allowlist that only grows becomes a rubber stamp (threat model, residual
    risk #3). When a source is removed or its globs narrow, its entries go too; stale entries
    found during any review are deleted on sight.
 
