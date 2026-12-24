@@ -250,7 +250,7 @@ All checks passed! Your Claude Code setup is healthy.
 
 ### `ccpi search <query>`
 
-Does not search. It prints the matching [website search](https://tonsofskills.com/explore/) link and exits with status 1, so a script cannot mistake it for an empty result.
+Does not search. It prints the [website search](https://tonsofskills.com/explore/) link and exits with status 1, so a script cannot mistake it for an empty result.
 
 ### `ccpi marketplace`
 

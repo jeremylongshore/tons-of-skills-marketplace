@@ -104,7 +104,7 @@ Doctor inspects its implemented environment, directory, registry, and catalog ch
 ccpi search terraform
 ```
 
-This command does not search. It prints a link to the website search for your term and exits with status 1. There is no `ccpi analytics` command. Use [Explore](/explore) and [Skills](/skills) for the shipped website search.
+This command does not search. It prints a link to the website search and exits with status 1. There is no `ccpi analytics` command. Use [Explore](/explore) and [Skills](/skills) for the shipped website search.
 
 ## Authoring validation
 

@@ -7,7 +7,6 @@ import { doctorCheck } from './commands/doctor.js';
 import { marketplaceCommand, addMarketplace, removeMarketplace } from './commands/marketplace.js';
 import { validateCommand } from './commands/validate.js';
 import { doctorSkills, installPortableSkill, listHarnesses } from './commands/skills.js';
-import { exploreUrl } from './utils/explore-url.js';
 import { getVersion } from './utils/version.js';
 import chalk from 'chalk';
 import ora from 'ora';
@@ -136,11 +135,11 @@ export function buildProgram() {
   program
     .command('search <query>')
     .description('Not available in the CLI: prints the website search link and exits 1')
-    .action((query: string) => {
+    .action(async (query: string) => {
       // Exit 1 so a script never reads "no search ran" as "no matches".
-      console.error(chalk.red('Error: ccpi does not search the marketplace.'));
-      console.error(`Search on the website: ${exploreUrl(query)}`);
-      process.exitCode = 1;
+      console.error(chalk.red(`Error: ccpi cannot search the marketplace for "${query}".`));
+      console.error('Search on the website: https://tonsofskills.com/explore/');
+      process.exit(1);
     });
 
   program

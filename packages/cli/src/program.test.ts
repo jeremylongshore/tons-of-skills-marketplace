@@ -4,20 +4,18 @@ import { buildProgram } from './program.js';
 describe('ccpi CLI program', () => {
   afterEach(() => {
     vi.restoreAllMocks();
-    process.exitCode = undefined;
   });
 
-  test('search fails with an encoded website link instead of reporting success', async () => {
+  test('search fails with a website link instead of reporting success', async () => {
     const stderr = vi.spyOn(console, 'error').mockImplementation(() => {});
     const stdout = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const exit = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never);
 
-    await buildProgram().parseAsync(['node', 'ccpi', 'search', 'c# & git']);
+    await buildProgram().parseAsync(['node', 'ccpi', 'search', 'terraform']);
 
-    expect(process.exitCode).toBe(1);
+    expect(exit).toHaveBeenCalledWith(1);
     expect(stdout).not.toHaveBeenCalled();
-    expect(stderr.mock.calls.flat().join('\n')).toContain(
-      'https://tonsofskills.com/explore/?q=c%23%20%26%20git',
-    );
+    expect(stderr.mock.calls.flat().join('\n')).toContain('https://tonsofskills.com/explore/');
   });
 
   test('buildProgram registers expected commands', () => {
