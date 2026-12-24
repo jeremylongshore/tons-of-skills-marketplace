@@ -51,7 +51,7 @@ function createFathomClient(): { apiKey: string; baseUrl: string } {
   }
   // Fathom keys are per-user — never share across team members
   console.log("Fathom client initialized (key hash:", apiKey.slice(-4), ")");
-  return { apiKey, baseUrl: "https://api.fathom.video/v1" };
+  return { apiKey, baseUrl: "https://api.fathom.ai/external/v1" };
 }
 ```
 

@@ -49,7 +49,7 @@ Fathom provides AI-powered meeting intelligence with automated transcription, su
 
 ## API Integration
 
-- [ ] Production base URL configured (`https://api.fathom.video/v1`)
+- [ ] Production base URL configured (`https://api.fathom.ai/external/v1`)
 - [ ] Rate limit handling with backoff (60 req/min standard tier)
 - [ ] Webhook endpoint registered and tested with sample payloads
 - [ ] Meeting recording retrieval handles large file downloads
@@ -81,8 +81,8 @@ async function checkFathomReadiness(): Promise<void> {
   const checks: { name: string; pass: boolean; detail: string }[] = [];
   // API connectivity
   try {
-    const res = await fetch('https://api.fathom.video/v1/meetings?limit=1', {
-      headers: { Authorization: `Bearer ${process.env.FATHOM_API_KEY}` },
+    const res = await fetch('https://api.fathom.ai/external/v1/meetings?limit=1', {
+      headers: { 'X-Api-Key': process.env.FATHOM_API_KEY! },
     });
     checks.push({ name: 'Fathom API', pass: res.ok, detail: res.ok ? 'Connected' : `HTTP ${res.status}` });
   } catch (e: any) { checks.push({ name: 'Fathom API', pass: false, detail: e.message }); }

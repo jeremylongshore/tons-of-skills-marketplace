@@ -77,7 +77,7 @@ FATHOM_BASE_URL=https://api.fathom.ai/external/v1
 # List recent meetings
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=5" \
-  | jq '.meetings[] | {id: .id, title: .title, date: .created_at}'
+  | jq '.items[] | {id: .recording_id, title: .title, date: .created_at}'
 ```
 
 ### Step 4: OAuth Setup (For Public Apps)

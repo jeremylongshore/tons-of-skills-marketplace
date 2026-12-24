@@ -52,9 +52,12 @@ Collect Finta API connectivity status and record counts for rounds, investors an
 
 ## Debug Collection Script
 
+> Finta publishes no API reference we could verify. Set `FINTA_BASE_URL` to the address Finta gives you. Do not guess it: `finta.io` is a different company, and your key would go to them.
+
 ```bash
 #!/bin/bash
 set -euo pipefail
+: "${FINTA_BASE_URL:?set to the API address Finta gave you}"
 BUNDLE="debug-finta-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BUNDLE"
 
@@ -66,7 +69,7 @@ echo "FINTA_API_KEY: ${FINTA_API_KEY:+[SET]}" >> "$BUNDLE/summary.txt"
 # API connectivity
 HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
   -H "Authorization: Bearer ${FINTA_API_KEY}" \
-  https://api.finta.io/v1/rounds 2>/dev/null || echo "000")
+  "${FINTA_BASE_URL}/rounds" 2>/dev/null || echo "000")
 echo "API Status: HTTP $HTTP" >> "$BUNDLE/summary.txt"
 
 # Status and record count only. Round terms and investor details must not enter the bundle.
@@ -74,7 +77,7 @@ count_only() {
   local body code
   body="$(mktemp)"
   code=$(curl -s -o "$body" -w "%{http_code}" \
-    -H "Authorization: Bearer ${FINTA_API_KEY}" "https://api.finta.io/v1/$2" 2>/dev/null || echo "000")
+    -H "Authorization: Bearer ${FINTA_API_KEY}" "${FINTA_BASE_URL}/$2" 2>/dev/null || echo "000")
   echo "$1: HTTP $code, records: $(jq 'if type == "array" then length else "not a list" end' "$body" 2>/dev/null || echo unknown)" \
     >> "$BUNDLE/summary.txt"
   rm -f "$body"
@@ -86,7 +89,7 @@ count_only "Integrations" "integrations"
 # Rate limit headers
 curl -s -D "$BUNDLE/rate-headers.txt" -o /dev/null \
   -H "Authorization: Bearer ${FINTA_API_KEY}" \
-  https://api.finta.io/v1/rounds 2>/dev/null || true
+  "${FINTA_BASE_URL}/rounds" 2>/dev/null || true
 
 tar -czf "$BUNDLE.tar.gz" "$BUNDLE" && rm -rf "$BUNDLE"
 echo "Bundle: $BUNDLE.tar.gz"
@@ -115,9 +118,10 @@ grep -i "ratelimit\|retry" debug-finta-*/rate-headers.txt
 ```typescript
 async function checkFinta(): Promise<void> {
   const key = process.env.FINTA_API_KEY;
-  if (!key) { console.error("[FAIL] FINTA_API_KEY not set"); return; }
+  const baseUrl = process.env.FINTA_BASE_URL;
+  if (!key || !baseUrl) { console.error("[FAIL] FINTA_API_KEY or FINTA_BASE_URL not set"); return; }
 
-  const res = await fetch("https://api.finta.io/v1/rounds", {
+  const res = await fetch(`${baseUrl}/rounds`, {
     headers: { Authorization: `Bearer ${key}` },
   });
   console.log(`[${res.ok ? "OK" : "FAIL"}] API: HTTP ${res.status}`);
@@ -132,7 +136,7 @@ checkFinta();
 
 ## Resources
 
-- [Finta Status](https://status.finta.io)
+- [Finta Website](https://www.trustfinta.com)
 
 ## Next Steps
 

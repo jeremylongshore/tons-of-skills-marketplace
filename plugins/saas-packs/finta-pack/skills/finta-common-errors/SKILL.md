@@ -111,7 +111,7 @@ For a simulated throttling event, use a synthetic record and confirm that the wo
 # Verify API connectivity
 curl -s -o /dev/null -w "%{http_code}" \
   -H "Authorization: Bearer $FINTA_API_KEY" \
-  https://api.trustfinta.com/v1/rounds
+  "${FINTA_BASE_URL:?set to the API address Finta gave you}/rounds"
 ```
 
 ## Resources
