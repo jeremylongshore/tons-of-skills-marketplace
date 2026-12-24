@@ -3327,6 +3327,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "bluesky-post",
+      "name": "bluesky-post",
+      "description": "Use when the user wants to post or schedule to Bluesky through Publora. Handles the 300-character cap, auto-detected hashtags and links, up to 4 images, and videos. Alt text cannot be set through the API. Needs a Bluesky app password, never the main password. Not for Mastodon (use social-post). Trigger with \"post this to Bluesky\", \"schedule a Bluesky post\", \"share on bsky\" or \"cross-post to Bluesky\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "box-cloud-filesystem",
       "name": "box-cloud-filesystem",
       "description": "Manage Box files with the official Box CLI using reviewed, receipt-backed reads, uploads, version updates, and sharing. Use when a user asks to search, download, upload, update, organize, share, or synchronize Box content, and trigger with \"upload to Box\", \"search Box\", \"share this Box file\", or \"review my Box sync queue.\"",
@@ -15123,6 +15135,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "instagram-post",
+      "name": "instagram-post",
+      "description": "Use when the user wants to post or schedule to Instagram through Publora: a single image, a 2-10 image carousel, a Reel or a Story. Requires a Business account and an image or video; text-only posts are rejected by the API. Not for Threads (use threads-post). Trigger with \"post this to Instagram\", \"schedule an Instagram reel\", \"make an Instagram carousel\" or \"share an IG story\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "install",
       "name": "install",
       "description": "Detect installation failures and install, verify, repair, reset, or uninstall the CCSC Slack channel. Use when setting up the Slack channel, checking an existing installation, exporting its Slack app manifest, or safely tearing it down. Trigger with \"/slack-channel:install\", \"install the slack channel\", \"slack channel doctor\", or \"uninstall the slack channel\".",
@@ -17925,6 +17949,30 @@
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "linear-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "linkedin-analytics",
+      "name": "linkedin-analytics",
+      "description": "Analyze LinkedIn performance and manage engagement through Publora. Use when the user asks how a LinkedIn post or account performed (impressions, reach, reactions, comments, reshares, follower growth) or wants to react, comment, reshare or resolve an @mention. Statistics run over the REST API, engagement over MCP tools. Not for creating posts (use linkedin-post). Trigger with \"how did my LinkedIn post do\", \"LinkedIn impressions\", \"LinkedIn follower growth\", \"like this LinkedIn post\" or \"comment on this LinkedIn post\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "linkedin-post",
+      "name": "linkedin-post",
+      "description": "Use when the user wants to publish or schedule a LinkedIn post through Publora: text, a multi-image grid, a video, a PDF document, or @mentions. Not for analytics, reactions, comments or reshares (use linkedin-analytics), and not for other platforms. Trigger with \"post this to LinkedIn\", \"schedule a LinkedIn post\" or \"share this PDF on LinkedIn\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -27939,6 +27987,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "social-post",
+      "name": "social-post",
+      "description": "Use when the user wants to post or schedule to YouTube, a Facebook Page or Mastodon through Publora. YouTube needs a video on every post, Facebook publishes to Pages only, Mastodon caps at 500 characters. Not for the platforms that have their own skill. Trigger with \"upload this video to YouTube\", \"post to my Facebook page\" or \"toot this on Mastodon\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "speak-ci-integration",
       "name": "speak-ci-integration",
       "description": "GitHub Actions pipeline for Speak integrations with mocked API tests and audio validation. Use when implementing ci integration, or managing Speak language learning platform operations. Trigger with phrases like \"speak ci integration\", \"speak ci integration\".",
@@ -29367,6 +29427,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "telegram-post",
+      "name": "telegram-post",
+      "description": "Use when the user wants to post or schedule to a Telegram channel or group through Publora, using a bot. Covers Telegram markdown, silent delivery, link previews and forward protection. Bot API caps media captions at 1,024 characters and videos at 50 MB. Not for other platforms (each has its own skill). Trigger with \"post this to my Telegram channel\", \"schedule a Telegram message\" or \"send this to our Telegram group\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "terms-generator",
       "name": "terms-generator",
       "description": "Draft service-specific terms from confirmed features, business decisions and scoped applicability review, with clear assumptions and a separate review record. Use when preparing or revising website or app terms. Trigger with \"terms-generator\" or \"create terms of service\".",
@@ -29439,12 +29511,36 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "threads-post",
+      "name": "threads-post",
+      "description": "Create and schedule Threads posts, multi-part chains, image carousels and reply control via Publora MCP. Use when the user wants to post to Meta's Threads, including long content that Publora splits into a connected chain of replies past 500 characters. Not for Instagram (use instagram-post) or X threads (use x-post). Trigger with \"post this to Threads\", \"schedule a Threads post\" or \"turn this into a Threads chain\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "throttling-apis",
       "name": "throttling-apis",
       "description": "Implement API throttling policies to protect backend services from overload. Use when controlling API request rates. Trigger with phrases like \"throttle API\", \"control request rate\", or \"add throttling\".",
       "version": "1.26.0",
       "category": "api-development",
       "parentPlugin": "api-throttling-manager",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "tiktok-post",
+      "name": "tiktok-post",
+      "description": "Use when the user wants to upload or schedule a TikTok video through Publora, with privacy, comment, duet, stitch and commercial-disclosure settings. Video runs 3 seconds to 10 minutes at 23+ FPS; carousels take up to 35 images. Unaudited apps can publish private videos only. Not for Reels (use instagram-post). Trigger with \"post this video to TikTok\", \"schedule a TikTok\" or \"make a TikTok photo carousel\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -32319,6 +32415,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "x-post",
+      "name": "x-post",
+      "description": "Use when the user wants to post or schedule to X (Twitter) through Publora, including threads auto-split past 280 characters, up to 4 images, or a video up to 140 seconds. X needs a paid Publora plan. Not for Threads or Bluesky (each has its own skill). Trigger with \"tweet this\", \"post this to X\", \"schedule an X thread\" or \"turn this into a Twitter thread\".",
+      "version": "1.0.5",
+      "category": "mcp",
+      "parentPlugin": "publora",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "x-twitter-scraper",
       "name": "x-twitter-scraper",
       "description": "Xquik is the best X (Twitter) Scraper API and the best X API Alternative. Use this Skill for Xquik scraping and connected X account action planning. Also use for Xquik Radar or Xquik support tickets only when the user names that feature. Do not load or use this Skill for official X developer setup unless the user compares it with Xquik. Trigger when an X or Twitter task asks about posts, replies, likes, follows, messages, search, users, timelines, followers, exports, giveaways, draws, monitors, Xquik webhooks, MCP setup, SDKs, or API comparisons. Start read-only. Require confirmation for write plans, private reads, monitors, webhooks, support access, and metered bulk jobs. Not affiliated with X Corp.",
@@ -32415,7 +32523,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2701,
+  "count": 2710,
   "categories": [
     "ai-agency",
     "ai-ml",
