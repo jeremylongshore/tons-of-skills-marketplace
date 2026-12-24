@@ -775,6 +775,8 @@ importers:
 
   plugins/saas-packs/supabase-pack: {}
 
+  plugins/saas-packs/taskade-pack: {}
+
   plugins/saas-packs/techsmith-pack: {}
 
   plugins/saas-packs/together-pack: {}
