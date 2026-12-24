@@ -69,18 +69,18 @@ echo "API Status: HTTP $HTTP" >> "$BUNDLE/summary.txt"
 # Recent meetings (last 5): IDs and timestamps only, never titles, attendees or summaries
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=5" 2>/dev/null \
-  | jq '{meetings: [.meetings[]? | {id, created_at}]}' \
+  | jq '{meetings: [.items[]? | {recording_id, created_at}]}' \
   > "$BUNDLE/recent-meetings.json" 2>/dev/null || true
 
 # Check transcript availability for latest meeting
-MEETING_ID=$(curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
+RECORDING_ID=$(curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=1" 2>/dev/null \
-  | jq -r '.meetings[0].id // empty' 2>/dev/null || true)
-if [ -n "$MEETING_ID" ]; then
+  | jq -r '.items[0].recording_id // empty' 2>/dev/null || true)
+if [ -n "$RECORDING_ID" ]; then
   # Record only the HTTP status. The transcript itself must not enter the bundle.
   TRANSCRIPT_HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
     -H "X-Api-Key: ${FATHOM_API_KEY}" \
-    "https://api.fathom.ai/external/v1/meetings/$MEETING_ID/transcript" 2>/dev/null || echo "000")
+    "https://api.fathom.ai/external/v1/recordings/$RECORDING_ID/transcript" 2>/dev/null || echo "000")
   echo "Latest transcript: HTTP $TRANSCRIPT_HTTP" >> "$BUNDLE/summary.txt"
 fi
 
@@ -98,7 +98,7 @@ echo "Bundle: $BUNDLE.tar.gz"
 ```bash
 tar -xzf debug-fathom-*.tar.gz
 cat debug-fathom-*/summary.txt                    # API auth + connectivity
-jq '.meetings[] | {id, created_at}' debug-fathom-*/recent-meetings.json
+jq '.meetings[] | {recording_id, created_at}' debug-fathom-*/recent-meetings.json
 grep -i "ratelimit\|retry" debug-fathom-*/rate-headers.txt
 ```
 
@@ -126,7 +126,7 @@ async function checkFathom(): Promise<void> {
 
   if (res.ok) {
     const data = await res.json();
-    console.log(`[INFO] Meetings accessible: ${data.meetings?.length ?? 0} returned`);
+    console.log(`[INFO] Meetings accessible: ${data.items?.length ?? 0} returned`);
   }
   const remaining = res.headers.get("x-ratelimit-remaining");
   if (remaining) console.log(`[INFO] Rate limit remaining: ${remaining}`);

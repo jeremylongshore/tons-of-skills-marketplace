@@ -67,7 +67,7 @@ CMD ["node", "dist/index.js"]
 
 ```bash
 export FATHOM_API_KEY="fthm_live_xxxxxxxxxxxx"
-export FATHOM_BASE_URL="https://api.fathom.video/v1"
+export FATHOM_BASE_URL="https://api.fathom.ai/external/v1"
 export FATHOM_WEBHOOK_SECRET="whsec_xxxxxxxxxxxx"
 export LOG_LEVEL="info"
 export PORT="3000"
@@ -84,7 +84,7 @@ const app = express();
 app.get('/health', async (req, res) => {
   try {
     const response = await fetch(`${process.env.FATHOM_BASE_URL}/meetings`, {
-      headers: { 'Authorization': `Bearer ${process.env.FATHOM_API_KEY}` },
+      headers: { 'X-Api-Key': process.env.FATHOM_API_KEY! },
     });
     if (!response.ok) throw new Error(`Fathom API returned ${response.status}`);
     res.json({ status: 'healthy', service: 'fathom-integration', timestamp: new Date().toISOString() });

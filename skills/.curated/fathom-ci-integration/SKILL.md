@@ -119,12 +119,12 @@ const hasKey = !!process.env.FATHOM_API_KEY;
 
 describe.skipIf(!hasKey)('Fathom Live API', () => {
   it('lists recent meetings', async () => {
-    const res = await fetch('https://api.fathom.video/v1/meetings?limit=1', {
-      headers: { Authorization: `Bearer ${process.env.FATHOM_API_KEY}` },
+    const res = await fetch('https://api.fathom.ai/external/v1/meetings?limit=1', {
+      headers: { 'X-Api-Key': process.env.FATHOM_API_KEY! },
     });
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body).toHaveProperty('meetings');
+    expect(body).toHaveProperty('items');
   });
 });
 ```
