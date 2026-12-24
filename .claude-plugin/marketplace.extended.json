@@ -1619,7 +1619,7 @@
       "name": "cors-policy-validator",
       "source": "./plugins/security/cors-policy-validator",
       "description": "Validate CORS policies",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "category": "security",
       "keywords": [
         "security",
@@ -4559,7 +4559,7 @@
       "name": "penetration-tester",
       "source": "./plugins/security/penetration-tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "category": "security",
       "keywords": [
         "security",
