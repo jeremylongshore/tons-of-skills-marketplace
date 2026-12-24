@@ -300,7 +300,7 @@ test('declared kernel pin drift is unavailable, not a different contract silentl
   const root = setup(t);
   agent(root);
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
-  pkg.devDependencies['@intentsolutions/core'] = '^0.10.0';
+  pkg.devDependencies['@intentsolutions/core'] = '^0.14.0';
   put(root, 'package.json', JSON.stringify(pkg));
   const { result, report } = run(root);
   assert.equal(result.status, 1);
@@ -316,7 +316,7 @@ test('missing composed-schema dependencies cannot fall back to inline rules', (t
     mkdirSync(join(root, 'node_modules'), { recursive: true });
     symlinkSync(join(ROOT, 'node_modules', name), join(root, 'node_modules', name), 'dir');
   }
-  put(root, 'node_modules/@intentsolutions/core/package.json', '{"version":"0.10.0"}');
+  put(root, 'node_modules/@intentsolutions/core/package.json', '{"version":"0.14.0"}');
   const { result, report } = run(root);
   assert.equal(result.status, 1);
   assert.equal(report.status, 'unavailable');
