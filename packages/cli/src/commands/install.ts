@@ -6,7 +6,12 @@ import * as path from 'node:path';
 import axios from 'axios';
 import type { ClaudePaths } from '../utils/paths.js';
 import type { PluginMetadata } from '../types.js';
-import { MARKETPLACE_REPO, MARKETPLACE_SLUG, CATALOG_URL } from '../utils/constants.js';
+import {
+  MARKETPLACE_REPO,
+  MARKETPLACE_SLUG,
+  CATALOG_URL,
+  EXPLORE_URL,
+} from '../utils/constants.js';
 
 /** Claude Code's own scope names. This CLI's `--global` flag means user scope. */
 export type InstallScope = 'user' | 'project';
@@ -135,9 +140,7 @@ export async function installPlugin(
     if (!plugin) {
       console.log(chalk.red(`Plugin "${pluginName}" not found in marketplace\n`));
       console.log(chalk.gray('Search for plugins:'));
-      console.log(chalk.cyan(`   npx @intentsolutionsio/ccpi search ${pluginName}`));
-      console.log(chalk.gray('\nBrowse all plugins:'));
-      console.log(chalk.cyan('   https://tonsofskills.com\n'));
+      console.log(chalk.cyan(`   ${EXPLORE_URL}\n`));
       process.exit(1);
     }
 

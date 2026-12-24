@@ -124,7 +124,7 @@ npx @intentsolutionsio/ccpi --help
 | `ccpi doctor`                              | Inspect the supported environment, directories, installation registry, and catalog integrity  |
 | `ccpi validate <path>`                     | Run companion authoring checks; use the repository Python validator for authoritative grading |
 
-`ccpi search` and `ccpi analytics` currently report that their features are coming soon. Use the website for search. There are no `ccpi update`, `ccpi remove`, or `ccpi info` commands in this version.
+`ccpi search` prints a website search link and exits with status 1. Use the website for search. There are no `ccpi update`, `ccpi remove`, `ccpi info`, or `ccpi analytics` commands in this version.
 
 The companion's legacy guided output can contain `--project` or `--global`; those are not the native `--scope` syntax above. Use the native help rather than copying unsupported flags. This documentation does not change the companion implementation.
 
