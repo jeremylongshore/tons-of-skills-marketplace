@@ -478,6 +478,15 @@ plugins/mcp/dolt-mcp-vcs/skills/dolt-mcp-vcs,A,95
 plugins/mcp/governed-second-brain/skills/brain,A,97
 plugins/mcp/governed-second-brain/skills/brain-save,A,95
 plugins/mcp/pr-to-spec/.claude/skills/pr-to-spec,A,95
+plugins/mcp/publora/skills/bluesky-post,A,98
+plugins/mcp/publora/skills/instagram-post,A,98
+plugins/mcp/publora/skills/linkedin-analytics,A,95
+plugins/mcp/publora/skills/linkedin-post,A,99
+plugins/mcp/publora/skills/social-post,A,95
+plugins/mcp/publora/skills/telegram-post,A,100
+plugins/mcp/publora/skills/threads-post,A,97
+plugins/mcp/publora/skills/tiktok-post,A,96
+plugins/mcp/publora/skills/x-post,A,100
 plugins/mcp/servicegraph/skills/find-ai-consultancy,C,77
 plugins/mcp/servicegraph/skills/find-ai-directories,B,81
 plugins/mcp/servicegraph/skills/find-cpa-firm,C,78

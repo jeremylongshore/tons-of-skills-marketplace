@@ -85,6 +85,7 @@ const expectedManagedMirrorDirectories = [
   'plugins/mcp/dolt-mcp-vcs',
   'plugins/mcp/governed-second-brain',
   'plugins/mcp/pr-to-spec',
+  'plugins/mcp/publora',
   'plugins/mcp/servicegraph',
   'plugins/productivity/box-cloud-filesystem',
   'plugins/productivity/claude-workflow-skills',
@@ -351,7 +352,7 @@ test('no tracked mirror manifest declares an install lifecycle script', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('current source-owned package census has exactly 36 managed and 5 upstream manifests', () => {
+test('current source-owned package census has exactly 37 managed and 5 upstream manifests', () => {
   const rows = sourcePackageRows(repositoryRoot);
   const managed = rows
     .filter((row) => isRepositoryGeneratedTrackingManifest(row.package, row.directory))
@@ -360,7 +361,7 @@ test('current source-owned package census has exactly 36 managed and 5 upstream 
     .filter((row) => !isRepositoryGeneratedTrackingManifest(row.package, row.directory))
     .map((row) => row.directory);
 
-  assert.equal(rows.length, 41);
+  assert.equal(rows.length, 42);
   assert.deepEqual(managed, expectedManagedMirrorDirectories);
   assert.deepEqual(upstream, expectedUpstreamMirrorDirectories);
 });
