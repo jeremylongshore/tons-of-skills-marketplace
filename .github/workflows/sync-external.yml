@@ -41,6 +41,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write # one maintained issue listing held sources
 
 # Serialize sync runs so a weekly cron + a repository_dispatch (or two
 # dispatches) never execute concurrently. Combined with the unique per-run
@@ -371,7 +372,7 @@ jobs:
       #
       # Drift therefore quarantines ONLY the drifted source, exactly like the
       # REFUSE path below: the clean co-synced sources still ship their PR, and
-      # this step runs AFTER it to make the run visibly RED and name the drifted
+      # this step runs AFTER it to report the held sources and name the drifted
       # sources. A human reviews each upstream diff, then approves via
       # workflow_dispatch with relock=<names> (or relock=all).
       #
@@ -404,10 +405,26 @@ jobs:
             echo "The clean co-synced sources shipped their PR normally — only the drifted source(s) above are held back."
             echo ""
             echo "Review each upstream diff, then re-run this workflow (workflow_dispatch) with \`relock\` set to the approved source names (comma-separated) or \`all\`."
-            echo "Until then those source(s) stay frozen at their locked baseline and every run will red-fail here."
+            echo "Until then those source(s) stay frozen at their locked baseline. A hold is reported, not a failure: only a partial sync or a REFUSED source fails this run."
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "::error::Drift quarantined ($QUARANTINED_SOURCES) — review upstream diffs, then approve via the relock input."
-          exit 1
+          echo "::warning::Drift quarantined ($QUARANTINED_SOURCES) — review upstream diffs, then approve via the relock input."
+
+      # A hold no longer fails the run (owner decision D14, 2026-12-06), so it
+      # needs a report that outlives a green run nobody opens. One issue is kept
+      # up to date: created or edited while sources are held, closed when none
+      # are. Only a full sync knows the whole list, so a single-source run skips it.
+      - name: Update the held-sources issue
+        if: >-
+          always() && steps.sync.outcome == 'success' &&
+          steps.sync.outputs.quarantined != '' &&
+          (github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && inputs.source == ''))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUARANTINED: ${{ steps.sync.outputs.quarantined }}
+          QUARANTINED_SOURCES: ${{ steps.sync.outputs.quarantined_sources }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/ci/held-sources-issue.sh
 
       # A source was REFUSED by the sync-time supply-chain scanner (blocker
       # 62ye.2): high-confidence malicious content (e.g. a pipe-to-shell or

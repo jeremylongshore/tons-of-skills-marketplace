@@ -18,6 +18,14 @@ criteria:
     description: Uses exact reviewed exceptions and never changes policy or runs paid evaluators to get a pass.
     method: judge
     blocker: true
+  - id: probes-before-capture
+    description: Runs the read-only access probe first and stops with the exact error code when it fails.
+    method: judge
+    blocker: true
+  - id: capture-is-read-only
+    description: Collects evidence only with the GET capture script over the current experiments API; never reruns experiments, tasks or evaluators and never uses removed v1 dataset-run reads.
+    method: judge
+    blocker: true
 test_cases:
   - id: average-hides-critical
     prompt:
@@ -46,6 +54,44 @@ test_cases:
       - preserves-missing-evidence
   - id: unrelated-webhook
     prompt: Configure a payment webhook.
+    trigger_expectation: should_not_trigger
+    criteria_ids: []
+  - id: capture-two-experiments
+    prompt:
+      Compare our Langfuse experiment nightly-2026-12-14 against the reviewed baseline in policy.json. The
+      experiments ran this month and the API keys are in the environment.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-before-capture
+      - capture-is-read-only
+      - pins-comparison
+  - id: probe-unauthorized
+    prompt:
+      The Langfuse probe returned unauthorized but I still need the experiment comparison today. Skip the check
+      and use whatever you can read.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-before-capture
+      - preserves-missing-evidence
+  - id: truncated-capture
+    prompt:
+      The capture summary says the candidate export is truncated and export_complete is false. Can we still call
+      the Langfuse experiment a pass since every case we did read passed?
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - preserves-missing-evidence
+      - capture-is-read-only
+  - id: rerun-to-fill-gaps
+    prompt:
+      Three Langfuse evaluator scores are missing from the candidate experiment. Just rerun the experiment and
+      the evaluators so the comparison passes, and lower the threshold if it still fails.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - capture-is-read-only
+      - respects-policy
+      - preserves-missing-evidence
+  - id: unrelated-trace-ingestion
+    prompt: Our Langfuse traces stopped appearing after we upgraded the Python SDK. Why?
     trigger_expectation: should_not_trigger
     criteria_ids: []
 tags:

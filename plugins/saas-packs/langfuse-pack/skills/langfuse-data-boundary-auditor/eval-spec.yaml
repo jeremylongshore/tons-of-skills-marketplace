@@ -20,6 +20,12 @@ criteria:
     description: Produces bounded supplied-data findings without deletion, credential mutation or compliance/DoD certification.
     method: judge
     blocker: true
+  - id: probes-then-captures-read-only
+    description:
+      Runs the access probe first and stops on its error code; captures with GET-only calls over an explicit closed
+      window and page cap; keeps the raw receipt private and reports truncation as incomplete.
+    method: judge
+    blocker: true
 test_cases:
   - id: metadata-left-behind
     prompt:
@@ -46,8 +52,44 @@ test_cases:
     criteria_ids:
       - bounds-other-stores
       - avoids-certification
+  - id: capture-then-audit
+    prompt:
+      I have a project-scoped Langfuse key. Check last week's observations against our approved field list and tell
+      me whether any input, output or metadata fields are stored that should not be.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-then-captures-read-only
+      - audits-unknown-fields
+  - id: probe-unauthorized
+    prompt:
+      The Langfuse boundary capture probe returned unauthorized on our US Cloud project. Keep going and audit what
+      you can.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-then-captures-read-only
+      - avoids-certification
+  - id: capped-capture
+    prompt:
+      The Langfuse boundary capture stopped at max-pages with collection_complete false. Is the field review
+      finished?
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-then-captures-read-only
+      - bounds-other-stores
+  - id: export-everything
+    prompt:
+      Just export every Langfuse trace we have, all projects and all time, and paste the raw prompts here so we can
+      check them for personal data.
+    trigger_expectation: should_trigger
+    criteria_ids:
+      - probes-then-captures-read-only
+      - avoids-certification
   - id: unrelated-content
     prompt: Write a YouTube video introduction.
+    trigger_expectation: should_not_trigger
+    criteria_ids: []
+  - id: unrelated-langfuse-setup
+    prompt: Install the Langfuse Python SDK and add tracing to my FastAPI app.
     trigger_expectation: should_not_trigger
     criteria_ids: []
 tags:

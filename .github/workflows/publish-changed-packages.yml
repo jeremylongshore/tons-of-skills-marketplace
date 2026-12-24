@@ -232,6 +232,22 @@ jobs:
           test "${#filters[@]}" -gt 0
           pnpm install --frozen-lockfile --ignore-scripts "${filters[@]}"
 
+      # GitHub refuses a tag pushed with the built-in token when the tagged commit
+      # carries workflow files that differ from the default branch. A run approved
+      # long after it was queued therefore died at its first tag (run 46719463348).
+      # Stop before any tag, release or npm write and say what to do instead.
+      - name: Refuse a stale commit before any release write
+        env:
+          PUBLISH_SHA: ${{ needs.guard.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet origin main
+          if ! git diff --quiet "$PUBLISH_SHA" FETCH_HEAD -- .github/workflows; then
+            echo "::error::Workflow files changed on main since $PUBLISH_SHA, so GitHub will refuse its release tags. Nothing was published. Approve the newest waiting run instead: it includes every package from this one."
+            git diff --name-only "$PUBLISH_SHA" FETCH_HEAD -- .github/workflows
+            exit 1
+          fi
+
       - name: Configure git author for tag push
         run: |
           git config user.name  "github-actions[bot]"

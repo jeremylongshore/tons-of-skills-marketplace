@@ -188,13 +188,16 @@ Depth is a hairline first.
 - Level 2: `--panel-2` on `--panel` (menus, code inside cards).
 - Level 3: `box-shadow: var(--shadow-hard)`, which is `4px 4px 0 var(--ink)`. Blur radius 0.
 
-**One hard shadow per page**, on the element that page exists to make you use. On the homepage that is the search box. A page with no single such element has none. Blurred shadows are not used anywhere.
+**At most one hard shadow per page**, on the element that page exists to make you use. **The homepage has none** (owner, 2026-12-20: visitors read the offset shadow behind the search box as a generated-template look); its search box is a flat hairline field with an orange button. A page with no single such element has none. Blurred shadows are not used anywhere.
+
+**Recorded media.** A product film or recording is not interface motion. It starts only when the visitor presses play (never autoplay), requests no media bytes before that press (`preload="none"`), carries captions when it has sound, and has its transcript on the page as text. A silent film carries its words on screen and a text account of what happens in it. A recording that claims to show a product working is a real recording of it, labelled with its date and with any speed-up or cut said on screen. The homepage film (2026-12-21) is the current example.
 
 Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for overlays, 0 ms under `prefers-reduced-motion: reduce` (wired in `tokens.css`). Easing is `--ease-out`. No springs, no scaling whole cards.
 
 ## 7. Do
 
-- Use the accent once per page, on the primary action.
+- Use the accent once per page, on the primary action. The homepage is the exception: it fills orange on its two actions (Search and "Download skill packs") and uses it as a state colour for "Overdue" in the example result. Nothing else on it is orange.
+- Show real output before describing it. A featured example states where its data comes from (test data, a recorded run with its date, or a live run with its date) and is built from that source at build time, never typed in. Beside it, in plain words: what it changes, what it needs, what was checked and what was not. An example generated from a run (the homepage gallery, `src/data/output-gallery.json`) is rerun by a test on every pull request; when the skill's output changes, the test fails until the example is regenerated or removed.
 - Separate with hairlines.
 - Set language in the sans and anything copied or compared in the mono.
 - Keep figures tabular; right-align numeric columns.
@@ -210,7 +213,9 @@ Motion: 100 ms for hover and press, 200 ms for expand and collapse, 300 ms for o
 | Glass effects (`backdrop-filter: blur`) | Same. Solid panels with hairlines. |
 | Any non-zero `border-radius` | Corners are square. The only exception is a true circle (`50%` on an avatar, status dot or step number). |
 | Blurred shadows | Elevation is a hairline or the one hard shadow (§ 6). |
-| A hard shadow on more than one element per page | Right device, wrong dose. |
+| A hard shadow on more than one element per page, or any on the homepage | Right device, wrong dose; on the homepage it read as a template. |
+| Tracked, capital-letter section labels (`letter-spacing` plus `text-transform: uppercase`) on the homepage | Read as generated chrome. Headings are sentence case. |
+| Autoplaying video, or media requested before the visitor asks | § 6, Recorded media. |
 | A second accent colour | One accent. `--alert` and `--positive` are states, not accents. |
 | Grades, scores, tiers, "verified" or "production-ready" marks | The site states facts and lets the reader judge. |
 | A font family named in a component | Use the tokens. |
@@ -238,7 +243,7 @@ On Explore, filters collapse behind one "More filters" control on narrow screens
 
 A card on a phone shows its title and a one-line description. Other metadata sits behind a tap. No horizontal scroll; body copy never below `--text-sm`.
 
-Performance: the gzipped HTML of `/explore/` and `/skills/` stays under 250 KB each (`node scripts/check-performance.mjs --mobile`). Whole-site budgets live in the same script's `BUDGETS`, which is the authority for the numbers.
+Performance: `node scripts/check-performance.mjs` runs on every pull request (the required `marketplace-validation` job). It holds the whole-site budgets (`BUDGETS`) and, through `marketplace/scripts/check-page-weight.mjs`, the first-load weight of each landing page and the homepage's own rules: HTML at most 40 KB gzipped, at most 3 KB of JavaScript that only the homepage loads, and no image, video, audio or frame fetched before the visitor acts except the files on its media list (today, the film's poster). Those two files are the authority for the numbers. The gzipped HTML of `/explore/` and `/skills/` stays under 250 KB each (`--mobile`).
 
 ---
 
@@ -251,7 +256,8 @@ Follow marketplace/DESIGN.md. In short:
 - IBM Plex Sans for language via var(--font-body) / var(--font-display); JetBrains Mono for commands,
   code, identifiers and tabular metadata via var(--font-mono). Never name a font family.
 - border-radius is 0, except 50% on a true circle.
-- No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page.
+- No gradients, no glass, no blurred shadows. At most one var(--shadow-hard) per page; none on the homepage.
+- Media plays only when pressed; preload="none"; captions when it has sound and an on-page text account.
 - No grades, scores or verification badges. State facts with their source.
 - Colours are OKLCH tokens from src/styles/tokens.css; never raw hex.
 - Every control has a visible label, a 3:1 boundary and a var(--focus-ring) outline.
@@ -263,6 +269,39 @@ Follow marketplace/DESIGN.md. In short:
 ## Changelog
 
 Entries below are a record of past decisions. Where an entry disagrees with sections 1 to 9, the sections are current.
+
+- **2026-12-22, evening** — Homepage limits in CI, and three more events.
+  1. **The landing-page budgets now block a merge.** `check-page-weight.mjs` existed but ran only in `npm run validate:dist`, which no CI job calls. `check-performance.mjs`, already a step of the required job, now runs it. No workflow file changed.
+  2. **Homepage rules** (§ 9): HTML 40 KB gzipped (measured 12.2 KB), JavaScript only the homepage loads 3 KB (0.9 KB), and a media list for anything fetched before a click. The film's poster is the one entry (80 KB cap, 70.8 KB): a browser fetches a poster on load, so it is listed, not hidden. Anything else that loads media up front fails, and so does a list entry the page no longer uses.
+  3. **Events:** `demo_expand` {demo} when a visitor opens an example's "How we know this is right" or "How this was produced" (once per example per visit), and `install_copied` {source: home, step} on the homepage's two copy buttons, which sent nothing before. `task_shortcut` was already there. `tests/homepage-events.spec.ts` checks all three against a stubbed Umami.
+
+- **2026-12-22, later** — "See what the skills produce" replaces "Picks we run".
+  1. **Three real outputs on made-up data**, each from the skill's own scripts: which customer meetings never reached the CRM (`granola-crm-sync-auditor` on the Granola pack's fixtures and a made-up HubSpot export), a buyout model whose 247 formulas were recalculated outside Excel (`excel-lbo-modeler` on its example inputs), and the AI-vendor changes that will break a sample app (`mistral-model-sdk-drift-auditor` on its fixture repository). Each card shows the result table, a summary, and four facts: Changes, Needs, Checked, Not checked. "How this was produced" lists the exact commands, links the scripts and test data, and gives the SHA-256 of the output.
+  2. **Generated, never typed.** `scripts/generate-output-gallery.mjs` runs the scripts in a throwaway folder, refuses a result that differs from the skill's answer key, and writes `src/data/output-gallery.json`. The required `marketplace-validation` job runs it with `--check` and fails if the file is stale; `scripts/homepage-proof.test.mjs` checks every row, fact and hash appears on the built page. The step is in `validate-plugins.yml` because the Epic 1 scorecard counts a generated data file as gated only when a workflow runs its `--check`. An example whose plugin has no page is left out.
+  3. **Picked because a script can rebuild them exactly.** Langfuse was left out: its tests build their data in code, so there is no committed run to show. A skill whose answer comes from the model, not a script, needs a recorded run with its date instead.
+
+- **2026-12-22** — The header has one button, outlined.
+  1. **"Get help setting up"** replaces the "Get help" link and the filled orange "Get Started" button. It links to the services page with the same `nav_teams` placement, so `services_click` counts carry on. It is outlined (`--ink` text and border; filled with `--ink` on hover) because § 4 allows one filled action per page and says services links are never filled; the filled header button broke both rules on every page.
+  2. **"Getting started"** moved to the footer's Resources column, so `/getting-started/` keeps an internal link.
+  3. **The homepage services band** is titled "Want this running in your business?" (`TeamsFit` takes an optional `title`; other pages keep "Want AI doing real work for you?").
+
+- **2026-12-21, later** — The film is back, remade from real runs.
+  1. **One skill, three agents.** `granola-commitment-ledger` installed with the same skills.sh command into Claude Code (`-a claude-code`), Codex (`-a codex`) and Grok (`-a universal`; Grok also needs `--trust` to load folder skills), each asked "As of 17 December, which promises from my meetings are overdue?" on the made-up Larkspur notes. Each run ends with `sha256sum out/*.csv` and all three print the same hash. Terminal recordings (VHS) composed in HyperFrames; waits cut or sped up and labelled so; no voice and no music, the words are on screen.
+  2. **Player as before**: round play button over the poster, `preload="none"`, chapters, Umami video events (video id `one-skill-any-agent`). "What happens in the video" replaces the transcript because there is no speech. Files: `public/media/one-skill-any-agent.mp4` (about 0.8 MB, 1280×720) and `-poster.jpg`. § 6 now says how a silent film and a product recording meet the rule.
+
+- **2026-12-21** — The homepage speaks to every agent, not only Claude; the film is off.
+  1. **Agent skills, not Claude skills** (owner). The skills are SKILL.md files in the open Agent Skills format and install into Codex, Cursor, Gemini CLI, GitHub Copilot, Claude Code and other agents through skills.sh. Headline "Skills that make your AI agent do real work, and show it."; the subhead names those agents; title and description say "AI agents".
+  2. **Three ways to start**, any agent first: `npx skills add jeremylongshore/tons-of-skills-marketplace --skill granola-commitment-ledger` (skills.sh reads the root `skills/.curated` mirror; a test checks the named skill is in it), then Claude Code plugins (which add commands, agents and hooks), then the Claude app download. Small print says skills are built and tested in Claude Code first.
+  3. **The 48-second film is removed** with its files, source and Playwright spec (owner rejected it; its narration was Claude-only). The § 6 recorded-media rule stays for its replacement. The Umami video events go with it; `task_shortcut` stays.
+
+- **2026-12-20** — The homepage speaks to business owners first and shows a real result.
+  1. **Plain language.** Headline "AI that does real work in your business, and shows its work."; the search box has a visible label ("What do you want help with?") and four task shortcuts in plain words, each dropped from the build if its search finds nothing. The version line and the six topic chips left the page.
+  2. **A real result on the first screen.** The meeting follow-up list from the Granola pack's commitment-ledger skill, built at build time from the pack's answer key (`plugins/saas-packs/granola-pack/fixtures/ground-truth.json`), which the skill's tests require it to reproduce. Rows follow a rule (every overdue promise, the open one due soonest, the latest kept one), counts come from the same file, the as-of date is the test data's date, and a "How we know this is right" note says the companies are made up. If the file or the plugin page is missing, the panel is omitted.
+  3. **No offset shadow on the homepage** (§ 6). The owner called the shadow behind the search box an AI-template look. Section labels are sentence-case headings, not tracked capitals.
+  4. **A 48-second explainer film**, made from HTML with HyperFrames (Apache-2.0, rendered offline; nothing from it ships in the site bundle), narrated with an on-device voice model and captioned. A large round play button over the poster starts it; nothing downloads before the press. Chapters jump within it; the transcript is on the page. Files: `public/media/homepage-tour.mp4` (about 0.9 MB), `-poster.jpg`, `.en.vtt`. A new § 6 rule covers recorded media.
+  5. **Two ways to start**, side by side: the Claude app (download a pack, no terminal; the orange action) and Claude Code (the shared install block plus one plugin command).
+  6. **Umami events** through `window.trackEvent`: `video_play` (source: poster, controls or chapter), `video_progress` (25, 50, 75, once each), `video_complete`, `video_chapter`, `video_transcript_open`, `task_shortcut`. No personal data.
+  7. **Accent on the homepage** (§ 7): Search, play and "Download skill packs" are filled with `--primary`; "Overdue" uses the accent as a state. Primary buttons use `--primary` on `--bg`, the measured pair, in both themes.
 
 - **2026-12-11** — One authority, two typefaces, fonts served here.
   1. **Typography.** IBM Plex Sans carries language; JetBrains Mono carries commands, code and metadata. This uses the exception the 2026-08-02 entry pre-authorised (restore a sans if long-form mono read badly) and extends it to headings and interface text so the page has one reading voice. `--font-display`, `--font-body` and `--font-sans` resolve to Plex; `--font-mono` is unchanged, so components needed no edits.

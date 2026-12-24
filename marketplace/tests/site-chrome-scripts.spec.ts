@@ -42,7 +42,7 @@ test.describe('site-wide scripts', () => {
     await resources.click();
     await expect(resources).toHaveAttribute('aria-expanded', 'true');
     const panel = page.locator(`#${await resources.getAttribute('aria-controls')}`);
-    await expect(panel.locator('a')).toHaveCount(7);
+    await expect(panel.locator('a')).toHaveCount(8);
     await expect(panel.locator('a').first()).toBeVisible();
     await resources.click();
     await expect(panel).toBeHidden();
@@ -56,14 +56,14 @@ test.describe('site-wide scripts', () => {
     test.skip(isMobile, 'checks the desktop layout');
     await page.goto('/');
     await expect(page.locator('footer .footer-toggle')).toHaveCount(0);
-    await expect(page.locator('footer .footer-col a:visible')).toHaveCount(20);
+    await expect(page.locator('footer .footer-col a:visible')).toHaveCount(21);
     const noScript = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width: 390, height: 844 },
     });
     const phone = await noScript.newPage();
     await phone.goto(page.url());
-    await expect(phone.locator('footer .footer-col a:visible')).toHaveCount(20);
+    await expect(phone.locator('footer .footer-col a:visible')).toHaveCount(21);
     await noScript.close();
   });
 

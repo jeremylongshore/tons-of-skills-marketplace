@@ -150,6 +150,30 @@ compliance are welcome; structural changes to the IS rubric are not.
 
 ---
 
+## [4.1.0] — 2026-12-23 fenced-block and optional-value amendment
+
+The version number stays 4.1.0, for the reason given in the 2026-12-12 amendment below.
+Required fields, tiers and error levels are unchanged. Everything here is a warning.
+
+### Fixed
+
+- Fenced blocks are now read line by line. The old pattern could take the closing fence of
+  one block as the opener of the next, so it checked prose as if it were a script and
+  skipped real Bash that followed a text block.
+
+### Added (warnings)
+
+- A skill `effort` value outside the documented list.
+- `disable-model-invocation: true` together with `user-invocable: false`, which leaves
+  nobody able to invoke the skill.
+- A member of `arguments` or `paths` that is not a string.
+
+### Changed
+
+- The `commands/` note says custom commands are merged into skills and still supported.
+
+---
+
 ## [4.1.0] — 2026-12-12 spec-currency amendment
 
 Brings the validator's tables level with Anthropic's pages as captured on

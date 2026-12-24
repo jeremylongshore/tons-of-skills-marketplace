@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2875,
-        "B": 164,
-        "C": 125,
+        "A": 2843,
+        "B": 160,
+        "C": 123,
         "D": 154,
         "F": 4
       },
-      "rows": 3322
+      "rows": 3284
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2822
+        "raw_tracked_plugin_skill_files": 2784
       }
     },
     "2": {
@@ -91,14 +91,14 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2069,
+          "fully_compliant_surfaces": 2055,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4642,
+            "files": 4604,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 584,
-            "skills": 3322
+            "skills": 3284
           },
           "validated_plugin_manifests": 592,
           "validator_reported_mixed_denominator_percent": 44.6
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2875,
-            "B": 164,
-            "C": 125,
+            "A": 2843,
+            "B": 160,
+            "C": 123,
             "D": 154,
             "F": 4
           },
-          "rows": 3322
+          "rows": 3284
         }
       }
     },
@@ -129,22 +129,22 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.2,
+        "average_score": 92.1,
         "grade_distribution": {
-          "A": 2875,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.5,
+          "A": 86.6,
           "B": 4.9,
-          "C": 3.8,
-          "D": 4.6,
+          "C": 3.7,
+          "D": 4.7,
           "F": 0.1
         },
-        "rows": 3322
+        "rows": 3284
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3322
+        "skill_summary_rows": 3284
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3322,
+        "skill_rows": 3284,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "90ecb6357caf2a435a27561895827cd53800e666295b629a2f9c66e022d43350"
+        "validator_sha256": "cde16cf7b7a6afd133bc953c216d4527b5cac4278453e353efe8216c6b573894"
       }
     },
     "8": {
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3311,
+        "declared": 3273,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3322,
+        "rows": 3284,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 467,
+        "distinct_values": 473,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -421,7 +421,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2032,
+            "count": 2011,
             "value": "Designed for Claude Code"
           },
           {
@@ -475,6 +475,14 @@
           {
             "count": 2,
             "value": "Designed for Claude Code. Needs jq. The official check needs the claude CLI."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Python 3.10+ standard library. GRANOLA_API_KEY (Business or Enterprise); GRANOLA_ENTERPRISE_API_KEY optional, for legal holds."
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code. Python 3.10+ standard library. Granola Enterprise with an Audit key in GRANOLA_ENTERPRISE_API_KEY."
           },
           {
             "count": 1,
@@ -929,10 +937,6 @@
             "value": "Designed for Claude Code; live migration verification requires authorized Together AI access"
           },
           {
-            "count": 24,
-            "value": "Designed for Claude Code; live or external Mistral actions require network access and explicit approval"
-          },
-          {
             "count": 26,
             "value": "Designed for Claude Code; live or external Navan actions require network access and explicit approval"
           },
@@ -1226,14 +1230,6 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; ships with the bobs-big-brain (governed-brain) plugin, which auto-wires the governed-brain MCP server. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
-          },
-          {
-            "count": 1,
-            "value": "Designed for Claude Code; ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
-          },
-          {
-            "count": 1,
             "value": "Designed for Claude Code; submission requires network access, a project key, training data, and funded Together AI usage"
           },
           {
@@ -1418,23 +1414,43 @@
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; SDK result projection is an optional local JavaScript module for the documented Langfuse client 6.0.2 result shape."
+            "value": "Python 3.10+ standard library and a Langfuse project API key (Cloud or self-hosted with the experiments API). The optional SDK projector targets @langfuse/client 6.x."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied OTLP JSON and Langfuse Observations API v2 evidence. No SDK or credentials needed for offline analysis."
+            "value": "Python 3.10+ standard library. Capture needs a Langfuse project API key pair in the environment; analysis and webhook verification run offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native Observations API v2 pages. No credentials, price lookup or provider calls are required."
+            "value": "Python 3.10+ standard library. Capture needs a Langfuse project API key with read access; analysis runs offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native project and observation JSON evidence. No credentials, networking, masking or deletion is performed."
+            "value": "Python 3.10+ standard library. Capture reads the Langfuse public API with a project key (GET only); the audit runs offline."
           },
           {
             "count": 1,
-            "value": "Python 3.10+ standard library; supplied native prompt API snapshots. Optional webhook verification uses an existing approved secret through a named environment variable."
+            "value": "Python 3.10+ standard library. Live capture needs a Langfuse project API key pair with read access; analysis runs offline."
+          },
+          {
+            "count": 1,
+            "value": "Python 3.10+ standard library. Live capture needs a Mistral API key (MISTRAL_API_KEY) for the Workspace being audited; analysis runs offline on a receipt."
+          },
+          {
+            "count": 1,
+            "value": "Python 3.10+ standard library. Runs offline on supplied logs; the optional Enterprise path needs MISTRAL_ADMIN_API_KEY."
+          },
+          {
+            "count": 1,
+            "value": "Python 3.10+ standard library. The code scan runs offline; the capture reads the Mistral API with GET only."
+          },
+          {
+            "count": 1,
+            "value": "Python 3.10+ standard library. The live model list needs MISTRAL_API_KEY; the code scan and reference-table audit run offline."
+          },
+          {
+            "count": 1,
+            "value": "Python 3.10+ standard library. Works without a key on supplied logs and the public status JSON; MISTRAL_API_KEY adds the key-state probe."
           },
           {
             "count": 1,
@@ -2154,6 +2170,14 @@
           },
           {
             "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name (brain_search) because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
+          },
+          {
+            "count": 1,
             "value": "The live lane requires a protected environment and dedicated low-privilege test user; forked code must never receive secrets."
           },
           {
@@ -2444,6 +2468,7 @@
       "source": [
         "marketplace/scripts/build-retired-path-redirects.mjs",
         "marketplace/scripts/discover-skills.mjs",
+        "marketplace/scripts/generate-output-gallery.mjs",
         "marketplace/scripts/generate-unified-search.mjs",
         "marketplace/scripts/sync-catalog.mjs"
       ],
@@ -2455,6 +2480,12 @@
             "path": "marketplace/src/data/catalog.json",
             "producers": ["marketplace/scripts/sync-catalog.mjs"],
             "wired_checkers": ["marketplace/scripts/sync-catalog.mjs"]
+          },
+          {
+            "content_drift_gate": true,
+            "path": "marketplace/src/data/output-gallery.json",
+            "producers": ["marketplace/scripts/generate-output-gallery.mjs"],
+            "wired_checkers": ["marketplace/scripts/generate-output-gallery.mjs"]
           },
           {
             "content_drift_gate": true,
@@ -2497,6 +2528,7 @@
       ],
       "source": [
         "marketplace/src/data/catalog.json",
+        "marketplace/src/data/output-gallery.json",
         "marketplace/src/data/retired-path-redirects.json",
         "marketplace/src/data/skills-catalog.json",
         "marketplace/src/data/skills-index.json",
@@ -2520,7 +2552,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2430
+            "value": 2394
           },
           {
             "cohort": "curriculum",
@@ -2528,15 +2560,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2438
+            "value": 2400
           },
           {
             "cohort": "graded",
-            "value": 3322
+            "value": 3284
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2731
+            "value": 2693
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3259,6 +3291,7 @@
         "000-docs/806-AT-ARCH-cross-repo-authority-contract.md",
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "000-docs/808-DR-STND-certification-standard.md",
+        "000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md",
         "000-docs/SCHEMA_CHANGELOG.md",
         "STANDARDS.md"
       ],
@@ -3280,11 +3313,12 @@
           "000-docs/806-AT-ARCH-cross-repo-authority-contract.md",
           "000-docs/807-DR-STND-evaluation-evidence.md",
           "000-docs/808-DR-STND-certification-standard.md",
+          "000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md",
           "000-docs/SCHEMA_CHANGELOG.md"
         ],
-        "canonical_table_links": 16,
-        "declared": 6,
-        "linked_declared": 6,
+        "canonical_table_links": 17,
+        "declared": 7,
+        "linked_declared": 7,
         "target_unlinked": 0,
         "unlinked": []
       }
@@ -3299,10 +3333,10 @@
       ],
       "status": "measured",
       "values": {
-        "index_entries": 286,
+        "index_entries": 305,
         "missing_from_index": [],
         "target_equal": true,
-        "tracked_documents": 286,
+        "tracked_documents": 296,
         "untracked_index_entries": []
       }
     },
@@ -3407,13 +3441,13 @@
       "values": {
         "coverage": {
           "conditional_envelopes": 46,
-          "containers": 248,
+          "containers": 249,
           "containers_with_sites": 14,
           "counts_overlap": true,
           "jobs": 28,
           "opaque_actions": 75,
-          "run_containers": 173,
-          "unreviewed_run_containers": 159,
+          "run_containers": 174,
+          "unreviewed_run_containers": 160,
           "workflows": 3
         },
         "repository_unbounded_total": null,
@@ -3783,17 +3817,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-167.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
-        "header_total_skills": 2745,
-        "run_id": 167,
+        "dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "header_total_skills": 2707,
+        "run_id": 169,
         "skill_row_delta": 0,
-        "skill_rows": 2745,
+        "skill_rows": 2707,
         "target_skill_row_delta": 0
       }
     },
@@ -3804,32 +3838,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-167.json"
+        "freshie/reports/run-delta-169.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3322,
-        "export_dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
-        "export_run_id": 167,
-        "grades_csv_rows": 3322,
-        "grades_csv_sha256": "55c675f4fb6f28e1a3e09f07eda86042b6ea254d055fb0beb32f8beb80f7e8ea",
+        "compliance_rows": 3284,
+        "export_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "export_run_id": 169,
+        "grades_csv_rows": 3284,
+        "grades_csv_sha256": "7821223c00f60c21646ccabced315e10b89c3ef4fc7b07d7ec0b345cb0626af1",
         "histogram_grades": {
-          "A": 2875,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3322,
+        "histogram_total": 3284,
         "immutable_grade_counts": {
-          "A": 2875,
-          "B": 164,
-          "C": 125,
+          "A": 2843,
+          "B": 160,
+          "C": 123,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "47flr4p60hko3dt9u5mvbsvf206td5fu",
-        "inventory_run_id": 167,
+        "inventory_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
+        "inventory_run_id": 169,
         "target_lag_runs": 0
       }
     },
@@ -3839,7 +3873,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-167.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3853,7 +3887,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 167,
+        "current_run_id": 169,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3877,7 +3911,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-167.json",
+        "freshie/reports/run-delta-169.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -3914,6 +3948,9 @@
       "dimension": "eval-spec.yaml source adoption",
       "reproduce": "pnpm run measure:e1 --row=57 --stdout",
       "source": [
+        "plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain-save/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml",
@@ -3940,12 +3977,22 @@
         "plugins/saas-packs/grammarly-pack/skills/grammarly-data-safety-guardian/eval-spec.yaml",
         "plugins/saas-packs/grammarly-pack/skills/grammarly-document-evaluator/eval-spec.yaml",
         "plugins/saas-packs/grammarly-pack/skills/grammarly-license-governor/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-commitment-ledger/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-consent-readiness/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-crm-sync-auditor/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-retention-desk/eval-spec.yaml",
+        "plugins/saas-packs/granola-pack/skills/granola-workspace-exposure-auditor/eval-spec.yaml",
         "plugins/saas-packs/hubspot-pack/skills/hubspot-warehouse-sync/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-cost-forensics/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-data-boundary-auditor/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-experiment-guardian/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-prompt-release-guardian/eval-spec.yaml",
         "plugins/saas-packs/langfuse-pack/skills/langfuse-trace-ingestion-medic/eval-spec.yaml",
+        "plugins/saas-packs/mistral-pack/skills/mistral-batch-file-reconciler/eval-spec.yaml",
+        "plugins/saas-packs/mistral-pack/skills/mistral-data-boundary-auditor/eval-spec.yaml",
+        "plugins/saas-packs/mistral-pack/skills/mistral-failure-triage/eval-spec.yaml",
+        "plugins/saas-packs/mistral-pack/skills/mistral-model-sdk-drift-auditor/eval-spec.yaml",
+        "plugins/saas-packs/mistral-pack/skills/mistral-spend-forensics/eval-spec.yaml",
         "plugins/saas-packs/sentry-pack/skills/sentry-advanced-troubleshooting/eval-spec.yaml",
         "plugins/saas-packs/sentry-pack/skills/sentry-architecture-variants/eval-spec.yaml",
         "plugins/saas-packs/sentry-pack/skills/sentry-ci-integration/eval-spec.yaml",
@@ -3999,6 +4046,7 @@
         "skills/.curated/databricks-cost-leak-hunter/eval-spec.yaml",
         "skills/.curated/databricks-streaming-guardian/eval-spec.yaml",
         "skills/.curated/databricks-uc-migration-pilot/eval-spec.yaml",
+        "skills/.curated/excel-lbo-modeler/eval-spec.yaml",
         "skills/.curated/ga4-export-guardian/eval-spec.yaml",
         "skills/.curated/ga4-measurement-verifier/eval-spec.yaml",
         "skills/.curated/ga4-report-forensics/eval-spec.yaml",
@@ -4007,12 +4055,22 @@
         "skills/.curated/grammarly-data-safety-guardian/eval-spec.yaml",
         "skills/.curated/grammarly-document-evaluator/eval-spec.yaml",
         "skills/.curated/grammarly-license-governor/eval-spec.yaml",
+        "skills/.curated/granola-commitment-ledger/eval-spec.yaml",
+        "skills/.curated/granola-consent-readiness/eval-spec.yaml",
+        "skills/.curated/granola-crm-sync-auditor/eval-spec.yaml",
+        "skills/.curated/granola-retention-desk/eval-spec.yaml",
+        "skills/.curated/granola-workspace-exposure-auditor/eval-spec.yaml",
         "skills/.curated/hubspot-warehouse-sync/eval-spec.yaml",
         "skills/.curated/langfuse-cost-forensics/eval-spec.yaml",
         "skills/.curated/langfuse-data-boundary-auditor/eval-spec.yaml",
         "skills/.curated/langfuse-experiment-guardian/eval-spec.yaml",
         "skills/.curated/langfuse-prompt-release-guardian/eval-spec.yaml",
         "skills/.curated/langfuse-trace-ingestion-medic/eval-spec.yaml",
+        "skills/.curated/mistral-batch-file-reconciler/eval-spec.yaml",
+        "skills/.curated/mistral-data-boundary-auditor/eval-spec.yaml",
+        "skills/.curated/mistral-failure-triage/eval-spec.yaml",
+        "skills/.curated/mistral-model-sdk-drift-auditor/eval-spec.yaml",
+        "skills/.curated/mistral-spend-forensics/eval-spec.yaml",
         "skills/.curated/production-upgrade/eval-spec.yaml",
         "skills/.curated/sentry-advanced-troubleshooting/eval-spec.yaml",
         "skills/.curated/sentry-architecture-variants/eval-spec.yaml",
@@ -4060,11 +4118,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 2.73,
-        "curated_copies": 66,
-        "plugin_skill_rows": 2822,
-        "source_eval_specs": 77,
-        "tracked_eval_specs": 143
+        "adoption_percent": 3.23,
+        "curated_copies": 77,
+        "plugin_skill_rows": 2784,
+        "source_eval_specs": 90,
+        "tracked_eval_specs": 167
       }
     },
     "58": {

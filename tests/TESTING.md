@@ -34,19 +34,21 @@
 These values are the floor. Lowering any of them in a PR will be REFUSED
 by `audit-harness escape-scan --staged`.
 
-| Gate                    | Floor                                       | Owner             | Source                                              |
-| ----------------------- | ------------------------------------------- | ----------------- | --------------------------------------------------- |
-| coverage.lines          | 70                                          | per-vitest-config | `vitest.config.ts` `coverage.thresholds.lines`      |
-| coverage.functions      | 70                                          | per-vitest-config | `vitest.config.ts` `coverage.thresholds.functions`  |
-| coverage.statements     | 70                                          | per-vitest-config | `vitest.config.ts` `coverage.thresholds.statements` |
-| coverage.branches       | 60                                          | per-vitest-config | `vitest.config.ts` `coverage.thresholds.branches`   |
-| harness.verify          | exit 0 required at PR-time                  | CI                | `pnpm exec audit-harness verify`                    |
-| security.gitleaks       | clean on every PR                           | CI                | `.github/workflows/secret-scan.yml`                 |
-| security.trufflehog     | weekly verified-secrets clean               | CI                | `.github/workflows/secret-scan.yml`                 |
-| security.codeql         | no `error`-severity alerts                  | CI                | `.github/workflows/codeql.yml`                      |
-| validator.marketplace   | per-skill grade ≥ B (80/100) for new skills | per-PR            | `scripts/validate-skills-schema.py --marketplace`   |
-| performance.budget.gzip | total dist ≤ 40 MB, largest file ≤ 1 MB     | CI                | `scripts/check-performance.mjs`                     |
-| performance.routes      | 2,800–4,000                                 | CI                | `scripts/check-performance.mjs`                     |
+| Gate                    | Floor                                                                                           | Owner             | Source                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------------------------------------------- |
+| coverage.lines          | 70                                                                                              | per-vitest-config | `vitest.config.ts` `coverage.thresholds.lines`                                      |
+| coverage.functions      | 70                                                                                              | per-vitest-config | `vitest.config.ts` `coverage.thresholds.functions`                                  |
+| coverage.statements     | 70                                                                                              | per-vitest-config | `vitest.config.ts` `coverage.thresholds.statements`                                 |
+| coverage.branches       | 60                                                                                              | per-vitest-config | `vitest.config.ts` `coverage.thresholds.branches`                                   |
+| harness.verify          | exit 0 required at PR-time                                                                      | CI                | `pnpm exec audit-harness verify`                                                    |
+| security.gitleaks       | clean on every PR                                                                               | CI                | `.github/workflows/secret-scan.yml`                                                 |
+| security.trufflehog     | weekly verified-secrets clean                                                                   | CI                | `.github/workflows/secret-scan.yml`                                                 |
+| security.codeql         | no `error`-severity alerts                                                                      | CI                | `.github/workflows/codeql.yml`                                                      |
+| validator.marketplace   | per-skill grade ≥ B (80/100) for new skills                                                     | per-PR            | `scripts/validate-skills-schema.py --marketplace`                                   |
+| performance.budget.gzip | total dist ≤ 40 MB, largest file ≤ 1 MB                                                         | CI                | `scripts/check-performance.mjs`                                                     |
+| performance.routes      | 2,800–4,000                                                                                     | CI                | `scripts/check-performance.mjs`                                                     |
+| performance.page-weight | each landing page's first load ≤ 150 KB gzipped (`PAGE_BUDGETS`)                                | CI                | `marketplace/scripts/check-page-weight.mjs`, run by `scripts/check-performance.mjs` |
+| performance.homepage    | HTML ≤ 40 KB gzipped, homepage-only JS ≤ 3 KB, no media before a click except the listed poster | CI                | `marketplace/scripts/check-page-weight.mjs` `HOMEPAGE`                              |
 
 ## Waived layers (policy)
 

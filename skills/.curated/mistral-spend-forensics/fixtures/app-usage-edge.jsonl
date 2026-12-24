@@ -1,0 +1,6 @@
+{"timestamp": "2026-11-04T08:00:00Z", "workspace": "SYNTHETIC-ws-alpha", "model": "codestral-2508", "endpoint": "fim", "batch": false, "requests": 500, "usage": {"prompt_tokens": 2000000, "completion_tokens": 1000000}}
+{"timestamp": "2026-11-04T09:00:00Z", "workspace": "SYNTHETIC-ws-alpha", "model": "pixtral-large-latest", "endpoint": "chat", "batch": false, "requests": 200, "usage": {"prompt_tokens": 1000000, "completion_tokens": 1000000}}
+{"timestamp": "2026-11-04T10:00:00Z", "workspace": "SYNTHETIC-ws-beta", "model": "mistral-embed-2312", "endpoint": "embeddings", "batch": false, "requests": 1000, "usage": {"prompt_tokens": 10000000}}
+{"timestamp": "2026-11-04T11:00:00Z", "workspace": "SYNTHETIC-ws-beta", "model": "mistral-small-latest", "endpoint": "chat", "batch": false, "requests": 10, "usage": {"prompt_tokens": 1000, "completion_tokens": 10, "cached_tokens": 2000}}
+{this line is not JSON
+{"timestamp": "2026-11-04T12:00:00Z", "workspace": "SYNTHETIC-ws-beta", "model": "mistral-small-latest", "endpoint": "chat", "batch": false, "requests": 10, "usage": {"prompt_tokens": 2000000, "completion_tokens": 0, "cached_tokens": 1000000}}

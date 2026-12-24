@@ -90,7 +90,8 @@ def reject_constant(_value):
     raise InvalidReceipt("nonstandard-json-number")
 
 
-def analyze(payload):
+def analyze(payload, reviewed_at=None):
+    """Audit one receipt. ``reviewed_at`` (ISO 8601) overrides ``context.reviewed_at``."""
     require(isinstance(payload, dict), "invalid-receipt")
     require(type(payload.get("schema_version")) is int and payload["schema_version"] == 1, "unsupported-schema")
     require(payload.get("receipt_kind") == "observation-boundary-review", "wrong-receipt-kind")
@@ -99,7 +100,8 @@ def analyze(payload):
     project = identity(policy.get("project_id"))
     require(context.get("project_id") == project, "project-context-mismatch")
     identity(policy.get("review_ref"))
-    reviewed, captured = (timestamp(context.get(key)) for key in ("reviewed_at", "captured_at"))
+    reviewed = timestamp(context.get("reviewed_at") if reviewed_at is None else reviewed_at)
+    captured = timestamp(context.get("captured_at"))
     start, end = (timestamp(context.get(key)) for key in ("from_start_time", "to_start_time"))
     require(start < end <= captured <= reviewed, "invalid-capture-or-window")
     require(end - start <= dt.timedelta(days=90), "excessive-selection-window")
@@ -188,8 +190,9 @@ def analyze(payload):
             if not matches(path, trie):
                 findings["unapproved-payload-leaf"] += 1
                 path_counts[path_hash(path)] += 1
+        # A terminal page may omit the cursor or carry an explicit null.
         cursor = meta.get("cursor")
-        if "cursor" in meta:
+        if cursor is not None:
             identity(cursor)
             require(cursor not in used, "cursor-cycle")
             used.add(cursor)
@@ -224,7 +227,14 @@ def analyze(payload):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", default="-")
+    parser.add_argument(
+        "--reviewed-at",
+        help='review time that overrides context.reviewed_at: "now" or an ISO 8601 timestamp with timezone',
+    )
     args = parser.parse_args()
+    reviewed_at = args.reviewed_at
+    if reviewed_at == "now":
+        reviewed_at = dt.datetime.now(dt.timezone.utc).isoformat()
     try:
         if args.input == "-":
             raw = sys.stdin.buffer.read(LIMIT + 1)
@@ -232,7 +242,8 @@ def main():
             with open(args.input, "rb") as source:
                 raw = source.read(LIMIT + 1)
         require(len(raw) <= LIMIT, "input-too-large")
-        result = analyze(json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant))
+        result = analyze(json.loads(raw, object_pairs_hook=unique_object, parse_constant=reject_constant), reviewed_at)
+        result["reviewed_at_source"] = "context" if reviewed_at is None else "command-line"
         result["input_sha256"] = hashlib.sha256(raw).hexdigest()
     except (ValueError, OSError, RecursionError) as exc:
         code = str(exc) if isinstance(exc, InvalidReceipt) else "unreadable-or-invalid-json"

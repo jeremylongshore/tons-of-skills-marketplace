@@ -2,7 +2,10 @@
 
 # PR Pre-screen System — Operator Runbook
 
-Status: production, advisory (never a required check).
+Status: the grading half runs, advisory (never a required check). **The posting half
+(`pr-prescreen-respond.yml`) has been switched off in repository settings since
+2026-10-27**, so no status or comment reaches a pull request. The posting behaviour
+below describes what happens only if the owner turns it back on.
 Owner: Jeremy Longshore.
 Replaces: `.github/workflows/gemini-code-review.yml` (deleted in Phase 3).
 

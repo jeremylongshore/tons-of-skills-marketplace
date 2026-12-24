@@ -29,7 +29,7 @@ Before installing, you need Claude Code, a project you are authorized to work in
 
 ## Step 1: Find and inspect the plugin
 
-Use [Explore](/explore) or the website search. Inspect the description, author, skill list, prerequisites, and source. `ccpi search` is currently a coming-soon stub, so do not expect it to return working catalog matches.
+Use [Explore](/explore) or the website search. Inspect the description, author, skill list, prerequisites, and source. `ccpi search` does not search: it prints a link to the website search and exits with status 1.
 
 The helper recognizes the catalog name:
 

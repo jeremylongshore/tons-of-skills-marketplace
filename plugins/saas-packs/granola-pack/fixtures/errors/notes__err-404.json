@@ -1,0 +1,11 @@
+{
+  "__capture__": {
+    "status": 404,
+    "headers": {},
+    "body": {
+      "error": {
+        "message": "Note not found"
+      }
+    }
+  }
+}

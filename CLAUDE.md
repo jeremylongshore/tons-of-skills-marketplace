@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Tons of Skills — Claude Code plugins marketplace. Live at https://tonsofskills.com
 
-**Runtime:** Node `>=22.12.0`, pnpm `>=9.15.9`. The Astro marketplace build requires Node 22.12+. Node 18 causes silent workspace-resolution failures. Package-local lower floors remain valid only for independently run packages that do not enter the repository build or verification path; see `000-docs/814-DR-STND-node-runtime-contract.md`.
+**Runtime:** Node `>=22.23.4`, pnpm `>=9.15.9`. The Astro marketplace build requires Node 22.23.4+. Node 18 causes silent workspace-resolution failures. Package-local lower floors remain valid only for independently run packages that do not enter the repository build or verification path; see `000-docs/814-DR-STND-node-runtime-contract.md`.
 
 **Package manager:** `pnpm` everywhere **except** `marketplace/` which uses `npm` (CI-enforced).
 
@@ -351,6 +351,8 @@ verifies that a plugin change carries its version bump.
 ## Adding a New Plugin
 
 **Hand-authored:** copy from `templates/`, add catalog entry to `marketplace.extended.json`, run `pnpm run sync-marketplace`, validate with `--marketplace`.
+
+**Operator packs and pack rebuilds:** follow the skill build method in `000-docs/844-DR-buildplan/845-DR-GUID-skill-build-method.md` (research, PRD and slot bar, seed data, build, prove, release, operate); templates in `templates/operator-pack/`.
 
 **Forge-generated:** `/skill-creator --forge <api-name>` — runs 8-gate workflow, requires a NOI (Name of Identity), produces Grade-A skill + `.forge/` audit trail + catalog entry.
 

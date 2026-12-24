@@ -1,0 +1,132 @@
+{
+  "events": [
+    {
+      "id": "evt_SYNC0001",
+      "type": "transcription.started",
+      "collected_at": "2026-12-01T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC01",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0002",
+      "type": "transcription.started",
+      "collected_at": "2026-12-02T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC02",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0003",
+      "type": "transcription.started",
+      "collected_at": "2026-12-03T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC03",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0004",
+      "type": "transcription.started",
+      "collected_at": "2026-12-04T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC04",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0005",
+      "type": "transcription.started",
+      "collected_at": "2026-12-08T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC05",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0006",
+      "type": "transcription.started",
+      "collected_at": "2026-12-09T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC06",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0007",
+      "type": "transcription.started",
+      "collected_at": "2026-12-10T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC07",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0008",
+      "type": "transcription.started",
+      "collected_at": "2026-12-11T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC08",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    },
+    {
+      "id": "evt_SYNC0009",
+      "type": "transcription.started",
+      "collected_at": "2026-12-14T15:00:06Z",
+      "actor": {
+        "id": "usr_SYNalder",
+        "email": "alder.quince@example.com"
+      },
+      "target": {
+        "note_id": "not_SYNC09",
+        "note_owner_email": "alder.quince@example.com"
+      },
+      "metadata": {}
+    }
+  ],
+  "hasMore": false,
+  "cursor": null
+}

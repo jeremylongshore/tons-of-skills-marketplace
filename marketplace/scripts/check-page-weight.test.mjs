@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -8,8 +9,12 @@ import { brotliCompressSync, brotliDecompressSync, gunzipSync, gzipSync } from '
 
 import {
   DATA_BUDGETS,
+  HOMEPAGE,
   PAGE_BUDGETS,
+  checkHomepage,
+  eagerMedia,
   firstLoadAssets,
+  inlineScripts,
   weighPage,
   weighPrecompressed,
 } from './check-page-weight.mjs';
@@ -48,7 +53,7 @@ test('a page weighs its gzipped HTML plus its assets, and reports a missing asse
 });
 
 test('every budget records the measurement it was set from', () => {
-  for (const entry of [...PAGE_BUDGETS, ...DATA_BUDGETS]) {
+  for (const entry of [...PAGE_BUDGETS, ...DATA_BUDGETS, HOMEPAGE.html, HOMEPAGE.ownScript, ...HOMEPAGE.media]) {
     assert.match(entry.measured, /^\d+(\.\d)? KB on \d{4}-\d{2}-\d{2}$/);
     assert.ok(entry.budget > Number.parseFloat(entry.measured) * 1024, `${entry.route ?? entry.file}: budget is below its measurement`);
   }
@@ -95,4 +100,95 @@ test('the search index is budgeted in both compressed forms, against the same so
     ],
   );
   assert.equal(DATA_BUDGETS[0].budget, 250 * 1024);
+});
+
+test('media fetched on load: posters, eager images, preloads and CSS images; not deferred media or icons', () => {
+  const html = `
+    <link rel="icon" href="/favicon.svg">
+    <link rel="preload" href="/fonts/x.woff2" as="font">
+    <link rel="preload" href="/hero.avif" as="image">
+    <video controls preload="none" poster="/media/poster.jpg"><source src="/media/film.mp4" type="video/mp4"></video>
+    <VIDEO autoplay src="/media/loop.webm"></VIDEO >
+    <audio preload="metadata"><source src="/media/a.mp3"></audio>
+    <img src="/eager.png" srcset="/eager-2x.png 2x">
+    <img loading="lazy" src="/lazy.png">
+    <img src="data:image/gif;base64,R0lGOD">
+    <iframe src="/embed/"></iframe>
+    <iframe loading="lazy" src="/later/"></iframe>
+    <picture><source srcset="/pic.webp"><img loading="lazy" src="/pic.jpg"></picture>
+    <div style="background-image: url('/bg.webp')"></div>`;
+  assert.deepEqual(eagerMedia(html).sort(), [
+    '/bg.webp',
+    '/eager-2x.png',
+    '/eager.png',
+    '/embed/',
+    '/hero.avif',
+    '/media/a.mp3',
+    '/media/loop.webm',
+    '/media/poster.jpg',
+    '/pic.webp',
+  ]);
+});
+
+test('inline scripts that run are counted; JSON data blocks and script files are not', () => {
+  const html = `
+    <script type="application/ld+json">{"@type":"WebSite"}</script>
+    <script type="module">run()</script>
+    <script>go()</script>
+    <script src="/a.js"></script>
+    <script type="module"> </script>
+    <SCRIPT>shout()</SCRIPT >
+    <script>spaced()</script	>`;
+  assert.deepEqual(inlineScripts(html), ['run()', 'go()', 'shout()', 'spaced()']);
+});
+
+test('the homepage fails on unlisted media, a stale list entry, an oversized file and heavy own JavaScript', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'page-weight-home-'));
+  try {
+    mkdirSync(join(dir, 'media'));
+    mkdirSync(join(dir, 'js'));
+    writeFileSync(join(dir, 'media', 'poster.jpg'), Buffer.alloc(2000, 1));
+    writeFileSync(join(dir, 'js', 'shared.js'), 'shared()');
+    // Random bytes do not compress, so this script file is over a 1 KB budget once gzipped.
+    writeFileSync(join(dir, 'js', 'home.js'), randomBytes(3000));
+    const rules = {
+      route: '/',
+      html: { budget: 40 * 1024 },
+      ownScript: { budget: 1024 },
+      media: [
+        { path: '/media/poster.jpg', budget: 1000, why: 'test' },
+        { path: '/media/gone.jpg', budget: 1000, why: 'test' },
+      ],
+    };
+    writeFileSync(
+      join(dir, 'index.html'),
+      '<script src="/js/shared.js"></script><script src="/js/home.js"></script>' +
+        '<video preload="none" poster="/media/poster.jpg"></video><img src="/media/new.png">',
+    );
+    const { problems } = checkHomepage(dir, new Set(['/js/shared.js']), rules);
+    assert.equal(problems.length, 4, problems.join('\n'));
+    assert.match(problems.join('\n'), /JavaScript only the homepage loads is .* over its 1\.0 KB budget/);
+    assert.match(problems.join('\n'), /fetches \/media\/new\.png before the visitor does anything/);
+    assert.match(problems.join('\n'), /\/media\/poster\.jpg: 2\.0 KB is over its 1\.0 KB budget/);
+    assert.match(problems.join('\n'), /\/media\/gone\.jpg is on the media list but the page no longer fetches it/);
+
+    // Shared scripts are not the homepage's own; within budget, nothing fails.
+    writeFileSync(join(dir, 'index.html'), '<script src="/js/shared.js"></script><video preload="none" poster="/media/poster.jpg"></video>');
+    const ok = checkHomepage(dir, new Set(['/js/shared.js']), { ...rules, media: [{ path: '/media/poster.jpg', budget: 4000, why: 'test' }] });
+    assert.deepEqual(ok.problems, []);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the homepage limits are the ones the plan set, and CI runs every budget here', () => {
+  assert.equal(HOMEPAGE.route, '/');
+  assert.equal(HOMEPAGE.html.budget, 40 * 1024);
+  assert.equal(HOMEPAGE.ownScript.budget, 3 * 1024);
+  for (const entry of HOMEPAGE.media) assert.ok(entry.why, `${entry.path}: say why it may load before a click`);
+  // scripts/check-performance.mjs is the "Performance budget check" step of the required
+  // marketplace-validation job; it must keep calling this file's checks.
+  const perf = readFileSync(new URL('../../scripts/check-performance.mjs', import.meta.url), 'utf8');
+  assert.match(perf, /import \{ checkBuiltSite \} from '\.\.\/marketplace\/scripts\/check-page-weight\.mjs'/);
+  assert.match(perf, /checkBuiltSite\(/);
 });

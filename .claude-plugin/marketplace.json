@@ -2202,8 +2202,8 @@
     {
       "name": "excel-analyst-pro",
       "source": "./plugins/business-tools/excel-analyst-pro",
-      "description": "Professional financial modeling toolkit for Claude Code with auto-invoked Skills and Excel MCP integration. Build DCF models, LBO analysis, variance reports, and pivot tables using natural language.",
-      "version": "1.22.0",
+      "description": "Financial modeling skills for Claude Code: DCF, LBO, variance analysis and pivot tables. The LBO modeler builds a fully formula-linked Excel workbook from sourced inputs and verifies that every output recalculates when an assumption changes.",
+      "version": "1.23.0",
       "category": "business-tools",
       "keywords": [
         "excel",
@@ -4911,7 +4911,7 @@
       "name": "jeremy-github-actions-gcp",
       "source": "./plugins/devops/jeremy-github-actions-gcp",
       "description": "GitHub Actions CI/CD workflows for Google Cloud and Vertex AI deployments",
-      "version": "2.28.0",
+      "version": "2.29.0",
       "category": "devops",
       "keywords": [
         "github-actions",
@@ -5204,7 +5204,7 @@
       "name": "supabase-pack",
       "source": "./plugins/saas-packs/supabase-pack",
       "description": "Complete Supabase integration skill pack with 30 skills covering authentication, database, storage, realtime, edge functions, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.56.0",
+      "version": "1.57.0",
       "category": "saas-packs",
       "keywords": [
         "supabase",
@@ -5696,17 +5696,18 @@
     {
       "name": "granola-pack",
       "source": "./plugins/saas-packs/granola-pack",
-      "description": "Complete Granola integration skill pack with 24 skills covering AI meeting notes, transcription, summaries, and meeting intelligence. Flagship tier vendor pack.",
-      "version": "1.13.0",
+      "description": "Five Granola operators for meeting commitments, CRM sync gaps, workspace exposure, consent evidence and retention requests. Each probes access, captures evidence read-only and analyses it with tested scripts; only the retention desk can delete, after a hashed dry-run plan.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "granola",
         "meeting-notes",
-        "transcription",
-        "summaries",
-        "meetings",
-        "ai-notes",
-        "meeting-intelligence"
+        "commitments",
+        "crm-sync",
+        "audit",
+        "consent",
+        "retention",
+        "legal-hold"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -5803,17 +5804,17 @@
     {
       "name": "mistral-pack",
       "source": "./plugins/saas-packs/mistral-pack",
-      "description": "Operator-grade Mistral skill pack with 24 current API, security, reliability, governance, and migration workflows",
-      "version": "1.14.0",
+      "description": "Five read-only Mistral operators for model and SDK drift, failure triage, spend forensics, batch and file reconciliation, and data boundaries. Each probes access, captures evidence with GET-only calls and analyses it with tested scripts.",
+      "version": "2.1.0",
       "category": "saas-packs",
       "keywords": [
         "mistral",
         "llm",
-        "inference",
-        "embeddings",
-        "workflows",
-        "ai",
-        "machine-learning"
+        "model-retirement",
+        "incident-triage",
+        "cost",
+        "batch",
+        "zero-data-retention"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -5824,8 +5825,8 @@
     {
       "name": "langfuse-pack",
       "source": "./plugins/saas-packs/langfuse-pack",
-      "description": "Five executable Langfuse operator workflows for trace ingestion, experiment regressions, prompt release review, recorded cost and data-boundary evidence. Offline receipt analysis without provider calls.",
-      "version": "2.0.0",
+      "description": "Five Langfuse operators for trace ingestion, experiment regressions, prompt release review, recorded cost and data boundaries. Each probes access, captures read-only evidence from the current public API, and analyses it with tested scripts.",
+      "version": "2.3.0",
       "category": "saas-packs",
       "keywords": [
         "langfuse",
@@ -7797,7 +7798,7 @@
       "name": "governed-second-brain",
       "source": "./plugins/mcp/governed-second-brain",
       "description": "Bob's Big Brain — governed, cited memory with local and team modes, deterministic promotion, and a tamper-evident audit trail.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "mcp",
       "keywords": [
         "memory",

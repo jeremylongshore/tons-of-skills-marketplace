@@ -1,0 +1,69 @@
+{
+  "note_id": "not_SYN07pricing",
+  "segments": [
+    {
+      "id": "seg_N07_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Let's settle pricing for the pilot tier.",
+      "start_time": "2026-12-08T16:00:00Z",
+      "end_time": "2026-12-08T16:00:17Z"
+    },
+    {
+      "id": "seg_N07_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Per seat or per depot?",
+      "start_time": "2026-12-08T16:00:20Z",
+      "end_time": "2026-12-08T16:00:37Z"
+    },
+    {
+      "id": "seg_N07_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Keep per-seat pricing for the pilot tier.",
+      "start_time": "2026-12-08T16:00:40Z",
+      "end_time": "2026-12-08T16:00:57Z"
+    },
+    {
+      "id": "seg_N07_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Agreed, it's what customers already understand.",
+      "start_time": "2026-12-08T16:01:00Z",
+      "end_time": "2026-12-08T16:01:17Z"
+    },
+    {
+      "id": "seg_N07_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Also, no discount above fifteen percent without my sign-off.",
+      "start_time": "2026-12-08T16:01:20Z",
+      "end_time": "2026-12-08T16:01:37Z"
+    },
+    {
+      "id": "seg_N07_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Understood.",
+      "start_time": "2026-12-08T16:01:40Z",
+      "end_time": "2026-12-08T16:01:57Z"
+    },
+    {
+      "id": "seg_N07_007",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll update the pricing page draft by Tuesday the twenty-second of December.",
+      "start_time": "2026-12-08T16:02:00Z",
+      "end_time": "2026-12-08T16:02:17Z"
+    },
+    {
+      "id": "seg_N07_008",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Great.",
+      "start_time": "2026-12-08T16:02:20Z",
+      "end_time": "2026-12-08T16:02:37Z"
+    }
+  ]
+}

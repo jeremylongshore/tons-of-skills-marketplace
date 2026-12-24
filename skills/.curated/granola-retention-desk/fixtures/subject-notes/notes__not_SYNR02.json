@@ -1,0 +1,29 @@
+{
+  "id": "not_SYNR02",
+  "object": "note",
+  "title": "Brindlewood Logistics: integration scoping",
+  "owner": {
+    "name": "Odalys Brennick",
+    "email": "odalys.brennick@example.com"
+  },
+  "created_at": "2026-12-02T15:00:00Z",
+  "updated_at": "2026-12-02T17:00:00Z",
+  "summary_text": "Integration scoping. Wren Halloway from Brindlewood Logistics joined the call.",
+  "summary_markdown": "### Overview\nIntegration scoping. Wren Halloway from Brindlewood Logistics joined the call.\n",
+  "attendees": [
+    {
+      "name": "Odalys Brennick",
+      "email": "odalys.brennick@example.com"
+    },
+    {
+      "name": "Wren Halloway",
+      "email": "wren.halloway@brindlewood.example.org"
+    }
+  ],
+  "folder_membership": [
+    {
+      "id": "fol_SYNbrindlewood",
+      "name": "Brindlewood Logistics"
+    }
+  ]
+}

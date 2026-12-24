@@ -1,0 +1,18 @@
+{
+  "_note": "SYNTHETIC rollout facts supplied by the user; Granola has no API for these.",
+  "synced_folders": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ],
+  "folder_automation_enabled_on": "2026-11-30",
+  "window": {
+    "from": "2026-11-25",
+    "to": "2026-12-16"
+  },
+  "title_date_match": {
+    "date_tolerance_days": 1
+  },
+  "fixture_date": "2026-12-17"
+}

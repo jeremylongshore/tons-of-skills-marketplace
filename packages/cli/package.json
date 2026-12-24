@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/ccpi",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "Command-line tool for Tons of Skills portable skills and marketplace plugins",
   "type": "module",
   "main": "./dist/index.js",
@@ -63,7 +63,7 @@
     "eslint": "^9.39.4",
     "size-limit": "^12.1.0",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.60.0",
+    "typescript-eslint": "^8.77.0",
     "vitest": "^4.1.11"
   }
 }

@@ -1,27 +1,5 @@
-# Skill Assets
+# Assets
 
-This directory contains static assets used by this skill.
-
-## Purpose
-
-Assets can include:
-
-- Configuration files (JSON, YAML)
-- Data files
-- Templates
-- Schemas
-- Test fixtures
-
-## Guidelines
-
-- Keep assets small and focused
-- Document asset purpose and format
-- Use standard file formats
-- Include schema validation where applicable
-
-## Common Asset Types
-
-- **config.json** - Configuration templates
-- **schema.json** - JSON schemas
-- **template.yaml** - YAML templates
-- **test-data.json** - Test fixtures
+- `example-inputs.json`: inputs for a **synthetic** company (Harbor Fabrication Co.). Every
+  "source" in it points at a synthetic document. Copy it as the starting point for a real deal and
+  replace every value and every source. The schema is in `../references/inputs-schema.md`.

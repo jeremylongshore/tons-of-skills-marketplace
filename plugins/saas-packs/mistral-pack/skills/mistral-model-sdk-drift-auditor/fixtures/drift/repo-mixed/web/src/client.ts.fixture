@@ -1,0 +1,6 @@
+// SYNTHETIC fixture: a browser-side helper. Not real application code.
+import { Mistral } from "@mistralai/mistralai";
+
+export async function ask(client: Mistral, text: string) {
+  return client.chat.complete({ model: "mistral-small-latest", messages: [{ role: "user", content: text }] });
+}

@@ -1,0 +1,91 @@
+{
+  "id": "not_SYN08readout",
+  "object": "note",
+  "title": "Tessellate Dairy: pilot readout",
+  "owner": {
+    "name": "Alder Quince",
+    "email": "alder.quince@example.com"
+  },
+  "created_at": "2026-12-09T15:00:00Z",
+  "updated_at": "2026-12-09T17:00:00Z",
+  "summary_text": "Readout of the first two weeks of the Tessellate pilot.\nDecisions: Extend the Tessellate pilot by two weeks.\nNext steps: Send Tessellate the written pilot report by Fri 18 Dec.",
+  "summary_markdown": "### Overview\nReadout of the first two weeks of the Tessellate pilot.\n\n### Decisions\n- Extend the Tessellate pilot by two weeks.\n\n### Next steps\n- Send Tessellate the written pilot report by Fri 18 Dec.\n",
+  "attendees": [
+    {
+      "name": "Alder Quince",
+      "email": "alder.quince@example.com"
+    },
+    {
+      "name": "Marisol Quade",
+      "email": "marisol.quade@tessellate.example.org"
+    }
+  ],
+  "calendar_event": {
+    "title": "Tessellate Dairy: pilot readout",
+    "scheduled_start_time": "2026-12-09T15:00:00Z",
+    "scheduled_end_time": "2026-12-09T15:30:00Z"
+  },
+  "folder_membership": [
+    {
+      "id": "fol_SYNcustomers",
+      "name": "Customers"
+    }
+  ],
+  "attachments": [
+    {
+      "id": "att_SYN08screen1",
+      "type": "screenshot",
+      "url": "https://files.example.com/att/screen1.png?X-Amz-Signature=SYNTHETICSIGNATURE&X-Amz-Expires=300"
+    }
+  ],
+  "transcript": [
+    {
+      "id": "seg_N08_001",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Here are the pilot results for the first two weeks.",
+      "start_time": "2026-12-09T15:00:00Z",
+      "end_time": "2026-12-09T15:00:17Z"
+    },
+    {
+      "id": "seg_N08_002",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "The numbers look promising, but two weeks was too short to judge the weekend peak.",
+      "start_time": "2026-12-09T15:00:20Z",
+      "end_time": "2026-12-09T15:00:37Z"
+    },
+    {
+      "id": "seg_N08_003",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "Then we'll extend the pilot by two weeks.",
+      "start_time": "2026-12-09T15:00:40Z",
+      "end_time": "2026-12-09T15:00:57Z"
+    },
+    {
+      "id": "seg_N08_004",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "Yes, extend it by two weeks.",
+      "start_time": "2026-12-09T15:01:00Z",
+      "end_time": "2026-12-09T15:01:17Z"
+    },
+    {
+      "id": "seg_N08_005",
+      "speaker": "me",
+      "diarization_label": "speaker_1",
+      "text": "I'll send you the written pilot report by Friday the eighteenth of December.",
+      "start_time": "2026-12-09T15:01:20Z",
+      "end_time": "2026-12-09T15:01:37Z"
+    },
+    {
+      "id": "seg_N08_006",
+      "speaker": "them",
+      "diarization_label": "speaker_2",
+      "text": "That works.",
+      "start_time": "2026-12-09T15:01:40Z",
+      "end_time": "2026-12-09T15:01:57Z"
+    }
+  ]
+}

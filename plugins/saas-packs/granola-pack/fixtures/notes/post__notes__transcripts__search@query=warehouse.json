@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "note_id": "not_SYN06hollin",
+      "title": "Hollin Mills: discovery call",
+      "segment": {
+        "id": "seg_N06_002",
+        "speaker": "me",
+        "diarization_label": "speaker_1",
+        "text": "Great. Tell me how your warehouse team handles inbound receipts today.",
+        "start_time": "2026-12-04T15:00:20Z",
+        "end_time": "2026-12-04T15:00:37Z"
+      }
+    },
+    {
+      "note_id": "not_SYN06hollin",
+      "title": "Hollin Mills: discovery call",
+      "segment": {
+        "id": "seg_N06_006",
+        "speaker": "them",
+        "diarization_label": "speaker_2",
+        "text": "We'll share our warehouse process document by the eleventh of December.",
+        "start_time": "2026-12-04T15:01:40Z",
+        "end_time": "2026-12-04T15:01:57Z"
+      }
+    },
+    {
+      "note_id": "not_SYN12nosummary",
+      "title": "Hollin Mills: follow-up call",
+      "segment": {
+        "id": "seg_N12_001",
+        "speaker": "them",
+        "diarization_label": "speaker_2",
+        "text": "Calling back about the warehouse process document.",
+        "start_time": "2026-12-16T15:00:00Z",
+        "end_time": "2026-12-16T15:00:17Z"
+      }
+    }
+  ]
+}

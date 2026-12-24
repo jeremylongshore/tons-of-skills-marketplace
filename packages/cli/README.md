@@ -63,9 +63,7 @@ npx @intentsolutionsio/ccpi doctor
 
 ### Search for Plugins
 
-```bash
-npx @intentsolutionsio/ccpi search terraform
-```
+Search on the website: [tonsofskills.com/explore](https://tonsofskills.com/explore/). The CLI has no search of its own.
 
 ## Commands
 
@@ -252,23 +250,7 @@ All checks passed! Your Claude Code setup is healthy.
 
 ### `ccpi search <query>`
 
-Search for plugins in the marketplace.
-
-**Example:**
-
-```bash
-npx @intentsolutionsio/ccpi search terraform
-```
-
-_Note: Search functionality coming soon. For now, visit [tonsofskills.com](https://tonsofskills.com) to browse plugins._
-
-### `ccpi analytics`
-
-View plugin usage analytics (Coming Soon).
-
-**Options:**
-
-- `--json` - Output as JSON
+Does not search. It prints the [website search](https://tonsofskills.com/explore/) link and exits with status 1, so a script cannot mistake it for an empty result.
 
 ### `ccpi marketplace`
 

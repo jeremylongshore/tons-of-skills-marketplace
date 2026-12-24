@@ -34,7 +34,7 @@ ccpi --version
 ccpi --help
 ```
 
-Node.js 22+ is required by the standalone package. Repository commands require Node 22.12+. A global install or `npx` invocation executes package code; choose the package version and trust boundary deliberately.
+Node.js 22+ is required by the standalone package. Repository commands require Node 22.23.4+. A global install or `npx` invocation executes package code; choose the package version and trust boundary deliberately.
 
 ## Guided marketplace workflows
 
@@ -98,14 +98,13 @@ ccpi doctor --json
 
 Doctor inspects its implemented environment, directory, registry, and catalog checks. It does not authenticate a user's account or prove runtime tool enforcement. `--fix` allows supported repairs such as directory creation and catalog refresh; review the intended paths before allowing those writes.
 
-### search and analytics
+### search
 
 ```bash
 ccpi search terraform
-ccpi analytics
 ```
 
-Both commands are currently placeholders that print coming-soon messages. They do not implement fuzzy ranking, usage analysis, or the fictional result tables found in older versions of this page. Use [Explore](/explore) and [Skills](/skills) for the shipped website search.
+This command does not search. It prints a link to the website search and exits with status 1. There is no `ccpi analytics` command. Use [Explore](/explore) and [Skills](/skills) for the shipped website search.
 
 ## Authoring validation
 

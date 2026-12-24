@@ -18,7 +18,7 @@ Thank you for your interest in contributing to the Claude Code Plugins marketpla
 > - The self-declared config surface (`required_environment_variables`, `metadata.intent-solutions.config`)
 > - Source citations for every field — Anthropic's [skills docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [Claude Code skills](https://code.claude.com/docs/en/skills), [AgentSkills.io spec](https://agentskills.io/specification), and the [anthropics/skills reference implementation](https://github.com/anthropics/skills).
 >
-> If your submission deviates from the spec, the validator will flag it and the PR Pre-screen workflow will request changes before a human looks at it. Reading the spec up front saves a round-trip.
+> If your submission deviates from the spec, the validator will flag it in the pull request's checks before a human looks at it. Reading the spec up front saves a round-trip.
 
 ## Before You Submit — Read This
 
@@ -43,7 +43,7 @@ At Intent Solutions we ship the full-fledged capability. We don't publish half-i
   python3 scripts/validate-skills-schema.py --marketplace --verbose plugins/<category>/<name>/
   ```
 
-- If any of this fails, the **PR Pre-screen workflow** ([runbook](../000-docs/265-DR-GUID-pr-prescreen-system.md)) posts a structured review comment on your PR with the exact validator findings + a short summary — but only when changes are needed (`CHANGES_REQUESTED` / `HARD_BLOCK`). A passing pre-screen sets an advisory `prescreen-grade` commit status and stays silent. A human maintainer follows up either way.
+- If any of this fails, the pull request's checks fail too: open the failed check to read the exact validator findings. The PR Pre-screen workflow ([runbook](../000-docs/265-DR-GUID-pr-prescreen-system.md)) also grades your change, but its status and comment are switched off, so look at the check results. A human maintainer follows up either way.
 
 ### "But I just want to submit a small skill"
 
