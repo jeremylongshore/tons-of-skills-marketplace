@@ -1,10 +1,9 @@
 ---
 name: fathom-upgrade-migration
-description: 'Handle Fathom API changes and version migrations.
-
-  Trigger with phrases like "upgrade fathom", "fathom api changes", "fathom migration".
-
-  '
+description: |
+  Detect Fathom response field changes, convert flat transcripts to speaker segments, and test the new version in staging with a rollback path.
+  Use when a Fathom API change breaks or threatens an integration.
+  Trigger with "Fathom API changed", "migrate Fathom transcripts".
 allowed-tools: Read, Write, Edit, Grep
 version: 1.6.0
 license: MIT

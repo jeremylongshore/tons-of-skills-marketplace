@@ -1,12 +1,10 @@
 ---
 name: fondo-sdk-patterns
-description: 'Build internal tools that consume Fondo financial data exports with
-
-  typed parsers, QuickBooks integration, and financial modeling patterns.
-
-  Trigger: "fondo data patterns", "fondo integration", "fondo QuickBooks sync".
-
-  '
+description: |
+  Build a typed TypeScript client for Fondo data with error wrapping, a query builder, response
+  types and test mocks.
+  Use when creating an internal tool that reads transactions or R&D credit data.
+  Trigger with "fondo typescript client", "fondo api wrapper", "fondo data types".
 allowed-tools: Read, Write, Edit
 version: 1.6.0
 license: MIT
