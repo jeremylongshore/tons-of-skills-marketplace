@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2843,
+        "A": 2851,
         "B": 160,
         "C": 123,
         "D": 154,
         "F": 4
       },
-      "rows": 3284
+      "rows": 3292
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2784
+        "raw_tracked_plugin_skill_files": 2792
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 433,
+        "distinct_names": 434,
         "duplicate_names": [],
-        "entries": 433
+        "entries": 434
       }
     },
     "3": {
@@ -80,28 +80,28 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 754,
+          "fully_compliant_surfaces": 755,
           "terminal_denominator": {
             "agents": 366,
-            "files": 950,
+            "files": 951,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 584
+            "plugin_manifests": 585
           },
           "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2055,
+          "fully_compliant_surfaces": 2064,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4604,
+            "files": 4613,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 584,
-            "skills": 3284
+            "plugin_manifests": 585,
+            "skills": 3292
           },
-          "validated_plugin_manifests": 592,
-          "validator_reported_mixed_denominator_percent": 44.6
+          "validated_plugin_manifests": 593,
+          "validator_reported_mixed_denominator_percent": 44.7
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2843,
+            "A": 2851,
             "B": 160,
             "C": 123,
             "D": 154,
             "F": 4
           },
-          "rows": 3284
+          "rows": 3292
         }
       }
     },
@@ -129,9 +129,9 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.1,
+        "average_score": 92.2,
         "grade_distribution": {
-          "A": 2843,
+          "A": 2851,
           "B": 160,
           "C": 123,
           "D": 154,
@@ -144,7 +144,7 @@
           "D": 4.7,
           "F": 0.1
         },
-        "rows": 3284
+        "rows": 3292
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3284
+        "skill_summary_rows": 3292
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3284,
+        "skill_rows": 3292,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3273,
+        "declared": 3281,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3284,
+        "rows": 3292,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 473,
+        "distinct_values": 481,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -518,6 +518,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server works on every plan"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; API version, dependency, metadata, and production changes require code and Salesforce platform owner approval"
           },
           {
@@ -566,6 +570,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; agent prompts spend AI credits, and the MCP tools work on every plan"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; application deployment and production Salesforce traffic require platform, release, and org owner approval"
           },
           {
@@ -575,6 +583,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; apply mode requires authorized source/destination access and migration-owner approval"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; apply mode requires write access to the target Taskade project"
           },
           {
             "count": 1,
@@ -715,6 +727,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; deployment and live generation require explicit approval"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; deployment needs a hosting platform with a secret store and HTTPS ingress"
           },
           {
             "count": 1,
@@ -870,6 +886,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; live analysis requires sanitized Taskade response headers"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; live async submission, polling, schedules, and downstream notifications require account and system-owner approval"
           },
           {
@@ -947,6 +967,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; live reproduction and archive access require an authorized key and may affect allowance"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; live reproduction requires a Taskade token"
           },
           {
             "count": 1,
@@ -1274,6 +1298,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; the live probe requires a Taskade personal access token or OAuth access token"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; the same MCP server also works in Claude Desktop, Cursor, Windsurf, and OpenAI Codex CLI. Requires the mnemos binary on PATH — run mnemos init to wire the MCP server and mnemos doctor to verify."
           },
           {
@@ -1295,6 +1323,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; verification may require secret-store and Together AI project access"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; webhook registration and webhook triggers need the Taskade Pro plan or higher and public HTTPS ingress"
           },
           {
             "count": 1,
@@ -2552,7 +2584,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2394
+            "value": 2402
           },
           {
             "cohort": "curriculum",
@@ -2560,15 +2592,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2400
+            "value": 2408
           },
           {
             "cohort": "graded",
-            "value": 3284
+            "value": 3292
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2693
+            "value": 2701
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3817,17 +3849,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-170.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "header_total_skills": 2707,
-        "run_id": 169,
+        "dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
+        "header_total_skills": 2715,
+        "run_id": 170,
         "skill_row_delta": 0,
-        "skill_rows": 2707,
+        "skill_rows": 2715,
         "target_skill_row_delta": 0
       }
     },
@@ -3838,32 +3870,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-169.json"
+        "freshie/reports/run-delta-170.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3284,
-        "export_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "export_run_id": 169,
-        "grades_csv_rows": 3284,
-        "grades_csv_sha256": "7821223c00f60c21646ccabced315e10b89c3ef4fc7b07d7ec0b345cb0626af1",
+        "compliance_rows": 3292,
+        "export_dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
+        "export_run_id": 170,
+        "grades_csv_rows": 3292,
+        "grades_csv_sha256": "eab11b14eeee84b438718805a3da50a36db2ee1e0f1baec49fe0dbade9fa522a",
         "histogram_grades": {
-          "A": 2843,
+          "A": 2851,
           "B": 160,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3284,
+        "histogram_total": 3292,
         "immutable_grade_counts": {
-          "A": 2843,
+          "A": 2851,
           "B": 160,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "inventory_run_id": 169,
+        "inventory_dolt_commit": "if64pmr8u134bdfs847afub4h2odb2i0",
+        "inventory_run_id": 170,
         "target_lag_runs": 0
       }
     },
@@ -3873,7 +3905,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-170.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3887,7 +3919,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 169,
+        "current_run_id": 170,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3911,7 +3943,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-170.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4118,9 +4150,9 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.23,
+        "adoption_percent": 3.22,
         "curated_copies": 77,
-        "plugin_skill_rows": 2784,
+        "plugin_skill_rows": 2792,
         "source_eval_specs": 90,
         "tracked_eval_specs": 167
       }
