@@ -5,7 +5,7 @@ description: |
   Use when correlating errors with logs or traces.
   Trigger with "connect Sentry to Datadog", "Sentry event ID in logs".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*), Bash(npx:*), Bash(pip:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

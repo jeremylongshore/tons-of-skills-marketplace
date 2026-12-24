@@ -10,7 +10,7 @@ description: 'Production-ready Retell AI SDK patterns for voice agent applicatio
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

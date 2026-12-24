@@ -5,7 +5,7 @@ description: |
   Use when Fathom seat, storage or API costs are climbing.
   Trigger with "reduce Fathom costs", "audit Fathom seats".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

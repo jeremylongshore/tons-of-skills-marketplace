@@ -5,7 +5,7 @@ description: >-
   timers and a custom event bus; fix listener leaks. Use when a plugin must react to file or pane
   changes. Trigger with "obsidian file change event", "obsidian workspace events", "registerEvent".
 allowed-tools: Read, Write, Edit
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

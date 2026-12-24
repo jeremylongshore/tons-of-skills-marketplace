@@ -5,7 +5,7 @@ description: >-
   check call status and transcript. Use when trying Retell AI for the first time. Trigger with
   "retell hello world", "first retell agent", "make a retell test call".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

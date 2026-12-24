@@ -12,7 +12,7 @@ description: 'Respond to Figma API outages, auth failures, and rate limit incide
 
   '
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

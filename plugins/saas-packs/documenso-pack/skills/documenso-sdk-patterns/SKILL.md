@@ -6,7 +6,7 @@ description: |
   Use when creating or refactoring code that sends documents for signature.
   Trigger with "documenso sdk patterns", "documenso retry", "mock documenso in tests".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

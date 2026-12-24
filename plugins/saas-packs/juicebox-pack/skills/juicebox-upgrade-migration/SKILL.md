@@ -6,7 +6,7 @@ description: 'Plan Juicebox SDK upgrades.
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

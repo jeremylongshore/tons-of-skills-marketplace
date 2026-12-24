@@ -13,7 +13,7 @@ description: 'Upgrade Sentry SDK versions and migrate breaking API changes.
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Bash(pip:*), Bash(node:*),
   Grep, Glob
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

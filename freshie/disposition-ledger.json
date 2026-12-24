@@ -21,9 +21,9 @@
   "counts": {
     "AUTO-MIGRATE": 0,
     "CERTIFY": 0,
-    "CERTIFY-PENDING-EVIDENCE": 2907,
+    "CERTIFY-PENDING-EVIDENCE": 2908,
     "CERTIFY-UPSTREAM": 0,
-    "DEEP-REMEDIATE": 1,
+    "DEEP-REMEDIATE": 0,
     "QUARANTINE": 393
   },
   "artifacts": [
@@ -24668,13 +24668,11 @@
       "path": "plugins/saas-packs/obsidian-pack/skills/obsidian-reference-architecture/SKILL.md",
       "grade": "B",
       "score": 85,
-      "diagnostics": [
-        "[body] SKILL.md body has 501 lines — exceeds Anthropic 500-line limit. Extract to references/"
-      ],
-      "disposition": "DEEP-REMEDIATE",
-      "gate": "G4",
+      "diagnostics": [],
+      "disposition": "CERTIFY-PENDING-EVIDENCE",
+      "gate": "G7",
       "reason_codes": [
-        "NON_STRUCTURAL_VALIDATION_FAILURE"
+        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
       ]
     },
     {

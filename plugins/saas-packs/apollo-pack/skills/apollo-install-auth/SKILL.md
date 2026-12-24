@@ -6,7 +6,7 @@ description: |
   Use when adding Apollo to a project or fixing a 401 or 403 key error.
   Trigger with "set up apollo api", "apollo api key", "apollo 401".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

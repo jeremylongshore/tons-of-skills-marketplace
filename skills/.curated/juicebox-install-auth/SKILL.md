@@ -5,7 +5,7 @@ description: >-
   and 429 replies. Use when setting up Juicebox people search or replacing a key. Trigger with
   "install juicebox", "setup juicebox", "juicebox api key invalid".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -7,7 +7,7 @@ description: |
   Trigger with "customer.io staging", "customer.io environments", "separate customer.io
   workspaces".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(kubectl:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

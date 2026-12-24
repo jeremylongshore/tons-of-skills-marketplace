@@ -6,7 +6,7 @@ description: |
   Use when building containers or serverless handlers for production.
   Trigger with "deploy deepgram", "deepgram docker", "deepgram lambda", "deepgram kubernetes".
 allowed-tools: Read, Write, Edit, Bash(docker:*), Bash(kubectl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

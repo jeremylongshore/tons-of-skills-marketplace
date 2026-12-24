@@ -5,7 +5,7 @@ description: |
   Use when analyzing meeting load or pulling follow-ups out of Fathom.
   Trigger with "export my Fathom meetings", "extract Fathom action items".
 allowed-tools: Read, Write, Edit, Bash(python3:*), Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

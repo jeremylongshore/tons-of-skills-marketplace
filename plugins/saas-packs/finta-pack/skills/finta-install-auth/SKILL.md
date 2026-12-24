@@ -12,7 +12,7 @@ description: 'Set up Finta fundraising CRM account and configure integrations.
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

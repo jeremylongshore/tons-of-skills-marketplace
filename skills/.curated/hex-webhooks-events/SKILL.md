@@ -5,7 +5,7 @@ description: |
   Use when a finished Hex run should notify Slack or start other work.
   Trigger with "Hex webhook", "notify me when a Hex run finishes".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: |
   Use when API calls slow down requests or need a latency check.
   Trigger with "customer.io slow", "customer.io latency", "speed up customer.io calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

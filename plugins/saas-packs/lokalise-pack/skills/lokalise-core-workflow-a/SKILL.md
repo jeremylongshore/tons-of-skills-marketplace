@@ -13,7 +13,7 @@ description: 'Execute Lokalise primary workflow: Upload source files and manage 
 
   '
 allowed-tools: Read, Write, Edit, Bash(lokalise2:*), Bash(npm:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

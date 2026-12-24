@@ -5,7 +5,7 @@ description: |
   Use when making a first Hex API call.
   Trigger with "Hex hello world", "test my Hex API token".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

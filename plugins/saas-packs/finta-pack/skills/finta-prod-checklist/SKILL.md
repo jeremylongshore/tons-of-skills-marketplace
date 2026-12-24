@@ -5,7 +5,7 @@ description: >-
   alerts, canary and rollback. Use when launching a Finta integration ahead of a fundraising round.
   Trigger with "finta go-live checklist", "finta production ready", "launch finta integration".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

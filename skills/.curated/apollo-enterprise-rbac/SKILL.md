@@ -12,7 +12,7 @@ description: 'Enterprise role-based access control for Apollo.io.
 
   '
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

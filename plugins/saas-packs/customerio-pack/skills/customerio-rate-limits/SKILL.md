@@ -6,7 +6,7 @@ description: |
   Use when fixing 429 errors or running a bulk user import.
   Trigger with "customer.io rate limit", "customer.io 429", "customer.io bulk import".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

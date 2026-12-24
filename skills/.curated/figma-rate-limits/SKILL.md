@@ -5,7 +5,7 @@ description: >-
   the Figma REST API, and monitor request volume. Use when Figma calls return 429 or a sync job is
   throttled. Trigger with "figma 429", "figma rate limit", "figma api throttling".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

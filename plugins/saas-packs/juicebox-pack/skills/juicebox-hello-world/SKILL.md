@@ -5,7 +5,7 @@ description: >-
   and a contact lookup. Use when trying Juicebox for the first time or confirming a new key returns
   results. Trigger with "juicebox hello world", "first people search", "test juicebox".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

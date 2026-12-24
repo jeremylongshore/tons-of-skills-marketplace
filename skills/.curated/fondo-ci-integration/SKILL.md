@@ -6,7 +6,7 @@ description: |
   Use when testing filing-deadline logic in CI.
   Trigger with "fondo ci", "fondo github actions", "test fondo integration".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

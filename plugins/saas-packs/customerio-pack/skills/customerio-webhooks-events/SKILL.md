@@ -6,7 +6,7 @@ description: |
   Use when tracking deliveries, opens, clicks or complaints.
   Trigger with "customer.io webhook", "customer.io bounces", "customer.io events to bigquery".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

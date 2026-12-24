@@ -5,7 +5,7 @@ description: >-
   investors and integrations, with no investor details. Use when a Finta sync fails or support needs evidence.
   Trigger with "debug finta", "finta support bundle", "finta investors not syncing".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: |
   Use when deciding whether a Fathom integration is ready for production.
   Trigger with "Fathom go-live checklist", "is my Fathom integration ready".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

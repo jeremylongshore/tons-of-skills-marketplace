@@ -6,7 +6,7 @@ description:
   with "sentry pii scrubbing", "sentry data privacy", "sentry gdpr", "sentry retention" or "sentry deletion
   review".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

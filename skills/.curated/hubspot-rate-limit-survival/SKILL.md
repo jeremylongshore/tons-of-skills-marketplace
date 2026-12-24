@@ -5,7 +5,7 @@ description: >-
   stop low-priority work near the daily cap. Use when a sync hits 429s or burns the daily quota.
   Trigger with "hubspot 429", "hubspot daily limit", "hubspot batch api".
 allowed-tools: Read, Bash(curl:*), Bash(jq:*), Bash(python3:*)
-version: 2.9.0
+version: 2.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 compatibility: Designed for Claude Code

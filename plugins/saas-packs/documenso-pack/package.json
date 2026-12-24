@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/documenso-pack",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Claude Code skill pack for Documenso - 24 skills covering open-source document signing platform",
   "main": "README.md",
   "type": "module",

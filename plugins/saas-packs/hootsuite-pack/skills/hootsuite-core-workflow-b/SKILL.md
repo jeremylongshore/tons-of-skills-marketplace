@@ -5,7 +5,7 @@ description: |
   Use when shortening campaign links or reviewing what was sent.
   Trigger with "shorten a link with Hootsuite", "list sent Hootsuite posts".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

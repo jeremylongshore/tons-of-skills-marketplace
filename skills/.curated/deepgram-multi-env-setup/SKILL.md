@@ -6,7 +6,7 @@ description: |
   Use when isolating keys and projects by environment.
   Trigger with "deepgram staging", "deepgram environments", "separate deepgram keys".
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: 'Automate Finta data export and reporting in CI pipelines.
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

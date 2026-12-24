@@ -6,7 +6,7 @@ description: |
   Use when adding CI against a dedicated test workspace.
   Trigger with "customer.io ci", "customer.io github actions", "test customer.io in CI".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(gh:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -16,11 +16,11 @@
     "values": {
       "a_error_total": 23,
       "a_failing": 7,
-      "ab_error_total": 163,
-      "ab_failing": 20,
-      "b_failing": 13,
-      "error_files": 277,
-      "error_total": 2791,
+      "ab_error_total": 162,
+      "ab_failing": 19,
+      "b_failing": 12,
+      "error_files": 276,
+      "error_total": 2790,
       "grade_distribution": {
         "A": 2942,
         "B": 78,
@@ -90,7 +90,7 @@
           "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
-          "error_total_all_validated_surfaces": 3022,
+          "error_total_all_validated_surfaces": 3021,
           "fully_compliant_surfaces": 2065,
           "terminal_denominator": {
             "agents": 366,
@@ -106,11 +106,11 @@
         "skill_rows": {
           "a_error_total": 23,
           "a_failing": 7,
-          "ab_error_total": 163,
-          "ab_failing": 20,
-          "b_failing": 13,
-          "error_files": 277,
-          "error_total": 2791,
+          "ab_error_total": 162,
+          "ab_failing": 19,
+          "b_failing": 12,
+          "error_files": 276,
+          "error_total": 2790,
           "grade_distribution": {
             "A": 2942,
             "B": 78,
@@ -156,10 +156,10 @@
       "values": {
         "a_error_total": 23,
         "a_failing": 7,
-        "ab_error_total": 163,
-        "ab_failing": 20,
-        "b_error_total": 140,
-        "b_failing": 13,
+        "ab_error_total": 162,
+        "ab_failing": 19,
+        "b_error_total": 139,
+        "b_failing": 12,
         "certified_target": 0,
         "skill_summary_rows": 3301
       }
@@ -183,14 +183,14 @@
       "target_status": "fail",
       "values": {
         "affected_skills": 273,
-        "all_skill_error_occurrences": 2791,
+        "all_skill_error_occurrences": 2790,
         "measurement_schema_version": 1,
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
-        "other_skill_error_occurrences": 577,
+        "other_skill_error_occurrences": 576,
         "skill_rows": 3301,
         "structural_occurrences": 2214,
-        "structural_share_of_skill_errors_pct": 79.3264,
+        "structural_share_of_skill_errors_pct": 79.3548,
         "target": 0,
         "target_met": false,
         "unique_structural_triples": 846,

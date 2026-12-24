@@ -6,7 +6,7 @@ description: |
   Use when a transcription bill grows or a workload needs a price estimate.
   Trigger with "reduce deepgram cost", "deepgram billing", "estimate deepgram price".
 allowed-tools: Read, Write, Edit, Bash(ffmpeg:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

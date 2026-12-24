@@ -7,7 +7,7 @@ description: |
   Trigger with "customer.io circuit breaker", "customer.io outage handling", "customer.io retry
   queue".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

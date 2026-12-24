@@ -5,7 +5,7 @@ description: |
   Use when post-meeting notes must reach CRM records.
   Trigger with "Fathom CRM sync", "draft a Fathom follow-up email".
 allowed-tools: Read, Write, Edit, Bash(python3:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

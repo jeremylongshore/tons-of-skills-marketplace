@@ -6,7 +6,7 @@ description: |
   Trigger with "Sentry staging setup", "separate Sentry DSN per environment".
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(npm:*), Bash(npx:*), Bash(node:*),
   Bash(sentry-cli:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

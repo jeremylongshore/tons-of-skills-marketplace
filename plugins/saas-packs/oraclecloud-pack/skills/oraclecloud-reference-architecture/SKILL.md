@@ -6,7 +6,7 @@ description: >-
   Azure concepts. Trigger with "oci architecture", "oci 3 tier", "oci vcn design".
 allowed-tools: Read, Write, Edit, Bash(oci:*), Bash(python3:*), Bash(terraform:*),
   Grep
-version: 1.8.0
+version: 1.9.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

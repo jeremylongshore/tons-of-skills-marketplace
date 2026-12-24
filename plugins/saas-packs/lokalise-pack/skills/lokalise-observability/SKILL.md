@@ -13,7 +13,7 @@ description: 'Set up comprehensive observability for Lokalise integrations with 
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Bash(npm:*)
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: "Retell AI load scale \u2014 AI voice agent and phone call automati
   \ with phrases like \"retell load scale\", \"retellai-load-scale\", \"voice agent\"\
   .\n"
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

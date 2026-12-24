@@ -5,7 +5,7 @@ description: |
   Use when structuring Hootsuite integration code.
   Trigger with "Hootsuite Python client", "Hootsuite TypeScript types".
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

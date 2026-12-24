@@ -5,7 +5,7 @@ description: |
   Use when an app sends millions of events a day or instrumentation adds latency.
   Trigger with "scale Sentry", "load test Sentry overhead".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*), Bash(npx:*), Bash(k6:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: |
   Use when bulk transcript downloads are slow or time out.
   Trigger with "speed up Fathom sync", "cache Fathom transcripts".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

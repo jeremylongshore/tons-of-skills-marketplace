@@ -5,7 +5,7 @@ description: >-
   pull request changes asset config, and validate the token CSS. Use when automating Figma in CI.
   Trigger with "figma github actions", "sync figma tokens in CI", "automate figma icon export".
 allowed-tools: Read, Write, Edit, Bash(gh:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

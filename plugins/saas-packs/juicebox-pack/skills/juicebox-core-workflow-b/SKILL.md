@@ -5,7 +5,7 @@ description: >-
   skill density by region and export CSV. Use when a basic people search is not enough. Trigger with
   "compare talent pools", "skill density by region", "juicebox analysis".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: |
   Use when debugging a lost bank connection, sync gap or R&D credit mismatch.
   Trigger with "fondo debug", "fondo support ticket", "fondo sync not working".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -5,7 +5,7 @@ description: >-
   and test the connection. Use when starting a MaintainX integration or fixing 401 and 403 errors.
   Trigger with "install maintainx", "maintainx api key", "maintainx auth".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Bash(curl:*), Grep
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

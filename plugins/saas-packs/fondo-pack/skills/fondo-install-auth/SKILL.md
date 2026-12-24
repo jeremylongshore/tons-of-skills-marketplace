@@ -6,7 +6,7 @@ description: |
   Use when onboarding a US startup or fixing an expired OAuth link.
   Trigger with "set up fondo", "connect gusto to fondo", "fondo reconnect bank".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

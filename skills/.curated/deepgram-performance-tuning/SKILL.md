@@ -6,7 +6,7 @@ description: |
   Use when transcription is slow or many files are queued.
   Trigger with "deepgram slow", "speed up deepgram", "deepgram batch transcription".
 allowed-tools: Read, Write, Edit, Bash(ffmpeg:*), Bash(ffprobe:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

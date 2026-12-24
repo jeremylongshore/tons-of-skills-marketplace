@@ -5,7 +5,7 @@ description: >-
   staging with a canary and rollback. Use when a Finta update changes the fields an integration
   reads. Trigger with "finta upgrade", "finta migration", "finta api changed".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

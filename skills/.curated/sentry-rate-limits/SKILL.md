@@ -6,7 +6,7 @@ description: |
   Trigger with "reduce Sentry events", "Sentry quota exceeded".
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(curl:*), Bash(node:*), Bash(python3:*),
   Bash(pip:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

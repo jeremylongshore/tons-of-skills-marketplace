@@ -5,7 +5,7 @@ description: >-
   and per-site routing, with failure modes to review. Use when connecting MaintainX to ERP, sensor
   or data systems. Trigger with "maintainx architecture", "sync maintainx with erp".
 allowed-tools: Read, Write, Edit
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
