@@ -5,17 +5,17 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 431,
-    "totalSkills": 2701,
+    "totalPlugins": 432,
+    "totalSkills": 2710,
     "totalCommands": 82,
-    "pluginsWithSkills": 397,
+    "pluginsWithSkills": 398,
     "byCategory": {
       "productivity": 28,
       "security": 28,
       "testing": 28,
       "ai-agency": 9,
       "ai-ml": 36,
-      "mcp": 17,
+      "mcp": 18,
       "packages": 5,
       "performance": 25,
       "devops": 36,
@@ -11696,6 +11696,36 @@
       "author": {
         "name": "Bitclick",
         "url": "https://github.com/bitclick-solution"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "publora",
+      "name": "publora",
+      "displayName": "publora",
+      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
+      "version": "1.0.10",
+      "category": "mcp",
+      "keywords": [
+        "publora",
+        "social-media",
+        "scheduling",
+        "mcp",
+        "linkedin",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "hasSkills": true,
+      "skillCount": 9,
+      "commandCount": 0,
+      "installCommand": "/plugin install publora@claude-code-plugins-plus",
+      "sourcePath": "./plugins/mcp/publora",
+      "isFeatured": false,
+      "author": {
+        "name": "Publora",
+        "url": "https://publora.com",
+        "email": "support@publora.com"
       },
       "type": "instruction-plugin"
     }
