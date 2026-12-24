@@ -22,13 +22,13 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2843,
+        "A": 2860,
         "B": 160,
         "C": 123,
         "D": 154,
         "F": 4
       },
-      "rows": 3284
+      "rows": 3301
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2784
+        "raw_tracked_plugin_skill_files": 2801
       }
     },
     "2": {
@@ -53,9 +53,9 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "distinct_names": 433,
+        "distinct_names": 435,
         "duplicate_names": [],
-        "entries": 433
+        "entries": 435
       }
     },
     "3": {
@@ -80,28 +80,28 @@
       "values": {
         "agent_lane": {
           "error_total_all_validated_surfaces": 230,
-          "fully_compliant_surfaces": 754,
+          "fully_compliant_surfaces": 756,
           "terminal_denominator": {
             "agents": 366,
-            "files": 950,
+            "files": 952,
             "label": "agents_plus_plugin_manifests",
-            "plugin_manifests": 584
+            "plugin_manifests": 586
           },
           "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3022,
-          "fully_compliant_surfaces": 2053,
+          "fully_compliant_surfaces": 2065,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4604,
+            "files": 4623,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
-            "plugin_manifests": 584,
-            "skills": 3284
+            "plugin_manifests": 586,
+            "skills": 3301
           },
-          "validated_plugin_manifests": 592,
-          "validator_reported_mixed_denominator_percent": 44.6
+          "validated_plugin_manifests": 594,
+          "validator_reported_mixed_denominator_percent": 44.7
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2843,
+            "A": 2860,
             "B": 160,
             "C": 123,
             "D": 154,
             "F": 4
           },
-          "rows": 3284
+          "rows": 3301
         }
       }
     },
@@ -129,9 +129,9 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.1,
+        "average_score": 92.2,
         "grade_distribution": {
-          "A": 2843,
+          "A": 2860,
           "B": 160,
           "C": 123,
           "D": 154,
@@ -139,12 +139,12 @@
         },
         "grade_percentages": {
           "A": 86.6,
-          "B": 4.9,
+          "B": 4.8,
           "C": 3.7,
           "D": 4.7,
           "F": 0.1
         },
-        "rows": 3284
+        "rows": 3301
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 140,
         "b_failing": 13,
         "certified_target": 0,
-        "skill_summary_rows": 3284
+        "skill_summary_rows": 3301
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 577,
-        "skill_rows": 3284,
+        "skill_rows": 3301,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3264,
         "target": 0,
@@ -199,7 +199,7 @@
           "E-MISSING-REQUIRED-SECTION": 266
         },
         "validator_schema_version": "4.1.0",
-        "validator_sha256": "90ecb6357caf2a435a27561895827cd53800e666295b629a2f9c66e022d43350"
+        "validator_sha256": "cde16cf7b7a6afd133bc953c216d4527b5cac4278453e353efe8216c6b573894"
       }
     },
     "8": {
@@ -251,7 +251,7 @@
       "status": "measured",
       "target_status": "pass",
       "values": {
-        "candidate_count": 35,
+        "candidate_count": 36,
         "mismatch_count": 0,
         "mismatch_paths": []
       }
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3273,
+        "declared": 3290,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3284,
+        "rows": 3301,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 473,
+        "distinct_values": 483,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -442,6 +442,14 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key); if its tools are not available yet, add it with the command claude mcp add --transport http publora https://mcp.publora.com/mcp. Requires a Publora account with the target social account connected; X posting needs a paid Publora plan (X is not on the free Starter plan)."
+          },
+          {
+            "count": 8,
+            "value": "Designed for Claude Code with the Publora MCP server (https://mcp.publora.com/mcp, OAuth sign-in or an API key); if its tools are not available yet, add it with the command claude mcp add --transport http publora https://mcp.publora.com/mcp. Requires a Publora account with the target social account connected; the free Starter plan includes MCP access."
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code with the x-bug-triage-plugin MCP server; current lookup tools are offline contract stubs and do not query GitHub, on-call, or service catalogs."
           },
           {
@@ -518,6 +526,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; API calls need a Taskade account, and the hosted MCP server works on every plan"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; API version, dependency, metadata, and production changes require code and Salesforce platform owner approval"
           },
           {
@@ -566,6 +578,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; agent prompts spend AI credits, and the MCP tools work on every plan"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; application deployment and production Salesforce traffic require platform, release, and org owner approval"
           },
           {
@@ -575,6 +591,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; apply mode requires authorized source/destination access and migration-owner approval"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; apply mode requires write access to the target Taskade project"
           },
           {
             "count": 1,
@@ -715,6 +735,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; deployment and live generation require explicit approval"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; deployment needs a hosting platform with a secret store and HTTPS ingress"
           },
           {
             "count": 1,
@@ -870,6 +894,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; live analysis requires sanitized Taskade response headers"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; live async submission, polling, schedules, and downstream notifications require account and system-owner approval"
           },
           {
@@ -947,6 +975,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; live reproduction and archive access require an authorized key and may affect allowance"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; live reproduction requires a Taskade token"
           },
           {
             "count": 1,
@@ -1230,14 +1262,6 @@
           },
           {
             "count": 1,
-            "value": "Designed for Claude Code; ships with the bobs-big-brain (governed-brain) plugin, which auto-wires the governed-brain MCP server. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
-          },
-          {
-            "count": 1,
-            "value": "Designed for Claude Code; ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
-          },
-          {
-            "count": 1,
             "value": "Designed for Claude Code; submission requires network access, a project key, training data, and funded Together AI usage"
           },
           {
@@ -1282,6 +1306,10 @@
           },
           {
             "count": 1,
+            "value": "Designed for Claude Code; the live probe requires a Taskade personal access token or OAuth access token"
+          },
+          {
+            "count": 1,
             "value": "Designed for Claude Code; the same MCP server also works in Claude Desktop, Cursor, Windsurf, and OpenAI Codex CLI. Requires the mnemos binary on PATH — run mnemos init to wire the MCP server and mnemos doctor to verify."
           },
           {
@@ -1303,6 +1331,10 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; verification may require secret-store and Together AI project access"
+          },
+          {
+            "count": 1,
+            "value": "Designed for Claude Code; webhook registration and webhook triggers need the Taskade Pro plan or higher and public HTTPS ingress"
           },
           {
             "count": 1,
@@ -2178,6 +2210,14 @@
           },
           {
             "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name (brain_search) because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Works in both modes: local (in-process, needs qmd on PATH) and team (proxies to your team brain when TEAMKB_API_URL is set). Same brain_search either way."
+          },
+          {
+            "count": 1,
+            "value": "Tested in Claude Code. Other agent hosts that load SKILL.md and the governed-brain MCP server are MCP-compatible but untested; the body names tools by their bare name because hosts prefix MCP tools differently. Ships with the governed-second-brain plugin. Local mode governs in-process and requires qmd 2.x on PATH for search refresh. Team mode proxies to an authenticated team brain when TEAMKB_API_URL, TEAMKB_API_TOKEN, and TEAMKB_TENANT_ID are configured."
+          },
+          {
+            "count": 1,
             "value": "The live lane requires a protected environment and dedicated low-privilege test user; forked code must never receive secrets."
           },
           {
@@ -2552,7 +2592,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2394
+            "value": 2402
           },
           {
             "cohort": "curriculum",
@@ -2560,15 +2600,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2400
+            "value": 2408
           },
           {
             "cohort": "graded",
-            "value": 3284
+            "value": 3301
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2693
+            "value": 2710
           }
         ],
         "distinct_numeric_answers": 5,
@@ -2629,10 +2669,10 @@
       "source": ["sources.lock.json", "sources.yaml"],
       "status": "measured",
       "values": {
-        "lock_keys": 46,
+        "lock_keys": 47,
         "lock_only": [],
         "target_equal": true,
-        "yaml_keys": 46,
+        "yaml_keys": 47,
         "yaml_only": []
       }
     },
@@ -2664,6 +2704,7 @@
         "plugins/mcp/dolt-mcp-vcs/.source.json",
         "plugins/mcp/governed-second-brain/.source.json",
         "plugins/mcp/pr-to-spec/.source.json",
+        "plugins/mcp/publora/.source.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/slack-channel/.source.json",
         "plugins/mcp/x-bug-triage/.source.json",
@@ -2685,17 +2726,17 @@
       ],
       "status": "measured",
       "values": {
-        "mirrors_shipping_license_text": 41,
+        "mirrors_shipping_license_text": 42,
         "missing_license_text": [],
-        "provenance_marked_mirrors": 41,
-        "target_shipping_license_text": 41
+        "provenance_marked_mirrors": 42,
+        "target_shipping_license_text": 42
       }
     },
     "29": {
       "cohort": "provenance-marked mirrors",
       "dimension": "Mirror SKILL.md contradicting upstream license",
       "measured_proxy": {
-        "local_source_records_with_parseable_json": 41
+        "local_source_records_with_parseable_json": 42
       },
       "reason_code": "MISSING_PINNED_UPSTREAM_LICENSE_EVIDENCE",
       "reproduce": "pnpm run measure:e1 --row=29 --stdout",
@@ -2727,6 +2768,7 @@
         "plugins/mcp/dolt-mcp-vcs/.source.json",
         "plugins/mcp/governed-second-brain/.source.json",
         "plugins/mcp/pr-to-spec/.source.json",
+        "plugins/mcp/publora/.source.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/slack-channel/.source.json",
         "plugins/mcp/x-bug-triage/.source.json",
@@ -2803,6 +2845,8 @@
         "plugins/mcp/governed-second-brain/package.json",
         "plugins/mcp/pr-to-spec/.source.json",
         "plugins/mcp/pr-to-spec/package.json",
+        "plugins/mcp/publora/.source.json",
+        "plugins/mcp/publora/package.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/servicegraph/package.json",
         "plugins/mcp/slack-channel/.source.json",
@@ -2843,9 +2887,9 @@
       "status": "partial",
       "values": {
         "non_private": [],
-        "private_packages": 41,
-        "repository_package_mirrors": 41,
-        "scoped_packages": 37,
+        "private_packages": 42,
+        "repository_package_mirrors": 42,
+        "scoped_packages": 38,
         "target_publishable": 0
       }
     },
@@ -2903,6 +2947,8 @@
         "plugins/mcp/governed-second-brain/package.json",
         "plugins/mcp/pr-to-spec/.source.json",
         "plugins/mcp/pr-to-spec/package.json",
+        "plugins/mcp/publora/.source.json",
+        "plugins/mcp/publora/package.json",
         "plugins/mcp/servicegraph/.source.json",
         "plugins/mcp/servicegraph/package.json",
         "plugins/mcp/slack-channel/.source.json",
@@ -3047,7 +3093,8 @@
       "cohort": "exact root pins, retained npm registry observation, and coupling workflow",
       "dimension": "Kernel, eval CLI, and harness pins",
       "limitations": [
-        "retained package-registry observation in 000-docs/810-RA-DATA-epic-9-boundary-evidence.json does not match the exact root pins (@intentsolutions/audit-harness: observed 1.3.1, pinned 1.4.0, @intentsolutions/jrig-cli: observed 0.2.0, pinned 0.3.0); capture a new versioned boundary observation without rewriting retained evidence"
+        "retained package-registry observation in 000-docs/810-RA-DATA-epic-9-boundary-evidence.json does not match the exact root pins (@intentsolutions/audit-harness: observed 1.3.1, pinned 1.4.0, @intentsolutions/core: observed 0.10.0, pinned 0.14.0, @intentsolutions/jrig-cli: observed 0.2.0, pinned 0.3.0); capture a new versioned boundary observation without rewriting retained evidence",
+        "the retained package graph does not resolve exactly one pinned core version"
       ],
       "reproduce": "pnpm run measure:e1 --row=38 --stdout",
       "source": [
@@ -3058,7 +3105,7 @@
       ],
       "status": "partial",
       "values": {
-        "one_resolved_core_version": true,
+        "one_resolved_core_version": false,
         "ordering_test_blocking": true,
         "pins": {
           "@intentsolutions/audit-harness": {
@@ -3067,7 +3114,7 @@
           },
           "@intentsolutions/core": {
             "exact": true,
-            "version": "0.10.0"
+            "version": "0.14.0"
           },
           "@intentsolutions/jrig-cli": {
             "exact": true,
@@ -3092,7 +3139,7 @@
       ],
       "reproduce": "pnpm run measure:e1 --row=39 --stdout",
       "source": ["000-docs/810-RA-DATA-epic-9-boundary-evidence.json", "package.json"],
-      "status": "target_met",
+      "status": "stale_evidence",
       "values": {
         "report": {
           "command": "node scripts/kernel-shadow-validation.mjs",
@@ -3128,7 +3175,7 @@
             }
           }
         },
-        "root_kernel_pin": "0.10.0"
+        "root_kernel_pin": "0.14.0"
       }
     },
     "40": {
@@ -3817,17 +3864,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-171.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "header_total_skills": 2707,
-        "run_id": 169,
+        "dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
+        "header_total_skills": 2724,
+        "run_id": 171,
         "skill_row_delta": 0,
-        "skill_rows": 2707,
+        "skill_rows": 2724,
         "target_skill_row_delta": 0
       }
     },
@@ -3838,32 +3885,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-169.json"
+        "freshie/reports/run-delta-171.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3284,
-        "export_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "export_run_id": 169,
-        "grades_csv_rows": 3284,
-        "grades_csv_sha256": "7821223c00f60c21646ccabced315e10b89c3ef4fc7b07d7ec0b345cb0626af1",
+        "compliance_rows": 3301,
+        "export_dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
+        "export_run_id": 171,
+        "grades_csv_rows": 3301,
+        "grades_csv_sha256": "fa4f9cdb6c87144d161ca3eafdb34a925c5099671fe9b6c52beff36263ab9c5a",
         "histogram_grades": {
-          "A": 2843,
+          "A": 2860,
           "B": 160,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3284,
+        "histogram_total": 3301,
         "immutable_grade_counts": {
-          "A": 2843,
+          "A": 2860,
           "B": 160,
           "C": 123,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "be3vv1n7pe9d6bq8chc72hvi6p8vfbt4",
-        "inventory_run_id": 169,
+        "inventory_dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
+        "inventory_run_id": 171,
         "target_lag_runs": 0
       }
     },
@@ -3873,7 +3920,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-171.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3887,7 +3934,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 169,
+        "current_run_id": 171,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3911,7 +3958,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-169.json",
+        "freshie/reports/run-delta-171.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -3949,6 +3996,8 @@
       "reproduce": "pnpm run measure:e1 --row=57 --stdout",
       "source": [
         "plugins/business-tools/excel-analyst-pro/skills/excel-lbo-modeler/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain-save/eval-spec.yaml",
+        "plugins/mcp/governed-second-brain/skills/brain/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/audit-tests/eval-spec.yaml",
         "plugins/productivity/intent-labs-pack/skills/validate-skillmd/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-caios-stage-model/eval-spec.yaml",
@@ -4116,11 +4165,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.16,
+        "adoption_percent": 3.21,
         "curated_copies": 77,
-        "plugin_skill_rows": 2784,
-        "source_eval_specs": 88,
-        "tracked_eval_specs": 165
+        "plugin_skill_rows": 2801,
+        "source_eval_specs": 90,
+        "tracked_eval_specs": 167
       }
     },
     "58": {

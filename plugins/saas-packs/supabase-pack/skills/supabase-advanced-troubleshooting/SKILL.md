@@ -11,7 +11,7 @@ description: |
   contention", "supabase connection leak", "supabase RLS conflict", "supabase
   cold start".
 allowed-tools: Read, Grep, Bash(npx supabase:*), Bash(supabase:*), Bash(curl:*), Bash(psql:*)
-version: 1.56.0
+version: 1.57.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -220,13 +220,16 @@ async function checkSlowQueries(thresholdMs = 1000) {
 }
 
 // Database function:
-// CREATE OR REPLACE FUNCTION get_slow_queries(threshold_ms numeric DEFAULT 1000)
+// CREATE OR REPLACE FUNCTION public.get_slow_queries(threshold_ms numeric DEFAULT 1000)
 // RETURNS TABLE(queryid bigint, avg_ms numeric, calls bigint, query_preview text) AS $$
 //   SELECT queryid, round(mean_exec_time::numeric, 2), calls, left(query, 150)
-//   FROM pg_stat_statements
+//   FROM extensions.pg_stat_statements
 //   WHERE mean_exec_time > threshold_ms AND calls > 10
 //   ORDER BY mean_exec_time DESC LIMIT 10;
-// $$ LANGUAGE sql SECURITY DEFINER;
+// $$ LANGUAGE sql SECURITY DEFINER SET search_path = '';
+// -- Server-only: without this, anyone holding the public key can call it.
+// REVOKE EXECUTE ON FUNCTION public.get_slow_queries(numeric) FROM public, anon, authenticated;
+// GRANT EXECUTE ON FUNCTION public.get_slow_queries(numeric) TO service_role;
 ```
 
 ## Resources

@@ -178,7 +178,7 @@ async function getConnectionStats() {
 }
 
 // Create this function in your database:
-// CREATE OR REPLACE FUNCTION get_connection_stats()
+// CREATE OR REPLACE FUNCTION public.get_connection_stats()
 // RETURNS json AS $$
 //   SELECT json_build_object(
 //     'active', (SELECT count(*) FROM pg_stat_activity WHERE state = 'active'),
@@ -187,7 +187,10 @@ async function getConnectionStats() {
 //     'total', (SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()),
 //     'max', (SELECT setting::int FROM pg_settings WHERE name = 'max_connections')
 //   );
-// $$ LANGUAGE sql SECURITY DEFINER;
+// $$ LANGUAGE sql SECURITY DEFINER SET search_path = '';
+// -- Server-only: without this, anyone holding the public key can call it.
+// REVOKE EXECUTE ON FUNCTION public.get_connection_stats() FROM public, anon, authenticated;
+// GRANT EXECUTE ON FUNCTION public.get_connection_stats() TO service_role;
 ```
 
 ## Step 3 — RLS Debugging, Edge Functions, and Storage

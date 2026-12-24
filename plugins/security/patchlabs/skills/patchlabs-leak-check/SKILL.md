@@ -1,9 +1,9 @@
 ---
 name: patchlabs-leak-check
 description: Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security. Trigger with "does my app leak data", "check my RLS", "is my Lovable app secure", "Supabase security check".
-allowed-tools: Read, Grep, Write, Bash(patchlabs scan:*), Bash(patchlabs headers:*), Bash(uvx --from git+https://github.com/manra399/patchlabs-cli@75217b72a942d4909355f6d53a96a13f47a3a14e patchlabs:*), Bash(pipx run --spec git+https://github.com/manra399/patchlabs-cli@75217b72a942d4909355f6d53a96a13f47a3a14e patchlabs:*), Bash(git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-75217b7), Bash(git -C /tmp/patchlabs-cli-75217b7 checkout -q 75217b72a942d4909355f6d53a96a13f47a3a14e), Bash(env PYTHONPATH=/tmp/patchlabs-cli-75217b7 python3 -m patchlabs_cli:*), Bash(command -v:*)
+allowed-tools: Read, Grep, Write, Bash(patchlabs scan:*), Bash(patchlabs headers:*), Bash(uvx --from git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*), Bash(pipx run --spec git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*), Bash(git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-ad51e8b), Bash(git -C /tmp/patchlabs-cli-ad51e8b checkout -q ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f), Bash(env PYTHONPATH=/tmp/patchlabs-cli-ad51e8b python3 -m patchlabs_cli:*), Bash(command -v:*)
 argument-hint: "[owner/repo, site URL, or nothing for the open repo]"
-version: 0.3.0
+version: 0.3.1
 author: PatchLabs <manraj@patchlabs.dev>
 license: Apache-2.0
 compatibility: Designed for Claude Code; the MCP tools need the patchlabs MCP server (https://api.patchlabs.dev/mcp/public)
@@ -56,16 +56,16 @@ Prefer it whenever the code is local.
 Before the first scan, tell the user in one line what leaves their machine: "The scan runs locally; it sends only
 the names and versions of your packages to OSV (osv.dev) to look up known vulnerabilities. Say if you want
 `--offline`, which sends nothing." Then run it with the first runner that exists (`command -v patchlabs uvx pipx git`).
-Every runner uses the same reviewed release, pinned to a full commit (patchlabs-cli 0.15.0, `75217b72a942d4909355f6d53a96a13f47a3a14e`);
+Every runner uses the same reviewed release, pinned to a full commit (patchlabs-cli 0.15.1, `ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f`);
 the CLI is pure Python 3.9+ with no dependencies and nothing is installed globally:
 
 1. Installed by the user: `patchlabs scan . --json`
-2. uv: `uvx --from git+https://github.com/manra399/patchlabs-cli@75217b72a942d4909355f6d53a96a13f47a3a14e patchlabs scan . --json`
-3. pipx: `pipx run --spec git+https://github.com/manra399/patchlabs-cli@75217b72a942d4909355f6d53a96a13f47a3a14e patchlabs scan . --json`
+2. uv: `uvx --from git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs scan . --json`
+3. pipx: `pipx run --spec git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs scan . --json`
 4. git and Python only, three commands in order:
-   `git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-75217b7`, then
-   `git -C /tmp/patchlabs-cli-75217b7 checkout -q 75217b72a942d4909355f6d53a96a13f47a3a14e`, then
-   `env PYTHONPATH=/tmp/patchlabs-cli-75217b7 python3 -m patchlabs_cli scan . --json`
+   `git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-ad51e8b`, then
+   `git -C /tmp/patchlabs-cli-ad51e8b checkout -q ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f`, then
+   `env PYTHONPATH=/tmp/patchlabs-cli-ad51e8b python3 -m patchlabs_cli scan . --json`
    (if the folder already exists from an earlier run, skip the clone and run the checkout).
 
 Run each as its own command, exactly as written: the allowed tools match these commands and nothing broader.
@@ -174,7 +174,7 @@ owner to commit one file to prove ownership. Use `start_check` only when the use
 ## Safety Justification
 
 Bash is limited to the exact scanner commands in step 1: `patchlabs scan` / `patchlabs headers`, `uvx` and `pipx run`
-of patchlabs-cli pinned to commit `75217b72a942`, a clone of that public repo into `/tmp/patchlabs-cli-75217b7` with a checkout of
+of patchlabs-cli pinned to commit `ad51e8b0e871`, a clone of that public repo into `/tmp/patchlabs-cli-ad51e8b` with a checkout of
 the same commit, `python3 -m patchlabs_cli` from that folder, and `command -v` to see which runner exists. It never
 runs SQL, never deploys and never installs anything globally. Write is used only for the one fix migration, after
 the user approves its full text. No WebFetch or WebSearch: remote checks go through the PatchLabs MCP tools, which

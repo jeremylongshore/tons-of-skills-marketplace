@@ -5,17 +5,17 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 430,
-    "totalSkills": 2693,
+    "totalPlugins": 432,
+    "totalSkills": 2710,
     "totalCommands": 82,
-    "pluginsWithSkills": 396,
+    "pluginsWithSkills": 398,
     "byCategory": {
       "productivity": 28,
       "security": 28,
       "testing": 28,
       "ai-agency": 9,
       "ai-ml": 36,
-      "mcp": 17,
+      "mcp": 18,
       "packages": 5,
       "performance": 25,
       "devops": 36,
@@ -26,7 +26,7 @@
       "business-tools": 5,
       "community": 20,
       "examples": 5,
-      "saas-packs": 96,
+      "saas-packs": 97,
       "analytics": 1,
       "design": 2
     },
@@ -1724,7 +1724,7 @@
       "name": "cors-policy-validator",
       "displayName": "cors policy validator",
       "description": "Validate CORS policies",
-      "version": "1.24.0",
+      "version": "1.25.0",
       "category": "security",
       "keywords": [
         "security",
@@ -4895,7 +4895,7 @@
       "name": "penetration-tester",
       "displayName": "penetration tester",
       "description": "25-skill pentest pack with engagement governance, network/code/dependency scans, OWASP Top 10 mapping, and exec-readable reporting. Heavy-hitter compliant; chain-of-custody attestable.",
-      "version": "3.33.0",
+      "version": "3.34.0",
       "category": "security",
       "keywords": [
         "security",
@@ -7419,7 +7419,7 @@
       "name": "supabase-pack",
       "displayName": "supabase pack",
       "description": "Complete Supabase integration skill pack with 30 skills covering authentication, database, storage, realtime, edge functions, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.56.0",
+      "version": "1.57.0",
       "category": "saas-packs",
       "keywords": [
         "supabase",
@@ -10985,7 +10985,7 @@
       "name": "governed-second-brain",
       "displayName": "governed second brain",
       "description": "Bob's Big Brain — governed, cited memory with local and team modes, deterministic promotion, and a tamper-evident audit trail.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "mcp",
       "keywords": [
         "memory",
@@ -11593,6 +11593,34 @@
       "type": "instruction-plugin"
     },
     {
+      "slug": "taskade-pack",
+      "name": "taskade-pack",
+      "displayName": "taskade pack",
+      "description": "Taskade operator pack with 8 source-grounded skills for API auth, projects and tasks, AI agents, automations and Taskade Genesis apps through the hosted MCP server, signed webhooks, rate limits, errors, and deployment.",
+      "version": "1.0.0",
+      "category": "saas-packs",
+      "keywords": [
+        "taskade",
+        "project-management",
+        "ai-agents",
+        "workflow-automation",
+        "mcp",
+        "webhooks"
+      ],
+      "hasSkills": true,
+      "skillCount": 8,
+      "commandCount": 0,
+      "installCommand": "/plugin install taskade-pack@claude-code-plugins-plus",
+      "sourcePath": "./plugins/saas-packs/taskade-pack",
+      "isFeatured": false,
+      "author": {
+        "name": "John Xie",
+        "email": "johnxie@users.noreply.github.com",
+        "url": "https://github.com/johnxie"
+      },
+      "type": "instruction-plugin"
+    },
+    {
       "slug": "hol-guard",
       "name": "hol-guard",
       "displayName": "hol guard",
@@ -11668,6 +11696,36 @@
       "author": {
         "name": "Bitclick",
         "url": "https://github.com/bitclick-solution"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "publora",
+      "name": "publora",
+      "displayName": "publora",
+      "description": "Draft, schedule and publish social posts to LinkedIn, X, Instagram, Threads, TikTok, YouTube, Facebook, Bluesky, Mastodon and Telegram through the Publora MCP server",
+      "version": "1.0.10",
+      "category": "mcp",
+      "keywords": [
+        "publora",
+        "social-media",
+        "scheduling",
+        "mcp",
+        "linkedin",
+        "instagram",
+        "tiktok",
+        "youtube"
+      ],
+      "hasSkills": true,
+      "skillCount": 9,
+      "commandCount": 0,
+      "installCommand": "/plugin install publora@claude-code-plugins-plus",
+      "sourcePath": "./plugins/mcp/publora",
+      "isFeatured": false,
+      "author": {
+        "name": "Publora",
+        "url": "https://publora.com",
+        "email": "support@publora.com"
       },
       "type": "instruction-plugin"
     }

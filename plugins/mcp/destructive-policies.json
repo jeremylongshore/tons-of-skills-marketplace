@@ -63,6 +63,11 @@
       "refusal_test": "tests/test_mcp_refusal_surfaces.py",
       "rationale": "Read-only metrics surface; git access is log/show only."
     },
+    "publora": {
+      "policy": "permit",
+      "enforcing_artifact": "plugins/mcp/publora/skills/social-post/SKILL.md",
+      "rationale": "The remote Publora server can publish, change and delete posts and media on the user's connected social accounts, and no code here gates those calls. Two softer controls exist: every posting skill tells the agent to show the final text, account and time and wait for confirmation, and allowed-tools pre-approves only read-only tools, so a host's normal permission prompt still applies to writes. Blast radius: the social accounts the user connected to Publora. The mirror does not ship the MCP configuration. Mirror content \u2014 declaration lives here, not in the mirror."
+    },
     "servicegraph": {
       "policy": "permit-with-confirmation",
       "enforcing_artifact": "plugins/mcp/servicegraph/hooks/hooks.json",

@@ -60,8 +60,8 @@ plugins/community/skills-janitor/scripts/compare.sh:secret-exfil-cooccur  GITHUB
 # AJV's bundled schema compiler operating on the plugin's fixed schemas, not
 # user-provided source text. The upstream clean-install and full-chain smokes
 # exercise both modes, fail-closed dispatch, governance, and audit verification.
-plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:secret-exfil-cooccur  team-mode TEAMKB_API_TOKEN is sent only to its configured TEAMKB_API_URL service; reviewed upstream bundle 967fb70f
-plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:dynamic-exec  AJV schema compiler in the generated bundle compiles fixed plugin schemas, not user-provided source text; reviewed upstream bundle 967fb70f
+plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:secret-exfil-cooccur  team-mode TEAMKB_API_TOKEN is sent only to its configured TEAMKB_API_URL service; reviewed upstream bundle af8c8172
+plugins/mcp/governed-second-brain/plugin-runtime/governed-brain.cjs:dynamic-exec  AJV schema compiler in the generated bundle compiles fixed plugin schemas, not user-provided source text; reviewed upstream bundle af8c8172
 
 # ── a2a-client cancellation guard — reviewed 2026-09-01 @ d359d70d. ──
 # The only hook is a blocking PreToolUse confirmation for the exact cancel_task
@@ -1031,3 +1031,7 @@ plugins/saas-packs/granola-pack/shared/granola_api.py:secret-exfil-cooccur  GRAN
 plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:outbound-network  generated copy of shared/granola_api.py; read-only to Granola only — reviewed 2026-12-18
 plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:secret-exfil-cooccur  generated copy of shared/granola_api.py; keys go only to Granola — reviewed 2026-12-18
 plugins/saas-packs/granola-pack/skills/granola-retention-desk/scripts/write_transport.py:outbound-network  two allowlisted DELETEs to public-api.granola.ai only, behind a hashed dry-run plan and drift check — reviewed 2026-12-18
+
+# Reviewed 2026-12-23 by Claude Code under the owner's delegation of the 2026-12-05 decision docket (D15).
+plugins/security/penetration-tester/tests/test_early_cluster_parsers.py:dynamic-exec  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-23; SHA256 074dfb8119a9fa341e4a126918c0e59f936f26dd43bfe09e12a212e083260cf8; the matched os.system and eval text is fixture input the scanners must detect. It is written to a temp file and never executed, and the module blocks sockets and subprocesses. Re-review semantic changes.
+plugins/security/cors-policy-validator/skills/validating-cors-policies/SKILL.md:allowed-tools-network  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-23; SHA256 51e8586e55ca091a69763a55734868bf3f31d73b678da5b1c9f92d5217babb76; WebFetch is kept for reading response headers of endpoints the user names; WebSearch was removed as unused. Re-review semantic changes.
