@@ -123,7 +123,7 @@
       "@hono/node-server": "2.1.6",
       "@intentsolutions/core": "0.10.0",
       "ajv>fast-uri": "3.1.9",
-      "axios": "1.21.0",
+      "axios": "1.22.0",
       "browserslist": "4.28.7",
       "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
       "devalue": "5.9.3",
