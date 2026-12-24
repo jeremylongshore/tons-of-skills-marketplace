@@ -22,8 +22,8 @@
       "error_files": 277,
       "error_total": 2791,
       "grade_distribution": {
-        "A": 2842,
-        "B": 161,
+        "A": 2843,
+        "B": 160,
         "C": 123,
         "D": 154,
         "F": 4
@@ -112,8 +112,8 @@
           "error_files": 277,
           "error_total": 2791,
           "grade_distribution": {
-            "A": 2842,
-            "B": 161,
+            "A": 2843,
+            "B": 160,
             "C": 123,
             "D": 154,
             "F": 4
@@ -131,14 +131,14 @@
       "values": {
         "average_score": 92.1,
         "grade_distribution": {
-          "A": 2842,
-          "B": 161,
+          "A": 2843,
+          "B": 160,
           "C": 123,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.5,
+          "A": 86.6,
           "B": 4.9,
           "C": 3.7,
           "D": 4.7,
