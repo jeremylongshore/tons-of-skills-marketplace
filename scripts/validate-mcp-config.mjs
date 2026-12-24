@@ -4,14 +4,15 @@
  *
  * Validates every `.mcp.json` file under `plugins/` AND every inline
  * `mcpServers` object block inside `plugins/.../.claude-plugin/plugin.json`
- * against the Spec Authority Kernel's authoring/v1 mcp-config composition
+ * against the Spec Authority Kernel's authoring/v2 mcp-config composition
  * (@intentsolutions/core, pinned EXACTLY in package.json — same pin discipline
  * as kernel-shadow-validation.mjs; the schema is read straight out of
  * node_modules so the comparison is always against the pinned contract).
  *
  * CONTRACT SHAPE: the kernel mcp-config contract is a PER-SERVER ENTRY shape
- * (base requires name/command/args/transport/env; the IS overlay adds
- * description/version/enabled). On-disk `.mcp.json` files keyed as
+ * (v2: name, type, env, description, version and enabled are always required;
+ * stdio servers also need command and args, and http/sse/ws servers need url).
+ * On-disk `.mcp.json` files keyed as
  * `{"mcpServers": {"<server-name>": {…}}}` carry the name as the MAP KEY, so
  * this harness projects each entry to `{name: <key>, …entry}` before
  * validating (noted per finding as `projection: key->name`).
@@ -44,7 +45,7 @@ const SCHEMA_DIR = join(
   'core',
   'schemas',
   'authoring',
-  'v1',
+  'v2',
 );
 
 // The composed mcp-config contract is a pure allOf of $ref'd layers. ajv
@@ -52,14 +53,14 @@ const SCHEMA_DIR = join(
 // supplies the universalFolds $def the composition references. (Same loading
 // pattern as kernel-shadow-validation.mjs.)
 const SCHEMA_FILES = [
-  'upstream-base/mcp-config.v1.json',
-  'is-overlay/mcp-config.v1.json',
+  'upstream-base/mcp-config.v2.json',
+  'is-overlay/mcp-config.v2.json',
   'marketplace-tier.schema.json',
   'mcp-config.schema.json', // the composition (validated against)
 ];
 
 const COMPOSED_SCHEMA_ID =
-  'https://github.com/jeremylongshore/intent-eval-core/schemas/authoring/v1/mcp-config.schema.json';
+  'https://github.com/jeremylongshore/intent-eval-core/schemas/authoring/v2/mcp-config.schema.json';
 
 const args = process.argv.slice(2);
 const STRICT = args.includes('--strict');
@@ -316,7 +317,7 @@ function main() {
   } else {
     console.log('');
     console.log('═══════════════════════════════════════════════════════════════');
-    console.log(`  MCP CONFIG VALIDATION (kernel authoring/v1 · ${report.mode.toUpperCase()})`);
+    console.log(`  MCP CONFIG VALIDATION (kernel authoring/v2 · ${report.mode.toUpperCase()})`);
     console.log('═══════════════════════════════════════════════════════════════');
     console.log(`  .mcp.json files               : ${mcpJsonFiles.length}`);
     console.log(`  plugin.json inline mcpServers : ${filesScanned - mcpJsonFiles.length}`);
@@ -348,7 +349,7 @@ function main() {
   // GitHub Step Summary (matches the kernel-shadow advisory pattern).
   if (process.env.GITHUB_STEP_SUMMARY) {
     const lines = [];
-    lines.push('## MCP config validation (advisory · kernel authoring/v1)');
+    lines.push('## MCP config validation (advisory · kernel authoring/v2)');
     lines.push('');
     lines.push('| metric | value |');
     lines.push('| --- | --- |');

@@ -7,7 +7,7 @@
 | Trigger not firing | Trigger disabled or not attached | `ALTER TABLE orders ENABLE TRIGGER on_order_created;` and verify with `SELECT tgname, tgenabled FROM pg_trigger WHERE tgrelid = 'orders'::regclass;` |
 | `pg_net` 404 response | Edge Function URL wrong or not deployed | Run `supabase functions deploy <name>`, check URL matches project ref |
 | `pg_net` 401 response | Missing or invalid Authorization header | Set service role key via `ALTER DATABASE postgres SET app.settings.service_role_key = 'your-key';` |
-| Trigger silently fails | `SECURITY DEFINER` without explicit `search_path` | Add `SET search_path = public, extensions;` to the function definition |
+| Trigger silently fails | `SECURITY DEFINER` without explicit `search_path` | Add `SET search_path = ''` to the function definition and schema-qualify every table and function it uses |
 | `net._http_response` empty | Extension not enabled or wrong schema | `CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA extensions;` |
 | Payload too large for NOTIFY | NOTIFY payload exceeds 8000 bytes | Send only record IDs, fetch full data in the listener |
 | Duplicate trigger execution | Multiple triggers on same event | Review with `SELECT * FROM pg_trigger WHERE tgrelid = 'orders'::regclass;` |

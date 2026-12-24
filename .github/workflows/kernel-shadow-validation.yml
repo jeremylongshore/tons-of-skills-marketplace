@@ -4,7 +4,7 @@ name: Kernel Shadow Validation (advisory)
 #
 # This workflow runs the kernel's published authoring/v1 baseline and strict
 # authoring/v2 skill-frontmatter JSON Schemas from @intentsolutions/core (pinned
-# EXACTLY to 0.10.0 in package.json) over the same SKILL.md corpus the existing
+# EXACTLY to 0.14.0 in package.json) over the same SKILL.md corpus the existing
 # prose-spec validator (scripts/validate-skills-schema.py) grades. The summary
 # leads with strict-v2 existing-PASS / kernel-FAIL — the only decision-relevant
 # number for a future authority flip — while retaining the v1 scope comparison.
@@ -78,7 +78,7 @@ jobs:
       - name: Install pyyaml (existing validator dependency)
         run: python3 -m pip install --quiet pyyaml
 
-      # Installs @intentsolutions/core@0.10.0 (exact pin) + ajv + ajv-formats +
+      # Installs @intentsolutions/core@0.14.0 (exact pin) + ajv + ajv-formats +
       # js-yaml — the shadow's dependencies — from the frozen lockfile.
       - name: Install root dev dependencies
         run: pnpm install --frozen-lockfile --filter "claude-code-plugins-monorepo"

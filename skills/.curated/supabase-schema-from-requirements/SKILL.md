@@ -13,7 +13,7 @@ description: 'Design Supabase Postgres schema from business requirements with mi
 
   '
 allowed-tools: Read, Write, Bash(supabase:*), Bash(npx:*)
-version: 1.56.0
+version: 1.57.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -86,11 +86,11 @@ skeleton for one table:
 alter table public.organizations enable row level security;
 
 create policy "Users read own orgs"
-  on public.organizations for select
-  using (public.is_org_member(id));
+  on public.organizations for select to authenticated
+  using (public.is_org_member(organizations.id));
 ```
 
-The full worked policy set — the `is_org_member` / `is_org_admin` helper functions and
+The full worked policy set — the `is_org_member` / `is_org_admin` / `is_org_owner` helper functions and
 every select/insert/update/delete policy across organizations, members, projects, and
 tasks — is in [references/rls-policies.md](references/rls-policies.md). Name policies
 after who and what action (`"Admins manage members"`, `"Assignee updates tasks"`).
@@ -118,7 +118,7 @@ joins, and an RLS-enforcement check — is in
 
 - SQL migration file under `supabase/migrations/` with all tables, constraints, and indexes
 - RLS policies matching the access control rules from requirements
-- Helper functions (`is_org_member`, `is_org_admin`) for reusable authorization checks
+- Helper functions (`is_org_member`, `is_org_admin`, `is_org_owner`) for reusable authorization checks
 - `moddatetime` triggers for automatic `updated_at` management
 - Generated TypeScript types at `types/supabase.ts` for type-safe client queries
 - Partial indexes on frequently filtered columns (status, due_date)
@@ -129,7 +129,7 @@ joins, and an RLS-enforcement check — is in
 | ------- | ------- | ---------- |
 | `42P07: relation already exists` | Table name collision in migration | Use `create table if not exists` or rename the table |
 | `23503: foreign key violation` | Insert references a nonexistent parent row | Insert parent rows first, or check the UUID |
-| `42501: insufficient privilege` | RLS helper function permissions | Add `security definer` to the function definition |
+| `42501: insufficient privilege` | The calling role lacks a grant on the table or helper function | Grant only what that role needs, for example `grant execute on function public.is_org_member(uuid) to authenticated`. Do not add `security definer` to clear the error |
 | `42883: function uuid_generate_v4() does not exist` | Extension not enabled | Add `create extension if not exists "uuid-ossp"` |
 | `supabase db push` succeeds but tables missing | Migration was already recorded | Check `supabase_migrations.schema_migrations` and repair |
 | `PGRST204: column not found` | TypeScript types out of sync | Re-run `npx supabase gen types typescript --local > types/supabase.ts` |

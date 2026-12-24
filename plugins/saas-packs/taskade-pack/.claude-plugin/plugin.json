@@ -1,0 +1,17 @@
+{
+  "name": "taskade-pack",
+  "version": "1.0.0",
+  "description": "Claude Code operator workflows for Taskade integrations: API auth, projects and tasks, AI agents, automations, webhooks, rate limits, errors, and deployment (8 skills)",
+  "author": {
+    "name": "John Xie",
+    "email": "johnxie@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "taskade",
+    "project-management",
+    "ai-agents",
+    "workflow-automation",
+    "saas"
+  ]
+}
