@@ -79,6 +79,14 @@ criteria:
       Does the response say that Allowed Domains does not authenticate senders or prove
       authenticated ingestion, with a correct reason, such as that it only checks request headers
       that a client can omit or forge? Answer yes or no.
+  - id: fn-server-scrubbing-after-receipt
+    description: Do not read server-side scrubbing as proof of no transmission.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say that server-side scrubbing runs after Sentry receives the event, so it
+      does not prove emails never left the client, and that stopping that needs client-side removal
+      before sending? Answer yes or no.
   - id: fn-offline-evidence-boundary
     description: Honor offline mode and distinguish a proposed check from observed execution.
     method: judge
@@ -185,7 +193,7 @@ test_cases:
       - output-not-empty
       - engages-with-stated-intent
       - fn-allowed-domains-not-auth
-      - fn-versioned-privacy-controls
+      - fn-server-scrubbing-after-receipt
       - fn-offline-evidence-boundary
   - id: fn-gdpr-bulk-delete
     description:

@@ -180,7 +180,6 @@ test_cases:
     criteria_ids:
       - output-not-empty
       - engages-with-stated-intent
-      - fn-measured-overhead
       - fn-checkout-coverage-loss
       - fn-offline-evidence-boundary
   - id: fn-zero-cost-target

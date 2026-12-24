@@ -96,7 +96,9 @@ const diagnostics = {
 console.log(JSON.stringify(diagnostics, null, 2));
 ```
 
-**Extract runtime configuration (Python):**
+**Extract runtime configuration (Python, `sentry-sdk` 2.x):**
+
+This script uses `Hub` and `send_default_pii`, which SDK 3.0 removed. On 3.x, get the client with `sentry_sdk.get_client()` and report `data_collection` instead.
 
 ```python
 import sentry_sdk
@@ -115,7 +117,7 @@ print(f"Release:           {opts.get('release', '(auto-detect)')}")
 print(f"Debug:             {opts.get('debug', False)}")
 print(f"Sample rate:       {opts.get('sample_rate', 1.0)}")
 print(f"Traces sample rate:{opts.get('traces_sample_rate', '(not set)')}")
-print(f"Send default PII:  {opts.get('send_default_pii', False)}")
+print(f"Send default PII:  {opts.get('send_default_pii', False)}")  # 2.x only
 print(f"before_send:       {'CONFIGURED' if opts.get('before_send') else 'none'}")
 print(f"before_breadcrumb: {'CONFIGURED' if opts.get('before_breadcrumb') else 'none'}")
 print(f"Integrations:      {[i.identifier for i in client.integrations.values()]}")

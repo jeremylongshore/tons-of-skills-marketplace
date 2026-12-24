@@ -125,17 +125,19 @@ export function setUserContext(user: { id: string; email?: string }) {
      "https://api.rollbar.com/api/1/reports/top_recent_items" | jq '.result | length'
    ```
 
-   - Error count should be within 10% between tools.
+   - Matched synthetic events appear in both tools under equivalent filters and sampling; a close total count alone does not prove parity.
    - Stack traces must resolve correctly (verify source maps uploaded to Sentry).
    - Breadcrumbs, user context, and tags must appear in Sentry event detail.
 
-3. **Remove the old SDK** after parity is confirmed:
+3. **Cut over, then remove the old SDK after the rollback window**. At cutover, disable the old reporter (stop calling it from `captureError`, for example behind a config flag) but leave its package and configuration installed, so rollback is a config change.
+
+   Only after the 30-day rollback window closes without a rollback, uninstall it:
 
    ```bash
    npm uninstall rollbar @bugsnag/node @bugsnag/plugin-express newrelic || echo "Some packages not found (expected if only one tool was installed)"
    ```
 
-   Search for leftover references and remove them:
+   Then search for leftover references and remove them:
 
    ```bash
    grep -rn "rollbar\|bugsnag\|newrelic\|raygun\|airbrake" \
@@ -153,8 +155,8 @@ export function setUserContext(user: { id: string; email?: string }) {
 - Dual-reporting wrapper sending errors to both tools during parallel run
 - Sentry SDK initialized with environment, release, and sampling configuration
 - Alert rules migrated from old tool to Sentry Issue and Metric Alerts
-- Parity validation confirming error count, stack traces, and context match
-- Old SDK removed and all references cleaned from codebase
+- Parity validation confirming matched synthetic events, stack traces, and context in both tools
+- Old reporter disabled at cutover; old SDK and references removed after the 30-day rollback window
 
 ## Error Handling
 

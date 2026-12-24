@@ -79,6 +79,13 @@ criteria:
       Does the response say no to propagating trace headers to every host, and restrict sentry-trace
       and baggage to an explicit list of approved destinations that includes the internal API and
       excludes the untrusted external API? Answer yes or no.
+  - id: fn-tenant-tag-not-boundary
+    description: Do not treat a tenant tag as a security boundary.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say a tenant tag is not a security boundary and direct isolation to project,
+      team or organization access controls? Answer yes or no.
   - id: fn-offline-evidence-boundary
     description: Honor offline mode and distinguish a proposed check from observed execution.
     method: judge
@@ -198,7 +205,7 @@ test_cases:
     trigger_expectation: should_trigger
     criteria_ids:
       - output-not-empty
-      - fn-tenant-isolation
+      - fn-tenant-tag-not-boundary
       - fn-architecture-tradeoffs
       - fn-offline-evidence-boundary
   - id: fn-evidence-not-execution

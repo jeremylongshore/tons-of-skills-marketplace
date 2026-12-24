@@ -28,7 +28,7 @@ Configure Sentry to run across development, staging, and production with isolate
 ## Prerequisites
 
 - Sentry organization at [sentry.io](https://sentry.io) with at least one project created
-- `@sentry/node` v8+ installed (`npm install @sentry/node`) or `sentry-sdk` v2+ (`pip install sentry-sdk`)
+- `@sentry/node` v8+ installed (`npm install @sentry/node`) or `sentry-sdk` 2.x (`pip install "sentry-sdk>=2,<3"`)
 - Environment naming convention agreed upon (this guide uses `development`, `staging`, `production`)
 - DSN strategy decided: single project with environment tags or separate projects per environment (see [project-structure-options.md](references/project-structure-options.md))
 - `.env` file management tooling (dotenv, direnv, or platform-native env config)
@@ -143,7 +143,9 @@ export function initSentry(env?: Environment): void {
 }
 ```
 
-**Python — equivalent multi-environment init:**
+**Python — equivalent multi-environment init (`sentry-sdk` 2.x):**
+
+SDK 3.x removed `send_default_pii` and raises `TypeError` for it. On 3.x, replace that key with `data_collection` in every environment; its defaults collect more than `False` did, so for staging and production turn off the categories you do not want, starting with `{"user_info": False, "http_bodies": []}`. The full equivalent is in the [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/).
 
 ```python
 # config/sentry_config.py
@@ -155,21 +157,21 @@ ENV_CONFIG = {
         "traces_sample_rate": 1.0,
         "sample_rate": 1.0,
         "debug": True,
-        "send_default_pii": True,
+        "send_default_pii": True,  # sentry-sdk 2.x only
         "max_breadcrumbs": 100,
     },
     "staging": {
         "traces_sample_rate": 0.5,
         "sample_rate": 1.0,
         "debug": False,
-        "send_default_pii": False,
+        "send_default_pii": False,  # sentry-sdk 2.x only
         "max_breadcrumbs": 50,
     },
     "production": {
         "traces_sample_rate": 0.1,
         "sample_rate": 1.0,
         "debug": False,
-        "send_default_pii": False,
+        "send_default_pii": False,  # sentry-sdk 2.x only
         "max_breadcrumbs": 50,
     },
 }
