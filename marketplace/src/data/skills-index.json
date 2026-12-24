@@ -2165,7 +2165,7 @@
     {
       "slug": "apollo-hello-world",
       "name": "apollo-hello-world",
-      "description": "Create a minimal working Apollo.io example. Use when starting a new Apollo integration, testing your setup, or learning basic Apollo API patterns. Trigger with phrases like \"apollo hello world\", \"apollo example\", \"apollo quick start\", \"simple apollo code\", \"test apollo api\".",
+      "description": "Create a first Apollo.io script that runs a free people search, then enriches one person and one organization. Use when testing a new API key or learning the request and response shape before building more. Trigger with \"apollo hello world\", \"test apollo api\", \"first apollo request\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "apollo-pack",
@@ -2189,7 +2189,7 @@
     {
       "slug": "apollo-install-auth",
       "name": "apollo-install-auth",
-      "description": "Install and configure Apollo.io API authentication. Use when setting up a new Apollo integration, configuring API keys, or initializing Apollo client in your project. Trigger with phrases like \"install apollo\", \"setup apollo api\", \"apollo authentication\", \"configure apollo api key\".",
+      "description": "Create an Apollo.io API client in TypeScript or Python with x-api-key authentication, then check it against the health endpoint. Use when adding Apollo to a project or fixing a 401 or 403 key error. Trigger with \"set up apollo api\", \"apollo api key\", \"apollo 401\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "apollo-pack",
@@ -4517,7 +4517,7 @@
     {
       "slug": "checking-license-compliance",
       "name": "checking-license-compliance",
-      "description": "Audit a project's dependency licenses against an explicit policy (allow-list / deny-list / review-required) and flag incompatibilities before they ship to production. Reads SPDX license identifiers from npm package manifests, Python METADATA / PKG-INFO files, and pyproject.toml; classifies each license by family (permissive, weak-copyleft, strong-copyleft, proprietary, unknown); detects copyleft contamination and SPDX-incompatible license combinations. Use when: pre-release legal review, M&A code-audit due diligence, preparing an OSS attribution NOTICE file, or switching a project's own license. Threshold: any GPL-family license in a project declaring MIT or Apache-2.0; any UNKNOWN-license package; any metadata-vs-source license mismatch. Trigger with: \"check licenses\", \"license compliance audit\", \"SPDX scan\", \"GPL contamination check\".",
+      "description": "Audit installed npm and Python packages against a license policy to detect copyleft, custom or unknown licenses, and generate a notice file. Use when preparing a release, legal review or acquisition audit. Trigger with \"check licenses\", \"license compliance audit\", \"find gpl dependencies\".",
       "version": "3.34.0",
       "category": "security",
       "parentPlugin": "penetration-tester",
@@ -7721,7 +7721,7 @@
     {
       "slug": "customerio-ci-integration",
       "name": "customerio-ci-integration",
-      "description": "Configure Customer.io CI/CD integration with automated testing. Use when setting up GitHub Actions, integration test suites, or pre-commit validation for Customer.io code. Trigger: \"customer.io ci\", \"customer.io github actions\", \"customer.io pipeline\", \"customer.io automated testing\".",
+      "description": "Build a GitHub Actions workflow that runs unit and integration tests for Customer.io code, with test-user cleanup and a pre-commit hook. Use when adding CI against a dedicated test workspace. Trigger with \"customer.io ci\", \"customer.io github actions\", \"test customer.io in CI\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7745,7 +7745,7 @@
     {
       "slug": "customerio-core-feature",
       "name": "customerio-core-feature",
-      "description": "Implement Customer.io core features: transactional messages, API-triggered broadcasts, segments, and person merge. Trigger: \"customer.io segments\", \"customer.io transactional\", \"customer.io broadcast\", \"customer.io merge users\", \"customer.io send email\".",
+      "description": "Implement Customer.io transactional email and push, API-triggered broadcasts, segment attributes, and people merge, suppress or delete. Use when building messaging flows or fixing duplicate profiles. Trigger with \"customer.io transactional email\", \"customer.io broadcast\", \"merge customer.io users\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7757,7 +7757,7 @@
     {
       "slug": "customerio-cost-tuning",
       "name": "customerio-cost-tuning",
-      "description": "Optimize Customer.io costs and usage efficiency. Use when reducing profile count, cleaning inactive users, deduplicating events, or right-sizing your plan. Trigger: \"customer.io cost\", \"reduce customer.io spend\", \"customer.io billing\", \"customer.io pricing\", \"customer.io cleanup\".",
+      "description": "Audit Customer.io profiles and event volume, then remove inactive people, deduplicate events and sample noisy ones. Use when the bill is rising or profile count needs a review. Trigger with \"reduce customer.io cost\", \"customer.io bill too high\", \"clean up customer.io profiles\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7805,7 +7805,7 @@
     {
       "slug": "customerio-install-auth",
       "name": "customerio-install-auth",
-      "description": "Install and configure Customer.io SDK/CLI authentication. Use when setting up a new Customer.io integration, configuring API keys, or initializing Customer.io in your project. Trigger: \"install customer.io\", \"setup customer.io\", \"customer.io auth\", \"configure customer.io API key\", \"customer.io credentials\".",
+      "description": "Install customerio-node, create the Track and App API clients, and test the connection for a US or EU account. Use when adding Customer.io to a Node.js project or debugging a 401 or region mismatch. Trigger with \"install customer.io\", \"customer.io api key\", \"customer.io 401\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7829,7 +7829,7 @@
     {
       "slug": "customerio-load-scale",
       "name": "customerio-load-scale",
-      "description": "Implement Customer.io load testing and horizontal scaling. Use when preparing for high traffic, running load tests, or designing queue-based architectures for scale. Trigger: \"customer.io load test\", \"customer.io scale\", \"customer.io high volume\", \"customer.io k6\", \"customer.io performance test\".",
+      "description": "Create k6 load tests for Customer.io and implement a rate-limited BullMQ queue with Kubernetes autoscaling. Use when preparing for a traffic spike or choosing an architecture by daily event volume. Trigger with \"customer.io load test\", \"scale customer.io\", \"customer.io high volume\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7853,7 +7853,7 @@
     {
       "slug": "customerio-multi-env-setup",
       "name": "customerio-multi-env-setup",
-      "description": "Configure Customer.io multi-environment setup with workspace isolation. Use when setting up dev/staging/prod workspaces, environment-aware clients, or Kubernetes config overlays. Trigger: \"customer.io environments\", \"customer.io staging\", \"customer.io dev prod\", \"customer.io workspace isolation\".",
+      "description": "Build separate Customer.io dev, staging and production setups with validated config, Kubernetes overlays and a connection check. Use when splitting workspaces or keeping test events out of production. Trigger with \"customer.io staging\", \"customer.io environments\", \"separate customer.io workspaces\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7865,7 +7865,7 @@
     {
       "slug": "customerio-observability",
       "name": "customerio-observability",
-      "description": "Set up Customer.io monitoring and observability. Use when implementing metrics, structured logging, alerting, or Grafana dashboards for Customer.io integrations. Trigger: \"customer.io monitoring\", \"customer.io metrics\", \"customer.io dashboard\", \"customer.io alerts\", \"customer.io observability\".",
+      "description": "Monitor a Customer.io integration with Prometheus metrics, redacted pino logs, a Grafana dashboard and alert rules. Use when implementing visibility into API latency, errors, bounces or spam complaints. Trigger with \"monitor customer.io\", \"customer.io dashboard\", \"customer.io alerts\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7877,7 +7877,7 @@
     {
       "slug": "customerio-performance-tuning",
       "name": "customerio-performance-tuning",
-      "description": "Optimize Customer.io API performance for high throughput. Use when improving response times, implementing connection pooling, batching, caching, or regional routing. Trigger: \"customer.io performance\", \"optimize customer.io\", \"customer.io latency\", \"customer.io connection pooling\".",
+      "description": "Optimize Customer.io call latency with keep-alive connections, an identify dedup cache, parallel batching and non-blocking tracking. Use when API calls slow down requests or need a latency check. Trigger with \"customer.io slow\", \"customer.io latency\", \"speed up customer.io calls\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7913,7 +7913,7 @@
     {
       "slug": "customerio-rate-limits",
       "name": "customerio-rate-limits",
-      "description": "Implement Customer.io rate limiting and backoff. Use when handling high-volume API calls, implementing retry logic, or hitting 429 errors. Trigger: \"customer.io rate limit\", \"customer.io throttle\", \"customer.io 429\", \"customer.io backoff\", \"customer.io too many requests\".",
+      "description": "Implement Customer.io throttling with a token bucket, jittered backoff that honors Retry-After, and a p-queue worker. Use when fixing 429 errors or running a bulk user import. Trigger with \"customer.io rate limit\", \"customer.io 429\", \"customer.io bulk import\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7937,7 +7937,7 @@
     {
       "slug": "customerio-reliability-patterns",
       "name": "customerio-reliability-patterns",
-      "description": "Implement Customer.io reliability and fault-tolerance patterns. Use when building circuit breakers, fallback queues, idempotency, or graceful degradation for Customer.io integrations. Trigger: \"customer.io reliability\", \"customer.io resilience\", \"customer.io circuit breaker\", \"customer.io fault tolerance\".",
+      "description": "Implement a circuit breaker, jittered retries, a BullMQ fallback queue, duplicate guards and a health check for Customer.io calls. Use when an outage must not crash the app or lose events. Trigger with \"customer.io circuit breaker\", \"customer.io outage handling\", \"customer.io retry queue\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7949,7 +7949,7 @@
     {
       "slug": "customerio-sdk-patterns",
       "name": "customerio-sdk-patterns",
-      "description": "Apply production-ready Customer.io SDK patterns. Use when implementing typed clients, retry logic, event batching, or singleton management for customerio-node. Trigger: \"customer.io best practices\", \"customer.io patterns\", \"production customer.io\", \"customer.io architecture\", \"customer.io singleton\".",
+      "description": "Build a typed customerio-node wrapper with retries, batched event tracking and a validated singleton client. Use when creating shared Customer.io code or reviewing how an app calls customerio-node. Trigger with \"customer.io typed client\", \"customer.io singleton\", \"customer.io sdk best practices\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7961,7 +7961,7 @@
     {
       "slug": "customerio-security-basics",
       "name": "customerio-security-basics",
-      "description": "Apply Customer.io security best practices. Use when implementing secure credential storage, PII handling, webhook signature verification, or GDPR/CCPA compliance. Trigger: \"customer.io security\", \"customer.io pii\", \"secure customer.io\", \"customer.io gdpr\", \"customer.io webhook verify\".",
+      "description": "Implement Customer.io secret storage, PII sanitizing, webhook signature checks, key rotation steps and GDPR/CCPA deletion. Use when reviewing an integration's security or handling an erasure request. Trigger with \"customer.io security\", \"customer.io gdpr delete\", \"rotate customer.io keys\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -7985,7 +7985,7 @@
     {
       "slug": "customerio-webhooks-events",
       "name": "customerio-webhooks-events",
-      "description": "Implement Customer.io webhook and reporting event handling. Use when processing email delivery events, click/open tracking, bounce handling, or streaming to a data warehouse. Trigger: \"customer.io webhook\", \"customer.io events\", \"customer.io delivery status\", \"customer.io bounces\", \"customer.io open tracking\".",
+      "description": "Build a Customer.io reporting webhook receiver that checks signatures, deduplicates events, suppresses hard bounces and streams to BigQuery. Use when tracking deliveries, opens, clicks or complaints. Trigger with \"customer.io webhook\", \"customer.io bounces\", \"customer.io events to bigquery\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "customerio-pack",
@@ -8057,7 +8057,7 @@
     {
       "slug": "databricks-cost-leak-hunter",
       "name": "databricks-cost-leak-hunter",
-      "description": "Hunt down Databricks cost leaks — wasted DBUs, idle clusters, oversized SQL warehouses, and untagged runaway spend — and produce a FinOps cost report. Use when a user asks why their Databricks bill is high, wants to find cost leaks / wasted DBUs / idle clusters, or needs a FinOps cost report. Trigger with \"databricks cost\", \"why is my databricks bill\", \"find wasted spend\", \"cost leak\".",
+      "description": "Detect Databricks cost leaks: idle clusters, jobs on all-purpose compute, oversized clusters and unneeded Photon. Generate a dollar-ranked FinOps report. Use when a bill is high or needs an audit. Trigger with \"why is my databricks bill so high\", \"find idle clusters\", \"databricks cost leak\".",
       "version": "2.28.0",
       "category": "saas-packs",
       "parentPlugin": "databricks-pack",
@@ -8165,7 +8165,7 @@
     {
       "slug": "deepgram-ci-integration",
       "name": "deepgram-ci-integration",
-      "description": "Configure Deepgram CI/CD integration for automated testing and deployment. Use when setting up continuous integration pipelines, automated testing, or deployment workflows for Deepgram integrations. Trigger: \"deepgram CI\", \"deepgram CD\", \"deepgram pipeline\", \"deepgram github actions\", \"deepgram automated testing\".",
+      "description": "Build a GitHub Actions pipeline for Deepgram code: mocked unit tests, live integration tests, a smoke test and scheduled key rotation. Use when adding CI or testing speech calls on each change. Trigger with \"deepgram ci\", \"deepgram github actions\", \"deepgram smoke test\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8213,7 +8213,7 @@
     {
       "slug": "deepgram-cost-tuning",
       "name": "deepgram-cost-tuning",
-      "description": "Optimize Deepgram costs and usage for budget-conscious deployments. Use when reducing transcription costs, implementing usage controls, or optimizing pricing tier utilization. Trigger: \"deepgram cost\", \"reduce deepgram spending\", \"deepgram pricing\", \"deepgram budget\", \"optimize deepgram usage\", \"deepgram billing\".",
+      "description": "Optimize Deepgram spend with budget checks, ffmpeg silence removal, usage API reports and per-job cost estimates. Use when a transcription bill grows or a workload needs a price estimate. Trigger with \"reduce deepgram cost\", \"deepgram billing\", \"estimate deepgram price\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8249,7 +8249,7 @@
     {
       "slug": "deepgram-deploy-integration",
       "name": "deepgram-deploy-integration",
-      "description": "Deploy Deepgram integrations to production environments. Use when deploying to cloud platforms, configuring containers, or setting up Deepgram in Docker/Kubernetes/serverless. Trigger: \"deploy deepgram\", \"deepgram docker\", \"deepgram kubernetes\", \"deepgram production deploy\", \"deepgram cloud run\", \"deepgram lambda\".",
+      "description": "Deploy a Deepgram transcription service to Docker, Kubernetes, AWS Lambda or Google Cloud Run with secrets and health checks. Use when building containers or serverless handlers for production. Trigger with \"deploy deepgram\", \"deepgram docker\", \"deepgram lambda\", \"deepgram kubernetes\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8261,7 +8261,7 @@
     {
       "slug": "deepgram-enterprise-rbac",
       "name": "deepgram-enterprise-rbac",
-      "description": "Configure enterprise role-based access control for Deepgram integrations. Use when implementing team permissions, managing API key scopes, or setting up organization-level access controls. Trigger: \"deepgram RBAC\", \"deepgram permissions\", \"deepgram access control\", \"deepgram team roles\", \"deepgram enterprise\", \"deepgram key scopes\".",
+      "description": "Implement role-based access for Deepgram: five roles mapped to key scopes, scoped key creation, Express middleware and key rotation. Use when building team permissions or fixing a 403 scope error. Trigger with \"deepgram rbac\", \"deepgram key scopes\", \"deepgram team permissions\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8285,7 +8285,7 @@
     {
       "slug": "deepgram-incident-runbook",
       "name": "deepgram-incident-runbook",
-      "description": "Execute Deepgram incident response procedures for production issues. Use when handling Deepgram outages, debugging production failures, or responding to service degradation. Trigger: \"deepgram incident\", \"deepgram outage\", \"deepgram production issue\", \"deepgram down\", \"deepgram emergency\", \"deepgram 500 errors\".",
+      "description": "Debug a Deepgram outage with a triage script, SEV1-SEV4 levels, fallback queue and replay, and a post-incident review template. Use when transcription fails, slows down or returns 5xx in production. Trigger with \"deepgram down\", \"deepgram outage\", \"deepgram 500 errors\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8297,7 +8297,7 @@
     {
       "slug": "deepgram-install-auth",
       "name": "deepgram-install-auth",
-      "description": "Install and configure Deepgram SDK authentication. Use when setting up a new Deepgram integration, configuring API keys, or initializing Deepgram in your project. Trigger: \"install deepgram\", \"setup deepgram\", \"deepgram auth\", \"configure deepgram API key\", \"deepgram credentials\".",
+      "description": "Install the Deepgram SDK for Node.js or Python, create an authenticated client and check the key by listing projects. Use when starting a Deepgram project or fixing 401, 403 or createClient errors. Trigger with \"install deepgram\", \"deepgram api key\", \"createClient is not a function\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8321,7 +8321,7 @@
     {
       "slug": "deepgram-migration-deep-dive",
       "name": "deepgram-migration-deep-dive",
-      "description": "Deep dive into migrating to Deepgram from other transcription providers. Use when migrating from AWS Transcribe, Google Cloud STT, Azure Speech, OpenAI Whisper, AssemblyAI, or Rev.ai to Deepgram. Trigger: \"deepgram migration\", \"switch to deepgram\", \"migrate transcription\", \"deepgram from AWS\", \"deepgram from Google\", \"replace whisper with deepgram\".",
+      "description": "Build a staged move to Deepgram from AWS Transcribe, Google Speech-to-Text or Whisper, with option mapping, parallel tests and gradual traffic shifting. Use when replacing a transcription provider. Trigger with \"migrate to deepgram\", \"aws transcribe to deepgram\", \"replace whisper\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8333,7 +8333,7 @@
     {
       "slug": "deepgram-multi-env-setup",
       "name": "deepgram-multi-env-setup",
-      "description": "Configure Deepgram multi-environment setup for dev, staging, and production. Use when setting up environment-specific configurations, managing multiple Deepgram projects, or implementing environment isolation. Trigger: \"deepgram environments\", \"deepgram staging\", \"deepgram dev prod\", \"multi-environment deepgram\", \"deepgram config management\".",
+      "description": "Create separate Deepgram dev, staging and production configs with a client factory, Docker Compose profiles, Kustomize overlays and a script to validate each key. Use when isolating keys and projects by environment. Trigger with \"deepgram staging\", \"deepgram environments\", \"separate deepgram keys\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8345,7 +8345,7 @@
     {
       "slug": "deepgram-observability",
       "name": "deepgram-observability",
-      "description": "Set up comprehensive observability for Deepgram integrations. Use when implementing monitoring, setting up dashboards, or configuring alerting for Deepgram integration health. Trigger: \"deepgram monitoring\", \"deepgram metrics\", \"deepgram observability\", \"monitor deepgram\", \"deepgram alerts\", \"deepgram dashboard\".",
+      "description": "Monitor Deepgram with Prometheus metrics, OpenTelemetry traces, Pino logs, Grafana panels and AlertManager rules. Use when implementing tracking of latency, errors, audio minutes or estimated cost. Trigger with \"monitor deepgram\", \"deepgram metrics\", \"deepgram grafana dashboard\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8357,7 +8357,7 @@
     {
       "slug": "deepgram-performance-tuning",
       "name": "deepgram-performance-tuning",
-      "description": "Optimize Deepgram API performance for faster transcription and lower latency. Use when improving transcription speed, reducing latency, or optimizing audio processing pipelines. Trigger: \"deepgram performance\", \"speed up deepgram\", \"optimize transcription\", \"deepgram latency\", \"deepgram faster\", \"deepgram throughput\".",
+      "description": "Optimize Deepgram speed with ffmpeg preprocessing, model choice, streaming, parallel batches and Redis caching, then test with a benchmark. Use when transcription is slow or many files are queued. Trigger with \"deepgram slow\", \"speed up deepgram\", \"deepgram batch transcription\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8393,7 +8393,7 @@
     {
       "slug": "deepgram-reference-architecture",
       "name": "deepgram-reference-architecture",
-      "description": "Implement Deepgram reference architecture for scalable transcription systems. Use when designing transcription pipelines, building production architectures, or planning Deepgram integration at scale. Trigger: \"deepgram architecture\", \"transcription pipeline\", \"deepgram system design\", \"deepgram at scale\", \"enterprise deepgram\", \"deepgram queue\".",
+      "description": "Build a Deepgram transcription service as a direct Express endpoint, a BullMQ queue, a WebSocket proxy or a hybrid router. Use when reviewing which design fits short files, batch jobs or live audio. Trigger with \"deepgram architecture\", \"design a transcription pipeline\", \"deepgram websocket proxy\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8417,7 +8417,7 @@
     {
       "slug": "deepgram-security-basics",
       "name": "deepgram-security-basics",
-      "description": "Apply Deepgram security best practices for API key management and data protection. Use when securing Deepgram integrations, implementing key rotation, or auditing security configurations. Trigger: \"deepgram security\", \"deepgram API key security\", \"secure deepgram\", \"deepgram key rotation\", \"deepgram data protection\", \"deepgram PII redaction\".",
+      "description": "Implement scoped and temporary Deepgram keys, rotation, transcript redaction, audio URL validation and audit logs. Use when exposing Deepgram to browsers or handling sensitive audio. Trigger with \"secure deepgram\", \"deepgram temporary key\", \"deepgram pii redaction\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8441,7 +8441,7 @@
     {
       "slug": "deepgram-webhooks-events",
       "name": "deepgram-webhooks-events",
-      "description": "Implement Deepgram callback and webhook handling for async transcription. Use when implementing callback URLs, processing async transcription results, or handling Deepgram event notifications. Trigger: \"deepgram callback\", \"deepgram webhook\", \"async transcription\", \"deepgram events\", \"deepgram notifications\", \"deepgram async\".",
+      "description": "Build async Deepgram transcription with a callback server, signature checks, Redis job tracking and duplicate handling. Use when transcribing long recordings or testing callbacks locally with ngrok. Trigger with \"deepgram callback\", \"deepgram webhook\", \"async transcription\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "deepgram-pack",
@@ -8957,7 +8957,7 @@
     {
       "slug": "documenso-sdk-patterns",
       "name": "documenso-sdk-patterns",
-      "description": "Apply production-ready Documenso SDK patterns for TypeScript and Python. Use when implementing Documenso integrations, refactoring SDK usage, or establishing team coding standards for Documenso. Trigger with phrases like \"documenso SDK patterns\", \"documenso best practices\", \"documenso code patterns\", \"idiomatic documenso\".",
+      "description": "Build a Documenso client layer in TypeScript or Python: singleton, typed document service, error wrapper, retries and test mocks. Use when creating or refactoring code that sends documents for signature. Trigger with \"documenso sdk patterns\", \"documenso retry\", \"mock documenso in tests\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "documenso-pack",
@@ -10217,7 +10217,7 @@
     {
       "slug": "fathom-core-workflow-a",
       "name": "fathom-core-workflow-a",
-      "description": "Build a meeting analytics pipeline with Fathom transcripts and summaries. Use when extracting insights from meetings, building CRM sync, or creating automated meeting follow-up workflows. Trigger with phrases like \"fathom analytics\", \"fathom meeting pipeline\", \"fathom transcript analysis\", \"fathom action items sync\".",
+      "description": "Build a Python pipeline that exports recent Fathom meetings, extracts action items, and reports meeting counts, hours and actions per meeting. Use when analyzing meeting load or pulling follow-ups out of Fathom. Trigger with \"export my Fathom meetings\", \"extract Fathom action items\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10229,7 +10229,7 @@
     {
       "slug": "fathom-core-workflow-b",
       "name": "fathom-core-workflow-b",
-      "description": "Sync Fathom meeting data to CRM and build automated follow-up workflows. Use when integrating Fathom with Salesforce, HubSpot, or custom CRMs, or creating automated post-meeting email summaries. Trigger with phrases like \"fathom crm sync\", \"fathom salesforce\", \"fathom follow-up\", \"fathom post-meeting workflow\".",
+      "description": "Build Fathom follow-up automation: log meeting summaries to matching CRM contacts, generate recap emails, and create a meeting history table. Use when post-meeting notes must reach CRM records. Trigger with \"Fathom CRM sync\", \"draft a Fathom follow-up email\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10241,7 +10241,7 @@
     {
       "slug": "fathom-cost-tuning",
       "name": "fathom-cost-tuning",
-      "description": "Optimize Fathom API usage and plan selection. Trigger with phrases like \"fathom cost\", \"fathom pricing\", \"fathom plan\".",
+      "description": "Optimize Fathom spend by auditing seats, archiving old transcripts, caching API reads and replacing polling with webhooks. Use when Fathom seat, storage or API costs are climbing. Trigger with \"reduce Fathom costs\", \"audit Fathom seats\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10253,7 +10253,7 @@
     {
       "slug": "fathom-debug-bundle",
       "name": "fathom-debug-bundle",
-      "description": "Collect Fathom API diagnostics for support cases. Trigger with phrases like \"fathom debug\", \"fathom diagnostics\".",
+      "description": "Create a Fathom diagnostic archive with API status, recent meetings, transcript availability and rate-limit headers to debug an integration. Use when transcripts are missing or a support case needs evidence. Trigger with \"debug Fathom errors\", \"collect Fathom diagnostics\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10265,7 +10265,7 @@
     {
       "slug": "fathom-deploy-integration",
       "name": "fathom-deploy-integration",
-      "description": "Deploy Fathom webhook handlers and meeting sync services. Trigger with phrases like \"deploy fathom\", \"fathom webhook server\", \"fathom cloud function\".",
+      "description": "Build and deploy a Fathom meeting service as a Docker container with a health check, webhook secret settings and a container replacement step. Use when moving a Fathom integration to staging or production. Trigger with \"deploy my Fathom service\", \"Dockerize Fathom\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10313,7 +10313,7 @@
     {
       "slug": "fathom-performance-tuning",
       "name": "fathom-performance-tuning",
-      "description": "Optimize Fathom API performance with caching and batch processing. Trigger with phrases like \"fathom performance\", \"fathom caching\", \"optimize fathom\".",
+      "description": "Optimize Fathom transcript syncs with caching, paced batches, keep-alive connections and code to monitor latency and cache hits. Use when bulk transcript downloads are slow or time out. Trigger with \"speed up Fathom sync\", \"cache Fathom transcripts\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10325,7 +10325,7 @@
     {
       "slug": "fathom-prod-checklist",
       "name": "fathom-prod-checklist",
-      "description": "Production readiness checklist for Fathom API integrations. Trigger with phrases like \"fathom production\", \"fathom go-live\", \"fathom checklist\".",
+      "description": "Review a Fathom integration before launch: check secrets, consent, retention, webhooks, retries, alerts and rollback. Use when deciding whether a Fathom integration is ready for production. Trigger with \"Fathom go-live checklist\", \"is my Fathom integration ready\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10337,7 +10337,7 @@
     {
       "slug": "fathom-rate-limits",
       "name": "fathom-rate-limits",
-      "description": "Handle Fathom API rate limits (60 requests/minute per user). Trigger with phrases like \"fathom rate limit\", \"fathom 429\", \"fathom throttle\".",
+      "description": "Implement a token-bucket limiter, Retry-After backoff and batched transcript fetches for the 60-requests-per-minute Fathom API cap, and monitor throttling. Use when Fathom calls return 429s. Trigger with \"Fathom 429 error\", \"throttle Fathom requests\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10385,7 +10385,7 @@
     {
       "slug": "fathom-upgrade-migration",
       "name": "fathom-upgrade-migration",
-      "description": "Handle Fathom API changes and version migrations. Trigger with phrases like \"upgrade fathom\", \"fathom api changes\", \"fathom migration\".",
+      "description": "Detect Fathom response field changes, convert flat transcripts to speaker segments, and test the new version in staging with a rollback path. Use when a Fathom API change breaks or threatens an integration. Trigger with \"Fathom API changed\", \"migrate Fathom transcripts\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fathom-pack",
@@ -10433,7 +10433,7 @@
     {
       "slug": "figma-ci-integration",
       "name": "figma-ci-integration",
-      "description": "Automate Figma design token sync and asset export in CI/CD pipelines. Use when setting up GitHub Actions for Figma, automating icon exports, or validating design token changes in pull requests. Trigger with phrases like \"figma CI\", \"figma GitHub Actions\", \"automate figma export\", \"figma CI pipeline\".",
+      "description": "Build GitHub Actions workflows that sync Figma design tokens on a schedule, export icons when a pull request changes asset config, and validate the token CSS. Use when automating Figma in CI. Trigger with \"figma github actions\", \"sync figma tokens in CI\", \"automate figma icon export\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "figma-pack",
@@ -10469,7 +10469,7 @@
     {
       "slug": "figma-core-workflow-b",
       "name": "figma-core-workflow-b",
-      "description": "Export images, icons, and assets from Figma files via the REST API. Use when building an asset pipeline, exporting icons as SVG/PNG, or rendering frames to images for documentation or previews. Trigger with phrases like \"figma export\", \"figma images\", \"export figma icons\", \"figma assets\", \"figma render\".",
+      "description": "Export Figma nodes as png, svg, jpg or pdf files through the Figma API, and build scripts that download a whole icon frame named by component. Use when a project must generate image assets from Figma. Trigger with \"export figma icons\", \"download figma images\", \"render figma frame to png\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "figma-pack",
@@ -10685,7 +10685,7 @@
     {
       "slug": "figma-rate-limits",
       "name": "figma-rate-limits",
-      "description": "Handle Figma REST API rate limits with exponential backoff and request queuing. Use when encountering 429 errors, implementing retry logic, or optimizing API request throughput for Figma. Trigger with phrases like \"figma rate limit\", \"figma throttling\", \"figma 429\", \"figma retry\", \"figma backoff\".",
+      "description": "Implement Retry-After handling, exponential backoff, request queues and batched node fetches for the Figma REST API, and monitor request volume. Use when Figma calls return 429 or a sync job is throttled. Trigger with \"figma 429\", \"figma rate limit\", \"figma api throttling\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "figma-pack",
@@ -11069,7 +11069,7 @@
     {
       "slug": "finta-cost-tuning",
       "name": "finta-cost-tuning",
-      "description": "Optimize Finta plan selection and feature usage. Trigger with phrases like \"finta cost\", \"finta pricing\", \"finta plan selection\".",
+      "description": "Review Finta spend across seats, deal rooms, investor syncs and payment fees, then optimize it with change-only syncs and budget alerts. Use when a Finta bill grows or a round closes. Trigger with \"reduce finta costs\", \"finta pricing\", \"which finta plan do we need\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -11081,7 +11081,7 @@
     {
       "slug": "finta-debug-bundle",
       "name": "finta-debug-bundle",
-      "description": "Collect Finta diagnostic information for support. Trigger with phrases like \"finta debug\", \"finta support\".",
+      "description": "Build a Finta diagnostic archive of API status, rate headers and record counts for rounds, investors and integrations, with no investor details. Use when a Finta sync fails or support needs evidence. Trigger with \"debug finta\", \"finta support bundle\", \"finta investors not syncing\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -11153,7 +11153,7 @@
     {
       "slug": "finta-prod-checklist",
       "name": "finta-prod-checklist",
-      "description": "Fundraise launch checklist using Finta CRM. Trigger with phrases like \"finta checklist\", \"finta launch\", \"finta go-live\".",
+      "description": "Review a Finta CRM integration before go-live: check secrets, pipeline sync, deal room links, alerts, canary and rollback. Use when launching a Finta integration ahead of a fundraising round. Trigger with \"finta go-live checklist\", \"finta production ready\", \"launch finta integration\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -11165,7 +11165,7 @@
     {
       "slug": "finta-rate-limits",
       "name": "finta-rate-limits",
-      "description": "Understand Finta usage limits and plan tiers. Trigger with phrases like \"finta limits\", \"finta plan limits\".",
+      "description": "Manage Finta plan caps and webhook throttling: monitor usage, implement bounded retries with idempotency keys, and batch investor syncs. Use when a plan limit is reached or webhook delivery returns 429. Trigger with \"finta plan limits\", \"finta 429\", \"finta webhook throttled\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -11177,7 +11177,7 @@
     {
       "slug": "finta-reference-architecture",
       "name": "finta-reference-architecture",
-      "description": "Reference architecture for fundraising operations with Finta CRM. Trigger with phrases like \"finta architecture\", \"finta fundraising stack\".",
+      "description": "Build a fundraising stack around Finta CRM with a service layer, caching, queued stage-change events and a data model, and review source-of-truth rules. Use when designing Finta integrations. Trigger with \"finta architecture\", \"finta fundraising stack\", \"design finta integration\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -11213,7 +11213,7 @@
     {
       "slug": "finta-upgrade-migration",
       "name": "finta-upgrade-migration",
-      "description": "Handle Finta platform updates and data migration. Trigger with phrases like \"finta upgrade\", \"finta migration\".",
+      "description": "Detect Finta API version and field changes, migrate round schemas, and test the new mapping in staging with a canary and rollback. Use when a Finta update changes the fields an integration reads. Trigger with \"finta upgrade\", \"finta migration\", \"finta api changed\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "finta-pack",
@@ -12569,7 +12569,7 @@
     {
       "slug": "fondo-ci-integration",
       "name": "fondo-ci-integration",
-      "description": "Automate financial reporting workflows that complement Fondo with CI/CD pipelines for expense tracking, budget alerts, and financial data validation. Trigger: \"fondo CI\", \"fondo automation\", \"fondo financial alerts\".",
+      "description": "Build a GitHub Actions workflow for code that uses Fondo data: mocked tests on pull requests and a live compliance-status check on main. Use when testing filing-deadline logic in CI. Trigger with \"fondo ci\", \"fondo github actions\", \"test fondo integration\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12617,7 +12617,7 @@
     {
       "slug": "fondo-cost-tuning",
       "name": "fondo-cost-tuning",
-      "description": "Optimize Fondo costs by maximizing R&D tax credits, choosing the right plan, and reducing unnecessary bookkeeping complexity. Trigger: \"fondo costs\", \"fondo pricing\", \"maximize R&D credit\", \"fondo ROI\".",
+      "description": "Review what Fondo costs against its R&D tax credit value, compare plans and optimize bookkeeping effort. Use when choosing a plan or preparing a cost review for the finance owner. Trigger with \"is fondo worth it\", \"fondo pricing\", \"which fondo plan\", \"fondo ROI\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12629,7 +12629,7 @@
     {
       "slug": "fondo-debug-bundle",
       "name": "fondo-debug-bundle",
-      "description": "Collect diagnostic information for Fondo support including integration status, transaction discrepancies, and financial data reconciliation issues. Trigger: \"fondo debug\", \"fondo support\", \"fondo diagnostic\", \"fondo reconciliation\".",
+      "description": "Generate a diagnostic archive for a Fondo support ticket and check API access, integration sync and recent filing status. Use when debugging a lost bank connection, sync gap or R&D credit mismatch. Trigger with \"fondo debug\", \"fondo support ticket\", \"fondo sync not working\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12641,7 +12641,7 @@
     {
       "slug": "fondo-deploy-integration",
       "name": "fondo-deploy-integration",
-      "description": "Deploy financial dashboards and reporting tools that consume Fondo data to Vercel, Fly.io, or internal infrastructure. Trigger: \"fondo dashboard deploy\", \"fondo financial dashboard\", \"deploy finance app\".",
+      "description": "Build and deploy a Docker container for a service that connects to Fondo, with environment variables, a health endpoint and an update step. Use when shipping an internal Fondo integration. Trigger with \"deploy fondo integration\", \"fondo docker\", \"fondo health check\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12653,7 +12653,7 @@
     {
       "slug": "fondo-hello-world",
       "name": "fondo-hello-world",
-      "description": "Verify Fondo setup by checking financial data sync, reviewing categorized transactions, and confirming R&D tax credit eligibility. Trigger: \"fondo first sync\", \"fondo verify\", \"fondo hello world\", \"fondo test\".",
+      "description": "Check a new Fondo account: bank sync, transaction categories, payroll data and R&D tax credit eligibility. Use when reviewing the first sync in the dashboard or finding missing transactions. Trigger with \"fondo first sync\", \"verify fondo setup\", \"fondo transactions missing\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12665,7 +12665,7 @@
     {
       "slug": "fondo-install-auth",
       "name": "fondo-install-auth",
-      "description": "Set up Fondo account and configure integrations with Gusto, QuickBooks, and bank accounts for automated startup bookkeeping and R&D tax credits. Trigger: \"setup fondo\", \"fondo account\", \"fondo integrations\", \"connect fondo\".",
+      "description": "Create a Fondo account, connect payroll, bank and expense tools in the dashboard, and check each connection. Use when onboarding a US startup or fixing an expired OAuth link. Trigger with \"set up fondo\", \"connect gusto to fondo\", \"fondo reconnect bank\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12677,7 +12677,7 @@
     {
       "slug": "fondo-local-dev-loop",
       "name": "fondo-local-dev-loop",
-      "description": "Configure local development workflows that integrate with Fondo for financial data, using Fondo exports with QuickBooks or accounting tools. Trigger: \"fondo dev setup\", \"fondo export\", \"fondo QuickBooks\", \"fondo local data\".",
+      "description": "Build a local mock server for tools that read Fondo CSV exports, and test them with fictional financial data. Use when developing burn-rate dashboards or debugging export parsing errors. Trigger with \"fondo local dev\", \"fondo mock data\", \"parse fondo csv export\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12701,7 +12701,7 @@
     {
       "slug": "fondo-prod-checklist",
       "name": "fondo-prod-checklist",
-      "description": "Execute Fondo production readiness checklist for year-end tax filing, R&D credit claims, and board-ready financial reporting. Trigger: \"fondo production\", \"fondo tax filing ready\", \"fondo year-end checklist\".",
+      "description": "Review a Fondo integration before launch: secrets, bank and payroll sync, filing deadline alerts, monitoring and a readiness check script. Use when going live or preparing for tax season. Trigger with \"fondo production checklist\", \"fondo go live\", \"fondo tax season readiness\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12713,7 +12713,7 @@
     {
       "slug": "fondo-rate-limits",
       "name": "fondo-rate-limits",
-      "description": "Manage rate limits for Fondo-connected services including Gusto API, QuickBooks API, Plaid, and Stripe when building parallel integrations. Trigger: \"fondo rate limit\", \"gusto API limits\", \"QuickBooks throttling\".",
+      "description": "Implement rate limiting, retries and batching for the Gusto, QuickBooks, Plaid, Stripe and Mercury APIs that Fondo also connects to. Use when debugging 429 errors in a parallel integration. Trigger with \"gusto rate limit\", \"quickbooks 429\", \"fondo sync api limits\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12737,7 +12737,7 @@
     {
       "slug": "fondo-sdk-patterns",
       "name": "fondo-sdk-patterns",
-      "description": "Build internal tools that consume Fondo financial data exports with typed parsers, QuickBooks integration, and financial modeling patterns. Trigger: \"fondo data patterns\", \"fondo integration\", \"fondo QuickBooks sync\".",
+      "description": "Build a typed TypeScript client for Fondo data with error wrapping, a query builder, response types and test mocks. Use when creating an internal tool that reads transactions or R&D credit data. Trigger with \"fondo typescript client\", \"fondo api wrapper\", \"fondo data types\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12749,7 +12749,7 @@
     {
       "slug": "fondo-security-basics",
       "name": "fondo-security-basics",
-      "description": "Apply security best practices for Fondo including OAuth token management, financial data protection, SOC 2 compliance, and access control. Trigger: \"fondo security\", \"fondo data protection\", \"fondo SOC 2\", \"fondo access control\".",
+      "description": "Implement Fondo API key handling, filing input validation and log redaction for Social Security, employer ID and bank data. Use when reviewing access to tax records or securing exports. Trigger with \"fondo security\", \"redact tax data in logs\", \"protect fondo exports\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12761,7 +12761,7 @@
     {
       "slug": "fondo-upgrade-migration",
       "name": "fondo-upgrade-migration",
-      "description": "Migrate to Fondo from other bookkeeping services, switch between Fondo plans, or transition accountants while maintaining financial continuity. Trigger: \"migrate to fondo\", \"switch to fondo\", \"fondo migration\", \"change accountant\".",
+      "description": "Manage a move to Fondo from QuickBooks, Pilot, Bench, Kruze or another accountant, with a data checklist, timeline and plan comparison. Use when switching bookkeepers or reviewing a plan upgrade. Trigger with \"switch to fondo\", \"migrate from bench\", \"change accountant\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -12773,7 +12773,7 @@
     {
       "slug": "fondo-webhooks-events",
       "name": "fondo-webhooks-events",
-      "description": "Implement event-driven financial workflows using webhooks from Fondo-connected services: Stripe payment events, Gusto payroll events, and Plaid transactions. Trigger: \"fondo webhooks\", \"fondo events\", \"stripe payroll webhooks\", \"financial events\".",
+      "description": "Build handlers for Stripe revenue and Gusto payroll webhooks to monitor finances alongside Fondo, which sends no webhooks itself. Use when creating revenue tracking or payroll cost alerts. Trigger with \"fondo webhooks\", \"stripe revenue webhook\", \"gusto payroll webhook\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "fondo-pack",
@@ -14165,7 +14165,7 @@
     {
       "slug": "hex-core-workflow-a",
       "name": "hex-core-workflow-a",
-      "description": "Execute Hex primary workflow: Core Workflow A. Use when implementing primary use case, building main features, or core integration tasks. Trigger with phrases like \"hex main workflow\", \"primary task with hex\".",
+      "description": "Build TypeScript orchestration that triggers Hex project runs with input parameters, polls and checks status, chains projects in order and cancels runs. Use when a data pipeline must start Hex projects. Trigger with \"trigger a Hex project run\", \"chain Hex projects\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14177,7 +14177,7 @@
     {
       "slug": "hex-core-workflow-b",
       "name": "hex-core-workflow-b",
-      "description": "Execute Hex secondary workflow: Core Workflow B. Use when implementing secondary use case, or complementing primary workflow. Trigger with phrases like \"hex secondary workflow\", \"secondary task with hex\".",
+      "description": "Create cron-triggered Hex project runs, review run history, and list workspace users, groups and data connections. Use when scheduling Hex projects or checking a Hex workspace. Trigger with \"schedule a Hex project\", \"list Hex users\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14213,7 +14213,7 @@
     {
       "slug": "hex-deploy-integration",
       "name": "hex-deploy-integration",
-      "description": "Deploy Hex integrations to Vercel, Fly.io, and Cloud Run platforms. Use when deploying Hex-powered applications to production, configuring platform-specific secrets, or setting up deployment pipelines. Trigger with phrases like \"deploy hex\", \"hex Vercel\", \"hex production deploy\", \"hex Cloud Run\", \"hex Fly.io\".",
+      "description": "Deploy a service that triggers Hex project runs, as a Vercel endpoint or a Cloud Run container, and check it with a canary project. Use when hosting on-demand or scheduled Hex refreshes. Trigger with \"deploy Hex trigger to Vercel\", \"Hex on Cloud Run\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14225,7 +14225,7 @@
     {
       "slug": "hex-hello-world",
       "name": "hex-hello-world",
-      "description": "Create a minimal working Hex example. Use when starting a new Hex integration, testing your setup, or learning basic Hex API patterns. Trigger with phrases like \"hex hello world\", \"hex example\", \"hex quick start\", \"simple hex code\".",
+      "description": "Create a first Hex API script that lists projects, triggers a published project and polls the run until it finishes, plus curl commands to test the token. Use when making a first Hex API call. Trigger with \"Hex hello world\", \"test my Hex API token\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14249,7 +14249,7 @@
     {
       "slug": "hex-local-dev-loop",
       "name": "hex-local-dev-loop",
-      "description": "Configure Hex local development with hot reload and testing. Use when setting up a development environment, configuring test workflows, or establishing a fast iteration cycle with Hex. Trigger with phrases like \"hex dev setup\", \"hex local development\", \"hex dev environment\", \"develop with hex\".",
+      "description": "Build a local Hex API project with a typed TypeScript client and Vitest tests that mock every response. Use when developing Hex run automation without calling the live workspace. Trigger with \"set up Hex local development\", \"mock Hex API calls\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14285,7 +14285,7 @@
     {
       "slug": "hex-rate-limits",
       "name": "hex-rate-limits",
-      "description": "Implement Hex rate limiting, backoff, and idempotency patterns. Use when handling rate limit errors, implementing retry logic, or optimizing API request throughput for Hex. Trigger with phrases like \"hex rate limit\", \"hex throttling\", \"hex 429\", \"hex retry\", \"hex backoff\".",
+      "description": "Implement a limiter, retry backoff and batching for Hex run triggers, capped at 20 per minute and 60 per hour, and monitor deferred work. Use when Hex runs return 429s or a batch exceeds the hourly cap. Trigger with \"Hex 429 error\", \"throttle Hex runs\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14345,7 +14345,7 @@
     {
       "slug": "hex-webhooks-events",
       "name": "hex-webhooks-events",
-      "description": "Implement Hex webhook signature validation and event handling. Use when setting up webhook endpoints, implementing signature verification, or handling Hex event notifications securely. Trigger with phrases like \"hex webhook\", \"hex events\", \"hex webhook signature\", \"handle hex events\", \"hex notifications\".",
+      "description": "Build completion callbacks for Hex runs by polling run status, since Hex sends no push webhooks, and check for errored or killed runs. Use when a finished Hex run should notify Slack or start other work. Trigger with \"Hex webhook\", \"notify me when a Hex run finishes\".",
       "version": "1.6.0",
       "category": "saas-packs",
       "parentPlugin": "hex-pack",
@@ -14393,7 +14393,7 @@
     {
       "slug": "hootsuite-core-workflow-a",
       "name": "hootsuite-core-workflow-a",
-      "description": "Execute Hootsuite primary workflow: Core Workflow A. Use when implementing primary use case, building main features, or core integration tasks. Trigger with phrases like \"hootsuite main workflow\", \"primary task with hootsuite\".",
+      "description": "Build Hootsuite publishing code that uploads media, checks processing status, and schedules single or bulk posts. Use when scheduling social posts with images from code. Trigger with \"schedule a Hootsuite post\", \"bulk schedule Hootsuite\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14405,7 +14405,7 @@
     {
       "slug": "hootsuite-core-workflow-b",
       "name": "hootsuite-core-workflow-b",
-      "description": "Execute Hootsuite secondary workflow: Core Workflow B. Use when implementing secondary use case, or complementing primary workflow. Trigger with phrases like \"hootsuite secondary workflow\", \"secondary task with hootsuite\".",
+      "description": "Create Ow.ly short links, list sent Hootsuite posts, and check message state and social profile details. Use when shortening campaign links or reviewing what was sent. Trigger with \"shorten a link with Hootsuite\", \"list sent Hootsuite posts\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14441,7 +14441,7 @@
     {
       "slug": "hootsuite-deploy-integration",
       "name": "hootsuite-deploy-integration",
-      "description": "Deploy Hootsuite integrations to Vercel, Fly.io, and Cloud Run platforms. Use when deploying Hootsuite-powered applications to production, configuring platform-specific secrets, or setting up deployment pipelines. Trigger with phrases like \"deploy hootsuite\", \"hootsuite Vercel\", \"hootsuite production deploy\", \"hootsuite Cloud Run\", \"hootsuite Fly.io\".",
+      "description": "Deploy a Hootsuite scheduling endpoint to Vercel and manage rotating OAuth tokens in Redis so they survive redeploys. Use when hosting a Hootsuite backend or losing tokens after a deploy. Trigger with \"deploy Hootsuite to Vercel\", \"store Hootsuite refresh tokens\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14453,7 +14453,7 @@
     {
       "slug": "hootsuite-hello-world",
       "name": "hootsuite-hello-world",
-      "description": "Create a minimal working Hootsuite example. Use when starting a new Hootsuite integration, testing your setup, or learning basic Hootsuite API patterns. Trigger with phrases like \"hootsuite hello world\", \"hootsuite example\", \"hootsuite quick start\", \"simple hootsuite code\".",
+      "description": "Create a first Hootsuite script that lists social profiles, schedules a post and lists queued messages, plus curl commands to test the token. Use when making a first Hootsuite API call. Trigger with \"Hootsuite hello world\", \"test my Hootsuite token\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14477,7 +14477,7 @@
     {
       "slug": "hootsuite-local-dev-loop",
       "name": "hootsuite-local-dev-loop",
-      "description": "Configure Hootsuite local development with hot reload and testing. Use when setting up a development environment, configuring test workflows, or establishing a fast iteration cycle with Hootsuite. Trigger with phrases like \"hootsuite dev setup\", \"hootsuite local development\", \"hootsuite dev environment\", \"develop with hootsuite\".",
+      "description": "Build a local Hootsuite project with a token-refreshing TypeScript client and Vitest test scaffolding that mocks API responses. Use when developing Hootsuite code without posting to real profiles. Trigger with \"set up Hootsuite local development\", \"mock Hootsuite API calls\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14513,7 +14513,7 @@
     {
       "slug": "hootsuite-rate-limits",
       "name": "hootsuite-rate-limits",
-      "description": "Implement Hootsuite rate limiting, backoff, and idempotency patterns. Use when handling rate limit errors, implementing retry logic, or optimizing API request throughput for Hootsuite. Trigger with phrases like \"hootsuite rate limit\", \"hootsuite throttling\", \"hootsuite 429\", \"hootsuite retry\", \"hootsuite backoff\".",
+      "description": "Implement Retry-After handling and a paced Hootsuite request queue, and check quota use before replaying posts. Use when Hootsuite returns 429s or bulk scheduling runs too fast. Trigger with \"Hootsuite 429 error\", \"queue Hootsuite requests\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14537,7 +14537,7 @@
     {
       "slug": "hootsuite-sdk-patterns",
       "name": "hootsuite-sdk-patterns",
-      "description": "Apply production-ready Hootsuite SDK patterns for TypeScript and Python. Use when implementing Hootsuite integrations, refactoring SDK usage, or establishing team coding standards for Hootsuite. Trigger with phrases like \"hootsuite SDK patterns\", \"hootsuite best practices\", \"hootsuite code patterns\", \"idiomatic hootsuite\".",
+      "description": "Build reusable Hootsuite client helpers: TypeScript response types, a small Python client, and a formatter to check post length per network. Use when structuring Hootsuite integration code. Trigger with \"Hootsuite Python client\", \"Hootsuite TypeScript types\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14573,7 +14573,7 @@
     {
       "slug": "hootsuite-webhooks-events",
       "name": "hootsuite-webhooks-events",
-      "description": "Implement Hootsuite webhook signature validation and event handling. Use when setting up webhook endpoints, implementing signature verification, or handling Hootsuite event notifications securely. Trigger with phrases like \"hootsuite webhook\", \"hootsuite events\", \"hootsuite webhook signature\", \"handle hootsuite events\", \"hootsuite notifications\".",
+      "description": "Build Hootsuite status tracking: poll messages to detect sent or failed posts, forward events to an internal webhook, and handle App Directory events. Use when other systems must react to posts. Trigger with \"Hootsuite webhook\", \"track Hootsuite post status\".",
       "version": "1.7.0",
       "category": "saas-packs",
       "parentPlugin": "hootsuite-pack",
@@ -14585,7 +14585,7 @@
     {
       "slug": "hubspot-agency-multi-portal",
       "name": "hubspot-agency-multi-portal",
-      "description": "Manage 10-100 HubSpot portals for agency clients with credential isolation that prevents cross-portal data contamination, per-portal audit trails for billing and GDPR/CCPA attribution, and a scriptable bulk-onboarding workflow that eliminates one-at-a-time credential setup. Use when onboarding new client portals, building a compliant per-client API call log, rotating tokens across a full agency fleet, or generating per-client compliance reports. Trigger with \"hubspot agency\", \"multi-portal management\", \"hubspot credential isolation\", \"per-portal audit log\", \"hubspot compliance report\", \"bulk portal onboarding\", \"token rotation cascade\", \"hubspot client portals\".",
+      "description": "Manage many HubSpot client portals with per-client tokens, portal ID checks, audit logs, bulk onboarding and token rotation. Use when an agency adds client portals or must audit API calls by client. Trigger with \"hubspot agency\", \"bulk onboard hubspot portals\", \"rotate hubspot tokens\".",
       "version": "2.9.0",
       "category": "saas-packs",
       "parentPlugin": "hubspot-pack",
@@ -14669,7 +14669,7 @@
     {
       "slug": "hubspot-rate-limit-survival",
       "name": "hubspot-rate-limit-survival",
-      "description": "Survive HubSpot API rate limits at production scale. Covers daily 500K portal quota, per-10s burst limits, batch API efficiency (100x), token bucket pattern, queue-based worker architecture, and Retry-After header parsing. Use when a sync job burns the daily quota before 8am, when a parallelized batch job retry-storms on 429s, when single-record reads waste 99% of available throughput, or when instrumenting a rate-limit dashboard for an Ops Hub Enterprise portal. Trigger with \"hubspot rate limit\", \"hubspot quota\", \"hubspot 429\", \"hubspot batch API\", \"hubspot token bucket\", \"hubspot throttle\", \"hubspot daily limit exhausted\", \"hubspot Ops Hub rate limit\".",
+      "description": "Implement HubSpot quota controls: monitor rate headers, honor Retry-After, batch reads by 100 and stop low-priority work near the daily cap. Use when a sync hits 429s or burns the daily quota. Trigger with \"hubspot 429\", \"hubspot daily limit\", \"hubspot batch api\".",
       "version": "2.9.0",
       "category": "saas-packs",
       "parentPlugin": "hubspot-pack",
@@ -14693,7 +14693,7 @@
     {
       "slug": "hubspot-webhook-handlers",
       "name": "hubspot-webhook-handlers",
-      "description": "Build and harden HubSpot v3 webhook handlers that survive production: HMAC-SHA256 signature verification, Redis SET NX deduplication, async batch processing with immediate 200 ACK, dead-letter queuing for permanent failures, and event-ordering guards for property-change streams. Use when implementing HubSpot webhooks for the first time, hardening an existing handler against retry storms or duplicate processing, debugging signature verification failures, or designing a reliable event pipeline for contact, company, or deal change events. Trigger with \"hubspot webhook\", \"hubspot signature verification\", \"hubspot webhook dedup\", \"hubspot webhook retry storm\", \"hubspot event handler\", \"hubspot property change webhook\", \"hubspot list membership webhook\", \"hubspot dead letter queue\".",
+      "description": "Build and debug HubSpot v3 webhook handlers with signature verification, Redis deduplication, fast 200 replies, a dead-letter queue and ordering guards. Use when events arrive twice, out of order or fail verification. Trigger with \"hubspot webhook\", \"hubspot signature mismatch\".",
       "version": "2.9.0",
       "category": "saas-packs",
       "parentPlugin": "hubspot-pack",
@@ -15857,7 +15857,7 @@
     {
       "slug": "juicebox-core-workflow-a",
       "name": "juicebox-core-workflow-a",
-      "description": "Execute Juicebox people search with power filters and ATS export. Trigger: \"find candidates\", \"people search\", \"juicebox search\".",
+      "description": "Build a Juicebox candidate search with location, experience and skill filters, generate a ranked shortlist by skill match, and export it to an ATS such as Greenhouse. Use when sourcing candidates for a role. Trigger with \"find candidates\", \"juicebox people search\", \"export to ats\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -15869,7 +15869,7 @@
     {
       "slug": "juicebox-core-workflow-b",
       "name": "juicebox-core-workflow-b",
-      "description": "Execute Juicebox enrichment and outreach workflow. Trigger: \"juicebox enrich\", \"candidate enrichment\", \"talent pool\".",
+      "description": "Analyze Juicebox candidate datasets: build filtered queries, compare talent pools over time, rank skill density by region and export CSV. Use when a basic people search is not enough. Trigger with \"compare talent pools\", \"skill density by region\", \"juicebox analysis\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -15941,7 +15941,7 @@
     {
       "slug": "juicebox-hello-world",
       "name": "juicebox-hello-world",
-      "description": "Create a minimal Juicebox people search example. Trigger: \"juicebox hello world\", \"first people search\", \"test juicebox\".",
+      "description": "Create first Juicebox API calls that test a natural language people search, a profile enrichment and a contact lookup. Use when trying Juicebox for the first time or confirming a new key returns results. Trigger with \"juicebox hello world\", \"first people search\", \"test juicebox\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -15965,7 +15965,7 @@
     {
       "slug": "juicebox-install-auth",
       "name": "juicebox-install-auth",
-      "description": "Install and configure Juicebox PeopleGPT API authentication. Use when setting up people search or initializing Juicebox. Trigger: \"install juicebox\", \"setup juicebox\", \"juicebox auth\".",
+      "description": "Install the Juicebox SDK for Node or Python, set the API key and test the connection; fix 401, 403 and 429 replies. Use when setting up Juicebox people search or replacing a key. Trigger with \"install juicebox\", \"setup juicebox\", \"juicebox api key invalid\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -15977,7 +15977,7 @@
     {
       "slug": "juicebox-local-dev-loop",
       "name": "juicebox-local-dev-loop",
-      "description": "Configure Juicebox local dev workflow. Trigger: \"juicebox local dev\", \"juicebox dev setup\".",
+      "description": "Build a local Juicebox dev server with mock search and enrichment responses, and test code with vitest without spending credits. Use when developing a recruiting integration offline. Trigger with \"juicebox local dev\", \"mock juicebox api\", \"juicebox dev server\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -16025,7 +16025,7 @@
     {
       "slug": "juicebox-performance-tuning",
       "name": "juicebox-performance-tuning",
-      "description": "Optimize Juicebox performance. Trigger: \"juicebox performance\", \"optimize juicebox\".",
+      "description": "Optimize Juicebox integrations with result caching, enrichment batches of 50, connection reuse and 429 handling, and monitor latency and queue waits. Use when searches or bulk enrichment run slowly. Trigger with \"juicebox slow\", \"optimize juicebox\", \"juicebox caching\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -16085,7 +16085,7 @@
     {
       "slug": "juicebox-security-basics",
       "name": "juicebox-security-basics",
-      "description": "Apply Juicebox security best practices. Trigger: \"juicebox security\", \"juicebox api key security\".",
+      "description": "Review a Juicebox integration for key handling, validate webhook signatures and search input, and redact candidate contact data from logs. Use when securing candidate data or preparing a privacy review. Trigger with \"juicebox security\", \"juicebox api key security\", \"juicebox gdpr\".",
       "version": "1.16.0",
       "category": "saas-packs",
       "parentPlugin": "juicebox-pack",
@@ -18221,7 +18221,7 @@
     {
       "slug": "lokalise-ci-integration",
       "name": "lokalise-ci-integration",
-      "description": "Configure Lokalise CI/CD integration with GitHub Actions and automated sync. Use when setting up automated translation sync, configuring CI pipelines, or integrating Lokalise into your build process. Trigger with phrases like \"lokalise CI\", \"lokalise GitHub Actions\", \"lokalise automated sync\", \"CI lokalise\", \"lokalise pipeline\".",
+      "description": "Build GitHub Actions workflows that upload source strings to Lokalise, download translations, check locale coverage and manage translation branches. Use when automating translation sync in CI. Trigger with \"Lokalise GitHub Actions\", \"fail PRs on missing translations\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18269,7 +18269,7 @@
     {
       "slug": "lokalise-cost-tuning",
       "name": "lokalise-cost-tuning",
-      "description": "Optimize Lokalise costs through plan selection, usage monitoring, and efficiency. Use when analyzing Lokalise billing, reducing costs, or implementing usage monitoring and budget alerts. Trigger with phrases like \"lokalise cost\", \"lokalise billing\", \"reduce lokalise costs\", \"lokalise pricing\", \"lokalise budget\".",
+      "description": "Audit Lokalise seats, keys and languages, then optimize spend with translation memory, machine-translation triage and orphaned-key cleanup. Use when Lokalise bills grow or seats sit idle. Trigger with \"reduce Lokalise costs\", \"find unused Lokalise keys\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18281,7 +18281,7 @@
     {
       "slug": "lokalise-data-handling",
       "name": "lokalise-data-handling",
-      "description": "Implement Lokalise translation data handling, PII management, and compliance patterns. Use when handling sensitive translation data, implementing data redaction, or ensuring compliance with privacy regulations for Lokalise integrations. Trigger with phrases like \"lokalise data\", \"lokalise PII\", \"lokalise GDPR\", \"lokalise data retention\", \"lokalise privacy\", \"lokalise compliance\".",
+      "description": "Manage Lokalise translation data: create keys with tags and screenshots, snapshot projects, merge branches, handle plurals, and export JSON, XLIFF or PO. Use when organizing keys or export formats. Trigger with \"export Lokalise as XLIFF\", \"snapshot a Lokalise project\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18305,7 +18305,7 @@
     {
       "slug": "lokalise-deploy-integration",
       "name": "lokalise-deploy-integration",
-      "description": "Deploy Lokalise integrations to Vercel, Netlify, and Cloud Run platforms. Use when deploying apps with Lokalise translations to production, configuring platform-specific secrets, or setting up deployment pipelines. Trigger with phrases like \"deploy lokalise\", \"lokalise Vercel\", \"lokalise production deploy\", \"lokalise Netlify\", \"lokalise Cloud Run\".",
+      "description": "Build deploys that pull fresh Lokalise translations through GitHub Actions, Vercel or Netlify, check locale files, and ship iOS and Android updates over the air. Use when releases ship stale strings. Trigger with \"Lokalise Vercel build\", \"Lokalise OTA updates\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18317,7 +18317,7 @@
     {
       "slug": "lokalise-enterprise-rbac",
       "name": "lokalise-enterprise-rbac",
-      "description": "Configure Lokalise enterprise SSO, role-based access control, and team management. Use when implementing SSO integration, configuring role-based permissions, or setting up organization-level controls for Lokalise. Trigger with phrases like \"lokalise SSO\", \"lokalise RBAC\", \"lokalise enterprise\", \"lokalise roles\", \"lokalise permissions\", \"lokalise team\".",
+      "description": "Manage Lokalise access with language-scoped contributors, groups, team roles and dashboard SSO setup, and audit projects for excess admins. Use when onboarding translators or tightening permissions. Trigger with \"Lokalise SSO setup\", \"audit Lokalise permissions\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18353,7 +18353,7 @@
     {
       "slug": "lokalise-install-auth",
       "name": "lokalise-install-auth",
-      "description": "Install and configure Lokalise SDK/CLI authentication. Use when setting up a new Lokalise integration, configuring API tokens, or initializing Lokalise in your project. Trigger with phrases like \"install lokalise\", \"setup lokalise\", \"lokalise auth\", \"configure lokalise API token\".",
+      "description": "Install the Lokalise Node SDK and the lokalise2 command line, create an API token or use OAuth2, and test the connection. Use when starting a Lokalise integration or fixing a 401 or a module import error. Trigger with \"install Lokalise\", \"set up my Lokalise API token\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18413,7 +18413,7 @@
     {
       "slug": "lokalise-performance-tuning",
       "name": "lokalise-performance-tuning",
-      "description": "Optimize Lokalise API performance with caching, pagination, and bulk operations. Use when experiencing slow API responses, implementing caching strategies, or optimizing request throughput for Lokalise integrations. Trigger with phrases like \"lokalise performance\", \"optimize lokalise\", \"lokalise latency\", \"lokalise caching\", \"lokalise slow\", \"lokalise batch\".",
+      "description": "Optimize Lokalise API work with cursor pagination, download caching, 500-key batches and request queues, then test endpoint response times. Use when large projects sync slowly. Trigger with \"Lokalise is slow\", \"batch update Lokalise keys\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18425,7 +18425,7 @@
     {
       "slug": "lokalise-prod-checklist",
       "name": "lokalise-prod-checklist",
-      "description": "Execute Lokalise production deployment checklist and rollback procedures. Use when deploying Lokalise integrations to production, preparing for launch, or implementing go-live procedures. Trigger with phrases like \"lokalise production\", \"deploy lokalise\", \"lokalise go-live\", \"lokalise launch checklist\".",
+      "description": "Check a Lokalise integration before launch: audit translation coverage, missing keys, placeholders, token exposure, fallbacks and over-the-air setup. Use when preparing a localized release. Trigger with \"Lokalise go-live checklist\", \"are my translations ready to ship\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18437,7 +18437,7 @@
     {
       "slug": "lokalise-rate-limits",
       "name": "lokalise-rate-limits",
-      "description": "Implement Lokalise rate limiting, backoff, and request queuing patterns. Use when handling rate limit errors, implementing retry logic, or optimizing API request throughput for Lokalise. Trigger with phrases like \"lokalise rate limit\", \"lokalise throttling\", \"lokalise 429\", \"lokalise retry\", \"lokalise backoff\".",
+      "description": "Implement a request queue, Retry-After backoff and paced bulk operations for the Lokalise limit of 6 requests per second, and monitor remaining quota. Use when Lokalise returns 429s. Trigger with \"Lokalise 429 error\", \"throttle Lokalise requests\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18473,7 +18473,7 @@
     {
       "slug": "lokalise-security-basics",
       "name": "lokalise-security-basics",
-      "description": "Apply Lokalise security best practices for API tokens and access control. Use when securing API tokens, implementing least privilege access, or auditing Lokalise security configuration. Trigger with phrases like \"lokalise security\", \"lokalise secrets\", \"secure lokalise\", \"lokalise API token security\".",
+      "description": "Audit Lokalise token exposure, separate read and write tokens, validate translations for script injection, and verify webhook secrets. Use when securing a Lokalise integration or its CI pipeline. Trigger with \"secure my Lokalise tokens\", \"scan for Lokalise secrets\".",
       "version": "1.14.0",
       "category": "saas-packs",
       "parentPlugin": "lokalise-pack",
@@ -18941,7 +18941,7 @@
     {
       "slug": "maintainx-install-auth",
       "name": "maintainx-install-auth",
-      "description": "Install and configure MaintainX REST API authentication. Use when setting up a new MaintainX integration, configuring API keys, or initializing MaintainX API access in your project. Trigger with phrases like \"install maintainx\", \"setup maintainx\", \"maintainx auth\", \"configure maintainx API key\", \"maintainx credentials\".",
+      "description": "Create a MaintainX API key, configure it in the environment, build a TypeScript or Python client and test the connection. Use when starting a MaintainX integration or fixing 401 and 403 errors. Trigger with \"install maintainx\", \"maintainx api key\", \"maintainx auth\".",
       "version": "1.11.0",
       "category": "saas-packs",
       "parentPlugin": "maintainx-pack",
@@ -18965,7 +18965,7 @@
     {
       "slug": "maintainx-migration-deep-dive",
       "name": "maintainx-migration-deep-dive",
-      "description": "Execute complete platform migrations to or from MaintainX. Use when migrating from legacy CMMS systems, performing major re-platforming, or transitioning to MaintainX from spreadsheets or other tools. Trigger with phrases like \"migrate to maintainx\", \"maintainx migration\", \"cmms migration\", \"switch to maintainx\", \"maintainx data migration\".",
+      "description": "Audit legacy CMMS exports, map fields, import work orders, assets and locations into MaintainX, then validate counts and samples. Use when moving from Maximo, UpKeep, Fiix or spreadsheets. Trigger with \"migrate to maintainx\", \"cmms migration\", \"import work orders to maintainx\".",
       "version": "1.11.0",
       "category": "saas-packs",
       "parentPlugin": "maintainx-pack",
@@ -19037,7 +19037,7 @@
     {
       "slug": "maintainx-reference-architecture",
       "name": "maintainx-reference-architecture",
-      "description": "Production-grade architecture patterns for MaintainX integrations. Use when designing system architecture, planning integrations, or building enterprise-scale MaintainX solutions. Trigger with phrases like \"maintainx architecture\", \"maintainx design\", \"maintainx system design\", \"maintainx enterprise\", \"maintainx patterns\".",
+      "description": "Build MaintainX integration architectures: webhook event sync, two-way ERP gateway, KPI analytics and per-site routing, with failure modes to review. Use when connecting MaintainX to ERP, sensor or data systems. Trigger with \"maintainx architecture\", \"sync maintainx with erp\".",
       "version": "1.11.0",
       "category": "saas-packs",
       "parentPlugin": "maintainx-pack",
@@ -20801,7 +20801,7 @@
     {
       "slug": "obsidian-core-workflow-b",
       "name": "obsidian-core-workflow-b",
-      "description": "Build advanced Obsidian plugin features: custom views (ItemView), modals, editor commands with selection manipulation, status bar, context menus, and Vault API file creation/modification. Use when adding UI components to a plugin, building sidebar views, or creating modal dialogs. Trigger with \"obsidian modal\", \"obsidian custom view\", \"obsidian sidebar\", \"obsidian context menu\", \"obsidian editor command\", \"obsidian UI\".",
+      "description": "Build Obsidian plugin UI: sidebar views, modals, fuzzy pickers, editor commands, status bar items and context menus, and create notes through the Vault API. Use when adding interface features to a working plugin. Trigger with \"obsidian modal\", \"obsidian sidebar view\", \"obsidian context menu\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -20897,7 +20897,7 @@
     {
       "slug": "obsidian-install-auth",
       "name": "obsidian-install-auth",
-      "description": "Set up Obsidian plugin development environment with Node.js and TypeScript. Use when starting a new plugin project, configuring the dev environment, or initializing Obsidian plugin development from scratch. Trigger with phrases like \"obsidian setup\", \"obsidian plugin dev\", \"create obsidian plugin\", \"obsidian development environment\".",
+      "description": "Create an Obsidian plugin project from the official sample, build it with TypeScript and esbuild, and test it in a symlinked dev vault. Use when starting a plugin or when a plugin does not appear in Obsidian. Trigger with \"create obsidian plugin\", \"obsidian plugin setup\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -20921,7 +20921,7 @@
     {
       "slug": "obsidian-migration-deep-dive",
       "name": "obsidian-migration-deep-dive",
-      "description": "Execute major Obsidian plugin rewrites and migration strategies. Use when migrating to or from Obsidian, performing major plugin rewrites, or re-platforming existing note systems to Obsidian. Trigger with phrases like \"migrate to obsidian\", \"obsidian migration\", \"convert notes to obsidian\", \"obsidian replatform\".",
+      "description": "Generate Obsidian notes from Notion, Evernote, Roam, Bear or Apple Notes exports, converting links, tags and attachments, then check for broken links. Use when moving notes into an Obsidian vault. Trigger with \"migrate to obsidian\", \"notion to obsidian\", \"import evernote to obsidian\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -20945,7 +20945,7 @@
     {
       "slug": "obsidian-observability",
       "name": "obsidian-observability",
-      "description": "Implement structured logging, metrics, error tracking, and a debug panel for Obsidian plugins. Use when adding debug logging, tracking plugin performance, building a diagnostics view, or setting up error reporting. Trigger with phrases like \"obsidian logging\", \"obsidian monitoring\", \"obsidian debug panel\", \"track obsidian plugin performance\".",
+      "description": "Implement leveled logging, counters, timers and deduplicated error tracking in an Obsidian plugin, with a sidebar debug panel and a copyable report. Use when diagnosing plugin errors or slow commands. Trigger with \"obsidian plugin logging\", \"obsidian debug panel\", \"track plugin performance\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -20993,7 +20993,7 @@
     {
       "slug": "obsidian-rate-limits",
       "name": "obsidian-rate-limits",
-      "description": "Handle Obsidian file system operations and throttling patterns. Use when processing many files, handling bulk operations, or preventing performance issues from excessive operations. Trigger with phrases like \"obsidian rate limit\", \"obsidian bulk operations\", \"obsidian file throttling\", \"obsidian performance limits\".",
+      "description": "Fix Obsidian plugin freezes by debouncing file events, batching bulk operations and queuing writes; implement progress notices for long jobs. Use when a plugin locks the UI or processes many files. Trigger with \"obsidian plugin freezes\", \"obsidian bulk operations\", \"debounce vault modify\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -21005,7 +21005,7 @@
     {
       "slug": "obsidian-reference-architecture",
       "name": "obsidian-reference-architecture",
-      "description": "Implement Obsidian reference architecture with best-practice project layout. Use when designing new plugins, reviewing project structure, or establishing architecture standards for Obsidian development. Trigger with phrases like \"obsidian architecture\", \"obsidian project structure\", \"obsidian best practices\", \"organize obsidian plugin\".",
+      "description": "Review or build an Obsidian plugin layout with a thin main file, command registry, views, vault service, settings, scoped CSS and shared state. Use when a plugin outgrows one file. Trigger with \"obsidian plugin architecture\", \"organize obsidian plugin\", \"obsidian project structure\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -21017,7 +21017,7 @@
     {
       "slug": "obsidian-sdk-patterns",
       "name": "obsidian-sdk-patterns",
-      "description": "Production-ready Obsidian plugin patterns: typed settings with migration, safe vault operations, event auto-cleanup, workspace layout, metadata cache, and debounced file handlers. Use when hardening a plugin for release, refactoring for reliability, or learning idiomatic Obsidian TypeScript. Trigger with \"obsidian patterns\", \"obsidian best practices\", \"obsidian production code\", \"idiomatic obsidian plugin\".",
+      "description": "Implement safer Obsidian plugin code: versioned settings migration, checked vault operations, event cleanup, metadata cache queries and debounced handlers. Use when fixing leaks, lost settings or null file crashes. Trigger with \"obsidian plugin patterns\", \"obsidian settings migration\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -21053,7 +21053,7 @@
     {
       "slug": "obsidian-webhooks-events",
       "name": "obsidian-webhooks-events",
-      "description": "Handle Obsidian events and workspace callbacks for plugin development. Use when implementing reactive features, handling file changes, or responding to user interactions in your plugin. Trigger with phrases like \"obsidian events\", \"obsidian callbacks\", \"obsidian file change\", \"obsidian workspace events\".",
+      "description": "Implement Obsidian plugin handlers for vault, workspace, metadata cache and DOM events, plus timers and a custom event bus; fix listener leaks. Use when a plugin must react to file or pane changes. Trigger with \"obsidian file change event\", \"obsidian workspace events\", \"registerEvent\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "obsidian-pack",
@@ -22193,7 +22193,7 @@
     {
       "slug": "oraclecloud-local-dev-loop",
       "name": "oraclecloud-local-dev-loop",
-      "description": "Set up a productive local OCI development workflow using CLI and SDK instead of the web console. Use when the OCI Console is too slow, setting up CLI profiles, or building shell aliases for common operations. Trigger with \"oci local dev\", \"oci cli setup\", \"oraclecloud dev workflow\", \"avoid oci console\".",
+      "description": "Build a local Oracle Cloud workflow with CLI profiles, shell aliases and a Python helper to manage instances and buckets and check access. Use when replacing slow OCI Console work with commands. Trigger with \"oci cli setup\", \"oci shell aliases\", \"avoid oci console\".",
       "version": "1.8.0",
       "category": "saas-packs",
       "parentPlugin": "oraclecloud-pack",
@@ -22217,7 +22217,7 @@
     {
       "slug": "oraclecloud-multi-env-setup",
       "name": "oraclecloud-multi-env-setup",
-      "description": "Configure multi-environment OCI workflows with config profiles and compartment-per-environment patterns. Use when setting up dev/staging/prod separation, switching between OCI profiles, or preventing accidental production deployments. Trigger with \"oraclecloud multi env setup\", \"oci profiles\", \"oci environments\", \"oci config profiles\".",
+      "description": "Create separate OCI profiles and compartment mappings for dev, staging and prod, validate each login, and block deletes in prod through a guarded client. Use when one wrong profile could change production. Trigger with \"oci profiles\", \"oci dev staging prod\", \"switch oci environment\".",
       "version": "1.8.0",
       "category": "saas-packs",
       "parentPlugin": "oraclecloud-pack",
@@ -22289,7 +22289,7 @@
     {
       "slug": "oraclecloud-reference-architecture",
       "name": "oraclecloud-reference-architecture",
-      "description": "Standard 3-tier OCI reference architecture with VCN, subnets, gateways, load balancer, compute, and Autonomous DB. Use when designing a new OCI deployment, translating AWS/Azure patterns, or creating Terraform for OCI infrastructure. Trigger with \"oraclecloud architecture\", \"oci reference design\", \"oci 3 tier\", \"oci vpc design\".",
+      "description": "Create the network for a 3-tier OCI design with Python or Terraform (public and private subnets, gateways, routes) and review its routing. Use when planning an OCI deployment or mapping AWS and Azure concepts. Trigger with \"oci architecture\", \"oci 3 tier\", \"oci vcn design\".",
       "version": "1.8.0",
       "category": "saas-packs",
       "parentPlugin": "oraclecloud-pack",
@@ -25289,7 +25289,7 @@
     {
       "slug": "retellai-common-errors",
       "name": "retellai-common-errors",
-      "description": "Diagnose and fix Retell AI voice agent errors: call failures, webhook issues, voice quality. Use when encountering Retell AI errors, debugging call issues, or troubleshooting agents. Trigger with phrases like \"retell error\", \"call failed\", \"voice agent not working\", \"retell debug\".",
+      "description": "Debug Retell AI voice agents and fix 401 replies, invalid phone numbers, silent agents, function timeouts, missing webhooks and poor voice quality. Use when a Retell call fails or an agent does not respond. Trigger with \"retell error\", \"retell call failed\", \"voice agent not working\".",
       "version": "1.9.0",
       "category": "saas-packs",
       "parentPlugin": "retellai-pack",
@@ -25301,7 +25301,7 @@
     {
       "slug": "retellai-core-workflow-a",
       "name": "retellai-core-workflow-a",
-      "description": "Retell AI core workflow a — AI voice agent and phone call automation. Use when working with Retell AI for voice agents, phone calls, or telephony. Trigger with phrases like \"retell core workflow a\", \"retellai-core-workflow-a\", \"voice agent\".",
+      "description": "Build a Retell AI voice agent with a custom prompt and function calling, set voice and silence behavior, and test the call flow. Use when an agent must book appointments or call an API mid-call. Trigger with \"build a retell agent\", \"retell function calling\", \"configure retell voice\".",
       "version": "1.9.0",
       "category": "saas-packs",
       "parentPlugin": "retellai-pack",
@@ -25385,7 +25385,7 @@
     {
       "slug": "retellai-hello-world",
       "name": "retellai-hello-world",
-      "description": "Retell AI hello world — AI voice agent and phone call automation. Use when working with Retell AI for voice agents, phone calls, or telephony. Trigger with phrases like \"retell hello world\", \"retellai-hello-world\", \"voice agent\".",
+      "description": "Create a first Retell AI voice agent from a prompt and a voice, test it by phone or web call, then check call status and transcript. Use when trying Retell AI for the first time. Trigger with \"retell hello world\", \"first retell agent\", \"make a retell test call\".",
       "version": "1.9.0",
       "category": "saas-packs",
       "parentPlugin": "retellai-pack",
@@ -26717,7 +26717,7 @@
     {
       "slug": "sentry-advanced-troubleshooting",
       "name": "sentry-advanced-troubleshooting",
-      "description": "Advanced Sentry troubleshooting for complex SDK issues, silent event drops, source map failures, distributed tracing gaps, and SDK conflicts. Use when events silently disappear, source maps fail to resolve, traces break across service boundaries, or the SDK conflicts with other libraries like OpenTelemetry or winston. Trigger with phrases like \"sentry events missing\", \"sentry source maps broken\", \"sentry debug\", \"sentry not capturing errors\", \"sentry tracing gaps\", \"sentry memory leak\", \"sentry sdk conflict\".",
+      "description": "Debug Sentry when events vanish, source maps fail to resolve, traces break between services, breadcrumbs leak memory, or OpenTelemetry conflicts; test each layer. Use when basic setup is correct but problems remain. Trigger with \"Sentry events missing\", \"Sentry source maps broken\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26741,7 +26741,7 @@
     {
       "slug": "sentry-ci-integration",
       "name": "sentry-ci-integration",
-      "description": "Integrate Sentry into CI/CD pipelines for automated release creation, source map uploads, and deploy notifications. Use when setting up GitHub Actions, GitLab CI, or CircleCI to automate Sentry releases, upload source maps, or associate commits with deploys. Trigger with phrases like \"sentry github actions\", \"sentry CI pipeline\", \"automate sentry releases\", \"sentry source map upload CI\", \"sentry gitlab ci\", \"sentry circleci\".",
+      "description": "Build CI jobs that create Sentry releases, associate commits, upload source maps and record deploys in GitHub Actions, GitLab or CircleCI. Use when automating Sentry releases. Trigger with \"Sentry GitHub Actions\", \"upload Sentry source maps from CI builds\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26885,7 +26885,7 @@
     {
       "slug": "sentry-load-scale",
       "name": "sentry-load-scale",
-      "description": "Scale Sentry for high-traffic applications handling millions of events per day. Use when optimizing SDK performance at high volume, implementing adaptive sampling, managing quotas and costs at scale, or deploying Sentry across multi-region infrastructure. Trigger with phrases like \"sentry high traffic\", \"scale sentry\", \"sentry millions events\", \"sentry high volume\", \"sentry quota management\", \"sentry load test\".",
+      "description": "Optimize Sentry for high traffic with adaptive sampling, low SDK overhead, quota planning and k6 scripts to test load. Use when an app sends millions of events a day or instrumentation adds latency. Trigger with \"scale Sentry\", \"load test Sentry overhead\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26921,7 +26921,7 @@
     {
       "slug": "sentry-multi-env-setup",
       "name": "sentry-multi-env-setup",
-      "description": "Configure Sentry across development, staging, and production environments with separate DSNs, environment-specific sample rates, per-environment alert rules, and dashboard filtering. Use when setting up Sentry for dev/staging/production, managing environment-specific configurations, isolating data between environments, or configuring .env files for per-environment DSNs. Trigger: \"sentry environments\", \"sentry staging setup\", \"multi-environment sentry\", \"sentry dev vs prod\", \"sentry DSN per env\".",
+      "description": "Create separate Sentry configurations for development, staging and production, with their own DSNs, sample rates, alert rules and deploy records. Use when dev noise reaches production alerts. Trigger with \"Sentry staging setup\", \"separate Sentry DSN per environment\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26933,7 +26933,7 @@
     {
       "slug": "sentry-observability",
       "name": "sentry-observability",
-      "description": "Integrate Sentry with your observability stack — logging, metrics, APM, and dashboards. Use when connecting Sentry to winston/pino/structlog, correlating errors with business metrics, deciding between Sentry performance and Datadog/New Relic, building Sentry Discover dashboards, or linking events to external tools via extra context. Trigger: \"sentry observability\", \"sentry logging\", \"sentry metrics\", \"sentry grafana\", \"sentry datadog correlation\", \"sentry discover dashboard\".",
+      "description": "Build links between Sentry and the rest of a monitoring stack: event IDs in winston, pino or structlog logs, Datadog trace links and Grafana annotations. Use when correlating errors with logs or traces. Trigger with \"connect Sentry to Datadog\", \"Sentry event ID in logs\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26945,7 +26945,7 @@
     {
       "slug": "sentry-performance-tracing",
       "name": "sentry-performance-tracing",
-      "description": "Set up performance monitoring and distributed tracing with Sentry. Use when implementing performance tracking, tracing requests, or monitoring application performance. Trigger with phrases like \"sentry performance\", \"sentry tracing\", \"sentry APM\", \"monitor performance sentry\".",
+      "description": "Implement Sentry tracing and profiling in Node.js or Python: sample rates, custom spans, cross-service headers and Web Vitals to monitor latency. Use when finding slow requests with Sentry. Trigger with \"add Sentry tracing\", \"create custom Sentry spans\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26969,7 +26969,7 @@
     {
       "slug": "sentry-policy-guardrails",
       "name": "sentry-policy-guardrails",
-      "description": "Enforce organizational governance and policy guardrails for Sentry usage. Use when standardizing Sentry configuration across services, enforcing PII scrubbing, building shared config packages, or auditing drift. Trigger with phrases like \"sentry governance\", \"sentry policy\", \"sentry standards\", \"enforce sentry config\", \"sentry compliance\".",
+      "description": "Build a shared Sentry config package that enforces PII scrubbing and naming, add CI checks that block violations, and audit projects for drift. Use when many services configure Sentry differently. Trigger with \"enforce Sentry standards\", \"audit Sentry config drift\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -26993,7 +26993,7 @@
     {
       "slug": "sentry-rate-limits",
       "name": "sentry-rate-limits",
-      "description": "Manage Sentry rate limits, quotas, and event volume optimization. Use when hitting 429 errors, tuning sampleRate/tracesSampleRate, filtering noisy browser errors with beforeSend, configuring inbound data filters, setting per-key rate limits, or monitoring quota usage via the Sentry stats API. Trigger: \"sentry rate limit\", \"sentry quota\", \"reduce sentry events\", \"sentry 429\", \"sentry spike protection\", \"sentry sampling\".",
+      "description": "Manage Sentry event volume with sampling, beforeSend filters, inbound filters, per-key limits and spike protection, and monitor quota by category. Use when Sentry returns 429s or quota runs out early. Trigger with \"reduce Sentry events\", \"Sentry quota exceeded\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -27041,7 +27041,7 @@
     {
       "slug": "sentry-sdk-patterns",
       "name": "sentry-sdk-patterns",
-      "description": "Best practices for using Sentry SDK in TypeScript and Python. Use when implementing structured error context with scopes, breadcrumb strategies, beforeSend/beforeBreadcrumb filtering, custom fingerprinting, user context, or performance span creation. Trigger: \"sentry best practices\", \"sentry patterns\", \"sentry sdk usage\", \"sentry scope\", \"sentry breadcrumbs\", \"sentry beforeSend\", \"sentry fingerprint\".",
+      "description": "Implement Sentry SDK patterns in TypeScript and Python: scoped context, breadcrumbs, beforeSend filters, custom fingerprints and spans; build Express and React handlers. Use when errors lack context or group badly. Trigger with \"Sentry best practices\", \"Sentry fingerprinting\".",
       "version": "1.51.0",
       "category": "saas-packs",
       "parentPlugin": "sentry-pack",
@@ -30041,7 +30041,7 @@
     {
       "slug": "twinmind-common-errors",
       "name": "twinmind-common-errors",
-      "description": "Diagnose and fix TwinMind common errors and exceptions. Use when encountering transcription errors, debugging failed requests, or troubleshooting integration issues. Trigger with phrases like \"twinmind error\", \"fix twinmind\", \"twinmind not working\", \"debug twinmind\", \"transcription failed\".",
+      "description": "Debug and fix TwinMind authentication, microphone, timeout, audio format, speaker labeling, calendar sync and extension errors. Use when a transcription fails or an API request is rejected. Trigger with \"twinmind error\", \"twinmind not working\", \"twinmind transcription failed\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30101,7 +30101,7 @@
     {
       "slug": "twinmind-debug-bundle",
       "name": "twinmind-debug-bundle",
-      "description": "Collect comprehensive diagnostic information for TwinMind issues. Use when preparing support requests, investigating complex problems, or gathering evidence for bug reports. Trigger with phrases like \"twinmind debug\", \"twinmind diagnostics\", \"collect twinmind info\", \"twinmind support bundle\".",
+      "description": "Generate a TwinMind diagnostic bundle and check environment, API health, network and config without full API keys. Use when preparing a TwinMind support request or bug report. Trigger with \"debug twinmind\", \"twinmind diagnostics\", \"twinmind support bundle\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30161,7 +30161,7 @@
     {
       "slug": "twinmind-install-auth",
       "name": "twinmind-install-auth",
-      "description": "Install and configure TwinMind Chrome extension, mobile app, and API access. Use when setting up TwinMind for meeting transcription, configuring calendar integration, or initializing TwinMind in your workflow. Trigger with phrases like \"install twinmind\", \"setup twinmind\", \"twinmind auth\", \"configure twinmind\", \"twinmind chrome extension\".",
+      "description": "Install the TwinMind Chrome extension and mobile apps, connect calendars, allow microphone access, check the API key and test a transcription. Use when setting up TwinMind on a new device or account. Trigger with \"install twinmind\", \"twinmind chrome extension\", \"twinmind api key\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30233,7 +30233,7 @@
     {
       "slug": "twinmind-prod-checklist",
       "name": "twinmind-prod-checklist",
-      "description": "Complete production deployment checklist for TwinMind integrations. Use when preparing to deploy, auditing production readiness, or ensuring best practices are followed. Trigger with phrases like \"twinmind production\", \"deploy twinmind\", \"twinmind go-live checklist\", \"twinmind production ready\".",
+      "description": "Audit a TwinMind integration before launch: check security, privacy, monitoring and load tests, deploy with verification scripts, and plan rollback. Use when taking a TwinMind integration live. Trigger with \"twinmind go-live checklist\", \"deploy twinmind\", \"twinmind production ready\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30245,7 +30245,7 @@
     {
       "slug": "twinmind-rate-limits",
       "name": "twinmind-rate-limits",
-      "description": "Implement TwinMind rate limiting, backoff, and optimization patterns. Use when handling rate limit errors, implementing retry logic, or optimizing API request throughput for TwinMind. Trigger with phrases like \"twinmind rate limit\", \"twinmind throttling\", \"twinmind 429\", \"twinmind retry\", \"twinmind backoff\".",
+      "description": "Implement TwinMind retries with backoff and jitter, a request queue, adaptive throttling and batching, and monitor remaining quota. Use when TwinMind returns 429 or transcription jobs exceed plan limits. Trigger with \"twinmind rate limit\", \"twinmind 429\", \"twinmind retry\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30269,7 +30269,7 @@
     {
       "slug": "twinmind-sdk-patterns",
       "name": "twinmind-sdk-patterns",
-      "description": "Apply production-ready TwinMind SDK patterns for TypeScript and Python. Use when implementing TwinMind integrations, refactoring API usage, or establishing team coding standards for meeting AI integration. Trigger with phrases like \"twinmind SDK patterns\", \"twinmind best practices\", \"twinmind code patterns\", \"idiomatic twinmind\".",
+      "description": "Build a Python client for the TwinMind API that can create meeting context, store and search memories, and batch writes; fix 401, 404 and 429 replies. Use when adding TwinMind memory to an app. Trigger with \"twinmind python client\", \"twinmind api patterns\", \"search twinmind memories\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30293,7 +30293,7 @@
     {
       "slug": "twinmind-upgrade-migration",
       "name": "twinmind-upgrade-migration",
-      "description": "Upgrade between TwinMind plan tiers and migrate configurations. Use when upgrading from Free to Pro, Pro to Enterprise, or migrating between TwinMind environments. Trigger with phrases like \"upgrade twinmind\", \"twinmind pro\", \"twinmind enterprise\", \"migrate twinmind\", \"twinmind tier change\".",
+      "description": "Audit TwinMind usage, move to Pro or Enterprise, export and import settings, and validate the new plan features. Use when changing plan tiers or copying config from dev to prod. Trigger with \"upgrade twinmind\", \"twinmind pro vs enterprise\", \"migrate twinmind config\".",
       "version": "1.13.0",
       "category": "saas-packs",
       "parentPlugin": "twinmind-pack",
@@ -30917,7 +30917,7 @@
     {
       "slug": "vercel-deploy-preview",
       "name": "vercel-deploy-preview",
-      "description": "Create and manage Vercel preview deployments for branches and pull requests. Use when deploying a preview for a pull request, testing changes before production, or sharing preview URLs with stakeholders. Trigger with phrases like \"vercel deploy preview\", \"vercel preview URL\", \"create preview deployment\", \"vercel PR preview\".",
+      "description": "Create Vercel preview deployments by CLI, API or Git push, check their status, and manage preview variables and access protection. Use when a pull request needs a shareable test URL. Trigger with \"vercel preview url\", \"deploy preview\", \"vercel pr preview\".",
       "version": "1.20.0",
       "category": "saas-packs",
       "parentPlugin": "vercel-pack",
@@ -30953,7 +30953,7 @@
     {
       "slug": "vercel-hello-world",
       "name": "vercel-hello-world",
-      "description": "Create a minimal working Vercel deployment with a serverless API route. Use when starting a new Vercel project, testing your setup, or learning basic Vercel deployment and API route patterns. Trigger with phrases like \"vercel hello world\", \"vercel example\", \"vercel quick start\", \"simple vercel project\", \"first vercel deploy\".",
+      "description": "Create a minimal Vercel project with a static page and one serverless API route, deploy a preview, test it with curl and promote it to production. Use when starting with Vercel or proving a new setup works. Trigger with \"vercel hello world\", \"first vercel deploy\", \"vercel quick start\".",
       "version": "1.20.0",
       "category": "saas-packs",
       "parentPlugin": "vercel-pack",
@@ -30977,7 +30977,7 @@
     {
       "slug": "vercel-install-auth",
       "name": "vercel-install-auth",
-      "description": "Install Vercel CLI and configure API token authentication. Use when setting up Vercel for the first time, creating access tokens, or initializing a project with vercel link. Trigger with phrases like \"install vercel\", \"setup vercel\", \"vercel auth\", \"configure vercel token\", \"vercel login\".",
+      "description": "Install the Vercel CLI and log in or set a CI access token, link a project, pull environment variables and test API access; fix token and team errors. Use when setting up Vercel on a machine or build runner. Trigger with \"install vercel\", \"vercel login\", \"vercel token\", \"vercel link\".",
       "version": "1.20.0",
       "category": "saas-packs",
       "parentPlugin": "vercel-pack",
@@ -31121,7 +31121,7 @@
     {
       "slug": "vercel-reliability-patterns",
       "name": "vercel-reliability-patterns",
-      "description": "Implement reliability patterns for Vercel deployments including circuit breakers, retry logic, and graceful degradation. Use when building fault-tolerant serverless functions, implementing retry strategies, or adding resilience to production Vercel services. Trigger with phrases like \"vercel reliability\", \"vercel circuit breaker\", \"vercel resilience\", \"vercel fallback\", \"vercel graceful degradation\".",
+      "description": "Implement circuit breakers, retries, stale cache fallback, idempotency keys and health check rollback for Vercel functions. Use when a dependency outage or bad deploy breaks a Vercel app. Trigger with \"vercel circuit breaker\", \"vercel reliability\", \"vercel automatic rollback\".",
       "version": "1.20.0",
       "category": "saas-packs",
       "parentPlugin": "vercel-pack",
