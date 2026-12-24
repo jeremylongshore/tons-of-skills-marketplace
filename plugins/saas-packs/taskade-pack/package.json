@@ -1,0 +1,38 @@
+{
+  "name": "@intentsolutionsio/taskade-pack",
+  "version": "1.0.0",
+  "description": "Claude Code operator workflows for Taskade integrations: API auth, projects and tasks, AI agents, automations, webhooks, rate limits, errors, and deployment (8 skills)",
+  "keywords": [
+    "taskade",
+    "project-management",
+    "ai-agents",
+    "workflow-automation",
+    "saas",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/saas-packs/taskade-pack"
+  },
+  "homepage": "https://tonsofskills.com/plugins/taskade-pack",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "John Xie",
+    "email": "johnxie@users.noreply.github.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ],
+  "scripts": {
+    "postinstall": "node -e \"console.log(\\\"\\\\n→ This npm package is a tracking/proof artifact. Install the plugin via:\\\\n  ccpi install taskade-pack\\\\n  or /plugin install taskade-pack@claude-code-plugins-plus in Claude Code\\\\n\\\")\""
+  }
+}
