@@ -303,16 +303,16 @@ The evidence column is fact or report. **Everything else in this table is sugges
 
 **Behaviour**
 
-6. Is `Retry-After` really sent on 429?
-7. Which `costDollars` sub-fields appear for `lite`, `deep` and Answer?
-8. Does `/search` say whether content was cached or live?
-9. Which crawl error tags appear beyond the documented list?
-10. Does the disguised throttle still happen on keyless MCP, and does it affect keyed MCP?
+1. Is `Retry-After` really sent on 429?
+2. Which `costDollars` sub-fields appear for `lite`, `deep` and Answer?
+3. Does `/search` say whether content was cached or live?
+4. Which crawl error tags appear beyond the documented list?
+5. Does the disguised throttle still happen on keyless MCP, and does it affect keyed MCP?
 
 **Access and policy**
 
-11. Will Exa enable the admin API on Starter or Developer?
-12. Do live admin responses really carry full secrets where the spec says so?
-13. Does Starter ask for a card?
-14. What is default retention, and does ZDR cover Monitors and Batch?
-15. Do the terms allow storing results, and for how long? This is for Exa or counsel; an account will not answer it.
+1. Will Exa enable the admin API on Starter or Developer?
+2. Do live admin responses really carry full secrets where the spec says so?
+3. Does Starter ask for a card?
+4. What is default retention, and does ZDR cover Monitors and Batch?
+5. Do the terms allow storing results, and for how long? This is for Exa or counsel; an account will not answer it.
