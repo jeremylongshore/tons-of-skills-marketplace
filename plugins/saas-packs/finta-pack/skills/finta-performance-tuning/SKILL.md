@@ -6,7 +6,7 @@ description: 'Optimize Finta fundraise workflow efficiency.
 
   '
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

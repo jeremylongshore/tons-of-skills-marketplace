@@ -1,12 +1,11 @@
 ---
 name: fathom-debug-bundle
-description: 'Collect Fathom API diagnostics for support cases.
-
-  Trigger with phrases like "fathom debug", "fathom diagnostics".
-
-  '
+description: |
+  Create a Fathom diagnostic archive with API status, recent meetings, transcript availability and rate-limit headers to debug an integration.
+  Use when transcripts are missing or a support case needs evidence.
+  Trigger with "debug Fathom errors", "collect Fathom diagnostics".
 allowed-tools: Read, Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -67,19 +66,22 @@ HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
   https://api.fathom.ai/external/v1/meetings?limit=1 2>/dev/null || echo "000")
 echo "API Status: HTTP $HTTP" >> "$BUNDLE/summary.txt"
 
-# Recent meetings (last 5)
+# Recent meetings (last 5): IDs and timestamps only, never titles, attendees or summaries
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
-  "https://api.fathom.ai/external/v1/meetings?limit=5" \
-  > "$BUNDLE/recent-meetings.json" 2>&1 || true
+  "https://api.fathom.ai/external/v1/meetings?limit=5" 2>/dev/null \
+  | jq '{meetings: [.items[]? | {recording_id, created_at}]}' \
+  > "$BUNDLE/recent-meetings.json" 2>/dev/null || true
 
 # Check transcript availability for latest meeting
-MEETING_ID=$(curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
+RECORDING_ID=$(curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=1" 2>/dev/null \
-  | jq -r '.meetings[0].id // empty' 2>/dev/null || true)
-if [ -n "$MEETING_ID" ]; then
-  curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
-    "https://api.fathom.ai/external/v1/meetings/$MEETING_ID/transcript" \
-    > "$BUNDLE/latest-transcript-status.json" 2>&1 || true
+  | jq -r '.items[0].recording_id // empty' 2>/dev/null || true)
+if [ -n "$RECORDING_ID" ]; then
+  # Record only the HTTP status. The transcript itself must not enter the bundle.
+  TRANSCRIPT_HTTP=$(curl -s -o /dev/null -w "%{http_code}" \
+    -H "X-Api-Key: ${FATHOM_API_KEY}" \
+    "https://api.fathom.ai/external/v1/recordings/$RECORDING_ID/transcript" 2>/dev/null || echo "000")
+  echo "Latest transcript: HTTP $TRANSCRIPT_HTTP" >> "$BUNDLE/summary.txt"
 fi
 
 # Rate limit headers
@@ -96,7 +98,7 @@ echo "Bundle: $BUNDLE.tar.gz"
 ```bash
 tar -xzf debug-fathom-*.tar.gz
 cat debug-fathom-*/summary.txt                    # API auth + connectivity
-jq '.meetings[] | {id, title, created_at}' debug-fathom-*/recent-meetings.json
+jq '.meetings[] | {recording_id, created_at}' debug-fathom-*/recent-meetings.json
 grep -i "ratelimit\|retry" debug-fathom-*/rate-headers.txt
 ```
 
@@ -106,7 +108,7 @@ grep -i "ratelimit\|retry" debug-fathom-*/rate-headers.txt
 |---------|----------------|-----|
 | API returns 401 | `summary.txt` shows HTTP 401 | Regenerate API key in Fathom Settings > Integrations |
 | Meetings list empty | `recent-meetings.json` has no entries | Verify Fathom recorder joined meetings; check calendar integration |
-| Transcript unavailable | `latest-transcript-status.json` shows processing state | Wait for processing to complete (typically 5-15 min after meeting ends) |
+| Transcript unavailable | `summary.txt` shows a transcript status other than 200 | Wait for processing to complete (typically 5-15 min after meeting ends) |
 | Rate limited (429) | `rate-headers.txt` shows Retry-After header | Reduce polling frequency; implement exponential backoff |
 | Webhook not firing | `summary.txt` shows API is reachable but no data | Verify webhook URL in Fathom dashboard; check endpoint returns 200 |
 
@@ -124,7 +126,7 @@ async function checkFathom(): Promise<void> {
 
   if (res.ok) {
     const data = await res.json();
-    console.log(`[INFO] Meetings accessible: ${data.meetings?.length ?? 0} returned`);
+    console.log(`[INFO] Meetings accessible: ${data.items?.length ?? 0} returned`);
   }
   const remaining = res.headers.get("x-ratelimit-remaining");
   if (remaining) console.log(`[INFO] Rate limit remaining: ${remaining}`);

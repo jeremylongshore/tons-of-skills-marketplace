@@ -1,16 +1,11 @@
 ---
 name: hubspot-rate-limit-survival
-description: |
-  Survive HubSpot API rate limits at production scale. Covers daily 500K portal quota,
-  per-10s burst limits, batch API efficiency (100x), token bucket pattern, queue-based
-  worker architecture, and Retry-After header parsing. Use when a sync job burns the
-  daily quota before 8am, when a parallelized batch job retry-storms on 429s, when
-  single-record reads waste 99% of available throughput, or when instrumenting a
-  rate-limit dashboard for an Ops Hub Enterprise portal. Trigger with "hubspot rate
-  limit", "hubspot quota", "hubspot 429", "hubspot batch API", "hubspot token bucket",
-  "hubspot throttle", "hubspot daily limit exhausted", "hubspot Ops Hub rate limit".
+description: >-
+  Implement HubSpot quota controls: monitor rate headers, honor Retry-After, batch reads by 100 and
+  stop low-priority work near the daily cap. Use when a sync hits 429s or burns the daily quota.
+  Trigger with "hubspot 429", "hubspot daily limit", "hubspot batch api".
 allowed-tools: Read, Bash(curl:*), Bash(jq:*), Bash(python3:*)
-version: 2.9.0
+version: 2.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 compatibility: Designed for Claude Code

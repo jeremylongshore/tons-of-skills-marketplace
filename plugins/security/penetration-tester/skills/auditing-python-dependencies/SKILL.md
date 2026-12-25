@@ -31,7 +31,7 @@ disallowed-tools:
   - Edit(.env)
   - Bash(pip install:*)
   - Bash(pip uninstall:*)
-version: 3.34.0
+version: 3.35.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

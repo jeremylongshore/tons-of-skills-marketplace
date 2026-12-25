@@ -12,7 +12,7 @@ description: 'Diagnose and resolve common Documenso API errors and issues.
 
   '
 allowed-tools: Read, Write, Edit, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

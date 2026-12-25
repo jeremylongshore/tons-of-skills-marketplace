@@ -1,18 +1,13 @@
 ---
 name: customerio-sdk-patterns
-description: 'Apply production-ready Customer.io SDK patterns.
-
-  Use when implementing typed clients, retry logic, event batching,
-
-  or singleton management for customerio-node.
-
-  Trigger: "customer.io best practices", "customer.io patterns",
-
-  "production customer.io", "customer.io architecture", "customer.io singleton".
-
-  '
+description: |
+  Build a typed customerio-node wrapper with retries, batched event tracking and a validated
+  singleton client.
+  Use when creating shared Customer.io code or reviewing how an app calls customerio-node.
+  Trigger with "customer.io typed client", "customer.io singleton", "customer.io sdk best
+  practices".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

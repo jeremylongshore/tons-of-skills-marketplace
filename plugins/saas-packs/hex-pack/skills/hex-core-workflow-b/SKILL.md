@@ -1,18 +1,11 @@
 ---
 name: hex-core-workflow-b
-description: 'Execute Hex secondary workflow: Core Workflow B.
-
-  Use when implementing secondary use case,
-
-  or complementing primary workflow.
-
-  Trigger with phrases like "hex secondary workflow",
-
-  "secondary task with hex".
-
-  '
+description: |
+  Create cron-triggered Hex project runs, review run history, and list workspace users, groups and data connections.
+  Use when scheduling Hex projects or checking a Hex workspace.
+  Trigger with "schedule a Hex project", "list Hex users".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,18 +1,11 @@
 ---
 name: hex-hello-world
-description: 'Create a minimal working Hex example.
-
-  Use when starting a new Hex integration, testing your setup,
-
-  or learning basic Hex API patterns.
-
-  Trigger with phrases like "hex hello world", "hex example",
-
-  "hex quick start", "simple hex code".
-
-  '
+description: |
+  Create a first Hex API script that lists projects, triggers a published project and polls the run until it finishes, plus curl commands to test the token.
+  Use when making a first Hex API call.
+  Trigger with "Hex hello world", "test my Hex API token".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

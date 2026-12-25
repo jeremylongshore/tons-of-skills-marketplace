@@ -1,18 +1,11 @@
 ---
 name: fathom-core-workflow-a
-description: 'Build a meeting analytics pipeline with Fathom transcripts and summaries.
-
-  Use when extracting insights from meetings, building CRM sync,
-
-  or creating automated meeting follow-up workflows.
-
-  Trigger with phrases like "fathom analytics", "fathom meeting pipeline",
-
-  "fathom transcript analysis", "fathom action items sync".
-
-  '
+description: |
+  Build a Python pipeline that exports recent Fathom meetings, extracts action items, and reports meeting counts, hours and actions per meeting.
+  Use when analyzing meeting load or pulling follow-ups out of Fathom.
+  Trigger with "export my Fathom meetings", "extract Fathom action items".
 allowed-tools: Read, Write, Edit, Bash(python3:*), Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

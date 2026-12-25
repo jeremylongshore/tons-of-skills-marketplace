@@ -13,7 +13,7 @@ description: 'Implement advanced error capture and context enrichment with Sentr
   '
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(npm:*), Bash(npx:*), Bash(pip:*),
   Bash(python:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -29,7 +29,7 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Capture errors and enrich them with structured context so your team can diagnose production issues in seconds instead of hours. Covers `captureException`, `captureMessage`, scoped context (`withScope` / `push_scope`), breadcrumbs, custom fingerprinting, and `beforeSend` filtering using `@sentry/node` v8 and `sentry-sdk` v2 APIs.
+Capture errors and enrich them with structured context so your team can diagnose production issues in seconds instead of hours. Covers `captureException`, `captureMessage`, scoped context (`withScope` / `new_scope`), breadcrumbs, custom fingerprinting, and `beforeSend` filtering using `@sentry/node` v8 and `sentry-sdk` v2 APIs.
 
 ## Prerequisites
 
@@ -110,7 +110,7 @@ sentry_sdk.capture_message("Connection pool exhausted", level="fatal")
 
 ### Step 3 -- Enrich Events with Scoped Context
 
-Use `withScope` (TypeScript) or `push_scope` (Python) to attach context to a single event without polluting the global scope. Context is automatically cleaned up when the scope exits.
+Use `withScope` (TypeScript) or `new_scope` (Python) to attach context to a single event without polluting the global scope. Context is automatically cleaned up when the scope exits.
 
 **TypeScript -- withScope**
 
@@ -149,14 +149,14 @@ Sentry.withScope((scope) => {
 // Scope is automatically cleaned up -- global scope unchanged
 ```
 
-**Python -- push_scope**
+**Python -- new_scope**
 
 ```python
-with sentry_sdk.push_scope() as scope:
-    scope.user = {"id": user_id, "email": user_email}
+with sentry_sdk.new_scope() as scope:
+    scope.set_user({"id": user_id, "email": user_email})
     scope.set_tag("feature", "checkout")
     scope.set_extra("cart", cart_items)
-    scope.level = "fatal"
+    scope.set_level("fatal")
     scope.fingerprint = ["checkout-failure", str(error_code)]
     sentry_sdk.capture_exception(error)
 # Scope is automatically cleaned up
@@ -281,7 +281,7 @@ Sentry.init({
 | Missing stack trace | String passed instead of Error object | Always use `new Error()` or extend the Error class |
 | Events not grouped properly | Default fingerprinting insufficient | Use `scope.setFingerprint()` with domain-specific keys |
 | `beforeSend` dropping all events | Function returns `undefined` | Always return `event` or explicitly `null` |
-| Scope leaking between requests | Global scope modified in async context | Use `withScope()` / `push_scope()` for per-request context |
+| Scope leaking between requests | Global scope modified in async context | Use `withScope()` / `new_scope()` around the capture; for a whole Python request or task, use `isolation_scope()` |
 | Too many events hitting quota | No filtering or sampling configured | Add `ignoreErrors`, `beforeSend` filters, or `sampleRate` |
 | Context not showing in Sentry UI | Used `setExtra` for structured data | Use `setContext('name', {...})` for sidebar visibility |
 
@@ -349,8 +349,8 @@ def process_report(report_id: str, user_id: str):
         data = fetch_report_data(report_id)
         return generate_pdf(data)
     except Exception as error:
-        with sentry_sdk.push_scope() as scope:
-            scope.user = {"id": user_id}
+        with sentry_sdk.new_scope() as scope:
+            scope.set_user({"id": user_id})
             scope.set_tag("job_type", "report_generation")
             scope.set_context("report", {
                 "report_id": report_id,

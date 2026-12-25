@@ -9,7 +9,7 @@
 | Status | Draft design; implementation and release acceptance remain open |
 | Owner / decision authority | Jeremy Longshore, maintainer |
 | Reviewers | Technical/security reviewers unassigned; assignment required before release decision |
-| Generated / updated / review date | 2026-11-05 / 2026-11-05 / before release |
+| Generated / updated / review date | 2026-11-05 / 2026-12-01 / before release |
 | Classification | Public technical design; synthetic examples only |
 | Sources | User-approved scope (provided); repository draft (observed); candidate primary reference below (verification pending for implementation) |
 | Assumptions | This distinct operator outcome warrants a separate skill; evaluate during implementation |
@@ -81,3 +81,59 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 The shipped helper has deterministic success, refusal, incomplete and hostile-input fixture coverage. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Supporting client guidance — 2026-12-01
+
+The [client-boundary reference](../references/client-boundaries.md) preserves useful
+CW-S04 requirements from the retired generic SDK-patterns entrypoint. It covers
+interface selection, credential origins, bounded requests, sanitized errors and
+complete collections as part of an inference release review. The reference links
+the immutable original design and distinguishes review expectations from tests.
+No adapter, new helper, tool permission or behavioral acceptance is added. The
+existing inference helper and eval specification remain unchanged; their fixture
+results do not establish HTTP retry, pagination or real-client behavior.
+
+## Supporting promotion review — 2026-12-01
+
+The [promotion reference](../references/promotion-review.md) consolidates the
+CW-S10/CW-S12/CW-S15 production, deployment and environment guides into this
+existing launch outcome. It preserves their requirements and immutable designs,
+exact artifact/target/evidence bindings, environment separation, cost approval,
+manager ownership and bounded recovery rules. Training retains its own installed
+preflight material. No executor, receipt aggregator, helper or new permission is
+added. Existing scripts/eval specs remain unchanged; their passing fixtures do
+not prove these manual controls or the retired guides' model/runtime/live criteria.
+
+
+## Consolidated data and migration review — 2026-12-01
+
+Supporting manual review now belongs to this operator rather than generic
+standalone data-handling or upgrade-migration entrypoints. The installed local
+references preserve the relevant CW-S18/CW-S11 requirements, explicit scope,
+unknown evidence and cost/recovery boundaries. Original designs remain in Git.
+No new command, permission, parser or execution path is introduced; this does
+not expand the existing helper/eval contract or pass the migrated criteria.
+Model/runtime/live acceptance and the original checkpoint/storage implementation
+requirements remain open.
+
+
+## Consolidated performance planning — 2026-12-01
+
+The installed [performance-review reference](../references/performance-review.md)
+preserves CW-S13 REQ-1–5 and its original immutable design after retiring the
+standalone performance-tuning guide. It routes comparable baseline/candidate
+records, confounders, quality, failed work, owner budget and stop/recovery controls
+through this inference preflight. No benchmark, metric collector, comparison
+calculator or new permission is added. The existing helper, cost gate and eval
+specification are unchanged; their fixtures do not establish the migrated manual
+controls or model/runtime/live acceptance. Missing baseline/window/quality/cost
+evidence remains incomplete and cannot authorize a performance or savings claim.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

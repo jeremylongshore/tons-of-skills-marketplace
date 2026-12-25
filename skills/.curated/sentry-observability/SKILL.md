@@ -1,14 +1,11 @@
 ---
 name: sentry-observability
-description: "Integrate Sentry with your observability stack \u2014 logging, metrics,\
-  \ APM, and dashboards.\nUse when connecting Sentry to winston/pino/structlog, correlating\
-  \ errors with business\nmetrics, deciding between Sentry performance and Datadog/New\
-  \ Relic, building Sentry\nDiscover dashboards, or linking events to external tools\
-  \ via extra context.\nTrigger: \"sentry observability\", \"sentry logging\", \"\
-  sentry metrics\", \"sentry grafana\",\n\"sentry datadog correlation\", \"sentry\
-  \ discover dashboard\".\n"
+description: |
+  Build links between Sentry and the rest of a monitoring stack: event IDs in winston, pino or structlog logs, Datadog trace links and Grafana annotations.
+  Use when correlating errors with logs or traces.
+  Trigger with "connect Sentry to Datadog", "Sentry event ID in logs".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*), Bash(npx:*), Bash(pip:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

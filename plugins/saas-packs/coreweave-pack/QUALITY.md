@@ -4,6 +4,32 @@ Community-contributed; not affiliated with, endorsed by, or sponsored by CoreWea
 
 **Review date:** 2026-11-06. **Scope:** 26 skills, their individual blueprints, three restricted reviewer agents, shared cost gates, eight new offline evidence reviewers and three existing diagnostic helpers.
 
+## Current portfolio — 2026-12-01
+
+The current inventory is 12 skills after fourteen documented standalone-entrypoint
+retirements/consolidations. Workload-security guidance now belongs to RBAC review,
+and experiment planning belongs to inference/training preflight. A bounded Pod
+reviewer now checks declared privileged/host-access fields in supplied JSON;
+broader privilege paths and policy enforcement remain unproved. Performance
+planning remains manual, without a benchmark or measured verdict. All restricted
+agents retain their existing tools, models and permission limits. Data-flow/retention and migration/recovery guidance
+now lives in model staging and inference/training references. These manual checks
+do not expand the retained helper eval contracts. Production, deployment and environment checks are now
+part of inference/training promotion preflight, under their existing cost gates.
+No automated promotion or isolation verdict is added. Pod failure triage and support evidence now belong to the incident
+operator; its new helper does not build or sanitize archives. Client and
+collection guidance is retained in inference preflight; no adapter is implemented
+or tested by that reference. Identity/credential review
+now belongs to the retained RBAC operator, with a new offline helper and fixtures. Useful staging and smoke-test checks
+are part of inference preflight; capacity review is part of GPU cost review. See
+[the portfolio decision](docs/PORTFOLIO.md). All 11 original eval packages are retained, with a twelfth added for
+observability telemetry review. Original helpers and existing criterion/case semantics are preserved; the RBAC
+specification gains the bounded Pod-field contract.
+The new reviewer checks supplied query coverage; it does not establish hardware
+health, deeper measurement-cache freshness or alert delivery. The dated results below and `offline-results.json` describe the earlier
+26-skill snapshot; they are preserved as historical evidence. Current validation
+is recorded separately in `.cache/validation-receipt.json` and PR CI.
+
 ## Observed results
 
 | Check | Observed result | What it establishes |
@@ -27,9 +53,14 @@ Evidence helpers preserve missing/stale data, refuse mismatched scope and do not
 
 Diagnostic regressions cover RDMA resource defaulting and per-container separation, selected transport versus warnings, GPU-direct evidence, device-specific Xid/remap attribution, non-finite/malformed cost inputs, confirmed versus estimated savings, report escaping and preservation, and private CI credential cleanup after a mocked failure. Terraform review allows a computed VPC ID only when it resolves to the reviewed same-plan root resource; unknown settings remain blocked.
 
-## Coverage that remains open
+## Current coverage that remains open
 
-The 15 guides without eval specs have static metadata, link, packaging and disclaimer checks, plus shared cost-gate coverage where applicable. They do not inherit another skill's behavioral pass. All 26 blueprints retain proposed acceptance criteria that exceed the observed offline coverage.
+All 12 retained operators have eval packages. CW-S09 declared Pod privileged,
+hostPath, host-namespace and host-process fields now have bounded offline checks.
+The remaining security and CW-S13 performance controls exceed those helper
+contracts. Network/admission enforcement, full privilege paths, experiment
+comparability and measured performance are not established by this addition.
+All 12 retained skill blueprints have proposed acceptance criteria that exceed the observed offline coverage; moved requirements remain open.
 
 No live CoreWeave account, GPU workload, model upload, capacity reservation, billing invoice, recovery or real deployment was exercised. No paid model evaluation, trigger-quality measurement, baseline value comparison, model variance result, production certification, endorsement or partnership is claimed. Plugin agents were checked statically; their skill preloads and tool restrictions still need runtime verification in the deployment environment.
 

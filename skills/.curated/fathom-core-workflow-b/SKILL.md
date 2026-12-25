@@ -1,18 +1,11 @@
 ---
 name: fathom-core-workflow-b
-description: 'Sync Fathom meeting data to CRM and build automated follow-up workflows.
-
-  Use when integrating Fathom with Salesforce, HubSpot, or custom CRMs,
-
-  or creating automated post-meeting email summaries.
-
-  Trigger with phrases like "fathom crm sync", "fathom salesforce",
-
-  "fathom follow-up", "fathom post-meeting workflow".
-
-  '
+description: |
+  Build Fathom follow-up automation: log meeting summaries to matching CRM contacts, generate recap emails, and create a meeting history table.
+  Use when post-meeting notes must reach CRM records.
+  Trigger with "Fathom CRM sync", "draft a Fathom follow-up email".
 allowed-tools: Read, Write, Edit, Bash(python3:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

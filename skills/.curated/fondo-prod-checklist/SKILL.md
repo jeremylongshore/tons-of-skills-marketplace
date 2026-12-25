@@ -1,14 +1,12 @@
 ---
 name: fondo-prod-checklist
-description: 'Execute Fondo production readiness checklist for year-end tax filing,
-
-  R&D credit claims, and board-ready financial reporting.
-
-  Trigger: "fondo production", "fondo tax filing ready", "fondo year-end checklist".
-
-  '
+description: |
+  Review a Fondo integration before launch: secrets, bank and payroll sync, filing deadline
+  alerts, monitoring and a readiness check script.
+  Use when going live or preparing for tax season.
+  Trigger with "fondo production checklist", "fondo go live", "fondo tax season readiness".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

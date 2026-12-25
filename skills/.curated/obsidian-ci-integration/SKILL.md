@@ -12,7 +12,7 @@ description: 'Set up GitHub Actions CI/CD for Obsidian plugin development.
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

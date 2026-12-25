@@ -1,18 +1,12 @@
 ---
 name: customerio-webhooks-events
-description: 'Implement Customer.io webhook and reporting event handling.
-
-  Use when processing email delivery events, click/open tracking,
-
-  bounce handling, or streaming to a data warehouse.
-
-  Trigger: "customer.io webhook", "customer.io events",
-
-  "customer.io delivery status", "customer.io bounces", "customer.io open tracking".
-
-  '
+description: |
+  Build a Customer.io reporting webhook receiver that checks signatures, deduplicates events,
+  suppresses hard bounces and streams to BigQuery.
+  Use when tracking deliveries, opens, clicks or complaints.
+  Trigger with "customer.io webhook", "customer.io bounces", "customer.io events to bigquery".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

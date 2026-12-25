@@ -1,18 +1,11 @@
 ---
 name: hootsuite-hello-world
-description: 'Create a minimal working Hootsuite example.
-
-  Use when starting a new Hootsuite integration, testing your setup,
-
-  or learning basic Hootsuite API patterns.
-
-  Trigger with phrases like "hootsuite hello world", "hootsuite example",
-
-  "hootsuite quick start", "simple hootsuite code".
-
-  '
+description: |
+  Create a first Hootsuite script that lists social profiles, schedules a post and lists queued messages, plus curl commands to test the token.
+  Use when making a first Hootsuite API call.
+  Trigger with "Hootsuite hello world", "test my Hootsuite token".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*)
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

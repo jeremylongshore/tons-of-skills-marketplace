@@ -1,14 +1,12 @@
 ---
 name: fondo-install-auth
-description: 'Set up Fondo account and configure integrations with Gusto, QuickBooks,
-
-  and bank accounts for automated startup bookkeeping and R&D tax credits.
-
-  Trigger: "setup fondo", "fondo account", "fondo integrations", "connect fondo".
-
-  '
+description: |
+  Create a Fondo account, connect payroll, bank and expense tools in the dashboard, and check each
+  connection.
+  Use when onboarding a US startup or fixing an expired OAuth link.
+  Trigger with "set up fondo", "connect gusto to fondo", "fondo reconnect bank".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

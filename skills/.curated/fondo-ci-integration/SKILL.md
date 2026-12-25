@@ -1,14 +1,12 @@
 ---
 name: fondo-ci-integration
-description: 'Automate financial reporting workflows that complement Fondo with CI/CD
-
-  pipelines for expense tracking, budget alerts, and financial data validation.
-
-  Trigger: "fondo CI", "fondo automation", "fondo financial alerts".
-
-  '
+description: |
+  Build a GitHub Actions workflow for code that uses Fondo data: mocked tests on pull requests and
+  a live compliance-status check on main.
+  Use when testing filing-deadline logic in CI.
+  Trigger with "fondo ci", "fondo github actions", "test fondo integration".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

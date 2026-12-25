@@ -6,7 +6,7 @@ description: 'Secure Finta fundraising data and investor information.
 
   '
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -44,9 +44,11 @@ function createFintaClient(): { apiKey: string; baseUrl: string } {
   if (!apiKey) {
     throw new Error("Missing FINTA_API_KEY — store in secrets manager, never in code");
   }
+  const baseUrl = process.env.FINTA_BASE_URL;
+  if (!baseUrl) throw new Error("Set FINTA_BASE_URL to the API address Finta gave you");
   // Finta keys access investor contacts and financial terms — treat as highly sensitive
   console.log("Finta client initialized (key suffix:", apiKey.slice(-4), ")");
-  return { apiKey, baseUrl: "https://api.trustfinta.com/v1" };
+  return { apiKey, baseUrl };
 }
 ```
 

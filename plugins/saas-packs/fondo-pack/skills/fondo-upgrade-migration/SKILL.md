@@ -1,15 +1,12 @@
 ---
 name: fondo-upgrade-migration
-description: 'Migrate to Fondo from other bookkeeping services, switch between Fondo
-  plans,
-
-  or transition accountants while maintaining financial continuity.
-
-  Trigger: "migrate to fondo", "switch to fondo", "fondo migration", "change accountant".
-
-  '
+description: |
+  Manage a move to Fondo from QuickBooks, Pilot, Bench, Kruze or another accountant, with a data
+  checklist, timeline and plan comparison.
+  Use when switching bookkeepers or reviewing a plan upgrade.
+  Trigger with "switch to fondo", "migrate from bench", "change accountant".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

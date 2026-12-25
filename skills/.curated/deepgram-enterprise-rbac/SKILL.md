@@ -1,18 +1,12 @@
 ---
 name: deepgram-enterprise-rbac
-description: 'Configure enterprise role-based access control for Deepgram integrations.
-
-  Use when implementing team permissions, managing API key scopes,
-
-  or setting up organization-level access controls.
-
-  Trigger: "deepgram RBAC", "deepgram permissions", "deepgram access control",
-
-  "deepgram team roles", "deepgram enterprise", "deepgram key scopes".
-
-  '
+description: |
+  Implement role-based access for Deepgram: five roles mapped to key scopes, scoped key creation,
+  Express middleware and key rotation.
+  Use when building team permissions or fixing a 403 scope error.
+  Trigger with "deepgram rbac", "deepgram key scopes", "deepgram team permissions".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

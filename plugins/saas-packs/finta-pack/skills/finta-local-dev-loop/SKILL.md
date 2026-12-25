@@ -12,7 +12,7 @@ description: 'Set up Finta workflow automation and data export for local analysi
 
   '
 allowed-tools: Read, Write, Edit, Bash(python3:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

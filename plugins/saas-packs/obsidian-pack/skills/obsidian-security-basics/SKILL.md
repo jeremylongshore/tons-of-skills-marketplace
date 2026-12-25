@@ -14,7 +14,7 @@ description: 'Implement secure Obsidian plugin development practices. Covers cre
 
   '
 allowed-tools: Read, Write, Edit, Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

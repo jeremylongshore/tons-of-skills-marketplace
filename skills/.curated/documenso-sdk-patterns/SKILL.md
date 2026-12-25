@@ -1,18 +1,12 @@
 ---
 name: documenso-sdk-patterns
-description: 'Apply production-ready Documenso SDK patterns for TypeScript and Python.
-
-  Use when implementing Documenso integrations, refactoring SDK usage,
-
-  or establishing team coding standards for Documenso.
-
-  Trigger with phrases like "documenso SDK patterns", "documenso best practices",
-
-  "documenso code patterns", "idiomatic documenso".
-
-  '
+description: |
+  Build a Documenso client layer in TypeScript or Python: singleton, typed document service, error
+  wrapper, retries and test mocks.
+  Use when creating or refactoring code that sends documents for signature.
+  Trigger with "documenso sdk patterns", "documenso retry", "mock documenso in tests".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

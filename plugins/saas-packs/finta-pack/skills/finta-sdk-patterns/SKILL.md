@@ -13,7 +13,7 @@ description: 'Integration patterns for Finta fundraising CRM with email and cale
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

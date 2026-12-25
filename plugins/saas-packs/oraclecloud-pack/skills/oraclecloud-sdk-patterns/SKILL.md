@@ -11,7 +11,7 @@ description: 'Production-grade OCI SDK patterns for client lifecycle, retry logi
 
   '
 allowed-tools: Read, Write, Edit, Bash(pip:*), Grep
-version: 1.8.0
+version: 1.9.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

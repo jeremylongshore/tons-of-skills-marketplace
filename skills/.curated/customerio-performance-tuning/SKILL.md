@@ -1,18 +1,12 @@
 ---
 name: customerio-performance-tuning
-description: 'Optimize Customer.io API performance for high throughput.
-
-  Use when improving response times, implementing connection
-
-  pooling, batching, caching, or regional routing.
-
-  Trigger: "customer.io performance", "optimize customer.io",
-
-  "customer.io latency", "customer.io connection pooling".
-
-  '
+description: |
+  Optimize Customer.io call latency with keep-alive connections, an identify dedup cache, parallel
+  batching and non-blocking tracking.
+  Use when API calls slow down requests or need a latency check.
+  Trigger with "customer.io slow", "customer.io latency", "speed up customer.io calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

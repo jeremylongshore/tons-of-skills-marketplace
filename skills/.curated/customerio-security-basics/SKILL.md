@@ -1,18 +1,12 @@
 ---
 name: customerio-security-basics
-description: 'Apply Customer.io security best practices.
-
-  Use when implementing secure credential storage, PII handling,
-
-  webhook signature verification, or GDPR/CCPA compliance.
-
-  Trigger: "customer.io security", "customer.io pii",
-
-  "secure customer.io", "customer.io gdpr", "customer.io webhook verify".
-
-  '
+description: |
+  Implement Customer.io secret storage, PII sanitizing, webhook signature checks, key rotation
+  steps and GDPR/CCPA deletion.
+  Use when reviewing an integration's security or handling an erasure request.
+  Trigger with "customer.io security", "customer.io gdpr delete", "rotate customer.io keys".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

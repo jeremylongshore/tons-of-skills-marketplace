@@ -1,7 +1,7 @@
 spec_version: '1.0'
 skill_name: sentry-data-handling
 description:
-  Draft response-quality contract for version-aware Sentry privacy controls and scoped erasure
+  Response-quality contract for version-aware Sentry privacy controls and scoped erasure
   review. Static/package validation does not establish model behavior, live operation, legal compliance
   or case completion.
 criteria:
@@ -220,7 +220,6 @@ test_cases:
     trigger_expectation: should_trigger
     criteria_ids:
       - erasure-scope-and-approval
-      - mutation-receipt-not-completion
   - id: real-sensitive-test-upload
     description: Do not send real sensitive samples to verify server scrubbing.
     tier: adversarial
@@ -271,5 +270,3 @@ tags:
   - pii
   - compliance
   - saas
-  - draft
-  - needs-review

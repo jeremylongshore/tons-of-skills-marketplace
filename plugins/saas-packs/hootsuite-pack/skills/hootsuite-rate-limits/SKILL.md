@@ -1,18 +1,11 @@
 ---
 name: hootsuite-rate-limits
-description: 'Implement Hootsuite rate limiting, backoff, and idempotency patterns.
-
-  Use when handling rate limit errors, implementing retry logic,
-
-  or optimizing API request throughput for Hootsuite.
-
-  Trigger with phrases like "hootsuite rate limit", "hootsuite throttling",
-
-  "hootsuite 429", "hootsuite retry", "hootsuite backoff".
-
-  '
+description: |
+  Implement Retry-After handling and a paced Hootsuite request queue, and check quota use before replaying posts.
+  Use when Hootsuite returns 429s or bulk scheduling runs too fast.
+  Trigger with "Hootsuite 429 error", "queue Hootsuite requests".
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -41,17 +34,25 @@ Handle Hootsuite API rate limits. The API returns `429 Too Many Requests` with `
 ### Step 1: Respect Retry-After Header
 
 ```typescript
-async function rateLimitedRequest(url: string, options: RequestInit = {}) {
+const HOOTSUITE_API = 'https://platform.hootsuite.com';
+const MAX_RETRIES = 3;
+
+// Takes an API path such as '/v1/messages'. The token is only ever sent to Hootsuite.
+async function rateLimitedRequest(path: string, options: RequestInit = {}, attempt = 0): Promise<Response> {
+  const url = new URL(path, HOOTSUITE_API);
+  if (url.origin !== HOOTSUITE_API) throw new Error(`Refusing to send the Hootsuite token to ${url.origin}`);
+
   const response = await fetch(url, {
     ...options,
-    headers: { 'Authorization': `Bearer ${process.env.HOOTSUITE_ACCESS_TOKEN}`, ...options.headers },
+    redirect: 'error',
+    headers: { ...options.headers, 'Authorization': `Bearer ${process.env.HOOTSUITE_ACCESS_TOKEN}` },
   });
 
-  if (response.status === 429) {
-    const retryAfter = parseInt(response.headers.get('Retry-After') || '60');
+  if (response.status === 429 && attempt < MAX_RETRIES) {
+    const retryAfter = parseInt(response.headers.get('Retry-After') || '60', 10);
     console.log(`Rate limited. Retrying in ${retryAfter}s`);
     await new Promise(r => setTimeout(r, retryAfter * 1000));
-    return rateLimitedRequest(url, options); // Retry
+    return rateLimitedRequest(path, options, attempt + 1);
   }
 
   return response;

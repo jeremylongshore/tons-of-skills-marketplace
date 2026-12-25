@@ -1,20 +1,11 @@
 ---
 name: obsidian-core-workflow-b
-description: 'Build advanced Obsidian plugin features: custom views (ItemView), modals,
-
-  editor commands with selection manipulation, status bar, context menus,
-
-  and Vault API file creation/modification. Use when adding UI components
-
-  to a plugin, building sidebar views, or creating modal dialogs.
-
-  Trigger with "obsidian modal", "obsidian custom view", "obsidian sidebar",
-
-  "obsidian context menu", "obsidian editor command", "obsidian UI".
-
-  '
+description: >-
+  Build Obsidian plugin UI: sidebar views, modals, fuzzy pickers, editor commands, status bar items
+  and context menus, and create notes through the Vault API. Use when adding interface features to a
+  working plugin. Trigger with "obsidian modal", "obsidian sidebar view", "obsidian context menu".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

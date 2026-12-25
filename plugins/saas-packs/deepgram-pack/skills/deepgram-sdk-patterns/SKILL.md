@@ -12,7 +12,7 @@ description: 'Apply production-ready Deepgram SDK patterns for TypeScript and Py
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

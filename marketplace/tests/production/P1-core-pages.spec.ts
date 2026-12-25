@@ -35,17 +35,16 @@ test.describe('P1: Core Pages Smoke Tests', () => {
     await expect(heading).toBeVisible();
   });
 
-  // The homepage has one action since the #1152 redesign: copy the install
-  // command. Search moved to /explore, reached through the Browse link. The
-  // install slug is a frozen public identifier, so it is asserted exactly.
-  test('Homepage leads with the copyable install command', async ({ page }) => {
+  // The homepage offers two install paths: any agent first (skills.sh), then Claude Code.
+  // Both commands contain frozen public identifiers, so they are asserted exactly.
+  test('Homepage offers both copyable install commands', async ({ page }) => {
     await page.goto('/');
-    const copy = page.locator('button.install-copy').first();
-    await expect(copy).toBeVisible();
-    await expect(copy).toHaveAttribute(
-      'data-copy',
+    for (const command of [
+      'npx skills add jeremylongshore/tons-of-skills-marketplace --skill granola-commitment-ledger',
       '/plugin marketplace add jeremylongshore/claude-code-plugins',
-    );
+    ]) {
+      await expect(page.locator(`button.install-copy[data-copy="${command}"]`)).toBeVisible();
+    }
   });
 
   // The homepage has led with a search box since 2026-12-11; the Browse button it replaced is gone.

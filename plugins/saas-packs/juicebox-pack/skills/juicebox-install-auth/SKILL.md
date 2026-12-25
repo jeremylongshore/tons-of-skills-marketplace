@@ -1,14 +1,11 @@
 ---
 name: juicebox-install-auth
-description: 'Install and configure Juicebox PeopleGPT API authentication.
-
-  Use when setting up people search or initializing Juicebox.
-
-  Trigger: "install juicebox", "setup juicebox", "juicebox auth".
-
-  '
+description: >-
+  Install the Juicebox SDK for Node or Python, set the API key and test the connection; fix 401, 403
+  and 429 replies. Use when setting up Juicebox people search or replacing a key. Trigger with
+  "install juicebox", "setup juicebox", "juicebox api key invalid".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,18 +1,12 @@
 ---
 name: customerio-ci-integration
-description: 'Configure Customer.io CI/CD integration with automated testing.
-
-  Use when setting up GitHub Actions, integration test suites,
-
-  or pre-commit validation for Customer.io code.
-
-  Trigger: "customer.io ci", "customer.io github actions",
-
-  "customer.io pipeline", "customer.io automated testing".
-
-  '
+description: |
+  Build a GitHub Actions workflow that runs unit and integration tests for Customer.io code, with
+  test-user cleanup and a pre-commit hook.
+  Use when adding CI against a dedicated test workspace.
+  Trigger with "customer.io ci", "customer.io github actions", "test customer.io in CI".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(gh:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

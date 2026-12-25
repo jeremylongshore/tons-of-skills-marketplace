@@ -12,7 +12,7 @@ description: 'Optimize Obsidian plugin performance for smooth operation in large
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

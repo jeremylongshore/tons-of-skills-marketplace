@@ -1,18 +1,12 @@
 ---
 name: obsidian-rate-limits
-description: 'Handle Obsidian file system operations and throttling patterns.
-
-  Use when processing many files, handling bulk operations,
-
-  or preventing performance issues from excessive operations.
-
-  Trigger with phrases like "obsidian rate limit", "obsidian bulk operations",
-
-  "obsidian file throttling", "obsidian performance limits".
-
-  '
+description: >-
+  Fix Obsidian plugin freezes by debouncing file events, batching bulk operations and queuing
+  writes; implement progress notices for long jobs. Use when a plugin locks the UI or processes many
+  files. Trigger with "obsidian plugin freezes", "obsidian bulk operations", "debounce vault
+  modify".
 allowed-tools: Read, Write, Edit
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

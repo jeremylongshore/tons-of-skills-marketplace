@@ -1,19 +1,11 @@
 ---
 name: vercel-reliability-patterns
-description: 'Implement reliability patterns for Vercel deployments including circuit
-  breakers, retry logic, and graceful degradation.
-
-  Use when building fault-tolerant serverless functions, implementing retry strategies,
-
-  or adding resilience to production Vercel services.
-
-  Trigger with phrases like "vercel reliability", "vercel circuit breaker",
-
-  "vercel resilience", "vercel fallback", "vercel graceful degradation".
-
-  '
+description: >-
+  Implement circuit breakers, retries, stale cache fallback, idempotency keys and health check
+  rollback for Vercel functions. Use when a dependency outage or bad deploy breaks a Vercel app.
+  Trigger with "vercel circuit breaker", "vercel reliability", "vercel automatic rollback".
 allowed-tools: Read, Write, Edit
-version: 1.20.0
+version: 1.21.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

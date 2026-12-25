@@ -1,15 +1,12 @@
 ---
 name: fondo-debug-bundle
-description: 'Collect diagnostic information for Fondo support including integration
-  status,
-
-  transaction discrepancies, and financial data reconciliation issues.
-
-  Trigger: "fondo debug", "fondo support", "fondo diagnostic", "fondo reconciliation".
-
-  '
+description: |
+  Generate a diagnostic archive for a Fondo support ticket and check API access, integration sync
+  and recent filing status.
+  Use when debugging a lost bank connection, sync gap or R&D credit mismatch.
+  Trigger with "fondo debug", "fondo support ticket", "fondo sync not working".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

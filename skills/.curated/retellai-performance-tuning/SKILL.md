@@ -5,7 +5,7 @@ description: "Retell AI performance tuning \u2014 AI voice agent and phone call 
   \ with phrases like \"retell performance tuning\", \"retellai-performance-tuning\"\
   , \"voice agent\".\n"
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

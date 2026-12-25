@@ -1,18 +1,11 @@
 ---
 name: hootsuite-local-dev-loop
-description: 'Configure Hootsuite local development with hot reload and testing.
-
-  Use when setting up a development environment, configuring test workflows,
-
-  or establishing a fast iteration cycle with Hootsuite.
-
-  Trigger with phrases like "hootsuite dev setup", "hootsuite local development",
-
-  "hootsuite dev environment", "develop with hootsuite".
-
-  '
+description: |
+  Build a local Hootsuite project with a token-refreshing TypeScript client and Vitest test scaffolding that mocks API responses.
+  Use when developing Hootsuite code without posting to real profiles.
+  Trigger with "set up Hootsuite local development", "mock Hootsuite API calls".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pnpm:*), Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

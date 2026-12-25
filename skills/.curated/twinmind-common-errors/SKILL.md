@@ -1,18 +1,11 @@
 ---
 name: twinmind-common-errors
-description: 'Diagnose and fix TwinMind common errors and exceptions.
-
-  Use when encountering transcription errors, debugging failed requests,
-
-  or troubleshooting integration issues.
-
-  Trigger with phrases like "twinmind error", "fix twinmind",
-
-  "twinmind not working", "debug twinmind", "transcription failed".
-
-  '
+description: >-
+  Debug and fix TwinMind authentication, microphone, timeout, audio format, speaker labeling,
+  calendar sync and extension errors. Use when a transcription fails or an API request is rejected.
+  Trigger with "twinmind error", "twinmind not working", "twinmind transcription failed".
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

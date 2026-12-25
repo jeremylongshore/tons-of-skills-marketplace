@@ -1,0 +1,84 @@
+{
+  "schema": "coreweave-evidence/v1",
+  "captured_at": "2026-11-05T12:00:00Z",
+  "context": "fixture",
+  "expected_context": "fixture",
+  "namespace": "test",
+  "expected_namespace": "test",
+  "organization": "fixture-org",
+  "expected_organization": "fixture-org",
+  "expected_server": "https://cks.fixture.invalid",
+  "expected_subject": "fixture-operator",
+  "credential_ref": "fixture-credential-record",
+  "credential_expires_at": "2026-11-06T00:00:00Z",
+  "credential_revoked": false,
+  "snapshot_complete": true,
+  "kubeconfig": {
+    "apiVersion": "v1",
+    "kind": "Config",
+    "current-context": "fixture",
+    "contexts": [
+      {
+        "name": "fixture",
+        "context": {
+          "cluster": "fixture-cluster",
+          "namespace": "test",
+          "user": "fixture-user"
+        }
+      }
+    ],
+    "clusters": [
+      {
+        "name": "fixture-cluster",
+        "cluster": {
+          "server": "https://cks.fixture.invalid"
+        }
+      }
+    ],
+    "users": [
+      {
+        "name": "fixture-user",
+        "user": {
+          "token": "REDACTED"
+        }
+      }
+    ]
+  },
+  "authentication": {
+    "captured_at": "2026-11-05T12:00:00Z",
+    "context": "fixture",
+    "server": "https://cks.fixture.invalid",
+    "subject": "fixture-operator",
+    "credential_ref": "fixture-credential-record",
+    "state": "authenticated"
+  },
+  "requested_permission": {
+    "namespace": "test",
+    "verb": "get",
+    "group": "",
+    "resource": "pods"
+  },
+  "authorization": {
+    "captured_at": "2026-11-05T12:00:00Z",
+    "context": "fixture",
+    "server": "https://cks.fixture.invalid",
+    "subject": "fixture-operator",
+    "credential_ref": "fixture-credential-record",
+    "review": {
+      "apiVersion": "authorization.k8s.io/v1",
+      "kind": "SelfSubjectAccessReview",
+      "spec": {
+        "resourceAttributes": {
+          "namespace": "test",
+          "verb": "get",
+          "group": "",
+          "resource": "pods"
+        }
+      },
+      "status": {
+        "allowed": true,
+        "denied": false
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ def analyze(d, r):
         return
     ranks = [w.get("rank") for w in workers]
     r.require(
-        all(type(v) is int for v in ranks) and sorted(ranks) == list(range(world)),
+        len(ranks) == world and all(type(v) is int for v in ranks) and sorted(ranks) == list(range(world)),
         "rank-set",
         "Every rank must be unique and present exactly once.",
     )

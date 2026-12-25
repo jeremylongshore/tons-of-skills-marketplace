@@ -1,19 +1,12 @@
 ---
 name: obsidian-install-auth
-description: 'Set up Obsidian plugin development environment with Node.js and TypeScript.
-
-  Use when starting a new plugin project, configuring the dev environment,
-
-  or initializing Obsidian plugin development from scratch.
-
-  Trigger with phrases like "obsidian setup", "obsidian plugin dev",
-
-  "create obsidian plugin", "obsidian development environment".
-
-  '
+description: >-
+  Create an Obsidian plugin project from the official sample, build it with TypeScript and esbuild,
+  and test it in a symlinked dev vault. Use when starting a plugin or when a plugin does not appear
+  in Obsidian. Trigger with "create obsidian plugin", "obsidian plugin setup".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(git:*), Bash(mkdir:*), Bash(ln:*),
   Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

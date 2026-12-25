@@ -13,7 +13,7 @@ description: 'Create a minimal working Obsidian plugin with commands, settings, 
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Glob
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -36,214 +36,39 @@ Build a minimal working Obsidian plugin demonstrating the five core building blo
 
 ## Instructions
 
-### Step 1: Define Typed Settings
+### Step 1: Read the project
+
+Use Glob to find `manifest.json` and `src/main.ts`, then Read both. Keep the existing plugin `id` and class name. If `src/main.ts` already holds working code, show the user what would change before replacing it.
+
+### Step 2: Write the plugin source
+
+Write `src/main.ts` from [the complete source](references/plugin-source.md). It has five parts:
+
+1. **Settings:** an interface, defaults, and `Object.assign({}, DEFAULT_SETTINGS, await this.loadData())`.
+2. **Plugin class:** ribbon icon, status bar and commands, all registered in `onload()`.
+3. **Settings tab:** text, toggle and dropdown controls that save on change.
+4. **Modal:** builds its content in `onOpen()` and empties it in `onClose()`.
+5. **Vault events:** wrapped in `registerEvent()` so Obsidian removes them on unload.
+
+Pick the command type by when the command should be available:
 
 ```typescript
-// src/main.ts — top of file
-import {
-  App, Editor, MarkdownView, Modal, Notice,
-  Plugin, PluginSettingTab, Setting, TFile
-} from 'obsidian';
-
-interface MyPluginSettings {
-  greeting: string;
-  showRibbon: boolean;
-  dateFormat: string;
-}
-
-const DEFAULT_SETTINGS: MyPluginSettings = {
-  greeting: 'Hello, Obsidian!',
-  showRibbon: true,
-  dateFormat: 'YYYY-MM-DD',
-};
+this.addCommand({
+  id: 'insert-date',
+  name: "Insert today's date",
+  editorCallback: (editor: Editor) => {
+    editor.replaceSelection(moment().format(this.settings.dateFormat));
+  },
+});
 ```
 
-### Step 2: Create the Plugin Class with Commands
+Use `callback` for commands that always work, `editorCallback` for ones that need an open note, and `checkCallback` to show a command only under a condition.
 
-```typescript
-export default class MyPlugin extends Plugin {
-  settings: MyPluginSettings;
+### Step 3: Adjust to the request
 
-  async onload() {
-    await this.loadSettings();
+Edit the greeting, icon and command names to match what the user asked for. Remove any part they do not need.
 
-    // Ribbon icon — shows greeting as Notice
-    if (this.settings.showRibbon) {
-      this.addRibbonIcon('sparkles', 'My Plugin: Greet', () => {
-        new Notice(this.settings.greeting);
-      });
-    }
-
-    // Command: show greeting (available everywhere)
-    this.addCommand({
-      id: 'show-greeting',
-      name: 'Show greeting',
-      callback: () => new Notice(this.settings.greeting),
-    });
-
-    // Command: insert greeting at cursor (editor-only — greyed out when no editor is active)
-    this.addCommand({
-      id: 'insert-greeting',
-      name: 'Insert greeting at cursor',
-      editorCallback: (editor: Editor, view: MarkdownView) => {
-        editor.replaceSelection(this.settings.greeting);
-      },
-    });
-
-    // Command: word count with checkCallback (conditionally available)
-    this.addCommand({
-      id: 'count-words',
-      name: 'Count words in current note',
-      checkCallback: (checking: boolean) => {
-        const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-        if (view) {
-          if (!checking) {
-            const text = view.editor.getValue();
-            const count = text.split(/\s+/).filter(Boolean).length;
-            new Notice(`Word count: ${count}`);
-          }
-          return true; // command is available
-        }
-        return false; // hide from palette when no editor
-      },
-    });
-
-    // Command: open modal dialog
-    this.addCommand({
-      id: 'show-greeting-modal',
-      name: 'Show greeting modal',
-      callback: () => new GreetingModal(this.app, this.settings.greeting).open(),
-    });
-
-    // Command: insert today's date
-    this.addCommand({
-      id: 'insert-date',
-      name: 'Insert today\'s date',
-      editorCallback: (editor: Editor) => {
-        const today = new Date().toISOString().slice(0, 10);
-        editor.replaceSelection(today);
-      },
-    });
-
-    // Status bar — persistent widget at bottom
-    const statusEl = this.addStatusBarItem();
-    statusEl.setText('Plugin loaded');
-
-    // Update status bar when active file changes
-    this.registerEvent(
-      this.app.workspace.on('active-leaf-change', () => {
-        const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-        if (view) {
-          const count = view.editor.getValue().split(/\s+/).filter(Boolean).length;
-          statusEl.setText(`Words: ${count}`);
-        } else {
-          statusEl.setText('No editor');
-        }
-      })
-    );
-
-    // Settings tab
-    this.addSettingTab(new MySettingTab(this.app, this));
-    console.log(`[${this.manifest.id}] loaded`);
-  }
-
-  onunload() {
-    console.log(`[${this.manifest.id}] unloaded`);
-  }
-
-  async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
-  }
-
-  async saveSettings() {
-    await this.saveData(this.settings);
-  }
-}
-```
-
-### Step 3: Create Settings Tab
-
-```typescript
-class MySettingTab extends PluginSettingTab {
-  plugin: MyPlugin;
-
-  constructor(app: App, plugin: MyPlugin) {
-    super(app, plugin);
-    this.plugin = plugin;
-  }
-
-  display(): void {
-    const { containerEl } = this;
-    containerEl.empty();
-
-    new Setting(containerEl)
-      .setName('Greeting message')
-      .setDesc('Text shown by the greet command and ribbon icon.')
-      .addText(text => text
-        .setPlaceholder('Hello, Obsidian!')
-        .setValue(this.plugin.settings.greeting)
-        .onChange(async (value) => {
-          this.plugin.settings.greeting = value;
-          await this.plugin.saveSettings();
-        }));
-
-    new Setting(containerEl)
-      .setName('Show ribbon icon')
-      .setDesc('Toggle the sparkles icon in the left ribbon. Reload plugin to apply.')
-      .addToggle(toggle => toggle
-        .setValue(this.plugin.settings.showRibbon)
-        .onChange(async (value) => {
-          this.plugin.settings.showRibbon = value;
-          await this.plugin.saveSettings();
-        }));
-
-    new Setting(containerEl)
-      .setName('Date format')
-      .setDesc('Format for the Insert Date command.')
-      .addDropdown(dropdown => dropdown
-        .addOption('YYYY-MM-DD', '2026-03-22')
-        .addOption('MM/DD/YYYY', '03/22/2026')
-        .addOption('DD.MM.YYYY', '22.03.2026')
-        .setValue(this.plugin.settings.dateFormat)
-        .onChange(async (value) => {
-          this.plugin.settings.dateFormat = value;
-          await this.plugin.saveSettings();
-        }));
-  }
-}
-```
-
-### Step 4: Create a Modal
-
-```typescript
-class GreetingModal extends Modal {
-  message: string;
-
-  constructor(app: App, message: string) {
-    super(app);
-    this.message = message;
-  }
-
-  onOpen() {
-    const { contentEl } = this;
-    contentEl.createEl('h2', { text: this.message });
-    contentEl.createEl('p', { text: 'This is a modal dialog from your plugin.' });
-
-    // Add a button that does something
-    const btn = contentEl.createEl('button', { text: 'Count vault files' });
-    btn.addEventListener('click', () => {
-      const count = this.app.vault.getMarkdownFiles().length;
-      contentEl.createEl('p', { text: `Your vault has ${count} markdown files.` });
-    });
-  }
-
-  onClose() {
-    this.contentEl.empty();
-  }
-}
-```
-
-### Step 5: Build and Test
+### Step 4: Build and Test
 
 ```bash
 set -euo pipefail
@@ -257,28 +82,6 @@ npm run build
 # 5. Ctrl+P > "Show greeting modal"
 # 6. Settings > My Plugin > change the greeting
 # 7. Check the status bar at bottom for word count
-```
-
-### Step 6: Listen to Vault Events
-
-```typescript
-// Add to onload() — react to file changes
-this.registerEvent(
-  this.app.workspace.on('file-open', (file: TFile | null) => {
-    if (file) {
-      console.log(`[${this.manifest.id}] Opened: ${file.path}`);
-    }
-  })
-);
-
-// Track file modifications (debounce for production — see obsidian-rate-limits)
-this.registerEvent(
-  this.app.vault.on('create', (file) => {
-    if (file instanceof TFile) {
-      new Notice(`New file: ${file.basename}`);
-    }
-  })
-);
 ```
 
 ## Output
@@ -300,38 +103,16 @@ this.registerEvent(
 | Command greyed out | `editorCallback` needs active editor | Open a markdown note, or use `callback` instead |
 | Ribbon icon missing | Invalid icon name | Use Lucide icon names: `sparkles`, `file-text`, `search` |
 | Status bar not updating | Event not registered | Wrap in `this.registerEvent()` for auto-cleanup |
+| "New file" notice for every note at startup | `create` fires while the vault loads | Register it inside `workspace.onLayoutReady()` |
 | Settings reset on restart | Forgot `saveData` call | `loadData` returns null on first run — `Object.assign` handles this |
 
 ## Examples
 
-### Available Lucide Icon Names
+**Request:** "Make a first plugin that inserts today's date."
 
-Obsidian uses [Lucide icons](https://lucide.dev/icons/). Common examples:
+**Result:** `src/main.ts` with the settings, the `insert-date` command and a settings tab for the date format. Running it at 9 pm local time inserts today's local date, not the UTC date.
 
-- `file-text`, `folder`, `search`, `settings`, `star`
-- `heart`, `bookmark`, `tag`, `link`, `external-link`
-- `edit`, `trash-2`, `copy`, `clipboard`, `check`
-- `dice`, `bot`, `sparkles`, `wand`, `calendar`
-- `bar-chart-2`, `globe`, `download`, `upload`
-
-### Command Types Summary
-
-| Type | When Available | Use Case |
-|------|---------------|----------|
-| `callback` | Always | Non-editor commands (open modal, toggle feature) |
-| `editorCallback` | When editor is active | Insert text, transform selection |
-| `checkCallback` | Conditionally | Show/hide based on context |
-
-### Register a Hotkey-Ready Command
-
-```typescript
-// Users assign hotkeys in Settings > Hotkeys
-this.addCommand({
-  id: 'toggle-feature',
-  name: 'Toggle my feature',
-  callback: () => this.toggleFeature(),
-});
-```
+See [more examples](references/examples.md) for icon names, a command type table and a hotkey-ready command.
 
 ## Resources
 

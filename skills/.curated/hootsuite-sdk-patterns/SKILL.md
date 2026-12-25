@@ -1,18 +1,11 @@
 ---
 name: hootsuite-sdk-patterns
-description: 'Apply production-ready Hootsuite SDK patterns for TypeScript and Python.
-
-  Use when implementing Hootsuite integrations, refactoring SDK usage,
-
-  or establishing team coding standards for Hootsuite.
-
-  Trigger with phrases like "hootsuite SDK patterns", "hootsuite best practices",
-
-  "hootsuite code patterns", "idiomatic hootsuite".
-
-  '
+description: |
+  Build reusable Hootsuite client helpers: TypeScript response types, a small Python client, and a formatter to check post length per network.
+  Use when structuring Hootsuite integration code.
+  Trigger with "Hootsuite Python client", "Hootsuite TypeScript types".
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

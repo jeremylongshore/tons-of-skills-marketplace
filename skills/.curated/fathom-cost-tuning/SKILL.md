@@ -1,12 +1,11 @@
 ---
 name: fathom-cost-tuning
-description: 'Optimize Fathom API usage and plan selection.
-
-  Trigger with phrases like "fathom cost", "fathom pricing", "fathom plan".
-
-  '
+description: |
+  Optimize Fathom spend by auditing seats, archiving old transcripts, caching API reads and replacing polling with webhooks.
+  Use when Fathom seat, storage or API costs are climbing.
+  Trigger with "reduce Fathom costs", "audit Fathom seats".
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

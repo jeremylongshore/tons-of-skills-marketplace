@@ -1,12 +1,11 @@
 ---
 name: finta-prod-checklist
-description: 'Fundraise launch checklist using Finta CRM.
-
-  Trigger with phrases like "finta checklist", "finta launch", "finta go-live".
-
-  '
+description: >-
+  Review a Finta CRM integration before go-live: check secrets, pipeline sync, deal room links,
+  alerts, canary and rollback. Use when launching a Finta integration ahead of a fundraising round.
+  Trigger with "finta go-live checklist", "finta production ready", "launch finta integration".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -46,7 +45,7 @@ Finta is a fundraising CRM for managing investor pipeline, deal rooms, and round
 
 ## API Integration
 
-- [ ] Production base URL configured (`https://api.finta.com/v1`)
+- [ ] Production base URL configured (`FINTA_BASE_URL`, the address Finta gave you)
 - [ ] Rate limit handling with exponential backoff
 - [ ] Pipeline stage sync tested with all custom stages
 - [ ] Investor contact import validated (deduplication on email)
@@ -76,9 +75,11 @@ Finta is a fundraising CRM for managing investor pipeline, deal rooms, and round
 ```typescript
 async function checkFintaReadiness(): Promise<void> {
   const checks: { name: string; pass: boolean; detail: string }[] = [];
+  const baseUrl = process.env.FINTA_BASE_URL;
+  if (!baseUrl) throw new Error('Set FINTA_BASE_URL to the API address Finta gave you');
   // API connectivity
   try {
-    const res = await fetch('https://api.finta.com/v1/pipeline', {
+    const res = await fetch(`${baseUrl}/pipeline`, {
       headers: { Authorization: `Bearer ${process.env.FINTA_API_KEY}` },
     });
     checks.push({ name: 'Finta API', pass: res.ok, detail: res.ok ? 'Connected' : `HTTP ${res.status}` });
@@ -87,7 +88,7 @@ async function checkFintaReadiness(): Promise<void> {
   checks.push({ name: 'API Key Set', pass: !!process.env.FINTA_API_KEY, detail: process.env.FINTA_API_KEY ? 'Present' : 'MISSING' });
   // Pipeline stages configured
   try {
-    const res = await fetch('https://api.finta.com/v1/pipeline/stages', {
+    const res = await fetch(`${baseUrl}/pipeline/stages`, {
       headers: { Authorization: `Bearer ${process.env.FINTA_API_KEY}` },
     });
     const data = await res.json();
@@ -119,8 +120,7 @@ Run the checklist in staging with a fictitious round, confirm that a revoked tes
 
 ## Resources
 
-- [Finta Platform](https://www.finta.com)
-- [Finta Help Center](https://help.finta.com)
+- [Finta Platform](https://www.trustfinta.com)
 
 ## Next Steps
 

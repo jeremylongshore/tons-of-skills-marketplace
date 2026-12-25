@@ -1,26 +1,12 @@
 ---
 name: sentry-advanced-troubleshooting
-description: 'Advanced Sentry troubleshooting for complex SDK issues, silent event
-  drops,
-
-  source map failures, distributed tracing gaps, and SDK conflicts.
-
-  Use when events silently disappear, source maps fail to resolve,
-
-  traces break across service boundaries, or the SDK conflicts with
-
-  other libraries like OpenTelemetry or winston.
-
-  Trigger with phrases like "sentry events missing", "sentry source maps broken",
-
-  "sentry debug", "sentry not capturing errors", "sentry tracing gaps",
-
-  "sentry memory leak", "sentry sdk conflict".
-
-  '
+description: |
+  Debug Sentry when events vanish, source maps fail to resolve, traces break between services, breadcrumbs leak memory, or OpenTelemetry conflicts; test each layer.
+  Use when basic setup is correct but problems remain.
+  Trigger with "Sentry events missing", "Sentry source maps broken".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*), Bash(npm:*), Bash(npx:*), Bash(curl:*),
   Bash(sentry-cli:*), Bash(dig:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -176,7 +162,7 @@ sentry-cli sourcemaps upload \
   --url-prefix="~/static/js" \
   --validate \
   --dry-run \
-  ./dist
+  dist
 
 # If using a bundler plugin, verify it sets the correct prefix:
 # Webpack: devtool: 'source-map' (not 'eval-source-map')

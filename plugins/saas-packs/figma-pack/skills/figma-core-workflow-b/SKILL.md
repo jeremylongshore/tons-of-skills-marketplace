@@ -1,18 +1,11 @@
 ---
 name: figma-core-workflow-b
-description: 'Export images, icons, and assets from Figma files via the REST API.
-
-  Use when building an asset pipeline, exporting icons as SVG/PNG,
-
-  or rendering frames to images for documentation or previews.
-
-  Trigger with phrases like "figma export", "figma images",
-
-  "export figma icons", "figma assets", "figma render".
-
-  '
+description: >-
+  Export Figma nodes as png, svg, jpg or pdf files through the Figma API, and build scripts that
+  download a whole icon frame named by component. Use when a project must generate image assets from
+  Figma. Trigger with "export figma icons", "download figma images", "render figma frame to png".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

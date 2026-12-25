@@ -25,9 +25,9 @@
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `AttributeError: configure_scope` | Removed in Python SDK v2 | Use `sentry_sdk.get_current_scope()` |
-| `AttributeError: push_scope` | Removed in Python SDK v2 | Use `sentry_sdk.new_scope()` context manager |
-| `Hub.current not available` | Hub pattern removed in v2 | Use `sentry_sdk.get_current_scope()` |
+| `AttributeError: configure_scope` on SDK 3.x | Deprecated in 2.x (still works), removed in 3.0 | Use `sentry_sdk.get_current_scope()` or `sentry_sdk.get_isolation_scope()` |
+| `AttributeError: push_scope` on SDK 3.x | Deprecated in 2.x (still works), removed in 3.0 | Use `sentry_sdk.new_scope()` context manager |
+| `Hub.current` not available on SDK 3.x | `Hub` deprecated in 2.x, removed in 3.0 | Use `sentry_sdk.get_current_scope()`, or `sentry_sdk.get_client()` for the client |
 | `IntegrationError` on init | Integration API changed | Most integrations auto-discover in v2; remove explicit setup |
 
 ## Post-Upgrade Verification Failures

@@ -1,12 +1,11 @@
 ---
 name: finta-cost-tuning
-description: 'Optimize Finta plan selection and feature usage.
-
-  Trigger with phrases like "finta cost", "finta pricing", "finta plan selection".
-
-  '
+description: >-
+  Review Finta spend across seats, deal rooms, investor syncs and payment fees, then optimize it
+  with change-only syncs and budget alerts. Use when a Finta bill grows or a round closes. Trigger
+  with "reduce finta costs", "finta pricing", "which finta plan do we need".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

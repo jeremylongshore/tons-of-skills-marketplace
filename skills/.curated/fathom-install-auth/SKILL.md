@@ -12,7 +12,7 @@ description: 'Configure Fathom AI meeting assistant API access with API key auth
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -77,7 +77,7 @@ FATHOM_BASE_URL=https://api.fathom.ai/external/v1
 # List recent meetings
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=5" \
-  | jq '.meetings[] | {id: .id, title: .title, date: .created_at}'
+  | jq '.items[] | {id: .recording_id, title: .title, date: .created_at}'
 ```
 
 ### Step 4: OAuth Setup (For Public Apps)

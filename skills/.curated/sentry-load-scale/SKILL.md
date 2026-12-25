@@ -1,20 +1,11 @@
 ---
 name: sentry-load-scale
-description: 'Scale Sentry for high-traffic applications handling millions of events
-  per day.
-
-  Use when optimizing SDK performance at high volume, implementing adaptive sampling,
-
-  managing quotas and costs at scale, or deploying Sentry across multi-region infrastructure.
-
-  Trigger with phrases like "sentry high traffic", "scale sentry", "sentry millions
-  events",
-
-  "sentry high volume", "sentry quota management", "sentry load test".
-
-  '
+description: |
+  Optimize Sentry for high traffic with adaptive sampling, low SDK overhead, quota planning and k6 scripts to test load.
+  Use when an app sends millions of events a day or instrumentation adds latency.
+  Trigger with "scale Sentry", "load test Sentry overhead".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*), Bash(npx:*), Bash(k6:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

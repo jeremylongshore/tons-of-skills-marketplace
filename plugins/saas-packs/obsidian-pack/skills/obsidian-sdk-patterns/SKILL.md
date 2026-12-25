@@ -1,20 +1,11 @@
 ---
 name: obsidian-sdk-patterns
-description: 'Production-ready Obsidian plugin patterns: typed settings with migration,
-
-  safe vault operations, event auto-cleanup, workspace layout, metadata cache,
-
-  and debounced file handlers. Use when hardening a plugin for release,
-
-  refactoring for reliability, or learning idiomatic Obsidian TypeScript.
-
-  Trigger with "obsidian patterns", "obsidian best practices",
-
-  "obsidian production code", "idiomatic obsidian plugin".
-
-  '
+description: >-
+  Implement safer Obsidian plugin code: versioned settings migration, checked vault operations,
+  event cleanup, metadata cache queries and debounced handlers. Use when fixing leaks, lost settings
+  or null file crashes. Trigger with "obsidian plugin patterns", "obsidian settings migration".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

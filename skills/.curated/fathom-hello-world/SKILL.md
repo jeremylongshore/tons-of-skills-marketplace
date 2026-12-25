@@ -12,7 +12,7 @@ description: 'Retrieve meeting transcripts and summaries from the Fathom API.
 
   '
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -44,7 +44,7 @@ First API calls against Fathom: list meetings, get a transcript, retrieve AI-gen
 ```bash
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=5" \
-  | jq '.meetings[] | {id, title, created_at, duration_seconds}'
+  | jq '.items[] | {recording_id, title, created_at, recording_start_time, recording_end_time}'
 ```
 
 ### Step 2: Get Meeting Transcript
@@ -63,7 +63,7 @@ curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
 # Get meeting with summary included
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?include_summary=true&limit=1" \
-  | jq '.meetings[0] | {title, summary, action_items}'
+  | jq '.items[0] | {title, default_summary, action_items}'
 ```
 
 ### Step 4: Filter Meetings by Date
@@ -72,7 +72,7 @@ curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
 # Meetings from the last 7 days
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?created_after=2026-03-15T00:00:00Z&limit=20" \
-  | jq '.meetings | length'
+  | jq '.items | length'
 ```
 
 ## Output

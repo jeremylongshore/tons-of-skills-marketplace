@@ -1,17 +1,11 @@
 ---
 name: oraclecloud-multi-env-setup
-description: 'Configure multi-environment OCI workflows with config profiles and compartment-per-environment
-  patterns.
-
-  Use when setting up dev/staging/prod separation, switching between OCI profiles,
-  or preventing accidental production deployments.
-
-  Trigger with "oraclecloud multi env setup", "oci profiles", "oci environments",
-  "oci config profiles".
-
-  '
+description: >-
+  Create separate OCI profiles and compartment mappings for dev, staging and prod, validate each
+  login, and block deletes in prod through a guarded client. Use when one wrong profile could change
+  production. Trigger with "oci profiles", "oci dev staging prod", "switch oci environment".
 allowed-tools: Read, Write, Edit, Bash(pip:*), Bash(oci:*), Grep
-version: 1.8.0
+version: 1.9.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

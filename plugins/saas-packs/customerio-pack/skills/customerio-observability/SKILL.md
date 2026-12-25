@@ -1,18 +1,12 @@
 ---
 name: customerio-observability
-description: 'Set up Customer.io monitoring and observability.
-
-  Use when implementing metrics, structured logging, alerting,
-
-  or Grafana dashboards for Customer.io integrations.
-
-  Trigger: "customer.io monitoring", "customer.io metrics",
-
-  "customer.io dashboard", "customer.io alerts", "customer.io observability".
-
-  '
+description: |
+  Monitor a Customer.io integration with Prometheus metrics, redacted pino logs, a Grafana
+  dashboard and alert rules.
+  Use when implementing visibility into API latency, errors, bounces or spam complaints.
+  Trigger with "monitor customer.io", "customer.io dashboard", "customer.io alerts".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

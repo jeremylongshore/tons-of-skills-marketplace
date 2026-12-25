@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/fathom-pack",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Claude Code skill pack for Fathom - 18 skills covering AI meeting assistant, note-taking, and call summaries",
   "main": "README.md",
   "type": "module",

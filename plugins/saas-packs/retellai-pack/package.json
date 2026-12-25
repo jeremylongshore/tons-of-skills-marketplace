@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/retellai-pack",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Claude Code skill pack for Retell AI - 30 skills covering voice AI and conversational agents",
   "main": "README.md",
   "type": "module",

@@ -1,15 +1,12 @@
 ---
 name: fondo-webhooks-events
-description: 'Implement event-driven financial workflows using webhooks from Fondo-connected
-
-  services: Stripe payment events, Gusto payroll events, and Plaid transactions.
-
-  Trigger: "fondo webhooks", "fondo events", "stripe payroll webhooks", "financial
-  events".
-
-  '
+description: |
+  Build handlers for Stripe revenue and Gusto payroll webhooks to monitor finances alongside
+  Fondo, which sends no webhooks itself.
+  Use when creating revenue tracking or payroll cost alerts.
+  Trigger with "fondo webhooks", "stripe revenue webhook", "gusto payroll webhook".
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

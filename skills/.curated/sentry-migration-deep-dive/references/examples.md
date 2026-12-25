@@ -37,7 +37,7 @@ Sentry.setContext('order', { orderId });
 Sentry.setUser({ id: user.id, email: user.email });
 ```
 
-**Result:** SDK replaced, parallel run for 2 weeks confirmed 98% error count parity, 3 alert rules migrated to Sentry Issue Alerts, Rollbar uninstalled after validation.
+**Result:** SDK replaced, matched synthetic events appeared in both tools during a 2-week parallel run, 3 alert rules migrated to Sentry Issue Alerts, Rollbar reporter disabled at cutover and its package uninstalled after the 30-day rollback window.
 
 ## Example 2: React App Migration from Bugsnag
 

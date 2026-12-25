@@ -16,19 +16,19 @@
     "values": {
       "a_error_total": 23,
       "a_failing": 7,
-      "ab_error_total": 163,
-      "ab_failing": 20,
-      "b_failing": 13,
-      "error_files": 277,
-      "error_total": 2791,
+      "ab_error_total": 162,
+      "ab_failing": 19,
+      "b_failing": 12,
+      "error_files": 276,
+      "error_total": 2790,
       "grade_distribution": {
-        "A": 2860,
-        "B": 160,
-        "C": 123,
+        "A": 2929,
+        "B": 78,
+        "C": 122,
         "D": 154,
         "F": 4
       },
-      "rows": 3301
+      "rows": 3287
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2801
+        "raw_tracked_plugin_skill_files": 2787
       }
     },
     "2": {
@@ -90,35 +90,35 @@
           "validator_reported_mixed_denominator_percent": 79.4
         },
         "marketplace_terminal": {
-          "error_total_all_validated_surfaces": 3022,
+          "error_total_all_validated_surfaces": 3021,
           "fully_compliant_surfaces": 2065,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4623,
+            "files": 4609,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 586,
-            "skills": 3301
+            "skills": 3287
           },
           "validated_plugin_manifests": 594,
-          "validator_reported_mixed_denominator_percent": 44.7
+          "validator_reported_mixed_denominator_percent": 44.8
         },
         "skill_rows": {
           "a_error_total": 23,
           "a_failing": 7,
-          "ab_error_total": 163,
-          "ab_failing": 20,
-          "b_failing": 13,
-          "error_files": 277,
-          "error_total": 2791,
+          "ab_error_total": 162,
+          "ab_failing": 19,
+          "b_failing": 12,
+          "error_files": 276,
+          "error_total": 2790,
           "grade_distribution": {
-            "A": 2860,
-            "B": 160,
-            "C": 123,
+            "A": 2929,
+            "B": 78,
+            "C": 122,
             "D": 154,
             "F": 4
           },
-          "rows": 3301
+          "rows": 3287
         }
       }
     },
@@ -129,22 +129,22 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.2,
+        "average_score": 92.3,
         "grade_distribution": {
-          "A": 2860,
-          "B": 160,
-          "C": 123,
+          "A": 2929,
+          "B": 78,
+          "C": 122,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 86.6,
-          "B": 4.8,
+          "A": 89.1,
+          "B": 2.4,
           "C": 3.7,
           "D": 4.7,
           "F": 0.1
         },
-        "rows": 3301
+        "rows": 3287
       }
     },
     "6": {
@@ -156,12 +156,12 @@
       "values": {
         "a_error_total": 23,
         "a_failing": 7,
-        "ab_error_total": 163,
-        "ab_failing": 20,
-        "b_error_total": 140,
-        "b_failing": 13,
+        "ab_error_total": 162,
+        "ab_failing": 19,
+        "b_error_total": 139,
+        "b_failing": 12,
         "certified_target": 0,
-        "skill_summary_rows": 3301
+        "skill_summary_rows": 3287
       }
     },
     "7": {
@@ -183,14 +183,14 @@
       "target_status": "fail",
       "values": {
         "affected_skills": 273,
-        "all_skill_error_occurrences": 2791,
+        "all_skill_error_occurrences": 2790,
         "measurement_schema_version": 1,
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
-        "other_skill_error_occurrences": 577,
-        "skill_rows": 3301,
+        "other_skill_error_occurrences": 576,
+        "skill_rows": 3287,
         "structural_occurrences": 2214,
-        "structural_share_of_skill_errors_pct": 79.3264,
+        "structural_share_of_skill_errors_pct": 79.3548,
         "target": 0,
         "target_met": false,
         "unique_structural_triples": 846,
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3290,
+        "declared": 3276,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3301,
+        "rows": 3287,
         "target_malformed": 0
       }
     },
@@ -421,7 +421,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2011,
+            "count": 1997,
             "value": "Designed for Claude Code"
           },
           {
@@ -2592,7 +2592,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2402
+            "value": 2403
           },
           {
             "cohort": "curriculum",
@@ -2604,11 +2604,11 @@
           },
           {
             "cohort": "graded",
-            "value": 3301
+            "value": 3287
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2710
+            "value": 2696
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3864,17 +3864,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-171.json",
+        "freshie/reports/run-delta-173.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
-        "header_total_skills": 2724,
-        "run_id": 171,
+        "dolt_commit": "qp96t8abv8gahj2ahhietu30klno0vii",
+        "header_total_skills": 2710,
+        "run_id": 173,
         "skill_row_delta": 0,
-        "skill_rows": 2724,
+        "skill_rows": 2710,
         "target_skill_row_delta": 0
       }
     },
@@ -3885,32 +3885,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-171.json"
+        "freshie/reports/run-delta-173.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3301,
-        "export_dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
-        "export_run_id": 171,
-        "grades_csv_rows": 3301,
-        "grades_csv_sha256": "fa4f9cdb6c87144d161ca3eafdb34a925c5099671fe9b6c52beff36263ab9c5a",
+        "compliance_rows": 3287,
+        "export_dolt_commit": "qp96t8abv8gahj2ahhietu30klno0vii",
+        "export_run_id": 173,
+        "grades_csv_rows": 3287,
+        "grades_csv_sha256": "b9c19716188dbe95ae1f0c20c381755245ef82be7cbed58c8cc5cdbebbbf478b",
         "histogram_grades": {
-          "A": 2860,
-          "B": 160,
-          "C": 123,
+          "A": 2929,
+          "B": 78,
+          "C": 122,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3301,
+        "histogram_total": 3287,
         "immutable_grade_counts": {
-          "A": 2860,
-          "B": 160,
-          "C": 123,
+          "A": 2929,
+          "B": 78,
+          "C": 122,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "c5t82k9imho1f16c6k9kvfp9pbeiglta",
-        "inventory_run_id": 171,
+        "inventory_dolt_commit": "qp96t8abv8gahj2ahhietu30klno0vii",
+        "inventory_run_id": 173,
         "target_lag_runs": 0
       }
     },
@@ -3920,7 +3920,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-171.json",
+        "freshie/reports/run-delta-173.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3934,7 +3934,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 171,
+        "current_run_id": 173,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3958,7 +3958,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-171.json",
+        "freshie/reports/run-delta-173.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4010,6 +4010,7 @@
         "plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-cost-leak-hunter/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-node-forensics/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-incident-runbook/eval-spec.yaml",
+        "plugins/saas-packs/coreweave-pack/skills/coreweave-observability/eval-spec.yaml",
         "plugins/saas-packs/coreweave-pack/skills/coreweave-workload-health/eval-spec.yaml",
         "plugins/saas-packs/databricks-pack/skills/databricks-bundle-medic/eval-spec.yaml",
         "plugins/saas-packs/databricks-pack/skills/databricks-cluster-forensics/eval-spec.yaml",
@@ -4165,11 +4166,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.21,
+        "adoption_percent": 3.27,
         "curated_copies": 77,
-        "plugin_skill_rows": 2801,
-        "source_eval_specs": 90,
-        "tracked_eval_specs": 167
+        "plugin_skill_rows": 2787,
+        "source_eval_specs": 91,
+        "tracked_eval_specs": 168
       }
     },
     "58": {

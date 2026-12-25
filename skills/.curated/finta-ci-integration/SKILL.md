@@ -6,7 +6,7 @@ description: 'Automate Finta data export and reporting in CI pipelines.
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -121,11 +121,12 @@ describe('Finta Service', () => {
 // tests/integration/finta.integration.test.ts
 import { describe, it, expect } from 'vitest';
 
-const hasKey = !!process.env.FINTA_API_KEY;
+const baseUrl = process.env.FINTA_BASE_URL; // from Finta; no default on purpose
+const hasKey = !!process.env.FINTA_API_KEY && !!baseUrl;
 
 describe.skipIf(!hasKey)('Finta Live API', () => {
   it('lists fundraising rounds', async () => {
-    const res = await fetch('https://api.finta.io/v1/rounds', {
+    const res = await fetch(`${baseUrl}/rounds`, {
       headers: { Authorization: `Bearer ${process.env.FINTA_API_KEY}` },
     });
     expect(res.status).toBe(200);
@@ -139,7 +140,7 @@ describe.skipIf(!hasKey)('Finta Live API', () => {
 
 | CI Issue | Cause | Fix |
 |----------|-------|-----|
-| `401 Unauthorized` | Invalid API key | Regenerate at finta.io dashboard |
+| `401 Unauthorized` | Invalid API key | Regenerate the key in your Finta account |
 | Empty rounds list | No active fundraising rounds | Create a test round in sandbox |
 | Pipeline stage mismatch | Custom stage names in workspace | Fetch stages dynamically with `listStages()` |
 | Rate limit (429) | Burst of API calls in parallel tests | Serialize integration tests or add throttling |
@@ -147,7 +148,7 @@ describe.skipIf(!hasKey)('Finta Live API', () => {
 
 ## Resources
 
-- [Finta API Documentation](https://docs.finta.io/)
+- [Finta Website](https://www.trustfinta.com)
 - [GitHub Actions Secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets)
 
 ## Next Steps

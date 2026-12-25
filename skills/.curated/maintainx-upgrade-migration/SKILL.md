@@ -12,7 +12,7 @@ description: 'Migrate MaintainX API versions and handle breaking changes.
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

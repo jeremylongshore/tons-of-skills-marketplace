@@ -1,19 +1,11 @@
 ---
 name: obsidian-reference-architecture
-description: 'Implement Obsidian reference architecture with best-practice project
-  layout.
-
-  Use when designing new plugins, reviewing project structure,
-
-  or establishing architecture standards for Obsidian development.
-
-  Trigger with phrases like "obsidian architecture", "obsidian project structure",
-
-  "obsidian best practices", "organize obsidian plugin".
-
-  '
+description: >-
+  Review or build an Obsidian plugin layout with a thin main file, command registry, views, vault
+  service, settings, scoped CSS and shared state. Use when a plugin outgrows one file. Trigger with
+  "obsidian plugin architecture", "organize obsidian plugin", "obsidian project structure".
 allowed-tools: Read, Grep
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -494,25 +486,7 @@ plugin.addCommand({
 
 ### Adding a New Service
 
-```typescript
-// src/services/search-service.ts
-import { App, TFile, PreparedQuery, prepareQuery, fuzzySearch } from 'obsidian';
-
-export class SearchService {
-  constructor(private app: App) {}
-
-  fuzzyFind(query: string): TFile[] {
-    const prepared: PreparedQuery = prepareQuery(query);
-    return this.app.vault.getMarkdownFiles()
-      .filter(f => fuzzySearch(prepared, f.basename)?.score !== undefined)
-      .sort((a, b) => {
-        const sa = fuzzySearch(prepared, a.basename)?.score ?? -Infinity;
-        const sb = fuzzySearch(prepared, b.basename)?.score ?? -Infinity;
-        return sb - sa;
-      });
-  }
-}
-```
+See [the search service example](references/implementation-guide.md#adding-a-new-service).
 
 ## Resources
 

@@ -23,7 +23,6 @@ disallowedTools:
 - Agent
 skills:
 - coreweave-pack:coreweave-enterprise-rbac
-- coreweave-pack:coreweave-security-basics
 - coreweave-pack:coreweave-ci-integration
 background: false
 maxTurns: 8

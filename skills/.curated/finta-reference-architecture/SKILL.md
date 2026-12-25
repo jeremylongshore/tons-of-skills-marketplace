@@ -1,12 +1,11 @@
 ---
 name: finta-reference-architecture
-description: 'Reference architecture for fundraising operations with Finta CRM.
-
-  Trigger with phrases like "finta architecture", "finta fundraising stack".
-
-  '
+description: >-
+  Build a fundraising stack around Finta CRM with a service layer, caching, queued stage-change
+  events and a data model, and review source-of-truth rules. Use when designing Finta integrations.
+  Trigger with "finta architecture", "finta fundraising stack", "design finta integration".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,19 +1,13 @@
 ---
 name: customerio-load-scale
-description: 'Implement Customer.io load testing and horizontal scaling.
-
-  Use when preparing for high traffic, running load tests,
-
-  or designing queue-based architectures for scale.
-
-  Trigger: "customer.io load test", "customer.io scale",
-
-  "customer.io high volume", "customer.io k6", "customer.io performance test".
-
-  '
+description: |
+  Create k6 load tests for Customer.io and implement a rate-limited BullMQ queue with Kubernetes
+  autoscaling.
+  Use when preparing for a traffic spike or choosing an architecture by daily event volume.
+  Trigger with "customer.io load test", "scale customer.io", "customer.io high volume".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Bash(kubectl:*), Glob,
   Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

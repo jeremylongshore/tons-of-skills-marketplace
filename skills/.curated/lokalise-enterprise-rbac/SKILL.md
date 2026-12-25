@@ -1,20 +1,12 @@
 ---
 name: lokalise-enterprise-rbac
-description: 'Configure Lokalise enterprise SSO, role-based access control, and team
-  management.
-
-  Use when implementing SSO integration, configuring role-based permissions,
-
-  or setting up organization-level controls for Lokalise.
-
-  Trigger with phrases like "lokalise SSO", "lokalise RBAC",
-
-  "lokalise enterprise", "lokalise roles", "lokalise permissions", "lokalise team".
-
-  '
+description: |
+  Manage Lokalise access with language-scoped contributors, groups, team roles and dashboard SSO setup, and audit projects for excess admins.
+  Use when onboarding translators or tightening permissions.
+  Trigger with "Lokalise SSO setup", "audit Lokalise permissions".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Bash(node:*), Bash(npm:*),
   Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

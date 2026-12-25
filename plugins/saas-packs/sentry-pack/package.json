@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/sentry-pack",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Claude Code skill pack for Sentry - 30 skills covering error tracking, performance monitoring, release management, and production operations",
   "main": "README.md",
   "type": "module",

@@ -92,3 +92,12 @@ the shipped dependencies. This checks supplied evidence; it cannot authenticate
 the operator's plan or provider runtime. [Issue #1843](https://github.com/jeremylongshore/tons-of-skills-marketplace/issues/1843)
 retains the correction and merged evidence. See the local
 [provider evidence contract](../references/provisioning-contract.md) for inputs.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

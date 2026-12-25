@@ -1,25 +1,12 @@
 ---
 name: sentry-multi-env-setup
-description: 'Configure Sentry across development, staging, and production environments
-
-  with separate DSNs, environment-specific sample rates, per-environment
-
-  alert rules, and dashboard filtering.
-
-  Use when setting up Sentry for dev/staging/production, managing
-
-  environment-specific configurations, isolating data between environments,
-
-  or configuring .env files for per-environment DSNs.
-
-  Trigger: "sentry environments", "sentry staging setup",
-
-  "multi-environment sentry", "sentry dev vs prod", "sentry DSN per env".
-
-  '
+description: |
+  Create separate Sentry configurations for development, staging and production, with their own DSNs, sample rates, alert rules and deploy records.
+  Use when dev noise reaches production alerts.
+  Trigger with "Sentry staging setup", "separate Sentry DSN per environment".
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(npm:*), Bash(npx:*), Bash(node:*),
   Bash(sentry-cli:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -41,7 +28,7 @@ Configure Sentry to run across development, staging, and production with isolate
 ## Prerequisites
 
 - Sentry organization at [sentry.io](https://sentry.io) with at least one project created
-- `@sentry/node` v8+ installed (`npm install @sentry/node`) or `sentry-sdk` v2+ (`pip install sentry-sdk`)
+- `@sentry/node` v8+ installed (`npm install @sentry/node`) or `sentry-sdk` 2.x (`pip install "sentry-sdk>=2,<3"`)
 - Environment naming convention agreed upon (this guide uses `development`, `staging`, `production`)
 - DSN strategy decided: single project with environment tags or separate projects per environment (see [project-structure-options.md](references/project-structure-options.md))
 - `.env` file management tooling (dotenv, direnv, or platform-native env config)
@@ -156,7 +143,9 @@ export function initSentry(env?: Environment): void {
 }
 ```
 
-**Python — equivalent multi-environment init:**
+**Python — equivalent multi-environment init (`sentry-sdk` 2.x):**
+
+SDK 3.x removed `send_default_pii` and raises `TypeError` for it. On 3.x, replace that key with `data_collection` in every environment; its defaults collect more than `False` did, so for staging and production turn off the categories you do not want, starting with `{"user_info": False, "http_bodies": []}`. The full equivalent is in the [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/).
 
 ```python
 # config/sentry_config.py
@@ -168,21 +157,21 @@ ENV_CONFIG = {
         "traces_sample_rate": 1.0,
         "sample_rate": 1.0,
         "debug": True,
-        "send_default_pii": True,
+        "send_default_pii": True,  # sentry-sdk 2.x only
         "max_breadcrumbs": 100,
     },
     "staging": {
         "traces_sample_rate": 0.5,
         "sample_rate": 1.0,
         "debug": False,
-        "send_default_pii": False,
+        "send_default_pii": False,  # sentry-sdk 2.x only
         "max_breadcrumbs": 50,
     },
     "production": {
         "traces_sample_rate": 0.1,
         "sample_rate": 1.0,
         "debug": False,
-        "send_default_pii": False,
+        "send_default_pii": False,  # sentry-sdk 2.x only
         "max_breadcrumbs": 50,
     },
 }
@@ -298,9 +287,9 @@ sentry-cli releases --org "$ORG" --project "$PROJECT" new "$VERSION"
 sentry-cli releases --org "$ORG" --project "$PROJECT" set-commits "$VERSION" --auto
 
 # Upload source maps (if applicable)
-if [ -d "./dist" ]; then
+if [ -d "dist" ]; then
   sentry-cli sourcemaps --org "$ORG" --project "$PROJECT" \
-    upload --release="$VERSION" ./dist
+    upload --release="$VERSION" dist
 fi
 
 # Finalize and record deployment
@@ -311,8 +300,8 @@ sentry-cli releases --org "$ORG" --project "$PROJECT" \
 echo "Release ${VERSION} deployed to ${ENVIRONMENT}"
 
 # Usage in CI:
-#   ./scripts/sentry-release.sh staging     # after staging deploy
-#   ./scripts/sentry-release.sh production  # after production deploy
+#   scripts/sentry-release.sh staging     # after staging deploy
+#   scripts/sentry-release.sh production  # after production deploy
 ```
 
 **GitHub Actions integration:**
@@ -326,7 +315,7 @@ echo "Release ${VERSION} deployed to ${ENVIRONMENT}"
     SENTRY_PROJECT: my-app
   run: |
     npm install -g @sentry/cli
-    ./scripts/sentry-release.sh ${{ github.event.inputs.environment || 'staging' }}
+    scripts/sentry-release.sh ${{ github.event.inputs.environment || 'staging' }}
 ```
 
 ## Output

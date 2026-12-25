@@ -6,7 +6,7 @@ description: 'Collect Juicebox debug evidence.
 
   '
 allowed-tools: Read, Bash(curl:*), Grep
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

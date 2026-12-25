@@ -1,19 +1,12 @@
 ---
 name: sentry-policy-guardrails
-description: 'Enforce organizational governance and policy guardrails for Sentry usage.
-
-  Use when standardizing Sentry configuration across services, enforcing
-
-  PII scrubbing, building shared config packages, or auditing drift.
-
-  Trigger with phrases like "sentry governance", "sentry policy",
-
-  "sentry standards", "enforce sentry config", "sentry compliance".
-
-  '
+description: |
+  Build a shared Sentry config package that enforces PII scrubbing and naming, add CI checks that block violations, and audit projects for drift.
+  Use when many services configure Sentry differently.
+  Trigger with "enforce Sentry standards", "audit Sentry config drift".
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(node:*), Bash(npm:*), Bash(npx:*),
   Bash(curl:*), Bash(grep:*), Bash(git:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

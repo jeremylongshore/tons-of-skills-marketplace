@@ -81,7 +81,7 @@ export FATHOM_API_KEY="your-key"
 
 curl -s -H "X-Api-Key: ${FATHOM_API_KEY}" \
   "https://api.fathom.ai/external/v1/meetings?limit=1&include_summary=true" \
-  | jq '.meetings[0] | {title, summary, action_items}'
+  | jq '.items[0] | {title, default_summary, action_items}'
 ```
 
 ### 4. Set Up Webhooks

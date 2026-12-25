@@ -12,7 +12,7 @@ description: 'Implement Apollo.io rate limiting and backoff.
 
   '
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -2,11 +2,12 @@
   "name": "@intentsolutionsio/coreweave-pack",
   "private": true,
   "version": "1.0.7",
-  "description": "Community CoreWeave GPU operations pack (26 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
+  "description": "Community CoreWeave GPU operations pack (12 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
   "main": "README.md",
   "type": "module",
   "files": [
     "README.md",
+    "CHANGELOG.md",
     ".claude-plugin/",
     "QUALITY.md",
     "offline-results.json",
@@ -47,7 +48,7 @@
     "type": "git",
     "url": "git+https://github.com/jeremylongshore/unofficial-coreweave-operator-pack.git"
   },
-  "homepage": "https://tonsofskills.com/learn/coreweave/",
+  "homepage": "https://github.com/jeremylongshore/unofficial-coreweave-operator-pack#readme",
   "publishConfig": {
     "access": "public"
   }

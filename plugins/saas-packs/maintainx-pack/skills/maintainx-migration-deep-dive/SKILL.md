@@ -1,18 +1,11 @@
 ---
 name: maintainx-migration-deep-dive
-description: 'Execute complete platform migrations to or from MaintainX.
-
-  Use when migrating from legacy CMMS systems, performing major re-platforming,
-
-  or transitioning to MaintainX from spreadsheets or other tools.
-
-  Trigger with phrases like "migrate to maintainx", "maintainx migration",
-
-  "cmms migration", "switch to maintainx", "maintainx data migration".
-
-  '
+description: >-
+  Audit legacy CMMS exports, map fields, import work orders, assets and locations into MaintainX,
+  then validate counts and samples. Use when moving from Maximo, UpKeep, Fiix or spreadsheets.
+  Trigger with "migrate to maintainx", "cmms migration", "import work orders to maintainx".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*)
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

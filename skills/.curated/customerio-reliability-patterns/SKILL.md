@@ -1,18 +1,13 @@
 ---
 name: customerio-reliability-patterns
-description: 'Implement Customer.io reliability and fault-tolerance patterns.
-
-  Use when building circuit breakers, fallback queues, idempotency,
-
-  or graceful degradation for Customer.io integrations.
-
-  Trigger: "customer.io reliability", "customer.io resilience",
-
-  "customer.io circuit breaker", "customer.io fault tolerance".
-
-  '
+description: |
+  Implement a circuit breaker, jittered retries, a BullMQ fallback queue, duplicate guards and a
+  health check for Customer.io calls.
+  Use when an outage must not crash the app or lose events.
+  Trigger with "customer.io circuit breaker", "customer.io outage handling", "customer.io retry
+  queue".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

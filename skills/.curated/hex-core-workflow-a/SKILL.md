@@ -1,18 +1,11 @@
 ---
 name: hex-core-workflow-a
-description: 'Execute Hex primary workflow: Core Workflow A.
-
-  Use when implementing primary use case,
-
-  building main features, or core integration tasks.
-
-  Trigger with phrases like "hex main workflow",
-
-  "primary task with hex".
-
-  '
+description: |
+  Build TypeScript orchestration that triggers Hex project runs with input parameters, polls and checks status, chains projects in order and cancels runs.
+  Use when a data pipeline must start Hex projects.
+  Trigger with "trigger a Hex project run", "chain Hex projects".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

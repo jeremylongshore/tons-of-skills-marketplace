@@ -1,18 +1,11 @@
 ---
 name: obsidian-migration-deep-dive
-description: 'Execute major Obsidian plugin rewrites and migration strategies.
-
-  Use when migrating to or from Obsidian, performing major plugin rewrites,
-
-  or re-platforming existing note systems to Obsidian.
-
-  Trigger with phrases like "migrate to obsidian", "obsidian migration",
-
-  "convert notes to obsidian", "obsidian replatform".
-
-  '
+description: >-
+  Generate Obsidian notes from Notion, Evernote, Roam, Bear or Apple Notes exports, converting
+  links, tags and attachments, then check for broken links. Use when moving notes into an Obsidian
+  vault. Trigger with "migrate to obsidian", "notion to obsidian", "import evernote to obsidian".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*)
-version: 1.13.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
