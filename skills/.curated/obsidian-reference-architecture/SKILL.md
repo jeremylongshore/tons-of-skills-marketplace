@@ -5,7 +5,7 @@ description: >-
   service, settings, scoped CSS and shared state. Use when a plugin outgrows one file. Trigger with
   "obsidian plugin architecture", "organize obsidian plugin", "obsidian project structure".
 allowed-tools: Read, Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

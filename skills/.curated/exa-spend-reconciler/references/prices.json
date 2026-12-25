@@ -1,0 +1,12 @@
+{
+  "source": "https://exa.ai/docs/admin/pricing.md",
+  "retrieved": "2026-12-25",
+  "unit": "US dollars",
+  "search": { "lite": "0.004", "instant": "0.004", "auto": "0.007", "fast": "0.007", "deep-lite": "0.012", "deep": "0.012", "deep-reasoning": "0.015" },
+  "search_included_results": 10,
+  "extra_result": "0.001",
+  "summary_page": "0.001",
+  "contents_page_per_type": "0.001",
+  "answer": "0.005",
+  "agent_fixed": { "minimal": "0.012", "low": "0.025", "medium": "0.10", "high": "0.50", "xhigh": "1.00" }
+}

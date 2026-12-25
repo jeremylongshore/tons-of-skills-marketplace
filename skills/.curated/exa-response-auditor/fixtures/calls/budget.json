@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 402,
+  "request": {
+    "query": "synthetic"
+  },
+  "response": {
+    "requestId": "syn-6",
+    "error": "synthetic",
+    "tag": "API_KEY_BUDGET_EXCEEDED"
+  }
+}

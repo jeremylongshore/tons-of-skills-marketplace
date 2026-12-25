@@ -1,0 +1,1 @@
+{ "synthetic": true, "endpoint": "/search", "request": { "query": "valid", "type": "lite", "numResults": 5 } }

@@ -5,7 +5,7 @@ description: >-
   rollback for Vercel functions. Use when a dependency outage or bad deploy breaks a Vercel app.
   Trigger with "vercel circuit breaker", "vercel reliability", "vercel automatic rollback".
 allowed-tools: Read, Write, Edit
-version: 1.21.0
+version: 1.22.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

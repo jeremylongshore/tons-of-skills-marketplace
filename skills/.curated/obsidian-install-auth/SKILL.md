@@ -6,7 +6,7 @@ description: >-
   in Obsidian. Trigger with "create obsidian plugin", "obsidian plugin setup".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(git:*), Bash(mkdir:*), Bash(ln:*),
   Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

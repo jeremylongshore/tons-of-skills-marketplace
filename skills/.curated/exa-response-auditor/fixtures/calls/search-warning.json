@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 200,
+  "request": {
+    "query": "synthetic",
+    "startCrawlDate": "2026-01-01"
+  },
+  "response": {
+    "requestId": "syn-5",
+    "results": [
+      {
+        "id": "https://example.com/a",
+        "url": "https://example.com/a",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      },
+      {
+        "id": "https://example.com/b",
+        "url": "https://example.com/b",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "IGNORED_FIELD",
+        "path": "startCrawlDate",
+        "message": "synthetic"
+      }
+    ]
+  }
+}

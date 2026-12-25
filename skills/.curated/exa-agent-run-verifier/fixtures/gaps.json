@@ -1,0 +1,110 @@
+{
+  "synthetic": true,
+  "id": "agent_run_gaps",
+  "object": "agent_run",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "request": {
+    "query": "synthetic",
+    "effort": "low",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "companies"
+      ],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "employees"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "employees": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "error": null,
+  "output": {
+    "text": "SYNTHETIC PRIVATE VALUE",
+    "structured": {
+      "companies": [
+        {
+          "name": "A",
+          "employees": 10
+        },
+        {
+          "name": "B",
+          "employees": null
+        },
+        {
+          "name": "C",
+          "employees": "many"
+        }
+      ]
+    },
+    "grounding": [
+      {
+        "field": "companies[0].name",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[0].employees",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "low"
+      },
+      {
+        "field": "companies[1]",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[2].name",
+        "citations": [
+          {
+            "url": "not a url"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[2].employees",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "costDollars": {
+    "total": 0.025
+  }
+}
