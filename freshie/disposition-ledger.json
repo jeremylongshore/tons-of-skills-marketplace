@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "b9c19716188dbe95ae1f0c20c381755245ef82be7cbed58c8cc5cdbebbbf478b",
-    "artifact_count": 3287
+    "sha256": "ef4f41bf74dd02756cd59a85aa03d5e537f5aa6a0149df4741e89a3f3c95364e",
+    "artifact_count": 3301
   },
   "rule_order": [
     "G0",
@@ -24,7 +24,7 @@
     "CERTIFY-PENDING-EVIDENCE": 2908,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 0,
-    "QUARANTINE": 379
+    "QUARANTINE": 393
   },
   "artifacts": [
     {
@@ -14556,6 +14556,17 @@
       ]
     },
     {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-common-errors/SKILL.md",
+      "grade": "A",
+      "score": 98,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-core-workflow-a/SKILL.md",
       "grade": "A",
       "score": 100,
@@ -14578,9 +14589,53 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/SKILL.md",
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-cost-tuning/SKILL.md",
       "grade": "A",
       "score": 99,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-data-handling/SKILL.md",
+      "grade": "A",
+      "score": 100,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-debug-bundle/SKILL.md",
+      "grade": "A",
+      "score": 96,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-deploy-integration/SKILL.md",
+      "grade": "A",
+      "score": 95,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/SKILL.md",
+      "grade": "A",
+      "score": 98,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -14613,7 +14668,18 @@
     {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-gpu-node-forensics/SKILL.md",
       "grade": "A",
-      "score": 98,
+      "score": 96,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-hello-world/SKILL.md",
+      "grade": "A",
+      "score": 97,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -14624,7 +14690,40 @@
     {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-incident-runbook/SKILL.md",
       "grade": "A",
-      "score": 99,
+      "score": 100,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-install-auth/SKILL.md",
+      "grade": "A",
+      "score": 97,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-local-dev-loop/SKILL.md",
+      "grade": "A",
+      "score": 98,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-multi-env-setup/SKILL.md",
+      "grade": "A",
+      "score": 98,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -14635,7 +14734,62 @@
     {
       "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-observability/SKILL.md",
       "grade": "A",
-      "score": 97,
+      "score": 99,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-performance-tuning/SKILL.md",
+      "grade": "A",
+      "score": 100,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-prod-checklist/SKILL.md",
+      "grade": "A",
+      "score": 100,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-sdk-patterns/SKILL.md",
+      "grade": "A",
+      "score": 100,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-security-basics/SKILL.md",
+      "grade": "A",
+      "score": 98,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
+      ]
+    },
+    {
+      "path": "plugins/saas-packs/coreweave-pack/skills/coreweave-upgrade-migration/SKILL.md",
+      "grade": "A",
+      "score": 96,
       "diagnostics": [],
       "disposition": "QUARANTINE",
       "gate": "G1",
@@ -24402,8 +24556,8 @@
     },
     {
       "path": "plugins/saas-packs/obsidian-pack/skills/obsidian-hello-world/SKILL.md",
-      "grade": "A",
-      "score": 98,
+      "grade": "C",
+      "score": 79,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -24513,7 +24667,7 @@
     {
       "path": "plugins/saas-packs/obsidian-pack/skills/obsidian-reference-architecture/SKILL.md",
       "grade": "B",
-      "score": 89,
+      "score": 85,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
