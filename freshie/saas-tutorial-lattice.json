@@ -6,8 +6,8 @@
     "catalog": ".claude-plugin/marketplace.extended.json",
     "catalog_sha256": "46bc90f39ec8127723db606ae389ed0ef46f58c945911f5a427daf75d99da327",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "9f2800081593df5909294f8733c36835251e1ab0288dad5de45130d4e7bccc0d",
-    "tracked_inventory_sha256": "e4df5d9fd824877f3675ff7d59aea8426cbe4e9ef31c662a408ef7b6b8abe51d"
+    "curated_manifest_sha256": "c40ad54f53c3a6b7f7c6024c5900576d0b694a3f0af82dec3fb1abd82b5227e4",
+    "tracked_inventory_sha256": "88f77c7c1b90835ba56be4f9784e8d14f50133f125159535ab49b5df2ec6f439"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -1026,7 +1026,7 @@
       "candidate_basis_points": 9333,
       "verification_grade": "A",
       "verification_score": 93,
-      "pack_inventory_sha256": "2d233019fa152ffecb8539009d3b41b9771344aa0dba18df0a76a7fed36eed24",
+      "pack_inventory_sha256": "fc12250fe6f215c1df7cf76b77c802a399d84b418b298b09a5968279efc572bc",
       "candidate_set_sha256": "92d2da79706c7e7bbdaacf1f6ecddbe9925ac7946a6f9bff118cf4a3dfd48c3d",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
@@ -10872,7 +10872,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "04df860f1344f4a6af0cde2075f4c705dbd998f7c08f9268e531303cce8739ca",
+      "pack_inventory_sha256": "639d4241396c51b2a0d028b983451b44fb2a6674a9b26a253c53a06944246d23",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 4,
       "catalog_declared_skill_count": 4,
@@ -31487,7 +31487,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "2d233019fa152ffecb8539009d3b41b9771344aa0dba18df0a76a7fed36eed24",
+      "pack_inventory_sha256": "fc12250fe6f215c1df7cf76b77c802a399d84b418b298b09a5968279efc572bc",
       "candidate_set_sha256": "92d2da79706c7e7bbdaacf1f6ecddbe9925ac7946a6f9bff118cf4a3dfd48c3d",
       "skill_count": 30,
       "catalog_declared_skill_count": 30,
