@@ -265,17 +265,20 @@
       "id": "exa",
       "name": "Exa",
       "tier": "flagship+",
-      "skillCount": 30,
-      "description": "Neural search engine API for finding similar content and embeddings",
+      "skillCount": 4,
+      "description": "Four skills that check whether Exa results came back, find outdated API fields, explain spend and verify Agent runs",
       "icon": "search",
       "color": "#8B5CF6",
       "installCommand": "/plugin install exa-pack@claude-code-plugins-plus",
       "categories": [
-        { "name": "Onboarding & Foundations", "skills": ["exa-install-auth", "exa-hello-world", "exa-local-dev-loop", "exa-sdk-patterns", "exa-core-workflow-a", "exa-core-workflow-b"] },
-        { "name": "Operations & Debugging", "skills": ["exa-common-errors", "exa-debug-bundle", "exa-rate-limits", "exa-security-basics", "exa-prod-checklist", "exa-upgrade-migration"] },
-        { "name": "CI/CD & Deployment", "skills": ["exa-ci-integration", "exa-deploy-integration", "exa-webhooks-events", "exa-performance-tuning", "exa-cost-tuning", "exa-reference-architecture"] },
-        { "name": "Enterprise & Compliance", "skills": ["exa-multi-env-setup", "exa-observability", "exa-incident-runbook", "exa-data-handling", "exa-enterprise-rbac", "exa-migration-deep-dive"] },
-        { "name": "Advanced Patterns", "skills": ["exa-advanced-troubleshooting", "exa-load-scale", "exa-reliability-patterns", "exa-policy-guardrails", "exa-architecture-variants", "exa-known-pitfalls"] }
+        {
+          "name": "Check the results",
+          "skills": ["exa-response-auditor", "exa-agent-run-verifier"]
+        },
+        {
+          "name": "Check the code and the cost",
+          "skills": ["exa-contract-auditor", "exa-spend-reconciler"]
+        }
       ],
       "docsUrl": "https://docs.exa.ai",
       "dashboardUrl": "https://dashboard.exa.ai"

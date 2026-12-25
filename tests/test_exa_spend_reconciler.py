@@ -3,17 +3,15 @@
 from __future__ import annotations
 
 import datetime as dt
-import importlib.util
 import json
 from decimal import Decimal
-from pathlib import Path
 
 import pytest
 
-SKILL = Path(__file__).resolve().parents[1] / "plugins/saas-packs/exa-pack/skills/exa-spend-reconciler"
-SPEC = importlib.util.spec_from_file_location("exa_reconcile_spend", SKILL / "scripts/reconcile_spend.py")
-spend = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(spend)
+from tests.exa_loader import PACK, load_script
+
+SKILL = PACK / "skills/exa-spend-reconciler"
+spend = load_script("exa-spend-reconciler", "reconcile_spend")
 PRICES = json.loads((SKILL / "references/prices.json").read_text())
 TRUTH = json.loads((SKILL / "fixtures/ground-truth.json").read_text())
 CALLS, USAGE = SKILL / "fixtures/calls", SKILL / "fixtures/usage.json"
@@ -21,7 +19,7 @@ TODAY = dt.date(2026, 12, 26)
 
 
 def test_totals_match_ground_truth():
-    report = spend.run([CALLS], PRICES, spend.read_usage(USAGE), None, TODAY)
+    report = spend.run([CALLS], PRICES, spend.read_usage(json.loads(USAGE.read_text())), None, TODAY)
     assert report["calls"] == TRUTH["calls"]
     assert report["list"] == Decimal(TRUTH["list"])
     assert report["estimate"] == Decimal(TRUTH["estimate"])

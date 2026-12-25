@@ -3,8 +3,8 @@
 
 Inputs are saved calls (JSON, a folder, or JSON Lines), each
   {"endpoint": "/search", "http_status": 200, "request": {...}, "response": {...}}
-and optionally --usage, a saved team-management usage response. That response contains the live key in
-``api_key_id``; this script never reads or prints that field.
+and optionally billed usage: --usage reads a saved response, --fetch-usage gets it from Exa (free, needs
+EXA_SERVICE_KEY) and keeps it in memory. Exa puts the live key in ``api_key_id``; that field is never used.
 Exit codes: 0 done, 1 done with calls that could not be priced or estimated, 2 nothing to add up.
 """
 
@@ -16,6 +16,8 @@ import json
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+
+import exa_api
 
 PRICES = Path(__file__).resolve().parents[1] / "references" / "prices.json"
 STALE_DAYS = 90
@@ -91,9 +93,8 @@ def load(paths: list[Path]):
                 yield name, call if valid else None
 
 
-def read_usage(path: Path) -> dict:
+def read_usage(data: dict) -> dict:
     """Keep the total, period and price lines. The key secret in api_key_id is never touched."""
-    data = json.loads(path.read_text(encoding="utf-8"))
     total = money(data.get("total_cost_usd"))
     if total is None:
         raise ValueError("usage file has no total_cost_usd")
@@ -215,6 +216,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--usage", type=Path, help="saved usage response, for billed totals")
+    parser.add_argument("--fetch-usage", metavar="KEY_ID", help="publicId of a key, starting with key_")
+    parser.add_argument("--start", help="first day for --fetch-usage, for example 2026-12-01")
+    parser.add_argument("--end", help="last day for --fetch-usage")
     parser.add_argument("--forecast-calls", type=int, help="number of calls to forecast from this sample")
     parser.add_argument("--prices", type=Path, default=PRICES)
     parser.add_argument("--json", action="store_true")
@@ -222,14 +226,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.forecast_calls is not None and args.forecast_calls < 0:
         parser.error("--forecast-calls must not be negative")
+    if args.usage and args.fetch_usage:
+        parser.error("use --usage or --fetch-usage, not both")
     try:
-        report = run(
-            args.paths,
-            json.loads(args.prices.read_text(encoding="utf-8")),
-            read_usage(args.usage) if args.usage else None,
-            args.forecast_calls,
-            args.today or dt.date.today(),
-        )
+        usage = None
+        if args.usage:
+            usage = read_usage(json.loads(args.usage.read_text(encoding="utf-8")))
+        elif args.fetch_usage:
+            usage = read_usage(exa_api.get_usage(args.fetch_usage, args.start, args.end))
+        prices = json.loads(args.prices.read_text(encoding="utf-8"))
+        report = run(args.paths, prices, usage, args.forecast_calls, args.today or dt.date.today())
+    except exa_api.ExaError as error:
+        print(f"cannot run: {error}", file=sys.stderr)
+        return 2
     except (OSError, ValueError, KeyError, AttributeError) as error:
         print(f"cannot run: {type(error).__name__}", file=sys.stderr)
         return 2

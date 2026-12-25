@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
-from pathlib import Path
 
 import pytest
 
-SKILL = Path(__file__).resolve().parents[1] / "plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier"
-SPEC = importlib.util.spec_from_file_location("exa_verify_run", SKILL / "scripts/verify_run.py")
-verifier = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(verifier)
+from tests.exa_loader import PACK, load_script
+
+SKILL = PACK / "skills/exa-agent-run-verifier"
+verifier = load_script("exa-agent-run-verifier", "verify_run")
 FIXTURES = SKILL / "fixtures"
 TRUTH = json.loads((FIXTURES / "ground-truth.json").read_text())
 

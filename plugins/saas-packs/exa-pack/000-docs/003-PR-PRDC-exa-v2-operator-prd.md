@@ -1,6 +1,6 @@
 # Exa Pack v2: Product Requirements
 
-**Status:** draft for owner review
+**Status:** built as 2.0.0; the owner delegated decisions 1 and 2 on 2026-12-24. Decisions 3 and 4 are open
 **Date:** 2026-12-25
 **Current:** `exa-pack` 1.12.0, 30 template skills (all A), no scripts, no tests, no eval specs
 **Method step:** 2, Frame (`000-docs/844-DR-buildplan/847-DR-STND-prd-and-slot-bar.md`)
@@ -125,7 +125,7 @@ an eval spec with positive, negative, edge and adversarial cases.
 | `known-pitfalls`, `upgrade-migration`, `migration-deep-dive`, `sdk-patterns`, `policy-guardrails`, `ci-integration`, `prod-checklist` | `exa-contract-auditor` |
 | `cost-tuning`, `rate-limits`, `load-scale`, `performance-tuning` | `exa-spend-reconciler` |
 | `core-workflow-b` | `exa-agent-run-verifier` |
-| `hello-world`, `install-auth`, `local-dev-loop`, `deploy-integration`, `multi-env-setup`, `reference-architecture`, `architecture-variants`, `security-basics`, `data-handling`, `enterprise-rbac`, `webhooks-events` | README section; redirect to the pack page |
+| `hello-world`, `install-auth`, `local-dev-loop`, `deploy-integration`, `multi-env-setup`, `reference-architecture`, `architecture-variants`, `security-basics`, `data-handling`, `enterprise-rbac`, `webhooks-events` | No direct successor; redirect to the closest operator (the registry serves skill pages only) |
 
 ## 6. Requirements that apply to every operator
 

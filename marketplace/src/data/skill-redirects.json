@@ -605,6 +605,156 @@
       "from": "coreweave-upgrade-migration",
       "to": "coreweave-core-workflow-a",
       "status": 301
+    },
+    {
+      "from": "exa-advanced-troubleshooting",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-architecture-variants",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-ci-integration",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-common-errors",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-core-workflow-a",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-core-workflow-b",
+      "to": "exa-agent-run-verifier",
+      "status": 301
+    },
+    {
+      "from": "exa-cost-tuning",
+      "to": "exa-spend-reconciler",
+      "status": 301
+    },
+    {
+      "from": "exa-data-handling",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-debug-bundle",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-deploy-integration",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-enterprise-rbac",
+      "to": "exa-spend-reconciler",
+      "status": 301
+    },
+    {
+      "from": "exa-hello-world",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-incident-runbook",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-install-auth",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-known-pitfalls",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-load-scale",
+      "to": "exa-spend-reconciler",
+      "status": 301
+    },
+    {
+      "from": "exa-local-dev-loop",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-migration-deep-dive",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-multi-env-setup",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-observability",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-performance-tuning",
+      "to": "exa-spend-reconciler",
+      "status": 301
+    },
+    {
+      "from": "exa-policy-guardrails",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-prod-checklist",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-rate-limits",
+      "to": "exa-spend-reconciler",
+      "status": 301
+    },
+    {
+      "from": "exa-reference-architecture",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-reliability-patterns",
+      "to": "exa-response-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-sdk-patterns",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-security-basics",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-upgrade-migration",
+      "to": "exa-contract-auditor",
+      "status": 301
+    },
+    {
+      "from": "exa-webhooks-events",
+      "to": "exa-contract-auditor",
+      "status": 301
     }
   ]
 }

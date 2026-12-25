@@ -104,7 +104,7 @@ See the [worked example](references/worked-example.md).
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_exa_contract_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_contract_auditor.py) covers the planted findings, current fields that must not be flagged, other libraries, run-time requests and exit codes. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_exa_contract_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_contract_auditor.py) (10 tests) covers the planted findings, current fields that must not be flagged, other libraries, run-time requests and exit codes. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. The rules come from Exa's published spec; no request has been sent to confirm how the API answers each field.
 - **Behavioural evals:** none recorded.

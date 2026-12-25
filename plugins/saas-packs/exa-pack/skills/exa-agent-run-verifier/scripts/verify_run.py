@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check a saved Exa Agent run: did it finish, does it fit its schema, and is each field cited?
 
-Reads one run as returned by GET /agent/runs/{id}. No network. Values are never printed, because a run
+Reads one run as returned by GET /agent/runs/{id}: a saved file, or --run-id to get it from Exa (free, needs
+EXA_API_KEY) and keep it in memory. Values are never printed, because a run
 can hold personal data; the report names fields only.
 Exit codes: 0 accept, 1 partial or reject, 2 not an Agent run.
 """
@@ -15,6 +16,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
+
+import exa_api
 
 EARLY = {
     "budget_reached": "stopped at its cost cap",
@@ -235,15 +238,20 @@ def _expect(text: str) -> tuple[str, int]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("run", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("run", type=Path, nargs="?", help="saved run")
+    source.add_argument("--run-id", help="get this run from Exa")
     parser.add_argument("--expect", type=_expect, action="append", default=[], metavar="FIELD=NUMBER")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
-        run = json.loads(args.run.read_text(encoding="utf-8"))
+        run = exa_api.get_run(args.run_id) if args.run_id else json.loads(args.run.read_text(encoding="utf-8"))
         if not isinstance(run, dict) or run.get("object") != "agent_run":
             raise ValueError("not an Agent run")
         report = verify(run, dict(args.expect))
+    except exa_api.ExaError as error:
+        print(f"cannot check this run: {error}", file=sys.stderr)
+        return 2
     except (OSError, ValueError, TypeError, AttributeError, RecursionError) as error:
         print(f"cannot check this file: {type(error).__name__}", file=sys.stderr)
         return 2
