@@ -5,13 +5,13 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 432,
-    "totalSkills": 2696,
+    "totalPlugins": 433,
+    "totalSkills": 2697,
     "totalCommands": 82,
-    "pluginsWithSkills": 398,
+    "pluginsWithSkills": 399,
     "byCategory": {
       "productivity": 28,
-      "security": 28,
+      "security": 29,
       "testing": 28,
       "ai-agency": 9,
       "ai-ml": 36,
@@ -11726,6 +11726,33 @@
         "name": "Publora",
         "url": "https://publora.com",
         "email": "support@publora.com"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "patchlabs",
+      "name": "patchlabs",
+      "displayName": "patchlabs",
+      "description": "Check a Supabase, Lovable, Bolt, Replit or Cursor app for personal-data leaks (RLS mistakes, exposed keys, open views and buckets), explain each finding in plain English and draft a fix migration the user approves.",
+      "version": "0.3.1",
+      "category": "security",
+      "keywords": [
+        "security",
+        "supabase",
+        "rls",
+        "lovable",
+        "data-leak"
+      ],
+      "hasSkills": true,
+      "skillCount": 1,
+      "commandCount": 0,
+      "installCommand": "/plugin install patchlabs@claude-code-plugins-plus",
+      "sourcePath": "./plugins/security/patchlabs",
+      "isFeatured": false,
+      "author": {
+        "name": "PatchLabs",
+        "url": "https://patchlabs.dev",
+        "email": "manraj@patchlabs.dev"
       },
       "type": "instruction-plugin"
     }

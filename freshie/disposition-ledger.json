@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "b9c19716188dbe95ae1f0c20c381755245ef82be7cbed58c8cc5cdbebbbf478b",
-    "artifact_count": 3287
+    "sha256": "984845b1145ed8923a46fffb4991c3c1e8fd5d284e3100e9d582b34c13499b99",
+    "artifact_count": 3288
   },
   "rule_order": [
     "G0",
@@ -24,7 +24,7 @@
     "CERTIFY-PENDING-EVIDENCE": 2908,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 0,
-    "QUARANTINE": 379
+    "QUARANTINE": 380
   },
   "artifacts": [
     {
@@ -17275,7 +17275,7 @@
     {
       "path": "plugins/saas-packs/finta-pack/skills/finta-prod-checklist/SKILL.md",
       "grade": "A",
-      "score": 92,
+      "score": 91,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -32758,6 +32758,17 @@
       "gate": "G7",
       "reason_codes": [
         "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
+      ]
+    },
+    {
+      "path": "plugins/security/patchlabs/skills/patchlabs-leak-check/SKILL.md",
+      "grade": "A",
+      "score": 92,
+      "diagnostics": [],
+      "disposition": "QUARANTINE",
+      "gate": "G1",
+      "reason_codes": [
+        "SOURCE_COMMIT_UNPINNED"
       ]
     },
     {
