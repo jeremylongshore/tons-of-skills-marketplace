@@ -34,17 +34,25 @@ Handle Hootsuite API rate limits. The API returns `429 Too Many Requests` with `
 ### Step 1: Respect Retry-After Header
 
 ```typescript
-async function rateLimitedRequest(url: string, options: RequestInit = {}) {
+const HOOTSUITE_API = 'https://platform.hootsuite.com';
+const MAX_RETRIES = 3;
+
+// Takes an API path such as '/v1/messages'. The token is only ever sent to Hootsuite.
+async function rateLimitedRequest(path: string, options: RequestInit = {}, attempt = 0): Promise<Response> {
+  const url = new URL(path, HOOTSUITE_API);
+  if (url.origin !== HOOTSUITE_API) throw new Error(`Refusing to send the Hootsuite token to ${url.origin}`);
+
   const response = await fetch(url, {
     ...options,
-    headers: { 'Authorization': `Bearer ${process.env.HOOTSUITE_ACCESS_TOKEN}`, ...options.headers },
+    redirect: 'error',
+    headers: { ...options.headers, 'Authorization': `Bearer ${process.env.HOOTSUITE_ACCESS_TOKEN}` },
   });
 
-  if (response.status === 429) {
-    const retryAfter = parseInt(response.headers.get('Retry-After') || '60');
+  if (response.status === 429 && attempt < MAX_RETRIES) {
+    const retryAfter = parseInt(response.headers.get('Retry-After') || '60', 10);
     console.log(`Rate limited. Retrying in ${retryAfter}s`);
     await new Promise(r => setTimeout(r, retryAfter * 1000));
-    return rateLimitedRequest(url, options); // Retry
+    return rateLimitedRequest(path, options, attempt + 1);
   }
 
   return response;
