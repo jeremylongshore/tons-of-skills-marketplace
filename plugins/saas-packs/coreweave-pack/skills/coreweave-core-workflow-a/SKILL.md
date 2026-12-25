@@ -1,8 +1,8 @@
 ---
 name: coreweave-core-workflow-a
-description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave model serving, or coreweave kserve.'
+description: 'Review a CoreWeave self-managed inference release, readiness and GPU scheduling. Use when reviewing staging manifests or performance experiments, deploying a model on CKS, checking KServe prerequisites, or diagnosing an inference rollout. Trigger with coreweave inference service, coreweave performance, coreweave kserve, or coreweave container preflight.'
 allowed-tools: Read, Write, Edit, Bash(kubectl:*), Bash(python3:*), Grep
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -50,6 +50,22 @@ Default to offline inspection; server dry-run and Terraform plan are account cal
 
 5. Test through the approved private route with non-sensitive input. Compare correctness, latency, error rate and cold-start behavior before production approval; scaling Pods to zero does not necessarily remove reserved capacity charges.
 
+For programmatic integration, review the [client and collection boundaries](references/client-boundaries.md).
+Select the actual interface and generated schema, bound deadlines and retries,
+and preserve incomplete collection or uncertain write outcomes. This reference
+does not add an adapter or extend the offline helper's acceptance coverage.
+
+For promotion, use the [release evidence and environment review](references/promotion-review.md).
+Bind results to the exact revision and target, preserve separate environment
+identities, and hold failed or unproved critical gates. This review neither
+authorizes deployment nor replaces the cost gate or workload acceptance.
+
+Review [performance experiment boundaries](references/performance-review.md)
+before proposing tuning or more capacity. Bind baseline/candidate observations
+to comparable workloads and measurement windows, with owner budget and stop
+conditions. This manual CW-S13 review does not add a benchmark or extend the
+inference helper's acceptance coverage.
+
 ## Examples
 
 Set `CW_CONTEXT` and `CW_NAMESPACE` from the approved access request. Set each referenced resource variable to the exact owner-selected resource, not a wildcard or the first matching Pod.
@@ -82,7 +98,12 @@ These are operator examples, not commands run by this package’s offline tests.
 
 ## Resources
 
+- [Inference performance experiment review](references/performance-review.md)
+- [Compatibility and migration review](references/migration-review.md)
+
 - [Operator details and evidence boundaries](references/operator-notes.md)
+- [Inference client and collection review](references/client-boundaries.md)
+- [Promotion evidence, environments and rollback](references/promotion-review.md)
 - [Primary reference 1](https://docs.coreweave.com/products/cks/clusters/scheduling/workload-scheduling)
 - [Primary reference 2](https://docs.coreweave.com/products/cks/deploy-model)
 - [Primary reference 3](https://docs.coreweave.com/products/inference/scaling)

@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 432,
-    "totalSkills": 2710,
+    "totalSkills": 2696,
     "totalCommands": 82,
     "pluginsWithSkills": 398,
     "byCategory": {
@@ -8302,7 +8302,7 @@
       "name": "obsidian-pack",
       "displayName": "obsidian pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -9165,8 +9165,8 @@
       "slug": "coreweave-pack",
       "name": "coreweave-pack",
       "displayName": "coreweave pack",
-      "description": "Community CoreWeave GPU operations pack (26 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
-      "version": "1.15.0",
+      "description": "Community CoreWeave GPU operations pack (12 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "coreweave",
@@ -9175,7 +9175,7 @@
         "integration"
       ],
       "hasSkills": true,
-      "skillCount": 26,
+      "skillCount": 12,
       "commandCount": 0,
       "installCommand": "/plugin install coreweave-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/coreweave-pack",

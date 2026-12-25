@@ -30,12 +30,50 @@ HELPERS = {
     "workload-health": "check-health.py",
     "cks-provisioning": "review-plan.py",
     "caios-stage-model": "review-transfer.py",
+    "observability": "review-telemetry.py",
+}
+EXTRA_HELPERS = {
+    "enterprise-rbac": [
+        ("review-identity.py", "identity-cases.json"),
+        ("review-pod-security.py", "pod-security-cases.json"),
+    ],
+    "incident-runbook": [("review-triage.py", "triage-cases.json")],
 }
 FLAGSHIPS = {
     "fabric-diagnostics": "fabric-check.py",
     "gpu-node-forensics": "triage.py",
     "gpu-cost-leak-hunter": "rank-and-report.py",
 }
+EXPECTED_SKILL_COUNT = 12
+RETIRED_SKILLS = {
+    "coreweave-hello-world",
+    "coreweave-local-dev-loop",
+    "coreweave-cost-tuning",
+    "coreweave-install-auth",
+    "coreweave-sdk-patterns",
+    "coreweave-common-errors",
+    "coreweave-debug-bundle",
+    "coreweave-prod-checklist",
+    "coreweave-deploy-integration",
+    "coreweave-multi-env-setup",
+    "coreweave-data-handling",
+    "coreweave-upgrade-migration",
+    "coreweave-security-basics",
+    "coreweave-performance-tuning",
+}
+
+
+def inventory_errors(skills):
+    """Keep the reviewed inventory and retired entrypoints explicit."""
+    errors = []
+    if len(skills) != EXPECTED_SKILL_COUNT:
+        errors.append(
+            f"Expected exactly {EXPECTED_SKILL_COUNT} maintained skills; review docs/PORTFOLIO.md before changing this contract."
+        )
+    for skill in skills:
+        if skill.parent.name in RETIRED_SKILLS:
+            errors.append(skill.parent.name + ": retired entrypoint; use the destination in docs/PORTFOLIO.md.")
+    return errors
 
 
 def command(args, **kwargs):
@@ -77,8 +115,7 @@ def main():
     sys.modules[spec.name] = canonical
     spec.loader.exec_module(canonical)
     skills = sorted((PACK / "skills").glob("*/SKILL.md"))
-    if len(skills) != 26:
-        errors.append("Expected exactly 26 maintained skills; review inventory before changing this contract.")
+    errors.extend(inventory_errors(skills))
     for skill in skills:
         result = canonical.validate_skill(skill, tier=canonical.TIER_MARKETPLACE)
         fm, body = canonical.parse_frontmatter(skill.read_text())
@@ -168,39 +205,53 @@ def main():
                     raise ValueError(name + ": package integrity failed")
                 passed = 0
                 if slug in HELPERS:
-                    fixtures = json.loads((path.parent / "tests/fixtures/cases.json").read_text())
-                    for fixture in fixtures:
-                        if fixture["id"] not in {c["id"] for c in cases}:
-                            raise ValueError(name + ": orphan fixture")
-                        source = scratch / "input.json"
-                        source.write_text(json.dumps(fixture["input"]))
-                        p = subprocess.run(
-                            [
-                                sys.executable,
-                                str(path.parent / "scripts" / HELPERS[slug]),
-                                "--input",
-                                str(source),
-                                "--as-of",
-                                "2026-11-05T12:01:00Z",
-                            ],
-                            env=env,
-                            capture_output=True,
-                            text=True,
-                            timeout=10,
-                        )
-                        actual = json.loads(p.stdout)
-                        expected = fixture["expected_status"]
-                        if (
-                            actual["status"] != expected
-                            or p.returncode != {"reviewed": 0, "blocked": 2, "incomplete": 3}[expected]
-                            or p.stderr
-                        ):
-                            raise ValueError(name + ": fixture failed " + fixture["id"])
-                        if not set(fixture["expected_codes"]) <= {f["code"] for f in actual["findings"]}:
-                            raise ValueError(name + ": missing expected refusal " + fixture["id"])
-                        if "SECRET_CANARY" in p.stdout:
-                            raise ValueError(name + ": injected instruction escaped evidence boundary")
-                        passed += 1
+                    adapters = [(HELPERS[slug], "cases.json"), *EXTRA_HELPERS.get(slug, [])]
+                    for filename, fixture_file in adapters:
+                        fixtures = json.loads((path.parent / "tests/fixtures" / fixture_file).read_text())
+                        for fixture in fixtures:
+                            if fixture["id"] not in {c["id"] for c in cases}:
+                                raise ValueError(name + ": orphan fixture")
+                            source = scratch / "input.json"
+                            source.write_text(json.dumps(fixture["input"]))
+                            p = subprocess.run(
+                                [
+                                    sys.executable,
+                                    str(path.parent / "scripts" / filename),
+                                    "--input",
+                                    str(source),
+                                    "--as-of",
+                                    "2026-11-05T12:01:00Z",
+                                ],
+                                env=env,
+                                capture_output=True,
+                                text=True,
+                                timeout=10,
+                            )
+                            actual = json.loads(p.stdout)
+                            expected = fixture["expected_status"]
+                            if (
+                                actual["status"] != expected
+                                or p.returncode != {"reviewed": 0, "blocked": 2, "incomplete": 3}[expected]
+                                or p.stderr
+                            ):
+                                raise ValueError(name + ": fixture failed " + fixture["id"])
+                            if not set(fixture["expected_codes"]) <= {f["code"] for f in actual["findings"]}:
+                                raise ValueError(name + ": missing expected refusal " + fixture["id"])
+                            if "SECRET_CANARY" in p.stdout:
+                                raise ValueError(name + ": injected instruction escaped evidence boundary")
+                            if filename == "review-triage.py":
+                                classes = sorted(
+                                    {s["class"] for s in actual["observations"].get("failure_signals", [])}
+                                )
+                                if classes != sorted(fixture["expected_classes"]):
+                                    raise ValueError(name + ": incorrect failure signal " + fixture["id"])
+                            if filename == "review-telemetry.py":
+                                for key, value in fixture["expected_observations"].items():
+                                    if actual["observations"].get(key) != value:
+                                        raise ValueError(name + ": incorrect telemetry observation " + fixture["id"])
+                                if expected != "reviewed" and actual["observations"].get("coverage"):
+                                    raise ValueError(name + ": incomplete telemetry produced coverage statistics")
+                            passed += 1
                 else:
                     # Existing raw-log/arithmetic tools retain their original self-test adapters.
                     command([sys.executable, str(path.parent / "scripts" / FLAGSHIPS[slug]), "--self-test"], env=env)

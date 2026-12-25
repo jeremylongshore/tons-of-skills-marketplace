@@ -117,13 +117,6 @@ test_cases:
   - dollars-from-promql-not-guessed
 models:
 - deepseek-v4-flash
-siblings:
-- name: coreweave-cost-tuning
-  description: v1 skill that AUTHORS cost-control config (right-sizing rules, scale-to-zero) rather than
-    DETECTING leaks from live PromQL usage and dollarizing them
-  trigger_patterns:
-  - set up scale-to-zero for my CoreWeave dev workloads
-  - recommend a cost-effective GPU instance for my model
 tags:
 - coreweave
 - gpu-cloud

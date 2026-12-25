@@ -1,0 +1,45 @@
+{
+  "schema": "coreweave-evidence/v1",
+  "captured_at": "2026-11-05T12:00:00Z",
+  "context": "fixture",
+  "expected_context": "fixture",
+  "namespace": "test",
+  "expected_namespace": "test",
+  "snapshot_complete": true,
+  "expected_pod_name": "fixture-pod",
+  "expected_pod_uid": "fixture-uid",
+  "container": "fixture-container",
+  "pod": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "name": "fixture-pod",
+      "namespace": "test",
+      "uid": "fixture-uid"
+    },
+    "spec": {
+      "containers": [
+        {
+          "name": "fixture-container",
+          "image": "fixture.invalid/runtime@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "status": {
+      "phase": "Failed",
+      "containerStatuses": [
+        {
+          "name": "fixture-container",
+          "restartCount": 1,
+          "state": {
+            "terminated": {
+              "reason": "OOMKilled",
+              "exitCode": 137,
+              "finishedAt": "2026-11-05T12:00:00Z"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

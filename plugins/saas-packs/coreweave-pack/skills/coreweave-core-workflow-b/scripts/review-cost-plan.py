@@ -6,7 +6,9 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
+import os
 from pathlib import Path
+import stat
 import sys
 
 
@@ -143,9 +145,45 @@ def pairs(values):
 
 
 def read(path):
-    if path.stat().st_size > 2_000_000:
-        raise ValueError("input exceeds 2 MB")
-    return json.loads(path.read_text(), object_pairs_hook=pairs)
+    # Keep the cost helper self-contained for independent skill installation.
+    limit = 2_000_000
+    initial = path.lstat()
+    if not stat.S_ISREG(initial.st_mode) or initial.st_size > limit:
+        raise ValueError("regular bounded input required")
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    fd = os.open(path, flags)
+    try:
+        before = os.fstat(fd)
+        if (
+            not stat.S_ISREG(before.st_mode)
+            or before.st_size > limit
+            or (before.st_dev, before.st_ino) != (initial.st_dev, initial.st_ino)
+        ):
+            raise ValueError("regular bounded input required")
+        chunks = []
+        remaining = limit + 1
+        while remaining:
+            chunk = os.read(fd, min(remaining, 65536))
+            if not chunk:
+                break
+            chunks.append(chunk)
+            remaining -= len(chunk)
+        raw = b"".join(chunks)
+        after = os.fstat(fd)
+        current = path.lstat()
+        if (
+            len(raw) > limit
+            or len(raw) != before.st_size
+            or before.st_size != after.st_size
+            or before.st_mtime_ns != after.st_mtime_ns
+            or before.st_ctime_ns != after.st_ctime_ns
+            or not stat.S_ISREG(current.st_mode)
+            or (current.st_dev, current.st_ino) != (before.st_dev, before.st_ino)
+        ):
+            raise ValueError("input changed while reading")
+    finally:
+        os.close(fd)
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs)
 
 
 def main():
@@ -155,7 +193,7 @@ def main():
     args = parser.parse_args()
     try:
         result = review(read(args.plan), read(args.approval) if args.approval else None)
-    except (ValueError, TypeError, KeyError, OSError, AttributeError):
+    except (ValueError, TypeError, KeyError, OSError, AttributeError, RecursionError, OverflowError):
         # Do not echo raw input or exception strings that could contain credentials.
         print(
             json.dumps(

@@ -5847,7 +5847,7 @@
       "name": "obsidian-pack",
       "source": "./plugins/saas-packs/obsidian-pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -6468,8 +6468,8 @@
     {
       "name": "coreweave-pack",
       "source": "./plugins/saas-packs/coreweave-pack",
-      "description": "Community CoreWeave GPU operations pack (26 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
-      "version": "1.15.0",
+      "description": "Community CoreWeave GPU operations pack (12 skills): diagnostic tools and scoped operator guides; not affiliated with or endorsed by CoreWeave, Inc.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "coreweave",

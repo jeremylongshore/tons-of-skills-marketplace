@@ -13,8 +13,10 @@ Community-contributed; not affiliated with CoreWeave.
 ## Objective
 
 OBJ-CW-1: give operators reproducible, bounded evidence rather than unqualified GPU,
-fabric or billing assertions. Each of the 26 individual blueprints owns its exact
-REQ/AC/TEST records; this summary links those records instead of redefining them.
+fabric or billing assertions. Each retained skill's blueprint owns its exact
+REQ/AC/TEST records; the [portfolio record](PORTFOLIO.md) covers retired entries.
+This summary links those records instead of redefining them. The
+[release checklist](RELEASE-CHECKLIST.md) preserves the separate v2 release gates.
 
 ## Product requirements
 

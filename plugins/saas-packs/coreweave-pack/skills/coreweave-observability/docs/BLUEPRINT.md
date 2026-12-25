@@ -81,3 +81,34 @@ Pin the applicable endpoint/resource/version contract and access date during imp
 This guide has static schema, link, packaging and disclaimer checks; no dedicated behavioral evaluation has run. See the [pack evidence record](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/QUALITY.md) and [retained receipt](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/eed0fd35d89838e5d8b4d78ce4786f8ea4df0dbe/plugins/saas-packs/coreweave-pack/offline-results.json) for exact coverage and source hashes.
 
 Implementation is present for review. The proposed acceptance criteria above remain open wherever they require model behavior, runtime permission enforcement or a live account. Static grades and offline fixtures do not close those requirements.
+
+## Offline telemetry implementation — 2026-12-01
+
+Retain this operator: deciding whether GPU telemetry can be interpreted is a
+distinct prerequisite for health/cost analysis. `review-telemetry.py` reviews
+supplied native Prometheus gauge/source-timestamp/collector-up matrices with
+explicit metric/unit/domain, datasource, GPU/workload/exporter and time-window
+contracts. It preserves gaps and reported zeros separately and never claims
+workload health, savings or deeper DCGM measurement-cache freshness.
+
+The [input/source contract](../references/telemetry-contract.md), synthetic
+fixtures and eval spec add deterministic coverage for REQ-1/3/4 and installed
+resources in REQ-5. REQ-2 gains per-GPU query coverage and collector-failure
+observations; broader healthy/unhealthy telemetry, alert and live criteria remain
+partial. Existing reference links and the proposed requirements above are not
+declared accepted by package/fixture checks.
+
+The skill now declares only Read and `Bash(python3:*)`, removing
+kubectl/Write/Edit/Grep; instructions restrict Python use to the packaged helper. No connector, collector install, hook,
+platform operation or new agent grant is added. Prefix declarations are not an
+operating-system sandbox. Tests exercise actual CLI side effects and an isolated
+copied skill; model/runtime/live acceptance remains open in issue #29.
+
+
+## Requirements and architecture reconciliation — 2026-12-02
+
+The installed [PRD](../PRD.md) and [ARD](../ARD.md) now trace the
+existing requirement IDs to supported helper fields, fixture expectations,
+permission boundaries and explicit gaps. They supplement this design;
+they do not accept broader criteria, invent the missing historical pain
+mapping, change tool grants or assert a model/runtime/live pass.

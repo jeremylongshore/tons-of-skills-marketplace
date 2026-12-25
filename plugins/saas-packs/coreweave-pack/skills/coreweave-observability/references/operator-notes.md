@@ -1,19 +1,25 @@
-# Signal and alert validation: evidence and failure boundaries
+# Operating and alert evidence boundaries
 
-## Review details
+Community-contributed; not affiliated with or endorsed by CoreWeave, Inc.
 
-MCP write tools such as coreweave_kubectl_apply are outside read-only observability. Tool availability is not permission to mutate.
+The local helper interprets existing supplied data only. MCP write-tool
+availability is not permission to apply monitoring manifests or change a
+platform. Installing/exporter changes, live collection and alert tests require
+their own approved identity, scope and resource/cost review. The canonical
+[cost gate](https://github.com/jeremylongshore/unofficial-coreweave-operator-pack/blob/main/shared/cost-gate.md)
+does not become approval merely because a JSON receipt matches.
 
-A CrashLoopBackOff is not proof of a hardware fault. Preserve container termination reasons and correlate driver/Node diagnostics before escalation.
+Before a health or SLO claim, the owner needs metric semantics and missing-data
+policy, representative baselines, actual allowed/denied access and bounded alert
+routing/delivery/restoration evidence. Do not scale a live workload to zero to
+simulate an alert. These checks are not executed by the helper or its fixtures.
 
-## Source contract
+A CrashLoopBackOff is not proof of a hardware fault. Retain termination and
+same-device evidence for the relevant incident/forensics operator. A denied,
+empty or incomplete read is not a clean bill of health or no-cost result.
 
-Sources checked 2026-11-05. Read the current API/tool contract before adapting examples; tenant access and rollout state were not tested against a live CoreWeave account.
-
-- [Primary reference 1](https://docs.coreweave.com/observability/mission-control-mcp/reference/tools)
-- [Primary reference 2](https://docs.coreweave.com/observability/usage-monitoring)
-- [Primary reference 3](https://docs.coreweave.com/platform/fleet-management/node-lifecycle/state-transitions)
-
-## Receipt fields
-
-Record context/namespace identifiers only in the approved private incident system, UTC collection time, selected resource names, command exit status, missing permissions, and any review decision. Separate observed state, inferred cause and proposed change. A denied or incomplete check remains unknown, never a clean bill of health.
+Use the [telemetry contract](telemetry-contract.md) for query/sample/cache
+boundaries and source register. Preserve actual source identity, capture times,
+versions, hashes, missing permissions and decisions in the approved private
+record; separate observations, hypotheses and proposed changes. No raw tenant
+payload or secret belongs in a public fixture or report.

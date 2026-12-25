@@ -1032,6 +1032,9 @@ plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:outbound-network
 plugins/saas-packs/granola-pack/skills/*/scripts/granola_api.py:secret-exfil-cooccur  generated copy of shared/granola_api.py; keys go only to Granola — reviewed 2026-12-18
 plugins/saas-packs/granola-pack/skills/granola-retention-desk/scripts/write_transport.py:outbound-network  two allowlisted DELETEs to public-api.granola.ai only, behind a hashed dry-run plan and drift check — reviewed 2026-12-18
 
+# CoreWeave pack (our own repository), under the same delegation (D15).
+plugins/saas-packs/coreweave-pack/skills/coreweave-enterprise-rbac/scripts/review-identity.py:outbound-network  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-23; SHA256 b51030537c89416047447926ce5eee9d7ffcc391e1b05b6e33b971cbee9795e4. Imports urlsplit only to parse a supplied URL; reads a local file and opens no connection.
+
 # Reviewed 2026-12-23 by Claude Code under the owner's delegation of the 2026-12-05 decision docket (D15).
 plugins/security/penetration-tester/tests/test_early_cluster_parsers.py:dynamic-exec  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-23; SHA256 074dfb8119a9fa341e4a126918c0e59f936f26dd43bfe09e12a212e083260cf8; the matched os.system and eval text is fixture input the scanners must detect. It is written to a temp file and never executed, and the module blocks sockets and subprocesses. Re-review semantic changes.
 plugins/security/cors-policy-validator/skills/validating-cors-policies/SKILL.md:allowed-tools-network  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-23; SHA256 51e8586e55ca091a69763a55734868bf3f31d73b678da5b1c9f92d5217babb76; WebFetch is kept for reading response headers of endpoints the user names; WebSearch was removed as unused. Re-review semantic changes.

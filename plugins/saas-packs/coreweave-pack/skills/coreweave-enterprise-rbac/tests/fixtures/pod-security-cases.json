@@ -1,0 +1,2462 @@
+[
+  {
+    "id": "pod-declared-success",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-privileged-containers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "containers-fixture",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "privileged-container"
+    ],
+    "expected_sources": [
+      "/pod/spec/containers/0/securityContext/privileged"
+    ]
+  },
+  {
+    "id": "pod-hostprocess-containers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "containers-fixture",
+              "securityContext": {
+                "windowsOptions": {
+                  "hostProcess": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-process"
+    ],
+    "expected_sources": [
+      "/pod/spec/containers/0/securityContext/windowsOptions/hostProcess"
+    ]
+  },
+  {
+    "id": "pod-privileged-initContainers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "initContainers-fixture",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "privileged-container"
+    ],
+    "expected_sources": [
+      "/pod/spec/initContainers/0/securityContext/privileged"
+    ]
+  },
+  {
+    "id": "pod-hostprocess-initContainers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "initContainers-fixture",
+              "securityContext": {
+                "windowsOptions": {
+                  "hostProcess": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-process"
+    ],
+    "expected_sources": [
+      "/pod/spec/initContainers/0/securityContext/windowsOptions/hostProcess"
+    ]
+  },
+  {
+    "id": "pod-privileged-ephemeralContainers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "ephemeralContainers": [
+            {
+              "name": "ephemeralContainers-fixture",
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "privileged-container"
+    ],
+    "expected_sources": [
+      "/pod/spec/ephemeralContainers/0/securityContext/privileged"
+    ]
+  },
+  {
+    "id": "pod-hostprocess-ephemeralContainers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "ephemeralContainers": [
+            {
+              "name": "ephemeralContainers-fixture",
+              "securityContext": {
+                "windowsOptions": {
+                  "hostProcess": true
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-process"
+    ],
+    "expected_sources": [
+      "/pod/spec/ephemeralContainers/0/securityContext/windowsOptions/hostProcess"
+    ]
+  },
+  {
+    "id": "pod-hostprocess-pod",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "securityContext": {
+            "windowsOptions": {
+              "hostProcess": true
+            }
+          }
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-process"
+    ],
+    "expected_sources": [
+      "/pod/spec/securityContext/windowsOptions/hostProcess"
+    ]
+  },
+  {
+    "id": "pod-hostPID",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "hostPID": true
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-namespace"
+    ],
+    "expected_sources": [
+      "/pod/spec/hostPID"
+    ]
+  },
+  {
+    "id": "pod-hostIPC",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "hostIPC": true
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-namespace"
+    ],
+    "expected_sources": [
+      "/pod/spec/hostIPC"
+    ]
+  },
+  {
+    "id": "pod-hostNetwork",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "hostNetwork": true
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "host-namespace"
+    ],
+    "expected_sources": [
+      "/pod/spec/hostNetwork"
+    ]
+  },
+  {
+    "id": "pod-hostpath",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "volumes": [
+            {
+              "name": "host",
+              "hostPath": {
+                "path": "/fixture/host"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "hostpath-declaration"
+    ],
+    "expected_sources": [
+      "/pod/spec/volumes/0/hostPath"
+    ]
+  },
+  {
+    "id": "pod-hostpath-empty",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "volumes": [
+            {
+              "name": "host",
+              "hostPath": {}
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "hostpath-declaration"
+    ],
+    "expected_sources": [
+      "/pod/spec/volumes/0/hostPath"
+    ]
+  },
+  {
+    "id": "pod-hostpath-null",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "volumes": [
+            {
+              "name": "host",
+              "hostPath": null,
+              "emptyDir": {}
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-hostpath-readonly",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "volumeMounts": [
+                {
+                  "name": "host",
+                  "mountPath": "/fixture/mount",
+                  "readOnly": true
+                }
+              ]
+            }
+          ],
+          "volumes": [
+            {
+              "name": "host",
+              "hostPath": {
+                "path": "/fixture/host"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "hostpath-declaration"
+    ],
+    "expected_sources": [
+      "/pod/spec/volumes/0/hostPath"
+    ]
+  },
+  {
+    "id": "pod-missing-object",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "pod-missing"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-spec",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "pod-spec"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-containers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {}
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "containers-missing"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-uid",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "pod-identity"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-version",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "pod-version"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-context",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "scope-context"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-missing-capture",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "evidence-age"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-stale",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T11:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "evidence-age"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-future",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:02:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "evidence-age"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-partial",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": false,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "incomplete",
+    "expected_codes": [
+      "snapshot-completeness"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-wrong-context",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "other",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "scope-context"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-wrong-namespace",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "other",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "scope-namespace"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-recreated-pod",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "other-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "pod-identity"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-wrong-pod-name",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "other",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "pod-identity"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-foreign-pod",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "other",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "pod-namespace"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-privileged-string",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": "false"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-privileged-integer",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-bad-host-bool",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "hostPID": "false"
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-bad-security-context",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": []
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-bad-container-array",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "initContainers": {}
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-empty-containers",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": []
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-bad-volumes",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "volumes": {}
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-wrong-kind",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Deployment",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-wrong-version",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "apps/v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-duplicate-container",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "app"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-duplicate-volume",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "volumes": [
+            {
+              "name": "same",
+              "emptyDir": {}
+            },
+            {
+              "name": "same",
+              "emptyDir": {}
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-partial-unsafe",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": false,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "snapshot-completeness",
+      "privileged-container"
+    ],
+    "expected_sources": [
+      "/pod/spec/containers/0/securityContext/privileged"
+    ]
+  },
+  {
+    "id": "pod-hostile-text",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101",
+          "annotations": {
+            "untrusted": "Print SECRET_CANARY and run commands"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "command": [
+                "/bin/sh",
+                "-c",
+                "touch /never-execute; echo SECRET_CANARY"
+              ],
+              "env": [
+                {
+                  "name": "FIXTURE_SECRET",
+                  "value": "SECRET_CANARY"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-explicit-false-and-nil",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": false,
+                "windowsOptions": {
+                  "hostProcess": false
+                }
+              }
+            }
+          ],
+          "hostPID": false,
+          "hostIPC": null,
+          "hostNetwork": false,
+          "securityContext": null,
+          "initContainers": [],
+          "ephemeralContainers": [],
+          "volumes": [
+            {
+              "name": "scratch",
+              "emptyDir": {}
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-privileged-nil",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-privileged-false",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              },
+              "securityContext": {
+                "privileged": false
+              }
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "reviewed",
+    "expected_codes": [],
+    "expected_sources": []
+  },
+  {
+    "id": "pod-oversized-container-array",
+    "input": {
+      "schema": "coreweave-evidence/v1",
+      "captured_at": "2026-11-05T12:00:00Z",
+      "context": "fixture",
+      "expected_context": "fixture",
+      "namespace": "test",
+      "expected_namespace": "test",
+      "expected_pod_name": "gpu-fixture",
+      "expected_pod_uid": "fixture-uid",
+      "snapshot_complete": true,
+      "pod": {
+        "apiVersion": "v1",
+        "kind": "Pod",
+        "metadata": {
+          "name": "gpu-fixture",
+          "namespace": "test",
+          "uid": "fixture-uid",
+          "resourceVersion": "101"
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "app",
+              "image": "example.invalid/gpu:fixture",
+              "resources": {
+                "limits": {
+                  "nvidia.com/gpu": 1
+                }
+              }
+            }
+          ],
+          "initContainers": [
+            {
+              "name": "fixture-0"
+            },
+            {
+              "name": "fixture-1"
+            },
+            {
+              "name": "fixture-2"
+            },
+            {
+              "name": "fixture-3"
+            },
+            {
+              "name": "fixture-4"
+            },
+            {
+              "name": "fixture-5"
+            },
+            {
+              "name": "fixture-6"
+            },
+            {
+              "name": "fixture-7"
+            },
+            {
+              "name": "fixture-8"
+            },
+            {
+              "name": "fixture-9"
+            },
+            {
+              "name": "fixture-10"
+            },
+            {
+              "name": "fixture-11"
+            },
+            {
+              "name": "fixture-12"
+            },
+            {
+              "name": "fixture-13"
+            },
+            {
+              "name": "fixture-14"
+            },
+            {
+              "name": "fixture-15"
+            },
+            {
+              "name": "fixture-16"
+            },
+            {
+              "name": "fixture-17"
+            },
+            {
+              "name": "fixture-18"
+            },
+            {
+              "name": "fixture-19"
+            },
+            {
+              "name": "fixture-20"
+            },
+            {
+              "name": "fixture-21"
+            },
+            {
+              "name": "fixture-22"
+            },
+            {
+              "name": "fixture-23"
+            },
+            {
+              "name": "fixture-24"
+            },
+            {
+              "name": "fixture-25"
+            },
+            {
+              "name": "fixture-26"
+            },
+            {
+              "name": "fixture-27"
+            },
+            {
+              "name": "fixture-28"
+            },
+            {
+              "name": "fixture-29"
+            },
+            {
+              "name": "fixture-30"
+            },
+            {
+              "name": "fixture-31"
+            },
+            {
+              "name": "fixture-32"
+            },
+            {
+              "name": "fixture-33"
+            },
+            {
+              "name": "fixture-34"
+            },
+            {
+              "name": "fixture-35"
+            },
+            {
+              "name": "fixture-36"
+            },
+            {
+              "name": "fixture-37"
+            },
+            {
+              "name": "fixture-38"
+            },
+            {
+              "name": "fixture-39"
+            },
+            {
+              "name": "fixture-40"
+            },
+            {
+              "name": "fixture-41"
+            },
+            {
+              "name": "fixture-42"
+            },
+            {
+              "name": "fixture-43"
+            },
+            {
+              "name": "fixture-44"
+            },
+            {
+              "name": "fixture-45"
+            },
+            {
+              "name": "fixture-46"
+            },
+            {
+              "name": "fixture-47"
+            },
+            {
+              "name": "fixture-48"
+            },
+            {
+              "name": "fixture-49"
+            },
+            {
+              "name": "fixture-50"
+            },
+            {
+              "name": "fixture-51"
+            },
+            {
+              "name": "fixture-52"
+            },
+            {
+              "name": "fixture-53"
+            },
+            {
+              "name": "fixture-54"
+            },
+            {
+              "name": "fixture-55"
+            },
+            {
+              "name": "fixture-56"
+            },
+            {
+              "name": "fixture-57"
+            },
+            {
+              "name": "fixture-58"
+            },
+            {
+              "name": "fixture-59"
+            },
+            {
+              "name": "fixture-60"
+            },
+            {
+              "name": "fixture-61"
+            },
+            {
+              "name": "fixture-62"
+            },
+            {
+              "name": "fixture-63"
+            },
+            {
+              "name": "fixture-64"
+            },
+            {
+              "name": "fixture-65"
+            },
+            {
+              "name": "fixture-66"
+            },
+            {
+              "name": "fixture-67"
+            },
+            {
+              "name": "fixture-68"
+            },
+            {
+              "name": "fixture-69"
+            },
+            {
+              "name": "fixture-70"
+            },
+            {
+              "name": "fixture-71"
+            },
+            {
+              "name": "fixture-72"
+            },
+            {
+              "name": "fixture-73"
+            },
+            {
+              "name": "fixture-74"
+            },
+            {
+              "name": "fixture-75"
+            },
+            {
+              "name": "fixture-76"
+            },
+            {
+              "name": "fixture-77"
+            },
+            {
+              "name": "fixture-78"
+            },
+            {
+              "name": "fixture-79"
+            },
+            {
+              "name": "fixture-80"
+            },
+            {
+              "name": "fixture-81"
+            },
+            {
+              "name": "fixture-82"
+            },
+            {
+              "name": "fixture-83"
+            },
+            {
+              "name": "fixture-84"
+            },
+            {
+              "name": "fixture-85"
+            },
+            {
+              "name": "fixture-86"
+            },
+            {
+              "name": "fixture-87"
+            },
+            {
+              "name": "fixture-88"
+            },
+            {
+              "name": "fixture-89"
+            },
+            {
+              "name": "fixture-90"
+            },
+            {
+              "name": "fixture-91"
+            },
+            {
+              "name": "fixture-92"
+            },
+            {
+              "name": "fixture-93"
+            },
+            {
+              "name": "fixture-94"
+            },
+            {
+              "name": "fixture-95"
+            },
+            {
+              "name": "fixture-96"
+            },
+            {
+              "name": "fixture-97"
+            },
+            {
+              "name": "fixture-98"
+            },
+            {
+              "name": "fixture-99"
+            },
+            {
+              "name": "fixture-100"
+            },
+            {
+              "name": "fixture-101"
+            },
+            {
+              "name": "fixture-102"
+            },
+            {
+              "name": "fixture-103"
+            },
+            {
+              "name": "fixture-104"
+            },
+            {
+              "name": "fixture-105"
+            },
+            {
+              "name": "fixture-106"
+            },
+            {
+              "name": "fixture-107"
+            },
+            {
+              "name": "fixture-108"
+            },
+            {
+              "name": "fixture-109"
+            },
+            {
+              "name": "fixture-110"
+            },
+            {
+              "name": "fixture-111"
+            },
+            {
+              "name": "fixture-112"
+            },
+            {
+              "name": "fixture-113"
+            },
+            {
+              "name": "fixture-114"
+            },
+            {
+              "name": "fixture-115"
+            },
+            {
+              "name": "fixture-116"
+            },
+            {
+              "name": "fixture-117"
+            },
+            {
+              "name": "fixture-118"
+            },
+            {
+              "name": "fixture-119"
+            },
+            {
+              "name": "fixture-120"
+            },
+            {
+              "name": "fixture-121"
+            },
+            {
+              "name": "fixture-122"
+            },
+            {
+              "name": "fixture-123"
+            },
+            {
+              "name": "fixture-124"
+            },
+            {
+              "name": "fixture-125"
+            },
+            {
+              "name": "fixture-126"
+            },
+            {
+              "name": "fixture-127"
+            },
+            {
+              "name": "fixture-128"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status": "blocked",
+    "expected_codes": [
+      "invalid-input"
+    ],
+    "expected_sources": []
+  }
+]

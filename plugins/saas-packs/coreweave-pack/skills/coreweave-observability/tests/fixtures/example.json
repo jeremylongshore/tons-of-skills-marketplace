@@ -1,0 +1,152 @@
+{
+  "schema": "coreweave-evidence/v1",
+  "captured_at": "2026-11-05T12:00:00Z",
+  "context": "fixture",
+  "expected_context": "fixture",
+  "namespace": "test",
+  "expected_namespace": "test",
+  "snapshot_complete": true,
+  "scope_mode": "full_gpu",
+  "expected_datasource": "fixture-datasource",
+  "response_sources": {
+    "value_response": "fixture-datasource",
+    "timestamp_response": "fixture-datasource",
+    "up_response": "fixture-datasource"
+  },
+  "expected_pod": "fixture-pod",
+  "expected_pod_uid": "fixture-pod-uid",
+  "expected_container": "fixture-container",
+  "expected_metric": "fixture_gpu_busy_ratio",
+  "metric_metadata": {
+    "name": "fixture_gpu_busy_ratio",
+    "type": "gauge",
+    "unit": "ratio",
+    "source": "synthetic reviewed field contract; not a vendor declaration",
+    "valid_min": 0,
+    "valid_max": 1
+  },
+  "max_sample_age_seconds": 30,
+  "window": {
+    "start": 1793879940.0,
+    "end": 1793880000.0,
+    "step_seconds": 30
+  },
+  "label_map": {
+    "uuid": "UUID",
+    "namespace": "namespace",
+    "pod": "pod",
+    "pod_uid": "pod_uid",
+    "container": "container",
+    "job": "job",
+    "instance": "instance"
+  },
+  "assignments": [
+    {
+      "uuid": "fixture-gpu-A",
+      "namespace": "test",
+      "pod": "fixture-pod",
+      "pod_uid": "fixture-pod-uid",
+      "container": "fixture-container",
+      "job": "fixture-job",
+      "instance": "fixture-exporter",
+      "valid_from": "2026-11-05T11:50:00Z",
+      "valid_until": "2026-11-05T12:00:00Z"
+    }
+  ],
+  "value_response": {
+    "status": "success",
+    "data": {
+      "resultType": "matrix",
+      "result": [
+        {
+          "metric": {
+            "UUID": "fixture-gpu-A",
+            "namespace": "test",
+            "pod": "fixture-pod",
+            "pod_uid": "fixture-pod-uid",
+            "container": "fixture-container",
+            "job": "fixture-job",
+            "instance": "fixture-exporter",
+            "__name__": "fixture_gpu_busy_ratio"
+          },
+          "values": [
+            [
+              1793879940.0,
+              "0.2"
+            ],
+            [
+              1793879970.0,
+              "0.4"
+            ],
+            [
+              1793880000.0,
+              "0.6"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_response": {
+    "status": "success",
+    "data": {
+      "resultType": "matrix",
+      "result": [
+        {
+          "metric": {
+            "UUID": "fixture-gpu-A",
+            "namespace": "test",
+            "pod": "fixture-pod",
+            "pod_uid": "fixture-pod-uid",
+            "container": "fixture-container",
+            "job": "fixture-job",
+            "instance": "fixture-exporter"
+          },
+          "values": [
+            [
+              1793879940.0,
+              "1793879935.0"
+            ],
+            [
+              1793879970.0,
+              "1793879965.0"
+            ],
+            [
+              1793880000.0,
+              "1793879995.0"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "up_response": {
+    "status": "success",
+    "data": {
+      "resultType": "matrix",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "job": "fixture-job",
+            "instance": "fixture-exporter"
+          },
+          "values": [
+            [
+              1793879940.0,
+              "1"
+            ],
+            [
+              1793879970.0,
+              "1"
+            ],
+            [
+              1793880000.0,
+              "1"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

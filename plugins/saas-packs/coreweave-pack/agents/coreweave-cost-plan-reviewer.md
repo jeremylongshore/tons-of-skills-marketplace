@@ -23,7 +23,6 @@ disallowedTools:
 - Agent
 skills:
 - coreweave-pack:coreweave-gpu-cost-leak-hunter
-- coreweave-pack:coreweave-cost-tuning
 - coreweave-pack:coreweave-cks-provisioning
 background: false
 maxTurns: 8

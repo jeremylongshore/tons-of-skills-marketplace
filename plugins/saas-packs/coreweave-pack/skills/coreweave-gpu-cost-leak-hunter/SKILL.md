@@ -5,9 +5,10 @@ description: |
   Use when investigating a high GPU bill, idle reservations, right-sizing or a commitment decision.
   Separate measured usage from estimated spend and billing-backed amounts.
   Trigger with "coreweave cost", "why is my coreweave bill", "idle reserved capacity",
-  "GPU cost leak", or "GPU usage and cost review".
+  "GPU cost leak", "GPU usage and cost review", "coreweave pricing review",
+  or "review CoreWeave budget".
 allowed-tools: Read, Write, Edit, Glob, Bash(curl:*), Bash(jq:*), Bash(kubectl get:*), Bash(python3:*)
-version: 1.15.0
+version: 2.0.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code
@@ -92,6 +93,7 @@ A `confirmed` row must additionally supply `waste_30d_usd` and `billing_evidence
 - [Review categories](references/gpu-cost-leak-categories.md)
 - [Report interpretation](references/cfo-output-format.md)
 - [Right-sizing evidence](references/gpu-right-sizing.md)
+- [Capacity, contract and experiment review](references/capacity-review.md)
 - [Usage access and units](references/promql-billing-setup.md)
 - [CoreWeave cost and usage](https://docs.coreweave.com/observability/usage-monitoring)
 - [Mission Control tool reference](https://docs.coreweave.com/observability/mission-control-mcp/reference/tools)
