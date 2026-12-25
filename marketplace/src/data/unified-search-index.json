@@ -11241,7 +11241,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -53337,7 +53337,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53357,7 +53357,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53381,7 +53381,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53403,7 +53403,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53426,7 +53426,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53446,7 +53446,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53468,7 +53468,7 @@
         "Write"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53490,7 +53490,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53510,7 +53510,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53532,7 +53532,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53552,7 +53552,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53577,7 +53577,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53603,7 +53603,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53625,7 +53625,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53647,7 +53647,7 @@
         "Bash(ln:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53668,7 +53668,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53690,7 +53690,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53710,7 +53710,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53751,7 +53751,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53770,7 +53770,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53791,7 +53791,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53812,7 +53812,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53834,7 +53834,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53854,7 +53854,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"

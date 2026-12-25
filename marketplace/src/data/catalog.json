@@ -8302,7 +8302,7 @@
       "name": "obsidian-pack",
       "displayName": "obsidian pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
