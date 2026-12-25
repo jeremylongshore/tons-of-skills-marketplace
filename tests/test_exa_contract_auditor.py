@@ -29,7 +29,7 @@ def names(report):
 
 def test_fixtures_match_ground_truth_exactly():
     truth = json.loads((SKILL / "fixtures/ground-truth.json").read_text())
-    files = [SKILL / "fixtures" / name for name in ("search_service.py", "client.ts", "saved-call.json")]
+    files = [SKILL / "fixtures" / name for name in ("search_service.py", "client.js", "saved-call.json")]
     report = audit.run(files, TABLE, TODAY)
     found = sorted([Path(f["file"]).name, f["line"], f["status"], f["name"]] for f in report["findings"])
     assert found == sorted(truth["findings"])
@@ -83,6 +83,17 @@ def test_js_variable_and_spread_are_reported_unresolved(tmp_path):
     assert names(report) == {("legacy", 'type = "fast"')}
 
 
+def test_typescript_annotations_do_not_hide_findings(tmp_path):
+    report = scan(
+        tmp_path,
+        "a.ts",
+        "const client = new Exa(process.env.KEY!);\n"
+        "export async function run(urls: string[]): Promise<unknown> {\n"
+        '  return client.getContents(urls, { livecrawl: "always" });\n}\n',
+    )
+    assert names(report) == {("deprecated", "livecrawl")}
+
+
 def test_unparsable_file_is_incomplete(tmp_path):
     assert scan(tmp_path, "a.py", "import exa_py\ndef broken(:\n")["verdict"] == "incomplete"
 
@@ -98,7 +109,7 @@ def test_exit_codes(tmp_path, capsys):
     clean = tmp_path / "clean.py"
     clean.write_text("from exa_py import Exa\nexa = Exa()\nexa.search(q)\n")
     assert audit.main([str(clean)]) == 0
-    assert audit.main([str(SKILL / "fixtures/client.ts")]) == 1
+    assert audit.main([str(SKILL / "fixtures/client.js")]) == 1
     assert audit.main([str(tmp_path / "missing")]) == 2
     capsys.readouterr()
 
