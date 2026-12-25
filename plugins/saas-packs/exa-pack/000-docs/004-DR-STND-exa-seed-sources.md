@@ -12,7 +12,7 @@ the answer a correct run must reach.
 
 | Fixture | Shaped like | Planted ground truth | Fields not yet confirmed live |
 | --- | --- | --- | --- |
-| `fixtures/responses/` | `/contents` and `/search` pairs, 24 URLs | 14 usable, 4 failed, 2 empty, 1 missing from the response, 2 of unknown freshness, 1 page carrying an instruction to ignore | error tags beyond the documented list; any cache marker |
+| `fixtures/responses/` | `/contents` and `/search` pairs, 24 URLs | 17 usable (2 with unconfirmed freshness, 1 carrying an instruction to ignore), 4 failed, 2 empty, 1 missing from the response | error tags beyond the documented list |
 | `fixtures/throttle/` | HTTP 200 with a throttle notice; HTML error page | 2 false successes, 1 genuine zero-result search | current throttle text |
 | `fixtures/contract/` | small Python, TypeScript and JSON files | 12 findings: 2 removed, 3 ignored, 4 deprecated, 2 legacy, 1 misplaced; plus 3 valid lines that must not be flagged, including `x-api-key` | none (from the spec) |
 | `fixtures/spend/` | response log and a usage export | exact totals for list price, estimate and billed, which differ on purpose; 3 rows without cost | `costDollars` sub-fields by type; usage lag |
@@ -40,7 +40,7 @@ table with field names and statuses, not the spec itself.
 | Estimate against billed usage, and lag | 3, needs a service key | open |
 | `Retry-After` on 429 | 3 | open |
 | `costDollars` sub-fields by search type | 3 | open |
-| Whether a response marks cached content | 3 | open |
+| Whether a response marks cached content | docs | answered 2026-12-25: `statuses[].source` is `cached` or `crawled` (spec); not seen live |
 | Crawl error tags beyond the documented list | 3 | open |
 | Whether errors and failed URLs are billed | 3 | open |
 | Terms on storing results | Exa or counsel, not a seed | open |
