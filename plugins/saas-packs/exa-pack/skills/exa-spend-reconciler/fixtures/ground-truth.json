@@ -16,5 +16,9 @@
   ],
   "never_in_output": [
     "SYNTHETIC-LIVE-KEY-SECRET"
+  ],
+  "not_confirmed_live": [
+    "costDollars on each search type",
+    "the usage response"
   ]
 }

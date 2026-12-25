@@ -8,12 +8,12 @@ still matches the API, what it cost, and whether an Agent run is ready to use.
 **Status (2.0.0):** every skill is offline-tested on synthetic fixtures. None is proven live: no successful
 call has been made with a real Exa account. No behavioural evaluation has been recorded.
 
-| Skill | Question it answers | Needs a key |
-| --- | --- | --- |
-| [Response Auditor](skills/exa-response-auditor/SKILL.md) | Which of these pages really came back, and are they current? | Only to capture new calls |
-| [Contract Auditor](skills/exa-contract-auditor/SKILL.md) | Which fields in our code are removed, ignored or outdated? | No |
-| [Spend Reconciler](skills/exa-spend-reconciler/SKILL.md) | Where does the money go, and what would more volume cost? | Only for billed usage |
-| [Agent Run Verifier](skills/exa-agent-run-verifier/SKILL.md) | Which fields of this Agent run can I use? | Only to fetch by ID |
+| Skill | Question it answers | What you get | Needs a key |
+| --- | --- | --- | --- |
+| [Response Auditor](skills/exa-response-auditor/SKILL.md) | Which of these pages really came back, and are they current? | A state and freshness for every URL, and which failures to retry | Only to capture new calls |
+| [Contract Auditor](skills/exa-contract-auditor/SKILL.md) | Which fields in our code are removed, ignored or outdated? | Findings by file and line, each with its replacement | No |
+| [Spend Reconciler](skills/exa-spend-reconciler/SKILL.md) | Where does the money go, and what would more volume cost? | Cost by endpoint and type, in three separate figures, and a forecast | Only for billed usage |
+| [Agent Run Verifier](skills/exa-agent-run-verifier/SKILL.md) | Which fields of this Agent run can I use? | Accept, review or reject for every field | Only to fetch by ID |
 
 Scripts produce every count and amount; Claude explains them. To learn how to call Exa, use
 [Exa's own documentation](https://exa.ai/docs) and skills. This pack does not repeat them.

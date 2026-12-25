@@ -51,6 +51,7 @@ def test_operator_contents(name):
         "docs/ADR.md",
         "docs/ONE-PAGER.md",
         "references/worked-example.md",
+        "references/output-contract.md",
         "fixtures/ground-truth.json",
     ]
     for relative in files + (["scripts/exa_api.py"] if name in WITH_CLIENT else []):

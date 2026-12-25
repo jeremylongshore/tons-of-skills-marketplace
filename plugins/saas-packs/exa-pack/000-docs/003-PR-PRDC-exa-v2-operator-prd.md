@@ -1,6 +1,6 @@
 # Exa Pack v2: Product Requirements
 
-**Status:** built as 2.0.0; the owner delegated decisions 1 and 2 on 2026-12-24. Decisions 3 and 4 are open
+**Status:** built as 2.0.0; decision 3 is open
 **Date:** 2026-12-25
 **Current:** `exa-pack` 1.12.0, 30 template skills (all A), no scripts, no tests, no eval specs
 **Method step:** 2, Frame (`000-docs/844-DR-buildplan/847-DR-STND-prd-and-slot-bar.md`)
@@ -156,7 +156,9 @@ an eval spec with positive, negative, edge and adversarial cases.
 
 ## 9. Decisions for the owner
 
-1. Build these four operators? Recommended: yes. A fifth would be padding.
-2. Ship at 2.0.0 and retire the 30 old skills with redirects? Recommended: yes.
-3. Provide an Exa Starter key for the live proof (under $1, within the free credit)?
-4. Send Exa the question about storing results?
+| # | Decision | Answer |
+| --- | --- | --- |
+| 1 | Build these four operators, not a fifth | Yes: delegated on 2026-12-24; the owner said to keep building on 2026-12-25 |
+| 2 | Ship 2.0.0 and retire the 30 old skills with redirects, without a deprecation release | Yes, on the same basis |
+| 3 | Provide an Exa Starter key for the live proof (under $1) | Open. The pack ships as not proven live |
+| 4 | Ask Exa whether customers may store results | Draft requested on 2026-12-25; sending is a separate decision |

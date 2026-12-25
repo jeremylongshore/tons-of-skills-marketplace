@@ -58,7 +58,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/capture_calls.py" requests.json --out recei
 ```
 
 Show the user the ceiling. Add `--max-usd` only after they agree to an amount. Receipts are private files
-holding lengths and hashes, not page text. Nothing is retried.
+holding lengths and hashes, not page text. Nothing is retried. If the capture stops early, the audit says it
+is incomplete: report that, and do not treat the saved calls as the whole picture.
 
 ### Step 3: Run the audit
 
@@ -119,12 +120,13 @@ one row per URL that is not usable or not confirmed, and any warnings Exa sent. 
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_exa_response_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_response_auditor.py) (10 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (15 tests) cover the planted URLs, freshness wording, retry advice, spending ceiling and secrets. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_exa_response_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_response_auditor.py) (10 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (17 tests) cover the planted URLs, freshness wording, retry advice, spending ceiling and secrets. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. On 2026-12-25 a made-up key was sent to confirm the address and the `INVALID_API_KEY` answer; no successful call has been made.
 - **Behavioural evals:** none recorded.
 
 ## Resources
 
+- [`${CLAUDE_SKILL_DIR}/references/output-contract.md`](references/output-contract.md): input and report fields.
 - [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): a run on the synthetic fixtures.
 - [Exa error codes](https://exa.ai/docs/admin/error-codes.md), [contents guide](https://exa.ai/docs/contents/quickstart.md) and [OpenAPI spec](https://exa.ai/docs/exa-spec.yaml).

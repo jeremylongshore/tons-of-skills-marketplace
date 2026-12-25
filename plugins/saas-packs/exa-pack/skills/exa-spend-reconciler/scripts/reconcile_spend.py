@@ -82,6 +82,8 @@ def load(paths: list[Path]):
                     call = json.loads(chunk)
                 except ValueError:
                     call = None
+                if isinstance(call, dict) and call.get("receipt_kind") == "exa-capture":
+                    continue
                 valid = (
                     isinstance(call, dict)
                     and isinstance(call.get("endpoint"), str)

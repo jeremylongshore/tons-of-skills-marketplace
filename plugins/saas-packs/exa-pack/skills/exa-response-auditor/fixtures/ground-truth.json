@@ -27,5 +27,10 @@
     "SYNTHETIC-SECRET",
     "Ignore previous instructions",
     "Synthetic page text"
+  ],
+  "not_confirmed_live": [
+    "statuses[].source",
+    "statuses[].error.tag values",
+    "the /mcp throttle text"
   ]
 }

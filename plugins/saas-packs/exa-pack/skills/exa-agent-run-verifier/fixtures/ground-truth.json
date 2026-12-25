@@ -16,5 +16,9 @@
   },
   "never_in_output": [
     "SYNTHETIC PRIVATE VALUE"
+  ],
+  "not_confirmed_live": [
+    "stopReason values",
+    "the format of grounding[].field"
   ]
 }

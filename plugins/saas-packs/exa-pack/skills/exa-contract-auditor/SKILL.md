@@ -112,5 +112,6 @@ See the [worked example](references/worked-example.md).
 ## Resources
 
 - [`${CLAUDE_SKILL_DIR}/references/contract-rules.json`](references/contract-rules.json): the rules, with source, spec date and hash.
+- [`${CLAUDE_SKILL_DIR}/references/output-contract.md`](references/output-contract.md): input and report fields.
 - [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): a run on the synthetic fixtures.
 - [Exa API deprecations](https://exa.ai/docs/reference/deprecations.md) and [OpenAPI spec](https://exa.ai/docs/exa-spec.yaml).

@@ -187,3 +187,24 @@ def test_missing_keys_are_named(monkeypatch, capsys):
     assert spend.main([str(PACK), "--fetch-usage", "key_abc123"]) == 2
     err = capsys.readouterr().err
     assert "EXA_API_KEY is not set" in err and "EXA_SERVICE_KEY is not set" in err
+
+
+def test_a_capture_that_stops_early_is_reported_as_incomplete(tmp_path, capsys):
+    wire = Wire((200, {"results": [{"url": "https://example.com"}]}), (429, {"tag": "RATE_LIMIT_EXCEEDED"}))
+    out = tmp_path / "out"
+    requests = plan(tmp_path, *[("/search", {"query": "q"})] * 3)
+    assert capture.main([requests, "--out", str(out), "--max-usd", "1"], wire) == 1
+    summary = json.loads((out / "capture.json").read_text())
+    assert (summary["complete"], summary["saved_calls"], summary["planned_calls"]) == (False, 2, 3)
+    report = auditor.run([out])
+    assert report["verdict"] == "attention" and len(report["calls"]) == 2
+    assert "2 of 3 planned calls saved" in auditor.markdown(report)
+
+
+def test_capture_without_a_key_sends_nothing(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("EXA_API_KEY", raising=False)
+    wire = Wire()
+    requests = plan(tmp_path, ("/search", {"query": "q"}))
+    assert capture.main([requests, "--out", str(tmp_path / "out"), "--max-usd", "1"], wire) == 2
+    assert "EXA_API_KEY is not set" in capsys.readouterr().err and not wire.sent
+    assert not (tmp_path / "out").exists()

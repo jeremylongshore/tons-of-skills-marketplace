@@ -105,7 +105,7 @@ present, the forecast, then every call left out and why. See the
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_exa_spend_reconciler.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_spend_reconciler.py) (9 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (15 tests) cover exact totals, missing costs, stale prices, the forecast and the key secret. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_exa_spend_reconciler.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_spend_reconciler.py) (9 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (17 tests) cover exact totals, missing costs, stale prices, the forecast and the key secret. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real cost or usage response has been read. On 2026-12-25 a made-up key confirmed the usage address answers `401`.
 - **Behavioural evals:** none recorded.
@@ -113,5 +113,6 @@ present, the forecast, then every call left out and why. See the
 ## Resources
 
 - [`${CLAUDE_SKILL_DIR}/references/prices.json`](references/prices.json): list prices, with source and date.
+- [`${CLAUDE_SKILL_DIR}/references/output-contract.md`](references/output-contract.md): input and report fields.
 - [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): a run on the synthetic fixtures.
 - [Exa pricing](https://exa.ai/docs/admin/pricing.md) and [OpenAPI spec](https://exa.ai/docs/exa-spec.yaml).

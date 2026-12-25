@@ -98,12 +98,13 @@ per field that is not accepted, requested against returned records, and schema p
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_exa_agent_run_verifier.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_agent_run_verifier.py) (9 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (15 tests) cover verdicts, field states, stop reasons, field path styles and private values. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_exa_agent_run_verifier.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_agent_run_verifier.py) (9 tests) and [`test_exa_shared_client.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_exa_shared_client.py) (17 tests) cover verdicts, field states, stop reasons, field path styles and private values. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real run has been read, so the format of citation field names is taken from the spec and handled in several styles.
 - **Behavioural evals:** none recorded.
 
 ## Resources
 
+- [`${CLAUDE_SKILL_DIR}/references/output-contract.md`](references/output-contract.md): input and report fields.
 - [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): a run on the synthetic fixtures.
 - [Exa Agent guide](https://exa.ai/docs/agent/quickstart.md) and [OpenAPI spec](https://exa.ai/docs/exa-spec.yaml).

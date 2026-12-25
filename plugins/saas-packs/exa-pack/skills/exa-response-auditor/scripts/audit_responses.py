@@ -162,12 +162,17 @@ def audit_call(call: dict) -> dict:
 
 def run(paths: list[Path]) -> dict:
     files = [f for path in paths for f in (sorted(path.rglob("*.json")) if path.is_dir() else [path])]
-    calls = []
+    calls, incomplete = [], []
     for file in files:
         try:
             if file.stat().st_size > MAX_BYTES:
                 raise ValueError("over 50 MB")
             data = json.loads(file.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("receipt_kind") == "exa-capture":
+                if data.get("complete") is not True:
+                    saved, planned = data.get("saved_calls"), data.get("planned_calls")
+                    incomplete.append(f"{file.parent.name}: {saved} of {planned} planned calls saved"[:200])
+                continue
             if not isinstance(data, dict) or "endpoint" not in data:
                 raise ValueError("not a saved call")
             result = audit_call(data)
@@ -188,7 +193,12 @@ def run(paths: list[Path]) -> dict:
     outcomes = Counter(call["outcome"] for call in calls)
     if not calls or outcomes["unreadable"] == len(calls):
         verdict = "nothing-to-audit"
-    elif outcomes["ok"] + outcomes["no-results"] < len(calls) or states["usable"] < len(rows) or fresh["unconfirmed"]:
+    elif (
+        outcomes["ok"] + outcomes["no-results"] < len(calls)
+        or states["usable"] < len(rows)
+        or fresh["unconfirmed"]
+        or incomplete
+    ):
         verdict = "attention"
     else:
         verdict = "usable"
@@ -199,6 +209,7 @@ def run(paths: list[Path]) -> dict:
         "states": dict(states),
         "freshness": dict(fresh),
         "urls": len(rows),
+        "incomplete_captures": incomplete,
     }
 
 
@@ -217,6 +228,7 @@ def markdown(report: dict) -> str:
         f"**URLs:** {report['urls']} ({tally(report['states'])}).",
         f"**Freshness of usable content:** {tally(report['freshness'])}.",
     ]
+    lines += [f"**Incomplete capture:** {cell(note)}." for note in report["incomplete_captures"]]
     bad = [c for c in report["calls"] if c["outcome"] != "ok"]
     if bad:
         lines += ["", "## Calls", "", "| File | HTTP | Outcome | Detail | Retry |", "| --- | --- | --- | --- | --- |"]
