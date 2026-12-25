@@ -3,8 +3,8 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "984845b1145ed8923a46fffb4991c3c1e8fd5d284e3100e9d582b34c13499b99",
-    "artifact_count": 3288
+    "sha256": "9d581f44f399f43961d6968ab97175e104b8956eca46390333fdb571a82364b1",
+    "artifact_count": 3262
   },
   "rule_order": [
     "G0",
@@ -21,7 +21,7 @@
   "counts": {
     "AUTO-MIGRATE": 0,
     "CERTIFY": 0,
-    "CERTIFY-PENDING-EVIDENCE": 2908,
+    "CERTIFY-PENDING-EVIDENCE": 2882,
     "CERTIFY-UPSTREAM": 0,
     "DEEP-REMEDIATE": 0,
     "QUARANTINE": 380
@@ -16294,183 +16294,7 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-advanced-troubleshooting/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-architecture-variants/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-ci-integration/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-common-errors/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-core-workflow-a/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-core-workflow-b/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-cost-tuning/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-data-handling/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-debug-bundle/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-deploy-integration/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-enterprise-rbac/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-hello-world/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-incident-runbook/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-install-auth/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-known-pitfalls/SKILL.md",
-      "grade": "A",
-      "score": 93,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-load-scale/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-local-dev-loop/SKILL.md",
+      "path": "plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier/SKILL.md",
       "grade": "A",
       "score": 95,
       "diagnostics": [],
@@ -16481,9 +16305,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-migration-deep-dive/SKILL.md",
+      "path": "plugins/saas-packs/exa-pack/skills/exa-contract-auditor/SKILL.md",
       "grade": "A",
-      "score": 96,
+      "score": 98,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -16492,51 +16316,7 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-multi-env-setup/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-observability/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-performance-tuning/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-policy-guardrails/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-prod-checklist/SKILL.md",
+      "path": "plugins/saas-packs/exa-pack/skills/exa-response-auditor/SKILL.md",
       "grade": "A",
       "score": 97,
       "diagnostics": [],
@@ -16547,75 +16327,9 @@
       ]
     },
     {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-rate-limits/SKILL.md",
-      "grade": "A",
-      "score": 96,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-reference-architecture/SKILL.md",
-      "grade": "A",
-      "score": 95,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-reliability-patterns/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-sdk-patterns/SKILL.md",
+      "path": "plugins/saas-packs/exa-pack/skills/exa-spend-reconciler/SKILL.md",
       "grade": "A",
       "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-security-basics/SKILL.md",
-      "grade": "A",
-      "score": 94,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-upgrade-migration/SKILL.md",
-      "grade": "A",
-      "score": 97,
-      "diagnostics": [],
-      "disposition": "CERTIFY-PENDING-EVIDENCE",
-      "gate": "G7",
-      "reason_codes": [
-        "REPRODUCIBLE_EVIDENCE_NOT_RETAINED"
-      ]
-    },
-    {
-      "path": "plugins/saas-packs/exa-pack/skills/exa-webhooks-events/SKILL.md",
-      "grade": "A",
-      "score": 96,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -24534,8 +24248,8 @@
     },
     {
       "path": "plugins/saas-packs/obsidian-pack/skills/obsidian-security-basics/SKILL.md",
-      "grade": "C",
-      "score": 78,
+      "grade": "A",
+      "score": 100,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -31574,8 +31288,8 @@
     },
     {
       "path": "plugins/saas-packs/vercel-pack/skills/vercel-edge-functions/SKILL.md",
-      "grade": "C",
-      "score": 79,
+      "grade": "A",
+      "score": 100,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",

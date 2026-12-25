@@ -6,9 +6,9 @@
   },
   "stats": {
     "totalPlugins": 433,
-    "totalSkills": 2697,
+    "totalSkills": 2671,
     "totalDocs": 25,
-    "totalItems": 3155,
+    "totalItems": 3129,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -527,6 +527,7 @@
       "anthropic-spec",
       "anti-slop",
       "api",
+      "api-audit",
       "api-gateway",
       "api-integration",
       "api-keys",
@@ -1235,7 +1236,6 @@
       "network-policy",
       "networking",
       "neural-networks",
-      "neural-search",
       "neurodivergent",
       "new-tokens",
       "news",
@@ -10289,12 +10289,12 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.21.0",
+      "version": "1.22.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 30,
-      "verificationScore": 92,
+      "verificationScore": 93,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "vercel pack complete vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. flagship+ tier vendor pack. saas-packs vercel deployment edge-functions serverless preview ci-cd hosting next-js jamstack frontend-cloud"
@@ -10338,16 +10338,16 @@
       "slug": "exa-pack",
       "name": "exa-pack",
       "displayName": "exa pack",
-      "description": "Governed Exa operator pack with 30 workflows for Search, Contents, Agent, Monitors, Websets, access, reliability, cost, and security.",
+      "description": "Four Exa operators that check whether results came back, find outdated API fields, explain spend, and verify Agent runs before you rely on them.",
       "category": "saas-packs",
       "keywords": [
         "exa",
-        "neural-search",
-        "semantic-search",
         "web-search",
         "ai-search",
         "retrieval",
-        "embeddings"
+        "api-audit",
+        "cost",
+        "citations"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -10355,15 +10355,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.12.0",
+      "version": "2.0.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 30,
-      "verificationScore": 95,
+      "skillCount": 4,
+      "verificationScore": 97,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "exa pack governed exa operator pack with 30 workflows for search, contents, agent, monitors, websets, access, reliability, cost, and security. saas-packs exa neural-search semantic-search web-search ai-search retrieval embeddings"
+      "searchText": "exa pack four exa operators that check whether results came back, find outdated api fields, explain spend, and verify agent runs before you rely on them. saas-packs exa web-search ai-search retrieval api-audit cost citations"
     },
     {
       "type": "plugin",
@@ -11251,12 +11251,12 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 24,
-      "verificationScore": 91,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "obsidian pack complete obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. flagship tier vendor pack. saas-packs obsidian notes vault plugins markdown knowledge-management pkm"
@@ -33006,663 +33006,83 @@
     },
     {
       "type": "skill",
-      "id": "exa-advanced-troubleshooting",
-      "slug": "exa-advanced-troubleshooting",
-      "name": "exa-advanced-troubleshooting",
-      "description": "Localize complex Exa failures across query planning, retrieval, crawling, synthesis, SDK mapping, queues, and downstream consumption. Use when operating or reviewing this Exa boundary. Trigger with \"Exa advanced troubleshooting\", \"review Exa advanced troubleshooting\", or \"fix Exa advanced troubleshooting\".",
+      "id": "exa-agent-run-verifier",
+      "slug": "exa-agent-run-verifier",
+      "name": "exa-agent-run-verifier",
+      "description": "Verify that a finished Exa Agent run can be used: did it complete or stop at a limit, does the output fit its schema, is every field cited, and did it return as many records as asked. Reads a saved run or gets one by ID; never starts a run. Use when Exa Agent output is about to be relied on, or a run looks short. Trigger with \"can I use this Exa research\", \"did the Exa run finish\" or \"check this agent run\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "exa-pack",
         "category": "saas-packs"
       },
-      "searchText": "exa-advanced-troubleshooting localize complex exa failures across query planning, retrieval, crawling, synthesis, sdk mapping, queues, and downstream consumption. use when operating or reviewing this exa boundary. trigger with \"exa advanced troubleshooting\", \"review exa advanced troubleshooting\", or \"fix exa advanced troubleshooting\". saas-packs read glob grep write edit "
+      "searchText": "exa-agent-run-verifier verify that a finished exa agent run can be used: did it complete or stop at a limit, does the output fit its schema, is every field cited, and did it return as many records as asked. reads a saved run or gets one by id; never starts a run. use when exa agent output is about to be relied on, or a run looks short. trigger with \"can i use this exa research\", \"did the exa run finish\" or \"check this agent run\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "exa-architecture-variants",
-      "slug": "exa-architecture-variants",
-      "name": "exa-architecture-variants",
-      "description": "Choose among direct Search, staged Contents, Answer, Agent, Monitors, Websets, and Batch using explicit latency, verification, volume, and lifecycle criteria. Use when operating or reviewing this Exa boundary. Trigger with \"Exa architecture variants\", \"review Exa architecture variants\", or \"fix Exa architecture variants\".",
+      "id": "exa-contract-auditor",
+      "slug": "exa-contract-auditor",
+      "name": "exa-contract-auditor",
+      "description": "Audit source code and saved requests for Exa search API fields that are removed, ignored, misplaced, deprecated or legacy, and report each by file and line with its replacement. Rules are generated from Exa's OpenAPI spec and dated. Reads files only: no key, no network, no edits. Use when upgrading an Exa integration, reviewing code that calls Exa, or finding out why a parameter has no effect. Trigger with \"is our Exa code out of date\", \"why is this Exa parameter ignored\" or \"check before the Exa upgrade\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "exa-pack",
         "category": "saas-packs"
       },
-      "searchText": "exa-architecture-variants choose among direct search, staged contents, answer, agent, monitors, websets, and batch using explicit latency, verification, volume, and lifecycle criteria. use when operating or reviewing this exa boundary. trigger with \"exa architecture variants\", \"review exa architecture variants\", or \"fix exa architecture variants\". saas-packs read glob grep write edit "
+      "searchText": "exa-contract-auditor audit source code and saved requests for exa search api fields that are removed, ignored, misplaced, deprecated or legacy, and report each by file and line with its replacement. rules are generated from exa's openapi spec and dated. reads files only: no key, no network, no edits. use when upgrading an exa integration, reviewing code that calls exa, or finding out why a parameter has no effect. trigger with \"is our exa code out of date\", \"why is this exa parameter ignored\" or \"check before the exa upgrade\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "exa-ci-integration",
-      "slug": "exa-ci-integration",
-      "name": "exa-ci-integration",
-      "description": "Add deterministic Exa contract checks to CI while keeping live credentials, spend, and volatile web results out of ordinary pull requests. Use when operating or reviewing this Exa boundary. Trigger with \"Exa ci integration\", \"review Exa ci integration\", or \"fix Exa ci integration\".",
+      "id": "exa-response-auditor",
+      "slug": "exa-response-auditor",
+      "name": "exa-response-auditor",
+      "description": "Audit saved Exa search and contents calls to find which pages really came back. Reports each URL as usable, failed, empty or missing, says whether content was live or cached, and catches throttle notices and HTML pages that arrive as success. Reads files; an optional capture spends money under a set ceiling. Use when answers cite dead or empty pages, results look thin, or freshness matters. Trigger with \"check these Exa results\", \"why are Exa results empty\" or \"is this Exa content current\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "exa-pack",
         "category": "saas-packs"
       },
-      "searchText": "exa-ci-integration add deterministic exa contract checks to ci while keeping live credentials, spend, and volatile web results out of ordinary pull requests. use when operating or reviewing this exa boundary. trigger with \"exa ci integration\", \"review exa ci integration\", or \"fix exa ci integration\". saas-packs read glob grep write edit "
+      "searchText": "exa-response-auditor audit saved exa search and contents calls to find which pages really came back. reports each url as usable, failed, empty or missing, says whether content was live or cached, and catches throttle notices and html pages that arrive as success. reads files; an optional capture spends money under a set ceiling. use when answers cite dead or empty pages, results look thin, or freshness matters. trigger with \"check these exa results\", \"why are exa results empty\" or \"is this exa content current\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "exa-common-errors",
-      "slug": "exa-common-errors",
-      "name": "exa-common-errors",
-      "description": "Classify Exa failures by HTTP status, error tag, endpoint, and per-item crawl status before deciding whether to repair, retry, or escalate. Use when operating or reviewing this Exa boundary. Trigger with \"Exa common errors\", \"review Exa common errors\", or \"fix Exa common errors\".",
+      "id": "exa-spend-reconciler",
+      "slug": "exa-spend-reconciler",
+      "name": "exa-spend-reconciler",
+      "description": "Add up what Exa calls cost by endpoint and search type, and forecast a larger volume. Keeps three figures apart: published list price, the estimate in each response, and billed usage. Reads saved calls; billed usage needs a service key and is free to read. Use when an Exa bill is higher than expected, when setting a budget, or before scaling up. Trigger with \"why is the Exa bill high\", \"what will this cost at 50,000 searches\" or \"break down our Exa spend\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "exa-pack",
         "category": "saas-packs"
       },
-      "searchText": "exa-common-errors classify exa failures by http status, error tag, endpoint, and per-item crawl status before deciding whether to repair, retry, or escalate. use when operating or reviewing this exa boundary. trigger with \"exa common errors\", \"review exa common errors\", or \"fix exa common errors\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-core-workflow-a",
-      "slug": "exa-core-workflow-a",
-      "name": "exa-core-workflow-a",
-      "description": "Operate Search and Contents as an explicit two-stage retrieval workflow with bounded context, freshness, and cost. Use when operating or reviewing this Exa boundary. Trigger with \"Exa core workflow a\", \"review Exa core workflow a\", or \"fix Exa core workflow a\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-core-workflow-a operate search and contents as an explicit two-stage retrieval workflow with bounded context, freshness, and cost. use when operating or reviewing this exa boundary. trigger with \"exa core workflow a\", \"review exa core workflow a\", or \"fix exa core workflow a\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-core-workflow-b",
-      "slug": "exa-core-workflow-b",
-      "name": "exa-core-workflow-b",
-      "description": "Run asynchronous Exa Agent research with a bounded schema, effort, terminal-state policy, citations, and cleanup decision. Use when operating or reviewing this Exa boundary. Trigger with \"Exa core workflow b\", \"review Exa core workflow b\", or \"fix Exa core workflow b\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-core-workflow-b run asynchronous exa agent research with a bounded schema, effort, terminal-state policy, citations, and cleanup decision. use when operating or reviewing this exa boundary. trigger with \"exa core workflow b\", \"review exa core workflow b\", or \"fix exa core workflow b\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-cost-tuning",
-      "slug": "exa-cost-tuning",
-      "name": "exa-cost-tuning",
-      "description": "Control Exa spend through endpoint selection, bounded result and content work, per-key budgets, and response-derived cost evidence. Use when operating or reviewing this Exa boundary. Trigger with \"Exa cost tuning\", \"review Exa cost tuning\", or \"fix Exa cost tuning\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-cost-tuning control exa spend through endpoint selection, bounded result and content work, per-key budgets, and response-derived cost evidence. use when operating or reviewing this exa boundary. trigger with \"exa cost tuning\", \"review exa cost tuning\", or \"fix exa cost tuning\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-data-handling",
-      "slug": "exa-data-handling",
-      "name": "exa-data-handling",
-      "description": "Govern queries, public-web retrieval, generated summaries, citations, and downstream copies across their full retention lifecycle. Use when operating or reviewing this Exa boundary. Trigger with \"Exa data handling\", \"review Exa data handling\", or \"fix Exa data handling\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-data-handling govern queries, public-web retrieval, generated summaries, citations, and downstream copies across their full retention lifecycle. use when operating or reviewing this exa boundary. trigger with \"exa data handling\", \"review exa data handling\", or \"fix exa data handling\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-debug-bundle",
-      "slug": "exa-debug-bundle",
-      "name": "exa-debug-bundle",
-      "description": "Produce a minimal Exa diagnostic bundle that preserves reproducibility without exposing credentials, queries, retrieved content, or customer data. Use when operating or reviewing this Exa boundary. Trigger with \"Exa debug bundle\", \"review Exa debug bundle\", or \"fix Exa debug bundle\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-debug-bundle produce a minimal exa diagnostic bundle that preserves reproducibility without exposing credentials, queries, retrieved content, or customer data. use when operating or reviewing this exa boundary. trigger with \"exa debug bundle\", \"review exa debug bundle\", or \"fix exa debug bundle\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-deploy-integration",
-      "slug": "exa-deploy-integration",
-      "name": "exa-deploy-integration",
-      "description": "Deploy an Exa integration with server-side credentials, bounded concurrency, canary controls, and explicit rollback of scheduled work. Use when operating or reviewing this Exa boundary. Trigger with \"Exa deploy integration\", \"review Exa deploy integration\", or \"fix Exa deploy integration\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-deploy-integration deploy an exa integration with server-side credentials, bounded concurrency, canary controls, and explicit rollback of scheduled work. use when operating or reviewing this exa boundary. trigger with \"exa deploy integration\", \"review exa deploy integration\", or \"fix exa deploy integration\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-enterprise-rbac",
-      "slug": "exa-enterprise-rbac",
-      "name": "exa-enterprise-rbac",
-      "description": "Govern Exa membership, API and service keys, team budgets, MCP OAuth, and enterprise managed authorization through least privilege and revocation evidence. Use when operating or reviewing this Exa boundary. Trigger with \"Exa enterprise rbac\", \"review Exa enterprise rbac\", or \"fix Exa enterprise rbac\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-enterprise-rbac govern exa membership, api and service keys, team budgets, mcp oauth, and enterprise managed authorization through least privilege and revocation evidence. use when operating or reviewing this exa boundary. trigger with \"exa enterprise rbac\", \"review exa enterprise rbac\", or \"fix exa enterprise rbac\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-hello-world",
-      "slug": "exa-hello-world",
-      "name": "exa-hello-world",
-      "description": "Prove a new Exa Search integration with a bounded synthetic query and content-free assertions. Use when operating or reviewing this Exa boundary. Trigger with \"Exa hello world\", \"review Exa hello world\", or \"fix Exa hello world\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-hello-world prove a new exa search integration with a bounded synthetic query and content-free assertions. use when operating or reviewing this exa boundary. trigger with \"exa hello world\", \"review exa hello world\", or \"fix exa hello world\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-incident-runbook",
-      "slug": "exa-incident-runbook",
-      "name": "exa-incident-runbook",
-      "description": "Contain Exa credential, data, cost, capacity, or correctness incidents while preserving safe evidence and vendor request IDs. Use when operating or reviewing this Exa boundary. Trigger with \"Exa incident runbook\", \"review Exa incident runbook\", or \"fix Exa incident runbook\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-incident-runbook contain exa credential, data, cost, capacity, or correctness incidents while preserving safe evidence and vendor request ids. use when operating or reviewing this exa boundary. trigger with \"exa incident runbook\", \"review exa incident runbook\", or \"fix exa incident runbook\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-install-auth",
-      "slug": "exa-install-auth",
-      "name": "exa-install-auth",
-      "description": "Configure an Exa client without leaking credentials or mixing API-key, MCP OAuth, enterprise managed authorization, and payment-protocol trust models. Use when operating or reviewing this Exa boundary. Trigger with \"Exa install auth\", \"review Exa install auth\", or \"fix Exa install auth\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-install-auth configure an exa client without leaking credentials or mixing api-key, mcp oauth, enterprise managed authorization, and payment-protocol trust models. use when operating or reviewing this exa boundary. trigger with \"exa install auth\", \"review exa install auth\", or \"fix exa install auth\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-known-pitfalls",
-      "slug": "exa-known-pitfalls",
-      "name": "exa-known-pitfalls",
-      "description": "Audit an Exa integration for stale search types, unsafe secrets, ignored partial failures, unbounded content work, weak citations, and orphaned asynchronous resources. Use when operating or reviewing this Exa boundary. Trigger with \"Exa known pitfalls\", \"review Exa known pitfalls\", or \"fix Exa known pitfalls\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-known-pitfalls audit an exa integration for stale search types, unsafe secrets, ignored partial failures, unbounded content work, weak citations, and orphaned asynchronous resources. use when operating or reviewing this exa boundary. trigger with \"exa known pitfalls\", \"review exa known pitfalls\", or \"fix exa known pitfalls\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-load-scale",
-      "slug": "exa-load-scale",
-      "name": "exa-load-scale",
-      "description": "Validate Exa capacity with synthetic workload models, endpoint-specific budgets, bounded queues, and stop conditions. Use when operating or reviewing this Exa boundary. Trigger with \"Exa load scale\", \"review Exa load scale\", or \"fix Exa load scale\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-load-scale validate exa capacity with synthetic workload models, endpoint-specific budgets, bounded queues, and stop conditions. use when operating or reviewing this exa boundary. trigger with \"exa load scale\", \"review exa load scale\", or \"fix exa load scale\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-local-dev-loop",
-      "slug": "exa-local-dev-loop",
-      "name": "exa-local-dev-loop",
-      "description": "Build and test an Exa adapter locally using schema fixtures, recorded content-free envelopes, and an explicit opt-in live lane. Use when operating or reviewing this Exa boundary. Trigger with \"Exa local dev loop\", \"review Exa local dev loop\", or \"fix Exa local dev loop\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-local-dev-loop build and test an exa adapter locally using schema fixtures, recorded content-free envelopes, and an explicit opt-in live lane. use when operating or reviewing this exa boundary. trigger with \"exa local dev loop\", \"review exa local dev loop\", or \"fix exa local dev loop\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-migration-deep-dive",
-      "slug": "exa-migration-deep-dive",
-      "name": "exa-migration-deep-dive",
-      "description": "Migrate a legacy web-search integration to Exa through semantic, filter, freshness, relevance, cost, and rollback comparisons. Use when operating or reviewing this Exa boundary. Trigger with \"Exa migration deep dive\", \"review Exa migration deep dive\", or \"fix Exa migration deep dive\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-migration-deep-dive migrate a legacy web-search integration to exa through semantic, filter, freshness, relevance, cost, and rollback comparisons. use when operating or reviewing this exa boundary. trigger with \"exa migration deep dive\", \"review exa migration deep dive\", or \"fix exa migration deep dive\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-multi-env-setup",
-      "slug": "exa-multi-env-setup",
-      "name": "exa-multi-env-setup",
-      "description": "Separate Exa development, staging, and production credentials, budgets, schedules, data, and observability. Use when operating or reviewing this Exa boundary. Trigger with \"Exa multi env setup\", \"review Exa multi env setup\", or \"fix Exa multi env setup\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-multi-env-setup separate exa development, staging, and production credentials, budgets, schedules, data, and observability. use when operating or reviewing this exa boundary. trigger with \"exa multi env setup\", \"review exa multi env setup\", or \"fix exa multi env setup\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-observability",
-      "slug": "exa-observability",
-      "name": "exa-observability",
-      "description": "Instrument Exa calls with content-free metrics, traces, cost, and asynchronous lifecycle signals that support diagnosis without logging retrieved text. Use when operating or reviewing this Exa boundary. Trigger with \"Exa observability\", \"review Exa observability\", or \"fix Exa observability\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-observability instrument exa calls with content-free metrics, traces, cost, and asynchronous lifecycle signals that support diagnosis without logging retrieved text. use when operating or reviewing this exa boundary. trigger with \"exa observability\", \"review exa observability\", or \"fix exa observability\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-performance-tuning",
-      "slug": "exa-performance-tuning",
-      "name": "exa-performance-tuning",
-      "description": "Tune Exa search type, content mode, freshness, result count, and concurrency against measured latency and retrieval quality. Use when operating or reviewing this Exa boundary. Trigger with \"Exa performance tuning\", \"review Exa performance tuning\", or \"fix Exa performance tuning\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-performance-tuning tune exa search type, content mode, freshness, result count, and concurrency against measured latency and retrieval quality. use when operating or reviewing this exa boundary. trigger with \"exa performance tuning\", \"review exa performance tuning\", or \"fix exa performance tuning\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-policy-guardrails",
-      "slug": "exa-policy-guardrails",
-      "name": "exa-policy-guardrails",
-      "description": "Enforce query, domain, moderation, freshness, content, and downstream-use policy before and after Exa retrieval. Use when operating or reviewing this Exa boundary. Trigger with \"Exa policy guardrails\", \"review Exa policy guardrails\", or \"fix Exa policy guardrails\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-policy-guardrails enforce query, domain, moderation, freshness, content, and downstream-use policy before and after exa retrieval. use when operating or reviewing this exa boundary. trigger with \"exa policy guardrails\", \"review exa policy guardrails\", or \"fix exa policy guardrails\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-prod-checklist",
-      "slug": "exa-prod-checklist",
-      "name": "exa-prod-checklist",
-      "description": "Gate an Exa-backed service on contract, security, cost, reliability, observability, and rollback evidence. Use when operating or reviewing this Exa boundary. Trigger with \"Exa prod checklist\", \"review Exa prod checklist\", or \"fix Exa prod checklist\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-prod-checklist gate an exa-backed service on contract, security, cost, reliability, observability, and rollback evidence. use when operating or reviewing this exa boundary. trigger with \"exa prod checklist\", \"review exa prod checklist\", or \"fix exa prod checklist\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-rate-limits",
-      "slug": "exa-rate-limits",
-      "name": "exa-rate-limits",
-      "description": "Budget Exa throughput per endpoint and distinguish caller rate limiting from vendor overload and billing exhaustion. Use when operating or reviewing this Exa boundary. Trigger with \"Exa rate limits\", \"review Exa rate limits\", or \"fix Exa rate limits\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-rate-limits budget exa throughput per endpoint and distinguish caller rate limiting from vendor overload and billing exhaustion. use when operating or reviewing this exa boundary. trigger with \"exa rate limits\", \"review exa rate limits\", or \"fix exa rate limits\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-reference-architecture",
-      "slug": "exa-reference-architecture",
-      "name": "exa-reference-architecture",
-      "description": "Design an Exa architecture that separates query policy, retrieval, content handling, asynchronous state, citations, and evidence. Use when operating or reviewing this Exa boundary. Trigger with \"Exa reference architecture\", \"review Exa reference architecture\", or \"fix Exa reference architecture\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-reference-architecture design an exa architecture that separates query policy, retrieval, content handling, asynchronous state, citations, and evidence. use when operating or reviewing this exa boundary. trigger with \"exa reference architecture\", \"review exa reference architecture\", or \"fix exa reference architecture\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-reliability-patterns",
-      "slug": "exa-reliability-patterns",
-      "name": "exa-reliability-patterns",
-      "description": "Design bounded Exa retries, deadlines, partial-result behavior, and tested fallbacks by endpoint and failure class. Use when operating or reviewing this Exa boundary. Trigger with \"Exa reliability patterns\", \"review Exa reliability patterns\", or \"fix Exa reliability patterns\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-reliability-patterns design bounded exa retries, deadlines, partial-result behavior, and tested fallbacks by endpoint and failure class. use when operating or reviewing this exa boundary. trigger with \"exa reliability patterns\", \"review exa reliability patterns\", or \"fix exa reliability patterns\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-sdk-patterns",
-      "slug": "exa-sdk-patterns",
-      "name": "exa-sdk-patterns",
-      "description": "Isolate exa-js or exa-py behind an application-owned adapter that preserves current request semantics and safe evidence. Use when operating or reviewing this Exa boundary. Trigger with \"Exa sdk patterns\", \"review Exa sdk patterns\", or \"fix Exa sdk patterns\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-sdk-patterns isolate exa-js or exa-py behind an application-owned adapter that preserves current request semantics and safe evidence. use when operating or reviewing this exa boundary. trigger with \"exa sdk patterns\", \"review exa sdk patterns\", or \"fix exa sdk patterns\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-security-basics",
-      "slug": "exa-security-basics",
-      "name": "exa-security-basics",
-      "description": "Threat-model Exa credentials, query intent, retrieved web content, generated output, and retained operational evidence as separate trust boundaries. Use when operating or reviewing this Exa boundary. Trigger with \"Exa security basics\", \"review Exa security basics\", or \"fix Exa security basics\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-security-basics threat-model exa credentials, query intent, retrieved web content, generated output, and retained operational evidence as separate trust boundaries. use when operating or reviewing this exa boundary. trigger with \"exa security basics\", \"review exa security basics\", or \"fix exa security basics\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-upgrade-migration",
-      "slug": "exa-upgrade-migration",
-      "name": "exa-upgrade-migration",
-      "description": "Upgrade Exa SDK or API usage through a contract inventory, fixture diff, canary, and reversible dependency change. Use when operating or reviewing this Exa boundary. Trigger with \"Exa upgrade migration\", \"review Exa upgrade migration\", or \"fix Exa upgrade migration\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-upgrade-migration upgrade exa sdk or api usage through a contract inventory, fixture diff, canary, and reversible dependency change. use when operating or reviewing this exa boundary. trigger with \"exa upgrade migration\", \"review exa upgrade migration\", or \"fix exa upgrade migration\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "exa-webhooks-events",
-      "slug": "exa-webhooks-events",
-      "name": "exa-webhooks-events",
-      "description": "Receive Exa Monitor events through verified signatures, replay resistance, deduplication, and fast acknowledgment. Use when operating or reviewing this Exa boundary. Trigger with \"Exa webhooks events\", \"review Exa webhooks events\", or \"fix Exa webhooks events\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "exa-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "exa-webhooks-events receive exa monitor events through verified signatures, replay resistance, deduplication, and fast acknowledgment. use when operating or reviewing this exa boundary. trigger with \"exa webhooks events\", \"review exa webhooks events\", or \"fix exa webhooks events\". saas-packs read glob grep write edit "
+      "searchText": "exa-spend-reconciler add up what exa calls cost by endpoint and search type, and forecast a larger volume. keeps three figures apart: published list price, the estimate in each response, and billed usage. reads saved calls; billed usage needs a service key and is free to read. use when an exa bill is higher than expected, when setting a budget, or before scaling up. trigger with \"why is the exa bill high\", \"what will this cost at 50,000 searches\" or \"break down our exa spend\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
@@ -53378,7 +52798,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53398,7 +52818,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53422,7 +52842,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53444,7 +52864,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53467,7 +52887,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53487,7 +52907,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53509,7 +52929,7 @@
         "Write"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53531,7 +52951,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53551,7 +52971,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53573,7 +52993,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53593,7 +53013,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53618,7 +53038,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53644,7 +53064,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53666,7 +53086,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53688,7 +53108,7 @@
         "Bash(ln:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53709,7 +53129,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53731,7 +53151,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53751,7 +53171,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53792,7 +53212,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53811,7 +53231,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53832,7 +53252,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53850,15 +53270,16 @@
         "Read",
         "Write",
         "Edit",
+        "Bash(npm:*)",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
       },
-      "searchText": "obsidian-security-basics implement secure obsidian plugin development practices. covers credential storage, input validation, xss prevention, network security, uri handler safety, and electron security. use when handling user data, storing api keys, making network requests, or preparing for community plugin submission. trigger with phrases like \"obsidian security\", \"secure obsidian plugin\", \"obsidian data protection\", \"obsidian privacy\", \"obsidian api key storage\". saas-packs read write edit grep "
+      "searchText": "obsidian-security-basics implement secure obsidian plugin development practices. covers credential storage, input validation, xss prevention, network security, uri handler safety, and electron security. use when handling user data, storing api keys, making network requests, or preparing for community plugin submission. trigger with phrases like \"obsidian security\", \"secure obsidian plugin\", \"obsidian data protection\", \"obsidian privacy\", \"obsidian api key storage\". saas-packs read write edit bash(npm:*) grep "
     },
     {
       "type": "skill",
@@ -53875,7 +53296,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53895,7 +53316,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -72480,7 +71901,7 @@
         "Bash(jq:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72501,7 +71922,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72523,7 +71944,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72544,7 +71965,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72567,7 +71988,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72587,7 +72008,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72610,7 +72031,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72632,7 +72053,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72656,7 +72077,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72668,7 +72089,7 @@
       "id": "vercel-edge-functions",
       "slug": "vercel-edge-functions",
       "name": "vercel-edge-functions",
-      "description": "Build and deploy Vercel Edge Functions for ultra-low latency at the edge. Use when creating API routes with minimal latency, geolocation-based routing, A/B testing, or authentication at the edge. Trigger with phrases like \"vercel edge function\", \"vercel edge runtime\", \"deploy edge function\", \"vercel middleware\", \"@vercel/edge\".",
+      "description": "Build, migrate and debug low-latency Vercel functions and middleware, including existing Edge Functions. Use when choosing between the Edge and Node.js runtimes, routing by country, running A/B tests, or checking sign-in before the cache. Trigger with phrases like \"vercel edge function\", \"vercel edge runtime\", \"deploy edge function\", \"vercel middleware\", \"@vercel/edge\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
@@ -72679,12 +72100,12 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
       },
-      "searchText": "vercel-edge-functions build and deploy vercel edge functions for ultra-low latency at the edge. use when creating api routes with minimal latency, geolocation-based routing, a/b testing, or authentication at the edge. trigger with phrases like \"vercel edge function\", \"vercel edge runtime\", \"deploy edge function\", \"vercel middleware\", \"@vercel/edge\". saas-packs read write edit bash(vercel:*) bash(npm:*) grep "
+      "searchText": "vercel-edge-functions build, migrate and debug low-latency vercel functions and middleware, including existing edge functions. use when choosing between the edge and node.js runtimes, routing by country, running a/b tests, or checking sign-in before the cache. trigger with phrases like \"vercel edge function\", \"vercel edge runtime\", \"deploy edge function\", \"vercel middleware\", \"@vercel/edge\". saas-packs read write edit bash(vercel:*) bash(npm:*) grep "
     },
     {
       "type": "skill",
@@ -72700,7 +72121,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72724,7 +72145,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72745,7 +72166,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72769,7 +72190,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72788,7 +72209,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72811,7 +72232,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72835,7 +72256,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72858,7 +72279,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72879,7 +72300,7 @@
         "Bash(vercel:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72901,7 +72322,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72923,7 +72344,7 @@
         "Bash(npx:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72945,7 +72366,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72966,7 +72387,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -72986,7 +72407,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73007,7 +72428,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73027,7 +72448,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73047,7 +72468,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73069,7 +72490,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73093,7 +72514,7 @@
         "Bash(git:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
@@ -73114,7 +72535,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.21.0",
+      "version": "1.22.0",
       "parentPlugin": {
         "name": "vercel-pack",
         "category": "saas-packs"
