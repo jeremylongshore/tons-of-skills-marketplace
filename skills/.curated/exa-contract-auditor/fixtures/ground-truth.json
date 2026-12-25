@@ -52,25 +52,25 @@
       "category = \"tweet\""
     ],
     [
-      "client.ts",
+      "client.js",
       8,
       "deprecated",
       "livecrawl"
     ],
     [
-      "client.ts",
+      "client.js",
       8,
       "conflict",
       "livecrawl with maxAgeHours"
     ],
     [
-      "client.ts",
+      "client.js",
       12,
       "removed",
       "/research"
     ],
     [
-      "client.ts",
+      "client.js",
       16,
       "ignored",
       "contents.highlights.highlightsPerUrl"

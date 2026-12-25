@@ -90,7 +90,7 @@ Compare the function with the [runtime limits](references/runtime-limits.md) bef
 ```bash
 npm run build
 vercel deploy
-vercel logs <preview-url>
+vercel logs my-app-preview.vercel.app
 ```
 
 Request each changed route on the preview URL. Confirm the status, the headers and one case that must be refused. Promote only after those pass.

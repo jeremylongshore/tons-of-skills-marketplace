@@ -10867,7 +10867,7 @@
         "docs/ONE-PAGER.md",
         "docs/PRD.md",
         "eval-spec.yaml",
-        "fixtures/client.ts",
+        "fixtures/client.js",
         "fixtures/ground-truth.json",
         "fixtures/saved-call.json",
         "fixtures/search_service.py",

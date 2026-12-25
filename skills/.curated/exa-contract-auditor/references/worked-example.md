@@ -17,14 +17,14 @@ Exit code 1. Output:
 
 | Status | Where | Uses | Do instead | Read by |
 | --- | --- | --- | --- | --- |
-| removed | fixtures/client.ts:12 | /research | /agent/runs, or /search with type deep | pattern |
+| removed | fixtures/client.js:12 | /research | /agent/runs, or /search with type deep | pattern |
 | removed | fixtures/search_service.py:23 | category = "tweet" | remove it; the request returns HTTP 400 | parsed |
-| conflict | fixtures/client.ts:8 | livecrawl with maxAgeHours | keep maxAgeHours only | pattern |
-| ignored | fixtures/client.ts:16 | contents.highlights.highlightsPerUrl | remove it | pattern |
+| conflict | fixtures/client.js:8 | livecrawl with maxAgeHours | keep maxAgeHours only | pattern |
+| ignored | fixtures/client.js:16 | contents.highlights.highlightsPerUrl | remove it | pattern |
 | ignored | fixtures/search_service.py:14 | startCrawlDate | remove it | parsed |
 | ignored | fixtures/search_service.py:23 | useAutoprompt | remove it | parsed |
 | misplaced | fixtures/search_service.py:18 | contents.subpages | send it to /contents with the result URLs | parsed |
-| deprecated | fixtures/client.ts:8 | livecrawl | maxAgeHours | pattern |
+| deprecated | fixtures/client.js:8 | livecrawl | maxAgeHours | pattern |
 | deprecated | fixtures/search_service.py:14 | includeText | remove it | parsed |
 | deprecated | fixtures/search_service.py:18 | contents.highlights.numSentences | maxCharacters | parsed |
 | deprecated | fixtures/search_service.py:19 | response.resolvedSearchType | do not branch on it | parsed |
