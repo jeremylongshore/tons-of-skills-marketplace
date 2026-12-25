@@ -96,9 +96,7 @@ class ExaPackContractTest(unittest.TestCase):
         self.assertEqual(30, len(self.skill_files))
         self.assertIn("Exa", self.manifest["description"])
 
-        marketplace = json.loads(
-            (ROOT / ".claude-plugin" / "marketplace.extended.json").read_text()
-        )
+        marketplace = json.loads((ROOT / ".claude-plugin" / "marketplace.extended.json").read_text())
         entry = next(item for item in marketplace["plugins"] if item["name"] == "exa-pack")
         self.assertEqual("1.12.0", entry["version"])
         self.assertEqual(30, entry["components"]["skills"])
@@ -107,8 +105,8 @@ class ExaPackContractTest(unittest.TestCase):
     def test_stale_contracts_do_not_return(self) -> None:
         markdown = "\n".join(path.read_text() for path in PACK.rglob("*.md"))
         for stale in (
-            '!`npm list exa-js',
-            '!`node --version',
+            "!`npm list exa-js",
+            "!`node --version",
             '-H "x-api-key:',
             'type: "neural"',
             "10 QPS default",

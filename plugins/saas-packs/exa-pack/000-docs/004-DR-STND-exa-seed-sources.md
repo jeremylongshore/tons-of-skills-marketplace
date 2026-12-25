@@ -17,7 +17,7 @@ the answer a correct run must reach.
 | `fixtures/contract/` | small Python, TypeScript and JSON files | 12 findings: 2 removed, 3 ignored, 4 deprecated, 2 legacy, 1 misplaced; plus 3 valid lines that must not be flagged, including `x-api-key` | none (from the spec) |
 | `fixtures/spend/` | response log and a usage export | exact totals for list price, estimate and billed, which differ on purpose; 3 rows without cost | `costDollars` sub-fields by type; usage lag |
 | `fixtures/admin/` | key list and usage responses | a fake secret in `id` and `api_key_id` that must never be written | whether live responses match |
-| `fixtures/agent/` | completed runs | 1 clean, 1 stopped by budget though "completed", 1 field without a citation, 1 citation not in the sources | stop-reason values seen live |
+| `fixtures/agent/` | completed runs | 1 clean, 1 stopped by budget though "completed", 1 with six fields in known states, 1 failed | stop-reason values seen live |
 
 ## 2. Public datasets (tier 2, cited)
 

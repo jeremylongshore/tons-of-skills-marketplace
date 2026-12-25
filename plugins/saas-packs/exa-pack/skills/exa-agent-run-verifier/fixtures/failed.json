@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "id": "agent_run_failed",
+  "object": "agent_run",
+  "status": "failed",
+  "stopReason": "error",
+  "request": {
+    "query": "synthetic",
+    "effort": "low",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "companies"
+      ],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "employees"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "employees": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "error": null,
+  "output": {
+    "text": "SYNTHETIC PRIVATE VALUE",
+    "structured": null,
+    "grounding": []
+  },
+  "costDollars": {
+    "total": 0.025
+  }
+}

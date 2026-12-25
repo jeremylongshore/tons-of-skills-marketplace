@@ -101,8 +101,8 @@ an eval spec with positive, negative, edge and adversarial cases.
 
 - **Trigger:** "can I use this research", "did the run finish or run out of budget".
 - **Evidence read:** saved Agent run JSON and its output schema, or a GET by run ID.
-- **Scripts:** schema check, stop reason, fields without a citation, citations missing from the run's
-  sources, records requested against returned, cost against cap.
+- **Scripts:** schema check, stop reason, fields without a usable citation, low reported confidence,
+  records requested against returned, cost against cap.
 - **Output:** accept, partial or reject per field. It says a citation exists; it does not say the
   claim is true.
 - **Authority boundary:** never starts a run.
