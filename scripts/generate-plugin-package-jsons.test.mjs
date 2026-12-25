@@ -98,6 +98,7 @@ const expectedManagedMirrorDirectories = [
   'plugins/productivity/schedule-after-usage-reset',
   'plugins/productivity/skyvern',
   'plugins/security/hol-guard',
+  'plugins/security/patchlabs',
   'plugins/testing/cli-ux-tester',
   'plugins/testing/kobiton-automate',
 ];
@@ -352,7 +353,7 @@ test('no tracked mirror manifest declares an install lifecycle script', () => {
   assert.deepEqual(offenders, []);
 });
 
-test('current source-owned package census has exactly 37 managed and 5 upstream manifests', () => {
+test('current source-owned package census has exactly 38 managed and 5 upstream manifests', () => {
   const rows = sourcePackageRows(repositoryRoot);
   const managed = rows
     .filter((row) => isRepositoryGeneratedTrackingManifest(row.package, row.directory))
@@ -361,7 +362,7 @@ test('current source-owned package census has exactly 37 managed and 5 upstream 
     .filter((row) => !isRepositoryGeneratedTrackingManifest(row.package, row.directory))
     .map((row) => row.directory);
 
-  assert.equal(rows.length, 42);
+  assert.equal(rows.length, 43);
   assert.deepEqual(managed, expectedManagedMirrorDirectories);
   assert.deepEqual(upstream, expectedUpstreamMirrorDirectories);
 });

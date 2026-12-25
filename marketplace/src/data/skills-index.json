@@ -22551,6 +22551,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "patchlabs-leak-check",
+      "name": "patchlabs-leak-check",
+      "description": "Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security. Trigger with \"does my app leak data\", \"check my RLS\", \"is my Lovable app secure\", \"Supabase security check\".",
+      "version": "0.3.1",
+      "category": "security",
+      "parentPlugin": "patchlabs",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "pave",
       "name": "pave",
       "description": "Platform engineer — developer experience, golden paths, service catalogs, and local dev environments.",
@@ -32355,7 +32367,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2696,
+  "count": 2697,
   "categories": [
     "ai-agency",
     "ai-ml",

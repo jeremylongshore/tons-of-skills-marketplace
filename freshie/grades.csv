@@ -1291,7 +1291,7 @@ plugins/saas-packs/finta-pack/skills/finta-hello-world,A,93
 plugins/saas-packs/finta-pack/skills/finta-install-auth,A,94
 plugins/saas-packs/finta-pack/skills/finta-local-dev-loop,A,91
 plugins/saas-packs/finta-pack/skills/finta-performance-tuning,A,90
-plugins/saas-packs/finta-pack/skills/finta-prod-checklist,A,92
+plugins/saas-packs/finta-pack/skills/finta-prod-checklist,A,91
 plugins/saas-packs/finta-pack/skills/finta-rate-limits,B,89
 plugins/saas-packs/finta-pack/skills/finta-reference-architecture,A,91
 plugins/saas-packs/finta-pack/skills/finta-sdk-patterns,A,95
@@ -2699,6 +2699,7 @@ plugins/security/hol-guard/skills/hol-guard,A,90
 plugins/security/hol-guard/skills/plugin-scanner,A,90
 plugins/security/input-validation-scanner/skills/scanning-input-validation-practices,A,99
 plugins/security/owasp-compliance-checker/skills/checking-owasp-compliance,A,98
+plugins/security/patchlabs/skills/patchlabs-leak-check,A,92
 plugins/security/pci-dss-validator/skills/validating-pci-dss-compliance,A,97
 plugins/security/penetration-tester/skills/analyzing-tls-config,A,94
 plugins/security/penetration-tester/skills/auditing-cors-policy,A,93

@@ -154,6 +154,7 @@
     "plugins/productivity/skyvern/**",
     "plugins/saas-packs/coreweave-pack/**",
     "plugins/security/hol-guard/**",
+    "plugins/security/patchlabs/**",
     "plugins/testing/cli-ux-tester/**",
     "plugins/testing/kobiton-automate/**",
     // >>> END sync-lint-ignores <<<

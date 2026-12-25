@@ -1,0 +1,22 @@
+{
+  "synced_from": {
+    "repo": "manra399/patchlabs-claude-plugin",
+    "path": "plugins/patchlabs",
+    "branch": "main"
+  },
+  "last_sync": "2026-12-24T11:29:32.208Z",
+  "author": {
+    "name": "PatchLabs",
+    "github": "manra399",
+    "email": "manraj@patchlabs.dev"
+  },
+  "license": "Apache-2.0",
+  "files_synced": 5,
+  "files": [
+    ".claude-plugin/plugin.json",
+    "LICENSE",
+    "README.md",
+    "skills/patchlabs-leak-check/SKILL.md",
+    "skills/patchlabs-leak-check/references/fixes.md"
+  ]
+}
