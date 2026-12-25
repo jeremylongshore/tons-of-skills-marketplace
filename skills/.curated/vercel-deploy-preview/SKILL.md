@@ -5,7 +5,7 @@ description: >-
   variables and access protection. Use when a pull request needs a shareable test URL. Trigger with
   "vercel preview url", "deploy preview", "vercel pr preview".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(curl:*), Bash(git:*), Grep
-version: 1.21.0
+version: 1.22.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "calls": 9,
+  "list": "0.1080",
+  "estimate": "1.5040",
+  "billed": "1.6200",
+  "unpriced": [
+    "agent-auto.json",
+    "search-new-type.json"
+  ],
+  "unestimated": [
+    "search-deep.json"
+  ],
+  "failed": [
+    "search-503.json"
+  ],
+  "never_in_output": [
+    "SYNTHETIC-LIVE-KEY-SECRET"
+  ],
+  "not_confirmed_live": [
+    "costDollars on each search type",
+    "the usage response"
+  ]
+}

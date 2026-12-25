@@ -1107,3 +1107,10 @@ plugins/saas-packs/twinmind-pack/skills/twinmind-common-errors/SKILL.md:secret-e
 plugins/saas-packs/twinmind-pack/skills/twinmind-debug-bundle/SKILL.md:secret-exfil-cooccur  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-25; SHA256 1813468e600551b96582aecedb3d271c1fd998dd721c683fe1420b92727cc706; the TwinMind key goes only to api.twinmind.com or the address the user sets
 plugins/saas-packs/twinmind-pack/skills/twinmind-prod-checklist/SKILL.md:secret-exfil-cooccur  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-25; SHA256 266f3c6bca17cb00e4cebb6e0d10d9aa1aefc4f7daf691d35cd1b7769fd1a576; the TwinMind key goes only to api.twinmind.com or the address the user sets
 plugins/saas-packs/vercel-pack/skills/vercel-hello-world/SKILL.md:secret-exfil-cooccur  Reviewer: Claude Code, owner-delegated maintainer (@jeremylongshore), 2026-12-25; SHA256 f4e2104b3e405015b6ee8b4c177fb6bc67b8757070cfcf3785aedafd9c269265; no credential is sent; it reads VERCEL_REGION and calls the user's own site
+
+# exa-pack 2.0.0: flags reviewed and approved by the owner 2026-12-25
+plugins/saas-packs/exa-pack/shared/exa_api.py:outbound-network  client for api.exa.ai and admin-api.exa.ai only; redirects refused; priced calls need a dollar ceiling — reviewed 2026-12-25
+plugins/saas-packs/exa-pack/skills/*/scripts/exa_api.py:outbound-network  generated copy of shared/exa_api.py; Exa hosts only — reviewed 2026-12-25
+plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier/scripts/verify_run.py:outbound-network  imports urllib.parse to read addresses; sends nothing itself — reviewed 2026-12-25
+plugins/saas-packs/exa-pack/skills/exa-response-auditor/scripts/audit_responses.py:outbound-network  imports urllib.parse to shorten addresses; no network — reviewed 2026-12-25
+plugins/saas-packs/exa-pack/skills/exa-contract-auditor/fixtures/search_service.py:outbound-network  synthetic fixture that is parsed as text and never run — reviewed 2026-12-25

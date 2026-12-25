@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 503,
+  "request": {
+    "query": "s"
+  },
+  "response": {
+    "tag": "SERVICE_OVERLOADED"
+  }
+}

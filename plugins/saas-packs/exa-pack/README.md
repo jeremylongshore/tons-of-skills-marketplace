@@ -1,112 +1,90 @@
-# Exa Operator Skill Pack
+# Exa pack
 
-> 30 governed workflows for current Exa Search, Contents, Agent, Monitors, Websets, and enterprise operations.
+Four skills that check Exa work after the call is made: whether the pages came back, whether the code
+still matches the API, what it cost, and whether an Agent run is ready to use.
 
-This pack helps operators build Exa integrations without leaking credentials or retrieved content, preserving legacy search types, ignoring partial crawl failures, or orphaning asynchronous work. It is grounded in current first-party Exa documentation reviewed on 2026-09-12.
+**Install:** `/plugin install exa-pack@claude-code-plugins-plus`
 
-## Installation
+**Status (2.0.0):** every skill is offline-tested on synthetic fixtures. None is proven live: no successful
+call has been made with a real Exa account. No behavioural evaluation has been recorded.
 
-```bash
-/plugin install exa-pack@claude-code-plugins-plus
+| Skill | Question it answers | What you get | Needs a key |
+| --- | --- | --- | --- |
+| [Response Auditor](skills/exa-response-auditor/SKILL.md) | Which of these pages really came back, and are they current? | A state and freshness for every URL, and which failures to retry | Only to capture new calls |
+| [Contract Auditor](skills/exa-contract-auditor/SKILL.md) | Which fields in our code are removed, ignored or outdated? | Findings by file and line, each with its replacement | No |
+| [Spend Reconciler](skills/exa-spend-reconciler/SKILL.md) | Where does the money go, and what would more volume cost? | Cost by endpoint and type, in three separate figures, and a forecast | Only for billed usage |
+| [Agent Run Verifier](skills/exa-agent-run-verifier/SKILL.md) | Which fields of this Agent run can I use? | Accept, review or reject for every field | Only to fetch by ID |
+
+Scripts produce every count and amount; Claude explains them. To learn how to call Exa, use
+[Exa's own documentation](https://exa.ai/docs) and skills. This pack does not repeat them.
+
+## Getting started
+
+The scripts need Python 3.10+ and nothing else. Every skill works on saved files without a key. For the
+parts that call Exa, set keys in your own shell:
+
+```sh
+export EXA_API_KEY=...      # paid capture, and reading an Agent run
+export EXA_SERVICE_KEY=...  # billed usage; Exa support must enable it for your team
 ```
 
-## What You Get
+## What it costs
 
-Each skill distinguishes repository inspection, implementation, live retrieval, paid research, privileged team changes, and destructive cleanup. The workflows require Bearer authentication for normal REST calls, explicit product selection, endpoint-specific budgets, per-URL Contents status handling, signed Monitor webhooks, content-free evidence, and lifecycle reconciliation.
+Only one script spends money: `capture_calls.py` in the Response Auditor. It prints the highest possible
+price first, and sends nothing until you add `--max-usd`. It never retries, and refuses a request whose
+price it cannot work out.
 
-New code uses current Search types rather than legacy `neural` terminology. HIPAA mode is treated as an enabled, request-scoped, cache-only Search or Contents contract, not a generic compliance claim.
+## What the pack never does
 
-## Skills Included
+- Start, stop or cancel an Agent run, or change keys, budgets or monitors.
+- Save page text or search terms. Receipts hold lengths and hashes, in files only you can read.
+- Follow a redirect, so a key is not sent to another address.
+- Say that a page or a cited claim is true. It says what came back and what is cited.
 
-### Core retrieval and development
+A saved response from Exa's usage endpoint contains your live key in the field `api_key_id`. The Spend
+Reconciler can read usage without saving it. Delete any copies you have.
 
-| Skill | What It Does |
-|-------|-------------|
+## Migration from version 1
 
-| `exa-install-auth` | Configure an Exa client without leaking credentials or mixing API-key, MCP OAuth, enterprise managed authorization, and payment-protocol trust models. |
+The 30 version 1 skills are retired. Each has a permanent redirect. Eleven had no direct successor (setup,
+local development, deployment, architecture, security, data handling, roles and webhooks); they redirect to
+the closest skill, and Exa's documentation covers their topics.
 
-| `exa-hello-world` | Prove a new Exa Search integration with a bounded synthetic query and content-free assertions. |
+| Retired skill | Successor |
+| --- | --- |
+| `exa-advanced-troubleshooting` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-architecture-variants` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-ci-integration` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-common-errors` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-core-workflow-a` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-core-workflow-b` | [`exa-agent-run-verifier`](skills/exa-agent-run-verifier/SKILL.md) |
+| `exa-cost-tuning` | [`exa-spend-reconciler`](skills/exa-spend-reconciler/SKILL.md) |
+| `exa-data-handling` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-debug-bundle` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-deploy-integration` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-enterprise-rbac` | [`exa-spend-reconciler`](skills/exa-spend-reconciler/SKILL.md) |
+| `exa-hello-world` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-incident-runbook` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-install-auth` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-known-pitfalls` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-load-scale` | [`exa-spend-reconciler`](skills/exa-spend-reconciler/SKILL.md) |
+| `exa-local-dev-loop` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-migration-deep-dive` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-multi-env-setup` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-observability` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-performance-tuning` | [`exa-spend-reconciler`](skills/exa-spend-reconciler/SKILL.md) |
+| `exa-policy-guardrails` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-prod-checklist` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-rate-limits` | [`exa-spend-reconciler`](skills/exa-spend-reconciler/SKILL.md) |
+| `exa-reference-architecture` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-reliability-patterns` | [`exa-response-auditor`](skills/exa-response-auditor/SKILL.md) |
+| `exa-sdk-patterns` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-security-basics` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-upgrade-migration` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
+| `exa-webhooks-events` | [`exa-contract-auditor`](skills/exa-contract-auditor/SKILL.md) |
 
-| `exa-local-dev-loop` | Build and test an Exa adapter locally using schema fixtures, recorded content-free envelopes, and an explicit opt-in live lane. |
+## Design records
 
-| `exa-sdk-patterns` | Isolate exa-js or exa-py behind an application-owned adapter that preserves current request semantics and safe evidence. |
-
-| `exa-core-workflow-a` | Operate Search and Contents as an explicit two-stage retrieval workflow with bounded context, freshness, and cost. |
-
-| `exa-core-workflow-b` | Run asynchronous Exa Agent research with a bounded schema, effort, terminal-state policy, citations, and cleanup decision. |
-
-| `exa-common-errors` | Classify Exa failures by HTTP status, error tag, endpoint, and per-item crawl status before deciding whether to repair, retry, or escalate. |
-
-| `exa-debug-bundle` | Produce a minimal Exa diagnostic bundle that preserves reproducibility without exposing credentials, queries, retrieved content, or customer data. |
-
-| `exa-rate-limits` | Budget Exa throughput per endpoint and distinguish caller rate limiting from vendor overload and billing exhaustion. |
-
-| `exa-security-basics` | Threat-model Exa credentials, query intent, retrieved web content, generated output, and retained operational evidence as separate trust boundaries. |
-
-| `exa-prod-checklist` | Gate an Exa-backed service on contract, security, cost, reliability, observability, and rollback evidence. |
-
-| `exa-upgrade-migration` | Upgrade Exa SDK or API usage through a contract inventory, fixture diff, canary, and reversible dependency change. |
-
-### Delivery and operations
-
-| Skill | What It Does |
-|-------|-------------|
-
-| `exa-ci-integration` | Add deterministic Exa contract checks to CI while keeping live credentials, spend, and volatile web results out of ordinary pull requests. |
-
-| `exa-deploy-integration` | Deploy an Exa integration with server-side credentials, bounded concurrency, canary controls, and explicit rollback of scheduled work. |
-
-| `exa-webhooks-events` | Receive Exa Monitor events through verified signatures, replay resistance, deduplication, and fast acknowledgment. |
-
-| `exa-performance-tuning` | Tune Exa search type, content mode, freshness, result count, and concurrency against measured latency and retrieval quality. |
-
-| `exa-cost-tuning` | Control Exa spend through endpoint selection, bounded result and content work, per-key budgets, and response-derived cost evidence. |
-
-| `exa-reference-architecture` | Design an Exa architecture that separates query policy, retrieval, content handling, asynchronous state, citations, and evidence. |
-
-### Enterprise governance
-
-| Skill | What It Does |
-|-------|-------------|
-
-| `exa-multi-env-setup` | Separate Exa development, staging, and production credentials, budgets, schedules, data, and observability. |
-
-| `exa-observability` | Instrument Exa calls with content-free metrics, traces, cost, and asynchronous lifecycle signals that support diagnosis without logging retrieved text. |
-
-| `exa-incident-runbook` | Contain Exa credential, data, cost, capacity, or correctness incidents while preserving safe evidence and vendor request IDs. |
-
-| `exa-data-handling` | Govern queries, public-web retrieval, generated summaries, citations, and downstream copies across their full retention lifecycle. |
-
-| `exa-enterprise-rbac` | Govern Exa membership, API and service keys, team budgets, MCP OAuth, and enterprise managed authorization through least privilege and revocation evidence. |
-
-| `exa-migration-deep-dive` | Migrate a legacy web-search integration to Exa through semantic, filter, freshness, relevance, cost, and rollback comparisons. |
-
-### Scale and architecture
-
-| Skill | What It Does |
-|-------|-------------|
-
-| `exa-advanced-troubleshooting` | Localize complex Exa failures across query planning, retrieval, crawling, synthesis, SDK mapping, queues, and downstream consumption. |
-
-| `exa-load-scale` | Validate Exa capacity with synthetic workload models, endpoint-specific budgets, bounded queues, and stop conditions. |
-
-| `exa-reliability-patterns` | Design bounded Exa retries, deadlines, partial-result behavior, and tested fallbacks by endpoint and failure class. |
-
-| `exa-policy-guardrails` | Enforce query, domain, moderation, freshness, content, and downstream-use policy before and after Exa retrieval. |
-
-| `exa-architecture-variants` | Choose among direct Search, staged Contents, Answer, Agent, Monitors, Websets, and Batch using explicit latency, verification, volume, and lifecycle criteria. |
-
-| `exa-known-pitfalls` | Audit an Exa integration for stale search types, unsafe secrets, ignored partial failures, unbounded content work, weak citations, and orphaned asynchronous resources. |
-
-## Current Contract Highlights
-
-- Normal REST calls use `Authorization: Bearer`; administrative service keys and MCP authorization are separate boundaries.
-- Search types are `auto`, `fast`, `instant`, `deep-lite`, `deep`, and `deep-reasoning`; `neural` is legacy terminology.
-- Contents callers inspect per-URL statuses even when the outer request succeeds.
-- Agent runs, Monitors, Websets, and Batches have explicit asynchronous lifecycles.
-- Monitor webhook secrets are returned once and deliveries require raw-body HMAC verification.
-- Current price, limit, beta, compliance, and retention facts are verified before live work.
-
-## License
-
-MIT
+Research, requirements and test-data sources are in
+[`000-docs/`](https://github.com/jeremylongshore/tons-of-skills-marketplace/tree/main/plugins/saas-packs/exa-pack/000-docs).
+This pack is independent and is not endorsed by Exa.

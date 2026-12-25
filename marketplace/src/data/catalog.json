@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 433,
-    "totalSkills": 2697,
+    "totalSkills": 2671,
     "totalCommands": 82,
     "pluginsWithSkills": 399,
     "byCategory": {
@@ -7453,7 +7453,7 @@
       "name": "vercel-pack",
       "displayName": "vercel pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.21.0",
+      "version": "1.22.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -7513,20 +7513,20 @@
       "slug": "exa-pack",
       "name": "exa-pack",
       "displayName": "exa pack",
-      "description": "Governed Exa operator pack with 30 workflows for Search, Contents, Agent, Monitors, Websets, access, reliability, cost, and security.",
-      "version": "1.12.0",
+      "description": "Four Exa operators that check whether results came back, find outdated API fields, explain spend, and verify Agent runs before you rely on them.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "exa",
-        "neural-search",
-        "semantic-search",
         "web-search",
         "ai-search",
         "retrieval",
-        "embeddings"
+        "api-audit",
+        "cost",
+        "citations"
       ],
       "hasSkills": true,
-      "skillCount": 30,
+      "skillCount": 4,
       "commandCount": 0,
       "installCommand": "/plugin install exa-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/exa-pack",
@@ -8302,7 +8302,7 @@
       "name": "obsidian-pack",
       "displayName": "obsidian pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",

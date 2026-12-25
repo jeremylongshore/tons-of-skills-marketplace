@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "endpoint": "/mcp",
+  "http_status": 200,
+  "request": {},
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "You have hit the free MCP rate limit. (synthetic)"
+      }
+    ]
+  }
+}

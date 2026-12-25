@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 200,
+  "request": {
+    "query": "synthetic"
+  },
+  "body_text": "<!doctype html><title>Synthetic proxy page</title>"
+}

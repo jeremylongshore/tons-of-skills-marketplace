@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "endpoint": "/answer",
+  "http_status": 200,
+  "request": {
+    "query": "s"
+  },
+  "response": {
+    "answer": "s",
+    "costDollars": {
+      "total": 0.005
+    }
+  }
+}

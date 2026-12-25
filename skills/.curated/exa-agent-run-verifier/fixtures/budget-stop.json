@@ -1,0 +1,100 @@
+{
+  "synthetic": true,
+  "id": "agent_run_budget-stop",
+  "object": "agent_run",
+  "status": "completed",
+  "stopReason": "budget_reached",
+  "request": {
+    "query": "synthetic",
+    "effort": "auto",
+    "outputSchema": {
+      "type": "object",
+      "required": [
+        "companies"
+      ],
+      "properties": {
+        "companies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "employees"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "employees": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "budget": {
+      "maxCostDollars": 5
+    }
+  },
+  "error": null,
+  "output": {
+    "text": "SYNTHETIC PRIVATE VALUE",
+    "structured": {
+      "companies": [
+        {
+          "name": "SYNTHETIC PRIVATE VALUE",
+          "employees": 10
+        },
+        {
+          "name": "Synthetic B",
+          "employees": 20
+        }
+      ]
+    },
+    "grounding": [
+      {
+        "field": "companies[0].name",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[0].employees",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[1].name",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      },
+      {
+        "field": "companies[1].employees",
+        "citations": [
+          {
+            "url": "https://example.com/s"
+          }
+        ],
+        "confidence": "high"
+      }
+    ]
+  },
+  "costDollars": {
+    "total": 5
+  }
+}

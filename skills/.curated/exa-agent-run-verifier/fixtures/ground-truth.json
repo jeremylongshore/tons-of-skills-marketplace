@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "verdicts": {
+    "clean": "accept",
+    "budget-stop": "partial",
+    "gaps": "partial",
+    "failed": "reject"
+  },
+  "gaps": {
+    "companies.0.name": "accept",
+    "companies.0.employees": "review",
+    "companies.1.name": "review",
+    "companies.1.employees": "reject",
+    "companies.2.name": "reject",
+    "companies.2.employees": "reject"
+  },
+  "never_in_output": [
+    "SYNTHETIC PRIVATE VALUE"
+  ],
+  "not_confirmed_live": [
+    "stopReason values",
+    "the format of grounding[].field"
+  ]
+}

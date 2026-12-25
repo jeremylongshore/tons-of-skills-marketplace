@@ -66,6 +66,10 @@ c981c39992716a9c8dfd678952ff45a237574e4192f26a3ccbd603471b3c9d5d  plugins/saas-p
 612e95e032e99f3861a86ab4a6a6a7d675127951099b8ffa5fecf4243641cee1  plugins/saas-packs/databricks-pack/skills/databricks-cost-leak-hunter/eval-spec.yaml
 73f412c16a3687b3b49ab5c5f415c692170f3c52fc44362d73e59fcc3a35e25e  plugins/saas-packs/databricks-pack/skills/databricks-streaming-guardian/eval-spec.yaml
 3a4ae971a3f941de41e94ced00697fc2561a3555af9122d872fca23b29e39bde  plugins/saas-packs/databricks-pack/skills/databricks-uc-migration-pilot/eval-spec.yaml
+b1c2c110c1b4f95e9dbb44ee4b4f632f2060b7f2c1a1b502671f69e171db3589  plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier/eval-spec.yaml
+355749acb88376e4324aa8170163b8e7ab5b52b6336188d56f8b0df080b4d26f  plugins/saas-packs/exa-pack/skills/exa-contract-auditor/eval-spec.yaml
+00fb3982e9350dfe61f14316d0a7aee5f6b890259ae197c0716f13ad56a4827a  plugins/saas-packs/exa-pack/skills/exa-response-auditor/eval-spec.yaml
+163e3fab5da1475616e977c729fdce6aee3ac2fa8abb610adebb9d77e8ed8ade  plugins/saas-packs/exa-pack/skills/exa-spend-reconciler/eval-spec.yaml
 bd3773945c221852c206d612d8e544297fc0232e038587d9384944e8e0051df4  plugins/saas-packs/ga4-pack/skills/ga4-export-guardian/eval-spec.yaml
 df839eedee32588c2dfec2c063410e29dc447d4cea1e8a10d8e05849ad714e69  plugins/saas-packs/ga4-pack/skills/ga4-measurement-verifier/eval-spec.yaml
 2b91ff6175fdfad0332100317059f8be6a61ed5568b5ca0c8dc3f967bcec3c55  plugins/saas-packs/ga4-pack/skills/ga4-report-forensics/eval-spec.yaml
@@ -158,6 +162,10 @@ c981c39992716a9c8dfd678952ff45a237574e4192f26a3ccbd603471b3c9d5d  skills/.curate
 612e95e032e99f3861a86ab4a6a6a7d675127951099b8ffa5fecf4243641cee1  skills/.curated/databricks-cost-leak-hunter/eval-spec.yaml
 73f412c16a3687b3b49ab5c5f415c692170f3c52fc44362d73e59fcc3a35e25e  skills/.curated/databricks-streaming-guardian/eval-spec.yaml
 3a4ae971a3f941de41e94ced00697fc2561a3555af9122d872fca23b29e39bde  skills/.curated/databricks-uc-migration-pilot/eval-spec.yaml
+b1c2c110c1b4f95e9dbb44ee4b4f632f2060b7f2c1a1b502671f69e171db3589  skills/.curated/exa-agent-run-verifier/eval-spec.yaml
+355749acb88376e4324aa8170163b8e7ab5b52b6336188d56f8b0df080b4d26f  skills/.curated/exa-contract-auditor/eval-spec.yaml
+00fb3982e9350dfe61f14316d0a7aee5f6b890259ae197c0716f13ad56a4827a  skills/.curated/exa-response-auditor/eval-spec.yaml
+163e3fab5da1475616e977c729fdce6aee3ac2fa8abb610adebb9d77e8ed8ade  skills/.curated/exa-spend-reconciler/eval-spec.yaml
 d3301fdce10b1e3ec9c6a399d0d6ff572f935df7104a8c003af27aa47ed2fef1  skills/.curated/excel-lbo-modeler/eval-spec.yaml
 bd3773945c221852c206d612d8e544297fc0232e038587d9384944e8e0051df4  skills/.curated/ga4-export-guardian/eval-spec.yaml
 df839eedee32588c2dfec2c063410e29dc447d4cea1e8a10d8e05849ad714e69  skills/.curated/ga4-measurement-verifier/eval-spec.yaml

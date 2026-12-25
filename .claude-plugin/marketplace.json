@@ -5230,7 +5230,7 @@
       "name": "vercel-pack",
       "source": "./plugins/saas-packs/vercel-pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.21.0",
+      "version": "1.22.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -5274,17 +5274,17 @@
     {
       "name": "exa-pack",
       "source": "./plugins/saas-packs/exa-pack",
-      "description": "Governed Exa operator pack with 30 workflows for Search, Contents, Agent, Monitors, Websets, access, reliability, cost, and security.",
-      "version": "1.12.0",
+      "description": "Four Exa operators that check whether results came back, find outdated API fields, explain spend, and verify Agent runs before you rely on them.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "exa",
-        "neural-search",
-        "semantic-search",
         "web-search",
         "ai-search",
         "retrieval",
-        "embeddings"
+        "api-audit",
+        "cost",
+        "citations"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -5847,7 +5847,7 @@
       "name": "obsidian-pack",
       "source": "./plugins/saas-packs/obsidian-pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",

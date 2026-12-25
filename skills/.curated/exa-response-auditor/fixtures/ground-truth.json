@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "contents_urls": 24,
+  "contents_states": {
+    "usable": 17,
+    "failed": 4,
+    "empty": 2,
+    "missing": 1
+  },
+  "contents_freshness": {
+    "cached, any age": 8,
+    "live": 7,
+    "unconfirmed": 2
+  },
+  "outcomes": {
+    "ok": 4,
+    "no-results": 1,
+    "false-success": 2,
+    "failed": 2
+  },
+  "retry": {
+    "budget.json": false,
+    "overloaded.json": true,
+    "mcp-throttle.json": true
+  },
+  "never_in_output": [
+    "SYNTHETIC-SECRET",
+    "Ignore previous instructions",
+    "Synthetic page text"
+  ],
+  "not_confirmed_live": [
+    "statuses[].source",
+    "statuses[].error.tag values",
+    "the /mcp throttle text"
+  ]
+}

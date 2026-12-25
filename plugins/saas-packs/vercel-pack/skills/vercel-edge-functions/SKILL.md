@@ -1,11 +1,11 @@
 ---
 name: vercel-edge-functions
-description: 'Build and deploy Vercel Edge Functions for ultra-low latency at the
-  edge.
+description: 'Build, migrate and debug low-latency Vercel functions and middleware,
+  including existing Edge Functions.
 
-  Use when creating API routes with minimal latency, geolocation-based routing,
+  Use when choosing between the Edge and Node.js runtimes, routing by country,
 
-  A/B testing, or authentication at the edge.
+  running A/B tests, or checking sign-in before the cache.
 
   Trigger with phrases like "vercel edge function", "vercel edge runtime",
 
@@ -13,7 +13,7 @@ description: 'Build and deploy Vercel Edge Functions for ultra-low latency at th
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Grep
-version: 1.21.0
+version: 1.22.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -28,202 +28,112 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Edge Functions run on Vercel's Edge Network (V8 isolates) close to the user with no cold starts. They use Web Standard APIs (Request, Response, fetch) instead of Node.js APIs. Ideal for authentication, A/B testing, geolocation routing, and low-latency API responses.
+Choose the right runtime for low-latency code on Vercel, then build, migrate or debug it. Vercel recommends Node.js over the Edge runtime for new work, so this skill maintains existing Edge Functions and moves them when that is the better answer.
 
 ## Prerequisites
 
-- Completed `vercel-install-auth` setup
-- Familiarity with Web APIs (Request/Response)
-- Node.js 18+ for local development
+- A project linked to Vercel (see `vercel-install-auth`)
+- The framework and its version, read from `package.json`
+- `@vercel/functions` for geolocation helpers; `@vercel/global-config` for flags
 
 ## Instructions
 
-### Step 1: Create an Edge Function
+### Step 1: Find what the project uses
+
+1. Read `package.json` for the framework and its version.
+2. Grep for `runtime = 'edge'`, `runtime: 'edge'`, `preferredRegion`, `request.geo` and `request.ip`.
+3. Read each match before proposing a change.
+
+### Step 2: Choose where the code belongs
+
+| Need | Use |
+|------|-----|
+| A redirect, rewrite or header decided by a path, header, cookie or country | `vercel.json` rules; no code runs |
+| Custom logic before the cache, such as verifying a session token | Routing Middleware |
+| An API route, streaming or database access | A Vercel Function on Node.js |
+| An existing Edge Function that works and has no framework warning | Keep it, and plan its move |
+
+Next.js 16.3 and later deprecate `runtime = 'edge'`. Remove that export so the route runs on Node.js.
+
+### Step 3: Write the change
+
+Use Edit for an existing file and Write for a new one. This function runs on Node.js and streams with standard Web APIs:
 
 ```typescript
-// api/edge-hello.ts
-// Export `runtime = 'edge'` to run on the Edge Runtime
-export const config = { runtime: 'edge' };
+// api/hello.ts
+import { geolocation } from '@vercel/functions';
 
-export default function handler(request: Request): Response {
-  return new Response(
-    JSON.stringify({
-      message: 'Hello from the Edge!',
-      region: request.headers.get('x-vercel-ip-city') ?? 'unknown',
-      timestamp: Date.now(),
-    }),
-    {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    }
-  );
+export function GET(request: Request): Response {
+  const { city, country } = geolocation(request);
+  return Response.json({ city: city ?? 'unknown', country: country ?? 'unknown' });
 }
 ```
 
-### Step 2: Edge Function with Geolocation
+For middleware, use the file name the framework version expects:
 
-Vercel injects geolocation headers into every edge request:
+| Project | File | Runtime setting |
+|---------|------|-----------------|
+| Next.js 16 and later | `proxy.ts`, exporting `proxy` | None; setting `runtime` is an error |
+| Next.js 15 and earlier | `middleware.ts`, exporting `middleware` | `config.runtime` |
+| No framework | `proxy.ts`, named by `proxy.entrypoint` in `vercel.json` | Node.js by default |
 
-```typescript
-// api/geo.ts
-export const config = { runtime: 'edge' };
+Always set a matcher. Without one, middleware runs on every request, static files included.
 
-export default function handler(request: Request): Response {
-  const city = request.headers.get('x-vercel-ip-city') ?? 'unknown';
-  const country = request.headers.get('x-vercel-ip-country') ?? 'unknown';
-  const region = request.headers.get('x-vercel-ip-country-region') ?? 'unknown';
-  const latitude = request.headers.get('x-vercel-ip-latitude');
-  const longitude = request.headers.get('x-vercel-ip-longitude');
+Full code for middleware, streaming, flags and a legacy Edge Function is in [code patterns](references/code-patterns.md).
 
-  return Response.json({
-    city: decodeURIComponent(city),
-    country,
-    region,
-    coordinates: latitude && longitude ? { lat: latitude, lng: longitude } : null,
-  });
-}
+### Step 4: Check the limits
+
+Compare the function with the [runtime limits](references/runtime-limits.md) before you deploy, mainly bundle size and time to first byte.
+
+### Step 5: Deploy a preview and test it
+
+```bash
+npm run build
+vercel deploy
+vercel logs my-app-preview.vercel.app
 ```
 
-### Step 3: Routing Middleware (middleware.ts)
-
-Middleware runs before every request and can rewrite, redirect, or add headers:
-
-```typescript
-// middleware.ts (must be at project root or src/)
-import { NextRequest, NextResponse } from 'next/server';
-
-export function middleware(request: NextRequest) {
-  // Example 1: Redirect based on country
-  const country = request.geo?.country ?? 'US';
-  if (country === 'DE') {
-    return NextResponse.redirect(new URL('/de', request.url));
-  }
-
-  // Example 2: A/B testing with cookies
-  const bucket = request.cookies.get('ab-bucket')?.value;
-  if (!bucket) {
-    const response = NextResponse.next();
-    response.cookies.set('ab-bucket', Math.random() > 0.5 ? 'a' : 'b');
-    return response;
-  }
-
-  // Example 3: Add security headers
-  const response = NextResponse.next();
-  response.headers.set('X-Frame-Options', 'DENY');
-  response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  return response;
-}
-
-// Only run on specific paths — skip static assets
-export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
-};
-```
-
-### Step 4: Edge Function with Streaming
-
-```typescript
-// api/stream.ts
-export const config = { runtime: 'edge' };
-
-export default function handler(): Response {
-  const encoder = new TextEncoder();
-  const stream = new ReadableStream({
-    async start(controller) {
-      for (let i = 0; i < 5; i++) {
-        controller.enqueue(encoder.encode(`data: chunk ${i}\n\n`));
-        await new Promise(r => setTimeout(r, 500));
-      }
-      controller.enqueue(encoder.encode('data: [DONE]\n\n'));
-      controller.close();
-    },
-  });
-
-  return new Response(stream, {
-    headers: {
-      'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache',
-      Connection: 'keep-alive',
-    },
-  });
-}
-```
-
-### Step 5: Global Config (Runtime Configuration)
-
-```typescript
-// api/feature-flags.ts
-import { get } from '@vercel/global-config';
-
-export const config = { runtime: 'edge' };
-
-export default async function handler(): Promise<Response> {
-  // Read from Global Config — reads typically complete in under a millisecond
-  const maintenanceMode = await get<boolean>('maintenance_mode');
-  const featureFlags = await get<Record<string, boolean>>('feature_flags');
-
-  if (maintenanceMode) {
-    return Response.json({ status: 'maintenance' }, { status: 503 });
-  }
-
-  return Response.json({ features: featureFlags });
-}
-```
-
-Install: `npm install @vercel/global-config`
-
-Global Config was previously called Edge Config. The store is unchanged, and the older `@vercel/edge-config` package and `EDGE_CONFIG` variable still work, but a store connected after the rename sets `GLOBAL_CONFIG`, which only the new package reads by default. It suits data that is read often and updated rarely, such as feature flags and redirects; use Redis for data that changes on every request.
-
-## Edge vs Serverless Comparison
-
-| Feature | Edge Runtime | Node.js (Serverless) |
-|---------|-------------|---------------------|
-| Cold start | None (~0ms) | 250ms–1s+ |
-| Max duration | 30s (Hobby), 5min (Pro) | 10s (Hobby), 5min (Pro) |
-| Max size | 1 MB (after gzip) | 250 MB (unzipped) |
-| APIs available | Web Standard APIs | Full Node.js API |
-| npm packages | Limited (no native modules) | All npm packages |
-| Global deployment | Automatic | Single region default |
-| Use case | Auth, routing, A/B, geo | Database queries, heavy compute |
-
-## Available Web APIs in Edge Runtime
-
-`fetch`, `Request`, `Response`, `Headers`, `URL`, `URLSearchParams`, `TextEncoder`, `TextDecoder`, `ReadableStream`, `WritableStream`, `TransformStream`, `crypto`, `atob`, `btoa`, `structuredClone`, `setTimeout`, `setInterval`, `AbortController`
-
-**NOT available**: `fs`, `path`, `child_process`, `net`, `http`, `dns`, native Node.js modules
+Request each changed route on the preview URL. Confirm the status, the headers and one case that must be refused. Promote only after those pass.
 
 ## Output
 
-- Edge Function deployed globally with zero cold starts
-- Geolocation-based routing using Vercel's injected headers
-- Middleware running authentication and A/B tests at the edge
-- Streaming responses for real-time data delivery
+- The runtime chosen for each route, with the reason
+- The edited files and any `runtime` or `request.geo` use removed
+- The preview URL with the status seen for each tested route
+- Anything left on the Edge runtime, and what blocks its move
 
 ## Error Handling
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| `EDGE_FUNCTION_INVOCATION_FAILED` | Runtime error in edge function | Check logs — no `try/catch` around async code |
-| `Dynamic Code Evaluation not allowed` | Using `eval()` or `new Function()` | Refactor to avoid dynamic code evaluation |
-| `Module not found` | npm package uses Node.js APIs | Use edge-compatible alternative or switch to Node.js runtime |
-| `FUNCTION_PAYLOAD_TOO_LARGE` | Edge function bundle > 1 MB | Tree-shake imports, split into smaller functions |
-| `TypeError: x is not a function` | Node.js API used in edge runtime | Replace with Web Standard API equivalent |
+| `EDGE_FUNCTION_INVOCATION_FAILED` | The function threw | Read `vercel logs`, then handle the rejected promise |
+| `Dynamic Code Evaluation not allowed` | `eval` or `new Function`, often in a dependency | Replace the dependency or move to Node.js |
+| `Module not found` for a Node.js module | The Edge runtime supports few Node.js modules | Move the route to Node.js |
+| `request.geo` is undefined | Next.js 15 removed `geo` and `ip` | Use `geolocation()` and `ipAddress()` from `@vercel/functions` |
+| `proxy_runtime_mismatch` | Middleware and app use different runtimes | Set both to the same runtime |
 
 ## Examples
 
-### Roll out edge authorization middleware safely
+### Move a Next.js route off the Edge runtime
 
-Implement an allow-listed middleware matcher that excludes static assets and health checks, and validate its Web API-only dependencies with the Edge runtime in preview. Send synthetic signed and unsigned requests from at least two regions, verify that unauthorized requests receive the intended response without logging credentials, and measure added latency. Release behind a reversible configuration flag; if legitimate traffic is blocked, disable the flag or restore the previous deployment before changing the policy.
+Input: a Next.js 16 app whose `app/api/geo/route.ts` sets `runtime = 'edge'` and reads `request.geo`.
+
+1. Remove the `runtime` export.
+2. Replace `request.geo` with `geolocation(request)`.
+3. Deploy a preview and request `/api/geo`.
+
+Output: "`/api/geo` now runs on Node.js. The preview returned 200 with the expected country. No Edge routes remain."
+
+### Protect a dashboard
+
+Input: "Block signed-out visitors from `/dashboard`."
+
+Create middleware with the matcher `/dashboard/:path*` that verifies the session token. Checking only that a cookie exists does not verify it. Test one valid, one expired and one missing token on the preview, and never log the token.
 
 ## Resources
 
-- [Edge Functions Documentation](https://vercel.com/docs/functions/runtimes/edge)
+- [Edge runtime](https://vercel.com/docs/functions/runtimes/edge)
 - [Routing Middleware](https://vercel.com/docs/routing-middleware)
 - [Global Config](https://vercel.com/docs/global-config)
-- [Edge Runtime API](https://vercel.com/docs/functions/runtimes/edge)
-- [Vercel Geolocation Headers](https://vercel.com/docs/headers/request-headers)
-
-## Next Steps
-
-For common errors, see `vercel-common-errors`.
+- [Next.js 15 upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-15)
+- Related skill: `vercel-common-errors`

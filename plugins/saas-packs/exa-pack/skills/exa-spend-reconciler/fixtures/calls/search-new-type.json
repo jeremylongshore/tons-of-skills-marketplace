@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 200,
+  "request": {
+    "query": "s",
+    "type": "synthetic-new"
+  },
+  "response": {
+    "results": [
+      {
+        "url": "https://example.com/0"
+      }
+    ],
+    "costDollars": {
+      "total": 0.01
+    }
+  }
+}

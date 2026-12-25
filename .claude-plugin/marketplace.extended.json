@@ -7012,7 +7012,7 @@
       "name": "vercel-pack",
       "source": "./plugins/saas-packs/vercel-pack",
       "description": "Complete Vercel integration skill pack with 30 skills covering deployments, edge functions, preview environments, performance optimization, and production operations. Flagship+ tier vendor pack.",
-      "version": "1.21.0",
+      "version": "1.22.0",
       "category": "saas-packs",
       "keywords": [
         "vercel",
@@ -7035,10 +7035,10 @@
         "skills": 30
       },
       "verification": {
-        "score": 92,
+        "score": 93,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-25T00:00:00.000Z"
       }
     },
     {
@@ -7074,17 +7074,17 @@
     {
       "name": "exa-pack",
       "source": "./plugins/saas-packs/exa-pack",
-      "description": "Governed Exa operator pack with 30 workflows for Search, Contents, Agent, Monitors, Websets, access, reliability, cost, and security.",
-      "version": "1.12.0",
+      "description": "Four Exa operators that check whether results came back, find outdated API fields, explain spend, and verify Agent runs before you rely on them.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "exa",
-        "neural-search",
-        "semantic-search",
         "web-search",
         "ai-search",
         "retrieval",
-        "embeddings"
+        "api-audit",
+        "cost",
+        "citations"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -7092,13 +7092,13 @@
         "url": "https://github.com/jeremylongshore"
       },
       "components": {
-        "skills": 30
+        "skills": 4
       },
       "verification": {
-        "score": 95,
+        "score": 97,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-12T00:00:00.000Z"
+        "lastValidated": "2026-12-25T00:00:00.000Z"
       }
     },
     {
@@ -7890,7 +7890,7 @@
       "name": "obsidian-pack",
       "source": "./plugins/saas-packs/obsidian-pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -7910,10 +7910,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-12-24T00:00:00.000Z"
+        "lastValidated": "2026-12-25T00:00:00.000Z"
       }
     },
     {

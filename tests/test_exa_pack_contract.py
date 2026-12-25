@@ -1,140 +1,100 @@
-"""Regression contract for the public Exa operator pack."""
+"""Release contract for exa-pack 2: four operators, aligned metadata and retirement wiring."""
+
+from __future__ import annotations
 
 import json
 import re
-import unittest
+import subprocess
+import sys
 from pathlib import Path
 
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACK = ROOT / "plugins" / "saas-packs" / "exa-pack"
+PACK = ROOT / "plugins/saas-packs/exa-pack"
 SKILLS = PACK / "skills"
-EXPECTED = {
-    "exa-advanced-troubleshooting",
-    "exa-architecture-variants",
-    "exa-ci-integration",
-    "exa-common-errors",
-    "exa-core-workflow-a",
-    "exa-core-workflow-b",
-    "exa-cost-tuning",
-    "exa-data-handling",
-    "exa-debug-bundle",
-    "exa-deploy-integration",
-    "exa-enterprise-rbac",
-    "exa-hello-world",
-    "exa-incident-runbook",
-    "exa-install-auth",
-    "exa-known-pitfalls",
-    "exa-load-scale",
-    "exa-local-dev-loop",
-    "exa-migration-deep-dive",
-    "exa-multi-env-setup",
-    "exa-observability",
-    "exa-performance-tuning",
-    "exa-policy-guardrails",
-    "exa-prod-checklist",
-    "exa-rate-limits",
-    "exa-reference-architecture",
-    "exa-reliability-patterns",
-    "exa-sdk-patterns",
-    "exa-security-basics",
-    "exa-upgrade-migration",
-    "exa-webhooks-events",
+OPERATORS = {"exa-agent-run-verifier", "exa-contract-auditor", "exa-response-auditor", "exa-spend-reconciler"}
+WITH_CLIENT = OPERATORS - {"exa-contract-auditor"}
+SECTIONS = (
+    "Overview",
+    "Prerequisites",
+    "Instructions",
+    "Output",
+    "Examples",
+    "Error Handling",
+    "Tests and evidence",
+    "Resources",
+)
+MANIFEST = json.loads((PACK / ".claude-plugin/plugin.json").read_text())
+REDIRECTS = {
+    item["from"]: item["to"]
+    for item in json.loads((ROOT / "marketplace/src/data/skill-redirects.json").read_text())["redirects"]
+    if item["from"].startswith("exa-")
 }
 
 
-class ExaPackContractTest(unittest.TestCase):
-    def setUp(self) -> None:
-        self.skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-        self.assertEqual(EXPECTED, {path.parent.name for path in self.skill_files})
-        self.manifest = json.loads((PACK / ".claude-plugin" / "plugin.json").read_text())
-        self.package = json.loads((PACK / "package.json").read_text())
-
-    def test_release_alignment_and_structure(self) -> None:
-        headings = set()
-        for skill_file in self.skill_files:
-            with self.subTest(skill=skill_file.parent.name):
-                body = skill_file.read_text(encoding="utf-8")
-                normalized = re.sub(r"\s+", " ", body)
-                self.assertIn("version: 1.12.0", body)
-                self.assertIn("argument-hint:", body)
-                self.assertIn("Use when", normalized)
-                self.assertIn("Trigger with", normalized)
-                self.assertNotIn("!`", body)
-                for required in (
-                    "## Prerequisites",
-                    "## Current Contract",
-                    "## Authentication",
-                    "## Instructions",
-                    "## Tool Discipline",
-                    "## Approval Boundaries",
-                    "## Failure Modes",
-                    "## Output",
-                    "## Example",
-                    "## Validation",
-                    "## References",
-                ):
-                    self.assertIn(required, body)
-
-                heading = re.search(r"^# (.+)$", body, re.MULTILINE)
-                self.assertIsNotNone(heading)
-                headings.add(heading.group(1))
-
-                reference = skill_file.parent / "references" / "official-docs.md"
-                self.assertTrue(reference.is_file())
-                evidence = reference.read_text(encoding="utf-8")
-                self.assertIn("Reviewed: 2026-09-12", evidence)
-                self.assertIn("docs/llms-full.txt", evidence)
-                self.assertIn("monitors-api-guide-for-coding-agents", evidence)
-                self.assertGreaterEqual(evidence.count("https://"), 18)
-
-        self.assertEqual(len(self.skill_files), len(headings))
-
-    def test_pack_metadata_is_aligned(self) -> None:
-        self.assertEqual("1.12.0", self.manifest["version"])
-        self.assertEqual("1.12.0", self.package["version"])
-        self.assertEqual(30, len(self.skill_files))
-        self.assertIn("Exa", self.manifest["description"])
-
-        marketplace = json.loads(
-            (ROOT / ".claude-plugin" / "marketplace.extended.json").read_text()
-        )
-        entry = next(item for item in marketplace["plugins"] if item["name"] == "exa-pack")
-        self.assertEqual("1.12.0", entry["version"])
-        self.assertEqual(30, entry["components"]["skills"])
-        self.assertEqual("A", entry["verification"]["grade"])
-
-    def test_stale_contracts_do_not_return(self) -> None:
-        markdown = "\n".join(path.read_text() for path in PACK.rglob("*.md"))
-        for stale in (
-            '!`npm list exa-js',
-            '!`node --version',
-            '-H "x-api-key:',
-            'type: "neural"',
-            "10 QPS default",
-        ):
-            with self.subTest(stale=stale):
-                self.assertNotIn(stale, markdown)
-
-    def test_current_contracts_are_explicit(self) -> None:
-        all_text = "\n".join(path.read_text() for path in PACK.rglob("*.md"))
-        for required in (
-            "Authorization: Bearer",
-            "auto, fast, instant, deep-lite, deep, and deep-reasoning",
-            "per-URL statuses",
-            "webhookSecret",
-            "Exa-Signature",
-            "SOC 2 Type II",
-            "cache-only",
-            "10 QPS",
-            "100 QPS",
-            "402",
-            "503 SERVICE_OVERLOADED",
-            "costDollars",
-        ):
-            with self.subTest(required=required):
-                self.assertIn(required, all_text)
+def test_the_pack_holds_exactly_the_four_operators():
+    assert {path.name for path in SKILLS.iterdir() if path.is_dir()} == OPERATORS
 
 
-if __name__ == "__main__":
-    unittest.main()
+@pytest.mark.parametrize("name", sorted(OPERATORS))
+def test_operator_contents(name):
+    text = (SKILLS / name / "SKILL.md").read_text()
+    for section in SECTIONS:
+        assert f"\n## {section}\n" in text, section
+    assert f"\nversion: {MANIFEST['version']}\n" in text
+    assert re.search(r"(?m)^allowed-tools: Read, Glob, Bash\(python3:\*\)$", text)
+    assert "not proven live" in text
+    files = [
+        "eval-spec.yaml",
+        "docs/PRD.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "references/worked-example.md",
+        "references/output-contract.md",
+        "fixtures/ground-truth.json",
+    ]
+    for relative in files + (["scripts/exa_api.py"] if name in WITH_CLIENT else []):
+        assert (SKILLS / name / relative).is_file(), relative
+
+
+def test_metadata_is_aligned():
+    package = json.loads((PACK / "package.json").read_text())
+    catalog = json.loads((ROOT / ".claude-plugin/marketplace.extended.json").read_text())
+    entry = next(item for item in catalog["plugins"] if item["name"] == "exa-pack")
+    assert MANIFEST["version"].split(".")[0] == package["version"].split(".")[0] == "2"
+    assert entry["version"] == MANIFEST["version"]
+    assert entry["components"]["skills"] == len(OPERATORS)
+    assert MANIFEST["description"] == package["description"] == entry["description"].rstrip(".")
+    vendors = json.loads((ROOT / "marketplace/src/data/vendor-packs.json").read_text())["vendors"]
+    vendor = next(item for item in vendors if item["id"] == "exa")
+    assert vendor["skillCount"] == len(OPERATORS)
+    assert {skill for category in vendor["categories"] for skill in category["skills"]} == OPERATORS
+
+
+def test_every_retired_name_redirects_as_the_readme_says():
+    table = dict(re.findall(r"(?m)^\| `(exa-[a-z-]+)`\s*\| \[`(exa-[a-z-]+)`\]", (PACK / "README.md").read_text()))
+    assert table == REDIRECTS and len(table) == 30
+    assert set(REDIRECTS.values()) == OPERATORS
+    assert not [old for old in REDIRECTS if (SKILLS / old).exists()]
+
+
+def test_the_redirects_follow_the_pack_requirements():
+    text = (PACK / "000-docs" / "003-PR-PRDC-exa-v2-operator-prd.md").read_text()
+    table = text.split("### Disposition of the 30 existing skills", 1)[1].split("## 6.", 1)[0]
+    named = set()
+    for row in re.findall(r"(?m)^\| (`.+?`)\s+\| (.+?)\s+\|$", table):
+        slugs = {"exa-" + slug for slug in re.findall(r"`([a-z-]+)`", row[0])}
+        named |= slugs
+        target = re.fullmatch(r"`(exa-[a-z-]+)`", row[1])
+        assert not target or {REDIRECTS[slug] for slug in slugs} == {target.group(1)}
+    assert named == set(REDIRECTS)
+
+
+def test_the_old_templates_cannot_be_generated_again(tmp_path):
+    generator = ROOT / "plugins/saas-packs/scripts/generate-skill-db.py"
+    result = subprocess.run(
+        [sys.executable, str(generator), "exa", "Exa", "flagship+"], cwd=tmp_path, capture_output=True, text=True
+    )
+    assert result.returncode == 2 and "generation is retired" in result.stderr
+    assert not list(tmp_path.iterdir())

@@ -1,0 +1,82 @@
+{
+  "synthetic": true,
+  "exa_calls": 9,
+  "unresolved": 1,
+  "findings": [
+    [
+      "search_service.py",
+      14,
+      "legacy",
+      "type = \"instant\""
+    ],
+    [
+      "search_service.py",
+      14,
+      "deprecated",
+      "includeText"
+    ],
+    [
+      "search_service.py",
+      14,
+      "ignored",
+      "startCrawlDate"
+    ],
+    [
+      "search_service.py",
+      18,
+      "misplaced",
+      "contents.subpages"
+    ],
+    [
+      "search_service.py",
+      18,
+      "deprecated",
+      "contents.highlights.numSentences"
+    ],
+    [
+      "search_service.py",
+      19,
+      "deprecated",
+      "response.resolvedSearchType"
+    ],
+    [
+      "search_service.py",
+      23,
+      "ignored",
+      "useAutoprompt"
+    ],
+    [
+      "search_service.py",
+      23,
+      "removed",
+      "category = \"tweet\""
+    ],
+    [
+      "client.js",
+      8,
+      "deprecated",
+      "livecrawl"
+    ],
+    [
+      "client.js",
+      8,
+      "conflict",
+      "livecrawl with maxAgeHours"
+    ],
+    [
+      "client.js",
+      12,
+      "removed",
+      "/research"
+    ],
+    [
+      "client.js",
+      16,
+      "ignored",
+      "contents.highlights.highlightsPerUrl"
+    ]
+  ],
+  "not_confirmed_live": [
+    "how the live API answers each outdated field"
+  ]
+}

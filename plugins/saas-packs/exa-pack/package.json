@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/exa-pack",
-  "version": "1.12.0",
-  "description": "Claude Code skill pack for governed Exa retrieval, research, monitoring, and enterprise operations",
+  "version": "2.0.0",
+  "description": "Four Exa operators that check whether results came back, find outdated API fields, explain spend, and verify Agent runs before you rely on them",
   "main": "README.md",
   "type": "module",
   "files": [
@@ -13,10 +13,10 @@
     "claude-code",
     "claude-code-plugin",
     "exa",
-    "neural-search",
-    "embeddings",
-    "similarity",
-    "ai-skills",
+    "web-search",
+    "retrieval",
+    "api-audit",
+    "cost",
     "saas-pack"
   ],
   "author": {

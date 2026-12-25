@@ -6,7 +6,7 @@ description: >-
   commands. Trigger with "obsidian plugin logging", "obsidian debug panel", "track plugin
   performance".
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

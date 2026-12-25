@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "endpoint": "/agent/runs",
+  "http_status": 200,
+  "request": {
+    "query": "s",
+    "effort": "low"
+  },
+  "response": {
+    "usage": {
+      "emails": 0,
+      "phoneNumbers": 0
+    },
+    "costDollars": {
+      "total": 0.025
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "endpoint": "/search",
+  "http_status": 200,
+  "request": {
+    "query": "synthetic query with no match"
+  },
+  "response": {
+    "requestId": "syn-4",
+    "results": []
+  }
+}

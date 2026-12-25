@@ -5,7 +5,7 @@ description: >-
   test it with curl and promote it to production. Use when starting with Vercel or proving a new
   setup works. Trigger with "vercel hello world", "first vercel deploy", "vercel quick start".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Bash(npx:*), Bash(curl:*)
-version: 1.21.0
+version: 1.22.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

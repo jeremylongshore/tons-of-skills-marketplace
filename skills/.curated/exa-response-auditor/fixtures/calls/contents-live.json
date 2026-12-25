@@ -1,0 +1,90 @@
+{
+  "synthetic": true,
+  "endpoint": "/contents",
+  "http_status": 200,
+  "request": {
+    "urls": [
+      "https://example.com/prices/1",
+      "https://example.com/prices/2",
+      "https://example.com/prices/3",
+      "https://example.com/prices/4",
+      "https://example.com/prices/5",
+      "https://example.com/prices/6",
+      "https://example.com/prices/7"
+    ],
+    "text": true,
+    "maxAgeHours": 0
+  },
+  "response": {
+    "requestId": "syn-2",
+    "statuses": [
+      {
+        "id": "https://example.com/prices/1",
+        "status": "success",
+        "source": "crawled"
+      },
+      {
+        "id": "https://example.com/prices/2",
+        "status": "success",
+        "source": "crawled"
+      },
+      {
+        "id": "https://example.com/prices/3",
+        "status": "success",
+        "source": "crawled"
+      },
+      {
+        "id": "https://example.com/prices/4",
+        "status": "success",
+        "source": "cached"
+      },
+      {
+        "id": "https://example.com/prices/5",
+        "status": "error",
+        "error": {
+          "tag": "CRAWL_TIMEOUT",
+          "httpStatusCode": null
+        }
+      },
+      {
+        "id": "https://example.com/prices/6",
+        "status": "error",
+        "error": {
+          "tag": "CRAWL_LIVECRAWL_TIMEOUT",
+          "httpStatusCode": null
+        }
+      },
+      {
+        "id": "https://example.com/prices/7",
+        "status": "success",
+        "source": "crawled"
+      }
+    ],
+    "results": [
+      {
+        "id": "https://example.com/prices/1",
+        "url": "https://example.com/prices/1",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      },
+      {
+        "id": "https://example.com/prices/2",
+        "url": "https://example.com/prices/2",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      },
+      {
+        "id": "https://example.com/prices/3",
+        "url": "https://example.com/prices/3",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      },
+      {
+        "id": "https://example.com/prices/4",
+        "url": "https://example.com/prices/4",
+        "title": "Synthetic",
+        "text": "Synthetic page text."
+      }
+    ]
+  }
+}

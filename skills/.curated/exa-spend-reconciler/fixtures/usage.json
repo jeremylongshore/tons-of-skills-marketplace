@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "id": "key_synthetic",
+  "api_key_id": "SYNTHETIC-LIVE-KEY-SECRET",
+  "total_cost_usd": 1.62,
+  "period": {
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-24T23:59:59Z"
+  },
+  "cost_breakdown": [
+    {
+      "price_name": "Search",
+      "quantity": 9,
+      "amount_usd": 0.12
+    },
+    {
+      "price_name": "Agent",
+      "quantity": 2,
+      "amount_usd": 1.5
+    }
+  ]
+}
