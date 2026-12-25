@@ -10,7 +10,7 @@ description: 'Deploy containers to OCI using OKE (Kubernetes) or Container Insta
 
   '
 allowed-tools: Read, Write, Edit, Bash(pip:*), Bash(kubectl:*), Bash(docker:*), Grep
-version: 1.8.0
+version: 1.9.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

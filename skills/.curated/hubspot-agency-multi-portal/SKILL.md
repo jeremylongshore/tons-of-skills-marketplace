@@ -1,16 +1,11 @@
 ---
 name: hubspot-agency-multi-portal
-description: |
-  Manage 10-100 HubSpot portals for agency clients with credential isolation that prevents
-  cross-portal data contamination, per-portal audit trails for billing and GDPR/CCPA
-  attribution, and a scriptable bulk-onboarding workflow that eliminates one-at-a-time
-  credential setup. Use when onboarding new client portals, building a compliant per-client
-  API call log, rotating tokens across a full agency fleet, or generating per-client
-  compliance reports. Trigger with "hubspot agency", "multi-portal management",
-  "hubspot credential isolation", "per-portal audit log", "hubspot compliance report",
-  "bulk portal onboarding", "token rotation cascade", "hubspot client portals".
+description: >-
+  Manage many HubSpot client portals with per-client tokens, portal ID checks, audit logs, bulk
+  onboarding and token rotation. Use when an agency adds client portals or must audit API calls by
+  client. Trigger with "hubspot agency", "bulk onboard hubspot portals", "rotate hubspot tokens".
 allowed-tools: Read, Write, Bash(curl:*), Bash(jq:*), Bash(python3:*)
-version: 2.9.0
+version: 2.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 compatibility: Designed for Claude Code

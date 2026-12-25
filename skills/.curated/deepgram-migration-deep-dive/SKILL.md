@@ -1,18 +1,12 @@
 ---
 name: deepgram-migration-deep-dive
-description: 'Deep dive into migrating to Deepgram from other transcription providers.
-
-  Use when migrating from AWS Transcribe, Google Cloud STT, Azure Speech,
-
-  OpenAI Whisper, AssemblyAI, or Rev.ai to Deepgram.
-
-  Trigger: "deepgram migration", "switch to deepgram", "migrate transcription",
-
-  "deepgram from AWS", "deepgram from Google", "replace whisper with deepgram".
-
-  '
+description: |
+  Build a staged move to Deepgram from AWS Transcribe, Google Speech-to-Text or Whisper, with
+  option mapping, parallel tests and gradual traffic shifting.
+  Use when replacing a transcription provider.
+  Trigger with "migrate to deepgram", "aws transcribe to deepgram", "replace whisper".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

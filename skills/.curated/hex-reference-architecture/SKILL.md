@@ -12,7 +12,7 @@ description: 'Implement Hex reference architecture with best-practice project la
 
   '
 allowed-tools: Read, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

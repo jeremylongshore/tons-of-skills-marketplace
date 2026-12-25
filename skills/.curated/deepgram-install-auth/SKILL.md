@@ -1,18 +1,12 @@
 ---
 name: deepgram-install-auth
-description: 'Install and configure Deepgram SDK authentication.
-
-  Use when setting up a new Deepgram integration, configuring API keys,
-
-  or initializing Deepgram in your project.
-
-  Trigger: "install deepgram", "setup deepgram", "deepgram auth",
-
-  "configure deepgram API key", "deepgram credentials".
-
-  '
+description: |
+  Install the Deepgram SDK for Node.js or Python, create an authenticated client and check the key
+  by listing projects.
+  Use when starting a Deepgram project or fixing 401, 403 or createClient errors.
+  Trigger with "install deepgram", "deepgram api key", "createClient is not a function".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

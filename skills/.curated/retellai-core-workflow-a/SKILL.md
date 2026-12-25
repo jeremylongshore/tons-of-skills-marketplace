@@ -1,11 +1,12 @@
 ---
 name: retellai-core-workflow-a
-description: "Retell AI core workflow a \u2014 AI voice agent and phone call automation.\n\
-  Use when working with Retell AI for voice agents, phone calls, or telephony.\nTrigger\
-  \ with phrases like \"retell core workflow a\", \"retellai-core-workflow-a\", \"\
-  voice agent\".\n"
+description: >-
+  Build a Retell AI voice agent with a custom prompt and function calling, set voice and silence
+  behavior, and test the call flow. Use when an agent must book appointments or call an API
+  mid-call. Trigger with "build a retell agent", "retell function calling", "configure retell
+  voice".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

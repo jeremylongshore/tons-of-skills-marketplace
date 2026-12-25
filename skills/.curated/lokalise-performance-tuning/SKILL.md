@@ -1,20 +1,12 @@
 ---
 name: lokalise-performance-tuning
-description: 'Optimize Lokalise API performance with caching, pagination, and bulk
-  operations.
-
-  Use when experiencing slow API responses, implementing caching strategies,
-
-  or optimizing request throughput for Lokalise integrations.
-
-  Trigger with phrases like "lokalise performance", "optimize lokalise",
-
-  "lokalise latency", "lokalise caching", "lokalise slow", "lokalise batch".
-
-  '
+description: |
+  Optimize Lokalise API work with cursor pagination, download caching, 500-key batches and request queues, then test endpoint response times.
+  Use when large projects sync slowly.
+  Trigger with "Lokalise is slow", "batch update Lokalise keys".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*), Bash(curl:*), Bash(jq:*),
   Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

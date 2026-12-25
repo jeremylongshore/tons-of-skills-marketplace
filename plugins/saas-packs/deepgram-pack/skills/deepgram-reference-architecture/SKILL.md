@@ -1,19 +1,13 @@
 ---
 name: deepgram-reference-architecture
-description: 'Implement Deepgram reference architecture for scalable transcription
-  systems.
-
-  Use when designing transcription pipelines, building production architectures,
-
-  or planning Deepgram integration at scale.
-
-  Trigger: "deepgram architecture", "transcription pipeline", "deepgram system design",
-
-  "deepgram at scale", "enterprise deepgram", "deepgram queue".
-
-  '
+description: |
+  Build a Deepgram transcription service as a direct Express endpoint, a BullMQ queue, a WebSocket
+  proxy or a hybrid router.
+  Use when reviewing which design fits short files, batch jobs or live audio.
+  Trigger with "deepgram architecture", "design a transcription pipeline", "deepgram websocket
+  proxy".
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

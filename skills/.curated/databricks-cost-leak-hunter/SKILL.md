@@ -1,14 +1,12 @@
 ---
 name: databricks-cost-leak-hunter
 description: |
-  Hunt down Databricks cost leaks — wasted DBUs, idle clusters, oversized SQL
-  warehouses, and untagged runaway spend — and produce a FinOps cost report.
-  Use when a user asks why their Databricks bill is high, wants to find cost
-  leaks / wasted DBUs / idle clusters, or needs a FinOps cost report.
-  Trigger with "databricks cost", "why is my databricks bill",
-  "find wasted spend", "cost leak".
+  Detect Databricks cost leaks: idle clusters, jobs on all-purpose compute, oversized clusters and
+  unneeded Photon. Generate a dollar-ranked FinOps report.
+  Use when a bill is high or needs an audit.
+  Trigger with "why is my databricks bill so high", "find idle clusters", "databricks cost leak".
 allowed-tools: Read, Write, Edit, Bash(databricks:*), Bash(jq:*), Glob, mcp__databricks-workspace-mcp__clusters_get, mcp__databricks-workspace-mcp__clusters_events, mcp__databricks-workspace-mcp__clusters_list, mcp__databricks-workspace-mcp__instance_pools_list, mcp__databricks-workspace-mcp__pipelines_get
-version: 2.28.0
+version: 2.29.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

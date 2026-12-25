@@ -1,18 +1,11 @@
 ---
 name: maintainx-reference-architecture
-description: 'Production-grade architecture patterns for MaintainX integrations.
-
-  Use when designing system architecture, planning integrations,
-
-  or building enterprise-scale MaintainX solutions.
-
-  Trigger with phrases like "maintainx architecture", "maintainx design",
-
-  "maintainx system design", "maintainx enterprise", "maintainx patterns".
-
-  '
+description: >-
+  Build MaintainX integration architectures: webhook event sync, two-way ERP gateway, KPI analytics
+  and per-site routing, with failure modes to review. Use when connecting MaintainX to ERP, sensor
+  or data systems. Trigger with "maintainx architecture", "sync maintainx with erp".
 allowed-tools: Read, Write, Edit
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

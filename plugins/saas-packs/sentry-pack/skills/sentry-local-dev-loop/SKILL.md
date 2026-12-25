@@ -13,7 +13,7 @@ description: 'Configure Sentry for local development with environment-aware sett
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*), Bash(npx:*), Bash(python:*),
   Grep, Glob
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -30,14 +30,14 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Configure Sentry for local development with environment-aware DSN routing, debug-mode verbosity, full-capture sample rates, `beforeSend` inspection, Sentry Spotlight for offline event viewing, and `sentry-cli` source map verification. All configuration uses environment variables so nothing leaks into commits.
+Configure Sentry for local development with environment-aware DSN routing, debug-mode verbosity, full-capture sample rates, `beforeSend` inspection, Sentry Spotlight for local event viewing, and `sentry-cli` source map verification. All configuration uses environment variables so nothing leaks into commits.
 
 ## Prerequisites
 
 - `@sentry/node` v8+ installed (TypeScript/Node) or `sentry-sdk` v2+ installed (Python)
 - Separate Sentry project created for development (different DSN from production)
 - `.env` file with `SENTRY_DSN_DEV` and `NODE_ENV=development`
-- Network access to `*.ingest.sentry.io` (or use Spotlight for fully offline work)
+- Network access to `*.ingest.sentry.io` (for work with no Sentry egress, use the empty-DSN setup in Step 3; Spotlight alone does not stop sending)
 
 ## Instructions
 
@@ -221,14 +221,14 @@ app.get('/api/search', async (req, res) => {
 
 ### Step 3 -- Sentry Spotlight and Offline Development
 
-Sentry Spotlight runs a local sidecar that intercepts Sentry events and displays them in a browser UI at `http://localhost:8969` (Spotlight's default port) — no network required:
+Sentry Spotlight runs a local sidecar that receives a copy of each Sentry event and displays it in a browser UI at `http://localhost:8969` (Spotlight's default port):
 
 ```bash
 # Install and run Spotlight sidecar (runs alongside your dev server)
 npx @spotlightjs/spotlight
 ```
 
-The `spotlight: true` option in Step 1's `Sentry.init()` routes events to the local sidecar. This gives you a full Sentry-style event viewer without sending anything to `sentry.io`.
+The `spotlight: true` option in Step 1's `Sentry.init()` sends a copy of every event to the local sidecar. It does not turn off normal delivery: while a DSN is configured, events still go to `sentry.io` as well. Do not treat Spotlight as proof that nothing left the machine.
 
 For fully offline development or CI environments with no Sentry access:
 
@@ -257,7 +257,7 @@ sentry-cli sourcemaps upload \
   --org your-org \
   --project your-dev-project \
   --release dev-local \
-  ./dist
+  dist
 
 # Verify source maps are correctly linked
 sentry-cli sourcemaps explain \
@@ -284,7 +284,7 @@ fi
 - Environment-aware `Sentry.init()` routing dev events to a separate Sentry project
 - Debug logging printing captured events and transaction durations to the console
 - Verification script confirming captureMessage, captureException, and startSpan work
-- Sentry Spotlight integration for browsing events locally without network
+- Sentry Spotlight integration for browsing a local copy of events
 - Source map upload and verification workflow with `sentry-cli`
 - Pre-push hook preventing hardcoded DSNs from entering version control
 

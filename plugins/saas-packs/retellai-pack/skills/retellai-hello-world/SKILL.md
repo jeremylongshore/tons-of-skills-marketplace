@@ -1,11 +1,11 @@
 ---
 name: retellai-hello-world
-description: "Retell AI hello world \u2014 AI voice agent and phone call automation.\n\
-  Use when working with Retell AI for voice agents, phone calls, or telephony.\nTrigger\
-  \ with phrases like \"retell hello world\", \"retellai-hello-world\", \"voice agent\"\
-  .\n"
+description: >-
+  Create a first Retell AI voice agent from a prompt and a voice, test it by phone or web call, then
+  check call status and transcript. Use when trying Retell AI for the first time. Trigger with
+  "retell hello world", "first retell agent", "make a retell test call".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

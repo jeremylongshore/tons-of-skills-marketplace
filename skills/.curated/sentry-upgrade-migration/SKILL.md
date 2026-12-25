@@ -13,7 +13,7 @@ description: 'Upgrade Sentry SDK versions and migrate breaking API changes.
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Bash(pip:*), Bash(node:*),
   Grep, Glob
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -37,7 +37,7 @@ Detect installed Sentry SDK versions, identify breaking API changes, apply autom
 
 ## Overview
 
-Sentry SDK upgrades require careful handling of breaking API changes. The v7 to v8 JavaScript migration is the most impactful, removing the Hub pattern, replacing Transaction/Span APIs with `startSpan()`, converting class-based integrations to functions, and requiring ESM-first initialization. Python SDK v1 to v2 similarly replaces `configure_scope()` with `get_current_scope()`. This skill automates version detection, runs the official `@sentry/migr8` codemod, applies manual fixes for patterns the codemod misses, and validates the upgrade with test events.
+Sentry SDK upgrades require careful handling of breaking API changes. The v7 to v8 JavaScript migration is the most impactful, removing the Hub pattern, replacing Transaction/Span APIs with `startSpan()`, converting class-based integrations to functions, and requiring ESM-first initialization. Python SDK v1 to v2 deprecates `configure_scope()` and `push_scope()` in favor of `get_current_scope()`, `get_isolation_scope()` and `new_scope()`; the old calls still work in 2.x and were removed in 3.0. This skill automates version detection, runs the official `@sentry/migr8` codemod, applies manual fixes for patterns the codemod misses, and validates the upgrade with test events.
 
 ## Prerequisites
 
@@ -229,12 +229,14 @@ with sentry_sdk.new_scope() as scope:
 ```
 
 ```bash
-# Upgrade Python SDK
-pip install --upgrade sentry-sdk
+# Upgrade Python SDK to 2.x (an unpinned upgrade installs 3.x)
+pip install --upgrade "sentry-sdk>=2,<3"
 
 # Verify version
 python -c "import sentry_sdk; print(sentry_sdk.VERSION)"
 ```
+
+Moving to 3.x is a separate migration: 3.0 removes `Hub`, `configure_scope()`, `push_scope()`, `send_default_pii` and transaction-based tracing. Finish the 2.x upgrade first, then follow the [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/).
 
 ### Step 5. Align All Package Versions and Update Bundler Plugins
 
@@ -337,7 +339,7 @@ See [testing-after-upgrade.md](references/testing-after-upgrade.md) for the full
 | Mixed version runtime crash | Some `@sentry/*` at v7, others at v8 | Align all packages: `npm install @sentry/node@8 @sentry/browser@8` |
 | `ERR_MODULE_NOT_FOUND` on startup | ESM init file missing or wrong path | Create `instrument.mjs`, run with `node --import ./instrument.mjs` |
 | Source maps not resolving | Bundler plugin version incompatible | Update `@sentry/webpack-plugin` or `@sentry/vite-plugin` to v2.14.2+ |
-| Python `AttributeError: configure_scope` | API removed in Python SDK v2 | Use `sentry_sdk.get_current_scope()` instead |
+| Python `AttributeError` for `configure_scope` or `push_scope` on SDK 3.x (still works on 2.x) | Deprecated in 2.x (still works), removed in 3.0 | Replace `configure_scope` with `get_current_scope()` or `get_isolation_scope()`, and `push_scope` with `new_scope()` or `isolation_scope()` |
 | `Transport.send must return object` | Custom transport missing return | Return `{ statusCode: 200 }` from `makeRequest()` |
 | Node.js version error | SDK v8 requires Node 18.19+ or 20.6+ | Upgrade Node.js: `nvm install 20 && nvm use 20` |
 

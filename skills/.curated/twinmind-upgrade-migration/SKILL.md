@@ -1,18 +1,11 @@
 ---
 name: twinmind-upgrade-migration
-description: 'Upgrade between TwinMind plan tiers and migrate configurations.
-
-  Use when upgrading from Free to Pro, Pro to Enterprise,
-
-  or migrating between TwinMind environments.
-
-  Trigger with phrases like "upgrade twinmind", "twinmind pro",
-
-  "twinmind enterprise", "migrate twinmind", "twinmind tier change".
-
-  '
+description: >-
+  Audit TwinMind usage, move to Pro or Enterprise, export and import settings, and validate the new
+  plan features. Use when changing plan tiers or copying config from dev to prod. Trigger with
+  "upgrade twinmind", "twinmind pro vs enterprise", "migrate twinmind config".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

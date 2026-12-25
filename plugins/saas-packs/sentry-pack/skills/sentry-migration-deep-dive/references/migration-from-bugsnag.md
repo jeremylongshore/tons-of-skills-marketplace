@@ -87,6 +87,8 @@ Sentry.withScope((scope) => {
 
 ### Package Removal
 
+Do this only after the 30-day rollback window closes.
+
 ```bash
 # Remove all Bugsnag packages
 npm uninstall @bugsnag/js @bugsnag/node @bugsnag/plugin-react \

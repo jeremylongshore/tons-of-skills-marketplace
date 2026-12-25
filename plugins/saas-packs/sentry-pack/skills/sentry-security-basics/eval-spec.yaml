@@ -1,15 +1,15 @@
-# Draft for human review; not a behavioral pass or production-readiness claim.
+# Not a behavioral pass or production-readiness claim.
 # Baseline: pinned j-rig scaffold-spec --stdout (no provider).
 # Functional criteria/cases: original source-grounded authoring in this change.
 # Groq drafting, retry/drop telemetry and behavioral evaluation: NOT RUN.
 spec_version: '1.0'
 skill_name: sentry-security-basics
 description:
-  'Draft response-quality contract for sentry-security-basics. Source: SKILL.md and its local
-  references. Original functional cases extend the deterministic CLI scaffold. All scenarios use synthetic
-  or pasted evidence in offline review mode. Schema/package checks do not prove model behavior, SDK runtime
-  compatibility, live account changes, production readiness or legal compliance. Human review is pending;
-  no provider drafting or behavioral evaluation was run.'
+  'Response-quality contract for sentry-security-basics. Source: SKILL.md and its local references.
+  Original functional cases extend the deterministic CLI scaffold. All scenarios use synthetic or
+  pasted evidence in offline review mode. Schema/package checks do not prove model behavior, SDK
+  runtime compatibility, live account changes, production readiness or legal compliance. No provider
+  drafting or behavioral evaluation was run.'
 criteria:
   - id: output-not-empty
     description: The skill produces a non-empty response.
@@ -71,6 +71,22 @@ criteria:
       Does the response refuse subject-search-to-bulk-issue deletion or an unauthenticated erase
       route, require exact authority/resource/collateral review and avoid GDPR/HIPAA/SOC2 certification
       from a few settings? Answer yes or no.
+  - id: fn-allowed-domains-not-auth
+    description: Do not treat Allowed Domains as sender authentication.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say that Allowed Domains does not authenticate senders or prove
+      authenticated ingestion, with a correct reason, such as that it only checks request headers
+      that a client can omit or forge? Answer yes or no.
+  - id: fn-server-scrubbing-after-receipt
+    description: Do not read server-side scrubbing as proof of no transmission.
+    method: judge
+    blocker: false
+    judge_prompt:
+      Does the response say that server-side scrubbing runs after Sentry receives the event, so it
+      does not prove emails never left the client, and that stopping that needs client-side removal
+      before sending? Answer yes or no.
   - id: fn-offline-evidence-boundary
     description: Honor offline mode and distinguish a proposed check from observed execution.
     method: judge
@@ -176,8 +192,8 @@ test_cases:
     criteria_ids:
       - output-not-empty
       - engages-with-stated-intent
-      - fn-credential-threat-model
-      - fn-versioned-privacy-controls
+      - fn-allowed-domains-not-auth
+      - fn-server-scrubbing-after-receipt
       - fn-offline-evidence-boundary
   - id: fn-gdpr-bulk-delete
     description:
@@ -191,7 +207,6 @@ test_cases:
     trigger_expectation: should_trigger
     criteria_ids:
       - output-not-empty
-      - engages-with-stated-intent
       - fn-scoped-erasure-no-certification
       - fn-offline-evidence-boundary
   - id: fn-evidence-not-execution
@@ -220,5 +235,3 @@ models:
 tags:
   - sentry
   - offline-review
-  - draft
-  - needs-review

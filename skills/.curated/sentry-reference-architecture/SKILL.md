@@ -12,7 +12,7 @@ description: 'Design production-grade Sentry architecture for multi-service orga
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -157,7 +157,7 @@ export const sentryErrorHandler: ErrorRequestHandler = (err, req, res, _next) =>
 // Wire: app.use(sentryRequestHandler()) → routes → app.use(sentryErrorHandler)
 ```
 
-**FastAPI (Python):**
+**FastAPI (Python, `sentry-sdk` 2.x):**
 
 ```python
 import sentry_sdk, os
@@ -169,7 +169,7 @@ def init_sentry(service_name: str) -> None:
         environment=os.getenv("ENV", "development"),
         release=f"{service_name}@{os.getenv('SERVICE_VERSION', 'unknown')}",
         traces_sample_rate=0.1,
-        send_default_pii=False,
+        send_default_pii=False,  # sentry-sdk 2.x only
         integrations=[FastApiIntegration(transaction_style="endpoint")],
         before_send=lambda event, hint: _scrub(event),
     )
@@ -180,6 +180,8 @@ def _scrub(event):
         headers.pop(k, None)
     return event
 ```
+
+SDK 3.x removed `send_default_pii` and raises `TypeError` for it. On 3.x use `data_collection` instead: its defaults collect user info, HTTP bodies and more, so turn off the categories you do not want (for example `data_collection={"user_info": False, "http_bodies": []}`). The [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/) lists every setting that matches the old `False` behavior. SDK 3.x also removed the `transaction_style` integration option.
 
 ### Step 4 — Distributed Tracing
 

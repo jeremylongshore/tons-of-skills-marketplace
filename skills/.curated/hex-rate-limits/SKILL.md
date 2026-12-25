@@ -1,18 +1,11 @@
 ---
 name: hex-rate-limits
-description: 'Implement Hex rate limiting, backoff, and idempotency patterns.
-
-  Use when handling rate limit errors, implementing retry logic,
-
-  or optimizing API request throughput for Hex.
-
-  Trigger with phrases like "hex rate limit", "hex throttling",
-
-  "hex 429", "hex retry", "hex backoff".
-
-  '
+description: |
+  Implement a limiter, retry backoff and batching for Hex run triggers, capped at 20 per minute and 60 per hour, and monitor deferred work.
+  Use when Hex runs return 429s or a batch exceeds the hourly cap.
+  Trigger with "Hex 429 error", "throttle Hex runs".
 allowed-tools: Read, Write, Edit
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

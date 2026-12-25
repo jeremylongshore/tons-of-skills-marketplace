@@ -1,18 +1,11 @@
 ---
 name: lokalise-prod-checklist
-description: 'Execute Lokalise production deployment checklist and rollback procedures.
-
-  Use when deploying Lokalise integrations to production, preparing for launch,
-
-  or implementing go-live procedures.
-
-  Trigger with phrases like "lokalise production", "deploy lokalise",
-
-  "lokalise go-live", "lokalise launch checklist".
-
-  '
+description: |
+  Check a Lokalise integration before launch: audit translation coverage, missing keys, placeholders, token exposure, fallbacks and over-the-air setup.
+  Use when preparing a localized release.
+  Trigger with "Lokalise go-live checklist", "are my translations ready to ship".
 allowed-tools: Read, Bash(lokalise2:*), Bash(curl:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

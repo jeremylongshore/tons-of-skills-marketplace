@@ -1,16 +1,13 @@
 ---
 name: customerio-core-feature
-description: 'Implement Customer.io core features: transactional messages,
-
-  API-triggered broadcasts, segments, and person merge.
-
-  Trigger: "customer.io segments", "customer.io transactional",
-
-  "customer.io broadcast", "customer.io merge users", "customer.io send email".
-
-  '
+description: |
+  Implement Customer.io transactional email and push, API-triggered broadcasts, segment
+  attributes, and people merge, suppress or delete.
+  Use when building messaging flows or fixing duplicate profiles.
+  Trigger with "customer.io transactional email", "customer.io broadcast", "merge customer.io
+  users".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

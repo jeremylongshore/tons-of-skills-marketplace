@@ -1,12 +1,11 @@
 ---
 name: finta-upgrade-migration
-description: 'Handle Finta platform updates and data migration.
-
-  Trigger with phrases like "finta upgrade", "finta migration".
-
-  '
+description: >-
+  Detect Finta API version and field changes, migrate round schemas, and test the new mapping in
+  staging with a canary and rollback. Use when a Finta update changes the fields an integration
+  reads. Trigger with "finta upgrade", "finta migration", "finta api changed".
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -39,7 +38,8 @@ Finta is a fundraising CRM built for founders managing investor pipelines, deal 
 ## Version Detection
 
 ```typescript
-const FINTA_BASE = "https://api.trustfinta.com/v1";
+const FINTA_BASE = process.env.FINTA_BASE_URL; // from Finta; no default on purpose
+if (!FINTA_BASE) throw new Error("Set FINTA_BASE_URL to the API address Finta gave you");
 
 async function detectFintaApiVersion(apiKey: string): Promise<void> {
   const res = await fetch(`${FINTA_BASE}/rounds`, {
@@ -122,7 +122,9 @@ class FintaClient {
   constructor(private apiKey: string, private version: "v1" | "legacy" = "v1") {}
 
   private get baseUrl(): string {
-    return `https://api.trustfinta.com/${this.version}`;
+    const host = process.env.FINTA_API_HOST;
+    if (!host) throw new Error("Set FINTA_API_HOST to the API host Finta gave you");
+    return `${host}/${this.version}`;
   }
 
   async getRounds(): Promise<any> {

@@ -1,19 +1,11 @@
 ---
 name: lokalise-ci-integration
-description: 'Configure Lokalise CI/CD integration with GitHub Actions and automated
-  sync.
-
-  Use when setting up automated translation sync, configuring CI pipelines,
-
-  or integrating Lokalise into your build process.
-
-  Trigger with phrases like "lokalise CI", "lokalise GitHub Actions",
-
-  "lokalise automated sync", "CI lokalise", "lokalise pipeline".
-
-  '
+description: |
+  Build GitHub Actions workflows that upload source strings to Lokalise, download translations, check locale coverage and manage translation branches.
+  Use when automating translation sync in CI.
+  Trigger with "Lokalise GitHub Actions", "fail PRs on missing translations".
 allowed-tools: Read, Write, Edit, Bash(gh:*)
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

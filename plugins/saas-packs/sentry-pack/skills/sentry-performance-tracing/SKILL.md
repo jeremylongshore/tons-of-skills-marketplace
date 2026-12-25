@@ -1,18 +1,11 @@
 ---
 name: sentry-performance-tracing
-description: 'Set up performance monitoring and distributed tracing with Sentry.
-
-  Use when implementing performance tracking, tracing requests,
-
-  or monitoring application performance.
-
-  Trigger with phrases like "sentry performance", "sentry tracing",
-
-  "sentry APM", "monitor performance sentry".
-
-  '
+description: |
+  Implement Sentry tracing and profiling in Node.js or Python: sample rates, custom spans, cross-service headers and Web Vitals to monitor latency.
+  Use when finding slow requests with Sentry.
+  Trigger with "add Sentry tracing", "create custom Sentry spans".
 allowed-tools: Read, Write, Edit, Grep, Bash(node:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

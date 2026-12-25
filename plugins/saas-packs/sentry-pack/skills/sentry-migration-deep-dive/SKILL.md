@@ -13,7 +13,7 @@ description: 'Migrate to Sentry from other error tracking tools like Rollbar, Bu
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Bash(node:*), Grep, Glob
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -125,17 +125,19 @@ export function setUserContext(user: { id: string; email?: string }) {
      "https://api.rollbar.com/api/1/reports/top_recent_items" | jq '.result | length'
    ```
 
-   - Error count should be within 10% between tools.
+   - Matched synthetic events appear in both tools under equivalent filters and sampling; a close total count alone does not prove parity.
    - Stack traces must resolve correctly (verify source maps uploaded to Sentry).
    - Breadcrumbs, user context, and tags must appear in Sentry event detail.
 
-3. **Remove the old SDK** after parity is confirmed:
+3. **Cut over, then remove the old SDK after the rollback window**. At cutover, disable the old reporter (stop calling it from `captureError`, for example behind a config flag) but leave its package and configuration installed, so rollback is a config change.
+
+   Only after the 30-day rollback window closes without a rollback, uninstall it:
 
    ```bash
    npm uninstall rollbar @bugsnag/node @bugsnag/plugin-express newrelic || echo "Some packages not found (expected if only one tool was installed)"
    ```
 
-   Search for leftover references and remove them:
+   Then search for leftover references and remove them:
 
    ```bash
    grep -rn "rollbar\|bugsnag\|newrelic\|raygun\|airbrake" \
@@ -145,7 +147,7 @@ export function setUserContext(user: { id: string; email?: string }) {
 
 4. **Schedule team training**: walk through the Sentry dashboard (Issues, Performance, Releases views), show how to assign issues, and demonstrate the alert configuration UI.
 
-5. **Rollback strategy**: keep the old tool's npm package in `devDependencies` and its configuration file in a `migration-backup/` directory for 30 days after cutover. If Sentry surfaces fewer errors than expected, re-enable dual reporting and investigate.
+5. **Rollback strategy**: keep the old tool's npm package in `dependencies` (production installs skip `devDependencies`) and its configuration file in a `migration-backup/` directory for 30 days after cutover. If Sentry surfaces fewer errors than expected, re-enable dual reporting and investigate.
 
 ## Output
 
@@ -153,14 +155,14 @@ export function setUserContext(user: { id: string; email?: string }) {
 - Dual-reporting wrapper sending errors to both tools during parallel run
 - Sentry SDK initialized with environment, release, and sampling configuration
 - Alert rules migrated from old tool to Sentry Issue and Metric Alerts
-- Parity validation confirming error count, stack traces, and context match
-- Old SDK removed and all references cleaned from codebase
+- Parity validation confirming matched synthetic events, stack traces, and context in both tools
+- Old reporter disabled at cutover; old SDK and references removed after the 30-day rollback window
 
 ## Error Handling
 
 | Error | Cause | Solution |
 |-------|-------|----------|
-| Error count mismatch between tools | Different sampling rates or filter rules | Set both tools to 100% sampling during parallel run; disable `beforeSend` filters temporarily |
+| Error count mismatch between tools | Different sampling rates or filter rules | Compare matched synthetic events over the same window with equivalent sampling and filter rules in both tools; keep `beforeSend` scrubbing on, because it stops sensitive data before it leaves the app |
 | Missing stack traces in Sentry | Source maps not uploaded | Run `sentry-cli sourcemaps upload --release=$(npm pkg get version)` in CI |
 | Old tool references remain after removal | Incomplete codebase search | Run grep across all file types including `.env`, CI configs, and infrastructure-as-code |
 | Sentry alerts not firing | Alert conditions misconfigured | Test with a synthetic error: `Sentry.captureException(new Error('alert-test'))` and verify delivery |

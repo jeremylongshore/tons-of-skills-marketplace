@@ -13,7 +13,7 @@ description: 'Identify and fix common Sentry SDK pitfalls that cause silent data
   '
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(node:*), Bash(npm:*), Bash(npx:*),
   Bash(grep:*), Bash(find:*)
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -183,7 +183,7 @@ Sentry.init({ release: SENTRY_RELEASE });
 export SENTRY_RELEASE="myapp@$(git rev-parse --short HEAD)"
 npx sentry-cli releases new "$SENTRY_RELEASE"
 npx sentry-cli sourcemaps upload --release="$SENTRY_RELEASE" \
-  --url-prefix="~/static/js" ./dist/static/js/
+  --url-prefix="~/static/js" dist/static/js/
 npx sentry-cli releases finalize "$SENTRY_RELEASE"
 ```
 

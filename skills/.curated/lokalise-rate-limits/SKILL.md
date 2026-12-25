@@ -1,18 +1,11 @@
 ---
 name: lokalise-rate-limits
-description: 'Implement Lokalise rate limiting, backoff, and request queuing patterns.
-
-  Use when handling rate limit errors, implementing retry logic,
-
-  or optimizing API request throughput for Lokalise.
-
-  Trigger with phrases like "lokalise rate limit", "lokalise throttling",
-
-  "lokalise 429", "lokalise retry", "lokalise backoff".
-
-  '
+description: |
+  Implement a request queue, Retry-After backoff and paced bulk operations for the Lokalise limit of 6 requests per second, and monitor remaining quota.
+  Use when Lokalise returns 429s.
+  Trigger with "Lokalise 429 error", "throttle Lokalise requests".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,17 +1,11 @@
 ---
 name: retellai-common-errors
-description: 'Diagnose and fix Retell AI voice agent errors: call failures, webhook
-  issues, voice quality.
-
-  Use when encountering Retell AI errors, debugging call issues, or troubleshooting
-  agents.
-
-  Trigger with phrases like "retell error", "call failed", "voice agent not working",
-  "retell debug".
-
-  '
+description: >-
+  Debug Retell AI voice agents and fix 401 replies, invalid phone numbers, silent agents, function
+  timeouts, missing webhooks and poor voice quality. Use when a Retell call fails or an agent does
+  not respond. Trigger with "retell error", "retell call failed", "voice agent not working".
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.9.0
+version: 1.10.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,14 +1,12 @@
 ---
 name: fondo-local-dev-loop
-description: 'Configure local development workflows that integrate with Fondo for
-
-  financial data, using Fondo exports with QuickBooks or accounting tools.
-
-  Trigger: "fondo dev setup", "fondo export", "fondo QuickBooks", "fondo local data".
-
-  '
+description: |
+  Build a local mock server for tools that read Fondo CSV exports, and test them with fictional
+  financial data.
+  Use when developing burn-rate dashboards or debugging export parsing errors.
+  Trigger with "fondo local dev", "fondo mock data", "parse fondo csv export".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,12 +1,11 @@
 ---
 name: fathom-upgrade-migration
-description: 'Handle Fathom API changes and version migrations.
-
-  Trigger with phrases like "upgrade fathom", "fathom api changes", "fathom migration".
-
-  '
+description: |
+  Detect Fathom response field changes, convert flat transcripts to speaker segments, and test the new version in staging with a rollback path.
+  Use when a Fathom API change breaks or threatens an integration.
+  Trigger with "Fathom API changed", "migrate Fathom transcripts".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -44,7 +43,7 @@ Fathom is an AI meeting assistant that records, transcribes, and summarizes meet
 ## Version Detection
 
 ```typescript
-const FATHOM_BASE = "https://api.fathom.video/external/v1";
+const FATHOM_BASE = "https://api.fathom.ai/external/v1";
 
 interface FathomVersionCheck {
   apiVersion: string;
@@ -56,11 +55,11 @@ interface FathomVersionCheck {
 
 async function detectFathomApiChanges(apiKey: string): Promise<FathomVersionCheck> {
   const res = await fetch(`${FATHOM_BASE}/meetings?limit=1`, {
-    headers: { Authorization: `Bearer ${apiKey}` },
+    headers: { 'X-Api-Key': apiKey },
   });
   const data = await res.json();
   const knownFields = ["id", "title", "created_at", "duration", "attendees", "transcript_url"];
-  const detectedFields = data.meetings?.[0] ? Object.keys(data.meetings[0]) : [];
+  const detectedFields = data.items?.[0] ? Object.keys(data.items[0]) : [];
   return {
     apiVersion: res.headers.get("x-api-version") ?? "v1",
     knownFields,
@@ -127,21 +126,21 @@ class FathomClient {
   private fallbackUrl: string;
 
   constructor(private apiKey: string) {
-    this.baseUrl = "https://api.fathom.video/external/v1";
-    this.fallbackUrl = "https://api.fathom.video/external/v1"; // same base, version in path
+    this.baseUrl = "https://api.fathom.ai/external/v1";
+    this.fallbackUrl = "https://api.fathom.ai/external/v1"; // same base, version in path
   }
 
   async getMeetings(limit = 20): Promise<any> {
     try {
       const res = await fetch(`${this.baseUrl}/meetings?limit=${limit}`, {
-        headers: { Authorization: `Bearer ${this.apiKey}` },
+        headers: { 'X-Api-Key': this.apiKey },
       });
       if (!res.ok) throw new Error(`Fathom API ${res.status}`);
       return await res.json();
     } catch (err) {
       console.warn("Primary endpoint failed, attempting fallback:", err);
       const res = await fetch(`${this.fallbackUrl}/meetings?limit=${limit}`, {
-        headers: { Authorization: `Bearer ${this.apiKey}`, Accept: "application/json; version=legacy" },
+        headers: { 'X-Api-Key': this.apiKey, Accept: "application/json; version=legacy" },
       });
       return await res.json();
     }

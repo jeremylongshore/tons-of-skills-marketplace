@@ -19,7 +19,7 @@
 
 Run this checklist before removing the old tool:
 
-- [ ] Error counts within 10% between old tool and Sentry (24h window)
+- [ ] Matched synthetic events appear in both tools under equivalent filters and sampling; a close total count alone does not prove parity.
 - [ ] Stack traces resolve with correct file names and line numbers
 - [ ] User context (id, email) appears on Sentry events
 - [ ] Breadcrumbs appear in event detail timeline

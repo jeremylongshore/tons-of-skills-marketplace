@@ -12,7 +12,7 @@ description: 'Implement security best practices for Documenso document signing i
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

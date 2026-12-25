@@ -1,18 +1,11 @@
 ---
 name: twinmind-debug-bundle
-description: 'Collect comprehensive diagnostic information for TwinMind issues.
-
-  Use when preparing support requests, investigating complex problems,
-
-  or gathering evidence for bug reports.
-
-  Trigger with phrases like "twinmind debug", "twinmind diagnostics",
-
-  "collect twinmind info", "twinmind support bundle".
-
-  '
+description: >-
+  Generate a TwinMind diagnostic bundle and check environment, API health, network and config
+  without full API keys. Use when preparing a TwinMind support request or bug report. Trigger with
+  "debug twinmind", "twinmind diagnostics", "twinmind support bundle".
 allowed-tools: Read, Write, Bash(curl:*), Bash(npm:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

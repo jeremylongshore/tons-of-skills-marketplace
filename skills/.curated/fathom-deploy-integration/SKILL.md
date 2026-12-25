@@ -1,13 +1,11 @@
 ---
 name: fathom-deploy-integration
-description: 'Deploy Fathom webhook handlers and meeting sync services.
-
-  Trigger with phrases like "deploy fathom", "fathom webhook server", "fathom cloud
-  function".
-
-  '
+description: |
+  Build and deploy a Fathom meeting service as a Docker container with a health check, webhook secret settings and a container replacement step.
+  Use when moving a Fathom integration to staging or production.
+  Trigger with "deploy my Fathom service", "Dockerize Fathom".
 allowed-tools: Read, Write, Edit, Bash(gcloud:*)
-version: 1.6.0
+version: 1.7.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -69,7 +67,7 @@ CMD ["node", "dist/index.js"]
 
 ```bash
 export FATHOM_API_KEY="fthm_live_xxxxxxxxxxxx"
-export FATHOM_BASE_URL="https://api.fathom.video/v1"
+export FATHOM_BASE_URL="https://api.fathom.ai/external/v1"
 export FATHOM_WEBHOOK_SECRET="whsec_xxxxxxxxxxxx"
 export LOG_LEVEL="info"
 export PORT="3000"
@@ -86,7 +84,7 @@ const app = express();
 app.get('/health', async (req, res) => {
   try {
     const response = await fetch(`${process.env.FATHOM_BASE_URL}/meetings`, {
-      headers: { 'Authorization': `Bearer ${process.env.FATHOM_API_KEY}` },
+      headers: { 'X-Api-Key': process.env.FATHOM_API_KEY! },
     });
     if (!response.ok) throw new Error(`Fathom API returned ${response.status}`);
     res.json({ status: 'healthy', service: 'fathom-integration', timestamp: new Date().toISOString() });

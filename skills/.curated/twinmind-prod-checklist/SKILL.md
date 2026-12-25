@@ -1,18 +1,11 @@
 ---
 name: twinmind-prod-checklist
-description: 'Complete production deployment checklist for TwinMind integrations.
-
-  Use when preparing to deploy, auditing production readiness,
-
-  or ensuring best practices are followed.
-
-  Trigger with phrases like "twinmind production", "deploy twinmind",
-
-  "twinmind go-live checklist", "twinmind production ready".
-
-  '
+description: >-
+  Audit a TwinMind integration before launch: check security, privacy, monitoring and load tests,
+  deploy with verification scripts, and plan rollback. Use when taking a TwinMind integration live.
+  Trigger with "twinmind go-live checklist", "deploy twinmind", "twinmind production ready".
 allowed-tools: Read, Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

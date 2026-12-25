@@ -1,19 +1,11 @@
 ---
 name: lokalise-data-handling
-description: 'Implement Lokalise translation data handling, PII management, and compliance
-  patterns.
-
-  Use when handling sensitive translation data, implementing data redaction,
-
-  or ensuring compliance with privacy regulations for Lokalise integrations.
-
-  Trigger with phrases like "lokalise data", "lokalise PII",
-
-  "lokalise GDPR", "lokalise data retention", "lokalise privacy", "lokalise compliance".
-
-  '
+description: |
+  Manage Lokalise translation data: create keys with tags and screenshots, snapshot projects, merge branches, handle plurals, and export JSON, XLIFF or PO.
+  Use when organizing keys or export formats.
+  Trigger with "export Lokalise as XLIFF", "snapshot a Lokalise project".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

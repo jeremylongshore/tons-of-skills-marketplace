@@ -12,7 +12,7 @@ description: 'Diagnose and fix Customer.io common errors.
 
   '
 allowed-tools: Read, Grep, Bash(curl:*), Bash(npx:*)
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

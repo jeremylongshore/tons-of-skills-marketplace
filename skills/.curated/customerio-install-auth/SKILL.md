@@ -1,18 +1,12 @@
 ---
 name: customerio-install-auth
-description: 'Install and configure Customer.io SDK/CLI authentication.
-
-  Use when setting up a new Customer.io integration, configuring API keys,
-
-  or initializing Customer.io in your project.
-
-  Trigger: "install customer.io", "setup customer.io", "customer.io auth",
-
-  "configure customer.io API key", "customer.io credentials".
-
-  '
+description: |
+  Install customerio-node, create the Track and App API clients, and test the connection for a US
+  or EU account.
+  Use when adding Customer.io to a Node.js project or debugging a 401 or region mismatch.
+  Trigger with "install customer.io", "customer.io api key", "customer.io 401".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(npx:*), Glob, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

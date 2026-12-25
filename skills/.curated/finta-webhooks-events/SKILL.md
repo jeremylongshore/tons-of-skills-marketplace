@@ -12,7 +12,7 @@ description: 'Automate Finta pipeline events with Zapier and email triggers.
 
   '
 allowed-tools: Read, Write, Edit
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

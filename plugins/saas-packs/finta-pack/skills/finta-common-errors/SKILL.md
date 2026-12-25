@@ -7,7 +7,7 @@ description: 'Diagnose and fix common Finta CRM issues with email sync, deal roo
 
   '
 allowed-tools: Read, Grep
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -111,7 +111,7 @@ For a simulated throttling event, use a synthetic record and confirm that the wo
 # Verify API connectivity
 curl -s -o /dev/null -w "%{http_code}" \
   -H "Authorization: Bearer $FINTA_API_KEY" \
-  https://api.trustfinta.com/v1/rounds
+  "${FINTA_BASE_URL:?set to the API address Finta gave you}/rounds"
 ```
 
 ## Resources

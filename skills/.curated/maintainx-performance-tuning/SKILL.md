@@ -12,7 +12,7 @@ description: 'Optimize MaintainX API integration performance.
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*)
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

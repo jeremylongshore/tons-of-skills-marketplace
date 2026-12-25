@@ -1,18 +1,11 @@
 ---
 name: hootsuite-webhooks-events
-description: 'Implement Hootsuite webhook signature validation and event handling.
-
-  Use when setting up webhook endpoints, implementing signature verification,
-
-  or handling Hootsuite event notifications securely.
-
-  Trigger with phrases like "hootsuite webhook", "hootsuite events",
-
-  "hootsuite webhook signature", "handle hootsuite events", "hootsuite notifications".
-
-  '
+description: |
+  Build Hootsuite status tracking: poll messages to detect sent or failed posts, forward events to an internal webhook, and handle App Directory events.
+  Use when other systems must react to posts.
+  Trigger with "Hootsuite webhook", "track Hootsuite post status".
 allowed-tools: Read, Write, Edit, Bash(curl:*)
-version: 1.7.0
+version: 1.8.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

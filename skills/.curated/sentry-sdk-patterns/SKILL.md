@@ -1,20 +1,11 @@
 ---
 name: sentry-sdk-patterns
-description: 'Best practices for using Sentry SDK in TypeScript and Python.
-
-  Use when implementing structured error context with scopes, breadcrumb
-
-  strategies, beforeSend/beforeBreadcrumb filtering, custom fingerprinting,
-
-  user context, or performance span creation.
-
-  Trigger: "sentry best practices", "sentry patterns", "sentry sdk usage",
-
-  "sentry scope", "sentry breadcrumbs", "sentry beforeSend", "sentry fingerprint".
-
-  '
+description: |
+  Implement Sentry SDK patterns in TypeScript and Python: scoped context, breadcrumbs, beforeSend filters, custom fingerprints and spans; build Express and React handlers.
+  Use when errors lack context or group badly.
+  Trigger with "Sentry best practices", "Sentry fingerprinting".
 allowed-tools: Read, Write, Edit, Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

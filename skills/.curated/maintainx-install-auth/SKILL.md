@@ -1,18 +1,11 @@
 ---
 name: maintainx-install-auth
-description: 'Install and configure MaintainX REST API authentication.
-
-  Use when setting up a new MaintainX integration, configuring API keys,
-
-  or initializing MaintainX API access in your project.
-
-  Trigger with phrases like "install maintainx", "setup maintainx",
-
-  "maintainx auth", "configure maintainx API key", "maintainx credentials".
-
-  '
+description: >-
+  Create a MaintainX API key, configure it in the environment, build a TypeScript or Python client
+  and test the connection. Use when starting a MaintainX integration or fixing 401 and 403 errors.
+  Trigger with "install maintainx", "maintainx api key", "maintainx auth".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Bash(curl:*), Grep
-version: 1.11.0
+version: 1.12.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

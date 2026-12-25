@@ -1,18 +1,12 @@
 ---
 name: deepgram-deploy-integration
-description: 'Deploy Deepgram integrations to production environments.
-
-  Use when deploying to cloud platforms, configuring containers,
-
-  or setting up Deepgram in Docker/Kubernetes/serverless.
-
-  Trigger: "deploy deepgram", "deepgram docker", "deepgram kubernetes",
-
-  "deepgram production deploy", "deepgram cloud run", "deepgram lambda".
-
-  '
+description: |
+  Deploy a Deepgram transcription service to Docker, Kubernetes, AWS Lambda or Google Cloud Run
+  with secrets and health checks.
+  Use when building containers or serverless handlers for production.
+  Trigger with "deploy deepgram", "deepgram docker", "deepgram lambda", "deepgram kubernetes".
 allowed-tools: Read, Write, Edit, Bash(docker:*), Bash(kubectl:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

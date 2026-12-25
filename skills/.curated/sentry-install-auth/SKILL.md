@@ -12,7 +12,7 @@ description: 'Install and configure Sentry SDK authentication with DSN setup.
 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.51.0
+version: 1.52.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -61,7 +61,7 @@ npm install @sentry/vue      # Vue
 **Python:**
 
 ```bash
-pip install sentry-sdk
+pip install "sentry-sdk>=2,<3"   # the examples below are written for 2.x
 ```
 
 ### Step 2 — Store the DSN securely
@@ -143,7 +143,7 @@ Sentry.init({
 });
 ```
 
-**Python:**
+**Python (`sentry-sdk` 2.x):** SDK 3.x removed `send_default_pii` and raises `TypeError` for it. On 3.x use `data_collection` instead: its defaults collect user info, HTTP bodies and more, so turn off the categories you do not want (for example `data_collection={"user_info": False, "http_bodies": []}`). The [2.x to 3.x guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/) lists every setting that matches the old `False` behavior.
 
 ```python
 import os
@@ -154,7 +154,7 @@ sentry_sdk.init(
     environment=os.environ.get("SENTRY_ENVIRONMENT", "development"),
     release=os.environ.get("SENTRY_RELEASE"),
     traces_sample_rate=0.1,
-    send_default_pii=False,
+    send_default_pii=False,  # sentry-sdk 2.x only
 )
 ```
 
@@ -282,7 +282,7 @@ sentry_sdk.init(
     dsn=os.environ.get("SENTRY_DSN"),
     environment=os.environ.get("SENTRY_ENVIRONMENT", "development"),
     traces_sample_rate=0.2,
-    send_default_pii=False,
+    send_default_pii=False,  # sentry-sdk 2.x only
 )
 
 app = Flask(__name__)

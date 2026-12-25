@@ -1,19 +1,11 @@
 ---
 name: lokalise-cost-tuning
-description: 'Optimize Lokalise costs through plan selection, usage monitoring, and
-  efficiency.
-
-  Use when analyzing Lokalise billing, reducing costs,
-
-  or implementing usage monitoring and budget alerts.
-
-  Trigger with phrases like "lokalise cost", "lokalise billing",
-
-  "reduce lokalise costs", "lokalise pricing", "lokalise budget".
-
-  '
+description: |
+  Audit Lokalise seats, keys and languages, then optimize spend with translation memory, machine-translation triage and orphaned-key cleanup.
+  Use when Lokalise bills grow or seats sit idle.
+  Trigger with "reduce Lokalise costs", "find unused Lokalise keys".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

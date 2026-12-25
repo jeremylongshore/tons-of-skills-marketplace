@@ -1,18 +1,11 @@
 ---
 name: lokalise-deploy-integration
-description: 'Deploy Lokalise integrations to Vercel, Netlify, and Cloud Run platforms.
-
-  Use when deploying apps with Lokalise translations to production,
-
-  configuring platform-specific secrets, or setting up deployment pipelines.
-
-  Trigger with phrases like "deploy lokalise", "lokalise Vercel",
-
-  "lokalise production deploy", "lokalise Netlify", "lokalise Cloud Run".
-
-  '
+description: |
+  Build deploys that pull fresh Lokalise translations through GitHub Actions, Vercel or Netlify, check locale files, and ship iOS and Android updates over the air.
+  Use when releases ship stale strings.
+  Trigger with "Lokalise Vercel build", "Lokalise OTA updates".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(netlify:*), Bash(gcloud:*)
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

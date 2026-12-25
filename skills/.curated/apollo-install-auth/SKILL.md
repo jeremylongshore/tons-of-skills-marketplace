@@ -1,18 +1,12 @@
 ---
 name: apollo-install-auth
-description: 'Install and configure Apollo.io API authentication.
-
-  Use when setting up a new Apollo integration, configuring API keys,
-
-  or initializing Apollo client in your project.
-
-  Trigger with phrases like "install apollo", "setup apollo api",
-
-  "apollo authentication", "configure apollo api key".
-
-  '
+description: |
+  Create an Apollo.io API client in TypeScript or Python with x-api-key authentication, then check
+  it against the health endpoint.
+  Use when adding Apollo to a project or fixing a 401 or 403 key error.
+  Trigger with "set up apollo api", "apollo api key", "apollo 401".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Grep
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

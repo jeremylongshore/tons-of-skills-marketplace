@@ -1,18 +1,12 @@
 ---
 name: deepgram-cost-tuning
-description: 'Optimize Deepgram costs and usage for budget-conscious deployments.
-
-  Use when reducing transcription costs, implementing usage controls,
-
-  or optimizing pricing tier utilization.
-
-  Trigger: "deepgram cost", "reduce deepgram spending", "deepgram pricing",
-
-  "deepgram budget", "optimize deepgram usage", "deepgram billing".
-
-  '
+description: |
+  Optimize Deepgram spend with budget checks, ffmpeg silence removal, usage API reports and
+  per-job cost estimates.
+  Use when a transcription bill grows or a workload needs a price estimate.
+  Trigger with "reduce deepgram cost", "deepgram billing", "estimate deepgram price".
 allowed-tools: Read, Write, Edit, Bash(ffmpeg:*)
-version: 1.13.0
+version: 1.14.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
