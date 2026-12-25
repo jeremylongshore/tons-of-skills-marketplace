@@ -1,0 +1,279 @@
+{
+  "spec_url": "https://exa.ai/docs/exa-spec.yaml",
+  "spec_sha256": "9ee996a0d27210d76fbedba8c1eacc458af8df94fcb12b8be8dcf52f57935faa",
+  "retrieved": "2026-12-25",
+  "rules": [
+    {
+      "endpoint": "/contents",
+      "path": "context",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "highlights or text",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/contents",
+      "path": "crawledBeforeDate",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "snapshotAsOf",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/contents",
+      "path": "highlights.highlightsPerUrl",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/contents",
+      "path": "highlights.numSentences",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "maxCharacters",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/contents",
+      "path": "livecrawl",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "maxAgeHours",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/context",
+      "path": null,
+      "value": null,
+      "status": "deprecated",
+      "replacement": "/search with contents.highlights",
+      "source": "https://exa.ai/docs/reference/deprecations.md"
+    },
+    {
+      "endpoint": "/findSimilar",
+      "path": null,
+      "value": null,
+      "status": "deprecated",
+      "replacement": "/search with a query describing the page",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/findSimilar",
+      "path": "endCrawlDate",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/findSimilar",
+      "path": "excludeText",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/findSimilar",
+      "path": "includeText",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/findSimilar",
+      "path": "startCrawlDate",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/research",
+      "path": null,
+      "value": null,
+      "status": "removed",
+      "replacement": "/agent/runs, or /search with type deep",
+      "source": "https://exa.ai/docs/reference/deprecations.md"
+    },
+    {
+      "endpoint": "/search",
+      "path": "category",
+      "value": null,
+      "status": "legacy",
+      "replacement": "query",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "category",
+      "value": "tweet",
+      "status": "removed",
+      "replacement": "remove it; the request returns HTTP 400",
+      "source": "https://exa.ai/docs/reference/deprecations.md"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.context",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "highlights or text",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.crawledBeforeDate",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "snapshotAsOf",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.extras.codeBlocks",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.extras.richLinks",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.highlights.highlightsPerUrl",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.highlights.numSentences",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "maxCharacters",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.livecrawl",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "maxAgeHours",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.subpageTarget",
+      "value": null,
+      "status": "misplaced",
+      "replacement": "send it to /contents with the result URLs",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "contents.subpages",
+      "value": null,
+      "status": "misplaced",
+      "replacement": "send it to /contents with the result URLs",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "context",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "highlights or text",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "endCrawlDate",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "excludeText",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "includeText",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "startCrawlDate",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "type",
+      "value": "deep-reasoning",
+      "status": "legacy",
+      "replacement": "deep",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "type",
+      "value": "fast",
+      "status": "legacy",
+      "replacement": "lite (it accepts fewer parameters, so check the rest of the request)",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "type",
+      "value": "instant",
+      "status": "legacy",
+      "replacement": "lite (it accepts fewer parameters, so check the rest of the request)",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    },
+    {
+      "endpoint": "/search",
+      "path": "useAutoprompt",
+      "value": null,
+      "status": "ignored",
+      "replacement": "remove it",
+      "source": "https://exa.ai/docs/reference/deprecations.md"
+    },
+    {
+      "endpoint": "response",
+      "path": "highlightScores",
+      "value": null,
+      "status": "removed",
+      "replacement": "results[].highlights",
+      "source": "https://exa.ai/docs/reference/deprecations.md"
+    },
+    {
+      "endpoint": "response",
+      "path": "resolvedSearchType",
+      "value": null,
+      "status": "deprecated",
+      "replacement": "do not branch on it",
+      "source": "https://exa.ai/docs/exa-spec.yaml"
+    }
+  ]
+}
