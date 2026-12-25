@@ -7,7 +7,7 @@
     "catalog_sha256": "46bc90f39ec8127723db606ae389ed0ef46f58c945911f5a427daf75d99da327",
     "curated_manifest": "skills/.curated/MANIFEST.json",
     "curated_manifest_sha256": "c40ad54f53c3a6b7f7c6024c5900576d0b694a3f0af82dec3fb1abd82b5227e4",
-    "tracked_inventory_sha256": "88f77c7c1b90835ba56be4f9784e8d14f50133f125159535ab49b5df2ec6f439"
+    "tracked_inventory_sha256": "774a2bef9320729964ac22da3f25b5c576795d8fa0d635e2588d35220dab5bf4"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -10872,7 +10872,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "639d4241396c51b2a0d028b983451b44fb2a6674a9b26a253c53a06944246d23",
+      "pack_inventory_sha256": "b30841b460ad9aa88ee6bdc2ae252feaf46ae632cc8763fa832163803d567bf5",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 4,
       "catalog_declared_skill_count": 4,
