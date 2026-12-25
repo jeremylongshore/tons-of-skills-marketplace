@@ -11586,7 +11586,13 @@
       },
       "homepage": "https://patchlabs.dev/docs/claude-plugin",
       "repository": "https://github.com/manra399/patchlabs-claude-plugin",
-      "license": "Apache-2.0"
+      "license": "Apache-2.0",
+      "verification": {
+        "score": 92,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-25T00:00:00.000Z"
+      }
     }
   ]
 }

@@ -5,10 +5,10 @@
     "generator": "marketplace/scripts/generate-unified-search.mjs"
   },
   "stats": {
-    "totalPlugins": 432,
-    "totalSkills": 2696,
+    "totalPlugins": 433,
+    "totalSkills": 2697,
     "totalDocs": 25,
-    "totalItems": 3153,
+    "totalItems": 3155,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -94,6 +94,7 @@
       "Bash(cmd:*)",
       "Bash(code-scan:*)",
       "Bash(command -v plugin-scanner)",
+      "Bash(command -v:*)",
       "Bash(command:*)",
       "Bash(compliance-check:*)",
       "Bash(config-scan:*)",
@@ -125,6 +126,7 @@
       "Bash(duckdb*)",
       "Bash(duckdb:*)",
       "Bash(echo:*)",
+      "Bash(env PYTHONPATH=/tmp/patchlabs-cli-ad51e8b python3 -m patchlabs_cli:*)",
       "Bash(env:*)",
       "Bash(export:*)",
       "Bash(fd:*)",
@@ -149,8 +151,10 @@
       "Bash(gh:*)",
       "Bash(gherkin-lint:*)",
       "Bash(git *)",
+      "Bash(git -C /tmp/patchlabs-cli-ad51e8b checkout -q ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f)",
       "Bash(git add:*)",
       "Bash(git branch:*)",
+      "Bash(git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-ad51e8b)",
       "Bash(git commit:*)",
       "Bash(git diff:*)",
       "Bash(git fetch:*)",
@@ -235,6 +239,8 @@
       "Bash(ogrinfo:*)",
       "Bash(open:*)",
       "Bash(openssl:*)",
+      "Bash(patchlabs headers:*)",
+      "Bash(patchlabs scan:*)",
       "Bash(pdftotext:*)",
       "Bash(performance:*)",
       "Bash(pg_dump:*)",
@@ -246,6 +252,7 @@
       "Bash(pipdeptree:*)",
       "Bash(pipx install hol-guard==3.0.46)",
       "Bash(pipx install plugin-scanner==3.0.123)",
+      "Bash(pipx run --spec git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*)",
       "Bash(plugin-scanner lint:*)",
       "Bash(plugin-scanner scan:*)",
       "Bash(plugin-scanner verify:*)",
@@ -340,6 +347,7 @@
       "Bash(util:*)",
       "Bash(uv*)",
       "Bash(uv:*)",
+      "Bash(uvx --from git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*)",
       "Bash(vault:*)",
       "Bash(vercel:*)",
       "Bash(vmstat:*)",
@@ -767,6 +775,7 @@
       "data-engineering",
       "data-extraction",
       "data-governance",
+      "data-leak",
       "data-migration",
       "data-portal",
       "data-processing",
@@ -1147,6 +1156,7 @@
       "longevity",
       "losers",
       "loss",
+      "lovable",
       "low-latency",
       "lpu",
       "lucidchart",
@@ -1803,8 +1813,8 @@
     "pluginsWithAgents": 92,
     "pluginsWithHooks": 18,
     "officialPlugins": 382,
-    "communityPlugins": 50,
-    "communityContributors": 40
+    "communityPlugins": 51,
+    "communityContributors": 41
   },
   "items": [
     {
@@ -15137,6 +15147,37 @@
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "publora draft, schedule and publish social posts to linkedin, x, instagram, threads, tiktok, youtube, facebook, bluesky, mastodon and telegram through the publora mcp server mcp publora social-media scheduling mcp linkedin instagram tiktok youtube"
+    },
+    {
+      "type": "plugin",
+      "id": "patchlabs",
+      "slug": "patchlabs",
+      "name": "patchlabs",
+      "displayName": "patchlabs",
+      "description": "Check a Supabase, Lovable, Bolt, Replit or Cursor app for personal-data leaks (RLS mistakes, exposed keys, open views and buckets), explain each finding in plain English and draft a fix migration the user approves.",
+      "category": "security",
+      "keywords": [
+        "security",
+        "supabase",
+        "rls",
+        "lovable",
+        "data-leak"
+      ],
+      "author": {
+        "name": "PatchLabs",
+        "url": "https://patchlabs.dev",
+        "email": "manraj@patchlabs.dev"
+      },
+      "authorType": "community",
+      "version": "0.3.1",
+      "isFeatured": false,
+      "isNew": false,
+      "badges": [],
+      "skillCount": 1,
+      "verificationScore": 92,
+      "verificationGrade": "A",
+      "verificationBadge": "gold",
+      "searchText": "patchlabs check a supabase, lovable, bolt, replit or cursor app for personal-data leaks (rls mistakes, exposed keys, open views and buckets), explain each finding in plain english and draft a fix migration the user approves. security security supabase rls lovable data-leak"
     },
     {
       "type": "skill",
@@ -57005,6 +57046,34 @@
         "category": "saas-packs"
       },
       "searchText": "palantir-webhooks-events choose and implement a supported foundry event path using osdk object subscriptions, direct websocket subscriptions, monitoring webhooks, or data connection webhooks. use when reacting to object or monitoring changes. trigger with \"palantir events\" or \"foundry subscription\". saas-packs read glob grep write edit "
+    },
+    {
+      "type": "skill",
+      "id": "patchlabs-leak-check",
+      "slug": "patchlabs-leak-check",
+      "name": "patchlabs-leak-check",
+      "description": "Check an app built with Lovable, Supabase, Bolt, Replit or Cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain English, and draft a fix migration for the user to approve. Use when the user asks whether their app leaks data, asks to check RLS or Supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security. Trigger with \"does my app leak data\", \"check my RLS\", \"is my Lovable app secure\", \"Supabase security check\".",
+      "category": "security",
+      "allowedTools": [
+        "Read",
+        "Grep",
+        "Write",
+        "Bash(patchlabs scan:*)",
+        "Bash(patchlabs headers:*)",
+        "Bash(uvx --from git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*)",
+        "Bash(pipx run --spec git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*)",
+        "Bash(git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-ad51e8b)",
+        "Bash(git -C /tmp/patchlabs-cli-ad51e8b checkout -q ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f)",
+        "Bash(env PYTHONPATH=/tmp/patchlabs-cli-ad51e8b python3 -m patchlabs_cli:*)",
+        "Bash(command -v:*)"
+      ],
+      "compatibleWith": [],
+      "version": "0.3.1",
+      "parentPlugin": {
+        "name": "patchlabs",
+        "category": "security"
+      },
+      "searchText": "patchlabs-leak-check check an app built with lovable, supabase, bolt, replit or cursor for personal-data leaks (row level security mistakes, exposed keys, open views and buckets, weak security headers), explain each finding in plain english, and draft a fix migration for the user to approve. use when the user asks whether their app leaks data, asks to check rls or supabase policies, asks for a security check before launch, or opens a repo with a supabase/migrations or supabase/schemas folder and asks about security. trigger with \"does my app leak data\", \"check my rls\", \"is my lovable app secure\", \"supabase security check\". security read grep write bash(patchlabs scan:*) bash(patchlabs headers:*) bash(uvx --from git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*) bash(pipx run --spec git+https://github.com/manra399/patchlabs-cli@ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f patchlabs:*) bash(git clone -q https://github.com/manra399/patchlabs-cli /tmp/patchlabs-cli-ad51e8b) bash(git -c /tmp/patchlabs-cli-ad51e8b checkout -q ad51e8b0e87103872fa77c7b8e3a53af8ff6ef1f) bash(env pythonpath=/tmp/patchlabs-cli-ad51e8b python3 -m patchlabs_cli:*) bash(command -v:*) "
     },
     {
       "type": "skill",
