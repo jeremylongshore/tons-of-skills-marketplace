@@ -37,7 +37,7 @@ Every skill uses real Obsidian Plugin API: `Plugin`, `Vault`, `MetadataCache`, `
 | `obsidian-common-errors` | Fix 6 frequent errors: null workspace, bad manifest, missing CSS |
 | `obsidian-debug-bundle` | Collect vault diagnostics: plugins, theme, stats, console errors |
 | `obsidian-rate-limits` | Debounce, batch, throttle, async write queue, registerInterval |
-| `obsidian-security-basics` | Credential encryption, XSS prevention, URI validation, HTTPS |
+| `obsidian-security-basics` | Secret storage, safe HTML, link validation, restricted requests |
 | `obsidian-prod-checklist` | Manifest validation, console.log audit, memory leak check, mobile |
 | `obsidian-upgrade-migration` | API version migration, settings schema upgrade, CM5-to-CM6 |
 

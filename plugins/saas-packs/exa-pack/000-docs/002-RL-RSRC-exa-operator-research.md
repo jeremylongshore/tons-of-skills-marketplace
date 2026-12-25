@@ -294,6 +294,7 @@ The evidence column is fact or report. **Everything else in this table is sugges
 ## 10. Open questions that need a live account
 
 **Billing**
+
 1. How far does `costDollars` differ from the usage API, and how long does usage lag?
 2. Do text plus highlights on `/search` cost extra? (Exa's docs disagree.)
 3. Are 4xx errors, failed URLs and partial agent runs billed? One community probe says failed crawls are free.
@@ -301,6 +302,7 @@ The evidence column is fact or report. **Everything else in this table is sugges
 5. Where does monitor run cost appear, if anywhere?
 
 **Behaviour**
+
 6. Is `Retry-After` really sent on 429?
 7. Which `costDollars` sub-fields appear for `lite`, `deep` and Answer?
 8. Does `/search` say whether content was cached or live?
@@ -308,6 +310,7 @@ The evidence column is fact or report. **Everything else in this table is sugges
 10. Does the disguised throttle still happen on keyless MCP, and does it affect keyed MCP?
 
 **Access and policy**
+
 11. Will Exa enable the admin API on Starter or Developer?
 12. Do live admin responses really carry full secrets where the spec says so?
 13. Does Starter ask for a card?

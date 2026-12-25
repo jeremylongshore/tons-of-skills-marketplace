@@ -80,7 +80,7 @@ def test_every_retired_name_redirects_as_the_readme_says():
 
 
 def test_the_redirects_follow_the_pack_requirements():
-    text = (PACK / "000-docs/003-PR-PRDC-exa-v2-operator-prd.md").read_text()
+    text = (PACK / "000-docs" / "003-PR-PRDC-exa-v2-operator-prd.md").read_text()
     table = text.split("### Disposition of the 30 existing skills", 1)[1].split("## 6.", 1)[0]
     named = set()
     for row in re.findall(r"(?m)^\| (`.+?`)\s+\| (.+?)\s+\|$", table):
