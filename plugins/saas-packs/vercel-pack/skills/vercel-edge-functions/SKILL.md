@@ -13,7 +13,7 @@ description: 'Build, migrate and debug low-latency Vercel functions and middlewa
 
   '
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(npm:*), Grep
-version: 1.21.0
+version: 1.22.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
