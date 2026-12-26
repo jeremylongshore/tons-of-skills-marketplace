@@ -7890,7 +7890,7 @@
       "name": "obsidian-pack",
       "source": "./plugins/saas-packs/obsidian-pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",

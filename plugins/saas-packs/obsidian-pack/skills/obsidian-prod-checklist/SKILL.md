@@ -12,7 +12,7 @@ description: 'Pre-release plugin verification checklist for Obsidian community p
 
   '
 allowed-tools: Read, Grep, Bash(npm:*)
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

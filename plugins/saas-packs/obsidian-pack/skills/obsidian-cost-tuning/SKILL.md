@@ -8,7 +8,7 @@ description: 'Work out which Obsidian Sync plan a vault needs, why Sync storage 
   '
 allowed-tools: Read, Bash(du:*), Bash(find:*), Bash(sort:*), Bash(head:*), Grep
 argument-hint: '[path to the vault]'
-version: 1.16.0
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
