@@ -5,7 +5,7 @@ description: |
   Use when preparing a localized release.
   Trigger with "Lokalise go-live checklist", "are my translations ready to ship".
 allowed-tools: Read, Bash(lokalise2:*), Bash(curl:*), Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

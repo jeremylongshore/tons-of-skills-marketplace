@@ -5,7 +5,7 @@ description: >-
   check the API key and test a transcription. Use when setting up TwinMind on a new device or
   account. Trigger with "install twinmind", "twinmind chrome extension", "twinmind api key".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(curl:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

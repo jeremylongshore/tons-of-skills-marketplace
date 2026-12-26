@@ -5,7 +5,7 @@ description: >-
   deploy with verification scripts, and plan rollback. Use when taking a TwinMind integration live.
   Trigger with "twinmind go-live checklist", "deploy twinmind", "twinmind production ready".
 allowed-tools: Read, Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

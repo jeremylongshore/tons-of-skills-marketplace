@@ -13,7 +13,7 @@ description: 'Implement Lokalise reference architecture with best-practice proje
 
   '
 allowed-tools: Read, Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

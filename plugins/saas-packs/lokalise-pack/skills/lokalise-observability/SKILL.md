@@ -7,7 +7,7 @@ description: |
   that fire for the wrong reason. Trigger with "lokalise monitoring", "lokalise metrics",
   "lokalise alerts", "monitor lokalise".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Bash(npm:*), Bash(node:*)
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
