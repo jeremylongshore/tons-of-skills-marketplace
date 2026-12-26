@@ -7104,17 +7104,17 @@
     {
       "name": "firecrawl-pack",
       "source": "./plugins/saas-packs/firecrawl-pack",
-      "description": "Operator-grade Firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows",
-      "version": "1.12.0",
+      "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "firecrawl",
         "web-scraping",
         "crawling",
-        "markdown",
-        "llm-ready",
-        "data-extraction",
-        "scraper"
+        "data-quality",
+        "migration",
+        "webhooks",
+        "cost"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -7122,7 +7122,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "components": {
-        "skills": 30
+        "skills": 4
       },
       "verification": {
         "score": 98,
@@ -7890,7 +7890,7 @@
       "name": "obsidian-pack",
       "source": "./plugins/saas-packs/obsidian-pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -7910,10 +7910,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 92,
+        "score": 93,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-12-25T00:00:00.000Z"
+        "lastValidated": "2026-12-26T00:00:00.000Z"
       }
     },
     {
@@ -8010,7 +8010,7 @@
       "name": "lokalise-pack",
       "source": "./plugins/saas-packs/lokalise-pack",
       "description": "Complete Lokalise integration skill pack with 24 skills covering translation management, localization workflows, and i18n automation. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "lokalise",
@@ -8129,7 +8129,7 @@
       "name": "twinmind-pack",
       "source": "./plugins/saas-packs/twinmind-pack",
       "description": "Complete TwinMind integration skill pack with 24 skills covering AI meeting assistant, transcription, summaries, and productivity automation. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "twinmind",
@@ -8149,10 +8149,10 @@
         "skills": 24
       },
       "verification": {
-        "score": 91,
+        "score": 92,
         "grade": "A",
         "badge": "gold",
-        "lastValidated": "2026-09-11T00:00:00.000Z"
+        "lastValidated": "2026-12-26T00:00:00.000Z"
       }
     },
     {

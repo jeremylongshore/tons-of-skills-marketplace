@@ -1,0 +1,121 @@
+{
+ "status": "completed",
+ "total": 12,
+ "completed": 12,
+ "creditsUsed": 12,
+ "synthetic": true,
+ "data": [
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/0",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/1",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/2",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/3",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/4",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/5",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/6",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/7",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/8",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/9",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/10",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  },
+  {
+   "markdown": "SYNTHETIC Please sign in to continue. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. Use your work account. ",
+   "metadata": {
+    "sourceURL": "https://app.example.com/docs/11",
+    "url": "https://app.example.com/login",
+    "statusCode": 200,
+    "creditsUsed": 1
+   }
+  }
+ ],
+ "errors_response": {
+  "errors": [],
+  "robotsBlocked": []
+ }
+}

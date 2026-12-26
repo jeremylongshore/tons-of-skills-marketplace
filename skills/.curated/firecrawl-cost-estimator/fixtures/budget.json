@@ -1,0 +1,20 @@
+{
+  "name": "docs crawl",
+  "endpoint": "crawl",
+  "limit": 2000,
+  "scrapeOptions": {
+    "formats": [
+      "markdown",
+      {
+        "type": "json",
+        "prompt": "SYNTHETIC"
+      }
+    ],
+    "parsers": [
+      {
+        "type": "pdf",
+        "maxPages": 1
+      }
+    ]
+  }
+}

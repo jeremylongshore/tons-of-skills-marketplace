@@ -5,7 +5,7 @@ description: >-
   batching, and monitor remaining quota. Use when TwinMind returns 429 or transcription jobs exceed
   plan limits. Trigger with "twinmind rate limit", "twinmind 429", "twinmind retry".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -6,7 +6,7 @@ description: |
   Trigger with "Lokalise is slow", "batch update Lokalise keys".
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(node:*), Bash(curl:*), Bash(jq:*),
   Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

@@ -1,20 +1,14 @@
 ---
 name: obsidian-cost-tuning
-description: 'Optimize Obsidian resource usage, sync storage, Publish hosting, and
-
-  third-party plugin API costs. Use when managing vault size, reducing
-
-  Sync bandwidth, controlling Publish costs, or optimizing external API
-
-  consumption from community plugins.
-
-  Trigger with phrases like "obsidian costs", "obsidian sync storage",
-
-  "optimize obsidian", "reduce obsidian costs", "obsidian publish costs".
+description: 'Work out which Obsidian Sync plan a vault needs, why Sync storage is full, and which plugins may call paid APIs.
+  Use when choosing between Sync Standard and Plus, when Sync stops because storage is full, or when checking Obsidian costs.
+  Trigger with phrases like "obsidian costs", "obsidian sync storage", "sync storage full", "reduce obsidian costs",
+  "obsidian publish costs".
 
   '
-allowed-tools: Read, Write, Edit, Bash(du:*), Bash(find:*), Grep
-version: 1.16.0
+allowed-tools: Read, Bash(du:*), Bash(find:*), Bash(sort:*), Bash(head:*), Grep
+argument-hint: '[path to the vault]'
+version: 1.17.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -29,354 +23,91 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Optimize costs across Obsidian's paid services and third-party plugin API usage. Covers Obsidian Sync storage management ($4-$10/mo), Publish hosting optimization ($8/mo per site), vault size reduction strategies, plugin API cost control with caching and quotas, and self-hosted alternatives for zero-cost sync.
+Measure a vault, find the cheapest Sync plan that fits, and explain what is filling the storage. This skill only reads.
+Deleting, moving or compressing files stays with the user, because Sync copies those changes to every device.
 
 ## Prerequisites
 
-- Understanding of your Obsidian subscription tier
-- Terminal access to the vault directory
-- Knowledge of which community plugins make external API calls
-
-## Cost Structure
-
-| Service | Price | Storage | Cost Driver |
-|---------|-------|---------|-------------|
-| Obsidian (core) | Free | N/A | None |
-| Catalyst (early access) | $25 one-time | N/A | One-time |
-| Sync (Standard) | $4/mo | 1 GB | Vault size, attachment count |
-| Sync (Plus) | $8/mo | 10 GB | Large vaults with media |
-| Publish | $8/mo per site | N/A | Published page count, bandwidth |
-| Plugin API costs | Varies | N/A | Per-call pricing (AI, translation, etc.) |
+- The path to the vault on this computer
+- The user's current Sync plan and storage use, from **Settings → Sync**
+- No API key or sign-in. This skill does not contact Obsidian.
 
 ## Instructions
 
-### Step 1: Audit Vault Size and Storage Usage
+### Step 1: Measure the vault
+
+Replace the path. These commands change nothing.
 
 ```bash
-set -euo pipefail
-VAULT_PATH="${1:-$HOME/MyVault}"
-
-echo "=== Vault Storage Audit ==="
-echo "Total vault size: $(du -sh "$VAULT_PATH" 2>/dev/null | cut -f1)"
-echo ".obsidian size: $(du -sh "$VAULT_PATH/.obsidian" 2>/dev/null | cut -f1)"
-echo ""
-
-# File counts by type
-echo "=== Files by Type ==="
-command find "$VAULT_PATH" -type f -not -path '*/.obsidian/*' -not -path '*/.trash/*' \
-  | sed 's/.*\.//' | sort | uniq -c | sort -rn | head -15
-
-echo ""
-echo "=== Top 20 Largest Files ==="
-command find "$VAULT_PATH" -type f -not -path '*/.obsidian/*' \
-  -exec du -h {} + 2>/dev/null | sort -rh | head -20
-
-echo ""
-echo "=== Plugin Cache Sizes ==="
-for dir in "$VAULT_PATH/.obsidian/plugins"/*/; do
-  [ -f "$dir/data.json" ] || continue
-  size=$(du -h "$dir/data.json" 2>/dev/null | cut -f1)
-  echo "  $(basename "$dir")/data.json: $size"
-done
+VAULT="$HOME/MyVault"
+du -sh "$VAULT"
+# Standard refuses files over 5 MB; Plus refuses files over 200 MB
+find "$VAULT" -type f -size +5M -not -path '*/.trash/*' -exec du -h {} + | sort -rh | head -20
 ```
 
-### Step 2: Reduce Sync Storage — Exclusion Patterns
+### Step 2: Choose the plan
 
-Obsidian Sync respects `.obsidian/sync-exclude.json` for excluding paths:
+| Check | Standard | Plus |
+| --- | --- | --- |
+| Synced vaults | 1 | 10 |
+| Largest file | 5 MB | 200 MB |
+| Storage for the whole account | 1 GB | 10 GB, up to 100 GB for more money |
+| Version history | 1 month | 12 months |
 
-```json
-{
-  "patterns": [
-    "*.pdf",
-    "*.mp4",
-    "*.mov",
-    "*.zip",
-    "*.tar.gz",
-    "attachments/archives/**",
-    "node_modules/**",
-    ".git/**"
-  ]
-}
-```
+Every row must fit. A 300 MB vault with one 40 MB PDF needs Plus, or that PDF must stay out of Sync.
 
-For manual file-level control:
+The size on disk is a **lower limit**. Version history also counts, and so do other vaults on the account. Use the figure in
+**Settings → Sync → Storage usage** for the decision. It can be 30 minutes behind.
 
-```bash
-# Find files over 5MB that consume sync bandwidth
-command find "$VAULT_PATH" -type f -size +5M -not -path '*/.obsidian/*' \
-  -exec du -h {} + | sort -rh
+Prices change. Read them at [obsidian.md/pricing](https://obsidian.md/pricing) and state the date.
 
-# Count sync-heavy file types
-echo "PDF count: $(command find "$VAULT_PATH" -name '*.pdf' | wc -l)"
-echo "Image count: $(command find "$VAULT_PATH" \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' \) | wc -l)"
-echo "Total attachments: $(du -sh "$VAULT_PATH/attachments" 2>/dev/null | cut -f1)"
-```
+### Step 3: Find why storage is full
 
-Strategies to stay under the 1 GB Sync Standard tier:
+1. Ask for the list under **View largest files**. It shows the remote vault, which can hold files already deleted here.
+2. Check **Selective sync**: images, audio, videos and PDFs are on by default.
+3. Check **Excluded folders**. Excluding a file does not remove a copy that is already on the server.
+4. Suggest a fix from [sync-storage.md](references/sync-storage.md) and explain what it loses.
 
-- Move PDFs to a local folder outside the vault, link with ` URIs
-- Compress images before adding: `pngquant --quality=65-80 *.png` or ImageOptim
-- Use external image hosting (Cloudinary free tier: 25 credits/mo, ~25K transforms)
-- Exclude `.obsidian/plugins/*/data.json` — plugin caches regenerate on launch
+### Step 4: Find plugins that may cost money
 
-### Step 3: Optimize Plugin API Costs
+Use Grep to search `.obsidian/plugins/*/main.js` for `requestUrl` or `fetch(`, and list the plugin names. A match means only
+that the plugin can use the network. Most are free. Ask which ones have a paid API key.
 
-Plugins that call external APIs (AI assistants, translation, image generation) can incur per-call costs. Implement caching in your plugin:
+Do not open `data.json` files. They hold plugin settings and can hold API keys.
 
-```typescript
-// src/services/api-cache.ts
-import { Plugin } from 'obsidian';
+### Step 5: Check Publish
 
-interface CacheEntry<T> {
-  result: T;
-  timestamp: number;
-}
-
-export class APICache<T> {
-  private cache = new Map<string, CacheEntry<T>>();
-  private ttlMs: number;
-
-  constructor(ttlMinutes: number = 60) {
-    this.ttlMs = ttlMinutes * 60 * 1000;
-  }
-
-  get(key: string): T | null {
-    const entry = this.cache.get(key);
-    if (!entry) return null;
-    if (Date.now() - entry.timestamp > this.ttlMs) {
-      this.cache.delete(key);
-      return null;
-    }
-    return entry.result;
-  }
-
-  set(key: string, result: T) {
-    this.cache.set(key, { result, timestamp: Date.now() });
-    // Prevent unbounded growth
-    if (this.cache.size > 1000) {
-      const oldest = this.cache.keys().next().value;
-      if (oldest) this.cache.delete(oldest);
-    }
-  }
-
-  /** Wrap an API call with cache-first logic */
-  async getOrFetch(key: string, fetchFn: () => Promise<T>): Promise<T> {
-    const cached = this.get(key);
-    if (cached !== null) return cached;
-    const result = await fetchFn();
-    this.set(key, result);
-    return result;
-  }
-
-  clear() { this.cache.clear(); }
-  get size() { return this.cache.size; }
-}
-
-// Usage in plugin
-const aiCache = new APICache<string>(24 * 60); // 24-hour TTL
-
-async function getSummary(noteContent: string): Promise<string> {
-  const hash = simpleHash(noteContent);
-  return aiCache.getOrFetch(hash, async () => {
-    // Only calls API if not cached
-    const response = await requestUrl({ url: 'https://api.openai.com/...', ... });
-    return response.json.choices[0].message.content;
-  });
-}
-```
-
-### Step 4: Rate Limiting for External Calls
-
-```typescript
-// Prevent runaway API costs with a quota counter
-class APIQuota {
-  private calls = 0;
-  private resetTime = 0;
-  private maxCallsPerHour: number;
-
-  constructor(maxPerHour: number) {
-    this.maxCallsPerHour = maxPerHour;
-  }
-
-  canCall(): boolean {
-    const now = Date.now();
-    if (now - this.resetTime > 3600000) {
-      this.calls = 0;
-      this.resetTime = now;
-    }
-    return this.calls < this.maxCallsPerHour;
-  }
-
-  recordCall() { this.calls++; }
-
-  remaining(): number {
-    return Math.max(0, this.maxCallsPerHour - this.calls);
-  }
-}
-
-// Usage
-const quota = new APIQuota(100); // max 100 API calls per hour
-
-async function callExternalAPI() {
-  if (!quota.canCall()) {
-    new Notice('API quota exceeded. Try again later.');
-    return;
-  }
-  quota.recordCall();
-  // ... make API call
-}
-```
-
-### Step 5: Optimize Obsidian Publish Costs
-
-Publish at $8/mo per site. Minimize what you publish to reduce bandwidth:
-
-```yaml
-# In each note's frontmatter, control what gets published
----
-publish: true          # Include this note on Publish site
-permalink: custom-url  # Custom URL path
----
-```
-
-Cost reduction strategies:
-
-- Use `publish: true` frontmatter selectively instead of publishing entire folders
-- Compress images before embedding (target < 200KB per image)
-- Use lazy-loading for heavy media: `!alt` with external hosting
-- Monitor page count — each additional page adds build time and bandwidth
-- Use Obsidian's built-in image compression in Publish settings
-
-### Step 6: Self-Hosted Sync Alternatives (Free)
-
-```yaml
-# Decision matrix for $0/month sync
-obsidian_git:
-  cost: Free
-  setup: Install Obsidian Git plugin, configure repo
-  pros: Full version history, unlimited storage, branch per device
-  cons: Manual setup, no conflict resolution UI, requires Git knowledge
-  best_for: Developers, technical users
-
-syncthing:
-  cost: Free
-  setup: Install on each device, share vault folder
-  pros: Real-time sync, no cloud dependency, encrypted
-  cons: Devices must be online simultaneously (or have relay), no web access
-  best_for: Privacy-focused users, LAN-only setups
-
-icloud_drive:
-  cost: Free (with Apple devices)
-  setup: Move vault to ~/Library/Mobile Documents/iCloud~md~obsidian/Documents/
-  pros: Zero config on Apple ecosystem, transparent to Obsidian
-  cons: .obsidian/ conflicts common, slow on large vaults, Apple-only
-  best_for: Apple-only users with small vaults
-
-remotely_save:
-  cost: Free (with existing S3/WebDAV)
-  setup: Install Remotely Save plugin, configure backend
-  pros: Works with S3, Dropbox, OneDrive, WebDAV
-  cons: Plugin manages sync (no native integration), manual conflict handling
-  best_for: Users with existing cloud storage
-```
-
-### Step 7: Ongoing Cost Monitoring Script
-
-```bash
-#!/bin/bash
-# vault-cost-report.sh <vault-path>
-VAULT="${1:-$HOME/MyVault}"
-echo "=== Monthly Cost Estimate ==="
-
-# Vault size
-SIZE_MB=$(du -sm "$VAULT" 2>/dev/null | cut -f1)
-echo "Vault size: ${SIZE_MB} MB"
-
-if [ "$SIZE_MB" -lt 1024 ]; then
-  echo "Sync tier needed: Standard ($4/mo) — under 1 GB"
-elif [ "$SIZE_MB" -lt 10240 ]; then
-  echo "Sync tier needed: Plus ($8/mo) — under 10 GB"
-else
-  echo "WARNING: Vault exceeds 10 GB — Sync Plus limit"
-fi
-
-# Published pages
-PUB_COUNT=$(grep -rl 'publish: true' "$VAULT"/*.md "$VAULT"/**/*.md 2>/dev/null | wc -l)
-echo "Published pages: $PUB_COUNT"
-[ "$PUB_COUNT" -gt 0 ] && echo "Publish cost: \$8/mo" || echo "Publish cost: \$0"
-
-# Plugin API costs (estimate by checking for network-calling plugins)
-echo ""
-echo "=== Plugins with potential API costs ==="
-for dir in "$VAULT/.obsidian/plugins"/*/; do
-  manifest="$dir/manifest.json"
-  [ -f "$manifest" ] || continue
-  name=$(python3 -c "import json; print(json.load(open('$manifest')).get('name','?'))" 2>/dev/null)
-  # Check if plugin JS makes fetch/requestUrl calls
-  if grep -q 'requestUrl\|fetch(' "$dir/main.js" 2>/dev/null; then
-    echo "  $name — makes network requests"
-  fi
-done
-```
+Publish is priced per site, not per page or by traffic. Fewer pages do not lower the bill. Fewer sites do. Each site can
+hold 4 GB, with files up to 50 MB. Put large videos on a video host.
 
 ## Output
 
-- Vault storage audit with file type breakdown and largest files
-- Sync exclusion patterns reducing bandwidth consumption
-- API response cache with TTL and bounded size
-- Rate limiter preventing runaway API costs
-- Publish optimization with selective frontmatter and image compression
-- Self-hosted sync comparison (Git, Syncthing, iCloud, Remotely Save)
-- Monthly cost estimation script
+- Vault size, and each file over the limit of the plan
+- The cheapest plan that fits, with the row that decided it
+- What fills the storage, and one suggested fix with what it loses
+- Plugins that can use the network, marked "paid" only when the user confirmed it
+- What was not checked, such as storage use that the user did not provide
 
 ## Error Handling
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| Sync storage full | Large binary attachments | Exclude PDFs/videos from sync, compress images |
-| Plugin API costs spike | No caching or rate limiting | Implement APICache + APIQuota (Steps 3-4) |
-| Vault backup too large | Accumulated .trash and plugin caches | Empty `.trash/`, exclude `plugins/*/data.json` from sync |
-| Publish site slow | Large uncompressed images | Compress to < 200KB, use external image CDN |
-| Git sync conflicts on .obsidian/ | Multiple devices editing config | Add `workspace.json` to `.gitignore` |
-| iCloud sync corruption | Simultaneous edits on two Apple devices | Never edit same note on two devices at once |
+| Problem | Cause | Action |
+| --- | --- | --- |
+| Storage is full but the vault is small | Version history, another vault, or old files on the server | Compare with **View largest files** |
+| Storage did not fall after deleting | Attachments stay in version history for up to two weeks | Prune, or wait |
+| A file never syncs | It is over the plan's file limit, or its type is off | Check the size, then **Selective sync** |
+| `find` prints nothing | No file over 5 MB, or a wrong path | Confirm that `du` shows a real size |
 
 ## Examples
 
-### Quick Storage Savings
+**A small vault that does not fit Standard.** `du` shows 640 MB, and one lecture recording is 85 MB. Storage fits
+Standard, but the recording is over 5 MB. Answer: use Standard and keep the recording outside the vault, or pay for Plus.
 
-```bash
-# Compress all PNG images in vault (requires pngquant)
-command find "$VAULT_PATH" -name '*.png' -exec pngquant --quality=65-80 --skip-if-larger --ext .png --force {} \;
-
-# Move large PDFs to external folder
-mkdir -p ~/VaultArchive
-command find "$VAULT_PATH" -name '*.pdf' -size +10M -exec mv {} ~/VaultArchive/ \;
-```
-
-### Persistent API Cache Across Sessions
-
-```typescript
-// Save cache to plugin data.json on unload, restore on load
-async onload() {
-  const data = await this.loadData();
-  if (data?.apiCache) this.apiCache.restore(data.apiCache);
-}
-
-onunload() {
-  this.saveData({ ...this.settings, apiCache: this.apiCache.serialize() });
-}
-```
+**Sync stopped at 1 GB.** The vault is 400 MB, but the server also holds videos that were deleted yesterday. Answer: use
+**Prune**. The plan does not need to change.
 
 ## Resources
 
-- [Obsidian Sync](https://help.obsidian.md/Obsidian+Sync) — official docs
-- [Obsidian Publish](https://help.obsidian.md/Obsidian+Publish) — official docs
-- [Obsidian Git Plugin](https://github.com/denolehov/obsidian-git)
-- [Syncthing](https://syncthing.net/) — open-source file sync
-- [Remotely Save](https://github.com/remotely-save/remotely-save)
-- [Cloudinary Free Tier](https://cloudinary.com/pricing) — image hosting
-
-## Next Steps
-
-For performance optimization, see `obsidian-performance-tuning`.
-For data backup and recovery patterns, see `obsidian-data-handling`.
+- [Free up Sync storage, and sync without a plan](references/sync-storage.md)
+- [Plans and storage limits](https://obsidian.md/help/sync/plans)
+- [Sync settings and selective syncing](https://obsidian.md/help/sync/settings)
+- [Media files on Publish](https://obsidian.md/help/publish/media)

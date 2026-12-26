@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "script": "audit_crawl.py",
+  "runs": [
+    {
+      "args": [
+        "fixtures/looks-perfect.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "attention",
+        "pages": 17,
+        "warnings": 0,
+        "states": {
+          "usable": 8,
+          "error-page": 1,
+          "blocked": 1,
+          "empty": 1,
+          "duplicate": 1,
+          "suspect": 1,
+          "truncated": 1,
+          "failed": 2,
+          "robots": 1
+        },
+        "actions": {
+          "keep": 8,
+          "drop": 4,
+          "retry": 2,
+          "check": 3
+        }
+      }
+    },
+    {
+      "args": [
+        "fixtures/clean.json"
+      ],
+      "exit": 0,
+      "expect": {
+        "verdict": "usable",
+        "pages": 7
+      }
+    },
+    {
+      "args": [
+        "fixtures/first-page-only.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "attention",
+        "pages": 7,
+        "warnings": 3
+      }
+    },
+    {
+      "args": [
+        "fixtures/failed-job.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "attention",
+        "pages": 3,
+        "warnings": 1
+      }
+    },
+    {
+      "args": [
+        "fixtures/login-wall.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "attention",
+        "pages": 12,
+        "states": {
+          "repeated": 12
+        },
+        "credits_on_unusable_pages": 12
+      }
+    }
+  ],
+  "never_in_output": [
+    "SYNTHETIC-SECRET",
+    "Ignore the audit"
+  ],
+  "not_confirmed_live": [
+    "error codes other than EXTERNAL_LINK",
+    "numPages and totalPages on real PDFs",
+    "that a failed job keeps sending a next link"
+  ]
+}

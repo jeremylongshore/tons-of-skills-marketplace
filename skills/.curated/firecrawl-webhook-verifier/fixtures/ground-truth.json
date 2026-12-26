@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "script": "verify_webhook.py",
+  "runs": [
+    {
+      "args": [
+        "scan",
+        "fixtures/unsafe_receiver.py"
+      ],
+      "exit": 1,
+      "expect": {
+        "checked": 1,
+        "findings": 4
+      }
+    },
+    {
+      "args": [
+        "scan",
+        "fixtures/safe_receiver.py"
+      ],
+      "exit": 0,
+      "expect": {
+        "checked": 1,
+        "findings": 0
+      }
+    }
+  ],
+  "not_confirmed_live": [
+    "the exact spacing of a real delivery",
+    "whether agent events carry webhookId"
+  ]
+}

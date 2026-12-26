@@ -22,6 +22,7 @@ RETIRED_SKILL_DATABASES = {
     "mistral": "Mistral v2 uses the five evidence-driven mistral-pack operator skills",
     "granola": "Granola v2 uses the five evidence-driven granola-pack operator skills",
     "exa": "Exa v2 uses the four evidence-driven exa-pack operator skills",
+    "firecrawl": "Firecrawl v2 uses the four evidence-driven firecrawl-pack operator skills",
 }
 
 # Skill templates for flagship tier (24 skills)

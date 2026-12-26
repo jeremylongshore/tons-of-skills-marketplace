@@ -5,7 +5,7 @@ description: |
   Use when releases ship stale strings.
   Trigger with "Lokalise Vercel build", "Lokalise OTA updates".
 allowed-tools: Read, Write, Edit, Bash(vercel:*), Bash(netlify:*), Bash(gcloud:*)
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

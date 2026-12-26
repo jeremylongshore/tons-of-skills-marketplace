@@ -1,24 +1,18 @@
 ---
 name: twinmind-local-dev-loop
-description: 'Set up local development workflow with TwinMind API integration.
-
-  Use when building applications that integrate TwinMind transcription,
-
-  testing API calls locally, or developing meeting automation tools.
-
-  Trigger with phrases like "twinmind dev setup", "twinmind local development",
-
-  "twinmind API testing", "build with twinmind".
-
-  '
-allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(pip:*), Bash(curl:*)
-version: 1.14.0
+description: |
+  Build and test a tool on TwinMind meeting notes locally, using TwinMind's read-only MCP server
+  and saved, invented fixtures instead of live meetings. Use when starting a TwinMind integration,
+  testing offline, or replacing code written for a TwinMind REST API that is not public.
+  Trigger with "twinmind dev setup", "twinmind local development", "build with twinmind".
+allowed-tools: Read, Write, Bash(claude:*), Bash(node:*), mcp__twinmind__search, mcp__twinmind__summary_search, mcp__twinmind__fetch, mcp__twinmind__todo_search
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
 - saas
 - twinmind
-- api
+- mcp
 - testing
 - transcription
 compatibility: Designed for Claude Code
@@ -27,312 +21,99 @@ compatibility: Designed for Claude Code
 
 ## Overview
 
-Configure a productive local development environment for TwinMind API integration.
+Develop against saved sample answers, and use the real TwinMind account only to check them. This
+keeps other people's conversations out of the repository and saves the daily call limit.
+
+TwinMind has one public way in: a read-only MCP server at `https://api.twinmind.com/mcp`. Its speech
+API is still behind a waitlist. Both were checked on 2026-12-26. Code that calls addresses such as
+`/v1/transcribe` or `/v1/health` was written for an API that TwinMind does not document.
 
 ## Prerequisites
 
-- TwinMind Pro or Enterprise account (API access)
-- Node.js 18+ or Python 3.10+
-- API key from TwinMind dashboard
-- Local development environment
+- A TwinMind account with at least one saved note
+- Claude Code, or another client that supports Streamable HTTP and OAuth
+- Node.js 22 or later for the example test
+
+## Authentication
+
+Sign-in uses OAuth in the browser, separately for each person. TwinMind offers no API key and no
+service account for MCP, so an unattended server job cannot sign in this way. Tell the user early if
+their design depends on one.
 
 ## Instructions
 
-### Step 1: Project Setup
+### Step 1: Connect
 
 ```bash
-set -euo pipefail
-# Create project directory
-mkdir twinmind-integration && cd twinmind-integration
-
-# Initialize Node.js project
-npm init -y
-
-# Install dependencies
-npm install dotenv axios zod typescript ts-node @types/node
-
-# Initialize TypeScript
-npx tsc --init
+claude mcp add --transport http twinmind https://api.twinmind.com/mcp
 ```
 
-### Step 2: Configure Environment
+Open a new Claude Code session, run `/mcp`, choose TwinMind and select Authenticate.
+
+### Step 2: Learn the real answer shape
+
+TwinMind does not publish the fields that its tools return, so look before writing code:
+
+| Tool | Returns |
+| --- | --- |
+| `search` | Notes and tasks that match words or a topic |
+| `summary_search` | Summaries, filtered by words, topic and dates |
+| `fetch` | One memory in full, with its transcript |
+| `todo_search` | Tasks with deadline, priority and status |
+
+Ask the user which harmless note to use. Make one `search` call and one `fetch` call. Write down the
+structure only, not the content. The daily limit is 5 tool calls on Free, 10 on Pro and none on Max.
+
+### Step 3: Save an invented fixture
+
+Use Write to create `fixtures/fetch.json` with the same structure and made-up people, companies and
+words. Never save a real transcript, even with the names removed.
+
+### Step 4: Put one adapter in front
+
+Use the adapter and test in [the fixture reference](references/fixture-adapter.md). The rest of the
+program calls the adapter, so a change at TwinMind affects one file.
+
+### Step 5: Work offline, then check live
 
 ```bash
-# Create environment file
-cat > .env << 'EOF'
-TWINMIND_API_KEY=your-api-key-here
-TWINMIND_API_URL=https://api.twinmind.com/v1
-TWINMIND_WEBHOOK_SECRET=your-webhook-secret
-NODE_ENV=development
-EOF
-
-# Add to .gitignore
-echo ".env" >> .gitignore
-echo "node_modules" >> .gitignore
+node --test
 ```
 
-### Step 3: Create TwinMind Client
-
-```typescript
-// src/twinmind/client.ts
-import axios, { AxiosInstance } from 'axios';
-import { z } from 'zod';
-
-// Response schemas
-const TranscriptSchema = z.object({
-  id: z.string(),
-  text: z.string(),
-  duration_seconds: z.number(),
-  language: z.string(),
-  speakers: z.array(z.object({
-    id: z.string(),
-    name: z.string().optional(),
-    segments: z.array(z.object({
-      start: z.number(),
-      end: z.number(),
-      text: z.string(),
-      confidence: z.number(),
-    })),
-  })),
-  created_at: z.string(),
-});
-
-const SummarySchema = z.object({
-  id: z.string(),
-  transcript_id: z.string(),
-  summary: z.string(),
-  action_items: z.array(z.object({
-    text: z.string(),
-    assignee: z.string().optional(),
-    due_date: z.string().optional(),
-  })),
-  key_points: z.array(z.string()),
-});
-
-export type Transcript = z.infer<typeof TranscriptSchema>;
-export type Summary = z.infer<typeof SummarySchema>;
-
-export class TwinMindClient {
-  private client: AxiosInstance;
-
-  constructor(apiKey: string, baseUrl?: string) {
-    this.client = axios.create({
-      baseURL: baseUrl || 'https://api.twinmind.com/v1',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      timeout: 30000,  # 30000: 30 seconds in ms
-    });
-  }
-
-  async healthCheck(): Promise<boolean> {
-    const response = await this.client.get('/health');
-    return response.status === 200;  # HTTP 200 OK
-  }
-
-  async transcribe(audioUrl: string, options?: {
-    language?: string;
-    diarization?: boolean;
-    model?: 'ear-3' | 'ear-2';
-  }): Promise<Transcript> {
-    const response = await this.client.post('/transcribe', {
-      audio_url: audioUrl,
-      language: options?.language || 'auto',
-      diarization: options?.diarization ?? true,
-      model: options?.model || 'ear-3',
-    });
-    return TranscriptSchema.parse(response.data);
-  }
-
-  async summarize(transcriptId: string): Promise<Summary> {
-    const response = await this.client.post('/summarize', {
-      transcript_id: transcriptId,
-    });
-    return SummarySchema.parse(response.data);
-  }
-
-  async search(query: string, options?: {
-    limit?: number;
-    date_from?: string;
-    date_to?: string;
-  }): Promise<Transcript[]> {
-    const response = await this.client.get('/search', {
-      params: {
-        q: query,
-        limit: options?.limit || 10,
-        date_from: options?.date_from,
-        date_to: options?.date_to,
-      },
-    });
-    return z.array(TranscriptSchema).parse(response.data.results);
-  }
-}
-```
-
-### Step 4: Create Dev Runner Script
-
-```typescript
-// src/dev.ts
-import 'dotenv/config';
-import { TwinMindClient } from './twinmind/client';
-
-async function main() {
-  const client = new TwinMindClient(process.env.TWINMIND_API_KEY!);
-
-  // Health check
-  console.log('Checking TwinMind API health...');
-  const healthy = await client.healthCheck();
-  console.log(`API Status: ${healthy ? 'Healthy' : 'Unhealthy'}`);
-
-  // Example: Transcribe audio file
-  // const transcript = await client.transcribe('https://example.com/meeting.mp3');
-  // console.log('Transcript:', transcript);
-
-  // Example: Generate summary
-  // const summary = await client.summarize(transcript.id);
-  // console.log('Summary:', summary);
-
-  // Example: Search memory vault
-  // const results = await client.search('budget review');
-  // console.log('Search results:', results);
-}
-
-main().catch(console.error);
-```
-
-### Step 5: Configure Dev Scripts
-
-```json
-// package.json scripts
-{
-  "scripts": {
-    "dev": "ts-node src/dev.ts",
-    "build": "tsc",
-    "test": "jest",
-    "lint": "eslint src/**/*.ts",
-    "typecheck": "tsc --noEmit"
-  }
-}
-```
-
-### Step 6: Create Test Fixtures
-
-```typescript
-// tests/fixtures/mock-responses.ts
-export const mockTranscript = {
-  id: 'tr_test_123',
-  text: 'Welcome to the meeting. Today we discuss the project timeline.',
-  duration_seconds: 45,
-  language: 'en',
-  speakers: [
-    {
-      id: 'spk_1',
-      name: 'Host',
-      segments: [
-        {
-          start: 0,
-          end: 5.2,
-          text: 'Welcome to the meeting.',
-          confidence: 0.97,
-        },
-        {
-          start: 5.5,
-          end: 12.1,
-          text: 'Today we discuss the project timeline.',
-          confidence: 0.95,
-        },
-      ],
-    },
-  ],
-  created_at: '2025-01-15T10:00:00Z',  # 2025 year
-};
-
-export const mockSummary = {
-  id: 'sum_test_456',
-  transcript_id: 'tr_test_123',
-  summary: 'Brief meeting to discuss project timeline and milestones.',
-  action_items: [
-    {
-      text: 'Review timeline document',
-      assignee: 'John',
-      due_date: '2025-01-20',
-    },
-  ],
-  key_points: [
-    'Project kickoff confirmed',
-    'Timeline review scheduled',
-  ],
-};
-```
-
-### Step 7: Run Development Loop
-
-```bash
-set -euo pipefail
-# Start development
-npm run dev
-
-# Watch mode (requires nodemon)
-npm install -D nodemon
-npx nodemon --exec ts-node src/dev.ts
-
-# Run with debug logging
-DEBUG=twinmind:* npm run dev
-```
+Repeat until the tests pass. Then make one live `fetch` call and compare its structure with the
+fixture. If they differ, correct the fixture first, see the test fail, and then change the adapter.
 
 ## Output
 
-- Project structure with TypeScript configuration
-- TwinMind client with type-safe schemas
-- Environment configuration
-- Development scripts
-- Test fixtures for offline development
+- A connected MCP server, or the exact step where sign-in stopped
+- `fixtures/fetch.json` with invented content
+- One adapter with offline tests
+- A note with the date of the last live check and the number of calls it used
 
 ## Error Handling
 
-| Error | Cause | Solution |
-|-------|-------|----------|
-| API key missing | .env not loaded | Check dotenv import |
-| Connection refused | Wrong API URL | Verify TWINMIND_API_URL |
-| Rate limited | Too many requests | Add delay between calls |
-| Schema validation failed | API response changed | Update Zod schemas |
-| Timeout | Large audio file | Increase timeout value |
-
-## Project Structure
-
-```
-twinmind-integration/
-├── src/
-│   ├── twinmind/
-│   │   ├── client.ts       # API client
-│   │   ├── types.ts        # TypeScript types
-│   │   └── errors.ts       # Error classes
-│   ├── services/
-│   │   └── meeting.ts      # Business logic
-│   └── dev.ts              # Development entry
-├── tests/
-│   ├── fixtures/
-│   │   └── mock-responses.ts
-│   └── twinmind.test.ts
-├── .env                    # Environment (gitignored)
-├── .env.example            # Template
-├── package.json
-└── tsconfig.json
-```
-
-## Resources
-
-- TwinMind API Documentation
-- Ear-3 Model Specification
-- [Zod Documentation](https://zod.dev/)
-
-## Next Steps
-
-Apply patterns in `twinmind-sdk-patterns` for production-ready code.
+| Symptom | Cause | Action |
+| --- | --- | --- |
+| `401` from the server | Not signed in, or the sign-in expired | Run `/mcp` and authenticate again |
+| `404` from a `/v1/...` address | That API is not public | Replace the call with an MCP tool |
+| No results | Narrow words or the wrong dates | Search with fewer, more general words |
+| Calls stop working during the day | The plan's daily limit is used up | Continue with fixtures until it resets |
+| The adapter fails on live data only | The structure changed | Update the fixture, then the adapter |
 
 ## Examples
 
-**Basic usage**: Apply twinmind local dev loop to a standard project setup with default configuration options.
+**Action items to a tracker.** Call `todo_search` once and record its structure. Build the fixture
+with three invented tasks: one overdue, one without a deadline and one finished. Test the mapping
+offline, then make one live call to confirm it.
 
-**Advanced scenario**: Customize twinmind local dev loop for production environments with multiple constraints and team-specific requirements.
+**An existing client that posts audio to `/v1/transcribe`.** Search the project for
+`api.twinmind.com/v1`. Report each use and explain that no public API supports it. If the audio is
+already in TwinMind, read the transcript with `fetch`. If not, the project needs another speech
+service or a place on the waitlist.
+
+## Resources
+
+- [Fixture and adapter example](references/fixture-adapter.md)
+- [TwinMind MCP guide](https://twinmind.com/help-center/connect-twinmind-mcp)
+- [TwinMind plans and limits](https://twinmind.com/pricing)
+- [Speech API waitlist](https://twinmind.com/transcribe)

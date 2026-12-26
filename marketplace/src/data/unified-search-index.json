@@ -6,9 +6,9 @@
   },
   "stats": {
     "totalPlugins": 433,
-    "totalSkills": 2671,
+    "totalSkills": 2645,
     "totalDocs": 25,
-    "totalItems": 3129,
+    "totalItems": 3103,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -428,6 +428,10 @@
       "mcp__triage__search_archive",
       "mcp__triage__search_issues",
       "mcp__triage__search_recent",
+      "mcp__twinmind__fetch",
+      "mcp__twinmind__search",
+      "mcp__twinmind__summary_search",
+      "mcp__twinmind__todo_search",
       "tweet_action",
       "tweet_explore",
       "tweet_read"
@@ -774,12 +778,12 @@
       "data-catalog",
       "data-connectors",
       "data-engineering",
-      "data-extraction",
       "data-governance",
       "data-leak",
       "data-migration",
       "data-portal",
       "data-processing",
+      "data-quality",
       "data-source",
       "database",
       "databricks",
@@ -1142,7 +1146,6 @@
       "llama",
       "llm",
       "llm-ops",
-      "llm-ready",
       "llm-routing",
       "load-balancer",
       "load-testing",
@@ -1506,7 +1509,6 @@
       "scheduling",
       "schema",
       "scorecard",
-      "scraper",
       "scraping",
       "screen-reader",
       "screencast",
@@ -10371,16 +10373,16 @@
       "slug": "firecrawl-pack",
       "name": "firecrawl-pack",
       "displayName": "firecrawl pack",
-      "description": "Operator-grade Firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows",
+      "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs.",
       "category": "saas-packs",
       "keywords": [
         "firecrawl",
         "web-scraping",
         "crawling",
-        "markdown",
-        "llm-ready",
-        "data-extraction",
-        "scraper"
+        "data-quality",
+        "migration",
+        "webhooks",
+        "cost"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -10388,15 +10390,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.12.0",
+      "version": "2.0.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 30,
+      "skillCount": 4,
       "verificationScore": 98,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "firecrawl pack operator-grade firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows saas-packs firecrawl web-scraping crawling markdown llm-ready data-extraction scraper"
+      "searchText": "firecrawl pack four firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs. saas-packs firecrawl web-scraping crawling data-quality migration webhooks cost"
     },
     {
       "type": "plugin",
@@ -11251,12 +11253,12 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 24,
-      "verificationScore": 92,
+      "verificationScore": 93,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "obsidian pack complete obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. flagship tier vendor pack. saas-packs obsidian notes vault plugins markdown knowledge-management pkm"
@@ -11383,7 +11385,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -11514,12 +11516,12 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 24,
-      "verificationScore": 91,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "twinmind pack complete twinmind integration skill pack with 24 skills covering ai meeting assistant, transcription, summaries, and productivity automation. flagship tier vendor pack. saas-packs twinmind meetings transcription summaries ai-assistant productivity automation"
@@ -35158,663 +35160,86 @@
     },
     {
       "type": "skill",
-      "id": "firecrawl-advanced-troubleshooting",
-      "slug": "firecrawl-advanced-troubleshooting",
-      "name": "firecrawl-advanced-troubleshooting",
-      "description": "Isolate difficult Firecrawl v2 failures by separating caller, authentication, request, queue, rendering, origin, and result-processing evidence. Use when routine fixes fail or results are empty, partial, slow, or inconsistent. Trigger with \"debug Firecrawl deeply\", \"empty Firecrawl result\", or \"stuck Firecrawl job\".",
+      "id": "firecrawl-cost-estimator",
+      "slug": "firecrawl-cost-estimator",
+      "name": "firecrawl-cost-estimator",
+      "description": "Work out what a planned Firecrawl crawl, batch, search or agent run can cost before it starts, and which limit keeps it inside a credit budget. Prices the real request from a dated copy of Firecrawl's billing rules and refuses to guess unknown prices. Never starts a job. Use when planning a large crawl, when credits run out early, or when choosing a limit. Trigger with \"what will this crawl cost\", \"keep this under 2,000 credits\" or \"why is Firecrawl so expensive\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
       },
-      "searchText": "firecrawl-advanced-troubleshooting isolate difficult firecrawl v2 failures by separating caller, authentication, request, queue, rendering, origin, and result-processing evidence. use when routine fixes fail or results are empty, partial, slow, or inconsistent. trigger with \"debug firecrawl deeply\", \"empty firecrawl result\", or \"stuck firecrawl job\". saas-packs read glob grep write edit "
+      "searchText": "firecrawl-cost-estimator work out what a planned firecrawl crawl, batch, search or agent run can cost before it starts, and which limit keeps it inside a credit budget. prices the real request from a dated copy of firecrawl's billing rules and refuses to guess unknown prices. never starts a job. use when planning a large crawl, when credits run out early, or when choosing a limit. trigger with \"what will this crawl cost\", \"keep this under 2,000 credits\" or \"why is firecrawl so expensive\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "firecrawl-architecture-variants",
-      "slug": "firecrawl-architecture-variants",
-      "name": "firecrawl-architecture-variants",
-      "description": "Select a Firecrawl v2 architecture for interactive scrape, governed batch, scheduled crawl, search enrichment, or self-hosted processing. Use when designing or reviewing a Firecrawl system. Trigger with \"Firecrawl architecture\", \"design a crawl pipeline\", or \"cloud versus self-hosted Firecrawl\".",
+      "id": "firecrawl-crawl-auditor",
+      "slug": "firecrawl-crawl-auditor",
+      "name": "firecrawl-crawl-auditor",
+      "description": "Find out which pages of a finished Firecrawl crawl, batch or scrape can be used, and leave a CSV that says keep, drop, retry or check for every URL. Catches login walls, error pages, empty and duplicate pages, cut-off PDFs and missing pages that hide behind \"completed\". Reads a saved result, or fetches one by job ID at no credit cost. Use when a crawl looks short, before loading pages into a search index, or when answers cite junk pages. Trigger with \"did the crawl get everything\", \"why are pages missing\" or \"audit this Firecrawl job\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
       },
-      "searchText": "firecrawl-architecture-variants select a firecrawl v2 architecture for interactive scrape, governed batch, scheduled crawl, search enrichment, or self-hosted processing. use when designing or reviewing a firecrawl system. trigger with \"firecrawl architecture\", \"design a crawl pipeline\", or \"cloud versus self-hosted firecrawl\". saas-packs read glob grep write edit "
+      "searchText": "firecrawl-crawl-auditor find out which pages of a finished firecrawl crawl, batch or scrape can be used, and leave a csv that says keep, drop, retry or check for every url. catches login walls, error pages, empty and duplicate pages, cut-off pdfs and missing pages that hide behind \"completed\". reads a saved result, or fetches one by job id at no credit cost. use when a crawl looks short, before loading pages into a search index, or when answers cite junk pages. trigger with \"did the crawl get everything\", \"why are pages missing\" or \"audit this firecrawl job\". saas-packs read glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "firecrawl-ci-integration",
-      "slug": "firecrawl-ci-integration",
-      "name": "firecrawl-ci-integration",
-      "description": "Build deterministic CI gates for a Firecrawl v2 integration using synthetic fixtures, pinned schemas, secret scanning, and an optional protected smoke test. Use when adding regression coverage or release controls. Trigger with \"Firecrawl CI\", \"Firecrawl contract tests\", or \"test our Firecrawl integration\".",
+      "id": "firecrawl-migration-auditor",
+      "slug": "firecrawl-migration-auditor",
+      "name": "firecrawl-migration-auditor",
+      "description": "Find and fix Firecrawl code that broke when Firecrawl shut down API v1 and /extract in December 2026. Reports each dead or changed call by file and line with its replacement, lists v2 changes that raise no error, makes the edits you approve, and runs again to show what was fixed. Use when Firecrawl calls return HTTP 410 or ENDPOINT_REMOVED, fail only sometimes, or before an SDK upgrade. Trigger with \"Firecrawl returns 410\", \"is our Firecrawl code still v1\" or \"migrate us off Firecrawl extract\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
+        "Edit",
         "Glob",
-        "Grep",
-        "Write",
-        "Edit"
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
       },
-      "searchText": "firecrawl-ci-integration build deterministic ci gates for a firecrawl v2 integration using synthetic fixtures, pinned schemas, secret scanning, and an optional protected smoke test. use when adding regression coverage or release controls. trigger with \"firecrawl ci\", \"firecrawl contract tests\", or \"test our firecrawl integration\". saas-packs read glob grep write edit "
+      "searchText": "firecrawl-migration-auditor find and fix firecrawl code that broke when firecrawl shut down api v1 and /extract in december 2026. reports each dead or changed call by file and line with its replacement, lists v2 changes that raise no error, makes the edits you approve, and runs again to show what was fixed. use when firecrawl calls return http 410 or endpoint_removed, fail only sometimes, or before an sdk upgrade. trigger with \"firecrawl returns 410\", \"is our firecrawl code still v1\" or \"migrate us off firecrawl extract\". saas-packs read edit glob bash(python3:*) "
     },
     {
       "type": "skill",
-      "id": "firecrawl-common-errors",
-      "slug": "firecrawl-common-errors",
-      "name": "firecrawl-common-errors",
-      "description": "Analyze and resolve current Firecrawl v2 validation, authentication, credit, policy, rate, concurrency, timeout, and server errors. Use when an API or SDK call fails. Trigger with \"Firecrawl error\", \"Firecrawl 429\", \"Firecrawl 402\", or \"Firecrawl forbidden\".",
+      "id": "firecrawl-webhook-verifier",
+      "slug": "firecrawl-webhook-verifier",
+      "name": "firecrawl-webhook-verifier",
+      "description": "Find out why a Firecrawl webhook misses failed jobs, drops events or accepts forgeries, and leave a regression test in your project. Scans code for events Firecrawl never sends (crawl.failed), then sends nine signed and forged deliveries to a receiver on this computer. Never contacts Firecrawl or any other computer. Use when building or reviewing a webhook handler, or when finished jobs go unnoticed. Trigger with \"test our Firecrawl webhook\", \"why did we miss a failed crawl\" or \"is our webhook signature check right\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Glob",
-        "Grep",
         "Write",
-        "Edit"
+        "Edit",
+        "Glob",
+        "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "1.12.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
       },
-      "searchText": "firecrawl-common-errors analyze and resolve current firecrawl v2 validation, authentication, credit, policy, rate, concurrency, timeout, and server errors. use when an api or sdk call fails. trigger with \"firecrawl error\", \"firecrawl 429\", \"firecrawl 402\", or \"firecrawl forbidden\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-core-workflow-a",
-      "slug": "firecrawl-core-workflow-a",
-      "name": "firecrawl-core-workflow-a",
-      "description": "Implement current Firecrawl v2 scrape and crawl flows with bounded discovery, pagination, content validation, and durable receipts. Use when collecting one page or a governed site corpus. Trigger with \"Firecrawl scrape\", \"crawl this site\", or \"build a Firecrawl corpus\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-core-workflow-a implement current firecrawl v2 scrape and crawl flows with bounded discovery, pagination, content validation, and durable receipts. use when collecting one page or a governed site corpus. trigger with \"firecrawl scrape\", \"crawl this site\", or \"build a firecrawl corpus\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-core-workflow-b",
-      "slug": "firecrawl-core-workflow-b",
-      "name": "firecrawl-core-workflow-b",
-      "description": "Combine Firecrawl v2 map, search, batch scrape, parse, and structured JSON extraction into a governed acquisition workflow. Use when the URL set is unknown or typed data is required. Trigger with \"Firecrawl map\", \"Firecrawl batch\", \"structured Firecrawl extraction\", or \"parse a file\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-core-workflow-b combine firecrawl v2 map, search, batch scrape, parse, and structured json extraction into a governed acquisition workflow. use when the url set is unknown or typed data is required. trigger with \"firecrawl map\", \"firecrawl batch\", \"structured firecrawl extraction\", or \"parse a file\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-cost-tuning",
-      "slug": "firecrawl-cost-tuning",
-      "name": "firecrawl-cost-tuning",
-      "description": "Measure and reduce Firecrawl credit consumption using explicit limits, endpoint selection, cache policy, format discipline, and spend controls. Use when forecasting or correcting Firecrawl spend. Trigger with \"Firecrawl costs\", \"reduce Firecrawl credits\", or \"Firecrawl budget\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-cost-tuning measure and reduce firecrawl credit consumption using explicit limits, endpoint selection, cache policy, format discipline, and spend controls. use when forecasting or correcting firecrawl spend. trigger with \"firecrawl costs\", \"reduce firecrawl credits\", or \"firecrawl budget\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-data-handling",
-      "slug": "firecrawl-data-handling",
-      "name": "firecrawl-data-handling",
-      "description": "Validate, minimize, classify, deduplicate, retain, and dispose of Firecrawl documents and extracted JSON safely. Use when building downstream storage, RAG, or analytics pipelines. Trigger with \"store Firecrawl data\", \"Firecrawl RAG ingestion\", or \"clean scraped content\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-data-handling validate, minimize, classify, deduplicate, retain, and dispose of firecrawl documents and extracted json safely. use when building downstream storage, rag, or analytics pipelines. trigger with \"store firecrawl data\", \"firecrawl rag ingestion\", or \"clean scraped content\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-debug-bundle",
-      "slug": "firecrawl-debug-bundle",
-      "name": "firecrawl-debug-bundle",
-      "description": "Assemble a minimal, redacted Firecrawl diagnostic package for internal triage or vendor support. Use when a failure needs escalation without exposing keys or captured content. Trigger with \"Firecrawl debug bundle\", \"Firecrawl support evidence\", or \"collect Firecrawl diagnostics\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-debug-bundle assemble a minimal, redacted firecrawl diagnostic package for internal triage or vendor support. use when a failure needs escalation without exposing keys or captured content. trigger with \"firecrawl debug bundle\", \"firecrawl support evidence\", or \"collect firecrawl diagnostics\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-deploy-integration",
-      "slug": "firecrawl-deploy-integration",
-      "name": "firecrawl-deploy-integration",
-      "description": "Deploy a Firecrawl v2 client integration or a reviewed self-hosted stack with secrets, canaries, health evidence, and rollback controls. Use when releasing Firecrawl-backed services. Trigger with \"deploy Firecrawl\", \"Firecrawl production rollout\", or \"self-host Firecrawl\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-deploy-integration deploy a firecrawl v2 client integration or a reviewed self-hosted stack with secrets, canaries, health evidence, and rollback controls. use when releasing firecrawl-backed services. trigger with \"deploy firecrawl\", \"firecrawl production rollout\", or \"self-host firecrawl\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-enterprise-rbac",
-      "slug": "firecrawl-enterprise-rbac",
-      "name": "firecrawl-enterprise-rbac",
-      "description": "Design and audit Firecrawl team roles, API-key ownership, endpoint and format restrictions, IP restrictions, SSO, and separation of duties. Use when governing enterprise access. Trigger with \"Firecrawl RBAC\", \"restrict a Firecrawl key\", or \"Firecrawl enterprise controls\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-enterprise-rbac design and audit firecrawl team roles, api-key ownership, endpoint and format restrictions, ip restrictions, sso, and separation of duties. use when governing enterprise access. trigger with \"firecrawl rbac\", \"restrict a firecrawl key\", or \"firecrawl enterprise controls\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-hello-world",
-      "slug": "firecrawl-hello-world",
-      "name": "firecrawl-hello-world",
-      "description": "Create the smallest current Firecrawl v2 scrape and verify its provenance, origin status, and output without leaking credentials. Use when testing a new installation. Trigger with \"Firecrawl hello world\", \"first Firecrawl scrape\", or \"verify Firecrawl setup\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-hello-world create the smallest current firecrawl v2 scrape and verify its provenance, origin status, and output without leaking credentials. use when testing a new installation. trigger with \"firecrawl hello world\", \"first firecrawl scrape\", or \"verify firecrawl setup\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-incident-runbook",
-      "slug": "firecrawl-incident-runbook",
-      "name": "firecrawl-incident-runbook",
-      "description": "Analyze and mitigate Firecrawl integration incidents involving outage, credits, throttling, policy denial, job failure, webhook loss, or unsafe content. Use when responding to active production impact. Trigger with \"Firecrawl incident\", \"Firecrawl outage\", or \"Firecrawl crawl failure\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-incident-runbook analyze and mitigate firecrawl integration incidents involving outage, credits, throttling, policy denial, job failure, webhook loss, or unsafe content. use when responding to active production impact. trigger with \"firecrawl incident\", \"firecrawl outage\", or \"firecrawl crawl failure\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-install-auth",
-      "slug": "firecrawl-install-auth",
-      "name": "firecrawl-install-auth",
-      "description": "Install the current Firecrawl Node or Python SDK, configure Cloud authentication, and verify package provenance and secret injection. Use when bootstrapping or repairing client setup. Trigger with \"install Firecrawl\", \"configure FIRECRAWL_API_KEY\", or \"Firecrawl authentication\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-install-auth install the current firecrawl node or python sdk, configure cloud authentication, and verify package provenance and secret injection. use when bootstrapping or repairing client setup. trigger with \"install firecrawl\", \"configure firecrawl_api_key\", or \"firecrawl authentication\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-known-pitfalls",
-      "slug": "firecrawl-known-pitfalls",
-      "name": "firecrawl-known-pitfalls",
-      "description": "Audit a Firecrawl integration for legacy v1 calls, unbounded crawls, incomplete pagination, unsafe retries, retention mistakes, and untrusted-content handling. Use when reviewing code or onboarding maintainers. Trigger with \"Firecrawl pitfalls\", \"review Firecrawl code\", or \"Firecrawl anti-patterns\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-known-pitfalls audit a firecrawl integration for legacy v1 calls, unbounded crawls, incomplete pagination, unsafe retries, retention mistakes, and untrusted-content handling. use when reviewing code or onboarding maintainers. trigger with \"firecrawl pitfalls\", \"review firecrawl code\", or \"firecrawl anti-patterns\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-load-scale",
-      "slug": "firecrawl-load-scale",
-      "name": "firecrawl-load-scale",
-      "description": "Measure Firecrawl throughput under plan, team rate, browser concurrency, queue, timeout, target-policy, and credit constraints. Use when planning or validating scale. Trigger with \"load test Firecrawl\", \"Firecrawl concurrency\", or \"scale Firecrawl\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-load-scale measure firecrawl throughput under plan, team rate, browser concurrency, queue, timeout, target-policy, and credit constraints. use when planning or validating scale. trigger with \"load test firecrawl\", \"firecrawl concurrency\", or \"scale firecrawl\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-local-dev-loop",
-      "slug": "firecrawl-local-dev-loop",
-      "name": "firecrawl-local-dev-loop",
-      "description": "Build a deterministic Firecrawl development loop with SDK fakes, recorded synthetic contracts, and an optional trusted-network self-hosted stack. Use when developing without production data or routine Cloud spend. Trigger with \"Firecrawl local dev\", \"mock Firecrawl\", or \"self-host Firecrawl locally\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-local-dev-loop build a deterministic firecrawl development loop with sdk fakes, recorded synthetic contracts, and an optional trusted-network self-hosted stack. use when developing without production data or routine cloud spend. trigger with \"firecrawl local dev\", \"mock firecrawl\", or \"self-host firecrawl locally\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-migration-deep-dive",
-      "slug": "firecrawl-migration-deep-dive",
-      "name": "firecrawl-migration-deep-dive",
-      "description": "Migrate a custom Puppeteer, Playwright, Cheerio, or third-party scraping workload to Firecrawl v2 with parity, policy, cost, and rollback evidence. Use when replacing an existing acquisition system. Trigger with \"migrate to Firecrawl\", \"replace Playwright scraping\", or \"Firecrawl adoption\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-migration-deep-dive migrate a custom puppeteer, playwright, cheerio, or third-party scraping workload to firecrawl v2 with parity, policy, cost, and rollback evidence. use when replacing an existing acquisition system. trigger with \"migrate to firecrawl\", \"replace playwright scraping\", or \"firecrawl adoption\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-multi-env-setup",
-      "slug": "firecrawl-multi-env-setup",
-      "name": "firecrawl-multi-env-setup",
-      "description": "Separate Firecrawl development, staging, and production identities, targets, budgets, policies, telemetry, and data stores. Use when creating or auditing multiple environments. Trigger with \"Firecrawl environments\", \"Firecrawl staging\", or \"separate Firecrawl keys\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-multi-env-setup separate firecrawl development, staging, and production identities, targets, budgets, policies, telemetry, and data stores. use when creating or auditing multiple environments. trigger with \"firecrawl environments\", \"firecrawl staging\", or \"separate firecrawl keys\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-observability",
-      "slug": "firecrawl-observability",
-      "name": "firecrawl-observability",
-      "description": "Instrument Firecrawl v2 requests, async jobs, queue pressure, credits, origin status, webhooks, output quality, and downstream delivery without logging content. Use when building monitoring or SLOs. Trigger with \"monitor Firecrawl\", \"Firecrawl metrics\", or \"Firecrawl dashboard\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-observability instrument firecrawl v2 requests, async jobs, queue pressure, credits, origin status, webhooks, output quality, and downstream delivery without logging content. use when building monitoring or slos. trigger with \"monitor firecrawl\", \"firecrawl metrics\", or \"firecrawl dashboard\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-performance-tuning",
-      "slug": "firecrawl-performance-tuning",
-      "name": "firecrawl-performance-tuning",
-      "description": "Improve Firecrawl latency and throughput through measured scope, formats, cache freshness, async selection, pagination, and concurrency controls. Use when a valid integration is too slow. Trigger with \"speed up Firecrawl\", \"Firecrawl latency\", or \"optimize crawl performance\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-performance-tuning improve firecrawl latency and throughput through measured scope, formats, cache freshness, async selection, pagination, and concurrency controls. use when a valid integration is too slow. trigger with \"speed up firecrawl\", \"firecrawl latency\", or \"optimize crawl performance\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-policy-guardrails",
-      "slug": "firecrawl-policy-guardrails",
-      "name": "firecrawl-policy-guardrails",
-      "description": "Enforce domain authorization, robots and terms review, endpoint and format allowlists, scope, spend, retention, and unsafe-content controls around Firecrawl. Use when governing automated collection. Trigger with \"Firecrawl guardrails\", \"scraping policy\", or \"restrict Firecrawl domains\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-policy-guardrails enforce domain authorization, robots and terms review, endpoint and format allowlists, scope, spend, retention, and unsafe-content controls around firecrawl. use when governing automated collection. trigger with \"firecrawl guardrails\", \"scraping policy\", or \"restrict firecrawl domains\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-prod-checklist",
-      "slug": "firecrawl-prod-checklist",
-      "name": "firecrawl-prod-checklist",
-      "description": "Run a release gate for a Firecrawl v2 integration covering contracts, scope, identity, spend, retention, reliability, observability, and rollback. Use when preparing a production launch or major change. Trigger with \"Firecrawl production checklist\", \"launch Firecrawl\", or \"Firecrawl go-live review\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-prod-checklist run a release gate for a firecrawl v2 integration covering contracts, scope, identity, spend, retention, reliability, observability, and rollback. use when preparing a production launch or major change. trigger with \"firecrawl production checklist\", \"launch firecrawl\", or \"firecrawl go-live review\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-rate-limits",
-      "slug": "firecrawl-rate-limits",
-      "name": "firecrawl-rate-limits",
-      "description": "Implement bounded Firecrawl throttling and retry behavior using current team RPM, browser concurrency, queue status, timeouts, and Retry-After. Use when handling 429s or producer backpressure. Trigger with \"Firecrawl rate limits\", \"Firecrawl throttling\", or \"Firecrawl queue\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-rate-limits implement bounded firecrawl throttling and retry behavior using current team rpm, browser concurrency, queue status, timeouts, and retry-after. use when handling 429s or producer backpressure. trigger with \"firecrawl rate limits\", \"firecrawl throttling\", or \"firecrawl queue\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-reference-architecture",
-      "slug": "firecrawl-reference-architecture",
-      "name": "firecrawl-reference-architecture",
-      "description": "Design a production Firecrawl v2 ingestion system with policy gateway, bounded acquisition, validation, provenance, storage, indexing, observability, and deletion. Use when building a reusable platform. Trigger with \"Firecrawl reference architecture\", \"Firecrawl ingestion system\", or \"Firecrawl RAG pipeline\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-reference-architecture design a production firecrawl v2 ingestion system with policy gateway, bounded acquisition, validation, provenance, storage, indexing, observability, and deletion. use when building a reusable platform. trigger with \"firecrawl reference architecture\", \"firecrawl ingestion system\", or \"firecrawl rag pipeline\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-reliability-patterns",
-      "slug": "firecrawl-reliability-patterns",
-      "name": "firecrawl-reliability-patterns",
-      "description": "Implement bounded retries, durable async state, pagination, idempotency, reconciliation, circuit breaking, cancellation, and degraded modes for Firecrawl v2. Use when hardening a production integration. Trigger with \"Firecrawl reliability\", \"Firecrawl retries\", or \"resilient Firecrawl\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-reliability-patterns implement bounded retries, durable async state, pagination, idempotency, reconciliation, circuit breaking, cancellation, and degraded modes for firecrawl v2. use when hardening a production integration. trigger with \"firecrawl reliability\", \"firecrawl retries\", or \"resilient firecrawl\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-sdk-patterns",
-      "slug": "firecrawl-sdk-patterns",
-      "name": "firecrawl-sdk-patterns",
-      "description": "Build a typed, testable Firecrawl v2 adapter for Node or Python with current methods, explicit options, errors, pagination, and dependency control. Use when implementing reusable client code. Trigger with \"Firecrawl SDK patterns\", \"wrap Firecrawl\", or \"typed Firecrawl client\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-sdk-patterns build a typed, testable firecrawl v2 adapter for node or python with current methods, explicit options, errors, pagination, and dependency control. use when implementing reusable client code. trigger with \"firecrawl sdk patterns\", \"wrap firecrawl\", or \"typed firecrawl client\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-security-basics",
-      "slug": "firecrawl-security-basics",
-      "name": "firecrawl-security-basics",
-      "description": "Secure Firecrawl identities, targets, request options, webhooks, untrusted content, retention, logs, and self-hosted exposure. Use when threat-modeling or hardening an integration. Trigger with \"secure Firecrawl\", \"Firecrawl security review\", or \"Firecrawl secrets\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-security-basics secure firecrawl identities, targets, request options, webhooks, untrusted content, retention, logs, and self-hosted exposure. use when threat-modeling or hardening an integration. trigger with \"secure firecrawl\", \"firecrawl security review\", or \"firecrawl secrets\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-upgrade-migration",
-      "slug": "firecrawl-upgrade-migration",
-      "name": "firecrawl-upgrade-migration",
-      "description": "Upgrade a Firecrawl client from legacy v0/v1 routes and methods to the current v2 SDK and API with contract, parity, and rollback evidence. Use when modernizing an existing Firecrawl integration. Trigger with \"upgrade Firecrawl\", \"migrate Firecrawl v1 to v2\", or \"replace scrapeUrl\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-upgrade-migration upgrade a firecrawl client from legacy v0/v1 routes and methods to the current v2 sdk and api with contract, parity, and rollback evidence. use when modernizing an existing firecrawl integration. trigger with \"upgrade firecrawl\", \"migrate firecrawl v1 to v2\", or \"replace scrapeurl\". saas-packs read glob grep write edit "
-    },
-    {
-      "type": "skill",
-      "id": "firecrawl-webhooks-events",
-      "slug": "firecrawl-webhooks-events",
-      "name": "firecrawl-webhooks-events",
-      "description": "Receive, verify, deduplicate, process, and reconcile current Firecrawl crawl, batch, extract, agent, and monitor webhooks. Use when building asynchronous event delivery. Trigger with \"Firecrawl webhook\", \"X-Firecrawl-Signature\", or \"Firecrawl events\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Glob",
-        "Grep",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.12.0",
-      "parentPlugin": {
-        "name": "firecrawl-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "firecrawl-webhooks-events receive, verify, deduplicate, process, and reconcile current firecrawl crawl, batch, extract, agent, and monitor webhooks. use when building asynchronous event delivery. trigger with \"firecrawl webhook\", \"x-firecrawl-signature\", or \"firecrawl events\". saas-packs read glob grep write edit "
+      "searchText": "firecrawl-webhook-verifier find out why a firecrawl webhook misses failed jobs, drops events or accepts forgeries, and leave a regression test in your project. scans code for events firecrawl never sends (crawl.failed), then sends nine signed and forged deliveries to a receiver on this computer. never contacts firecrawl or any other computer. use when building or reviewing a webhook handler, or when finished jobs go unnoticed. trigger with \"test our firecrawl webhook\", \"why did we miss a failed crawl\" or \"is our webhook signature check right\". saas-packs read write edit glob bash(python3:*) "
     },
     {
       "type": "skill",
@@ -48004,7 +47429,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48025,7 +47450,7 @@
         "Bash(lokalise2:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48048,7 +47473,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48071,7 +47496,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48094,7 +47519,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48114,7 +47539,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48142,7 +47567,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48165,7 +47590,7 @@
         "Bash(gcloud:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48190,7 +47615,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48210,7 +47635,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48231,7 +47656,7 @@
         "Bash(lokalise2:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48255,7 +47680,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48279,7 +47704,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48307,7 +47732,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48330,7 +47755,7 @@
         "Bash(vault:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48342,7 +47767,7 @@
       "id": "lokalise-observability",
       "slug": "lokalise-observability",
       "name": "lokalise-observability",
-      "description": "Set up comprehensive observability for Lokalise integrations with metrics, traces, and alerts. Use when implementing monitoring for Lokalise operations, setting up dashboards, or configuring alerting for Lokalise integration health. Trigger with phrases like \"lokalise monitoring\", \"lokalise metrics\", \"lokalise observability\", \"monitor lokalise\", \"lokalise alerts\", \"lokalise tracing\".",
+      "description": "Monitor a Lokalise integration with metrics for API errors, request time, translation progress and webhook freshness, plus Prometheus alerts that separate an API fault from unfinished translation. Use when implementing Lokalise monitoring, building a dashboard, or fixing alerts that fire for the wrong reason. Trigger with \"lokalise monitoring\", \"lokalise metrics\", \"lokalise alerts\", \"monitor lokalise\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
@@ -48350,15 +47775,16 @@
         "Edit",
         "Bash(curl:*)",
         "Bash(jq:*)",
-        "Bash(npm:*)"
+        "Bash(npm:*)",
+        "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
       },
-      "searchText": "lokalise-observability set up comprehensive observability for lokalise integrations with metrics, traces, and alerts. use when implementing monitoring for lokalise operations, setting up dashboards, or configuring alerting for lokalise integration health. trigger with phrases like \"lokalise monitoring\", \"lokalise metrics\", \"lokalise observability\", \"monitor lokalise\", \"lokalise alerts\", \"lokalise tracing\". saas-packs read write edit bash(curl:*) bash(jq:*) bash(npm:*) "
+      "searchText": "lokalise-observability monitor a lokalise integration with metrics for api errors, request time, translation progress and webhook freshness, plus prometheus alerts that separate an api fault from unfinished translation. use when implementing lokalise monitoring, building a dashboard, or fixing alerts that fire for the wrong reason. trigger with \"lokalise monitoring\", \"lokalise metrics\", \"lokalise alerts\", \"monitor lokalise\". saas-packs read write edit bash(curl:*) bash(jq:*) bash(npm:*) bash(node:*) "
     },
     {
       "type": "skill",
@@ -48378,7 +47804,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48399,7 +47825,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48419,7 +47845,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48438,7 +47864,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48458,7 +47884,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48481,7 +47907,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48507,7 +47933,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -48528,7 +47954,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -52798,7 +52224,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52818,7 +52244,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52842,7 +52268,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52864,7 +52290,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52876,23 +52302,23 @@
       "id": "obsidian-cost-tuning",
       "slug": "obsidian-cost-tuning",
       "name": "obsidian-cost-tuning",
-      "description": "Optimize Obsidian resource usage, sync storage, Publish hosting, and third-party plugin API costs. Use when managing vault size, reducing Sync bandwidth, controlling Publish costs, or optimizing external API consumption from community plugins. Trigger with phrases like \"obsidian costs\", \"obsidian sync storage\", \"optimize obsidian\", \"reduce obsidian costs\", \"obsidian publish costs\".",
+      "description": "Work out which Obsidian Sync plan a vault needs, why Sync storage is full, and which plugins may call paid APIs. Use when choosing between Sync Standard and Plus, when Sync stops because storage is full, or when checking Obsidian costs. Trigger with phrases like \"obsidian costs\", \"obsidian sync storage\", \"sync storage full\", \"reduce obsidian costs\", \"obsidian publish costs\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
-        "Write",
-        "Edit",
         "Bash(du:*)",
         "Bash(find:*)",
+        "Bash(sort:*)",
+        "Bash(head:*)",
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
       },
-      "searchText": "obsidian-cost-tuning optimize obsidian resource usage, sync storage, publish hosting, and third-party plugin api costs. use when managing vault size, reducing sync bandwidth, controlling publish costs, or optimizing external api consumption from community plugins. trigger with phrases like \"obsidian costs\", \"obsidian sync storage\", \"optimize obsidian\", \"reduce obsidian costs\", \"obsidian publish costs\". saas-packs read write edit bash(du:*) bash(find:*) grep "
+      "searchText": "obsidian-cost-tuning work out which obsidian sync plan a vault needs, why sync storage is full, and which plugins may call paid apis. use when choosing between sync standard and plus, when sync stops because storage is full, or when checking obsidian costs. trigger with phrases like \"obsidian costs\", \"obsidian sync storage\", \"sync storage full\", \"reduce obsidian costs\", \"obsidian publish costs\". saas-packs read bash(du:*) bash(find:*) bash(sort:*) bash(head:*) grep "
     },
     {
       "type": "skill",
@@ -52907,7 +52333,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52929,7 +52355,7 @@
         "Write"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52951,7 +52377,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52971,7 +52397,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -52993,7 +52419,7 @@
         "Glob"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53013,7 +52439,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53038,7 +52464,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53064,7 +52490,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53086,7 +52512,7 @@
         "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53108,7 +52534,7 @@
         "Bash(ln:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53129,7 +52555,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53151,7 +52577,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53171,7 +52597,7 @@
         "Bash(npm:*)"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53212,7 +52638,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53231,7 +52657,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53252,7 +52678,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53274,7 +52700,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53296,7 +52722,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -53316,7 +52742,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.16.0",
+      "version": "1.17.0",
       "parentPlugin": {
         "name": "obsidian-pack",
         "category": "saas-packs"
@@ -70448,7 +69874,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70468,7 +69894,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70490,7 +69916,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70512,7 +69938,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70535,7 +69961,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70558,7 +69984,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70580,7 +70006,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70603,7 +70029,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70626,7 +70052,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70646,7 +70072,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70669,7 +70095,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70692,7 +70118,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70704,23 +70130,25 @@
       "id": "twinmind-local-dev-loop",
       "slug": "twinmind-local-dev-loop",
       "name": "twinmind-local-dev-loop",
-      "description": "Set up local development workflow with TwinMind API integration. Use when building applications that integrate TwinMind transcription, testing API calls locally, or developing meeting automation tools. Trigger with phrases like \"twinmind dev setup\", \"twinmind local development\", \"twinmind API testing\", \"build with twinmind\".",
+      "description": "Build and test a tool on TwinMind meeting notes locally, using TwinMind's read-only MCP server and saved, invented fixtures instead of live meetings. Use when starting a TwinMind integration, testing offline, or replacing code written for a TwinMind REST API that is not public. Trigger with \"twinmind dev setup\", \"twinmind local development\", \"build with twinmind\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(pip:*)",
-        "Bash(curl:*)"
+        "Bash(claude:*)",
+        "Bash(node:*)",
+        "mcp__twinmind__search",
+        "mcp__twinmind__summary_search",
+        "mcp__twinmind__fetch",
+        "mcp__twinmind__todo_search"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
       },
-      "searchText": "twinmind-local-dev-loop set up local development workflow with twinmind api integration. use when building applications that integrate twinmind transcription, testing api calls locally, or developing meeting automation tools. trigger with phrases like \"twinmind dev setup\", \"twinmind local development\", \"twinmind api testing\", \"build with twinmind\". saas-packs read write edit bash(npm:*) bash(pip:*) bash(curl:*) "
+      "searchText": "twinmind-local-dev-loop build and test a tool on twinmind meeting notes locally, using twinmind's read-only mcp server and saved, invented fixtures instead of live meetings. use when starting a twinmind integration, testing offline, or replacing code written for a twinmind rest api that is not public. trigger with \"twinmind dev setup\", \"twinmind local development\", \"build with twinmind\". saas-packs read write bash(claude:*) bash(node:*) mcp__twinmind__search mcp__twinmind__summary_search mcp__twinmind__fetch mcp__twinmind__todo_search "
     },
     {
       "type": "skill",
@@ -70738,7 +70166,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70761,7 +70189,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70784,7 +70212,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70807,7 +70235,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70826,7 +70254,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70846,7 +70274,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70869,7 +70297,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70889,7 +70317,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70912,7 +70340,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70933,7 +70361,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70956,7 +70384,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"

@@ -1,148 +1,140 @@
-"""Regression contract for the public Firecrawl v2 operator pack."""
+"""Release contract for firecrawl-pack 2: four operators, aligned metadata and retirement wiring."""
+
+from __future__ import annotations
 
 import json
 import re
-import unittest
+import shlex
+import subprocess
+import sys
 from pathlib import Path
 
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACK = ROOT / "plugins" / "saas-packs" / "firecrawl-pack"
+PACK = ROOT / "plugins/saas-packs/firecrawl-pack"
 SKILLS = PACK / "skills"
-
-EXPECTED_SKILLS = {
-    "firecrawl-advanced-troubleshooting",
-    "firecrawl-architecture-variants",
-    "firecrawl-ci-integration",
-    "firecrawl-common-errors",
-    "firecrawl-core-workflow-a",
-    "firecrawl-core-workflow-b",
-    "firecrawl-cost-tuning",
-    "firecrawl-data-handling",
-    "firecrawl-debug-bundle",
-    "firecrawl-deploy-integration",
-    "firecrawl-enterprise-rbac",
-    "firecrawl-hello-world",
-    "firecrawl-incident-runbook",
-    "firecrawl-install-auth",
-    "firecrawl-known-pitfalls",
-    "firecrawl-load-scale",
-    "firecrawl-local-dev-loop",
-    "firecrawl-migration-deep-dive",
-    "firecrawl-multi-env-setup",
-    "firecrawl-observability",
-    "firecrawl-performance-tuning",
-    "firecrawl-policy-guardrails",
-    "firecrawl-prod-checklist",
-    "firecrawl-rate-limits",
-    "firecrawl-reference-architecture",
-    "firecrawl-reliability-patterns",
-    "firecrawl-sdk-patterns",
-    "firecrawl-security-basics",
-    "firecrawl-upgrade-migration",
-    "firecrawl-webhooks-events",
+OPERATORS = {
+    "firecrawl-crawl-auditor": "Read, Glob, Bash(python3:*)",
+    "firecrawl-migration-auditor": "Read, Edit, Glob, Bash(python3:*)",
+    "firecrawl-webhook-verifier": "Read, Write, Edit, Glob, Bash(python3:*)",
+    "firecrawl-cost-estimator": "Read, Glob, Bash(python3:*)",
+}
+SECTIONS = (
+    "Overview",
+    "Prerequisites",
+    "Instructions",
+    "Output",
+    "Examples",
+    "Error Handling",
+    "Tests and evidence",
+    "Resources",
+)
+MANIFEST = json.loads((PACK / ".claude-plugin/plugin.json").read_text())
+REDIRECTS = {
+    item["from"]: item["to"]
+    for item in json.loads((ROOT / "marketplace/src/data/skill-redirects.json").read_text())["redirects"]
+    if item["from"].startswith("firecrawl-")
 }
 
 
-class FirecrawlPackContractTest(unittest.TestCase):
-    def setUp(self) -> None:
-        self.skill_files = sorted(SKILLS.glob("*/SKILL.md"))
-        self.assertEqual(EXPECTED_SKILLS, {path.parent.name for path in self.skill_files})
-        self.manifest = json.loads((PACK / ".claude-plugin" / "plugin.json").read_text())
-        self.package = json.loads((PACK / "package.json").read_text())
-        self.expected_version = self.manifest["version"]
-
-    def test_all_skills_are_release_aligned_and_reviewable(self) -> None:
-        headings = set()
-        for skill_file in self.skill_files:
-            with self.subTest(skill=skill_file.parent.name):
-                body = skill_file.read_text(encoding="utf-8")
-                normalized = re.sub(r"\s+", " ", body)
-                self.assertIn(f"version: {self.expected_version}", body)
-                self.assertIn("argument-hint:", body)
-                self.assertIn("Use when", normalized)
-                self.assertIn("Trigger with", normalized)
-                for required in (
-                    "## Prerequisites",
-                    "## Current Contract",
-                    "## Authentication",
-                    "## Instructions",
-                    "## Tool Discipline",
-                    "## Approval Boundaries",
-                    "## Output",
-                    "## Error Handling",
-                    "## Examples",
-                    "## Resources",
-                ):
-                    self.assertIn(required, body)
-
-                heading = re.search(r"^# (.+)$", body, re.MULTILINE)
-                self.assertIsNotNone(heading)
-                headings.add(heading.group(1))
-
-                reference = skill_file.parent / "references" / "official-docs.md"
-                self.assertTrue(reference.is_file())
-                reference_body = reference.read_text(encoding="utf-8")
-                self.assertIn("Evidence reviewed: 2026-09-11", reference_body)
-                self.assertIn("firecrawl/firecrawl-docs/tree/8bd51cb", reference_body)
-                self.assertIn("github.com/firecrawl/firecrawl", reference_body)
-                self.assertGreaterEqual(reference_body.count("https://"), 20)
-
-        self.assertEqual(len(self.skill_files), len(headings))
-
-    def test_pack_metadata_is_version_and_scope_aligned(self) -> None:
-        self.assertEqual("1.12.0", self.expected_version)
-        self.assertEqual(self.expected_version, self.package["version"])
-        self.assertEqual(30, len(self.skill_files))
-        self.assertIn("Operator-grade Firecrawl v2", self.manifest["description"])
-
-        marketplace = json.loads(
-            (ROOT / ".claude-plugin" / "marketplace.extended.json").read_text()
-        )
-        entry = next(item for item in marketplace["plugins"] if item["name"] == "firecrawl-pack")
-        self.assertEqual(self.expected_version, entry["version"])
-        self.assertEqual(self.manifest["description"], entry["description"])
-        self.assertEqual(30, entry["components"]["skills"])
-
-    def test_legacy_and_unsafe_contracts_do_not_return(self) -> None:
-        markdown = "\n".join(path.read_text() for path in PACK.rglob("*.md"))
-        for stale in (
-            "@mendable/firecrawl-js",
-            "https://api.firecrawl.dev/v1/",
-            "if (!process.env.FIRECRAWL_WEBHOOK_SECRET) return true",
-            "events: [\"completed\", \"page\"]",
-            "crawl.failed |",
-            "batch_scrape.failed |",
-            "1 credit = 1 page scraped",
-        ):
-            with self.subTest(stale=stale):
-                self.assertNotIn(stale, markdown)
-
-    def test_current_v2_and_security_contracts_are_explicit(self) -> None:
-        install = (SKILLS / "firecrawl-install-auth" / "SKILL.md").read_text()
-        self.assertIn("Node package as firecrawl", install)
-        self.assertIn("feature-frozen v1", install)
-
-        core = (SKILLS / "firecrawl-core-workflow-a" / "SKILL.md").read_text()
-        for method in ("scrape", "crawl", "startCrawl", "getCrawlStatus", "cancelCrawl"):
-            self.assertIn(method, core)
-
-        extraction = (SKILLS / "firecrawl-core-workflow-b" / "SKILL.md").read_text()
-        self.assertIn("startBatchScrape", extraction)
-        self.assertIn("getBatchScrapeStatus", extraction)
-        self.assertIn("json format object", extraction)
-
-        webhooks = (SKILLS / "firecrawl-webhooks-events" / "SKILL.md").read_text()
-        self.assertIn("X-Firecrawl-Signature", webhooks)
-        self.assertIn("sha256=hex", webhooks)
-        self.assertIn("raw body", webhooks)
-        self.assertIn("webhookId", webhooks)
-        self.assertIn("10 seconds", webhooks)
-
-        access = (SKILLS / "firecrawl-enterprise-rbac" / "SKILL.md").read_text()
-        self.assertIn("Admin and Member", access)
-        self.assertIn("Empty restriction lists mean unrestricted", access)
+def run(name, script, *args):
+    command = [sys.executable, f"scripts/{script}", *args]
+    return subprocess.run(command, cwd=SKILLS / name, capture_output=True, text=True, timeout=30)
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_the_pack_holds_exactly_the_four_operators():
+    assert {path.name for path in SKILLS.iterdir() if path.is_dir()} == set(OPERATORS)
+
+
+@pytest.mark.parametrize("name", sorted(OPERATORS))
+def test_operator_contents(name):
+    text = (SKILLS / name / "SKILL.md").read_text()
+    for section in SECTIONS:
+        assert f"\n## {section}\n" in text, section
+    assert f"\nversion: {MANIFEST['version']}\n" in text
+    assert f"\nallowed-tools: {OPERATORS[name]}\n" in text
+    assert "not proven live" in text
+    files = [
+        "eval-spec.yaml",
+        "docs/PRD.md",
+        "docs/ADR.md",
+        "docs/ONE-PAGER.md",
+        "references/worked-example.md",
+        "references/output-contract.md",
+    ]
+    for relative in files:
+        assert (SKILLS / name / relative).is_file(), relative
+
+
+@pytest.mark.parametrize("name", sorted(OPERATORS))
+def test_ground_truth_is_what_the_script_reports(name):
+    truth = json.loads((SKILLS / name / "fixtures/ground-truth.json").read_text())
+    for case in truth["runs"]:
+        result = run(name, truth["script"], "--json", *case["args"])
+        assert result.returncode == case["exit"], result.stderr
+        report = json.loads(result.stdout)
+        for key, expected in case["expect"].items():
+            got = report[key]
+            assert (len(got) if isinstance(got, list) else got) == expected, (case["args"], key)
+        assert not [secret for secret in truth.get("never_in_output", []) if secret in result.stdout]
+
+
+@pytest.mark.parametrize("name", sorted(OPERATORS))
+def test_the_worked_example_is_real_output(name):
+    text = (SKILLS / name / "references/worked-example.md").read_text()
+    command = shlex.split(re.search(r"```bash\n(.+?)\n```", text, re.S).group(1))
+    shown = re.search(r"```markdown\n(.+?)\n```", text, re.S).group(1)
+
+    def same_day(report):
+        report = re.sub(r"\d{4}-\d\d-\d\dT[\d:]+Z", "TIME", report)
+        return re.sub(r"\d+ days ago(?:[,:] STALE[^).]*)?", "N days ago", report.strip())
+
+    actual = run(name, command[1].removeprefix("scripts/"), *command[2:]).stdout
+    assert same_day(actual) == same_day(shown)
+
+
+def test_metadata_is_aligned():
+    package = json.loads((PACK / "package.json").read_text())
+    catalog = json.loads((ROOT / ".claude-plugin/marketplace.extended.json").read_text())
+    entry = next(item for item in catalog["plugins"] if item["name"] == "firecrawl-pack")
+    assert MANIFEST["version"].split(".")[0] == package["version"].split(".")[0] == "2"
+    assert entry["version"] == MANIFEST["version"]
+    assert entry["components"]["skills"] == len(OPERATORS)
+    assert MANIFEST["description"] == package["description"] == entry["description"].rstrip(".")
+    vendors = json.loads((ROOT / "marketplace/src/data/vendor-packs.json").read_text())["vendors"]
+    vendor = next(item for item in vendors if item["id"] == "firecrawl")
+    assert vendor["skillCount"] == len(OPERATORS)
+    assert {skill for category in vendor["categories"] for skill in category["skills"]} == set(OPERATORS)
+
+
+def test_every_retired_name_redirects_as_the_readme_says():
+    readme = (PACK / "README.md").read_text()
+    table = dict(re.findall(r"(?m)^\| `(firecrawl-[a-z-]+)`\s*\| \[`(firecrawl-[a-z-]+)`\]", readme))
+    assert table == REDIRECTS and len(table) == 30
+    assert set(REDIRECTS.values()) == set(OPERATORS)
+    assert not [old for old in REDIRECTS if (SKILLS / old).exists()]
+
+
+def test_the_redirects_follow_the_pack_requirements():
+    text = (PACK / "000-docs" / "003-PR-PRDC-firecrawl-v2-operator-prd.md").read_text()
+    table = text.split("### Disposition of the 30 existing skills", 1)[1].split("\n## ", 1)[0]
+    named = set()
+    for row in re.findall(r"(?m)^\| (`.+?`)\s+\| (.+?)\s+\|", table):
+        slugs = {"firecrawl-" + slug for slug in re.findall(r"`([a-z-]+)`", row[0])}
+        named |= slugs
+        target = re.fullmatch(r"`(firecrawl-[a-z-]+)`", row[1])
+        assert target and {REDIRECTS[slug] for slug in slugs} == {target.group(1)}
+    assert named == set(REDIRECTS)
+
+
+def test_the_old_templates_cannot_be_generated_again(tmp_path):
+    generator = ROOT / "plugins/saas-packs/scripts/generate-skill-db.py"
+    result = subprocess.run(
+        [sys.executable, str(generator), "firecrawl", "FireCrawl", "flagship+"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 2 and "generation is retired" in result.stderr
+    assert not list(tmp_path.iterdir())

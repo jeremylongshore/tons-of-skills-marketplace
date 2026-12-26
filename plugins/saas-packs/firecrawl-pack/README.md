@@ -1,101 +1,89 @@
-# Firecrawl Operator Skill Pack
+# Firecrawl pack
 
-> 30 production-oriented skills for Firecrawl v2 acquisition, governance, and operations
+Four skills for the parts of Firecrawl that go wrong quietly: junk pages in a finished crawl, code that broke when API
+v1 shut down, webhooks that miss failures, and jobs that cost more than expected. Each leaves a file you can use.
 
-## What It Does
+**Install:** `/plugin install firecrawl-pack@claude-code-plugins-plus`
 
-Firecrawl exposes scrape, crawl, map, search, batch, parse, structured extraction,
-agentic, and browser workflows. This pack teaches current v2 client contracts and
-the operational controls around them: source authorization, explicit limits,
-complete pagination, content validation, spend, retention, observability,
-incident response, access governance, and rollback.
+**Status (2.0.0):** every skill is offline-tested. None is proven live: no call has been made with a real Firecrawl
+account. No behavioural evaluation has been recorded.
 
-- Node install surface: `firecrawl`, named `Firecrawl` client
-- Python install surface: `firecrawl-py`, `Firecrawl` client
-- REST base: `https://api.firecrawl.dev/v2`
-- Cloud authentication: `Authorization: Bearer` with a secret-managed API key
-- Evidence snapshot: Firecrawl docs commit
-  `8bd51cb7e68e3b931d6895f6094e1cf5c709de09`, reviewed 2026-09-11
+| Skill | Question it answers | What you keep | Needs a key |
+| --- | --- | --- | --- |
+| [Crawl Auditor](skills/firecrawl-crawl-auditor/SKILL.md) | Which of these pages can I use? | `pages.csv`: keep, drop, retry or check for every URL | Only to fetch by job ID |
+| [Migration Auditor](skills/firecrawl-migration-auditor/SKILL.md) | What broke when v1 and `/extract` shut down? | The approved fixes, and a before-and-after report | No |
+| [Webhook Verifier](skills/firecrawl-webhook-verifier/SKILL.md) | Does our receiver notice failures and refuse forgeries? | A regression test in your project | No |
+| [Cost Estimator](skills/firecrawl-cost-estimator/SKILL.md) | What can this job cost, and which limit fits? | `estimate.md`, with the limit for your budget | No |
 
-Plan limits, prices, feature availability, and self-host release pins can change.
-Each skill links to the current first-party evidence that must be re-checked.
+Scripts produce every count and amount, with the time and the file they checked, so the result does not depend on
+which model you use. Claude explains them. To learn how to call Firecrawl, use
+[Firecrawl's own documentation](https://docs.firecrawl.dev) and skills. This pack does not repeat them.
 
-## Installation
+## Getting started
 
-```bash
-/plugin install firecrawl-pack@claude-code-plugins-plus
+The scripts need Python 3.10+ and nothing else. To fetch a crawl by job ID, set a key in your own shell:
+
+```sh
+export FIRECRAWL_API_KEY=...
 ```
 
-## Skills
+Without a key, every skill works on saved files.
 
-| Skill | Operator outcome |
+## What the pack never does
+
+- Start, repeat or cancel a Firecrawl job, or spend credits.
+- Save page text. Receipts hold sizes and hashes. `pages.csv` holds full URLs, so keep it out of Git.
+- Send test webhooks to any other computer.
+- Edit your code without approval.
+- Say that a page is true. It says what came back and whether it looks usable.
+
+## Self-hosted servers
+
+The migration, webhook and saved-file parts work for self-hosted Firecrawl. Fetching by job ID is for Firecrawl Cloud
+only. As of December 2026, some self-hosted versions answer 400 to fields that Firecrawl's own SDK, CLI and MCP server
+send, such as `maxAge`. See [issue 6133](https://github.com/firecrawl/firecrawl/issues/6133).
+
+## Migration from version 1
+
+The 30 version 1 skills are retired. Each has a permanent redirect. 17 had no direct successor (setup, deployment,
+architecture, limits, roles, security and data handling); they redirect to the closest skill, and Firecrawl's
+documentation covers their topics.
+
+| Retired skill | Successor |
 | --- | --- |
-| `firecrawl-install-auth` | Install the current SDK and establish secret-managed identity |
-| `firecrawl-hello-world` | Verify one minimal v2 scrape with provenance assertions |
-| `firecrawl-local-dev-loop` | Use deterministic fakes and a bounded self-host evaluation |
-| `firecrawl-sdk-patterns` | Build a typed application-owned v2 adapter |
-| `firecrawl-core-workflow-a` | Run governed scrape and crawl acquisition |
-| `firecrawl-core-workflow-b` | Map, search, batch, parse, and extract typed data |
-| `firecrawl-common-errors` | Classify errors and retry only documented classes |
-| `firecrawl-debug-bundle` | Create privacy-safe support evidence |
-| `firecrawl-rate-limits` | Control team RPM, browser concurrency, and queue pressure |
-| `firecrawl-security-basics` | Protect keys, targets, webhooks, content, and retention |
-| `firecrawl-prod-checklist` | Produce an evidence-backed production decision |
-| `firecrawl-upgrade-migration` | Migrate legacy v0/v1 methods and defaults to v2 |
-| `firecrawl-ci-integration` | Gate contracts and safety with synthetic CI |
-| `firecrawl-deploy-integration` | Deploy Cloud clients or hardened self-hosted stacks |
-| `firecrawl-webhooks-events` | Verify, deduplicate, process, and reconcile signed events |
-| `firecrawl-performance-tuning` | Improve latency without losing quality or freshness |
-| `firecrawl-cost-tuning` | Attribute and control credit spend |
-| `firecrawl-reference-architecture` | Design a governed ingestion platform |
-| `firecrawl-multi-env-setup` | Separate identities, policy, data, and budgets by environment |
-| `firecrawl-observability` | Measure jobs, queue, credits, origin status, and quality |
-| `firecrawl-incident-runbook` | Stabilize and recover production incidents |
-| `firecrawl-data-handling` | Govern provenance, validation, storage, and deletion |
-| `firecrawl-enterprise-rbac` | Apply real team, key, IP, SSO, and separation controls |
-| `firecrawl-migration-deep-dive` | Replace custom scrapers with measured parity and rollback |
-| `firecrawl-advanced-troubleshooting` | Isolate failures layer by layer |
-| `firecrawl-load-scale` | Establish an authorized capacity envelope |
-| `firecrawl-reliability-patterns` | Add durable state, idempotency, and reconciliation |
-| `firecrawl-policy-guardrails` | Enforce collection authorization and request policy |
-| `firecrawl-architecture-variants` | Select the right endpoint and hosting topology |
-| `firecrawl-known-pitfalls` | Review legacy, scope, pagination, retry, and trust hazards |
+| `firecrawl-advanced-troubleshooting` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-architecture-variants` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-ci-integration` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-common-errors` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-core-workflow-a` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-core-workflow-b` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-cost-tuning` | [`firecrawl-cost-estimator`](skills/firecrawl-cost-estimator/SKILL.md) |
+| `firecrawl-data-handling` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-debug-bundle` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-deploy-integration` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-enterprise-rbac` | [`firecrawl-cost-estimator`](skills/firecrawl-cost-estimator/SKILL.md) |
+| `firecrawl-hello-world` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-incident-runbook` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-install-auth` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-known-pitfalls` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-load-scale` | [`firecrawl-cost-estimator`](skills/firecrawl-cost-estimator/SKILL.md) |
+| `firecrawl-local-dev-loop` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-migration-deep-dive` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-multi-env-setup` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-observability` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-performance-tuning` | [`firecrawl-cost-estimator`](skills/firecrawl-cost-estimator/SKILL.md) |
+| `firecrawl-policy-guardrails` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-prod-checklist` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-rate-limits` | [`firecrawl-cost-estimator`](skills/firecrawl-cost-estimator/SKILL.md) |
+| `firecrawl-reference-architecture` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-reliability-patterns` | [`firecrawl-crawl-auditor`](skills/firecrawl-crawl-auditor/SKILL.md) |
+| `firecrawl-sdk-patterns` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-security-basics` | [`firecrawl-webhook-verifier`](skills/firecrawl-webhook-verifier/SKILL.md) |
+| `firecrawl-upgrade-migration` | [`firecrawl-migration-auditor`](skills/firecrawl-migration-auditor/SKILL.md) |
+| `firecrawl-webhooks-events` | [`firecrawl-webhook-verifier`](skills/firecrawl-webhook-verifier/SKILL.md) |
 
-## Current Node Example
+## Design records
 
-```typescript
-import { Firecrawl } from "firecrawl";
-
-const firecrawl = new Firecrawl({
-  apiKey: process.env.FIRECRAWL_API_KEY,
-});
-
-const document = await firecrawl.scrape("https://docs.example.com", {
-  formats: ["markdown"],
-  onlyMainContent: true,
-});
-
-if (!document.metadata?.sourceURL || document.metadata.statusCode >= 400) {
-  throw new Error("Firecrawl returned an invalid source document");
-}
-```
-
-Use `crawl` for a waiter, `startCrawl` plus `getCrawlStatus` for durable
-asynchronous orchestration, and retrieve all result pages before claiming
-completeness.
-
-## First-Party References
-
-- [Firecrawl v2 API](https://docs.firecrawl.dev/api-reference/v2-introduction)
-- [Node SDK](https://docs.firecrawl.dev/sdks/node)
-- [Python SDK](https://docs.firecrawl.dev/sdks/python)
-- [Errors and retry guidance](https://docs.firecrawl.dev/api-reference/errors)
-- [Billing](https://docs.firecrawl.dev/billing)
-- [Rate limits](https://docs.firecrawl.dev/rate-limits)
-- [Webhooks](https://docs.firecrawl.dev/webhooks/overview)
-- [Self-hosting](https://docs.firecrawl.dev/contributing/self-host)
-- [Official source](https://github.com/firecrawl/firecrawl)
-
-## License
-
-MIT
+Research, requirements and test-data sources are in
+[`000-docs/`](https://github.com/jeremylongshore/tons-of-skills-marketplace/tree/main/plugins/saas-packs/firecrawl-pack/000-docs).
+This pack is independent and is not endorsed by Firecrawl.

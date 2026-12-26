@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "script": "audit_migration.py",
+  "runs": [
+    {
+      "args": [
+        "fixtures/project"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "findings",
+        "files_read": 6,
+        "counts": {
+          "dead": 5,
+          "breaks": 3,
+          "review": 3
+        },
+        "findings": 11,
+        "silent_changes": 8
+      }
+    },
+    {
+      "args": [
+        "fixtures/project/current.mjs"
+      ],
+      "exit": 0,
+      "expect": {
+        "verdict": "clean"
+      }
+    },
+    {
+      "args": [
+        "fixtures/project/unrelated.py"
+      ],
+      "exit": 2,
+      "expect": {
+        "verdict": "nothing-to-audit"
+      }
+    }
+  ],
+  "not_confirmed_live": [
+    "that each dead route answers HTTP 410 for our own account"
+  ]
+}

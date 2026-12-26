@@ -1,0 +1,10 @@
+{
+  "url": "https://docs.example.com",
+  "limit": 500,
+  "scrapeOptions": {
+    "formats": [
+      "markdown"
+    ],
+    "onlyMainContent": true
+  }
+}

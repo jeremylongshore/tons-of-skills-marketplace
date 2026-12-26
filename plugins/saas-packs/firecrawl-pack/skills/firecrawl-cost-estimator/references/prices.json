@@ -1,0 +1,62 @@
+{
+  "retrieved": "2026-12-26",
+  "docs_commit": "eb0b0da0c1ec7d1dea2a397eac1b6fb64e060259",
+  "source": "https://docs.firecrawl.dev/billing.md",
+  "page": 1,
+  "map_call": 1,
+  "search_per_10_results": 2,
+  "interact_minute": {
+    "code": 2,
+    "prompt": 7,
+    "zdr_extra": 2
+  },
+  "format_extra": {
+    "json": 4,
+    "question": 4,
+    "query": 4,
+    "highlights": 4,
+    "audio": 4,
+    "video": 4
+  },
+  "option_extra": {
+    "zeroDataRetention": 1,
+    "redactPII": 4,
+    "checkPromptInjection": 4,
+    "lockdown": 4
+  },
+  "pdf_page_extra": 1,
+  "pdf_page_redact_extra": 4,
+  "crawl_default_limit": 10000,
+  "agent_default_max_credits": 2500,
+  "free_formats": [
+    "markdown",
+    "summary",
+    "html",
+    "rawHtml",
+    "links",
+    "images",
+    "emails",
+    "phoneNumbers",
+    "parse",
+    "attributes",
+    "network",
+    "screenshot",
+    "branding",
+    "rawBase64"
+  ],
+  "usd_per_1000": {
+    "pay-as-you-go": "2.00",
+    "hobby": "1.67",
+    "standard": "1.43",
+    "growth": "1.25",
+    "scale": "1.00"
+  },
+  "provider_priced_hosts": [
+    "linkedin.com",
+    "instagram.com",
+    "tiktok.com",
+    "x.com",
+    "twitter.com"
+  ],
+  "change_tracking_json_extra": 4
+}

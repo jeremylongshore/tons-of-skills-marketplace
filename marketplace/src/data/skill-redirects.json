@@ -755,6 +755,156 @@
       "from": "exa-webhooks-events",
       "to": "exa-contract-auditor",
       "status": 301
+    },
+    {
+      "from": "firecrawl-advanced-troubleshooting",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-architecture-variants",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-ci-integration",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-common-errors",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-core-workflow-a",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-core-workflow-b",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-cost-tuning",
+      "to": "firecrawl-cost-estimator",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-data-handling",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-debug-bundle",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-deploy-integration",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-enterprise-rbac",
+      "to": "firecrawl-cost-estimator",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-hello-world",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-incident-runbook",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-install-auth",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-known-pitfalls",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-load-scale",
+      "to": "firecrawl-cost-estimator",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-local-dev-loop",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-migration-deep-dive",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-multi-env-setup",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-observability",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-performance-tuning",
+      "to": "firecrawl-cost-estimator",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-policy-guardrails",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-prod-checklist",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-rate-limits",
+      "to": "firecrawl-cost-estimator",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-reference-architecture",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-reliability-patterns",
+      "to": "firecrawl-crawl-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-sdk-patterns",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-security-basics",
+      "to": "firecrawl-webhook-verifier",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-upgrade-migration",
+      "to": "firecrawl-migration-auditor",
+      "status": 301
+    },
+    {
+      "from": "firecrawl-webhooks-events",
+      "to": "firecrawl-webhook-verifier",
+      "status": 301
     }
   ]
 }

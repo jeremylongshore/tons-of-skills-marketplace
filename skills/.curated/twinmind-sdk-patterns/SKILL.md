@@ -5,7 +5,7 @@ description: >-
   memories, and batch writes; fix 401, 404 and 429 replies. Use when adding TwinMind memory to an
   app. Trigger with "twinmind python client", "twinmind api patterns", "search twinmind memories".
 allowed-tools: Read, Write, Edit
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

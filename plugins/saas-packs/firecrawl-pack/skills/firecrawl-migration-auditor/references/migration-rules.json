@@ -1,0 +1,643 @@
+{
+  "retrieved": "2026-12-26",
+  "docs_commit": "eb0b0da0c1ec7d1dea2a397eac1b6fb64e060259",
+  "v1_shutdown": "2026-12-17T15:00:00Z",
+  "rules": [
+    {
+      "id": "extract-url",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v[12]/extract\\b",
+      "replacement": "POST /v2/scrape or /v2/batch/scrape with a json format; /v2/agent for one combined answer or a wildcard",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "v1-crawl-ongoing",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v1/crawl/ongoing\\b",
+      "replacement": "GET /v2/crawl/active",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-search-url",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v1/search\\b",
+      "replacement": "POST /v2/search; results move from data to data.web",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-map-url",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v1/map\\b",
+      "replacement": "POST /v2/map; links become objects with url",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-credit-usage",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v1/team/(?:credit|token)-usage\\b",
+      "replacement": "the /v2 path; fields become camelCase",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-other-research",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v1/(?:deep-research|llmstxt)\\b",
+      "replacement": "agent for deep research; map plus batch scrape for llms.txt",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v0-v1-url",
+      "topic": "url",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "api\\.firecrawl\\.dev/v[01]\\b",
+      "replacement": "https://api.firecrawl.dev/v2",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "extract-path",
+      "topic": "url",
+      "status": "review",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "shell",
+        "web"
+      ],
+      "pattern": "(?:\\$\\w+/(?:v2/)?extract|(?<=[\\\"'`}])/extract|/v2/extract)(?=[\\\"'`/?\\s]|$)",
+      "replacement": "is this Firecrawl's /extract? On api.firecrawl.dev it is dead: use scrape or batch scrape with a json format, or agent",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "self-host-v1",
+      "topic": "url",
+      "status": "review",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "shell",
+        "web"
+      ],
+      "pattern": "(?<!/api)(?<!notion\\.com)/v[01]/(?:scrape|crawl|map|search|batch/scrape|extract)\\b",
+      "replacement": "hosted or self-hosted? Find the base URL. On api.firecrawl.dev this is dead; on your own server, check its version",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "extract-method",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "python"
+      ],
+      "pattern": "\\.(?:async_extract|start_extract|get_extract_status)\\s*\\(",
+      "replacement": "scrape or batch_scrape with a json format, or agent",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "extract-method",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "js"
+      ],
+      "pattern": "\\.(?:asyncExtract|startExtract|getExtractStatus)\\s*\\(",
+      "replacement": "scrape or batchScrape with a json format, or agent",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "extract-method",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js"
+      ],
+      "pattern": "\\b(?:\\w*[Ff]irecrawl\\w*|fc|app|client)\\.extract\\s*\\(",
+      "replacement": "scrape or batch scrape with a json format, or agent",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "research-method",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js"
+      ],
+      "pattern": "(?i)\\.(?:(?:async_?|check_?)?deep_?research(?:_?status)?|(?:async_?|check_?)?generate_?llms_?te?xt(?:_?status)?)\\s*\\(",
+      "replacement": "agent for deep research; map plus batch scrape for llms.txt",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-namespace",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js"
+      ],
+      "pattern": "\\.v1\\.(?:async_?|start_?|check_?|get_?)?(?:scrape|crawl|map|search|batch|extract|deep|generate)\\w*\\s*\\(",
+      "replacement": "the same call on the v2 client; search results are under .web",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-client",
+      "topic": "method",
+      "status": "dead",
+      "languages": [
+        "python",
+        "js"
+      ],
+      "pattern": "\\b(?:FirecrawlAppV1|V1FirecrawlApp|AsyncV1FirecrawlApp)\\b|\\b\\w*[Ff]irecrawl\\w*\\.v1\\b",
+      "replacement": "the Firecrawl class (AsyncFirecrawl for async Python)",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-map-method",
+      "topic": "method",
+      "status": "review",
+      "languages": [
+        "python"
+      ],
+      "pattern": "(?<!self)\\.map_url\\s*\\(",
+      "replacement": "Depends on your SDK. SDK 1.x or 2.x: dead. Python 3.0 to 4.27: the method is missing. Python 4.28 or later: a deprecated alias that calls v2. Upgrade, then use map",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-map-method",
+      "topic": "method",
+      "status": "review",
+      "languages": [
+        "js"
+      ],
+      "pattern": "(?<!this)\\.mapUrl\\s*\\(",
+      "replacement": "Depends on your SDK. SDK 1.x: dead. JS 2.0 to 4.48: the method is missing. JS 4.49 or later: a deprecated alias that calls v2, with old options passed through unchanged. Upgrade, then use map",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-method",
+      "topic": "method",
+      "status": "review",
+      "languages": [
+        "python"
+      ],
+      "pattern": "(?<!self)\\.(?:scrape_url|crawl_url|async_crawl_url|check_crawl_status|check_crawl_errors|batch_scrape_urls|async_batch_scrape_urls|check_batch_scrape_status|check_batch_scrape_errors|crawl_url_and_watch|batch_scrape_urls_and_watch)\\s*\\(",
+      "replacement": "Depends on your SDK. SDK 1.x or 2.x: dead. Python 3.0 to 4.27: the method is missing. Python 4.28 or later: a deprecated alias that calls v2. Upgrade, then use scrape, crawl, start_crawl, get_crawl_status, get_crawl_errors, batch_scrape, start_batch_scrape or watcher",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-method",
+      "topic": "method",
+      "status": "review",
+      "languages": [
+        "js"
+      ],
+      "pattern": "(?<!this)\\.(?:scrapeUrl|crawlUrl|asyncCrawlUrl|checkCrawlStatus|checkCrawlErrors|batchScrapeUrls|asyncBatchScrapeUrls|checkBatchScrapeStatus|checkBatchScrapeErrors|crawlUrlAndWatch|batchScrapeUrlsAndWatch)\\s*\\(",
+      "replacement": "Depends on your SDK. SDK 1.x: dead. JS 2.0 to 4.48: the method is missing. JS 4.49 or later: a deprecated alias that calls v2, with old options passed through unchanged. Upgrade, then use scrape, crawl, startCrawl, getCrawlStatus, getCrawlErrors, batchScrape, startBatchScrape or watcher",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-method",
+      "topic": "method",
+      "status": "breaks",
+      "languages": [
+        "go"
+      ],
+      "pattern": "\\.(?:ScrapeURL|CrawlURL|NewFirecrawlApp)\\s*\\(",
+      "replacement": "Scrape, Crawl and NewClient; every method takes a context first",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "v1-method",
+      "topic": "method",
+      "status": "breaks",
+      "languages": [
+        "rust"
+      ],
+      "pattern": "\\.(?:scrape_url|crawl_url)\\s*\\(|\\bFirecrawlApp::new\\b",
+      "replacement": "Client::new, scrape and crawl",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "old-go-module",
+      "topic": "class",
+      "status": "dead",
+      "languages": [
+        "go",
+        "config",
+        "web"
+      ],
+      "pattern": "github\\.com/mendableai/firecrawl-go\\b",
+      "replacement": "github.com/firecrawl/firecrawl/apps/go-sdk",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "old-n8n-node",
+      "topic": "class",
+      "status": "dead",
+      "languages": [
+        "config",
+        "web"
+      ],
+      "pattern": "(?<!/)\\bn8n-nodes-firecrawl\\b",
+      "replacement": "@mendable/n8n-nodes-firecrawl",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "format-extract",
+      "topic": "opt:format-extract",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "formats[\\\"']?\\s*[:=]\\s*\\[[^\\]]*[\\\"']extract[\\\"']",
+      "replacement": "{ type: 'json', prompt, schema } in formats; read data.json",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "json-options",
+      "topic": "opt:json-options",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:jsonOptions|json_options)\\b",
+      "replacement": "{ type: 'json', prompt, schema } in formats; systemPrompt is not accepted",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "screenshot-full",
+      "topic": "opt:screenshot-full",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "screenshot@fullPage",
+      "replacement": "{ type: 'screenshot', fullPage: true }",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "change-tracking",
+      "topic": "opt:change-tracking",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:changeTrackingOptions|change_tracking_options)\\b",
+      "replacement": "{ type: 'changeTracking', ... } in formats, with markdown kept",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "parse-pdf",
+      "topic": "opt:parse-pdf",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:parsePDF|parse_pdf)\\b",
+      "replacement": "parsers: [] for false; drop it for true",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "geolocation",
+      "topic": "opt:geolocation",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\bgeolocation\\b",
+      "replacement": "location",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "experimental-cache",
+      "topic": "opt:experimental-cache",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b__experimental_cache\\b",
+      "replacement": "maxAge",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "backward-links",
+      "topic": "opt:backward-links",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:allowBackwardLinks|allow_backward_links|AllowBackwardLinks)\\b",
+      "replacement": "crawlEntireDomain on crawl; remove it on map",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "ignore-sitemap",
+      "topic": "opt:ignore-sitemap",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:ignoreSitemap|ignore_sitemap|IgnoreSitemap)\\b",
+      "replacement": "sitemap: 'skip'",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "sitemap-only",
+      "topic": "opt:sitemap-only",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\b(?:sitemapOnly|sitemap_only)\\b",
+      "replacement": "sitemap: 'only'",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "max-depth",
+      "topic": "opt:max-depth",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "[\\\"'](?:maxDepth|max_depth)[\\\"']\\s*:|\\b(?:maxDepth|MaxDepth)\\s*:|\\b(?:maxDepth|max_depth|MaxDepth)\\s*=(?!=)",
+      "replacement": "no v2 option: use the includePaths patterns in the guide. maxDiscoveryDepth counts link hops, not path segments",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "snake-credits",
+      "topic": "opt:snake-credits",
+      "status": "review",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "[\\\"'.](?:remaining_credits|plan_credits|billing_period_start|billing_period_end|remaining_tokens|plan_tokens)\\b",
+      "replacement": "REST fields are now camelCase; the current Python SDK may still expose snake_case, so check which one this reads",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "id": "spark-1",
+      "topic": "opt:spark-1",
+      "status": "review",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\bspark-1-(?:mini|pro)\\b",
+      "replacement": "drop it: every agent run uses spark-2",
+      "source": "https://docs.firecrawl.dev/api-reference/endpoint/agent.md"
+    },
+    {
+      "id": "fire-1",
+      "topic": "opt:fire-1",
+      "status": "breaks",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "config",
+        "shell",
+        "web"
+      ],
+      "pattern": "\\bFIRE-1\\b",
+      "replacement": "remove it",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "id": "framework-loader",
+      "topic": "class",
+      "status": "review",
+      "languages": [
+        "python",
+        "js"
+      ],
+      "pattern": "\\b(?:FireCrawlLoader|FirecrawlLoader|FireCrawlWebReader)\\s*\\(|\\bnew\\s+FireCrawlLoader\\b",
+      "replacement": "the framework picks the API version: langchain-community 0.3.30 or later, or in JS firecrawl-js 4.49 or later. mode extract is shut down",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    }
+  ],
+  "silent_changes": [
+    {
+      "when": [
+        "v1-search-url",
+        "v1-namespace",
+        "self-host-v1"
+      ],
+      "check": "Search: the default limit is now 10, was 5. Pass limit: 5 where the code relied on it. More results also cost more.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "v1-map-url",
+        "v1-map-method",
+        "self-host-v1"
+      ],
+      "check": "Map: links are objects. Code that treats a link as a string keeps running and builds wrong URLs.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "extract-url",
+        "extract-method"
+      ],
+      "check": "Extract read whole pages; scrape defaults to onlyMainContent: true. Send onlyMainContent: false where the old call had no scrapeOptions.",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
+      "when": [
+        "v0-v1-url",
+        "v1-method",
+        "v1-client",
+        "geolocation"
+      ],
+      "check": "With location.country set, proxy now defaults to auto, was basic.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "v1-method",
+        "v1-client",
+        "sdk-version"
+      ],
+      "check": "Methods with the new names return no success field, so `if (result.success)` is always false. The deprecated aliases still set it.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "v1-search-url",
+        "v1-namespace",
+        "sdk-version",
+        "self-host-v1"
+      ],
+      "check": "Search results moved: data is now data.web in REST, and .web on SDK results. Code that reads the old field finds nothing.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "v1-method"
+      ],
+      "check": "On a current SDK, crawl_url and crawlUrl turn maxDepth into maxDiscoveryDepth. That counts link hops, not path depth, so different pages are crawled.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    },
+    {
+      "when": [
+        "v0-v1-url",
+        "v1-method",
+        "v1-client",
+        "v1-namespace",
+        "sdk-version",
+        "self-host-v1"
+      ],
+      "check": "Cache: v1 always fetched a fresh page; v2 may return a copy up to 2 days old. On Firecrawl Cloud, send maxAge: 0 where freshness matters. Some self-hosted servers reject maxAge.",
+      "source": "https://docs.firecrawl.dev/features/fast-scraping.md"
+    },
+    {
+      "when": [
+        "v0-v1-url",
+        "v1-client",
+        "v1-namespace",
+        "sdk-version"
+      ],
+      "check": "A fallback from v2 to v1 now always fails. Remove it, or it hides the real error.",
+      "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
+    }
+  ],
+  "shutdown_note": "Free plans lost v1 and /extract on 2026-12-10; all plans on 2026-12-17 at 15:00 UTC.",
+  "sdk_checked": "Aliases checked in the published packages: firecrawl-py 4.27.0 and 4.28.0, @mendable/firecrawl-js 4.48.0 and 4.49.0."
+}

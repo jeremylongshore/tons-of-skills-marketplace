@@ -5,7 +5,7 @@ description: |
   Use when automating translation sync in CI.
   Trigger with "Lokalise GitHub Actions", "fail PRs on missing translations".
 allowed-tools: Read, Write, Edit, Bash(gh:*)
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

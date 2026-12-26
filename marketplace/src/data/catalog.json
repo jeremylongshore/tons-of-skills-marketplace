@@ -6,7 +6,7 @@
   },
   "stats": {
     "totalPlugins": 433,
-    "totalSkills": 2671,
+    "totalSkills": 2645,
     "totalCommands": 82,
     "pluginsWithSkills": 399,
     "byCategory": {
@@ -7542,20 +7542,20 @@
       "slug": "firecrawl-pack",
       "name": "firecrawl-pack",
       "displayName": "firecrawl pack",
-      "description": "Operator-grade Firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows",
-      "version": "1.12.0",
+      "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "firecrawl",
         "web-scraping",
         "crawling",
-        "markdown",
-        "llm-ready",
-        "data-extraction",
-        "scraper"
+        "data-quality",
+        "migration",
+        "webhooks",
+        "cost"
       ],
       "hasSkills": true,
-      "skillCount": 30,
+      "skillCount": 4,
       "commandCount": 0,
       "installCommand": "/plugin install firecrawl-pack@claude-code-plugins-plus",
       "sourcePath": "./plugins/saas-packs/firecrawl-pack",
@@ -8302,7 +8302,7 @@
       "name": "obsidian-pack",
       "displayName": "obsidian pack",
       "description": "Complete Obsidian integration skill pack with 24 skills covering vault management, plugins, sync, templates, and knowledge management. Flagship tier vendor pack.",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "category": "saas-packs",
       "keywords": [
         "obsidian",
@@ -8418,7 +8418,7 @@
       "name": "lokalise-pack",
       "displayName": "lokalise pack",
       "description": "Complete Lokalise integration skill pack with 24 skills covering translation management, localization workflows, and i18n automation. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "lokalise",
@@ -8533,7 +8533,7 @@
       "name": "twinmind-pack",
       "displayName": "twinmind pack",
       "description": "Complete TwinMind integration skill pack with 24 skills covering AI meeting assistant, transcription, summaries, and productivity automation. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "twinmind",
