@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only Firecrawl client shared by the pack. Canonical copy: shared/firecrawl_api.py.
-
-Skills that need it bundle a byte-identical copy; run ``python3 shared/sync_bundled.py --write``.
+"""Read-only Firecrawl client for capture_job.py. Firecrawl Cloud only.
 
 It sends GET requests to a fixed list of v2 status and usage routes, which cost no credits. It cannot
 scrape, crawl, start, cancel or change anything. The key comes from FIRECRAWL_API_KEY and never reaches
@@ -30,10 +28,10 @@ MAX_BYTES = 50_000_000
 MAX_PAGES = 500
 JOB_ID = re.compile(r"^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$")
 JOBS = {"crawl": "/crawl/", "batch": "/batch/scrape/"}
-CONTENT = ("markdown", "html", "rawHtml", "json", "summary", "answer", "highlights", "links", "screenshot")
+NOT_CONTENT = {"metadata", "warning", "changeTracking", "title", "description", "url"}
 METADATA = (
     "statusCode", "contentType", "numPages", "totalPages", "cacheState", "cachedAt", "creditsUsed",
-    "concurrencyLimited", "proxyUsed",
+    "concurrencyLimited", "proxyUsed", "partial", "timedOutFormats",
 )  # fmt: skip
 
 
@@ -111,29 +109,25 @@ def probe(send: Transport = _send) -> dict:
     return {k: data.get(k) for k in ("remainingCredits", "planCredits", "billingPeriodStart", "billingPeriodEnd")}
 
 
-def history(by_key: bool, send: Transport = _send) -> list[dict]:
-    periods = _get(f"{API}/team/credit-usage/historical?byApiKey={str(by_key).lower()}", send).get("periods")
-    if not isinstance(periods, list):
-        raise FirecrawlError("the usage history has no periods field")
-    kept = ("startDate", "endDate", "apiKey", "totalCredits")
-    return [{k: p.get(k) for k in kept} for p in periods if isinstance(p, dict)]
-
-
-def agent(run: str, send: Transport = _send) -> dict:
-    return _get(f"{API}/agent/{job_id(run)}", send)
+def _blank(value: object) -> bool:
+    if isinstance(value, dict):
+        return all(_blank(child) for child in value.values())
+    if isinstance(value, list):
+        return all(_blank(child) for child in value)
+    return value is None or (isinstance(value, str) and not value.strip())
 
 
 def mark(value: object) -> object:
     """Replace content by its size and hash. Empty stays visible as zero characters."""
     if value is None:
         return None
-    text = value if isinstance(value, str) else json.dumps(value, sort_keys=True) if value else ""
+    text = "" if _blank(value) else value if isinstance(value, str) else json.dumps(value, sort_keys=True)
     text = text.strip()
     return {"chars": len(text), "sha256": hashlib.sha256(text.encode()).hexdigest()[:16] if text else ""}
 
 
 def safe_url(url: object) -> str:
-    """Drop credentials and fragment; replace the query by a hash, so different URLs stay different."""
+    """Drop credentials and fragment. The query stays: without it a failed page cannot be fetched again."""
     try:
         parts = urllib.parse.urlsplit(str(url))
         host = parts.hostname
@@ -141,8 +135,9 @@ def safe_url(url: object) -> str:
         host = None
     if not host:
         return "(unreadable URL)"
-    query = "?sha256=" + hashlib.sha256(parts.query.encode()).hexdigest()[:12] if parts.query else ""
-    return f"{parts.scheme}://{host}{parts.path}{query}"
+    query = f"?{parts.query}" if parts.query else ""
+    port = f":{parts.netloc.rsplit(':', 1)[1]}" if re.search(r":\d+$", parts.netloc) else ""
+    return f"{parts.scheme}://{host}{port}{parts.path}{query}"
 
 
 def _document(item: dict) -> dict:
@@ -151,7 +146,7 @@ def _document(item: dict) -> dict:
     kept |= {k: safe_url(meta[k]) for k in ("sourceURL", "url") if meta.get(k)}
     if meta.get("error"):
         kept["error"] = True
-    return {k: mark(item[k]) for k in CONTENT if k in item} | {"metadata": kept}
+    return {k: mark(v) for k, v in item.items() if k not in NOT_CONTENT} | {"metadata": kept}
 
 
 def capture_job(kind: str, identifier: str, send: Transport = _send) -> dict:
@@ -187,7 +182,7 @@ def capture_job(kind: str, identifier: str, send: Transport = _send) -> dict:
         "note": note,
         "requests_sent": len(seen) + 1,
         "job": {k: first.get(k) for k in (
-            "status", "total", "completed", "creditsUsed", "createdAt", "completedAt", "expiresAt")},
+            "status", "total", "completed", "creditsUsed", "createdAt", "completedAt", "expiresAt", "warning")},
         "data": data,
         "errors": [{"url": safe_url(e.get("url")), "code": str(e.get("code") or "")[:60]} for e in listed],
         "robotsBlocked": [safe_url(u) for u in errors.get("robotsBlocked") or []],

@@ -70,11 +70,10 @@ b1c2c110c1b4f95e9dbb44ee4b4f632f2060b7f2c1a1b502671f69e171db3589  plugins/saas-p
 355749acb88376e4324aa8170163b8e7ab5b52b6336188d56f8b0df080b4d26f  plugins/saas-packs/exa-pack/skills/exa-contract-auditor/eval-spec.yaml
 00fb3982e9350dfe61f14316d0a7aee5f6b890259ae197c0716f13ad56a4827a  plugins/saas-packs/exa-pack/skills/exa-response-auditor/eval-spec.yaml
 163e3fab5da1475616e977c729fdce6aee3ac2fa8abb610adebb9d77e8ed8ade  plugins/saas-packs/exa-pack/skills/exa-spend-reconciler/eval-spec.yaml
-ebed29e361dfa448f0bbfe98631453598e9a0efc0a9a1817451e6cb1a9756795  plugins/saas-packs/firecrawl-pack/skills/firecrawl-agent-run-verifier/eval-spec.yaml
-1956b00223fc13bb230180b4c4e146cf43252d6ace51ff9af426b0a48833ae19  plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/eval-spec.yaml
-2d16b13898fe662c5ff300ff116f142ad9633b0af8b90a8038eef4fe022e9afa  plugins/saas-packs/firecrawl-pack/skills/firecrawl-migration-auditor/eval-spec.yaml
-19b8533a2148b6b16b9aa243cc7d620b1b74c28aea23f499e879b60a88d9f9a7  plugins/saas-packs/firecrawl-pack/skills/firecrawl-spend-reconciler/eval-spec.yaml
-39d0b88469770c4fe31ed466224788b7b9b0db2165da996938438092f11d8fe8  plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/eval-spec.yaml
+a74ef6312235eb9857ca01571d363780345d503ec2beebb0d85cef8413cea51c  plugins/saas-packs/firecrawl-pack/skills/firecrawl-cost-estimator/eval-spec.yaml
+48243b51406cc9fe3cfb753d1339aeac2be02e07ecad7ce76e47985347618356  plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/eval-spec.yaml
+71f3977bf178c4edbf3d40174377eaad8baab58e7ca5e87421de9552658b307b  plugins/saas-packs/firecrawl-pack/skills/firecrawl-migration-auditor/eval-spec.yaml
+09e896d4de88f424d657410d5fe5058373f2acc3d5a4164af51efdff0f485b2c  plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/eval-spec.yaml
 bd3773945c221852c206d612d8e544297fc0232e038587d9384944e8e0051df4  plugins/saas-packs/ga4-pack/skills/ga4-export-guardian/eval-spec.yaml
 df839eedee32588c2dfec2c063410e29dc447d4cea1e8a10d8e05849ad714e69  plugins/saas-packs/ga4-pack/skills/ga4-measurement-verifier/eval-spec.yaml
 2b91ff6175fdfad0332100317059f8be6a61ed5568b5ca0c8dc3f967bcec3c55  plugins/saas-packs/ga4-pack/skills/ga4-report-forensics/eval-spec.yaml

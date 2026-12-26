@@ -24,11 +24,9 @@ def test_planted_project_gives_exactly_the_planted_findings():
     report = audit.run([PROJECT], TABLE, DAY)
     got = {(f["file"].rsplit("/", 1)[-1], f["line"], f["rule"], f["status"]) for f in report["findings"]}
     assert got == {
-        ("ingest.py", 3, "old-class", "review"),
-        ("ingest.py", 6, "old-class", "review"),
-        ("ingest.py", 7, "v1-method", "breaks"),
+        ("ingest.py", 7, "v1-method", "review"),
         ("ingest.py", 7, "parse-pdf", "breaks"),
-        ("ingest.py", 8, "v1-method", "breaks"),
+        ("ingest.py", 8, "v1-method", "review"),
         ("ingest.py", 8, "max-depth", "breaks"),
         ("ingest.py", 8, "ignore-sitemap", "breaks"),
         ("ingest.py", 9, "extract-method", "dead"),
@@ -38,8 +36,8 @@ def test_planted_project_gives_exactly_the_planted_findings():
         ("requirements.txt", 2, "sdk-version", "dead"),
         ("mcp.json", 3, "mcp-extract-version", "review"),
     }
-    assert report["counts"] == {"dead": 5, "breaks": 5, "review": 3}
-    assert len(report["silent_changes"]) == 4
+    assert report["counts"] == {"dead": 5, "breaks": 3, "review": 3}
+    assert len(report["silent_changes"]) == 8
 
 
 def test_current_code_and_other_libraries_are_not_flagged():
@@ -50,7 +48,8 @@ def test_current_code_and_other_libraries_are_not_flagged():
 @pytest.mark.parametrize(
     "pin, rule",
     [
-        ("firecrawl-py>=2.0.0", "sdk-version"),
+        ("firecrawl-py>=2.0.0", "sdk-range-version"),
+        ("firecrawl-py>=1.0.0,<2.0.0", "sdk-version"),
         ("firecrawl-py~=1.17", "sdk-version"),
         ("firecrawl-py==4.54.0", None),
         ("firecrawl-py<5.0.0", None),
@@ -87,7 +86,46 @@ def test_rule_table_is_valid_and_its_age_is_reported():
     for rule in TABLE["rules"]:
         re.compile(rule["pattern"])
         assert rule["status"] in audit.ORDER and rule["source"].startswith("https://docs.firecrawl.dev/")
-    known = {rule["id"] for rule in TABLE["rules"]} | {"sdk-version", "mcp-extract-version"}
+    known = {rule["id"] for rule in TABLE["rules"]} | {"sdk-version", "sdk-range-version", "mcp-extract-version"}
     assert all(set(change["when"]) <= known for change in TABLE["silent_changes"])
     old = audit.run([PROJECT], TABLE, DAY + dt.timedelta(days=91))
     assert old["rules"]["stale"] and "STALE" in audit.markdown(old)
+
+
+@pytest.mark.parametrize(
+    "name, code, expected",
+    [
+        ("a.py", "client.extract(urls)  # firecrawl", [("extract-method", "dead")]),
+        ("a.py", "x = firecrawl\nx.v1.scrape_url(u)", [("v1-namespace", "dead")]),
+        ("a.ts", "firecrawl; app.deepResearch(q)", [("research-method", "dead")]),
+        ("a.py", "firecrawl; app.generate_llms_text(u)", [("research-method", "dead")]),
+        ("a.py", "class Firecrawl:\n  def go(self): self.crawl_url(u)", []),
+        ("a.py", "firecrawl; from x import FirecrawlApp", []),
+        ("a.py", "firecrawl\nif depth > max_depth: pass", []),
+        ("a.py", "firecrawl; FireCrawlLoader(url=u)", [("framework-loader", "review")]),
+        ("a.php", '// api.firecrawl.dev/v1/map\n$u = "https://api.firecrawl.dev/v1/map";', [("v1-map-url", "dead")]),
+        ("a.rb", '# api.firecrawl.dev/v1/map\nu = "https://api.firecrawl.dev/v1/map"', [("v1-map-url", "dead")]),
+        ("mcp.json.example", '{"x": "https://api.firecrawl.dev/v1/map"}', [("v1-map-url", "dead")]),
+    ],
+)
+def test_shapes_found_in_public_code(tmp_path, name, code, expected):
+    assert rules_in(tmp_path, name, code) == expected
+
+
+@pytest.mark.parametrize(
+    "host, status", [("https://api.firecrawl.dev", "dead"), ("http://firecrawl.internal", "review")]
+)
+def test_a_base_url_kept_apart_from_its_path(tmp_path, host, status):
+    code = f'BASE = "{host}"\nrequests.post(f"{{BASE}}/v1/search")\n'
+    assert rules_in(tmp_path, "a.py", code) == [("self-host-v1", status)]
+
+
+def test_before_and_after_show_what_was_fixed(tmp_path, capsys):
+    code = tmp_path / "a.py"
+    code.write_text("client.extract(u)  # firecrawl\nclient.start_extract(u)\n")
+    before, after = tmp_path / "before.json", tmp_path / "after.md"
+    assert audit.main([str(code), "--json", "--out", str(before)]) == 1
+    code.write_text("# firecrawl\n\nclient.start_extract(u)\n")
+    assert audit.main([str(code), "--before", str(before), "--out", str(after)]) == 1
+    assert "1 findings are gone and 0 are new." in after.read_text()
+    assert audit.main([str(code), "--out", str(after)]) == 2

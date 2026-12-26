@@ -12,11 +12,11 @@
         "files_read": 6,
         "counts": {
           "dead": 5,
-          "breaks": 5,
+          "breaks": 3,
           "review": 3
         },
-        "findings": 13,
-        "silent_changes": 4
+        "findings": 11,
+        "silent_changes": 8
       }
     },
     {
@@ -39,6 +39,6 @@
     }
   ],
   "not_confirmed_live": [
-    "that each dead route answers HTTP 410"
+    "that each dead route answers HTTP 410 for our own account"
   ]
 }

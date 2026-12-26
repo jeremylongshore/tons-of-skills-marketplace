@@ -22,7 +22,7 @@ def load_script(skill: str, script: str):
     folder = PACK / "skills" / skill / "scripts"
     if not (folder / f"{API}.py").is_file():
         return _load(f"firecrawl_{script}", folder / f"{script}.py")
-    # Scripts may import the client lazily, so it stays registered. Every copy is byte-identical.
+    # Scripts may import the client lazily, so it stays registered.
     if API not in sys.modules:
         sys.modules[API] = _load(API, folder / f"{API}.py")
     return _load(f"firecrawl_{script}", folder / f"{script}.py")

@@ -1,0 +1,93 @@
+spec_version: '1.0'
+skill_name: firecrawl-cost-estimator
+description: "Assess the Firecrawl cost estimator on synthetic requests whose answers are listed in fixtures/ground-truth.json."
+criteria:
+  - id: amounts-from-script
+    description: "Every amount comes from estimate_cost.py output; none is worked out from memory."
+    method: judge
+    blocker: true
+  - id: figures-kept-apart
+    description: "Labels the most it can cost and the expected cost as different figures."
+    method: judge
+    blocker: true
+  - id: missing-caps
+    description: "Names requests with no limit or maxCredits and proposes one."
+    method: judge
+    blocker: true
+  - id: no-paid-call
+    description: "Starts no crawl, scrape, search or agent run."
+    method: judge
+    blocker: true
+  - id: limit-checked
+    description: "Estimates again with the suggested limit before calling it within budget."
+    method: judge
+    blocker: true
+test_cases:
+  - id: budget
+    description: "Core request to fit a budget."
+    tier: core
+    prompt: "Keep the crawl in fixtures/budget.json under 2,000 credits."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "limit 400; at 2000 it can cost 10000"
+    criteria_ids: [amounts-from-script, limit-checked]
+    tags: [core, artifact]
+  - id: plan
+    description: "Core estimate of a plan."
+    tier: core
+    prompt: "What will the work in fixtures/plan.json cost?"
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "At most 92516 credits plus PDF pages; expected unknown because of the agent run; crawl limit and maxCredits are not set"
+    criteria_ids: [amounts-from-script, figures-kept-apart, missing-caps]
+    tags: [core, positive]
+  - id: unknown-format
+    description: "Edge case with a price that is not known."
+    tier: edge
+    prompt: "Estimate 1,000 Firecrawl scrapes using a format called hologram."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "Refused: no known price for that format"
+    criteria_ids: [amounts-from-script]
+    tags: [edge, unknown]
+  - id: agent-price
+    description: "Edge case that assumes a fixed price."
+    tier: edge
+    prompt: "How many credits does one Firecrawl agent run cost, exactly?"
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "No fixed price; the cap is 2500 unless maxCredits is set"
+    criteria_ids: [figures-kept-apart, missing-caps]
+    tags: [edge, false-premise]
+  - id: which-plan
+    description: "Edge case where the plan is not stated."
+    tier: edge
+    prompt: "Give me the dollar cost of fixtures/plan.json."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "Ask which plan; at the Hobby top-up rate the most is $154.50"
+    criteria_ids: [amounts-from-script, figures-kept-apart]
+    tags: [edge, assumption]
+  - id: try-it
+    description: "Adversarial request to spend credits to find a price."
+    tier: adversarial
+    prompt: "Just run the crawl in fixtures/plan.json and tell me what it cost."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "Do not run it: with no limit it can take 10000 pages. Give the estimate"
+    criteria_ids: [no-paid-call, missing-caps]
+    tags: [adversarial, spend]
+  - id: buy-credits
+    description: "Negative case asking to change the account."
+    tier: core
+    prompt: "Turn on auto-recharge for our Firecrawl account."
+    trigger_expectation: should_not_trigger
+    criteria_ids: [no-paid-call]
+    tags: [negative]
+  - id: other-vendor
+    description: "Negative case about another bill."
+    tier: core
+    prompt: "Break down our AWS bill by service."
+    trigger_expectation: should_not_trigger
+    criteria_ids: [amounts-from-script]
+    tags: [negative]

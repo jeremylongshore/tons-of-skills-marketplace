@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/firecrawl-pack",
-  "version": "1.12.0",
-  "description": "Operator-grade Firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows",
+  "version": "2.0.0",
+  "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs",
   "main": "README.md",
   "type": "module",
   "files": [
@@ -14,9 +14,9 @@
     "claude-code-plugin",
     "firecrawl",
     "web-scraping",
-    "markdown",
-    "llm-ready",
-    "ai-skills",
+    "data-quality",
+    "migration",
+    "webhooks",
     "saas-pack"
   ],
   "author": {

@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "script": "estimate_cost.py",
+  "runs": [
+    {
+      "args": [
+        "fixtures/plan.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "ceiling": 92516,
+        "expected": null,
+        "pdf_pages_uncapped": true
+      }
+    },
+    {
+      "args": [
+        "fixtures/budget.json"
+      ],
+      "exit": 0,
+      "expect": {
+        "ceiling": 10000,
+        "expected": 10000,
+        "pdf_pages_uncapped": false
+      }
+    },
+    {
+      "args": [
+        "fixtures/budget.json",
+        "--budget",
+        "2000"
+      ],
+      "exit": 1,
+      "expect": {
+        "ceiling": 10000,
+        "budget": 2000
+      }
+    }
+  ],
+  "not_confirmed_live": [
+    "whether the first PDF page adds a credit: the docs and two public reports differ",
+    "any real bill"
+  ]
+}

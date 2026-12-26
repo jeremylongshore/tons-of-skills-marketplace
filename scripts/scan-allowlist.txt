@@ -1114,3 +1114,9 @@ plugins/saas-packs/exa-pack/skills/*/scripts/exa_api.py:outbound-network  genera
 plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier/scripts/verify_run.py:outbound-network  imports urllib.parse to read addresses; sends nothing itself — reviewed 2026-12-25
 plugins/saas-packs/exa-pack/skills/exa-response-auditor/scripts/audit_responses.py:outbound-network  imports urllib.parse to shorten addresses; no network — reviewed 2026-12-25
 plugins/saas-packs/exa-pack/skills/exa-contract-auditor/fixtures/search_service.py:outbound-network  synthetic fixture that is parsed as text and never run — reviewed 2026-12-25
+
+# firecrawl-pack 2.0.0: three script files, from seven reviewed and approved by the owner 2026-12-26
+plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/scripts/firecrawl_api.py:outbound-network  read-only client: GET to fixed api.firecrawl.dev status routes; redirects refused — reviewed 2026-12-26
+plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/scripts/audit_crawl.py:outbound-network  imports urllib.parse to take addresses apart; sends nothing itself — reviewed 2026-12-26
+plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/scripts/verify_webhook.py:outbound-network  sends synthetic deliveries to a loopback receiver only — reviewed 2026-12-26
+plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/scripts/verify_webhook.py:secret-exfil-cooccur  reads the test signing secret to sign deliveries to a loopback receiver only — reviewed 2026-12-26

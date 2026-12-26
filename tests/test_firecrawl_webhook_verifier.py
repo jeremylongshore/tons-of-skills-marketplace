@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import threading
+import unittest
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -13,6 +14,7 @@ from tests.firecrawl_loader import fixtures, load_script
 
 verify = load_script("firecrawl-webhook-verifier", "verify_webhook")
 DATA = fixtures("firecrawl-webhook-verifier")
+ASSET = DATA.parent / "assets/test_firecrawl_webhook.py"
 SECRET = "SYNTHETIC-SECRET"
 
 
@@ -94,10 +96,75 @@ def test_scan_finds_the_planted_faults_and_passes_the_safe_receiver():
 
 
 def test_plain_comparison_is_flagged():
-    text = 'firecrawl; h = req.headers["X-Firecrawl-Signature"]; ok = h == expected; t == "agent.failed"'
+    text = 'firecrawl; h = req.headers["X-Firecrawl-Signature"]; ok = h == expected; hmac.new(k); t == "agent.failed"'
     assert [kind for _, kind, _ in verify.scan_text(text)] == ["unsafe-compare"]
 
 
 def test_nothing_to_scan_is_not_a_pass(tmp_path):
     (tmp_path / "a.py").write_text("print('hello')")
     assert verify.main(["scan", str(tmp_path)]) == 2
+
+
+def kinds(text, suffix=".py"):
+    return [kind for _, kind, _ in verify.scan_text("firecrawl\n" + text, suffix)]
+
+
+@pytest.mark.parametrize(
+    "text, suffix, expected",
+    [
+        ('# X-Firecrawl-Signature compare_digest\nif t == "crawl.page": pass', ".py", ["no-signature"]),
+        ('// verifySignature(x)\nif (t === "crawl.page") {}', ".ts", ["no-signature"]),
+        ('verifySignature(req);\nif (t === "crawl.page") {}', ".ts", []),
+        ('s = h["X-Firecrawl-Signature"]\nif secret:\n  compare_digest(s, x)\nt == "crawl.page"', ".py", ["optional-check"]),
+        ('s = h["X-Firecrawl-Signature"]\nif not secret: raise X\ncompare_digest(s, x)\nt == "crawl.page"', ".py", []),
+        ('post("/v2/crawl", events=["completed", "failed"])', ".py", ["never-sent"]),
+        ('{"url": "https://api.firecrawl.dev/v2/crawl", "events": ["completed", "failed"]}', ".json", ["never-sent"]),
+        ('start_agent(events=["completed", "failed"])', ".py", []),
+        ('open("crawl.log")', ".py", []),
+    ],
+)  # fmt: skip
+def test_shapes_found_in_public_code(text, suffix, expected):
+    assert kinds(text, suffix) == expected
+
+
+def test_a_receiver_that_does_not_know_the_job_is_not_blamed_for_its_signature_check():
+    def unknown_job(headers, body):
+        ok = correct(headers, body)
+        return ok if ok != 200 or json.loads(body)["id"] == "known" else 503
+
+    with receiver(unknown_job) as url:
+        assert all("may not know this job" in row["note"] for row in verify.probe(url, SECRET)["findings"])
+        assert verify.probe(url, SECRET, job="known")["findings"] == []
+
+
+def test_different_secrets_are_named_as_the_cause():
+    with receiver(lambda headers, body: 401) as url:
+        notes = {row["note"] for row in verify.probe(url, SECRET)["findings"]}
+    assert len(notes) == 1 and "same test secret" in notes.pop()
+
+
+@pytest.mark.parametrize("decide, code", [(correct, 0), (trusts_everyone, 1), (rewrites_json, 1)])
+def test_the_bundled_regression_test_tells_receivers_apart(decide, code, monkeypatch):
+    space = {"__name__": "bundled"}
+    exec(ASSET.read_text(), space)
+    monkeypatch.setitem(globals(), "SECRET", space["SECRET"].decode())
+    space["deliver"] = lambda body, headers: decide(headers, body)
+    result = unittest.TestResult()
+    unittest.defaultTestLoader.loadTestsFromTestCase(space["FirecrawlWebhook"]).run(result)
+    assert not result.errors and result.wasSuccessful() == (code == 0)
+    assert len(result.skipped) == 1
+
+
+def test_the_bundled_test_cannot_pass_before_it_is_filled_in_and_has_no_network_code():
+    space = {"__name__": "bundled"}
+    exec(ASSET.read_text(), space)
+    result = unittest.TestResult()
+    unittest.defaultTestLoader.loadTestsFromTestCase(space["FirecrawlWebhook"]).run(result)
+    assert result.errors and not result.wasSuccessful()
+    assert not {"urllib", "requests", "socket", "http"} & set(space)
+
+
+def test_the_report_can_be_saved_as_a_record(tmp_path, capsys):
+    out = tmp_path / "scan.md"
+    assert verify.main(["--out", str(out), "scan", str(DATA / "safe_receiver.py")]) == 0
+    assert "**Checked:** 20" in out.read_text() == capsys.readouterr().out

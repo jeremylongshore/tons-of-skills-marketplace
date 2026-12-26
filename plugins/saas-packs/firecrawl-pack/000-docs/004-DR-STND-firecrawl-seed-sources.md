@@ -11,23 +11,25 @@ All committed fixtures are synthetic, use reserved domains and state the answer 
 
 | Skill | Planted answers |
 | --- | --- |
-| Migration auditor | 13 findings in 6 files, 2 comments and 1 unrelated library that must not be reported |
-| Crawl auditor | 17 URLs in 9 states behind "14 of 14", a clean job, a first page of 900, a failed job; 1 URL secret; 1 injected instruction |
-| Spend reconciler | A plan of at most 92,516 credits with 2 missing caps; usage by 2 keys |
-| Agent run verifier | 4 runs: accept, reject, partial, failed; 1 injected instruction |
-| Webhook verifier | 1 faulty and 1 correct handler; 3 local receivers in the tests |
+| Migration auditor | 11 findings in 6 files, 2 comments and 1 unrelated library that must not be reported |
+| Crawl auditor | 17 URLs in 9 states behind "14 of 14", one login page on 12 URLs, a clean job, a first page of 900, a failed job; 1 URL secret; 1 injected instruction |
+| Cost estimator | A plan of at most 92,516 credits with 2 missing caps; a crawl of 10,000 credits that fits 2,000 with a limit of 400 |
+| Webhook verifier | 1 faulty and 1 correct handler; 5 local receivers in the tests |
 
 ## 2. Public sources (tier 2, cited)
 
 Firecrawl's docs at commit `eb0b0da0c1ec7d1dea2a397eac1b6fb64e060259`. The pack commits rules and prices taken from
 them, with the date, and not the pages.
 
+Public repositories were read to test the migration and webhook scripts. No third-party code is committed: the shapes that
+mattered were rewritten as short synthetic tests.
+
 ## 3. Live account (tier 3, never committed)
 
 - **Type:** a Firecrawl account created by the owner. The free plan has 1,000 credits a month.
-- **Seed:** one small crawl, one PDF, one page that returns 404, one agent run with `maxCredits` set, and one webhook.
+- **Seed:** one small crawl, one PDF, one page that returns 404, and one webhook.
 - **Ceiling:** 200 credits.
-- **Proves:** crawl auditor, spend reconciler, agent run verifier, and the shape of a real webhook delivery.
+- **Proves:** the crawl auditor, the cost estimator against a real charge, and the shape of a real webhook delivery.
 
 ## 4. Still missing
 

@@ -5,31 +5,51 @@ response.
 
 ## Input
 
-A saved `GET /v2/crawl/{id}` or `/v2/batch/scrape/{id}` response (docs), with the `/errors` response added under
-`errors_response` (ours), or a receipt.
-
-## Receipt (ours)
-
-| Field | Meaning |
+| Input | Notes |
 | --- | --- |
-| `receipt_kind`, `captured_at`, `requests_sent` | what was captured, when, and how many reads it took |
-| `complete`, `note` | false with a reason if any results page was not read |
-| `job` | status, counters, credits and dates |
-| `data` | per page: size and hash of each format, plus a short list of metadata fields |
-| `errors`, `robotsBlocked` | from the error list |
+| `GET /v2/crawl/{id}` or `/v2/batch/scrape/{id}` response | docs. Add the `/errors` response with `--errors`, or under `errors_response` |
+| The same, saved from the Python SDK | snake_case names are read as the API's names |
+| A `/v2/scrape` response, or a list of page objects | a list has no job status or counters, so it is never fully clean |
+| A receipt from `capture_job.py` | sizes and hashes instead of text |
 
-URLs lose their credentials and fragment, and the query becomes a hash. Error messages are dropped; error codes are
-kept.
+`--expected` takes a sitemap, a saved map response, or a text file with one URL per line.
 
-## Report
+## States and actions (ours)
+
+| State | Rule | Action |
+| --- | --- | --- |
+| `usable` | none of the rules below | keep |
+| `duplicate` | same content hash as an earlier page | drop |
+| `error-page`, `blocked` | the site answered 400 or above; 401 or 403 | drop |
+| `robots`, `skipped` | listed in `robotsBlocked`; code `EXTERNAL_LINK` | drop |
+| `temporary` | the site answered 408, 429 or 500 and above | retry |
+| `failed` | in the error list | retry |
+| `missing` | on the `--expected` list and nowhere in the result | retry |
+| `empty` | no content, empty Markdown, or JSON without any value | check |
+| `truncated` | `totalPages` is above `numPages` | check |
+| `suspect` | under 200 characters of Markdown, a PDF of 3 or more pages with under 200 characters each, no status code, or marked partial or in error | check |
+| `repeated` | the same text, or a redirect to the same address, on at least 3 URLs and more than 10% of the pages | check |
+
+The 200-character and 10% limits are our choice, not Firecrawl's.
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `pages.csv` | `url`, `action`, `state`, `detail`, `chars`. URLs keep their query and lose credentials and fragment |
+| `audit.md` | the printed report. A URL query is shown as `?...` |
+| `retry-request.json` | `urls` plus the original scrape settings, for `POST /v2/batch/scrape`. Webhooks are left out |
+
+All are created for the owner only, in a folder that must not already hold them.
+
+## Report fields (`--json`)
 
 | Field | Meaning |
 | --- | --- |
 | `verdict` | `usable`, `attention` or `nothing-to-audit` |
-| `job` | Firecrawl's own figures |
-| `pages`, `states` | URLs seen, and how many are in each state |
+| `input`, `input_sha256`, `checked_at` | what was checked, and when |
+| `job` | Firecrawl's own figures; null means not reported |
+| `pages`, `states`, `actions` | URLs seen, and how many have each state and action |
+| `credits_on_unusable_pages` | from each page's `creditsUsed`; duplicates are not counted |
+| `from_cache` | pages served from Firecrawl's cache, and the oldest date |
 | `warnings` | reasons that pages may be missing from the file |
-| `rows` | URL, state and detail for every page |
-
-`suspect` for a PDF means under 200 characters per page, in a file of 3 pages or more. That limit is our choice, not
-Firecrawl's.

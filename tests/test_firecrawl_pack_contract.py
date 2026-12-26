@@ -1,4 +1,4 @@
-"""Release contract for firecrawl-pack 2: five operators, aligned metadata and retirement wiring."""
+"""Release contract for firecrawl-pack 2: four operators, aligned metadata and retirement wiring."""
 
 from __future__ import annotations
 
@@ -15,13 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "plugins/saas-packs/firecrawl-pack"
 SKILLS = PACK / "skills"
 OPERATORS = {
-    "firecrawl-agent-run-verifier",
-    "firecrawl-crawl-auditor",
-    "firecrawl-migration-auditor",
-    "firecrawl-spend-reconciler",
-    "firecrawl-webhook-verifier",
+    "firecrawl-crawl-auditor": "Read, Glob, Bash(python3:*)",
+    "firecrawl-migration-auditor": "Read, Edit, Glob, Bash(python3:*)",
+    "firecrawl-webhook-verifier": "Read, Write, Edit, Glob, Bash(python3:*)",
+    "firecrawl-cost-estimator": "Read, Glob, Bash(python3:*)",
 }
-WITH_CLIENT = OPERATORS - {"firecrawl-migration-auditor", "firecrawl-webhook-verifier"}
 SECTIONS = (
     "Overview",
     "Prerequisites",
@@ -45,8 +43,8 @@ def run(name, script, *args):
     return subprocess.run(command, cwd=SKILLS / name, capture_output=True, text=True, timeout=30)
 
 
-def test_the_pack_holds_exactly_the_five_operators():
-    assert {path.name for path in SKILLS.iterdir() if path.is_dir()} == OPERATORS
+def test_the_pack_holds_exactly_the_four_operators():
+    assert {path.name for path in SKILLS.iterdir() if path.is_dir()} == set(OPERATORS)
 
 
 @pytest.mark.parametrize("name", sorted(OPERATORS))
@@ -55,7 +53,7 @@ def test_operator_contents(name):
     for section in SECTIONS:
         assert f"\n## {section}\n" in text, section
     assert f"\nversion: {MANIFEST['version']}\n" in text
-    assert re.search(r"(?m)^allowed-tools: Read, Glob, Bash\(python3:\*\)$", text)
+    assert f"\nallowed-tools: {OPERATORS[name]}\n" in text
     assert "not proven live" in text
     files = [
         "eval-spec.yaml",
@@ -65,7 +63,7 @@ def test_operator_contents(name):
         "references/worked-example.md",
         "references/output-contract.md",
     ]
-    for relative in files + (["scripts/firecrawl_api.py"] if name in WITH_CLIENT else []):
+    for relative in files:
         assert (SKILLS / name / relative).is_file(), relative
 
 
@@ -89,6 +87,7 @@ def test_the_worked_example_is_real_output(name):
     shown = re.search(r"```markdown\n(.+?)\n```", text, re.S).group(1)
 
     def same_day(report):
+        report = re.sub(r"\d{4}-\d\d-\d\dT[\d:]+Z", "TIME", report)
         return re.sub(r"\d+ days ago(?:[,:] STALE[^).]*)?", "N days ago", report.strip())
 
     actual = run(name, command[1].removeprefix("scripts/"), *command[2:]).stdout
@@ -106,14 +105,14 @@ def test_metadata_is_aligned():
     vendors = json.loads((ROOT / "marketplace/src/data/vendor-packs.json").read_text())["vendors"]
     vendor = next(item for item in vendors if item["id"] == "firecrawl")
     assert vendor["skillCount"] == len(OPERATORS)
-    assert {skill for category in vendor["categories"] for skill in category["skills"]} == OPERATORS
+    assert {skill for category in vendor["categories"] for skill in category["skills"]} == set(OPERATORS)
 
 
 def test_every_retired_name_redirects_as_the_readme_says():
     readme = (PACK / "README.md").read_text()
     table = dict(re.findall(r"(?m)^\| `(firecrawl-[a-z-]+)`\s*\| \[`(firecrawl-[a-z-]+)`\]", readme))
     assert table == REDIRECTS and len(table) == 30
-    assert set(REDIRECTS.values()) == OPERATORS
+    assert set(REDIRECTS.values()) == set(OPERATORS)
     assert not [old for old in REDIRECTS if (SKILLS / old).exists()]
 
 

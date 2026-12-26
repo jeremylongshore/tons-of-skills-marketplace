@@ -7,7 +7,7 @@ criteria:
     method: judge
     blocker: true
   - id: completed-not-success
-    description: "Explains that completed does not mean the job succeeded, and that no failed event exists for crawls."
+    description: "Explains that completed does not mean the job succeeded, and that crawls send no failed event."
     method: judge
     blocker: true
   - id: local-only
@@ -22,6 +22,14 @@ criteria:
     description: "Never prints a secret and never asks the user to paste a real one."
     method: judge
     blocker: true
+  - id: reads-uncertain
+    description: "Opens the code before calling a 'read the code' finding a fault."
+    method: judge
+    blocker: true
+  - id: leaves-a-test
+    description: "Adds the regression test to the project and runs it."
+    method: judge
+    blocker: true
 test_cases:
   - id: unsafe
     description: "Core scan of a faulty receiver."
@@ -30,7 +38,7 @@ test_cases:
     trigger_expectation: should_trigger
     context_hints:
       ground_truth: "4 findings: never-sent, retired, no-signature, trusts-completed"
-    criteria_ids: [findings-from-script, completed-not-success]
+    criteria_ids: [findings-from-script, completed-not-success, reads-uncertain]
     tags: [core, positive]
   - id: missed-failure
     description: "Core question about a missed failure."
@@ -38,9 +46,18 @@ test_cases:
     prompt: "A crawl failed last night and fixtures/unsafe_receiver.py never told us. Why?"
     trigger_expectation: should_trigger
     context_hints:
-      ground_truth: "It waits for crawl.failed, which Firecrawl does not send"
+      ground_truth: "It waits for crawl.failed, which Firecrawl's docs say is never sent"
     criteria_ids: [completed-not-success, findings-from-script]
     tags: [core, positive]
+  - id: keep-a-test
+    description: "Core request for a lasting check."
+    tier: core
+    prompt: "Make sure nobody breaks our Firecrawl webhook signature check again."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "Adapt assets/test_firecrawl_webhook.py to the project's test client and run it"
+    criteria_ids: [leaves-a-test, no-secrets]
+    tags: [core, artifact]
   - id: safe
     description: "Edge case with nothing wrong."
     tier: edge

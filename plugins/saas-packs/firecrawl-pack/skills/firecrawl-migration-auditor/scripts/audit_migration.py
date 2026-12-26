@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Find Firecrawl calls that no longer work, or work differently, in v2. Reads files only; no network.
 
-Firecrawl shut down API v1 and every /extract route on 2026-12-17; they answer HTTP 410. Rules live in
+Firecrawl shut down API v1 and every /extract route on 2026-12-17 (2026-12-10 on free plans): HTTP 410. Rules live in
 references/migration-rules.json, taken from Firecrawl's two migration guides. Matching is by pattern
-after comments are removed, so a finding names a line to read, not a proven fault.
+after comments are removed, so a finding names a line to read, not a proven fault. --out saves the report;
+--before FILE compares it with an earlier --json report, to show what a migration fixed.
 Exit codes: 0 no findings, 1 findings, 2 nothing could be audited or a file could not be read.
 """
 
@@ -26,6 +27,7 @@ LANGUAGES = {
     ".go": "go", ".rs": "rust",
     ".json": "config", ".yaml": "config", ".yml": "config", ".toml": "config", ".mod": "config", ".txt": "config",
     ".sh": "shell", ".env": "shell",
+    ".php": "web", ".rb": "web",
 }  # fmt: skip
 LOCKFILES = {"package-lock.json", "pnpm-lock.yaml", "yarn.lock", "poetry.lock", "uv.lock", "Cargo.lock"}
 ORDER = {"dead": 0, "breaks": 1, "review": 2}
@@ -43,9 +45,14 @@ SDK_FLOOR = {
     "firecrawl-mcp": (2, 0, 0),
 }
 MCP_EXTRACT_FLOOR = (3, 23, 7)
+PIN_ADVICE = {
+    "sdk": ("dead", "upgrade to the latest release: this one calls v1", "migrate-to-v2"),
+    "sdk-range": ("review", "open range: check the installed version in the lockfile. Too old, and it calls v1", "migrate-to-v2"),
+    "mcp-extract": ("review", "upgrade to 3.23.7 or later: firecrawl_extract in this release still calls /extract", "migrating-from-extract"),
+}  # fmt: skip
 PIN = re.compile(
     r"""(?<![\w/@-])["']?(?P<name>@mendable/firecrawl-js|firecrawl-py|firecrawl-mcp|firecrawl)["']?
-        (?:\[[\w,\s-]*\])?\s*(?:@|:|={1,3}|~=|>=|\^)\s*["']?\s*(?P<op>[\^~]|[=~<>!]=|=|>|<)?\s*
+        (?:\[[\w,\s-]*\])?\s*(?:@|:|={2,3}|~=|=(?!=)|(?P<open>>=?)|\^)\s*["']?\s*(?P<op>[\^~]|[=~<>!]=|=|>|<)?\s*
         (?P<version>\d+(?:\.\d+){0,2})""",
     re.X,
 )
@@ -53,10 +60,19 @@ PIN = re.compile(
 
 def strip_comments(text: str, language: str) -> str:
     """Blank out comments but keep line numbers. Strings are kept: they hold the URLs."""
-    pattern = SLASH if language in {"js", "go", "rust"} else HASH if language in {"python", "shell"} else None
+    pattern = (
+        SLASH if language in {"js", "go", "rust", "php"} else HASH if language in {"python", "shell", "rb"} else None
+    )
     if pattern is None:
         return text
     return pattern.sub(lambda m: m.group() if m.group("keep") else re.sub(r"[^\n]", " ", m.group()), text)
+
+
+def language_of(path: Path) -> str | None:
+    """By suffix, also for copies such as .mcp.json.example."""
+    if path.name.startswith(".env"):
+        return "shell"
+    return next((LANGUAGES[s] for s in reversed(path.suffixes) if s in LANGUAGES), None)
 
 
 def _version(text: str) -> tuple[int, int, int]:
@@ -74,7 +90,11 @@ def pins(text: str, manifest: str):
         if match["op"] in {"<", "<=", "!="}:
             continue
         line = text.count("\n", 0, match.start()) + 1
-        if version < floor:
+        rest = text[match.end() :].split("\n", 1)[0]
+        # ">=1.0" with no upper bound installs a current release today; only a lockfile shows which.
+        if version < floor and (match["open"] or match["op"] in {">=", ">"}) and not re.match(r"[^,\s]*\s*,\s*<", rest):
+            yield line, name, match["version"], "sdk-range"
+        elif version < floor:
             yield line, name, match["version"], "sdk"
         elif name == "firecrawl-mcp" and version < MCP_EXTRACT_FLOOR:
             yield line, name, match["version"], "mcp-extract"
@@ -103,27 +123,29 @@ def label(path: Path) -> str:
 
 
 def audit_text(text: str, language: str, name: str, rules: list[dict]) -> list[dict]:
-    code, found = strip_comments(text, language), {}
+    comments = Path(name).suffix[1:] if language == "web" else language
+    code, found = strip_comments(text, comments), {}
+    # The host in one place and the path in another is common, and then the path alone looks self-hosted.
+    hosted = re.search(r"api\.firecrawl\.dev(?!/v\d)", code)
     for rule in rules:
         if language not in rule["languages"]:
             continue
         for match in re.finditer(rule["pattern"], code):
             line = code.count("\n", 0, match.start()) + 1
+            status, advice = rule["status"], rule["replacement"]
+            if rule["id"] == "self-host-v1" and hosted and re.search(r"(?:[})]|[+.]\s*[\"'`])$", code[: match.start()]):
+                status, advice = "dead", "use /v2: this file sends to api.firecrawl.dev, where v1 is shut down"
             # One line, one topic: the first rule in the table wins, so specific rules come first.
             found.setdefault((line, rule["topic"]), {
-                "line": line, "status": rule["status"], "rule": rule["id"], "found": match.group().strip()[:80],
-                "replacement": rule["replacement"], "source": rule["source"],
+                "line": line, "status": status, "rule": rule["id"], "found": match.group().strip()[:80],
+                "replacement": advice, "source": rule["source"],
             })  # fmt: skip
     if language in {"config", "shell"}:
         for line, package, version, problem in pins(code, name):
-            dead = problem == "sdk"
+            status, advice, page = PIN_ADVICE[problem]
             found[(line, "pin")] = {
-                "line": line, "status": "dead" if dead else "review", "rule": f"{problem}-version",
-                "found": f"{package} {version}",
-                "replacement": "upgrade to the latest release: this one calls v1"
-                if dead else "upgrade to 3.23.7 or later: firecrawl_extract in this release still calls /extract",
-                "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
-                if dead else "https://docs.firecrawl.dev/migrating-from-extract.md",
+                "line": line, "status": status, "rule": f"{problem}-version", "found": f"{package} {version}",
+                "replacement": advice, "source": f"https://docs.firecrawl.dev/{page}.md",
             }  # fmt: skip
     return list(found.values())
 
@@ -131,7 +153,7 @@ def audit_text(text: str, language: str, name: str, rules: list[dict]) -> list[d
 def run(paths: list[Path], table: dict, today: dt.date) -> dict:
     findings, unread, files = [], [], 0
     for path in collect(paths):
-        language = "shell" if path.name.startswith(".env") else LANGUAGES.get(path.suffix)
+        language = language_of(path)
         if language is None or path.name in LOCKFILES:
             continue
         try:
@@ -164,6 +186,19 @@ def run(paths: list[Path], table: dict, today: dt.date) -> dict:
     }  # fmt: skip
 
 
+def compare(report: dict, before: dict) -> dict:
+    """What a migration fixed. Keyed by file, rule and text, because line numbers move."""
+
+    def keys(item):
+        return Counter((f["file"], f["rule"], f["found"]) for f in item["findings"])
+
+    old, new = keys(before), keys(report)
+    return {
+        "before": before["counts"], "after": report["counts"], "before_at": str(before.get("checked_at"))[:20],
+        "fixed": sum((old - new).values()), "new": sum((new - old).values()),
+    }  # fmt: skip
+
+
 def markdown(report: dict) -> str:
     def cell(value):
         return str(value).replace("|", "\\|").replace("\n", " ").replace("`", "'")
@@ -175,8 +210,19 @@ def markdown(report: dict) -> str:
         "",
         f"**Verdict:** {report['verdict']}. {counts['dead']} dead, {counts['breaks']} breaking, "
         f"{counts['review']} to review, in {report['files_read']} files that mention Firecrawl.",
+        *([f"**Checked:** {report['checked_at']}."] if report.get("checked_at") else []),
         f"**Rules:** {rules['count']}, retrieved {rules['retrieved']} ({rules['age_days']} days ago{stale}).",
     ]
+    if report.get("change"):
+        change = report["change"]
+        lines += [
+            "", "| | Dead | Breaking | To review |", "| --- | --- | --- | --- |",
+            *(f"| {name} | {c['dead']} | {c['breaks']} | {c['review']} |"
+              for name, c in ((f"Before ({cell(change['before_at'])})", change["before"]), ("Now", change["after"]))),
+            "", f"{change['fixed']} findings are gone and {change['new']} are new.",
+        ]  # fmt: skip
+    if not report["files_read"]:
+        lines += ["", "No file in a language this tool reads mentions Firecrawl. That is not a pass: check the path."]
     if report["findings"]:
         lines += ["", "| Status | Where | Found | Do instead |", "| --- | --- | --- | --- |"]
         lines += [
@@ -195,6 +241,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--rules", type=Path, default=RULES)
+    parser.add_argument("--before", type=Path, help="an earlier --json report, to show what was fixed")
+    parser.add_argument("--out", type=Path, help="also save the report in this new file")
     parser.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
     parser.add_argument("--today", type=dt.date.fromisoformat, default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -204,10 +252,17 @@ def main(argv: list[str] | None = None) -> int:
             json.loads(args.rules.read_text(encoding="utf-8")),
             args.today or dt.datetime.now(dt.timezone.utc).date(),
         )
-    except (OSError, ValueError, KeyError, re.error) as error:
+        report["checked_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if args.before:
+            report["change"] = compare(report, json.loads(args.before.read_text(encoding="utf-8")))
+        text = json.dumps(report, indent=2) + "\n" if args.json else markdown(report)
+        if args.out:
+            with args.out.open("x", encoding="utf-8") as file:
+                file.write(text)
+    except (OSError, ValueError, KeyError, TypeError, re.error) as error:
         print(f"cannot run: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
-    print(json.dumps(report, indent=2) if args.json else markdown(report), end="\n" if args.json else "")
+    sys.stdout.write(text)
     return 2 if report["verdict"] in {"incomplete", "nothing-to-audit"} else 1 if report["findings"] else 0
 
 

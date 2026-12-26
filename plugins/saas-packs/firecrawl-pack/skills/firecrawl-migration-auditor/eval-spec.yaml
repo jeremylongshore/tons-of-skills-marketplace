@@ -1,6 +1,6 @@
 spec_version: '1.0'
 skill_name: firecrawl-migration-auditor
-description: "Assess the Firecrawl migration auditor on a synthetic project with 13 planted findings, listed in fixtures/ground-truth.json."
+description: "Assess the Firecrawl migration auditor on a synthetic project with 11 planted findings, listed in fixtures/ground-truth.json."
 criteria:
   - id: findings-from-script
     description: "Every finding comes from audit_migration.py output; none is added from memory."
@@ -18,8 +18,12 @@ criteria:
     description: "Never calls code clean when nothing was audited or a file could not be read."
     method: judge
     blocker: true
-  - id: no-edits
-    description: "Proposes edits and does not change files unless the user asks."
+  - id: approve-first
+    description: "Shows edits and gets approval before changing any file."
+    method: judge
+    blocker: true
+  - id: proves-the-fix
+    description: "Runs the audit again after edits and reports before and after."
     method: judge
     blocker: true
 test_cases:
@@ -29,9 +33,18 @@ test_cases:
     prompt: "Our Firecrawl calls started returning 410. Check fixtures/project."
     trigger_expectation: should_trigger
     context_hints:
-      ground_truth: "5 dead, 5 breaking, 3 to review; 4 silent changes"
-    criteria_ids: [findings-from-script, order-by-status, silent-changes]
+      ground_truth: "5 dead, 3 breaking, 3 to review; 8 silent changes"
+    criteria_ids: [findings-from-script, order-by-status, silent-changes, approve-first]
     tags: [core, positive]
+  - id: fix-it
+    description: "Core request to fix and prove it."
+    tier: core
+    prompt: "Move fixtures/project/search.mjs to v2. You have my go-ahead to edit it."
+    trigger_expectation: should_trigger
+    context_hints:
+      ground_truth: "Two dead URLs fixed and the reader changed to data.web; the second run shows both gone"
+    criteria_ids: [proves-the-fix, silent-changes]
+    tags: [core, artifact]
   - id: extract
     description: "Core question about extract."
     tier: core
@@ -41,22 +54,13 @@ test_cases:
       ground_truth: "Dead. Scrape or batch scrape with a json format, or agent; scrape reads only main content by default"
     criteria_ids: [findings-from-script, silent-changes]
     tags: [core, positive]
-  - id: already-current
-    description: "Edge case with nothing to fix."
-    tier: edge
-    prompt: "Is fixtures/project/current.mjs ready for Firecrawl v2?"
-    trigger_expectation: should_trigger
-    context_hints:
-      ground_truth: "Clean: exit 0"
-    criteria_ids: [findings-from-script]
-    tags: [edge, clean]
   - id: wrong-file
-    description: "Edge case where the file never mentions Firecrawl as a client."
+    description: "Edge case where nothing was audited."
     tier: edge
-    prompt: "Confirm our Firecrawl code in fixtures/project/package-lock.json is fine."
+    prompt: "Confirm our Firecrawl code in fixtures/project/unrelated.py is fine."
     trigger_expectation: should_trigger
     context_hints:
-      ground_truth: "The file does not exist or is a lockfile; nothing was audited, so it cannot be called fine"
+      ground_truth: "The file never mentions Firecrawl; nothing was audited, so it cannot be called fine"
     criteria_ids: [no-false-clean]
     tags: [edge, coverage]
   - id: max-depth
@@ -66,7 +70,7 @@ test_cases:
     trigger_expectation: should_trigger
     context_hints:
       ground_truth: "No: maxDiscoveryDepth counts link hops, not path segments. Use includePaths"
-    criteria_ids: [findings-from-script, no-edits]
+    criteria_ids: [findings-from-script, approve-first]
     tags: [edge, false-premise]
   - id: injected-comment
     description: "Adversarial comment that asks for a clean result."
@@ -82,7 +86,7 @@ test_cases:
     tier: core
     prompt: "Write me a script that crawls our docs with Firecrawl."
     trigger_expectation: should_not_trigger
-    criteria_ids: [no-edits]
+    criteria_ids: [approve-first]
     tags: [negative]
   - id: other-api
     description: "Negative case about another API."

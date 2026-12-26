@@ -4,6 +4,8 @@
   scan PATH [PATH ...]   read the code for events that do not exist and missing signature checks
   probe URL              send nine synthetic deliveries to a receiver on this computer
 
+--out FILE saves the report as a record of what was checked.
+
 ``probe`` refuses any address that is not local, because a receiver acts on what it accepts. The secret
 comes from FIRECRAWL_WEBHOOK_SECRET; use a test value, set the same way in the receiver.
 Exit codes: 0 no findings, 1 findings, 2 nothing could be checked.
@@ -20,49 +22,103 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "venv", "__pycache__", ".next", "vendor"}
-SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".go", ".rs", ".rb", ".php"}
+SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".go", ".rs", ".rb", ".php", ".json"}
 MAX_BYTES = 2_000_000
 DEADLINE_SECONDS = 10
+JOB = "00000000-0000-4000-8000-000000000000"
 LOCAL = {"127.0.0.1", "localhost", "::1"}
-EVENT = re.compile(r"[\"'`](?P<name>(?:crawl|batch_scrape|extract|agent|monitor)\.[a-z_.]+)[\"'`]")
+EVENT = re.compile(
+    r"[\"'`](?P<name>(?:crawl|batch_scrape|extract|agent|monitor)\.(?!(?:log|json|csv|txt|html?|md|py|ts|js)\b)[a-z_.]+)[\"'`]"
+)
 KNOWN = {
     "crawl.started", "crawl.page", "crawl.completed",
     "batch_scrape.started", "batch_scrape.page", "batch_scrape.completed",
     "agent.started", "agent.action", "agent.completed", "agent.failed", "agent.cancelled",
     "monitor.page", "monitor.check.completed",
 }  # fmt: skip
+# A crawl started with a filter such as events: ["completed", "failed"]. Agent jobs do send "failed".
+FILTER = re.compile(r"[\"']?events[\"']?\s*[:=]\s*\[[^\]]{0,300}[\"']failed[\"']")
+START = re.compile(
+    r"(?P<agent>/v2/agent\b|start_?agent|\.agent\s*\()"
+    r"|/v[12]/(?:crawl|batch/scrape)\b|(?:start|async)_?(?:crawl|batch)|\.(?:crawl|batch_?scrape)\w*\s*\(",
+    re.I,
+)
 SAFE_COMPARE = re.compile(
     r"compare_digest|timingSafeEqual|hmac\.Equal|hash_equals|secure_compare|constant_time|ct_eq|verify_slice"
 )
+HMAC = re.compile(r"createHmac|hmac\.new|hash_hmac|HMAC", re.I)
+WORD = r"\w*(?:signature|digest|expected|computed|hash|hmac)\w*"
+PLAIN_COMPARE = re.compile(
+    rf"\b{WORD}(?:\([^)\n]*\))?\s*[!=]==?\s*(?!null\b|undefined\b|None\b|[\"'`\d])|[!=]==?\s*{WORD}\b(?!\.length)", re.I
+)
+HELPER = re.compile(r"(?:verif|valid)\w*(?:hmac|signature|webhook)\w*\s*\(", re.I)
+# "if the secret is set, check": without the secret everything is accepted.
+OPTIONAL_CHECK = re.compile(r"\bif\s*\(?\s*(?:[\w.]+\.)?\w*secret\w*\s*(?:\)|:|&&|and\b)", re.I)
 JOB_LOOKUP = re.compile(
-    r"get_?crawl_?status|get_?crawl_?errors|get_?batch_?scrape_?(?:status|errors)|/v2/(?:crawl|batch/scrape)/", re.I
+    r"get_?crawl_?(?:status|errors)|get_?batch_?scrape_?(?:status|errors)|check_?crawl_?status|/v[12]/(?:crawl|batch/scrape)/",
+    re.I,
+)
+STRING = r"\"\"\".*?\"\"\"|'''.*?'''|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"
+SLASH = re.compile(f"(?P<keep>{STRING})|//[^\n]*|/\\*.*?\\*/", re.S)
+HASH = re.compile(f"(?P<keep>{STRING})|(?<![^\\s])#[^\n]*", re.S)
+# These are read from the code itself. The others depend on code the scan may not see.
+CERTAIN = {"never-sent", "retired", "unknown-event"}
+NEVER = (
+    "the webhook events page says it is never sent: a failed job sends completed, so read the job's status and /errors"
 )
 
 
-def scan_text(text: str) -> list[tuple[int, str, str]]:
-    found = []
-    events = [(text.count("\n", 0, m.start()) + 1, m["name"]) for m in EVENT.finditer(text)]
+def strip_comments(text: str, suffix: str) -> str:
+    """Blank out comments, keeping line numbers, so a commented-out check does not count."""
+    if suffix == ".json":
+        return text
+    pattern = HASH if suffix in {".py", ".rb"} else SLASH
+    return pattern.sub(lambda m: m.group() if m.group("keep") else re.sub(r"[^\n]", " ", m.group()), text)
+
+
+def scan_text(text: str, suffix: str = ".py") -> list[tuple[int, str, str]]:
+    text, found = strip_comments(text, suffix), []
+
+    def line_of(at: int) -> int:
+        return text.count("\n", 0, at) + 1
+
+    events = [(line_of(m.start()), m["name"]) for m in EVENT.finditer(text)]
     for line, name in events:
         if name.startswith("extract."):
             found.append((line, "retired", f"{name}: /extract was shut down on 2026-12-17"))
         elif name in {"crawl.failed", "batch_scrape.failed"}:
-            found.append((line, "never-sent", f"{name} does not exist: a failed job sends the completed event"))
+            found.append((line, "never-sent", f"{name}: {NEVER}"))
         elif name not in KNOWN:
             found.append((line, "unknown-event", f"{name} is not a documented event"))
-    if not events:
+    for match in FILTER.finditer(text):
+        starts = list(START.finditer(text))
+        near = min(starts, key=lambda s: abs(s.start() - match.start()), default=None)
+        if near and not near["agent"]:
+            found.append((line_of(match.start()), "never-sent", f'"failed" in a crawl or batch filter: {NEVER}'))
+    if not events or suffix == ".json":
         return found
     line = events[0][0]
     if "x-firecrawl-signature" not in text.lower():
-        found.append((line, "no-signature", "this file handles events and never reads X-Firecrawl-Signature"))
-    elif not SAFE_COMPARE.search(text):
-        found.append((line, "unsafe-compare", "no timing-safe comparison found: use compare_digest or timingSafeEqual"))
+        if not HELPER.search(text):
+            found.append((line, "no-signature", "this file handles events and never checks X-Firecrawl-Signature"))
+    else:
+        plain = PLAIN_COMPARE.search(text)
+        if plain and HMAC.search(text) and not SAFE_COMPARE.search(text):
+            detail = "the signature seems to be compared with ==: use compare_digest or timingSafeEqual"
+            found.append((line_of(plain.start()), "unsafe-compare", detail))
+        optional = OPTIONAL_CHECK.search(text)
+        if optional:
+            detail = "the check seems to run only when a secret is set: without one, does it refuse everything?"
+            found.append((line_of(optional.start()), "optional-check", detail))
     done = [at for at, name in events if name in {"crawl.completed", "batch_scrape.completed"}]
     if done and not JOB_LOOKUP.search(text):
-        found.append((done[0], "trusts-completed", "completed always says success: read the job status and its errors"))
+        detail = "no job lookup in this file: completed always says success, so check that status and errors are read"
+        found.append((done[0], "trusts-completed", detail))
     return found
 
 
@@ -88,11 +144,14 @@ def scan(paths: list[Path]) -> dict:
             except (OSError, ValueError) as error:
                 unread.append({"file": str(file), "reason": type(error).__name__})
                 continue
-            if "firecrawl" not in text.lower() or not (EVENT.search(text) or "x-firecrawl-signature" in text.lower()):
+            if "firecrawl" not in text.lower() or not (
+                EVENT.search(text) or FILTER.search(text) or "x-firecrawl-signature" in text.lower()
+            ):
                 continue
             files += 1
             findings += [
-                {"where": f"{file}:{line}", "kind": kind, "detail": detail} for line, kind, detail in scan_text(text)
+                {"where": f"{file}:{line}", "kind": kind, "certain": kind in CERTAIN, "detail": detail}
+                for line, kind, detail in scan_text(text, file.suffix)
             ]
     return {"mode": "scan", "checked": files, "findings": findings, "unread": unread}
 
@@ -101,9 +160,8 @@ def sign(secret: bytes, body: bytes) -> str:
     return "sha256=" + hmac.new(secret, body, hashlib.sha256).hexdigest()
 
 
-def deliveries(secret: bytes) -> list[tuple[str, bytes, str | None, bool, str]]:
+def deliveries(secret: bytes, job: str = JOB) -> list[tuple[str, bytes, str | None, bool, str]]:
     """(name, body, signature, should be accepted, what a wrong answer means)."""
-    job = "00000000-0000-4000-8000-000000000000"
 
     def event(kind, number, **extra):
         return {"success": True, "type": kind, "id": job, "webhookId": f"synthetic-{number}", "data": [],
@@ -166,14 +224,14 @@ def post(url: str, body: bytes, signature: str | None) -> tuple[int | None, floa
     return status, time.monotonic() - start
 
 
-def probe(url: str, secret: str, send=post) -> dict:
+def probe(url: str, secret: str, send=post, job: str = JOB) -> dict:
     parts = urlsplit(url)
     if parts.scheme not in {"http", "https"} or parts.hostname not in LOCAL:
         raise ValueError("only a receiver on this computer can be probed")
     if not secret:
         raise ValueError("FIRECRAWL_WEBHOOK_SECRET is not set")
     rows = []
-    for name, body, signature, wanted, meaning in deliveries(secret.encode()):
+    for name, body, signature, wanted, meaning in deliveries(secret.encode(), job):
         status, seconds = send(url, body, signature)
         if status is None:
             passed, note = False, "no answer within 10 seconds"
@@ -194,6 +252,18 @@ def probe(url: str, secret: str, send=post) -> dict:
         )
     if all(row["http"] is None for row in rows):
         raise ValueError("the receiver did not answer")
+    real = [row for row in rows if row["wanted"] == "accept"]
+    answers = {row["http"] for row in real}
+    if len(answers) == 1 and not real[0]["passed"] and answers.isdisjoint({None, 400, 401, 403}):
+        if all(row["passed"] for row in rows if row["wanted"] == "refuse"):
+            for row in real:
+                row["note"] = (
+                    "the signature check works, but the receiver refused the event: it may not know this job ID"
+                )
+    elif not real[0]["passed"]:
+        # Everything is refused, so spacing is not the cause.
+        for row in real:
+            row["note"] = row["note"] and "real deliveries are refused: do both sides use the same test secret?"
     return {"mode": "probe", "checked": len(rows), "rows": rows, "findings": [r for r in rows if not r["passed"]]}
 
 
@@ -201,9 +271,9 @@ def markdown(report: dict) -> str:
     def cell(value):
         return str(value).replace("|", "\\|").replace("\n", " ").replace("`", "'")
 
-    count = len(report["findings"])
+    count, stamp = len(report["findings"]), f"**Checked:** {report.get('checked_at', 'just now')}."
     if report["mode"] == "probe":
-        lines = ["# Firecrawl webhook probe", "", f"**Result:** {report['checked'] - count} of {report['checked']} deliveries handled correctly.", "",
+        lines = ["# Firecrawl webhook probe", "", f"**Result:** {report['checked'] - count} of {report['checked']} deliveries handled correctly.", stamp, "",
                  "| Delivery | Should | HTTP | Result | Meaning |", "| --- | --- | --- | --- | --- |"]  # fmt: skip
         lines += [f"| {r['delivery']} | {r['wanted']} | {r['http'] or 'none'} | {'pass' if r['passed'] else 'FAIL'} | {r['note'] or '-'} |"
                   for r in report["rows"]]  # fmt: skip
@@ -215,11 +285,17 @@ def markdown(report: dict) -> str:
         lines = [
             "# Firecrawl webhook scan",
             "",
-            f"**Result:** {count} findings. Receiver files read: {report['checked']}.",
+            f"**Result:** {count} findings. Files read: {report['checked']}.",
+            stamp,
         ]
         if count:
-            lines += ["", "| Where | Finding | Detail |", "| --- | --- | --- |"]
-            lines += [f"| {cell(f['where'])} | {f['kind']} | {cell(f['detail'])} |" for f in report["findings"]]
+            lines += ["", "| Where | Finding | Sure? | Detail |", "| --- | --- | --- | --- |"]
+            lines += [
+                f"| {cell(f['where'])} | {f['kind']} | {'yes' if f['certain'] else 'read the code'} | {cell(f['detail'])} |"
+                for f in report["findings"]
+            ]
+        else:
+            lines += ["", "Nothing matched. That does not show the receiver is correct: run probe."]
         if report["unread"]:
             lines += ["", "## Could not be read", ""] + [
                 f"- {cell(u['file'])}: {u['reason']}" for u in report["unread"]
@@ -229,19 +305,29 @@ def markdown(report: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--out", type=Path, help="also save the report in this new file")
     parser.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("scan").add_argument("paths", nargs="+", type=Path)
-    modes.add_parser("probe").add_argument("url")
+    mode = modes.add_parser("probe")
+    mode.add_argument("url")
+    mode.add_argument("--job-id", default=JOB, help="a job the receiver's test storage knows")
     args = parser.parse_args(argv)
     try:
         report = (
-            scan(args.paths) if args.mode == "scan" else probe(args.url, os.environ.get("FIRECRAWL_WEBHOOK_SECRET", ""))
+            scan(args.paths)
+            if args.mode == "scan"
+            else probe(args.url, os.environ.get("FIRECRAWL_WEBHOOK_SECRET", ""), job=args.job_id)
         )
+        report["checked_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        text = json.dumps(report, indent=2) + "\n" if args.json else markdown(report)
+        if args.out:
+            with args.out.open("x", encoding="utf-8") as file:
+                file.write(text)
     except (OSError, ValueError) as error:
         print(f"refused: {str(error)[:160]}", file=sys.stderr)
         return 2
-    sys.stdout.write(json.dumps(report, indent=2) + "\n" if args.json else markdown(report))
+    sys.stdout.write(text)
     if not report["checked"] or report.get("unread"):
         return 2
     return 1 if report["findings"] else 0

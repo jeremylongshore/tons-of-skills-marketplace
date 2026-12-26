@@ -5295,17 +5295,17 @@
     {
       "name": "firecrawl-pack",
       "source": "./plugins/saas-packs/firecrawl-pack",
-      "description": "Operator-grade Firecrawl v2 skill pack with 30 governed acquisition, security, reliability, and production workflows",
-      "version": "1.12.0",
+      "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs.",
+      "version": "2.0.0",
       "category": "saas-packs",
       "keywords": [
         "firecrawl",
         "web-scraping",
         "crawling",
-        "markdown",
-        "llm-ready",
-        "data-extraction",
-        "scraper"
+        "data-quality",
+        "migration",
+        "webhooks",
+        "cost"
       ],
       "author": {
         "name": "Jeremy Longshore",

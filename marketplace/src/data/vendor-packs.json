@@ -246,17 +246,20 @@
       "id": "firecrawl",
       "name": "FireCrawl",
       "tier": "flagship+",
-      "skillCount": 30,
-      "description": "Web scraping API that converts websites to LLM-ready markdown",
+      "skillCount": 4,
+      "description": "Four skills that check crawled pages, fix code broken by the v1 shutdown, test webhook receivers and price jobs before they run",
       "icon": "flame",
       "color": "#F97316",
       "installCommand": "/plugin install firecrawl-pack@claude-code-plugins-plus",
       "categories": [
-        { "name": "Onboarding & Foundations", "skills": ["firecrawl-install-auth", "firecrawl-hello-world", "firecrawl-local-dev-loop", "firecrawl-sdk-patterns", "firecrawl-core-workflow-a", "firecrawl-core-workflow-b"] },
-        { "name": "Operations & Debugging", "skills": ["firecrawl-common-errors", "firecrawl-debug-bundle", "firecrawl-rate-limits", "firecrawl-security-basics", "firecrawl-prod-checklist", "firecrawl-upgrade-migration"] },
-        { "name": "CI/CD & Deployment", "skills": ["firecrawl-ci-integration", "firecrawl-deploy-integration", "firecrawl-webhooks-events", "firecrawl-performance-tuning", "firecrawl-cost-tuning", "firecrawl-reference-architecture"] },
-        { "name": "Enterprise & Compliance", "skills": ["firecrawl-multi-env-setup", "firecrawl-observability", "firecrawl-incident-runbook", "firecrawl-data-handling", "firecrawl-enterprise-rbac", "firecrawl-migration-deep-dive"] },
-        { "name": "Advanced Patterns", "skills": ["firecrawl-advanced-troubleshooting", "firecrawl-load-scale", "firecrawl-reliability-patterns", "firecrawl-policy-guardrails", "firecrawl-architecture-variants", "firecrawl-known-pitfalls"] }
+        {
+          "name": "After it ran",
+          "skills": ["firecrawl-crawl-auditor", "firecrawl-webhook-verifier"]
+        },
+        {
+          "name": "Before you run it",
+          "skills": ["firecrawl-migration-auditor", "firecrawl-cost-estimator"]
+        }
       ],
       "docsUrl": "https://docs.firecrawl.dev",
       "dashboardUrl": "https://www.firecrawl.dev/signin"

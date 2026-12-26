@@ -21,6 +21,12 @@
           "truncated": 1,
           "failed": 2,
           "robots": 1
+        },
+        "actions": {
+          "keep": 8,
+          "drop": 4,
+          "retry": 2,
+          "check": 3
         }
       }
     },
@@ -54,6 +60,20 @@
         "verdict": "attention",
         "pages": 3,
         "warnings": 1
+      }
+    },
+    {
+      "args": [
+        "fixtures/login-wall.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "attention",
+        "pages": 12,
+        "states": {
+          "repeated": 12
+        },
+        "credits_on_unusable_pages": 12
       }
     }
   ],
