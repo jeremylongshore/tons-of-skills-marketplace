@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "firecrawl": { "command": "npx", "args": ["-y", "firecrawl-mcp@3.10.0"] }
+  }
+}

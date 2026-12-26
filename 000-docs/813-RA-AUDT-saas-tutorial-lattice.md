@@ -15,17 +15,17 @@ A matching skill name proves structural repetition only. It does **not** prove t
 | Measure | Count |
 | --- | ---: |
 | Active SaaS packs | 97 |
-| Active skills | 2027 |
-| Tutorial-lattice candidates | 1856 |
-| Packs containing candidates | 87 |
-| Packs entirely inside the lattice | 72 |
-| Packs at least 80% inside the lattice | 80 |
-| Packs with no lattice candidates | 10 |
+| Active skills | 2001 |
+| Tutorial-lattice candidates | 1826 |
+| Packs containing candidates | 86 |
+| Packs entirely inside the lattice | 71 |
+| Packs at least 80% inside the lattice | 79 |
+| Packs with no lattice candidates | 11 |
 | Candidates admitted by explicit prefix aliases | 48 |
 | Suffix-only names excluded by prefix policy | 1 |
 
-- Catalog SHA-256: `295624ce29559b573ce13c236312e8bce2c66b195457e91153f96b871f903e13`
-- Tracked inventory SHA-256: `e4969692e035b4a061265fe147a6bc30d1934a78623047a147f15d1362af96ea`
+- Catalog SHA-256: `9f2811f03d4c785e57b96e59507eedbee5aade6e15de6225681af0876f45e64c`
+- Tracked inventory SHA-256: `d8a18036632fcacd3534b6ea0ba0cbec241f33f9486466ad25432bd76ad75425`
 
 The earlier 2,011-candidate census used 24 base families and literal pack-name stems. This version expands the family set with `advanced-troubleshooting`, `architecture-variants`, `known-pitfalls`, `load-scale`, `policy-guardrails`, and `reliability-patterns`, then applies versioned exact aliases for `anthropic-pack`, `claude-pack`, and `langchain-py-pack`. The current generated counts above are authoritative. Suffix-only near-matches such as `langchain-otel-observability` and the explicitly recorded content-specific Customer.io workflows remain excluded.
 
@@ -33,36 +33,36 @@ The earlier 2,011-candidate census used 24 base families and literal pack-name s
 
 | Family | Skills |
 | --- | ---: |
-| `common-errors` | 85 |
-| `install-auth` | 85 |
-| `hello-world` | 84 |
-| `rate-limits` | 84 |
-| `sdk-patterns` | 84 |
-| `debug-bundle` | 83 |
-| `local-dev-loop` | 83 |
-| `upgrade-migration` | 83 |
-| `prod-checklist` | 82 |
-| `reference-architecture` | 82 |
-| `ci-integration` | 81 |
-| `performance-tuning` | 81 |
-| `security-basics` | 81 |
-| `core-workflow-a` | 79 |
-| `core-workflow-b` | 79 |
-| `cost-tuning` | 79 |
-| `deploy-integration` | 79 |
-| `webhooks-events` | 79 |
-| `observability` | 51 |
-| `enterprise-rbac` | 50 |
-| `incident-runbook` | 50 |
-| `multi-env-setup` | 50 |
-| `data-handling` | 49 |
-| `migration-deep-dive` | 48 |
-| `known-pitfalls` | 17 |
-| `advanced-troubleshooting` | 14 |
-| `load-scale` | 14 |
-| `reliability-patterns` | 14 |
-| `architecture-variants` | 13 |
-| `policy-guardrails` | 13 |
+| `common-errors` | 84 |
+| `install-auth` | 84 |
+| `hello-world` | 83 |
+| `rate-limits` | 83 |
+| `sdk-patterns` | 83 |
+| `debug-bundle` | 82 |
+| `local-dev-loop` | 82 |
+| `upgrade-migration` | 82 |
+| `prod-checklist` | 81 |
+| `reference-architecture` | 81 |
+| `ci-integration` | 80 |
+| `performance-tuning` | 80 |
+| `security-basics` | 80 |
+| `core-workflow-a` | 78 |
+| `core-workflow-b` | 78 |
+| `cost-tuning` | 78 |
+| `deploy-integration` | 78 |
+| `webhooks-events` | 78 |
+| `observability` | 50 |
+| `enterprise-rbac` | 49 |
+| `incident-runbook` | 49 |
+| `multi-env-setup` | 49 |
+| `data-handling` | 48 |
+| `migration-deep-dive` | 47 |
+| `known-pitfalls` | 16 |
+| `advanced-troubleshooting` | 13 |
+| `load-scale` | 13 |
+| `reliability-patterns` | 13 |
+| `architecture-variants` | 12 |
+| `policy-guardrails` | 12 |
 
 ## Required disposition contract
 
@@ -87,13 +87,13 @@ Beads is the completion authority. Search direct children before creation, selec
 | 8 | `figma-pack` | 30 | 30 | 100.00% | A | 92 |
 | 9 | `retellai-pack` | 30 | 30 | 100.00% | A | 92 |
 | 10 | `apollo-pack` | 24 | 24 | 100.00% | A | 92 |
-| 11 | `obsidian-pack` | 24 | 24 | 100.00% | A | 92 |
-| 12 | `castai-pack` | 18 | 18 | 100.00% | A | 92 |
-| 13 | `finta-pack` | 18 | 18 | 100.00% | A | 92 |
-| 14 | `fondo-pack` | 18 | 18 | 100.00% | A | 92 |
-| 15 | `quicknode-pack` | 18 | 18 | 100.00% | A | 92 |
-| 16 | `clerk-pack` | 24 | 24 | 100.00% | A | 93 |
-| 17 | `juicebox-pack` | 24 | 24 | 100.00% | A | 93 |
+| 11 | `castai-pack` | 18 | 18 | 100.00% | A | 92 |
+| 12 | `finta-pack` | 18 | 18 | 100.00% | A | 92 |
+| 13 | `fondo-pack` | 18 | 18 | 100.00% | A | 92 |
+| 14 | `quicknode-pack` | 18 | 18 | 100.00% | A | 92 |
+| 15 | `clerk-pack` | 24 | 24 | 100.00% | A | 93 |
+| 16 | `juicebox-pack` | 24 | 24 | 100.00% | A | 93 |
+| 17 | `obsidian-pack` | 24 | 24 | 100.00% | A | 93 |
 | 18 | `posthog-pack` | 24 | 24 | 100.00% | A | 93 |
 | 19 | `vastai-pack` | 24 | 24 | 100.00% | A | 93 |
 | 20 | `brightdata-pack` | 18 | 18 | 100.00% | A | 93 |
@@ -129,41 +129,40 @@ Beads is the completion authority. Search direct children before creation, selec
 | 50 | `together-pack` | 16 | 16 | 100.00% | A | 97 |
 | 51 | `remofirst-pack` | 12 | 12 | 100.00% | A | 97 |
 | 52 | `adobe-pack` | 30 | 30 | 100.00% | A | 98 |
-| 53 | `firecrawl-pack` | 30 | 30 | 100.00% | A | 98 |
-| 54 | `coderabbit-pack` | 24 | 24 | 100.00% | A | 98 |
-| 55 | `ideogram-pack` | 24 | 24 | 100.00% | A | 98 |
-| 56 | `instantly-pack` | 24 | 24 | 100.00% | A | 98 |
-| 57 | `palantir-pack` | 24 | 24 | 100.00% | A | 98 |
-| 58 | `ramp-pack` | 24 | 24 | 100.00% | A | 98 |
-| 59 | `abridge-pack` | 18 | 18 | 100.00% | A | 98 |
-| 60 | `attio-pack` | 18 | 18 | 100.00% | A | 98 |
-| 61 | `onenote-pack` | 18 | 18 | 100.00% | A | 98 |
-| 62 | `salesloft-pack` | 18 | 18 | 100.00% | A | 98 |
-| 63 | `stackblitz-pack` | 10 | 10 | 100.00% | A | 98 |
-| 64 | `algolia-pack` | 24 | 24 | 100.00% | A | 99 |
-| 65 | `clickup-pack` | 24 | 24 | 100.00% | A | 99 |
-| 66 | `cohere-pack` | 24 | 24 | 100.00% | A | 99 |
-| 67 | `miro-pack` | 24 | 24 | 100.00% | A | 99 |
-| 68 | `openevidence-pack` | 24 | 24 | 100.00% | A | 99 |
-| 69 | `webflow-pack` | 24 | 24 | 100.00% | A | 99 |
-| 70 | `alchemy-pack` | 18 | 18 | 100.00% | A | 99 |
-| 71 | `taskade-pack` | 8 | 8 | 100.00% | A | 99 |
-| 72 | `linear-pack` | 24 | 24 | 100.00% | A | 100 |
-| 73 | `claude-pack` | 30 | 32 | 93.75% | A | 94 |
-| 74 | `notion-pack` | 30 | 32 | 93.75% | A | 98 |
-| 75 | `vercel-pack` | 28 | 30 | 93.33% | A | 93 |
-| 76 | `supabase-pack` | 28 | 30 | 93.33% | A | 94 |
-| 77 | `oraclecloud-pack` | 24 | 26 | 92.31% | A | 92 |
-| 78 | `navan-pack` | 24 | 26 | 92.31% | A | 97 |
-| 79 | `sentry-pack` | 27 | 30 | 90.00% | A | 92 |
-| 80 | `customerio-pack` | 21 | 24 | 87.50% | A | 92 |
-| 81 | `shopify-pack` | 30 | 38 | 78.95% | A | 93 |
-| 82 | `langchain-py-pack` | 18 | 33 | 54.55% | A | 92 |
-| 83 | `guidewire-pack` | 5 | 10 | 50.00% | A | 96 |
-| 84 | `coreweave-pack` | 6 | 12 | 50.00% | A | 99 |
-| 85 | `klingai-pack` | 12 | 30 | 40.00% | A | 97 |
-| 86 | `openrouter-pack` | 11 | 30 | 36.67% | A | 94 |
-| 87 | `cursor-pack` | 10 | 30 | 33.33% | A | 93 |
+| 53 | `coderabbit-pack` | 24 | 24 | 100.00% | A | 98 |
+| 54 | `ideogram-pack` | 24 | 24 | 100.00% | A | 98 |
+| 55 | `instantly-pack` | 24 | 24 | 100.00% | A | 98 |
+| 56 | `palantir-pack` | 24 | 24 | 100.00% | A | 98 |
+| 57 | `ramp-pack` | 24 | 24 | 100.00% | A | 98 |
+| 58 | `abridge-pack` | 18 | 18 | 100.00% | A | 98 |
+| 59 | `attio-pack` | 18 | 18 | 100.00% | A | 98 |
+| 60 | `onenote-pack` | 18 | 18 | 100.00% | A | 98 |
+| 61 | `salesloft-pack` | 18 | 18 | 100.00% | A | 98 |
+| 62 | `stackblitz-pack` | 10 | 10 | 100.00% | A | 98 |
+| 63 | `algolia-pack` | 24 | 24 | 100.00% | A | 99 |
+| 64 | `clickup-pack` | 24 | 24 | 100.00% | A | 99 |
+| 65 | `cohere-pack` | 24 | 24 | 100.00% | A | 99 |
+| 66 | `miro-pack` | 24 | 24 | 100.00% | A | 99 |
+| 67 | `openevidence-pack` | 24 | 24 | 100.00% | A | 99 |
+| 68 | `webflow-pack` | 24 | 24 | 100.00% | A | 99 |
+| 69 | `alchemy-pack` | 18 | 18 | 100.00% | A | 99 |
+| 70 | `taskade-pack` | 8 | 8 | 100.00% | A | 99 |
+| 71 | `linear-pack` | 24 | 24 | 100.00% | A | 100 |
+| 72 | `claude-pack` | 30 | 32 | 93.75% | A | 94 |
+| 73 | `notion-pack` | 30 | 32 | 93.75% | A | 98 |
+| 74 | `vercel-pack` | 28 | 30 | 93.33% | A | 93 |
+| 75 | `supabase-pack` | 28 | 30 | 93.33% | A | 94 |
+| 76 | `oraclecloud-pack` | 24 | 26 | 92.31% | A | 92 |
+| 77 | `navan-pack` | 24 | 26 | 92.31% | A | 97 |
+| 78 | `sentry-pack` | 27 | 30 | 90.00% | A | 92 |
+| 79 | `customerio-pack` | 21 | 24 | 87.50% | A | 92 |
+| 80 | `shopify-pack` | 30 | 38 | 78.95% | A | 93 |
+| 81 | `langchain-py-pack` | 18 | 33 | 54.55% | A | 92 |
+| 82 | `guidewire-pack` | 5 | 10 | 50.00% | A | 96 |
+| 83 | `coreweave-pack` | 6 | 12 | 50.00% | A | 99 |
+| 84 | `klingai-pack` | 12 | 30 | 40.00% | A | 97 |
+| 85 | `openrouter-pack` | 11 | 30 | 36.67% | A | 94 |
+| 86 | `cursor-pack` | 10 | 30 | 33.33% | A | 93 |
 
 ## Reproduce
 

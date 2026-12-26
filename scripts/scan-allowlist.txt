@@ -1120,7 +1120,6 @@ plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/scripts/firecra
 plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/scripts/audit_crawl.py:outbound-network  imports urllib.parse to take addresses apart; sends nothing itself — reviewed 2026-12-26
 plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/scripts/verify_webhook.py:outbound-network  sends synthetic deliveries to a loopback receiver only — reviewed 2026-12-26
 plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/scripts/verify_webhook.py:secret-exfil-cooccur  reads the test signing secret to sign deliveries to a loopback receiver only — reviewed 2026-12-26
-||||||| 473dca33e
 
 
 # slack-channel v0.14.1 committed Node bundle (upstream e8dc35d): reviewed 2026-12-26 by Claude Code (@jeremylongshore's maintainer session), after the owner approved this update.

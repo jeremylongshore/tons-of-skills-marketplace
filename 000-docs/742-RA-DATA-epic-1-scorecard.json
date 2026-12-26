@@ -22,13 +22,13 @@
       "error_files": 276,
       "error_total": 2790,
       "grade_distribution": {
-        "A": 2906,
+        "A": 2881,
         "B": 78,
-        "C": 120,
+        "C": 119,
         "D": 154,
         "F": 4
       },
-      "rows": 3262
+      "rows": 3236
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2762
+        "raw_tracked_plugin_skill_files": 2736
       }
     },
     "2": {
@@ -91,17 +91,17 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3021,
-          "fully_compliant_surfaces": 2039,
+          "fully_compliant_surfaces": 2010,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4585,
+            "files": 4559,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 587,
-            "skills": 3262
+            "skills": 3236
           },
           "validated_plugin_manifests": 595,
-          "validator_reported_mixed_denominator_percent": 44.5
+          "validator_reported_mixed_denominator_percent": 44.1
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 276,
           "error_total": 2790,
           "grade_distribution": {
-            "A": 2906,
+            "A": 2881,
             "B": 78,
-            "C": 120,
+            "C": 119,
             "D": 154,
             "F": 4
           },
-          "rows": 3262
+          "rows": 3236
         }
       }
     },
@@ -129,22 +129,22 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "average_score": 92.3,
+        "average_score": 92.2,
         "grade_distribution": {
-          "A": 2906,
+          "A": 2881,
           "B": 78,
-          "C": 120,
+          "C": 119,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 89.1,
+          "A": 89,
           "B": 2.4,
           "C": 3.7,
-          "D": 4.7,
+          "D": 4.8,
           "F": 0.1
         },
-        "rows": 3262
+        "rows": 3236
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 139,
         "b_failing": 12,
         "certified_target": 0,
-        "skill_summary_rows": 3262
+        "skill_summary_rows": 3236
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 576,
-        "skill_rows": 3262,
+        "skill_rows": 3236,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3548,
         "target": 0,
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3251,
+        "declared": 3225,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3262,
+        "rows": 3236,
         "target_malformed": 0
       }
     },
@@ -312,7 +312,7 @@
       "source": ["scripts/validate-skills-schema.py"],
       "status": "measured",
       "values": {
-        "distinct_values": 483,
+        "distinct_values": 482,
         "invalid_or_empty": 0,
         "target_free_text_values": 0,
         "values": [
@@ -421,7 +421,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2001,
+            "count": 2005,
             "value": "Designed for Claude Code"
           },
           {
@@ -543,10 +543,6 @@
           {
             "count": 1,
             "value": "Designed for Claude Code; CI secrets, protected environments, and tenant smoke tests require repository and tenant-owner approval"
-          },
-          {
-            "count": 30,
-            "value": "Designed for Claude Code; Firecrawl Cloud work requires network access"
           },
           {
             "count": 1,
@@ -2592,7 +2588,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2379
+            "value": 2354
           },
           {
             "cohort": "curriculum",
@@ -2600,15 +2596,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2382
+            "value": 2356
           },
           {
             "cohort": "graded",
-            "value": 3262
+            "value": 3236
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2671
+            "value": 2645
           }
         ],
         "distinct_numeric_answers": 5,
@@ -3870,17 +3866,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-175.json",
+        "freshie/reports/run-delta-176.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "7j70p3p5kmifu2d6lh9u7943mfcm9oaf",
-        "header_total_skills": 2685,
-        "run_id": 175,
+        "dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "header_total_skills": 2660,
+        "run_id": 176,
         "skill_row_delta": 0,
-        "skill_rows": 2685,
+        "skill_rows": 2660,
         "target_skill_row_delta": 0
       }
     },
@@ -3891,32 +3887,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-175.json"
+        "freshie/reports/run-delta-176.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3262,
-        "export_dolt_commit": "7j70p3p5kmifu2d6lh9u7943mfcm9oaf",
-        "export_run_id": 175,
-        "grades_csv_rows": 3262,
-        "grades_csv_sha256": "9d581f44f399f43961d6968ab97175e104b8956eca46390333fdb571a82364b1",
+        "compliance_rows": 3236,
+        "export_dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "export_run_id": 176,
+        "grades_csv_rows": 3236,
+        "grades_csv_sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425",
         "histogram_grades": {
-          "A": 2906,
+          "A": 2881,
           "B": 78,
-          "C": 120,
+          "C": 119,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3262,
+        "histogram_total": 3236,
         "immutable_grade_counts": {
-          "A": 2906,
+          "A": 2881,
           "B": 78,
-          "C": 120,
+          "C": 119,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "7j70p3p5kmifu2d6lh9u7943mfcm9oaf",
-        "inventory_run_id": 175,
+        "inventory_dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "inventory_run_id": 176,
         "target_lag_runs": 0
       }
     },
@@ -3926,7 +3922,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-175.json",
+        "freshie/reports/run-delta-176.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3940,7 +3936,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 175,
+        "current_run_id": 176,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3964,7 +3960,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-175.json",
+        "freshie/reports/run-delta-176.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4027,6 +4023,10 @@
         "plugins/saas-packs/exa-pack/skills/exa-contract-auditor/eval-spec.yaml",
         "plugins/saas-packs/exa-pack/skills/exa-response-auditor/eval-spec.yaml",
         "plugins/saas-packs/exa-pack/skills/exa-spend-reconciler/eval-spec.yaml",
+        "plugins/saas-packs/firecrawl-pack/skills/firecrawl-cost-estimator/eval-spec.yaml",
+        "plugins/saas-packs/firecrawl-pack/skills/firecrawl-crawl-auditor/eval-spec.yaml",
+        "plugins/saas-packs/firecrawl-pack/skills/firecrawl-migration-auditor/eval-spec.yaml",
+        "plugins/saas-packs/firecrawl-pack/skills/firecrawl-webhook-verifier/eval-spec.yaml",
         "plugins/saas-packs/ga4-pack/skills/ga4-export-guardian/eval-spec.yaml",
         "plugins/saas-packs/ga4-pack/skills/ga4-measurement-verifier/eval-spec.yaml",
         "plugins/saas-packs/ga4-pack/skills/ga4-report-forensics/eval-spec.yaml",
@@ -4109,6 +4109,10 @@
         "skills/.curated/exa-response-auditor/eval-spec.yaml",
         "skills/.curated/exa-spend-reconciler/eval-spec.yaml",
         "skills/.curated/excel-lbo-modeler/eval-spec.yaml",
+        "skills/.curated/firecrawl-cost-estimator/eval-spec.yaml",
+        "skills/.curated/firecrawl-crawl-auditor/eval-spec.yaml",
+        "skills/.curated/firecrawl-migration-auditor/eval-spec.yaml",
+        "skills/.curated/firecrawl-webhook-verifier/eval-spec.yaml",
         "skills/.curated/ga4-export-guardian/eval-spec.yaml",
         "skills/.curated/ga4-measurement-verifier/eval-spec.yaml",
         "skills/.curated/ga4-report-forensics/eval-spec.yaml",
@@ -4180,11 +4184,11 @@
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.44,
-        "curated_copies": 81,
-        "plugin_skill_rows": 2762,
-        "source_eval_specs": 95,
-        "tracked_eval_specs": 176
+        "adoption_percent": 3.62,
+        "curated_copies": 85,
+        "plugin_skill_rows": 2736,
+        "source_eval_specs": 99,
+        "tracked_eval_specs": 184
       }
     },
     "58": {
