@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test'
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -30,8 +31,10 @@ import {
   buildSecretPlaceholderMap,
   buildSecretValueSet,
   type ChannelPolicy,
+  CODE_SNIPPET_EXTENSIONS,
   chunkText,
   classifyDeliveryError,
+  codeSnippetMinLines,
   computeBackoffMs,
   createConsumedClickStore,
   DELIVERY_METADATA_EVENT_TYPE,
@@ -42,10 +45,14 @@ import {
   deliveredThreadKey,
   deliveryIdempotencyKey,
   detectNewAllowFrom,
+  EVENT_DEDUP_MAX_ENTRIES,
   EVENT_DEDUP_TTL_MS,
   ExfilBlockedError,
   enforceAuditReceiptCap,
+  ensurePrivateDir,
   escMrkdwn,
+  escPermissionDescription,
+  extractCodeSnippets,
   extractSlackErrorCode,
   FetchMessagesInput,
   findReservedActionId,
@@ -67,6 +74,8 @@ import {
   NON_RETRYABLE_SLACK_ERRORS,
   PAIRING_EXPIRY_MS,
   PERMISSION_REPLY_RE,
+  PRIVATE_DIR_MODE,
+  PRIVATE_FILE_MODE,
   parseSendableRoots,
   pruneExpired,
   redactSecretValues,
@@ -84,20 +93,26 @@ import {
   secretPlaceholder,
   sessionPath,
   shouldPostAuditReceipt,
+  splitReplyCodeSnippets,
+  toolSessionKey,
   validateSendableRoots,
+  writePrivateFile,
 } from './lib.ts'
 import {
   beginDurableStream,
   createDeliverySendDeps,
   createFileSendDeps,
   createReplyPoster,
+  createSnippetSendDeps,
   DurableUnavailableError,
   deliverChunkedReplyDurably,
   deliverFileReplyDurably,
   deliverReplyDurably,
   type FileUploadDeps,
   type ReplyPoster,
+  type SnippetUploadDeps,
   sendFileObligation,
+  sendSnippetObligation,
 } from './slack-delivery.ts'
 import {
   classifyRecovery,
@@ -1967,6 +1982,68 @@ describe('chunkText', () => {
 })
 
 // ---------------------------------------------------------------------------
+// ensurePrivateDir() / writePrivateFile() — ccsc-sece.1
+// ---------------------------------------------------------------------------
+
+describe.skipIf(process.platform === 'win32')('private state modes (ccsc-sece.1)', () => {
+  let root: string
+  const modeOf = (p: string) => statSync(p).mode & 0o777
+
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), 'ccsc-private-'))
+  })
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true })
+  })
+
+  test('the exported modes are owner-only', () => {
+    expect(PRIVATE_DIR_MODE).toBe(0o700)
+    expect(PRIVATE_FILE_MODE).toBe(0o600)
+  })
+
+  test('creates a missing directory and its missing parents as 0o700', () => {
+    const dir = join(root, 'state', 'inbox')
+    ensurePrivateDir(dir)
+    expect(modeOf(dir)).toBe(0o700)
+    expect(modeOf(join(root, 'state'))).toBe(0o700)
+  })
+
+  test('tightens a pre-existing 0o755 directory to 0o700', () => {
+    const dir = join(root, 'state')
+    mkdirSync(dir, { mode: 0o755 })
+    chmodSync(dir, 0o755)
+    expect(modeOf(dir)).toBe(0o755)
+    ensurePrivateDir(dir)
+    expect(modeOf(dir)).toBe(0o700)
+  })
+
+  test('leaves a pre-existing parent directory alone', () => {
+    const parent = join(root, 'operator')
+    mkdirSync(parent, { mode: 0o755 })
+    chmodSync(parent, 0o755)
+    ensurePrivateDir(join(parent, 'state'))
+    expect(modeOf(parent)).toBe(0o755)
+    expect(modeOf(join(parent, 'state'))).toBe(0o700)
+  })
+
+  test('writes a new file as 0o600 with the given bytes', () => {
+    const file = join(root, 'download.bin')
+    writePrivateFile(file, Buffer.from([1, 2, 3]))
+    expect(modeOf(file)).toBe(0o600)
+    expect([...readFileSync(file)]).toEqual([1, 2, 3])
+  })
+
+  test('tightens an existing 0o644 file to 0o600 when overwriting it', () => {
+    const file = join(root, 'download.bin')
+    writeFileSync(file, 'old', { mode: 0o644 })
+    chmodSync(file, 0o644)
+    writePrivateFile(file, 'new')
+    expect(modeOf(file)).toBe(0o600)
+    expect(readFileSync(file, 'utf8')).toBe('new')
+  })
+})
+
+// ---------------------------------------------------------------------------
 // sanitizeFilename()
 // ---------------------------------------------------------------------------
 
@@ -2356,6 +2433,46 @@ describe('isDuplicateEvent', () => {
     const result = isDuplicateEvent({ channel: 'C1' }, seen, 1000, 60000)
     expect(result).toBe(false)
     expect(seen.size).toBe(0)
+  })
+
+  // GH #11: the cache is bounded; past the cap the oldest entry goes first.
+  test('evicts the oldest entry when a new key arrives at the cap', () => {
+    const seen = new Map<string, number>()
+    for (const ts of ['1.0', '2.0', '3.0']) {
+      isDuplicateEvent({ channel: 'C1', ts }, seen, 1000, 60000, 3)
+    }
+    expect([...seen.keys()]).toEqual(['C1:1.0', 'C1:2.0', 'C1:3.0'])
+    expect(isDuplicateEvent({ channel: 'C1', ts: '4.0' }, seen, 1000, 60000, 3)).toBe(false)
+    expect([...seen.keys()]).toEqual(['C1:2.0', 'C1:3.0', 'C1:4.0'])
+    // The evicted event is no longer recognised; the kept ones still are.
+    expect(isDuplicateEvent({ channel: 'C1', ts: '3.0' }, seen, 1000, 60000, 3)).toBe(true)
+    expect(isDuplicateEvent({ channel: 'C1', ts: '1.0' }, seen, 1000, 60000, 3)).toBe(false)
+    expect([...seen.keys()]).toEqual(['C1:3.0', 'C1:4.0', 'C1:1.0'])
+  })
+
+  test('a duplicate at the cap evicts nothing', () => {
+    const seen = new Map<string, number>()
+    isDuplicateEvent({ channel: 'C1', ts: '1.0' }, seen, 1000, 60000, 2)
+    isDuplicateEvent({ channel: 'C1', ts: '2.0' }, seen, 1000, 60000, 2)
+    expect(isDuplicateEvent({ channel: 'C1', ts: '2.0' }, seen, 1000, 60000, 2)).toBe(true)
+    expect([...seen.keys()]).toEqual(['C1:1.0', 'C1:2.0'])
+  })
+
+  test('the production cap bounds a burst of distinct events inside one TTL window', () => {
+    const seen = new Map<string, number>()
+    const burst = EVENT_DEDUP_MAX_ENTRIES + 500
+    for (let i = 0; i < burst; i++) {
+      isDuplicateEvent({ channel: 'C1', ts: `${i}.0` }, seen, 1000 + i, EVENT_DEDUP_TTL_MS)
+    }
+    expect(seen.size).toBe(EVENT_DEDUP_MAX_ENTRIES)
+    expect(seen.has('C1:0.0')).toBe(false)
+    expect(seen.has('C1:499.0')).toBe(false)
+    expect(seen.has('C1:500.0')).toBe(true)
+    expect(seen.has(`C1:${burst - 1}.0`)).toBe(true)
+  })
+
+  test('the default cap is 2,000 entries', () => {
+    expect(EVENT_DEDUP_MAX_ENTRIES).toBe(2_000)
   })
 
   test('prunes expired entries when checking new events', () => {
@@ -4037,8 +4154,9 @@ describe('evaluate() — policy engine (29-A.3)', () => {
       baseCall({ tool: 'upload_file', input: { mimeType: 'application/pdf' } }),
       rules,
       0,
+      { requireAuthoredPolicy: new Set(['upload_file']) },
     )
-    // Default for upload_file: deny (in requireAuthoredPolicy).
+    // The rule is skipped, so the explicit deny-by-omission set decides: deny.
     expect(decision.kind).toBe('deny')
     if (decision.kind === 'deny') expect(decision.rule).toBe('default')
   })
@@ -4093,9 +4211,10 @@ describe('evaluate() — policy engine (29-A.3)', () => {
         }),
         rules,
         0,
+        { requireAuthoredPolicy: new Set(['upload_file']) },
       )
       // Traversal resolves outside safeDir → rule doesn't match → default
-      // branch (upload_file is in requireAuthoredPolicy) → deny.
+      // branch (upload_file is in the explicit requireAuthoredPolicy) → deny.
       expect(decision.kind).toBe('deny')
       if (decision.kind === 'deny') expect(decision.rule).toBe('default')
     } finally {
@@ -4118,8 +4237,9 @@ describe('evaluate() — policy engine (29-A.3)', () => {
         baseCall({ tool: 'upload_file', input: { path: join(root, 'ghost.txt') } }),
         rules,
         0,
+        { requireAuthoredPolicy: new Set(['upload_file']) },
       )
-      // upload_file default: deny.
+      // Rule skipped → the explicit deny-by-omission set decides: deny.
       expect(decision.kind).toBe('deny')
     } finally {
       rmSync(root, { recursive: true, force: true })
@@ -4134,9 +4254,20 @@ describe('evaluate() — policy engine (29-A.3)', () => {
     expect(decision).toEqual({ kind: 'allow' })
   })
 
-  test('default deny for tools in requireAuthoredPolicy (default set includes upload_file)', async () => {
+  test('the production deny-by-omission set is empty (ccsc-7l4)', async () => {
+    const { evaluate, DEFAULT_REQUIRE_AUTHORED_POLICY } = await import('./policy.ts')
+    expect(DEFAULT_REQUIRE_AUTHORED_POLICY.size).toBe(0)
+    // With no authored rule, any tool takes the plain allow default, which the
+    // permission relay routes to a human approver.
+    expect(evaluate(baseCall({ tool: 'upload_file' }), [], 0)).toEqual({ kind: 'allow' })
+    expect(evaluate(baseCall({ tool: 'Write' }), [], 0)).toEqual({ kind: 'allow' })
+  })
+
+  test('default deny for tools in a caller-supplied requireAuthoredPolicy', async () => {
     const { evaluate } = await import('./policy.ts')
-    const decision = evaluate(baseCall({ tool: 'upload_file' }), [], 0)
+    const decision = evaluate(baseCall({ tool: 'upload_file' }), [], 0, {
+      requireAuthoredPolicy: new Set(['upload_file']),
+    })
     expect(decision.kind).toBe('deny')
     if (decision.kind === 'deny') {
       expect(decision.rule).toBe('default')
@@ -5885,9 +6016,160 @@ describe('createSessionSupervisor.activate', () => {
     expect(handle.state).toBe('active')
   })
 
-  test('shutdown is a staged stub that rejects with a bead pointer', async () => {
+  // ccsc-zaa5: shutdown and tool-call work tracking.
+  const inFlightOf = (h: unknown) => (h as { inFlight: Map<string, AbortController> }).inFlight
+
+  test('shutdown deactivates every live handle, logs it, and blocks later activation', async () => {
     const sup = makeSupervisor()
-    await expect(sup.shutdown()).rejects.toThrow(/xa3\.14/)
+    const other = { channel: 'C_SUP', thread: 'T2.0' }
+    const h1 = await sup.activate(key, 'U_A')
+    const h2 = await sup.activate(other, 'U_B')
+    await sup.shutdown()
+    expect(h1.state).toBe('deactivating')
+    expect(h2.state).toBe('deactivating')
+    expect(logged.some((l) => l.event === 'session.shutdown' && l.fields?.live === 2)).toBe(true)
+    expect(logged.filter((l) => l.event === 'session.deactivate')).toHaveLength(2)
+    await expect(sup.activate(key)).rejects.toThrow(/shut down/)
+  })
+
+  test('a second shutdown joins the first instead of running again', async () => {
+    const sup = makeSupervisor()
+    await sup.activate(key, 'U_A')
+    const first = sup.shutdown()
+    expect(sup.shutdown()).toBe(first)
+    await first
+    expect(logged.filter((l) => l.event === 'session.shutdown')).toHaveLength(1)
+  })
+
+  test('shutdown aborts in-flight tool calls instead of waiting for them', async () => {
+    const sup = makeSupervisor()
+    const handle = await sup.activate(key, 'U_A')
+    const release = sup.trackWork(key, 'req-1')
+    expect(release).not.toBeNull()
+    const ctrl = inFlightOf(handle).get('req-1')
+    // The tool call never settles; shutdown must still finish.
+    await sup.shutdown()
+    expect(ctrl?.signal.aborted).toBe(true)
+    expect(inFlightOf(handle).size).toBe(0)
+    expect(handle.state).toBe('deactivating')
+    release?.() // a late release after shutdown is harmless
+  })
+
+  test('shutdown leaves a quarantined handle alone and still closes the rest', async () => {
+    const sup = makeSupervisor()
+    const other = { channel: 'C_SUP', thread: 'T2.0' }
+    const bad = await sup.activate(key, 'U_A')
+    const good = await sup.activate(other, 'U_B')
+    ;(bad as unknown as { markQuarantined(): void }).markQuarantined()
+    await sup.shutdown()
+    expect(bad.state).toBe('quarantined')
+    expect(good.state).toBe('deactivating')
+  })
+
+  test('trackWork never activates a session and attaches work to an active handle', async () => {
+    const sup = makeSupervisor()
+    const early = sup.trackWork(key, 'req-0')
+    expect(existsSync(join(tmpRoot, 'sessions'))).toBe(false)
+    early()
+    const handle = await sup.activate(key, 'U_A')
+    expect(inFlightOf(handle).size).toBe(0) // released before activation: nothing carried over
+    const release = sup.trackWork(key, 'req-1')
+    expect(inFlightOf(handle).has('req-1')).toBe(true)
+    release()
+    release()
+    expect(inFlightOf(handle).size).toBe(0)
+  })
+
+  test('a handle activated while a call is running inherits the call (reloaded session)', async () => {
+    const sup = makeSupervisor()
+    // Greptile on #348: a durable reply to a reaped session activates inside
+    // the handler, after runTracked registered the call.
+    const release = sup.trackWork(key, 'req-1')
+    const handle = await sup.activate(key, 'U_A')
+    expect(inFlightOf(handle).has('req-1')).toBe(true)
+    let drained = false
+    const q = sup.quiesce(key).then(() => {
+      drained = true
+    })
+    await new Promise((r) => setTimeout(r, 10))
+    expect(drained).toBe(false)
+    release()
+    await q
+    expect(drained).toBe(true)
+  })
+
+  test('work registered while a handle quiesces is not added to it but carries to the next activation', async () => {
+    const sup = makeSupervisor()
+    await sup.activate(key, 'U_A')
+    const draining = sup.quiesce(key)
+    const release = sup.trackWork(key, 'req-2')
+    await draining
+    await sup.deactivate(key)
+    const again = await sup.activate(key)
+    expect(inFlightOf(again).has('req-2')).toBe(true)
+    release()
+    expect(inFlightOf(again).size).toBe(0)
+  })
+
+  test('shutdown closes a handle whose activation was still in progress', async () => {
+    const sup = makeSupervisor()
+    // Greptile on #348: an activation awaiting its file I/O must not escape.
+    const pending = sup.activate(key, 'U_A')
+    const done = sup.shutdown()
+    const handle = await pending
+    await done
+    expect(handle.state).toBe('deactivating')
+  })
+
+  test('quiesce waits for work registered through trackWork', async () => {
+    const sup = makeSupervisor()
+    await sup.activate(key, 'U_A')
+    const release = sup.trackWork(key, 'req-1')
+    let drained = false
+    const q = sup.quiesce(key).then(() => {
+      drained = true
+    })
+    await new Promise((r) => setTimeout(r, 10))
+    expect(drained).toBe(false)
+    release?.()
+    await q
+    expect(drained).toBe(true)
+  })
+
+  test('the idle reaper skips a session with a tracked tool call and reaps it after release', async () => {
+    const { createSessionSupervisor } =
+      require('./supervisor.ts') as typeof import('./supervisor.ts')
+    const sup = createSessionSupervisor({
+      stateRoot: tmpRoot,
+      log: () => {},
+      clock: () => nowValue,
+      idleMs: 1000,
+    })
+    const handle = await sup.activate(key, 'U_A')
+    const release = sup.trackWork(key, 'req-1')
+    nowValue += 5000
+    await sup.reapIdle()
+    expect(handle.state).toBe('active')
+    release?.()
+    await sup.reapIdle()
+    expect(handle.state).toBe('deactivating')
+  })
+
+  test('deactivate waits for an update already saving, and the saved value survives', async () => {
+    const sup = makeSupervisor()
+    const handle = await sup.activate(key, 'U_A')
+    // Let the update take the write mutex and start its save before teardown
+    // begins, so its save and deactivate's final save would otherwise race.
+    const updated = handle.update((s) => ({ ...s, ownerId: 'U_LATE' }))
+    await Promise.resolve()
+    await Promise.resolve()
+    await sup.quiesce(key)
+    await sup.deactivate(key)
+    await updated
+    const { loadSession: load } = require('./lib.ts') as typeof import('./lib.ts')
+    const { sessionPath } = require('./lib.ts') as typeof import('./lib.ts')
+    const onDisk = await load(tmpRoot, sessionPath(tmpRoot, key))
+    expect(onDisk.ownerId).toBe('U_LATE')
   })
 
   test('handle.update on an active handle resolves (ccsc-9d9 implemented)', async () => {
@@ -8465,7 +8747,13 @@ describe('deliverFileReplyDurably (ccsc-o7x.5)', () => {
       base,
     )
 
-    expect(result).toEqual({ status: 'delivered', ts: 'ts-9', messagesSent: 1, filesSent: 1 })
+    expect(result).toEqual({
+      status: 'delivered',
+      ts: 'ts-9',
+      messagesSent: 1,
+      filesSent: 1,
+      snippetsSent: 0,
+    })
     expect(uploads).toEqual(['r-1:file:0'])
     const obs = (await loadSession(tmpRoot, sessionPath(tmpRoot, key))).outbox ?? []
     expect(obs.find((o) => o.id === 'r-1:0')).toMatchObject({ state: 'delivered' })
@@ -8565,6 +8853,580 @@ describe('deliverFileReplyDurably (ccsc-o7x.5)', () => {
       deliverFileReplyDurably({ supervisor: sup, post: poster, files: deps }, base),
     ).rejects.toBeInstanceOf(DurableUnavailableError)
     expect(await sup.pendingDeliveries()).toHaveLength(0)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Outbound code snippets (ccsc-2kw) — 000-docs/THREAT-MODEL.md § "Outbound
+// code snippets"
+// ---------------------------------------------------------------------------
+
+/** A fenced block with `n` body lines. */
+function fence(tag: string, n: number): string {
+  const body = Array.from({ length: n }, (_, i) => `line ${i + 1}`)
+  const marker = '```'
+  return [`${marker}${tag}`, ...body, marker].join('\n')
+}
+
+describe('extractCodeSnippets (ccsc-2kw)', () => {
+  test('minLines undefined → text unchanged, no snippets', () => {
+    const text = `before\n${fence('python', 50)}\nafter`
+    expect(extractCodeSnippets(text, undefined)).toEqual({ text, snippets: [] })
+  })
+
+  test('an allowlisted block of exactly minLines lines moves out behind a placeholder', () => {
+    const text = `Here is the fix:\n${fence('python', 5)}\nThat is all.`
+    const result = extractCodeSnippets(text, 5)
+    expect(result.text).toBe('Here is the fix:\n[code: snippet-1.py, attached below]\nThat is all.')
+    expect(result.snippets).toEqual([
+      {
+        language: 'python',
+        ext: 'py',
+        content: 'line 1\nline 2\nline 3\nline 4\nline 5\n',
+        filename: 'snippet-1.py',
+      },
+    ])
+  })
+
+  test('a block of minLines - 1 lines stays inline, byte for byte', () => {
+    const text = `Here:\n${fence('python', 4)}\nDone.`
+    expect(extractCodeSnippets(text, 5)).toEqual({ text, snippets: [] })
+  })
+
+  test('an unknown language tag stays inline', () => {
+    const text = fence('brainfuck', 40)
+    expect(extractCodeSnippets(text, 1)).toEqual({ text, snippets: [] })
+  })
+
+  test('an untagged block stays inline', () => {
+    const text = fence('', 40)
+    expect(extractCodeSnippets(text, 1)).toEqual({ text, snippets: [] })
+  })
+
+  test('an unclosed fence stays inline', () => {
+    const text = '```python\nline 1\nline 2\nline 3'
+    expect(extractCodeSnippets(text, 1)).toEqual({ text, snippets: [] })
+  })
+
+  test('the tag is matched case-insensitively and aliases map to one extension', () => {
+    const result = extractCodeSnippets(`${fence('PY', 3)}\n${fence('Shell', 3)}`, 3)
+    expect(result.snippets.map((s) => s.filename)).toEqual(['snippet-1.py', 'snippet-2.sh'])
+    expect(result.snippets.map((s) => s.language)).toEqual(['py', 'shell'])
+  })
+
+  test('multiple blocks are numbered in order; inline blocks do not consume a number', () => {
+    const text = [
+      'intro',
+      fence('typescript', 10),
+      'middle',
+      fence('json', 2), // short → inline
+      fence('go', 12),
+      'outro',
+    ].join('\n')
+    const result = extractCodeSnippets(text, 10)
+    expect(result.snippets.map((s) => s.filename)).toEqual(['snippet-1.ts', 'snippet-2.go'])
+    expect(result.text).toBe(
+      [
+        'intro',
+        '[code: snippet-1.ts, attached below]',
+        'middle',
+        fence('json', 2),
+        '[code: snippet-2.go, attached below]',
+        'outro',
+      ].join('\n'),
+    )
+  })
+
+  test('filenames never carry message text: a hostile tag cannot reach the filename', () => {
+    // Tags that are not exact allowlist keys stay inline (each is still read
+    // as a fence, so its closing line cannot swallow the next block). Every
+    // filename that does come out has the fixed snippet-<n>.<allowlisted ext>
+    // shape.
+    const hostile = [
+      fence('../../etc/passwd', 5),
+      fence('python.exe', 5),
+      fence('py;rm', 5),
+      fence('sh-evil', 5),
+      fence('rust', 5),
+    ].join('\n')
+    const result = extractCodeSnippets(hostile, 1)
+    expect(result.snippets.map((s) => s.filename)).toEqual(['snippet-1.rs'])
+    const allowedExts = new Set(CODE_SNIPPET_EXTENSIONS.values())
+    for (const s of result.snippets) {
+      expect(s.filename).toMatch(/^snippet-\d+\.[a-z]+$/)
+      expect(allowedExts.has(s.ext)).toBe(true)
+    }
+  })
+
+  test('an unsupported block before an eligible one does not hide it (Greptile #333)', () => {
+    // The `python title="old.py"` opener is not an allowlist key. Before the
+    // fix it was not read as a fence at all, so its closing line opened a new
+    // untagged block that swallowed the eligible block after it.
+    const unsupported = '```python title="old.py"\nold 1\nold 2\n```'
+    const text = `${unsupported}\nNow the fix:\n${fence('python', 3)}`
+    const result = extractCodeSnippets(text, 3)
+    expect(result.text).toBe(`${unsupported}\nNow the fix:\n[code: snippet-1.py, attached below]`)
+    expect(result.snippets.map((s) => s.filename)).toEqual(['snippet-1.py'])
+  })
+
+  test('a fence tag with surrounding spaces is still recognised', () => {
+    const result = extractCodeSnippets('``` python \na\nb\n```', 2)
+    expect(result.snippets.map((s) => s.filename)).toEqual(['snippet-1.py'])
+  })
+
+  test('a line of backticks with a backtick in the info string is not a fence', () => {
+    const notAFence = '```python```'
+    const text = `${notAFence}\n${fence('python', 2)}`
+    const result = extractCodeSnippets(text, 2)
+    expect(result.text).toBe('```python```\n[code: snippet-1.py, attached below]')
+  })
+
+  test('every allowlist entry maps a lowercase tag to a lowercase extension', () => {
+    for (const [tag, ext] of CODE_SNIPPET_EXTENSIONS) {
+      expect(tag).toBe(tag.toLowerCase())
+      expect(ext).toMatch(/^[a-z]+$/)
+    }
+  })
+})
+
+describe('codeSnippetMinLines — ChannelPolicy.codeSnippets validation (ccsc-2kw)', () => {
+  const policy = (codeSnippets: unknown): ChannelPolicy =>
+    ({ requireMention: false, allowFrom: [], codeSnippets }) as ChannelPolicy
+
+  test('absent policy or absent field → off', () => {
+    expect(codeSnippetMinLines(undefined)).toBeUndefined()
+    expect(codeSnippetMinLines({ requireMention: false, allowFrom: [] })).toBeUndefined()
+  })
+
+  test('valid integers inside [1, 1000] are returned', () => {
+    expect(codeSnippetMinLines(policy({ minLines: 1 }))).toBe(1)
+    expect(codeSnippetMinLines(policy({ minLines: 20 }))).toBe(20)
+    expect(codeSnippetMinLines(policy({ minLines: 1000 }))).toBe(1000)
+  })
+
+  test('out-of-range, non-integer and non-number values fail safe to off', () => {
+    for (const bad of [0, -5, 1001, 1.5, Number.NaN, Number.POSITIVE_INFINITY, '20', null]) {
+      expect(codeSnippetMinLines(policy({ minLines: bad }))).toBeUndefined()
+    }
+    expect(codeSnippetMinLines(policy({}))).toBeUndefined()
+    expect(codeSnippetMinLines(policy(true))).toBeUndefined()
+  })
+})
+
+describe('splitReplyCodeSnippets — reply routing (ccsc-2kw)', () => {
+  const text = `See below.\n${fence('python', 25)}\nThanks.`
+  function accessWith(channels: Record<string, Partial<ChannelPolicy>>): Access {
+    const access = defaultAccess()
+    for (const [id, p] of Object.entries(channels)) {
+      access.channels[id] = { requireMention: false, allowFrom: [], ...p }
+    }
+    return access
+  }
+
+  test('an opted-out channel sends the reply exactly as written', () => {
+    const access = accessWith({ C1: {} })
+    expect(splitReplyCodeSnippets(access, 'C1', text, false)).toEqual({ text, snippets: [] })
+  })
+
+  test('an unknown channel sends the reply exactly as written', () => {
+    const access = accessWith({ C_OTHER: { codeSnippets: { minLines: 1 } } })
+    expect(splitReplyCodeSnippets(access, 'C1', text, false)).toEqual({ text, snippets: [] })
+  })
+
+  test('an opted-in channel moves a block at or above its threshold', () => {
+    const access = accessWith({ C1: { codeSnippets: { minLines: 20 } } })
+    const result = splitReplyCodeSnippets(access, 'C1', text, false)
+    expect(result.text).toBe('See below.\n[code: snippet-1.py, attached below]\nThanks.')
+    expect(result.snippets).toHaveLength(1)
+  })
+
+  test('an opted-in channel keeps a block below its threshold inline', () => {
+    const access = accessWith({ C1: { codeSnippets: { minLines: 26 } } })
+    expect(splitReplyCodeSnippets(access, 'C1', text, false)).toEqual({ text, snippets: [] })
+  })
+
+  test('a Block Kit reply never splits, even in an opted-in channel', () => {
+    const access = accessWith({ C1: { codeSnippets: { minLines: 1 } } })
+    expect(splitReplyCodeSnippets(access, 'C1', text, true)).toEqual({ text, snippets: [] })
+  })
+
+  test('an invalid threshold in access.json fails safe to off', () => {
+    const access = accessWith({ C1: { codeSnippets: { minLines: 0 } } })
+    expect(splitReplyCodeSnippets(access, 'C1', text, false)).toEqual({ text, snippets: [] })
+  })
+})
+
+describe('createSnippetSendDeps — Slack snippet adapter (ccsc-2kw)', () => {
+  const snippet = { content: 'print("hi")\n', filename: 'snippet-1.py' }
+  const snippetOb: DeliveryObligation = {
+    id: 'r-1:snippet:0',
+    channel: 'C1',
+    thread: 'T1',
+    payload: '',
+    attempts: 0,
+    state: 'pending',
+    createdAt: 1,
+    snippet,
+  }
+
+  function makeDeps(
+    opts: {
+      threadFiles?: Array<{ id?: string; name?: string; size?: number }>
+      threadTs?: string
+      uploadResult?: unknown
+      contentErr?: Error
+      filenameErr?: Error
+    } = {},
+  ) {
+    const journaled: string[] = []
+    const uploadCalls: Array<Record<string, unknown>> = []
+    const guarded: string[] = []
+    const client = {
+      conversations: {
+        replies: async () => ({
+          messages: [{ ts: opts.threadTs ?? '1700000000.000200', files: opts.threadFiles ?? [] }],
+        }),
+      },
+      filesUploadV2: async (args: Record<string, unknown>) => {
+        uploadCalls.push(args)
+        return opts.uploadResult ?? { files: [{ id: 'F-snip' }] }
+      },
+    }
+    const deps = createSnippetSendDeps({
+      client: client as unknown as Parameters<typeof createSnippetSendDeps>[0]['client'],
+      assertNoSecretValues: (t) => {
+        guarded.push(t)
+        if (t === snippet.filename) {
+          if (opts.filenameErr) throw opts.filenameErr
+        } else if (opts.contentErr) {
+          throw opts.contentErr
+        }
+      },
+      journalExfilBlock: (reason) => journaled.push(reason),
+    })
+    return { deps, journaled, uploadCalls, guarded }
+  }
+
+  test('upload sends content + filename into the thread, never a file or path', async () => {
+    const { deps, uploadCalls } = makeDeps()
+    expect(await deps.upload(snippetOb)).toBe('F-snip')
+    expect(uploadCalls).toEqual([
+      { channel_id: 'C1', content: 'print("hi")\n', filename: 'snippet-1.py', thread_ts: 'T1' },
+    ])
+    expect(uploadCalls[0]).not.toHaveProperty('file')
+  })
+
+  test('upload without a thread omits thread_ts', async () => {
+    const { deps, uploadCalls } = makeDeps()
+    await deps.upload({ ...snippetOb, thread: '' })
+    expect(uploadCalls[0]).not.toHaveProperty('thread_ts')
+  })
+
+  test('upload rejects an obligation with no snippet', async () => {
+    const { deps } = makeDeps()
+    const { snippet: _drop, ...noSnippet } = snippetOb
+    await expect(deps.upload(noSnippet)).rejects.toThrow(/no snippet descriptor/)
+  })
+
+  test('guard checks the content and the filename', () => {
+    const { deps, guarded } = makeDeps()
+    deps.guard(snippet)
+    expect(guarded).toEqual([snippet.content, snippet.filename])
+  })
+
+  test('guard: a secret in the content → journaled + ExfilBlockedError', () => {
+    const { deps, journaled } = makeDeps({ contentErr: new Error('secret value in payload') })
+    expect(() => deps.guard(snippet)).toThrow(ExfilBlockedError)
+    expect(journaled).toEqual(['secret value in payload'])
+  })
+
+  test('guard: a secret in the filename → journaled + ExfilBlockedError', () => {
+    const { deps, journaled } = makeDeps({ filenameErr: new Error('secret in filename') })
+    expect(() => deps.guard(snippet)).toThrow(ExfilBlockedError)
+    expect(journaled).toEqual(['secret in filename'])
+  })
+
+  test('findUploaded: a recorded uploadedFileId is a dedup hit', async () => {
+    const { deps } = makeDeps({ threadFiles: [{ id: 'F-prev', name: 'other', size: 99 }] })
+    expect(await deps.findUploaded({ ...snippetOb, uploadedFileId: 'F-prev' })).toBe('F-prev')
+  })
+
+  test('findUploaded: filename + UTF-8 byte size inside the delivery window is a dedup hit', async () => {
+    const content = 'π = 3.14\n' // 10 bytes, 9 chars
+    const { deps } = makeDeps({ threadFiles: [{ id: 'F-size', name: 'snippet-1.py', size: 10 }] })
+    expect(await deps.findUploaded({ ...snippetOb, snippet: { ...snippet, content } })).toBe(
+      'F-size',
+    )
+  })
+
+  test('findUploaded: a size mismatch is not a hit', async () => {
+    const { deps } = makeDeps({ threadFiles: [{ id: 'F-x', name: 'snippet-1.py', size: 3 }] })
+    expect(await deps.findUploaded(snippetOb)).toBeNull()
+  })
+
+  test('findUploaded: an older same-name, same-size file before the window is not a hit', async () => {
+    const { deps } = makeDeps({
+      threadFiles: [{ id: 'F-stale', name: 'snippet-1.py', size: snippet.content.length }],
+      threadTs: '1700000000.000100',
+    })
+    expect(await deps.findUploaded({ ...snippetOb, createdAt: 1_700_000_000_500 })).toBeNull()
+  })
+
+  test('findUploaded: no snippet or no thread → null without a scan', async () => {
+    const { deps } = makeDeps({ threadFiles: [{ id: 'F', name: 'snippet-1.py', size: 12 }] })
+    const { snippet: _drop, ...noSnippet } = snippetOb
+    expect(await deps.findUploaded(noSnippet)).toBeNull()
+    expect(await deps.findUploaded({ ...snippetOb, thread: '' })).toBeNull()
+  })
+})
+
+describe('sendSnippetObligation (ccsc-2kw)', () => {
+  const ob: DeliveryObligation = {
+    id: 'r-1:snippet:0',
+    channel: 'C1',
+    thread: 'T1',
+    payload: '',
+    attempts: 0,
+    state: 'pending',
+    createdAt: 1,
+    snippet: { content: 'x\n', filename: 'snippet-1.sh' },
+  }
+  function makeDeps(opts: { found?: string | null; guardErr?: Error } = {}) {
+    const calls: string[] = []
+    const deps: SnippetUploadDeps = {
+      guard: () => {
+        calls.push('guard')
+        if (opts.guardErr) throw opts.guardErr
+      },
+      findUploaded: async () => {
+        calls.push('find')
+        return opts.found ?? null
+      },
+      upload: async () => {
+        calls.push('upload')
+        return 'F-new'
+      },
+    }
+    return { deps, calls }
+  }
+
+  test('miss → dedup, then guard, then upload', async () => {
+    const { deps, calls } = makeDeps()
+    expect(await sendSnippetObligation(deps, ob)).toBe('F-new')
+    expect(calls).toEqual(['find', 'guard', 'upload'])
+  })
+
+  test('dedup hit → returns the existing id with no guard and no upload', async () => {
+    const { deps, calls } = makeDeps({ found: 'F-existing' })
+    expect(await sendSnippetObligation(deps, ob)).toBe('F-existing')
+    expect(calls).toEqual(['find'])
+  })
+
+  test('a guard block → no upload', async () => {
+    const { deps, calls } = makeDeps({ guardErr: new ExfilBlockedError('secret') })
+    await expect(sendSnippetObligation(deps, ob)).rejects.toBeInstanceOf(ExfilBlockedError)
+    expect(calls).toEqual(['find', 'guard'])
+  })
+
+  test('an obligation without a snippet is rejected', async () => {
+    const { deps } = makeDeps()
+    const { snippet: _drop, ...noSnippet } = ob
+    await expect(sendSnippetObligation(deps, noSnippet)).rejects.toThrow(/no snippet descriptor/)
+  })
+})
+
+describe('deliverFileReplyDurably with snippets (ccsc-2kw)', () => {
+  let rawRoot: string
+  let tmpRoot: string
+  const key = { channel: 'C_SNIP', thread: 'T1' }
+
+  beforeEach(() => {
+    rawRoot = mkdtempSync(join(tmpdir(), 'supervisor-snippet-'))
+    tmpRoot = realpathSync.native(rawRoot)
+  })
+  afterEach(() => {
+    rmSync(rawRoot, { recursive: true, force: true })
+  })
+
+  function makeSupervisor() {
+    return createSessionSupervisor({
+      stateRoot: tmpRoot,
+      log: () => {},
+      clock: () => 1_700_000_000_000,
+      leaseTtlMs: 1000,
+      ownerId: 'OWNER-1',
+    })
+  }
+  async function seedSession() {
+    await makeSupervisor().activate(key, 'U')
+  }
+
+  const order: string[] = []
+  const poster: ReplyPoster = async (ob) => {
+    order.push(ob.id)
+    return 'ts-1'
+  }
+  const fileDeps: FileUploadDeps = {
+    readAndGuard: async () => new Uint8Array([1]),
+    findUploaded: async () => null,
+    upload: async (ob) => {
+      order.push(ob.id)
+      return 'F-file'
+    },
+  }
+  function makeSnippetDeps(guardErr?: Error): SnippetUploadDeps {
+    return {
+      guard: () => {
+        if (guardErr) throw guardErr
+      },
+      findUploaded: async () => null,
+      upload: async (ob) => {
+        order.push(ob.id)
+        return `F-${ob.snippet?.filename}`
+      },
+    }
+  }
+  const reply = {
+    id: 'r-1',
+    channel: 'C_SNIP',
+    thread: 'T1',
+    chunks: ['see [code: snippet-1.py, attached below]'],
+    files: [{ path: '/inbox/a.png', filename: 'a.png' }],
+    snippets: [{ content: 'print(1)\n', filename: 'snippet-1.py' }],
+  }
+
+  beforeEach(() => {
+    order.length = 0
+  })
+
+  test('delivers text, then snippets, then files; the snippet obligation persists', async () => {
+    await seedSession()
+    const sup = makeSupervisor()
+    const result = await deliverFileReplyDurably(
+      { supervisor: sup, post: poster, files: fileDeps, snippets: makeSnippetDeps() },
+      reply,
+    )
+    expect(result).toEqual({
+      status: 'delivered',
+      ts: 'ts-1',
+      messagesSent: 1,
+      filesSent: 1,
+      snippetsSent: 1,
+    })
+    expect(order).toEqual(['r-1:0', 'r-1:snippet:0', 'r-1:file:0'])
+    // loadSession runs the obligation Zod schema, so this also proves the
+    // additive `snippet` field round-trips through disk.
+    const obs = (await loadSession(tmpRoot, sessionPath(tmpRoot, key))).outbox ?? []
+    expect(obs.find((o) => o.id === 'r-1:snippet:0')).toMatchObject({
+      state: 'delivered',
+      uploadedFileId: 'F-snippet-1.py',
+      snippet: { content: 'print(1)\n', filename: 'snippet-1.py' },
+    })
+  })
+
+  test('a blocked snippet is marked dead and rethrown; the files after it never send', async () => {
+    await seedSession()
+    const sup = makeSupervisor()
+    await expect(
+      deliverFileReplyDurably(
+        {
+          supervisor: sup,
+          post: poster,
+          files: fileDeps,
+          snippets: makeSnippetDeps(new ExfilBlockedError('secret in snippet')),
+        },
+        reply,
+      ),
+    ).rejects.toBeInstanceOf(ExfilBlockedError)
+    expect(order).toEqual(['r-1:0'])
+    const obs = (await loadSession(tmpRoot, sessionPath(tmpRoot, key))).outbox ?? []
+    expect(obs.find((o) => o.id === 'r-1:snippet:0')).toMatchObject({ state: 'dead' })
+  })
+
+  test('the inline send scans for duplicates from the recorded time, not from 0 (Greptile #333)', async () => {
+    // The thread already holds an OLDER snippet-1.py of the same byte length
+    // (an earlier reply's `print(0)`). The real adapter's dedup scan must not
+    // match it, or this reply's snippet is marked delivered and never sent.
+    await seedSession()
+    const sup = makeSupervisor()
+    const uploads: string[] = []
+    const client = {
+      conversations: {
+        replies: async () => ({
+          // 1_699_999_000 s is before the supervisor clock (1_700_000_000_000 ms).
+          messages: [
+            { ts: '1699999000.000100', files: [{ id: 'F-old', name: 'snippet-1.py', size: 9 }] },
+          ],
+        }),
+      },
+      filesUploadV2: async (args: Record<string, unknown>) => {
+        uploads.push(String(args.content))
+        return { files: [{ id: 'F-new' }] }
+      },
+    }
+    const snippetDeps = createSnippetSendDeps({
+      client: client as never,
+      assertNoSecretValues: () => {},
+      journalExfilBlock: () => {},
+    })
+    const result = await deliverFileReplyDurably(
+      { supervisor: sup, post: poster, files: fileDeps, snippets: snippetDeps },
+      { ...reply, files: [] },
+    )
+    expect(uploads).toEqual(['print(1)\n'])
+    expect(result).toEqual({
+      status: 'delivered',
+      ts: 'ts-1',
+      messagesSent: 1,
+      filesSent: 0,
+      snippetsSent: 1,
+    })
+    const obs = (await loadSession(tmpRoot, sessionPath(tmpRoot, key))).outbox ?? []
+    expect(obs.find((o) => o.id === 'r-1:snippet:0')).toMatchObject({ uploadedFileId: 'F-new' })
+  })
+
+  test('every inline obligation carries the time the supervisor recorded', async () => {
+    await seedSession()
+    const sup = makeSupervisor()
+    const seen: number[] = []
+    const snippetDeps: SnippetUploadDeps = {
+      guard: () => {},
+      findUploaded: async (ob) => {
+        seen.push(ob.createdAt)
+        return null
+      },
+      upload: async () => 'F-x',
+    }
+    const filesSeen: number[] = []
+    const files: FileUploadDeps = {
+      readAndGuard: async () => new Uint8Array([1]),
+      findUploaded: async (ob) => {
+        filesSeen.push(ob.createdAt)
+        return null
+      },
+      upload: async () => 'F-y',
+    }
+    await deliverFileReplyDurably(
+      { supervisor: sup, post: poster, files, snippets: snippetDeps },
+      reply,
+    )
+    expect(seen).toEqual([1_700_000_000_000])
+    expect(filesSeen).toEqual([1_700_000_000_000])
+  })
+
+  test('a snippet obligation without snippet deps is queued for the poller, not sent', async () => {
+    await seedSession()
+    const sup = makeSupervisor()
+    const result = await deliverFileReplyDurably(
+      { supervisor: sup, post: poster, files: fileDeps },
+      reply,
+    )
+    expect(result).toEqual({ status: 'queued', delivered: 1, pending: 2 })
+    expect(order).toEqual(['r-1:0'])
+    expect((await sup.pendingDeliveries()).map((o) => o.id)).toEqual([
+      'r-1:snippet:0',
+      'r-1:file:0',
+    ])
   })
 })
 
@@ -10152,6 +11014,99 @@ describe('redact — documented pattern table', () => {
 // JournalWriter ↔ redaction integration
 // ---------------------------------------------------------------------------
 
+// ccsc-9vxf: an optional field left undefined used to make canonicalJson throw,
+// and the fire-and-forget journalWrite() lost the event. The writer now drops
+// undefined the way JSON serialisation does, before hashing.
+describe('JournalWriter undefined fields (ccsc-9vxf)', () => {
+  let rawRoot: string
+  let logPath: string
+
+  beforeEach(() => {
+    rawRoot = mkdtempSync(join(tmpdir(), 'journal-undefined-'))
+    logPath = join(realpathSync.native(rawRoot), 'audit.log')
+  })
+  afterEach(() => {
+    rmSync(rawRoot, { recursive: true, force: true })
+  })
+
+  test('dropUndefined mirrors JSON serialisation: members dropped, array holes become null', async () => {
+    const { dropUndefined } = await import('./journal.ts')
+    const value = {
+      kept: 'x',
+      gone: undefined,
+      nested: { gone: undefined, n: 1, deeper: { gone: undefined, ok: true } },
+      list: [undefined, 'y', { gone: undefined, z: null }, [undefined]],
+    }
+    const expected = {
+      kept: 'x',
+      nested: { n: 1, deeper: { ok: true } },
+      list: [null, 'y', { z: null }, [null]],
+    }
+    expect(dropUndefined(value)).toEqual(expected)
+    // toEqual ignores undefined members; the serialised form proves they are gone.
+    expect(JSON.stringify(dropUndefined(value))).toBe(JSON.stringify(expected))
+    expect(Object.keys(dropUndefined(value) as object)).toEqual(['kept', 'nested', 'list'])
+    // An own __proto__ field (JSON.parse makes one) survives as data.
+    const parsed = JSON.parse('{"__proto__":"keep","x":1,"gone":null}') as Record<string, unknown>
+    const kept = dropUndefined(parsed) as Record<string, unknown>
+    expect(Object.keys(kept)).toEqual(['__proto__', 'x', 'gone'])
+    expect(JSON.stringify(kept)).toBe('{"__proto__":"keep","x":1,"gone":null}')
+    expect(Object.getPrototypeOf(kept)).toBe(Object.prototype)
+    expect(dropUndefined('s')).toBe('s')
+    expect(dropUndefined(null)).toBe(null)
+    expect(dropUndefined(7)).toBe(7)
+  })
+
+  test('records a top-level delivery whose thread_ts and sessionKey are undefined', async () => {
+    const { JournalWriter, verifyJournal } = await import('./journal.ts')
+    const w = await JournalWriter.open({ path: logPath })
+    try {
+      // The exact shape deliverEvent() and the outbound gate pass for a
+      // message outside a thread.
+      const ev = await w.writeEvent({
+        kind: 'gate.inbound.deliver',
+        outcome: 'allow',
+        actor: 'session_owner',
+        sessionKey: undefined,
+        input: { channel: 'D0FIXTURE1', user: 'U0ALLOWED1', thread_ts: undefined },
+      })
+      expect(ev.input).toEqual({ channel: 'D0FIXTURE1', user: 'U0ALLOWED1' })
+      expect('thread_ts' in (ev.input as object)).toBe(false)
+      expect('sessionKey' in ev).toBe(false)
+      await w.writeEvent({ kind: 'session.activate' })
+    } finally {
+      await w.close()
+    }
+    const lines = readFileSync(logPath, 'utf8').split('\n').filter(Boolean)
+    expect(lines).toHaveLength(2)
+    expect(lines[0]).not.toContain('thread_ts')
+    const result = await verifyJournal(logPath)
+    expect(result.ok).toBe(true)
+    if (result.ok) expect(result.eventsVerified).toBe(2)
+  })
+
+  test('a signed v2 chain with undefined fields verifies under its key', async () => {
+    const { generateKeyPair } = await import('./crypto.ts')
+    const { JournalWriter, verifyJournal } = await import('./journal.ts')
+    const kp = generateKeyPair()
+    const w = await JournalWriter.open({ path: logPath, signingKey: kp })
+    try {
+      await w.writeEvent({
+        kind: 'gate.outbound.allow',
+        outcome: 'allow',
+        sessionKey: undefined,
+        input: { channel: 'C0FIXTURE1', thread_ts: undefined, tags: [undefined, 'a'] },
+      })
+    } finally {
+      await w.close()
+    }
+    const line = JSON.parse(readFileSync(logPath, 'utf8').trim()) as { input: unknown }
+    expect(line.input).toEqual({ channel: 'C0FIXTURE1', tags: [null, 'a'] })
+    const result = await verifyJournal(logPath, { initialPublicKey: kp.publicKey })
+    expect(result.ok).toBe(true)
+  })
+})
+
 describe('JournalWriter redaction integration', () => {
   let rawRoot: string
   let tmpRoot: string
@@ -11301,14 +12256,20 @@ describe('fail-closed access defaults — no fail-open footguns (ccsc-1iw.3)', (
   })
 
   // #4 Policy — an unmatched MUTATING tool denies by omission (deny-by-default set).
-  test('default #4: an unmatched mutating tool (upload_file) denies by omission', async () => {
+  // ccsc-7l4: the production deny-by-omission set is empty, so the fail-closed
+  // property for a mutating tool is the same as for a read tool: it never
+  // auto-allows, it routes to a human.
+  test('default #4: an unmatched mutating tool (Write) never auto-allows (routes to human approval)', async () => {
     const { evaluate } = await import('./policy.ts')
+    const { decidePermissionRoute } = await import('./lib.ts')
     const decision = evaluate(
-      { tool: 'upload_file', input: {}, sessionKey, actor: 'claude_process' },
+      { tool: 'Write', input: {}, sessionKey, actor: 'claude_process' },
       [],
       now,
     )
-    expect(decision.kind).toBe('deny')
+    const route = decidePermissionRoute(decision)
+    expect(route.type).toBe('default_human')
+    expect(route.type).not.toBe('auto_allow')
   })
 
   // #5 Policy — an unmatched READ tool NEVER auto-allows; it routes to a human.
@@ -11924,10 +12885,11 @@ describe('Epic 29-B integration — full policy chain', () => {
       },
     ])
     const decision = evaluate(makeCall({ tool: 'upload_file' }), rules, 0)
-    // Default branch: upload_file is in requireAuthoredPolicy → deny.
-    expect(decision.kind).toBe('deny')
+    // No rule matched: the plain allow default (no rule id), which the relay
+    // routes to a human, never the rule's auto_approve.
+    expect(decision).toEqual({ kind: 'allow' })
     const route = decidePermissionRoute(decision)
-    expect(route.type).toBe('deny')
+    expect(route.type).toBe('default_human')
   })
 
   // ── me6.9 ────────────────────────────────────────────────────────────
@@ -12096,14 +13058,17 @@ describe('Epic 29-B integration — full policy chain', () => {
     if (decision.kind === 'deny') expect(decision.rule).toBe('no-shell')
   })
 
-  test('me6.10: default-deny for upload_file with no authored rule surfaces a default reason', async () => {
-    // upload_file is in DEFAULT_REQUIRE_AUTHORED_POLICY. With no
-    // authored rule, the default branch fires with rule='default'.
-    // The reason is a fixed template surfaced to Claude so the model
-    // knows why the call was rejected.
+  test('me6.10: default-deny for a tool in requireAuthoredPolicy surfaces a default reason', async () => {
+    // upload_file is in the caller-supplied requireAuthoredPolicy (the
+    // production default is empty, ccsc-7l4). With no authored rule, the
+    // default branch fires with rule='default'. The reason is a fixed
+    // template surfaced to Claude so the model knows why the call was
+    // rejected.
     const { evaluate } = await loadPolicy()
     const { decidePermissionRoute } = await loadLib()
-    const decision = evaluate(makeCall({ tool: 'upload_file' }), [], 0)
+    const decision = evaluate(makeCall({ tool: 'upload_file' }), [], 0, {
+      requireAuthoredPolicy: new Set(['upload_file']),
+    })
     expect(decision.kind).toBe('deny')
     if (decision.kind === 'deny') {
       expect(decision.rule).toBe('default')
@@ -12134,18 +13099,21 @@ describe('verifyJournal', () => {
     rmSync(rawRoot, { recursive: true, force: true })
   })
 
-  async function writeN(count: number, kind = 'session.activate' as const) {
+  // The path is a parameter, not the shared `logPath`, so a test that
+  // outlives its timeout keeps writing to its own file instead of the
+  // one the next test's beforeEach just created (ccsc-8km).
+  async function writeN(path: string, count: number, padding = '') {
     const { JournalWriter } = await import('./journal.ts')
     const w = await JournalWriter.open({
-      path: logPath,
+      path,
       initialPrevHash: stableAnchor,
       now: () => fixedNow,
     })
     try {
       for (let i = 0; i < count; i++) {
         await w.writeEvent({
-          kind,
-          correlationId: `req-${i}`,
+          kind: 'session.activate',
+          correlationId: `req-${i}${padding}`,
         })
       }
     } finally {
@@ -12153,19 +13121,27 @@ describe('verifyJournal', () => {
     }
   }
 
-  test('ok over a clean 1000-event chain (end-to-end, ccsc-5pi.8)', async () => {
+  test('ok over a clean multi-event chain from the real writer (end-to-end, ccsc-5pi.8)', async () => {
+    // verifyJournal reads the whole file and applies the same checks to
+    // every line, so the chain's length exercises no extra code path. The
+    // cost of the old 1,000-event fixture was 1,000 fsyncs, which timed out
+    // on a busy disk (ccsc-8km). Forty events padded to about 4 KiB each
+    // give a file of the same order (~160 KiB) with forty fsyncs.
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(1000)
-    const result = await verifyJournal(logPath)
+    const path = logPath
+    const count = 40
+    await writeN(path, count, `-${'p'.repeat(4096)}`)
+    expect(statSync(path).size).toBeGreaterThan(count * 4096)
+    const result = await verifyJournal(path)
     expect(result.ok).toBe(true)
     if (result.ok) {
-      expect(result.eventsVerified).toBe(1000)
+      expect(result.eventsVerified).toBe(count)
     }
-  }, 15_000)
+  })
 
   test('ok over a small clean chain (3 events)', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3)
+    await writeN(logPath, 3)
     const result = await verifyJournal(logPath)
     expect(result.ok).toBe(true)
     if (result.ok) expect(result.eventsVerified).toBe(3)
@@ -12173,7 +13149,7 @@ describe('verifyJournal', () => {
 
   test('detects a body edit: flipping a byte in entry 42 breaks its hash', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(100)
+    await writeN(logPath, 100)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     const target = lines[41]! // 0-indexed → seq 42 since writer starts at seq 1
@@ -12194,7 +13170,7 @@ describe('verifyJournal', () => {
 
   test('detects a hash-field edit: flipping one char of stored hash breaks verification', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(10)
+    await writeN(logPath, 10)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     // Parse entry 5, swap one hex char in its `hash`, re-serialize.
@@ -12214,7 +13190,7 @@ describe('verifyJournal', () => {
 
   test('detects a prevHash edit: breaks the chain at the next event', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(5)
+    await writeN(logPath, 5)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     // Swap prevHash of entry 3. Entry 3 itself will fail hash-mismatch
@@ -12237,7 +13213,7 @@ describe('verifyJournal', () => {
 
   test('detects a reorder: swapping two lines breaks prevHash continuity', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(5)
+    await writeN(logPath, 5)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     // Swap lines 2 and 3.
@@ -12254,7 +13230,7 @@ describe('verifyJournal', () => {
 
   test('detects seq gap: deleting a middle line breaks monotonicity', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(5)
+    await writeN(logPath, 5)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     // Remove seq=3 entry. The next line has seq=4 but prevHash
@@ -12274,7 +13250,7 @@ describe('verifyJournal', () => {
 
   test('detects head truncation: shearing the seq=1 event is caught by the genesis-seq pin', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(4)
+    await writeN(logPath, 4)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     // Delete the genesis event (seq=1). The surviving prefix (seq=2..4)
@@ -12304,7 +13280,7 @@ describe('verifyJournal', () => {
 
   test('KNOWN LIMITATION (ccsc-x0t.2): v1 head-truncation + renumber + rechain verifies clean (no secret needed)', async () => {
     const { verifyJournal, canonicalJson, sha256Hex } = await import('./journal.ts')
-    await writeN(4) // keyless writer → unsigned v1 events, seq 1..4
+    await writeN(logPath, 4) // keyless writer → unsigned v1 events, seq 1..4
     const events = readFileSync(logPath, 'utf8')
       .split('\n')
       .filter(Boolean)
@@ -12375,13 +13351,13 @@ describe('verifyJournal', () => {
 
   test('pinnedGenesisHash: a clean chain verifies with the correct anchor', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3) // genesis prevHash === stableAnchor (writeN's initialPrevHash)
+    await writeN(logPath, 3) // genesis prevHash === stableAnchor (writeN's initialPrevHash)
     expect((await verifyJournal(logPath, { pinnedGenesisHash: stableAnchor })).ok).toBe(true)
   })
 
   test('pinnedGenesisHash: a wrong anchor fails at genesis', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3)
+    await writeN(logPath, 3)
     const result = await verifyJournal(logPath, { pinnedGenesisHash: 'b'.repeat(64) })
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.break.reason).toMatch(/genesis prevHash does not match/)
@@ -12389,7 +13365,7 @@ describe('verifyJournal', () => {
 
   test('pinnedGenesisHash: DEFEATS the v1 renumber+rechain that x0t.2 documented as residual', async () => {
     const { verifyJournal, canonicalJson, sha256Hex } = await import('./journal.ts')
-    await writeN(4)
+    await writeN(logPath, 4)
     const events = readFileSync(logPath, 'utf8')
       .split('\n')
       .filter(Boolean)
@@ -12416,7 +13392,7 @@ describe('verifyJournal', () => {
 
   test('v2FloorSeq: a v1 event at/after the floor is a downgrade break', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3) // unsigned v1 events, seq 1..3
+    await writeN(logPath, 3) // unsigned v1 events, seq 1..3
     const result = await verifyJournal(logPath, { v2FloorSeq: 2 })
     expect(result.ok).toBe(false)
     if (!result.ok) {
@@ -12427,7 +13403,7 @@ describe('verifyJournal', () => {
 
   test('v2FloorSeq: a floor above every seq leaves a v1 chain valid', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3)
+    await writeN(logPath, 3)
     expect((await verifyJournal(logPath, { v2FloorSeq: 10 })).ok).toBe(true)
   })
 
@@ -12446,7 +13422,7 @@ describe('verifyJournal', () => {
 
   test('parse error: invalid JSON on a middle line is reported with line number', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3)
+    await writeN(logPath, 3)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     lines[1] = 'NOT VALID JSON AT ALL'
@@ -12463,7 +13439,7 @@ describe('verifyJournal', () => {
 
   test('schema rejection: unknown EventKind surfaces as parse/schema error', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(2)
+    await writeN(logPath, 2)
     const content = readFileSync(logPath, 'utf8')
     const lines = content.split('\n').filter(Boolean)
     const parsed = JSON.parse(lines[0]!) as Record<string, unknown>
@@ -12480,7 +13456,7 @@ describe('verifyJournal', () => {
 
   test('tolerates the writer-produced trailing newline', async () => {
     const { verifyJournal } = await import('./journal.ts')
-    await writeN(3)
+    await writeN(logPath, 3)
     // Writer emits `JSON + "\n"` per event, so the file ends with a
     // trailing newline that split('\n') turns into an empty string.
     // The verifier must not flag that tail as structural damage.
@@ -13582,6 +14558,7 @@ describe('Supervisor wiring (ccsc-jqs)', () => {
       deactivate: async () => {},
       clearQuarantine: () => {},
       reapIdle: async () => {},
+      trackWork: () => () => {},
       recoverOnStartup: async () => ({ scanned: 0, requeued: [], orphaned: [] }),
       pendingDeliveries: async () => [],
       drainOutbox: async () => ({ scanned: 0, delivered: [], deadLettered: [], skipped: [] }),
@@ -13956,6 +14933,30 @@ describe('escMrkdwn (lib move)', () => {
   test('passes through unaffected characters', () => {
     expect(escMrkdwn('simple text')).toBe('simple text')
     expect(escMrkdwn('backtick `code`')).toBe('backtick `code`')
+  })
+})
+
+describe('escPermissionDescription (#356)', () => {
+  const notice = "_Description shortened to fit Slack's limit._\n"
+
+  test('escapes a description that fits and adds nothing', () => {
+    expect(escPermissionDescription('Run <b> & exit')).toBe('Run &lt;b&gt; &amp; exit')
+    expect(escPermissionDescription('x'.repeat(2600))).toBe('x'.repeat(2600))
+  })
+  test('shortens a longer one, with the notice first and an ellipsis last', () => {
+    expect(escPermissionDescription('x'.repeat(2601))).toBe(`${notice}${'x'.repeat(2600)}…`)
+  })
+  test('counts escaped characters and never splits an entity', () => {
+    // 1,000 raw characters fit; their 5,000 escaped characters do not.
+    expect(escPermissionDescription('&'.repeat(1000))).toBe(`${notice}${'&amp;'.repeat(520)}…`)
+    expect(escPermissionDescription(`xx${'&'.repeat(1000)}`)).toBe(
+      `${notice}xx${'&amp;'.repeat(519)}…`,
+    )
+  })
+  test('never splits a surrogate pair', () => {
+    expect(escPermissionDescription(`x${'😀'.repeat(1500)}`)).toBe(
+      `${notice}x${'😀'.repeat(1299)}…`,
+    )
   })
 })
 
@@ -19650,5 +20651,472 @@ describe('button-relay hardening details', () => {
     expect(classifyDeliveryError('invalid_blocks_format')).toBe('non-retryable')
     expect(NON_RETRYABLE_SLACK_ERRORS.has('invalid_blocks')).toBe(true)
     expect(NON_RETRYABLE_SLACK_ERRORS.has('invalid_blocks_format')).toBe(true)
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Activity budget (ccsc-ogq.2) — policy-evaluation-flow.md § Activity budget
+// ---------------------------------------------------------------------------
+
+import {
+  ACTIVITY_MAX_CALLS,
+  ACTIVITY_MAX_WINDOW_MS,
+  ACTIVITY_MIN_WINDOW_MS,
+  activityKey,
+  type ToolCall as BudgetToolCall,
+  checkMonotonicity as checkMonotonicityDirect,
+  evaluate as evaluateDirect,
+  parsePolicyRules as parsePolicyRulesDirect,
+  recordActivity,
+} from './policy.ts'
+
+describe('activity budget (ccsc-ogq.2)', () => {
+  const HOUR = 3_600_000
+  const NOW = 10_000_000
+  const call = (tool = 'Bash', channel = 'C0BUDGET1'): BudgetToolCall => ({
+    tool,
+    input: {},
+    inputAvailable: false,
+    sessionKey: { channel, thread: '1.0' },
+    actor: 'claude_process',
+  })
+  const times = (n: number, at = NOW - 1): number[] => Array.from({ length: n }, () => at)
+  const hardSoft = () =>
+    parsePolicyRulesDirect([
+      {
+        id: 'budget-hard',
+        effect: 'deny',
+        reason: 'budget exhausted',
+        match: { minActivity: { calls: 100, windowMs: HOUR } },
+      },
+      {
+        id: 'budget-soft',
+        effect: 'require_approval',
+        match: { minActivity: { calls: 50, windowMs: HOUR } },
+      },
+    ])
+
+  describe('schema', () => {
+    test('minActivity alone satisfies the at-least-one-field check', () => {
+      const [rule] = parsePolicyRulesDirect([
+        {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 1, windowMs: 1000 } },
+        },
+      ])
+      expect(rule!.match.minActivity).toEqual({ calls: 1, windowMs: 1000 })
+    })
+
+    test('accepts the bounds and rejects values outside them', () => {
+      const parse = (minActivity: unknown) => () =>
+        parsePolicyRulesDirect([{ id: 'b', effect: 'deny', reason: 'r', match: { minActivity } }])
+      expect(parse({ calls: ACTIVITY_MAX_CALLS, windowMs: ACTIVITY_MAX_WINDOW_MS })).not.toThrow()
+      expect(parse({ calls: 1, windowMs: ACTIVITY_MIN_WINDOW_MS })).not.toThrow()
+      expect(parse({ calls: 0, windowMs: 1000 })).toThrow()
+      expect(parse({ calls: ACTIVITY_MAX_CALLS + 1, windowMs: 1000 })).toThrow()
+      expect(parse({ calls: 1, windowMs: ACTIVITY_MIN_WINDOW_MS - 1 })).toThrow()
+      expect(parse({ calls: 1, windowMs: ACTIVITY_MAX_WINDOW_MS + 1 })).toThrow()
+      expect(parse({ calls: 1.5, windowMs: 1000 })).toThrow()
+      expect(parse({ calls: 1, windowMs: 1000.5 })).toThrow()
+      expect(parse({ calls: 1, windowMs: 1000, extra: true })).toThrow()
+      expect(parse({ calls: 1 })).toThrow()
+    })
+
+    test('the bounds are 100,000 calls and 1 s to 24 h', () => {
+      expect(ACTIVITY_MAX_CALLS).toBe(100_000)
+      expect(ACTIVITY_MIN_WINDOW_MS).toBe(1_000)
+      expect(ACTIVITY_MAX_WINDOW_MS).toBe(86_400_000)
+    })
+  })
+
+  describe('evaluate()', () => {
+    test('no activity option means no budget rule can match', () => {
+      expect(evaluateDirect(call(), hardSoft(), NOW)).toEqual({ kind: 'allow' })
+      expect(evaluateDirect(call(), hardSoft(), NOW, { activity: new Map() })).toEqual({
+        kind: 'allow',
+      })
+    })
+
+    test('below the soft limit allows; at the soft limit asks; at the hard limit denies', () => {
+      const at = (n: number) =>
+        evaluateDirect(call(), hardSoft(), NOW, {
+          activity: new Map([[activityKey('C0BUDGET1'), times(n)]]),
+        })
+      expect(at(49)).toEqual({ kind: 'allow' })
+      expect(at(50)).toMatchObject({ kind: 'require', rule: 'budget-soft' })
+      expect(at(99)).toMatchObject({ kind: 'require', rule: 'budget-soft' })
+      expect(at(100)).toEqual({ kind: 'deny', rule: 'budget-hard', reason: 'budget exhausted' })
+    })
+
+    test('an approval of the soft rule allows, and never overrides the hard deny', () => {
+      const approvals = new Map([
+        ['budget-soft:C0BUDGET1:1.0', { ttlExpires: NOW + 1000 }],
+        ['budget-hard:C0BUDGET1:1.0', { ttlExpires: NOW + 1000 }],
+      ])
+      const at = (n: number) =>
+        evaluateDirect(call(), hardSoft(), NOW, {
+          approvals,
+          activity: new Map([[activityKey('C0BUDGET1'), times(n)]]),
+        })
+      expect(at(60)).toEqual({ kind: 'allow', rule: 'budget-soft' })
+      expect(at(100)).toMatchObject({ kind: 'deny', rule: 'budget-hard' })
+    })
+
+    test('counts only timestamps in (now - windowMs, now]', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 2, windowMs: 1000 } },
+        },
+      ])
+      const decide = (ts: number[]) =>
+        evaluateDirect(call(), rules, NOW, { activity: new Map([[activityKey('C0BUDGET1'), ts]]) })
+          .kind
+      expect(decide([NOW, NOW - 999])).toBe('deny')
+      expect(decide([NOW, NOW - 1000])).toBe('allow') // the window's open end
+      expect(decide([NOW, NOW + 1])).toBe('allow') // a future stamp is not counted
+      expect(decide([NOW - 500, NOW - 500])).toBe('deny')
+    })
+
+    test('channels are counted separately', () => {
+      const activity = new Map([[activityKey('C0BUDGET1'), times(100)]])
+      expect(evaluateDirect(call('Bash', 'C0BUDGET1'), hardSoft(), NOW, { activity }).kind).toBe(
+        'deny',
+      )
+      expect(evaluateDirect(call('Bash', 'C0OTHER01'), hardSoft(), NOW, { activity }).kind).toBe(
+        'allow',
+      )
+    })
+
+    test('a tool budget counts and stops only that tool', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'bash-budget',
+          effect: 'deny',
+          reason: 'too much Bash',
+          match: { tool: 'Bash', minActivity: { calls: 3, windowMs: HOUR } },
+        },
+      ])
+      const channelOnly = new Map([[activityKey('C0BUDGET1'), times(10)]])
+      expect(evaluateDirect(call('Bash'), rules, NOW, { activity: channelOnly }).kind).toBe('allow')
+      const bash = new Map([[activityKey('C0BUDGET1', 'Bash'), times(3)]])
+      expect(evaluateDirect(call('Bash'), rules, NOW, { activity: bash }).kind).toBe('deny')
+      expect(evaluateDirect(call('Read'), rules, NOW, { activity: bash }).kind).toBe('allow')
+    })
+
+    test('activityKey separates the channel key from each tool key', () => {
+      expect(activityKey('C1')).toBe('C1')
+      expect(activityKey('C1', 'Bash')).toBe('C1\u0000Bash')
+      expect(activityKey('C1', 'Bash')).not.toBe(activityKey('C1Bash'))
+    })
+  })
+
+  describe('recordActivity()', () => {
+    test('with no budget rules the store is cleared and nothing is recorded', () => {
+      const store = new Map([['stale', [1]]])
+      const rules = parsePolicyRulesDirect([
+        { id: 'a', effect: 'auto_approve', match: { tool: 'Read' } },
+      ])
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW)
+      expect(store.size).toBe(0)
+    })
+
+    test('a channel-wide budget records under the channel key only', () => {
+      const store = new Map<string, number[]>()
+      recordActivity(store, hardSoft(), 'C0BUDGET1', 'Bash', NOW)
+      expect([...store.entries()]).toEqual([['C0BUDGET1', [NOW]]])
+    })
+
+    test('a tool budget records under that tool key only, and only for that tool', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'bash-budget',
+          effect: 'deny',
+          reason: 'r',
+          match: { tool: 'Bash', minActivity: { calls: 3, windowMs: HOUR } },
+        },
+      ])
+      const store = new Map<string, number[]>()
+      recordActivity(store, rules, 'C0BUDGET1', 'Read', NOW)
+      expect(store.size).toBe(0)
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW)
+      expect([...store.entries()]).toEqual([[activityKey('C0BUDGET1', 'Bash'), [NOW]]])
+    })
+
+    test('drops timestamps outside the longest window and caps at the largest calls + 1', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'short',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 2, windowMs: 1000 } },
+        },
+        {
+          id: 'long',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 3, windowMs: 5000 } },
+        },
+      ])
+      const store = new Map([['C0BUDGET1', [NOW - 5000, NOW - 4999, NOW - 10]]])
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW)
+      expect(store.get('C0BUDGET1')).toEqual([NOW - 4999, NOW - 10, NOW])
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW + 1)
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW + 2)
+      expect(store.get('C0BUDGET1')).toEqual([NOW - 10, NOW, NOW + 1, NOW + 2])
+    })
+
+    test('quiet channels lose their history once it leaves the window', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 5, windowMs: 1000 } },
+        },
+      ])
+      const store = new Map<string, number[]>()
+      recordActivity(store, rules, 'C0BUSY0001', 'Bash', NOW)
+      recordActivity(store, rules, 'C0QUIET001', 'Bash', NOW)
+      recordActivity(store, rules, 'C0QUIET002', 'Bash', NOW + 500)
+      expect([...store.keys()].sort()).toEqual(['C0BUSY0001', 'C0QUIET001', 'C0QUIET002'])
+      // Only the busy channel keeps talking; the others fall out of the window.
+      recordActivity(store, rules, 'C0BUSY0001', 'Bash', NOW + 1000)
+      expect([...store.keys()].sort()).toEqual(['C0BUSY0001', 'C0QUIET002'])
+      recordActivity(store, rules, 'C0BUSY0001', 'Bash', NOW + 1500)
+      expect([...store.entries()]).toEqual([['C0BUSY0001', [NOW + 1000, NOW + 1500]]])
+    })
+
+    test('a budget scoped to one channel records nothing for other channels', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { channel: 'C0BUDGET1', minActivity: { calls: 5, windowMs: HOUR } },
+        },
+      ])
+      const store = new Map<string, number[]>()
+      recordActivity(store, rules, 'C0OTHER01', 'Bash', NOW)
+      expect(store.size).toBe(0)
+      recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW)
+      expect([...store.entries()]).toEqual([['C0BUDGET1', [NOW]]])
+    })
+
+    test('record then evaluate: the request after the budget is denied', () => {
+      const rules = parsePolicyRulesDirect([
+        {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { minActivity: { calls: 3, windowMs: HOUR } },
+        },
+      ])
+      const store = new Map<string, number[]>()
+      const kinds: string[] = []
+      for (let i = 0; i < 5; i++) {
+        kinds.push(evaluateDirect(call(), rules, NOW + i, { activity: store }).kind)
+        recordActivity(store, rules, 'C0BUDGET1', 'Bash', NOW + i)
+      }
+      expect(kinds).toEqual(['allow', 'allow', 'allow', 'deny', 'deny'])
+    })
+  })
+
+  describe('linters', () => {
+    const budget = (id: string, calls: number, windowMs: number, extra: object = {}) => ({
+      id,
+      effect: 'deny',
+      reason: 'r',
+      match: { minActivity: { calls, windowMs }, ...extra },
+    })
+
+    test('soft listed above hard shadows the hard limit', () => {
+      const rules = parsePolicyRulesDirect([
+        { ...budget('soft', 50, HOUR), effect: 'require_approval', reason: undefined },
+        budget('hard', 100, HOUR),
+      ])
+      expect(detectShadowingDirect(rules).map((w) => [w.later, w.earlier])).toEqual([
+        ['hard', 'soft'],
+      ])
+      expect(detectShadowingDirect(hardSoft())).toEqual([])
+    })
+
+    test('a budget covers a later one only when it is at least as loose', () => {
+      const shadows = (a: object, b: object) =>
+        detectShadowingDirect(parsePolicyRulesDirect([a, b])).length
+      expect(shadows(budget('a', 10, HOUR), budget('b', 10, HOUR))).toBe(1)
+      expect(shadows(budget('a', 10, HOUR), budget('b', 9, HOUR))).toBe(0) // earlier tighter on calls
+      expect(shadows(budget('a', 10, HOUR), budget('b', 10, HOUR + 1))).toBe(0) // earlier window shorter
+      expect(shadows(budget('a', 10, HOUR), budget('b', 20, HOUR - 1))).toBe(1)
+      // An unbudgeted rule covers a budgeted one; a budgeted one never covers an unbudgeted one.
+      expect(
+        shadows(
+          { id: 'a', effect: 'deny', reason: 'r', match: { tool: 'Bash' } },
+          budget('b', 5, HOUR, { tool: 'Bash' }),
+        ),
+      ).toBe(1)
+      expect(
+        shadows(budget('a', 5, HOUR, { tool: 'Bash' }), {
+          id: 'b',
+          effect: 'deny',
+          reason: 'r',
+          match: { tool: 'Bash' },
+        }),
+      ).toBe(0)
+    })
+
+    test('monotonicity: an unbudgeted deny refuses a new budgeted auto_approve, not the reverse', () => {
+      const unbudgetedDeny = parsePolicyRulesDirect([
+        { id: 'deny-bash', effect: 'deny', reason: 'r', match: { tool: 'Bash' } },
+      ])
+      const budgetedAllow = parsePolicyRulesDirect([
+        { id: 'deny-bash', effect: 'deny', reason: 'r', match: { tool: 'Bash' } },
+        {
+          id: 'allow-bash',
+          effect: 'auto_approve',
+          match: { tool: 'Bash', minActivity: { calls: 5, windowMs: HOUR } },
+        },
+      ])
+      expect(checkMonotonicityDirect(unbudgetedDeny, budgetedAllow).map((v) => v.newRule)).toEqual([
+        'allow-bash',
+      ])
+      const budgetedDeny = parsePolicyRulesDirect([budget('deny-bash', 5, HOUR, { tool: 'Bash' })])
+      const plainAllow = parsePolicyRulesDirect([
+        budget('deny-bash', 5, HOUR, { tool: 'Bash' }),
+        { id: 'allow-bash', effect: 'auto_approve', match: { tool: 'Bash' } },
+      ])
+      expect(checkMonotonicityDirect(budgetedDeny, plainAllow)).toEqual([])
+    })
+
+    test('a budget never makes two matches disjoint', () => {
+      expect(
+        matchesIntersect(
+          { tool: 'Bash', minActivity: { calls: 1, windowMs: 1000 } },
+          { tool: 'Bash', minActivity: { calls: 500, windowMs: HOUR } },
+        ),
+      ).toBe(true)
+    })
+  })
+})
+
+// ---------------------------------------------------------------------------
+// scripts/policy-validate.ts — the `policy` skill's validator (ccsc-26pe)
+// ---------------------------------------------------------------------------
+
+describe('policy-validate.ts reports what the server warns about at boot (ccsc-26pe)', () => {
+  function validate(rules: unknown): Record<string, unknown> {
+    const run = Bun.spawnSync([process.execPath, 'scripts/policy-validate.ts', '--stdin'], {
+      cwd: import.meta.dir,
+      stdin: Buffer.from(JSON.stringify(rules)),
+    })
+    return JSON.parse(run.stdout.toString()) as Record<string, unknown>
+  }
+
+  test('a rule with pathPrefix or argEquals is named as unenforceable, with its effective behaviour', () => {
+    const out = validate([
+      { id: 'read-docs', effect: 'auto_approve', match: { tool: 'Read', pathPrefix: '/tmp' } },
+      {
+        id: 'no-pdf',
+        effect: 'deny',
+        reason: 'no',
+        match: { tool: 'Write', argEquals: { mimeType: 'application/pdf' } },
+      },
+    ])
+    expect(out.ok).toBe(true)
+    const unenforceable = out.unenforceable as Array<{
+      ruleId: string
+      predicates: string[]
+      message: string
+    }>
+    expect(unenforceable.map((w) => [w.ruleId, w.predicates])).toEqual([
+      ['read-docs', ['pathPrefix']],
+      ['no-pdf', ['argEquals']],
+    ])
+    expect(unenforceable[0]!.message).toMatch(/SKIPPED/)
+    expect(unenforceable[1]!.message).toMatch(/FAILS SAFE to human approval/)
+  })
+
+  test('rules on tool, channel, actor and minActivity carry no unenforceable warning', () => {
+    const out = validate([
+      { id: 'docs-reads', effect: 'auto_approve', match: { tool: 'Read', channel: 'C0123456789' } },
+      {
+        id: 'budget',
+        effect: 'deny',
+        reason: 'budget',
+        match: { actor: 'claude_process', minActivity: { calls: 5, windowMs: 60000 } },
+      },
+    ])
+    expect(out).toMatchObject({ ok: true, count: 2, unenforceable: [] })
+  })
+})
+
+describe('ccsc-zaa5 — tool calls are tracked as session work', () => {
+  test('toolSessionKey reads chat_id or channel plus thread_ts', () => {
+    expect(toolSessionKey({ chat_id: 'C1', thread_ts: '1.2', text: 'x' })).toEqual({
+      channel: 'C1',
+      thread: '1.2',
+    })
+    expect(toolSessionKey({ channel: 'C2', thread_ts: '3.4' })).toEqual({
+      channel: 'C2',
+      thread: '3.4',
+    })
+    // chat_id wins over channel when both are present
+    expect(toolSessionKey({ chat_id: 'C1', channel: 'C9', thread_ts: '1.2' })?.channel).toBe('C1')
+  })
+
+  test('toolSessionKey returns null without a channel or a thread', () => {
+    expect(toolSessionKey({ chat_id: 'C1' })).toBeNull()
+    expect(toolSessionKey({ chat_id: 'C1', thread_ts: '' })).toBeNull()
+    expect(toolSessionKey({ chat_id: '', thread_ts: '1.2' })).toBeNull()
+    expect(toolSessionKey({ thread_ts: '1.2' })).toBeNull()
+    expect(toolSessionKey({ chat_id: 7, thread_ts: '1.2' })).toBeNull()
+    expect(toolSessionKey({ chat_id: 'C1', thread_ts: 12 })).toBeNull()
+  })
+
+  test('runTracked holds work while fn runs and releases it on success and on throw', async () => {
+    const { runTracked } = require('./supervisor.ts') as typeof import('./supervisor.ts')
+    const events: string[] = []
+    const sup = {
+      trackWork: (k: { channel: string; thread: string }, id: string) => {
+        events.push(`begin ${k.channel}/${k.thread} ${id}`)
+        return () => events.push(`end ${id}`)
+      },
+    } as unknown as import('./supervisor.ts').SessionSupervisor
+    const key = { channel: 'C1', thread: '1.2' }
+    const out = await runTracked(sup, key, 'r1', async () => {
+      events.push('run r1')
+      return 42
+    })
+    expect(out).toBe(42)
+    await expect(
+      runTracked(sup, key, 'r2', async () => {
+        throw new Error('boom')
+      }),
+    ).rejects.toThrow('boom')
+    expect(events).toEqual(['begin C1/1.2 r1', 'run r1', 'end r1', 'begin C1/1.2 r2', 'end r2'])
+  })
+
+  test('runTracked runs fn with no supervisor or no key, and with a supervisor that tracks nothing', async () => {
+    const { runTracked } = require('./supervisor.ts') as typeof import('./supervisor.ts')
+    const none = {
+      trackWork: () => () => {},
+    } as unknown as import('./supervisor.ts').SessionSupervisor
+    expect(await runTracked(null, { channel: 'C', thread: 'T' }, 'a', async () => 1)).toBe(1)
+    expect(await runTracked(none, null, 'b', async () => 2)).toBe(2)
+    expect(await runTracked(none, { channel: 'C', thread: 'T' }, 'c', async () => 3)).toBe(3)
+  })
+
+  test('server.ts runs every tool handler through runTracked keyed by toolSessionKey', () => {
+    // Importing server.ts boots the bridge, so this pins the wiring at the source.
+    const src = readFileSync(join(import.meta.dir, 'server.ts'), 'utf8')
+    const callTool = src.slice(src.indexOf('mcp.setRequestHandler(CallToolRequestSchema'))
+    const body = callTool.slice(0, callTool.indexOf('\n})\n'))
+    expect(body).toMatch(/runTracked\(\s*supervisor,\s*toolSessionKey\(args\)/)
+    expect(body).toMatch(/\(\)\s*=>\s*handler\(args, ctx\)/)
+    expect(body).not.toMatch(/await handler\(args, ctx\)/)
   })
 })

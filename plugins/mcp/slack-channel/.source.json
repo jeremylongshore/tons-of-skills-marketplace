@@ -4,14 +4,14 @@
     "path": ".",
     "branch": "main"
   },
-  "last_sync": "2026-11-14T04:20:39.967Z",
+  "last_sync": "2026-12-26T07:07:22.198Z",
   "author": {
     "name": "Jeremy Longshore",
     "github": "jeremylongshore",
     "email": "jeremy@intentsolutions.io"
   },
-  "license": "MIT",
-  "files_synced": 67,
+  "license": "Apache-2.0",
+  "files_synced": 70,
   "files": [
     ".audit-harness/LICENSE",
     ".audit-harness/README.md",
@@ -62,6 +62,9 @@
     "scripts/audit-key.ts",
     "scripts/crap-score.ts",
     "scripts/policy-validate.ts",
+    "scripts/slack-channel-runtime.LICENSES.txt",
+    "scripts/slack-channel-runtime.mjs",
+    "scripts/slack-channel-runtime.provenance.json",
     "server.test.ts",
     "server.ts",
     "skills/access/SKILL.md",

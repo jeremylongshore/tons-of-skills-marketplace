@@ -10411,7 +10411,7 @@
       "name": "slack-channel",
       "displayName": "slack channel",
       "description": "Two-way Slack channel for Claude Code — chat from Slack DMs and channels via Socket Mode",
-      "version": "0.1.0",
+      "version": "0.14.1",
       "category": "mcp",
       "keywords": [
         "slack",

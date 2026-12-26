@@ -531,9 +531,6 @@ importers:
       '@slack/web-api':
         specifier: 7.15.2
         version: 7.15.2
-      tsx:
-        specifier: ^4.22.4
-        version: 4.22.4
       zod:
         specifier: 4.6.6
         version: 4.6.6
@@ -553,6 +550,9 @@ importers:
       dependency-cruiser:
         specifier: ^17.3.10
         version: 17.4.3
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
       fast-check:
         specifier: ^4.7.0
         version: 4.8.0
@@ -10921,6 +10921,7 @@ snapshots:
       esbuild: 0.28.2
     optionalDependencies:
       fsevents: 2.3.3
+    optional: true
 
   tunnel@0.0.6: {}
 

@@ -1,6 +1,6 @@
 {
   "name": "slack-channel",
-  "version": "0.12.0",
+  "version": "0.14.1",
   "description": "Two-way Slack channel for Claude Code — chat from Slack DMs and channels via Socket Mode",
   "author": {
     "name": "Jeremy Longshore",
@@ -8,14 +8,7 @@
   },
   "repository": "https://github.com/jeremylongshore/claude-code-slack-channel",
   "homepage": "https://jeremylongshore.github.io/claude-code-slack-channel/",
-  "license": "MIT",
-  "keywords": [
-    "slack",
-    "channel",
-    "mcp",
-    "socket-mode",
-    "chatops",
-    "claude-code"
-  ],
+  "license": "Apache-2.0",
+  "keywords": ["slack", "channel", "mcp", "socket-mode", "chatops", "claude-code"],
   "commands": []
 }

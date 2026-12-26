@@ -37,8 +37,8 @@
  */
 
 import { createHash } from 'node:crypto'
-import { chunkText } from './lib.ts'
 import type { JournalWriter } from './journal.ts'
+import { chunkText } from './lib.ts'
 
 // ---------------------------------------------------------------------------
 // Defaults
@@ -209,9 +209,8 @@ export async function streamReply(
     kind: 'gate.outbound.allow',
     outcome: 'allow',
     actor: 'claude_process',
-    sessionKey: opts.threadTs !== undefined
-      ? { channel: opts.channel, thread: opts.threadTs }
-      : undefined,
+    sessionKey:
+      opts.threadTs !== undefined ? { channel: opts.channel, thread: opts.threadTs } : undefined,
     input: {
       stream: true,
       full_text_hash: committedHash,
@@ -301,9 +300,7 @@ async function finalizeJournal(
       outcome: outcome === 'allow' ? 'allow' : 'deny',
       actor: 'claude_process',
       sessionKey:
-        opts.threadTs !== undefined
-          ? { channel: opts.channel, thread: opts.threadTs }
-          : undefined,
+        opts.threadTs !== undefined ? { channel: opts.channel, thread: opts.threadTs } : undefined,
       input: {
         ts,
         chunks_sent: chunksSent,

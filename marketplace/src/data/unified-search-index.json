@@ -13663,7 +13663,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "0.1.0",
+      "version": "0.14.1",
       "isFeatured": true,
       "isNew": false,
       "badges": [],
@@ -42399,7 +42399,7 @@
         "Bash(date:*)"
       ],
       "compatibleWith": [],
-      "version": "1.1.0",
+      "version": "1.1.1",
       "parentPlugin": {
         "name": "slack-channel",
         "category": "mcp"

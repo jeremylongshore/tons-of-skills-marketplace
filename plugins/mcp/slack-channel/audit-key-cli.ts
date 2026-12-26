@@ -314,8 +314,7 @@ export async function auditKeyRotate(
     return {
       kind: 'error',
       code: 1,
-      message:
-        `No current key at ${opts.keyPath} to rotate. Run \`ccsc audit-key init\` first.`,
+      message: `No current key at ${opts.keyPath} to rotate. Run \`ccsc audit-key init\` first.`,
     }
   }
 
