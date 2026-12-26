@@ -77,28 +77,28 @@ Across **378 published packages** in the [claude-code-plugins](https://www.npmjs
 
 | Window        | All packages | Established (>30d) |
 | ------------- | -----------: | -----------------: |
-| Last 24 hours |        1,913 |              1,913 |
-| Last 7 days   |       15,825 |             15,825 |
-| Last 30 days  |       58,643 |             58,643 |
+| Last 24 hours |        2,032 |              2,032 |
+| Last 7 days   |       14,510 |             14,510 |
+| Last 30 days  |       60,521 |             60,521 |
 
 <sub>"Established" excludes packages first published within the last 30 days, so a bulk-publish event doesn't dominate the headline.</sub>
 
 **Top 10 by last 30 days:**
 
-| #   | Package                                                                                                                            | Last 30d |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------- | -------: |
-| 1   | [`@intentsolutionsio/mempool-analyzer`](https://www.npmjs.com/package/@intentsolutionsio/mempool-analyzer)                         |    5,186 |
-| 2   | [`@intentsolutionsio/elevenlabs-pack`](https://www.npmjs.com/package/@intentsolutionsio/elevenlabs-pack)                           |    2,068 |
-| 3   | [`@intentsolutionsio/claude-pack`](https://www.npmjs.com/package/@intentsolutionsio/claude-pack)                                   |    1,695 |
-| 4   | [`@intentsolutionsio/openrouter-pack`](https://www.npmjs.com/package/@intentsolutionsio/openrouter-pack)                           |    1,628 |
-| 5   | [`@intentsolutionsio/arbitrage-opportunity-finder`](https://www.npmjs.com/package/@intentsolutionsio/arbitrage-opportunity-finder) |    1,393 |
-| 6   | [`@intentsolutionsio/jeremy-vertex-ai`](https://www.npmjs.com/package/@intentsolutionsio/jeremy-vertex-ai)                         |    1,375 |
-| 7   | [`@intentsolutionsio/flash-loan-simulator`](https://www.npmjs.com/package/@intentsolutionsio/flash-loan-simulator)                 |    1,243 |
-| 8   | [`@intentsolutionsio/langchain-py-pack`](https://www.npmjs.com/package/@intentsolutionsio/langchain-py-pack)                       |      898 |
-| 9   | [`@intentsolutionsio/cohere-pack`](https://www.npmjs.com/package/@intentsolutionsio/cohere-pack)                                   |      660 |
-| 10  | [`@intentsolutionsio/retellai-pack`](https://www.npmjs.com/package/@intentsolutionsio/retellai-pack)                               |      655 |
+| #   | Package                                                                                                                                      | Last 30d |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------: |
+| 1   | [`@intentsolutionsio/mempool-analyzer`](https://www.npmjs.com/package/@intentsolutionsio/mempool-analyzer)                                   |    5,118 |
+| 2   | [`@intentsolutionsio/elevenlabs-pack`](https://www.npmjs.com/package/@intentsolutionsio/elevenlabs-pack)                                     |    2,572 |
+| 3   | [`@intentsolutionsio/openrouter-pack`](https://www.npmjs.com/package/@intentsolutionsio/openrouter-pack)                                     |    1,834 |
+| 4   | [`@intentsolutionsio/claude-pack`](https://www.npmjs.com/package/@intentsolutionsio/claude-pack)                                             |    1,699 |
+| 5   | [`@intentsolutionsio/arbitrage-opportunity-finder`](https://www.npmjs.com/package/@intentsolutionsio/arbitrage-opportunity-finder)           |    1,404 |
+| 6   | [`@intentsolutionsio/jeremy-vertex-ai`](https://www.npmjs.com/package/@intentsolutionsio/jeremy-vertex-ai)                                   |    1,384 |
+| 7   | [`@intentsolutionsio/flash-loan-simulator`](https://www.npmjs.com/package/@intentsolutionsio/flash-loan-simulator)                           |    1,259 |
+| 8   | [`@intentsolutionsio/langchain-py-pack`](https://www.npmjs.com/package/@intentsolutionsio/langchain-py-pack)                                 |      895 |
+| 9   | [`@intentsolutionsio/retellai-pack`](https://www.npmjs.com/package/@intentsolutionsio/retellai-pack)                                         |      734 |
+| 10  | [`@intentsolutionsio/003-jeremy-vertex-ai-media-master`](https://www.npmjs.com/package/@intentsolutionsio/003-jeremy-vertex-ai-media-master) |      690 |
 
-<sub>Last refreshed 2026-12-23T00:54:48.897Z.</sub>
+<sub>Last refreshed 2026-12-26T00:54:25.421Z.</sub>
 
 <!-- NPM-STATS:END -->
 
