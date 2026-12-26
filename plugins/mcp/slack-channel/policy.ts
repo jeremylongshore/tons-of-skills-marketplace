@@ -31,7 +31,7 @@ import { canonicalJson } from './journal.ts'
  *  refinement below rejects match specs that constrain zero fields (a
  *  rule that matches everything is almost always a bug).
  *
- *  - `tool`       — exact MCP tool name, e.g. "upload_file".
+ *  - `tool`       — exact tool name as Claude Code sends it, e.g. "Bash".
  *  - `pathPrefix` — canonicalized via realpath by evaluate() (29-A.4);
  *                   the value stored here is the pre-resolve literal.
  *  - `channel`    — Slack channel ID, e.g. "C0123456789".
@@ -46,6 +46,12 @@ import { canonicalJson } from './journal.ts'
  *  - `argEquals`  — subset equality on validated MCP input args. Keys
  *                   are compared against the top-level input object;
  *                   every listed key must equal the listed value.
+ *  - `minActivity` — activity budget (ccsc-ogq.2): matches once the call's
+ *                   channel has had at least `calls` earlier permission
+ *                   requests in the last `windowMs` (only requests for
+ *                   `tool` when the rule names one). Counts come from
+ *                   `EvaluateOptions.activity`; see
+ *                   policy-evaluation-flow.md § Activity budget.
  *  - `tier`       — provenance of the rule. Schema-only in this PR
  *                   (ccsc-4g8): the field is parsed and stored, and
  *                   `detectShadowing()` uses it for cross-tier
@@ -56,6 +62,11 @@ import { canonicalJson } from './journal.ts'
  *                   existing access.json files loading unchanged.
  */
 export const PolicyTier = z.enum(['default', 'workspace', 'user', 'admin'])
+
+/** Bounds on a `minActivity` budget (ccsc-ogq.2). */
+export const ACTIVITY_MAX_CALLS = 100_000
+export const ACTIVITY_MIN_WINDOW_MS = 1_000
+export const ACTIVITY_MAX_WINDOW_MS = 24 * 60 * 60 * 1000
 export type PolicyTier = z.infer<typeof PolicyTier>
 
 export const MatchSpec = z
@@ -72,10 +83,18 @@ export const MatchSpec = z
       .optional(),
     actor: z.enum(['session_owner', 'claude_process']).optional(),
     argEquals: z.record(z.string(), z.unknown()).optional(),
+    minActivity: z
+      .object({
+        calls: z.number().int().min(1).max(ACTIVITY_MAX_CALLS),
+        windowMs: z.number().int().min(ACTIVITY_MIN_WINDOW_MS).max(ACTIVITY_MAX_WINDOW_MS),
+      })
+      .strict()
+      .optional(),
     tier: PolicyTier.optional(),
   })
   .refine(
     (m) =>
+      m.minActivity !== undefined ||
       m.tool !== undefined ||
       m.pathPrefix !== undefined ||
       m.channel !== undefined ||
@@ -378,10 +397,14 @@ export function approvalKey(
 }
 
 /** Set of tools for which an unmatched call defaults to deny-by-omission
- *  (rather than the blanket allow for everything else). Mutation of
- *  external state goes here; read-only tools do not — see
- *  policy-evaluation-flow.md §107-117. */
-export const DEFAULT_REQUIRE_AUTHORED_POLICY: ReadonlySet<string> = new Set(['upload_file'])
+ *  (rather than the blanket allow for everything else). Empty in production
+ *  (ccsc-7l4): the only production caller is the permission relay, where an
+ *  unmatched call already goes to a human approver, and deny-by-omission
+ *  would turn that prompt into a deny no human can override. Callers that
+ *  want the stricter default pass their own set in
+ *  `EvaluateOptions.requireAuthoredPolicy`. See policy-evaluation-flow.md
+ *  § "Why not deny-by-default for all?". */
+export const DEFAULT_REQUIRE_AUTHORED_POLICY: ReadonlySet<string> = new Set()
 
 export interface EvaluateOptions {
   /** (rule, session) → approval window. An entry with `ttlExpires > now`
@@ -390,6 +413,95 @@ export interface EvaluateOptions {
   approvals?: ReadonlyMap<ApprovalKey, { ttlExpires: number }>
   /** Tools that require an authored rule; unmatched calls return deny. */
   requireAuthoredPolicy?: ReadonlySet<string>
+  /** Activity budget input (ccsc-ogq.2). `activityKey(channel)` → epoch-ms
+   *  timestamps of every earlier permission request in the channel;
+   *  `activityKey(channel, tool)` → those for one tool. Written by
+   *  `recordActivity()` in the caller, never by `evaluate()`. Absent means
+   *  every count is zero, so no `minActivity` rule can match. */
+  activity?: ReadonlyMap<string, readonly number[]>
+}
+
+/** Key into the activity map: the channel alone, or (channel, tool). The
+ *  NUL separator cannot appear in a Slack channel ID. */
+export function activityKey(channel: string, tool?: string): string {
+  return tool === undefined ? channel : `${channel}\u0000${tool}`
+}
+
+/** Timestamps in `(now - windowMs, now]`. */
+function countActivity(
+  timestamps: readonly number[] | undefined,
+  now: number,
+  windowMs: number,
+): number {
+  if (timestamps === undefined) return 0
+  let n = 0
+  for (const at of timestamps) {
+    if (at > now - windowMs && at <= now) n++
+  }
+  return n
+}
+
+/** Does the call's channel meet the rule's activity budget? */
+function activityMet(
+  match: MatchSpec,
+  call: ToolCall,
+  activity: ReadonlyMap<string, readonly number[]> | undefined,
+  now: number,
+): boolean {
+  const budget = match.minActivity
+  if (budget === undefined) return true
+  const key = activityKey(call.sessionKey.channel, match.tool)
+  return countActivity(activity?.get(key), now, budget.windowMs) >= budget.calls
+}
+
+/** Record one permission request for the activity budget (ccsc-ogq.2).
+ *  Call after every `evaluate()` on the permission relay, whatever the
+ *  decision. Mutates `store`:
+ *    - drops timestamps outside the longest window from EVERY key, and
+ *      deletes keys left empty, so channels that go quiet do not keep
+ *      history;
+ *    - appends `now` under `activityKey(channel)` when a channel-wide budget
+ *      reads this channel, and under `activityKey(channel, tool)` when a
+ *      budget for `tool` reads it (a budget scoped to another channel does
+ *      not);
+ *    - caps each list at the largest `calls` that reads it, plus one.
+ *  With no budget rules the store is cleared, so memory is bounded by the
+ *  policy, not by traffic. */
+export function recordActivity(
+  store: Map<string, number[]>,
+  rules: readonly PolicyRule[],
+  channel: string,
+  tool: string,
+  now: number,
+): void {
+  let maxWindowMs = 0
+  let channelCap = 0
+  let toolCap = 0
+  for (const rule of rules) {
+    const budget = rule.match.minActivity
+    if (budget === undefined) continue
+    maxWindowMs = Math.max(maxWindowMs, budget.windowMs)
+    if (rule.match.channel !== undefined && rule.match.channel !== channel) continue
+    if (rule.match.tool === undefined) channelCap = Math.max(channelCap, budget.calls + 1)
+    else if (rule.match.tool === tool) toolCap = Math.max(toolCap, budget.calls + 1)
+  }
+  if (maxWindowMs === 0) {
+    store.clear()
+    return
+  }
+  for (const [key, stamps] of store) {
+    const kept = stamps.filter((at) => at > now - maxWindowMs)
+    if (kept.length === 0) store.delete(key)
+    else store.set(key, kept)
+  }
+  if (channelCap > 0) appendCapped(store, activityKey(channel), now, channelCap)
+  if (toolCap > 0) appendCapped(store, activityKey(channel, tool), now, toolCap)
+}
+
+function appendCapped(store: Map<string, number[]>, key: string, now: number, cap: number): void {
+  const stamps = store.get(key) ?? []
+  stamps.push(now)
+  store.set(key, stamps.slice(-cap))
 }
 
 /** Pure evaluator. Walks `rules` in authored order and returns on the
@@ -461,7 +573,7 @@ export function evaluate(
     for (const rule of rules) {
       if (effectiveTier(rule) !== tier) continue
 
-      const outcome = matchApplies(rule.match, call)
+      const outcome = matchApplies(rule.match, call, opts.activity, now)
       if (outcome === 'no_match') continue
 
       if (outcome === 'indeterminate') {
@@ -556,11 +668,18 @@ type MatchOutcome = 'match' | 'no_match' | 'indeterminate'
  *  `argEquals` yields `'indeterminate'` instead of the pre-x0t.5 fail-open
  *  `false`. When input IS available (the default), the tri-state collapses
  *  to the original boolean and behavior is byte-for-byte unchanged. */
-function matchApplies(match: MatchSpec, call: ToolCall): MatchOutcome {
+function matchApplies(
+  match: MatchSpec,
+  call: ToolCall,
+  activity: ReadonlyMap<string, readonly number[]> | undefined,
+  now: number,
+): MatchOutcome {
   if (match.tool !== undefined && match.tool !== call.tool) return 'no_match'
   if (match.channel !== undefined && match.channel !== call.sessionKey.channel) return 'no_match'
   if (match.thread_ts !== undefined && match.thread_ts !== call.sessionKey.thread) return 'no_match'
   if (match.actor !== undefined && match.actor !== call.actor) return 'no_match'
+  // The activity budget is enforceable: counts never depend on tool input.
+  if (!activityMet(match, call, activity, now)) return 'no_match'
 
   // Enforceable fields all matched. Input-dependent predicates come next;
   // they are unevaluable at a call site that carries no structured input.
@@ -767,6 +886,16 @@ function matchSubsetOrEqual(outer: MatchSpec, inner: MatchSpec): boolean {
   // this closes the same gap in the subset/monotonicity linters.
   if (outer.thread_ts !== undefined && outer.thread_ts !== inner.thread_ts) return false
   if (outer.actor !== undefined && outer.actor !== inner.actor) return false
+  // minActivity (ccsc-ogq.2): a budgeted outer covers an inner only when the
+  // inner is budgeted at least as tightly. Any count that reaches
+  // inner.calls in inner's (shorter) window reaches outer.calls in outer's
+  // (longer) one. The tool check above keeps this sound: an outer with no
+  // tool counts a superset of an inner's tool-scoped requests.
+  if (outer.minActivity !== undefined) {
+    if (inner.minActivity === undefined) return false
+    if (outer.minActivity.calls > inner.minActivity.calls) return false
+    if (outer.minActivity.windowMs < inner.minActivity.windowMs) return false
+  }
 
   if (outer.pathPrefix !== undefined) {
     if (inner.pathPrefix === undefined) return false
@@ -807,6 +936,8 @@ function matchSubsetOrEqual(outer: MatchSpec, inner: MatchSpec): boolean {
  *    - `argEquals`: the conjunction is the union of both keys with the
  *      union of the value constraints. They overlap unless they
  *      disagree on a shared key (same key, different required value).
+ *    - `minActivity`: excluded. Activity counts can satisfy any two
+ *      budgets at once, so a budget never makes two matches disjoint.
  *    - `tier`: intentionally excluded from intersection (tier is
  *      provenance, not call-space identity — two rules in different
  *      tiers CAN match the same call, that's the whole point of the

@@ -10108,7 +10108,7 @@
       "name": "slack-channel",
       "source": "./plugins/mcp/slack-channel",
       "description": "Two-way Slack channel for Claude Code — chat from Slack DMs and channels via Socket Mode",
-      "version": "0.1.0",
+      "version": "0.14.1",
       "category": "mcp",
       "keywords": [
         "slack",
@@ -10124,13 +10124,13 @@
       },
       "repository": "https://github.com/jeremylongshore/claude-code-slack-channel",
       "homepage": "https://tonsofskills.com",
-      "license": "MIT",
+      "license": "Apache-2.0",
       "featured": true,
       "pricing": "free",
       "external_sync": true,
-      "mcpTools": 5,
+      "mcpTools": 8,
       "components": {
-        "skills": 2
+        "skills": 4
       },
       "verification": {
         "score": 96,

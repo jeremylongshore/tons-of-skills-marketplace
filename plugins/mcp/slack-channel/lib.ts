@@ -9,7 +9,16 @@
  */
 
 import { randomBytes } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { chmod, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { basename, join, resolve, sep } from 'node:path'
 import { z } from 'zod'
@@ -108,6 +117,14 @@ export interface ChannelPolicy {
    *  not share context/ownership. Absent or false → one shared session per
    *  (channel, thread) (the default; behavior unchanged). */
   perUserSessions?: boolean
+  /** Code snippets (ccsc-2kw). When set, a `reply` moves each fenced code
+   *  block whose language tag is in `CODE_SNIPPET_EXTENSIONS` and whose body
+   *  has at least `minLines` lines out of the message text and posts it as a
+   *  Slack snippet (syntax-highlighted file) in the same thread. Absent or
+   *  invalid → off: replies are sent exactly as written. Validated by
+   *  `codeSnippetMinLines()`. See 000-docs/THREAT-MODEL.md § Outbound code
+   *  snippets. */
+  codeSnippets?: { minLines: number }
 }
 
 export interface PendingEntry {
@@ -132,8 +149,9 @@ export interface Access {
    *  so lib.ts stays decoupled from policy.ts — server.ts calls
    *  `parsePolicyRules()` to produce a validated `PolicyRule[]` at
    *  boot. A missing or empty field means "no authored rules"; the
-   *  evaluator applies its defaults (allow for most tools, deny for
-   *  tools listed in `requireAuthoredPolicy`). Shape is documented in
+   *  evaluator applies its default: allow, which the permission relay
+   *  routes to a human (`requireAuthoredPolicy` is empty in production,
+   *  ccsc-7l4). Shape is documented in
    *  ACCESS.md §Policy rules. */
   policy?: readonly unknown[]
 }
@@ -320,6 +338,12 @@ export interface DeliveryObligation {
    *  re-guard (unlike `upload`, whose bytes can change on disk). Additive +
    *  optional — text-only obligations and older records are unchanged. */
   blocks?: Array<Record<string, unknown>>
+  /** ccsc-2kw — code-snippet obligation. When present, this obligation uploads
+   *  `snippet.content` (in-memory reply text, never a path) as a Slack snippet
+   *  named `snippet.filename`; `payload` is unused. The content is fixed at
+   *  record time; the send re-runs the secret-value guard on it anyway.
+   *  Additive + optional, so older records are unchanged. */
+  snippet?: { content: string; filename: string }
 }
 
 /** How the delivery poller (ccsc-o7x.2.2) treats a failed send. `retryable`
@@ -672,6 +696,8 @@ export const SessionSchema = z
               .strict()
               .optional(),
             uploadedFileId: z.string().optional(),
+            // ccsc-2kw — optional in-memory code-snippet upload.
+            snippet: z.object({ content: z.string(), filename: z.string() }).strict().optional(),
             // Optional Block Kit blocks for a rich-layout reply. Optional so
             // text obligations + older records validate.
             blocks: z.array(z.record(z.string(), z.unknown())).optional(),
@@ -1681,6 +1707,20 @@ export function assertNoSecretValues(payload: string, secretValues: ReadonlySet<
  * (top-level channel post) collapses to the empty string slot — it
  * is its OWN delivery slot, distinct from any threaded reply.
  */
+/** The session a tool call acts on, read from its arguments (ccsc-zaa5): the
+ *  channel from `chat_id` (or `channel`, as `fetch_messages` names it) and the
+ *  thread from `thread_ts`. Returns `null` when either is missing or empty, so a
+ *  call that names no thread is never attributed to a session. The key has no
+ *  `user`, so on a channel with per-user sessions it matches no live handle and
+ *  the call goes untracked. */
+export function toolSessionKey(args: Record<string, unknown>): SessionKey | null {
+  const channel = typeof args.chat_id === 'string' ? args.chat_id : args.channel
+  const thread = args.thread_ts
+  if (typeof channel !== 'string' || channel === '') return null
+  if (typeof thread !== 'string' || thread === '') return null
+  return { channel, thread }
+}
+
 export function deliveredThreadKey(channel: string, threadTs: string | undefined): string {
   return `${channel}\0${threadTs ?? ''}`
 }
@@ -1778,6 +1818,140 @@ export function isSlackFileUrl(url: unknown): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// Code snippets (ccsc-2kw) — 000-docs/THREAT-MODEL.md § Outbound code snippets
+// ---------------------------------------------------------------------------
+
+/** Fence language tag (lower-cased) → snippet file extension. Only these tags
+ *  move out of a reply; any other tag stays inline. The extension, never the
+ *  tag text, reaches the filename, so a tag cannot smuggle a path or a secret
+ *  into a file name. A Map (not an object) so tags like `constructor` or
+ *  `__proto__` cannot hit a prototype key. */
+export const CODE_SNIPPET_EXTENSIONS: ReadonlyMap<string, string> = new Map([
+  ['python', 'py'],
+  ['py', 'py'],
+  ['typescript', 'ts'],
+  ['ts', 'ts'],
+  ['javascript', 'js'],
+  ['js', 'js'],
+  ['bash', 'sh'],
+  ['sh', 'sh'],
+  ['shell', 'sh'],
+  ['json', 'json'],
+  ['yaml', 'yaml'],
+  ['yml', 'yaml'],
+  ['go', 'go'],
+  ['rust', 'rs'],
+  ['rs', 'rs'],
+  ['sql', 'sql'],
+  ['java', 'java'],
+  ['ruby', 'rb'],
+  ['rb', 'rb'],
+  ['diff', 'diff'],
+  ['html', 'html'],
+  ['css', 'css'],
+  ['c', 'c'],
+  ['cpp', 'cpp'],
+  ['csharp', 'cs'],
+  ['kotlin', 'kt'],
+  ['swift', 'swift'],
+])
+
+/** Bounds on `ChannelPolicy.codeSnippets.minLines`. */
+export const CODE_SNIPPET_MIN_LINES_FLOOR = 1
+export const CODE_SNIPPET_MIN_LINES_CEILING = 1000
+
+/** One fenced block moved out of a reply. `filename` is `snippet-<n>.<ext>`. */
+export interface CodeSnippet {
+  language: string
+  ext: string
+  content: string
+  filename: string
+}
+
+/** The channel's snippet threshold, or `undefined` when snippets are off.
+ *  Fail-safe: a missing policy, a missing field, or a `minLines` that is not
+ *  an integer in [CODE_SNIPPET_MIN_LINES_FLOOR, CODE_SNIPPET_MIN_LINES_CEILING]
+ *  all mean off, so a malformed access.json sends replies exactly as written. */
+export function codeSnippetMinLines(policy: ChannelPolicy | undefined): number | undefined {
+  const minLines = policy?.codeSnippets?.minLines
+  if (typeof minLines !== 'number' || !Number.isInteger(minLines)) return undefined
+  if (minLines < CODE_SNIPPET_MIN_LINES_FLOOR || minLines > CODE_SNIPPET_MIN_LINES_CEILING) {
+    return undefined
+  }
+  return minLines
+}
+
+// Any opening fence, as CommonMark reads one: three backticks and an info
+// string with no backtick in it. Matching every opener (not only the
+// allowlisted shapes) matters: an opener we skipped would leave its closing
+// fence to be misread as a new opener, which swallows the next block.
+const FENCE_OPEN_RE = /^```([^`]*)$/
+const FENCE_CLOSE_RE = /^```[ \t]*$/
+
+/** Split a reply into inline text and code snippets (ccsc-2kw). A fenced block
+ *  moves out when its language tag (case-insensitive) is in
+ *  `CODE_SNIPPET_EXTENSIONS` and its body has at least `minLines` lines; it is
+ *  replaced by one placeholder line, `[code: snippet-<n>.<ext>, attached below]`.
+ *  Untagged, unknown-tag, short and unclosed blocks stay inline unchanged.
+ *  `minLines` undefined → no change. Pure: no I/O. */
+export function extractCodeSnippets(
+  text: string,
+  minLines: number | undefined,
+): { text: string; snippets: CodeSnippet[] } {
+  if (minLines === undefined) return { text, snippets: [] }
+  const lines = text.split('\n')
+  const out: string[] = []
+  const snippets: CodeSnippet[] = []
+  let i = 0
+  while (i < lines.length) {
+    const open = FENCE_OPEN_RE.exec(lines[i]!)
+    const close = open === null ? -1 : findFenceClose(lines, i + 1)
+    if (open === null || close === -1) {
+      out.push(lines[i]!)
+      i++
+      continue
+    }
+    const body = lines.slice(i + 1, close)
+    // Only a bare tag is eligible: an info string with anything after the
+    // tag (`python title="x"`) stays inline, because its key is not in the map.
+    const language = open[1]!.trim().toLowerCase()
+    const ext = CODE_SNIPPET_EXTENSIONS.get(language)
+    if (ext === undefined || body.length < minLines) {
+      out.push(...lines.slice(i, close + 1))
+    } else {
+      const filename = `snippet-${snippets.length + 1}.${ext}`
+      snippets.push({ language, ext, content: `${body.join('\n')}\n`, filename })
+      out.push(`[code: ${filename}, attached below]`)
+    }
+    i = close + 1
+  }
+  return { text: out.join('\n'), snippets }
+}
+
+/** The reply tool's snippet routing (ccsc-2kw): split `text` with the
+ *  channel's `codeSnippets` threshold, or return it unchanged when the channel
+ *  did not opt in or the reply carries Block Kit `blocks` (its text is then the
+ *  notification fallback, not what Slack renders). The caller runs the
+ *  outbound gate and the secret guard over the full text first. */
+export function splitReplyCodeSnippets(
+  access: Access,
+  channelId: string,
+  text: string,
+  hasBlocks: boolean,
+): { text: string; snippets: CodeSnippet[] } {
+  const minLines = hasBlocks ? undefined : codeSnippetMinLines(getChannelPolicy(access, channelId))
+  return extractCodeSnippets(text, minLines)
+}
+
+/** Index of the closing fence after `from`, or -1 when the block is unclosed. */
+function findFenceClose(lines: readonly string[], from: number): number {
+  for (let j = from; j < lines.length; j++) {
+    if (FENCE_CLOSE_RE.test(lines[j]!)) return j
+  }
+  return -1
+}
+
+// ---------------------------------------------------------------------------
 // Text chunking
 // ---------------------------------------------------------------------------
 
@@ -1811,6 +1985,35 @@ export function chunkText(text: string, limit: number, mode: 'length' | 'newline
 
 export function sanitizeFilename(name: string): string {
   return name.replace(/[[\]\n\r;]/g, '_').replace(/\.\./g, '_')
+}
+
+// ---------------------------------------------------------------------------
+// Private state files (ccsc-sece.1)
+// ---------------------------------------------------------------------------
+
+/** Mode for every directory under the state directory: owner only. */
+export const PRIVATE_DIR_MODE = 0o700
+/** Mode for every file written under the state directory: owner read/write. */
+export const PRIVATE_FILE_MODE = 0o600
+
+/** Create `dir` and any missing parents as owner-only directories, and
+ *  tighten `dir` itself to `0o700` when it already exists with wider bits.
+ *
+ *  `mkdirSync`'s `mode` only applies to directories it creates, and a state
+ *  directory left from an older release was created with the default mode
+ *  (usually `0o755`), so the explicit `chmodSync` is what fixes existing
+ *  installs. Pre-existing parents are left alone: they are the operator's. */
+export function ensurePrivateDir(dir: string): void {
+  mkdirSync(dir, { recursive: true, mode: PRIVATE_DIR_MODE })
+  chmodSync(dir, PRIVATE_DIR_MODE)
+}
+
+/** Write `data` to `path` readable only by its owner. The `mode` option only
+ *  applies when the file is created, so an overwrite of a file left with wider
+ *  bits is followed by an explicit `chmodSync`. */
+export function writePrivateFile(path: string, data: Uint8Array | string): void {
+  writeFileSync(path, data, { mode: PRIVATE_FILE_MODE })
+  chmodSync(path, PRIVATE_FILE_MODE)
 }
 
 /**
@@ -2174,6 +2377,14 @@ export function stripBotMention(text: string, botUserId: string): string {
 /** How long a seen (channel, ts) pair stays in the dedup cache. */
 export const EVENT_DEDUP_TTL_MS = 60_000
 
+/** Most entries the dedup cache holds (GH #11). Slack's Events API allows
+ *  30,000 events per workspace per hour, about 500 a minute, so one 60 s
+ *  TTL window holds about 500 at the sustained limit. 2,000 leaves four times
+ *  that for bursts. Past the cap the oldest entry is evicted: the worst case
+ *  is a late redelivery of that event being handled twice, which is what
+ *  happened before the cache existed. */
+export const EVENT_DEDUP_MAX_ENTRIES = 2_000
+
 /**
  * Detect and record a duplicate Slack event.
  *
@@ -2189,12 +2400,24 @@ export const EVENT_DEDUP_TTL_MS = 60_000
  * event was already recorded within the window (caller should skip).
  * Events without both channel and ts can't be deduped and are treated as
  * first-time (returns false).
+ *
+ * Bounded at `maxEntries` (GH #11): when a new key arrives and the cache is
+ * full, the oldest entry is evicted first. A Map iterates in insertion order,
+ * so the first key is the oldest. Three things in #11 are deliberately not
+ * done, because none bites at this cap:
+ *   - The prune stays a full O(n) pass. n is at most `maxEntries`.
+ *   - The key stays (channel, ts), not (team, channel, ts). One process
+ *     serves one workspace; add team_id if that ever changes.
+ *   - The TTL stays 60 s, not Slack's 5-minute retry window. The main
+ *     duplicate source is the message + app_mention double subscription,
+ *     which arrives within seconds.
  */
 export function isDuplicateEvent(
   event: Record<string, unknown>,
   seen: Map<string, number>,
   now: number,
   ttlMs: number,
+  maxEntries: number = EVENT_DEDUP_MAX_ENTRIES,
 ): boolean {
   // Prune expired on every check. Cheap in practice — TTL is short and
   // the Map only holds a few minutes of event history.
@@ -2211,6 +2434,11 @@ export function isDuplicateEvent(
   const key = `${channel}:${ts}`
   if (seen.has(key)) return true
 
+  while (seen.size >= maxEntries) {
+    const oldest = seen.keys().next().value
+    if (oldest === undefined) break
+    seen.delete(oldest)
+  }
   seen.set(key, now + ttlMs)
   return false
 }
@@ -2453,6 +2681,26 @@ export function recordApprovalVote(
  *  controlled strings like tool names or policy reasons. Pure. */
 export function escMrkdwn(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+/** Most description characters a permission prompt shows, counted after
+ *  escaping. Slack rejects a section over 3,000 characters; the rest is room
+ *  for the tool name, the shortened notice and the approval progress line. */
+const PERMISSION_DESC_MAX = 2600
+
+/** Escape a tool description for a permission prompt and shorten it to fit
+ *  Slack's section limit. The notice comes first, so the approver sees it even
+ *  if Slack folds the end of a long section behind "See more". Pure. */
+export function escPermissionDescription(description: string): string {
+  const escaped = escMrkdwn(description)
+  if (escaped.length <= PERMISSION_DESC_MAX) return escaped
+  let shown = ''
+  for (const char of description) {
+    const next = shown + escMrkdwn(char)
+    if (next.length > PERMISSION_DESC_MAX) break
+    shown = next
+  }
+  return `_Description shortened to fit Slack's limit._\n${shown}…`
 }
 
 // ---------------------------------------------------------------------------

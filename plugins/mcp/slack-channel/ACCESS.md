@@ -71,6 +71,7 @@ Map of channel IDs to policies. Only channels listed here are monitored.
 - `allowBotIds`: Opt-in list of bot user IDs allowed to deliver messages in this channel. Absent or empty (default) = all bot messages dropped. See "Multi-agent coordination" below.
 - `audit`: Audit-log projection mode for this channel. See "Audit projection (`audit`)" below. Absent or `'off'` (default) = no projection. Values: `'off'` | `'compact'` | `'full'`.
 - `perUserSessions`: If true, each distinct sender gets their **own** session within a shared thread — separate state file, supervisor handle, and `ownerId` — so two humans talking in one thread don't share bridge-session state (`ccsc-kl410`). Absent or false (default) = one shared session per (channel, thread). Isolates the bridge's per-thread book-keeping, not Claude's own conversation memory.
+- `codeSnippets`: Post long code blocks from Claude's replies as Slack snippets, which Slack syntax-highlights (`ccsc-2kw`). Set `{ "minLines": 20 }` and any fenced block of 20 or more lines whose language tag is on the allowlist (`python`, `typescript`, `bash`, `json`, `go`, `rust`, `sql` and others) moves out of the message and uploads into the same thread as `snippet-1.py`, `snippet-2.ts` and so on, leaving `[code: snippet-1.py, attached below]` in its place. Shorter blocks, untagged blocks and unknown tags stay inline. `minLines` must be an integer from 1 to 1000; anything else, or no `codeSnippets` key (the default), leaves replies exactly as written. Replies that carry Block Kit `blocks` never split. Snippets pass the same outbound gate and secret-value guard as the reply text and are never read from disk.
 - `channelCircuitBreaker`: Channel-wide peer-bot circuit breaker (`ccsc-0k7x2`) — trips when total bot velocity across **all** allowlisted bots is runaway-high, catching A→B→C→A rings the per-bot limit misses. Absent = default (40 msgs / 60s). `{ "count": 0, "windowMs": 0 }` disables.
 
 ### Interaction modes
@@ -235,23 +236,27 @@ type PolicyRule =
 
 #### Boot-time linters
 
-The loader runs three checks at boot; all are warn-not-block except parse errors:
+The loader runs four checks at boot; all are warn-not-block except duplicate ids and parse errors:
 
 1. **Duplicate-id detection** — fatal at boot. Two rules sharing an `id` cannot coexist.
 2. **Shadow detection** — warning. Flags later rules made unreachable by an earlier, less-specific rule. Operators may intentionally author unreachable rules (placeholders during refactors) so this is informational.
-3. **Broad-auto-approve linter** (ccsc-me6.7) — warning. Flags `auto_approve` rules whose `match` lacks both `tool` and `pathPrefix`. Without one of those, the rule auto-approves *any* tool call within its scope — almost always a misconfiguration. Narrow the rule or convert to `require_approval`.
+3. **Unenforceable-predicate linter** (ccsc-x0t.5) — warning. Names every rule using `pathPrefix` or `argEquals` and says how it behaves at the permission relay instead (see "What the live gate can check" below).
+4. **Broad-auto-approve linter** (ccsc-me6.7) — warning. Flags `auto_approve` rules whose `match` lacks both `tool` and `pathPrefix`. Without one of those, the rule auto-approves *any* tool call within its scope — almost always a misconfiguration. Narrow the rule or convert to `require_approval`.
 
 ### MatchSpec
 
 ```ts
 type MatchSpec = {
-  tool?:       string              // exact MCP tool name, e.g. "upload_file"
+  tool?:       string              // exact tool name as Claude Code sends it, e.g. "Bash", "Write" or "mcp__<server>__<tool>"
   pathPrefix?: string              // canonicalized via realpath before compare (CWE-22 safe)
   channel?:    string              // Slack channel ID, ^[CD][A-Z0-9]+$
   actor?:      'session_owner' | 'claude_process'
   argEquals?:  Record<string, unknown>   // subset-equality on validated MCP input args
+  minActivity?: { calls: number; windowMs: number }  // activity budget (ccsc-ogq.2)
 }
 ```
+
+**What the live gate can check.** In production the server evaluates policy when Claude Code asks for permission. That request carries the tool name and a short preview string, not the tool's arguments. So `tool`, `channel`, `actor` and `minActivity` are checked exactly, while `pathPrefix` and `argEquals` cannot be: an `auto_approve` rule that uses one is skipped (never auto-approved on a predicate it cannot confirm), and a `deny` or `require_approval` rule that uses one sends the request to a human. The server prints a warning at boot for every such rule, and so does `/slack-channel:policy lint`. Full rule: [`000-docs/policy-evaluation-flow.md` § Input-unavailable fail-safe](000-docs/policy-evaluation-flow.md#input-unavailable-fail-safe-ccsc-x0t5).
 
 **At least one field must be constrained.** A match that restricts zero fields (either literally `{}` or `{ argEquals: {} }`) is a load-time error — a rule that matches every call is almost always a bug.
 
@@ -260,13 +265,23 @@ type MatchSpec = {
 - **`channel`** — Slack IDs starting with `C` (channel) or `D` (DM). Validated against `^[CD][A-Z0-9]+$`.
 - **`actor`** — who is calling the tool. `session_owner` is the human at the terminal; `claude_process` is the Claude Code session. Human approvers arrive as a later turn (permission reply) and are never the `actor` on the original call.
 - **`argEquals`** — subset equality on the MCP input object. Every listed key must match the call's input. Comparison is structural (JSON round-trip) — suitable for plain-JSON values only.
+- **`minActivity`** — an activity budget. Matches once the channel has had at least `calls` earlier permission requests in the last `windowMs` milliseconds (`calls` 1–100,000; `windowMs` 1 s–24 h). With `tool`, only that tool's requests are counted. It bounds activity, not tokens or dollars: the bridge never sees token usage. Write the hard limit (`deny`) above the soft limit (`require_approval`); the shadow linter warns if you reverse them. One approval of the soft rule lasts its `ttlMs`. Counts live in memory and reset on restart. Full design: [`000-docs/policy-evaluation-flow.md` § Activity budget](000-docs/policy-evaluation-flow.md#activity-budget-ccsc-ogq2).
+
+```json
+[
+  { "id": "budget-hard", "effect": "deny", "reason": "channel activity budget exhausted for this hour",
+    "match": { "minActivity": { "calls": 100, "windowMs": 3600000 } } },
+  { "id": "budget-soft", "effect": "require_approval", "ttlMs": 60000,
+    "match": { "minActivity": { "calls": 50, "windowMs": 3600000 } } }
+]
+```
 
 ### Default-branch behavior
 
 When no rule matches:
 
-- **Deny** — if the tool is in the `requireAuthoredPolicy` set (`['upload_file']` by default; grows as dangerous tools are added). Decision: `{ kind: 'deny', rule: 'default', reason: 'no policy authored for …' }`.
-- **Allow** — otherwise. Decision: `{ kind: 'allow' }` (no `rule` field, since no rule matched).
+- **Deny** — if the tool is in the `requireAuthoredPolicy` set. **That set is empty in production**, so this branch never fires from the permission relay; it exists for callers of `evaluate()` that pass their own set. Decision: `{ kind: 'deny', rule: 'default', reason: 'no policy authored for …' }`.
+- **Allow** — otherwise. Decision: `{ kind: 'allow' }` (no `rule` field, since no rule matched). The permission relay sends this to a human approver in Slack; it never auto-approves. To block a tool outright, author a `deny` rule for it.
 
 The evaluator is a **veto layer**, not the sole gate. Even an allowed decision still flows through `assertOutboundAllowed` and `assertSendable` downstream — the policy engine is additional authorization, never sole authorization.
 
@@ -288,13 +303,13 @@ Policies live under the top-level `policy` key in `access.json` (same file as `d
   "channels": { "C0123456789": { "replyAllowedFrom": [] } },
   "pending": {},
   "policy": [
-    { "id": "safe-reads", "effect": "auto_approve", "match": { "tool": "read_file", "pathPrefix": "/workspace/docs" } },
-    { "id": "no-shell",   "effect": "deny",         "match": { "tool": "run_shell" }, "reason": "Shell execution is not permitted from this channel." }
+    { "id": "docs-reads", "effect": "auto_approve", "match": { "tool": "Read", "channel": "C0123456789" } },
+    { "id": "no-shell",   "effect": "deny",         "match": { "tool": "Bash", "channel": "C0123456789" }, "reason": "Shell commands are not permitted from this channel." }
   ]
 }
 ```
 
-A missing or empty `policy` field means "no authored rules" and is **not** an error — the evaluator applies defaults (allow most tools, deny tools in `requireAuthoredPolicy` like `upload_file`). This is the first-install path.
+A missing or empty `policy` field means "no authored rules" and is **not** an error — the evaluator applies its default (no rule matched, so every permission request goes to a human approver in Slack). This is the first-install path.
 
 **Hot reload is intentionally not supported** (see `000-docs/v0.6.0-release-plan.md` §R3). Operators restart the server to apply new rules. The `checkMonotonicity()` invariant is reserved for a future hot-reload path; landing one now would require a signal handler and a drain-in-flight-approvals protocol that v0.6.0 deliberately defers.
 

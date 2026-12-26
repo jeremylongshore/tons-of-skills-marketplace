@@ -14670,7 +14670,7 @@
       "slug": "install",
       "name": "install",
       "description": "Detect installation failures and install, verify, repair, reset, or uninstall the CCSC Slack channel. Use when setting up the Slack channel, checking an existing installation, exporting its Slack app manifest, or safely tearing it down. Trigger with \"/slack-channel:install\", \"install the slack channel\", \"slack channel doctor\", or \"uninstall the slack channel\".",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "mcp",
       "parentPlugin": "slack-channel",
       "requires_env": [],

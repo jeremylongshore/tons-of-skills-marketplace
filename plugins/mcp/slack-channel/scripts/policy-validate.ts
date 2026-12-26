@@ -15,7 +15,8 @@
 //   1 — parse failure (Zod error), duplicate rule id, or bad CLI args
 //
 // stdout shape (always a single line of valid JSON):
-//   { "ok": true,  "source": "...", "count": N, "shadows": [...], "broads": [...] }
+//   { "ok": true,  "source": "...", "count": N, "shadows": [...], "broads": [...],
+//     "unenforceable": [...] }
 //   { "ok": false, "error": "<message>" }
 
 import { readFileSync } from 'node:fs'
@@ -23,6 +24,7 @@ import {
   assertUniqueRuleIds,
   detectBroadAutoApprove,
   detectShadowing,
+  detectUnenforceablePredicates,
   type PolicyRule,
   parsePolicyRules,
 } from '../policy.ts'
@@ -90,6 +92,10 @@ try {
 
 const shadows = detectShadowing(parsed)
 const broads = detectBroadAutoApprove(parsed)
+// The same boot warning server.ts prints (ccsc-26pe): pathPrefix / argEquals
+// cannot be checked by the permission relay, so the operator hears it here,
+// before the restart, and not only in the server's stderr.
+const unenforceable = detectUnenforceablePredicates(parsed)
 
 process.stdout.write(
   `${JSON.stringify({
@@ -98,5 +104,10 @@ process.stdout.write(
     count: parsed.length,
     shadows: shadows.map((w) => ({ later: w.later, earlier: w.earlier, message: w.message })),
     broads: broads.map((w) => ({ ruleId: w.ruleId, message: w.message })),
+    unenforceable: unenforceable.map((w) => ({
+      ruleId: w.ruleId,
+      predicates: w.predicates,
+      message: w.message,
+    })),
   })}\n`,
 )

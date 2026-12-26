@@ -208,7 +208,9 @@ export function createPeerBotRateLimitStore(): PeerBotRateLimitStore {
       return result
     },
     prune(now, maxWindowMs) {
-      return pruneBuckets(buckets, now, maxWindowMs) + pruneBuckets(channelBuckets, now, maxWindowMs)
+      return (
+        pruneBuckets(buckets, now, maxWindowMs) + pruneBuckets(channelBuckets, now, maxWindowMs)
+      )
     },
     size() {
       return buckets.size

@@ -15,7 +15,7 @@
  * audit logs.
  *
  * The vector file is pinned in .harness-hash so an edit to it requires
- * an explicit hash re-init via `scripts/harness-hash.sh init` (same
+ * an explicit hash re-init via `scripts/audit-harness init` (same
  * tamper-evident discipline as the .feature files).
  *
  * Schema scope: the journal's canonicalJson() has a NARROWER input

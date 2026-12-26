@@ -39,9 +39,8 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import type { JournalWriter } from './journal.ts'
 import { DEFAULT_MUTE_TTL_MS, type MuteStore, parseSlackMention } from './mute-store.ts'
-import type { RateLimitConfig } from './peer-bot-rate-limit.ts'
-import type { NonceStore } from './nonce-hitl.ts'
 import { verifyNonce } from './nonce-hitl.ts'
+import type { RateLimitConfig } from './peer-bot-rate-limit.ts'
 
 const execFileAsync = promisify(execFile)
 
@@ -156,8 +155,7 @@ export type AdminCommand =
  */
 // `mute-status` / `rate-limit` precede `mute` so the longer verb wins the
 // alternation; both take no argument (ccsc-yl6k9).
-const ADMIN_COMMAND_RE =
-  /^!(clear|restart|mute-status|rate-limit|agents|mute|unmute)(?:\s+(.+))?$/
+const ADMIN_COMMAND_RE = /^!(clear|restart|mute-status|rate-limit|agents|mute|unmute)(?:\s+(.+))?$/
 
 /** Parse a normalized text body into an `AdminCommand`, or `null` if
  *  the text doesn't match an admin verb. Pure function — no side
@@ -175,10 +173,7 @@ const ADMIN_COMMAND_RE =
  *    - `null` for any non-match — the caller treats this as a normal
  *      inbound message and proceeds with the regular gate.
  */
-export function parseAdminCommand(
-  text: string,
-  envelope: AdminCommandBase,
-): AdminCommand | null {
+export function parseAdminCommand(text: string, envelope: AdminCommandBase): AdminCommand | null {
   const match = ADMIN_COMMAND_RE.exec(text.trim())
   if (match === null) return null
   const verb = match[1] as
@@ -462,7 +457,8 @@ function formatMuteStatus(store: MuteStore | undefined, channelId: string, now: 
   const mutes = store.list(channelId, now)
   if (mutes.length === 0) return ':mute: No active peer-bot mutes in this channel.'
   const lines = mutes.map(
-    (m) => `• <@${m.botId}> — ${formatRemaining(m.expiresAt - now)} left (muted by <@${m.mutedBy}>)`,
+    (m) =>
+      `• <@${m.botId}> — ${formatRemaining(m.expiresAt - now)} left (muted by <@${m.mutedBy}>)`,
   )
   return `:mute: *Active peer-bot mutes:*\n${lines.join('\n')}`
 }
@@ -476,17 +472,15 @@ function formatAgents(
 ): string {
   if (resolve === undefined) return ':satellite_antenna: Agent activity view is unavailable.'
   const bots = resolve(channelId, now)
-  if (bots.length === 0) return ':satellite_antenna: No peer agents active in this channel recently.'
+  if (bots.length === 0)
+    return ':satellite_antenna: No peer agents active in this channel recently.'
   const lines = bots.map((b) => `• <@${b}>`)
   return `:satellite_antenna: *Peer agents active recently:*\n${lines.join('\n')}`
 }
 
 /** Build the `!rate-limit` message — the channel's effective per-bot limit and
  *  channel-wide circuit breaker. Read-only; tuning stays terminal-only. */
-function formatRateLimit(
-  resolve: DispatchDeps['getChannelRateLimits'],
-  channelId: string,
-): string {
+function formatRateLimit(resolve: DispatchDeps['getChannelRateLimits'], channelId: string): string {
   if (resolve === undefined) return ':bar_chart: Rate-limit view is unavailable.'
   const limits = resolve(channelId)
   if (limits === undefined || limits === null) {

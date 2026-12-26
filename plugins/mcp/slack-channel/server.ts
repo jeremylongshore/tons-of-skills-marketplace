@@ -1,14 +1,6 @@
 #!/usr/bin/env bun
 import { randomUUID } from 'node:crypto'
-import {
-  chmodSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  renameSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs'
+import { chmodSync, existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
 /**
@@ -36,6 +28,7 @@ import {
   buildAndPostAuditReceipt,
   buildSecretPlaceholderMap,
   buildSecretValueSet,
+  type CodeSnippet,
   chunkText,
   classifySocketStartError,
   createConsumedClickStore,
@@ -46,7 +39,9 @@ import {
   detectNewAllowFrom,
   EVENT_DEDUP_TTL_MS,
   enforceAuditReceiptCap,
+  ensurePrivateDir,
   escMrkdwn,
+  escPermissionDescription,
   extractSlackErrorCode,
   FetchMessagesInput,
   findReservedActionId,
@@ -79,8 +74,11 @@ import {
   resolveJournalPath,
   sanitizeDisplayName,
   sanitizeFilename,
+  splitReplyCodeSnippets,
   stripBotMention,
+  toolSessionKey,
   validateSendableRoots,
+  writePrivateFile,
 } from './lib.ts'
 import {
   assertPublishSizeAndSerialize,
@@ -110,18 +108,21 @@ import {
   parsePolicyRules,
   policyDigest,
   evaluate as policyEvaluate,
+  recordActivity,
 } from './policy.ts'
 import {
   beginDurableStream,
   createDeliverySendDeps,
   createFileSendDeps,
   createReplyPoster,
+  createSnippetSendDeps,
   type DurableStreamHandle,
   DurableUnavailableError,
   deliverChunkedReplyDurably,
   deliverFileReplyDurably,
   deliverReplyDurably,
   sendFileObligation,
+  sendSnippetObligation,
 } from './slack-delivery.ts'
 import { type StreamReplyResult, streamReply } from './stream-reply.ts'
 
@@ -135,7 +136,7 @@ import { type StreamReplyResult, streamReply } from './stream-reply.ts'
 // an operator is most likely to verify a copied-off journal file.
 //
 // Runs at module load via top-level await, not inside main(), because
-// the module-level code below (SENDABLE_ROOTS validation, mkdirSync for
+// the module-level code below (SENDABLE_ROOTS validation, ensurePrivateDir for
 // STATE_DIR/INBOX_DIR, loadEnv) executes before main() is called and
 // would abort a pure verify invocation. The await also keeps the
 // process alive until verifyJournal resolves, so process.exit fires
@@ -183,6 +184,7 @@ import {
   createSessionSupervisor,
   resolveIdleMs,
   resolveMaxConcurrentSessions,
+  runTracked,
   type SessionSupervisor,
 } from './supervisor.ts'
 
@@ -219,8 +221,11 @@ try {
 // Bootstrap — tokens & state directory
 // ---------------------------------------------------------------------------
 
-mkdirSync(STATE_DIR, { recursive: true })
-mkdirSync(INBOX_DIR, { recursive: true })
+// Owner-only (ccsc-sece.1): attachments and session state must not be
+// readable by other OS users, and an install from an older release that
+// created these with the default mode gets tightened on the next boot.
+ensurePrivateDir(STATE_DIR)
+ensurePrivateDir(INBOX_DIR)
 
 function loadEnv(): {
   botToken: string
@@ -287,8 +292,11 @@ const { botToken, appToken, secretValues, secretPlaceholders } = loadEnv()
 // Slack clients
 // ---------------------------------------------------------------------------
 
-const web = new WebClient(botToken)
-const socket = new SocketModeClient({ appToken })
+const web = new WebClient(botToken, { attachOriginalToWebAPIRequestError: false })
+const socket = new SocketModeClient({
+  appToken,
+  clientOptions: { attachOriginalToWebAPIRequestError: false },
+})
 
 let botUserId = ''
 // Settles once the boot-time web.auth.test() attempt completes (success OR
@@ -417,6 +425,9 @@ function getAccess(): Access {
 
 const policyRules: readonly PolicyRule[] = loadPolicyRulesAtBoot()
 const policyApprovals = new Map<ApprovalKey, { ttlExpires: number }>()
+// Activity budget history (ccsc-ogq.2): in memory, reset on restart, bounded by
+// the loaded rules (recordActivity). evaluate() reads it and never writes it.
+const policyActivity = new Map<string, number[]>()
 
 /** Pre-execution audit receipts awaiting their post-execution edit.
  *  Keyed by correlation ID. Populated when a tool call passes policy
@@ -529,8 +540,9 @@ function loadPolicyRulesAtBoot(): readonly PolicyRule[] {
   const raw = bootAccess.policy
   if (raw === undefined || (Array.isArray(raw) && raw.length === 0)) {
     // Missing or empty `policy` field is the first-install path — no
-    // authored rules means the evaluator applies defaults (allow most
-    // tools, deny tools in requireAuthoredPolicy). Not an error.
+    // authored rules means the evaluator applies its default: allow, which
+    // the relay routes to a human (the deny-by-omission set is empty,
+    // ccsc-7l4). Not an error.
     return []
   }
   let parsed: PolicyRule[]
@@ -1298,10 +1310,11 @@ async function executeReplyStreamingPath(opts: {
   threadTs: string | undefined
   text: string
   files: string[] | undefined
+  snippets: readonly CodeSnippet[]
   limit: number
   ctx: ToolContext
 }): Promise<ToolResult> {
-  const { chatId, threadTs, text, files, limit, ctx } = opts
+  const { chatId, threadTs, text, files, snippets, limit, ctx } = opts
 
   const durable = await maybeBeginDurableStream(chatId, threadTs, text)
 
@@ -1363,16 +1376,16 @@ async function executeReplyStreamingPath(opts: {
   }
   const lastTs = result.ts
   const chunksSent = result.chunksSent
-  if (files && files.length > 0) {
-    await executeReplyFileUploads(files, chatId, threadTs, ctx)
-  }
+  // Snippets and files upload best-effort after the stream, as files always
+  // have (ccsc-2kw): the stream obligation covers the text only.
+  await executeReplyAttachmentUploads(files, snippets, chatId, threadTs, ctx)
   const failureSuffix =
     result.kind === 'failed_mid_stream' ? ` (failed mid-stream: ${result.reason})` : ''
   return {
     content: [
       {
         type: 'text',
-        text: `Streamed ${chunksSent} chunk(s)${files?.length ? ` + ${files.length} file(s)` : ''} to ${chatId}${lastTs ? ` [ts: ${lastTs}]` : ''}${failureSuffix}`,
+        text: `Streamed ${chunksSent} chunk(s)${replyAttachmentSuffix(files, snippets)} to ${chatId}${lastTs ? ` [ts: ${lastTs}]` : ''}${failureSuffix}`,
       },
     ],
   }
@@ -1486,11 +1499,12 @@ async function executeReplyFileDurablePath(opts: {
   chatId: string
   threadTs: string
   chunks: string[]
-  files: string[]
+  files: string[] | undefined
+  snippets: readonly CodeSnippet[]
   blocks?: Array<Record<string, unknown>>
   ctx: ToolContext
 }): Promise<ToolResult> {
-  const { chatId, threadTs, chunks, files, blocks, ctx } = opts
+  const { chatId, threadTs, chunks, files, snippets, blocks, ctx } = opts
   if (supervisor === null) throw new DurableUnavailableError('supervisor not started')
 
   const fileDeps = createFileSendDeps({
@@ -1502,20 +1516,29 @@ async function executeReplyFileDurablePath(opts: {
     readFile: (p) => readFileSync(resolve(p)),
     fileSize: (p) => statSync(resolve(p)).size,
   })
+  // ccsc-2kw — snippets upload from memory with the secret guard re-run on every
+  // (re)upload; no path, so no assertSendable.
+  const snippetDeps = createSnippetSendDeps({
+    client: ctx.web,
+    assertNoSecretValues: ctx.assertNoSecretValues,
+    journalExfilBlock: (reason) =>
+      ctx.journalWrite({ kind: 'exfil.block', outcome: 'deny', toolName: 'reply', reason }),
+  })
 
   // Drop empty chunks so a files-only reply (empty text) uploads files without an
   // empty Slack message; each path resolves to a basename for the upload filename.
   const textChunks = chunks.filter((c) => c.length > 0)
-  const fileDescriptors = files.map((p) => ({ path: p, filename: basename(resolve(p)) }))
+  const fileDescriptors = (files ?? []).map((p) => ({ path: p, filename: basename(resolve(p)) }))
 
   const result = await deliverFileReplyDurably(
-    { supervisor, post: createReplyPoster(ctx.web), files: fileDeps },
+    { supervisor, post: createReplyPoster(ctx.web), files: fileDeps, snippets: snippetDeps },
     {
       id: randomUUID(),
       channel: chatId,
       thread: threadTs,
       chunks: textChunks,
       files: fileDescriptors,
+      snippets: snippets.map(({ content, filename }) => ({ content, filename })),
       ...(blocks !== undefined ? { blocks } : {}),
     },
   )
@@ -1525,7 +1548,7 @@ async function executeReplyFileDurablePath(opts: {
       content: [
         {
           type: 'text',
-          text: `Sent ${result.messagesSent} message(s) + ${result.filesSent} file(s) to ${chatId}${result.ts ? ` [ts: ${result.ts}]` : ''}`,
+          text: `Sent ${result.messagesSent} message(s)${attachmentCountSuffix(result.snippetsSent, result.filesSent)} to ${chatId}${result.ts ? ` [ts: ${result.ts}]` : ''}`,
         },
       ],
     }
@@ -1541,15 +1564,84 @@ async function executeReplyFileDurablePath(opts: {
   }
 }
 
-async function executeReply(args: Record<string, any>, ctx: ToolContext): Promise<ToolResult> {
-  const chatId: string = args.chat_id
-  const text: string = args.text
-  const threadTs: string | undefined = args.thread_ts
-  const files: string[] | undefined = args.files
-  const stream: boolean = args.stream === true
-  const blocks: Array<Record<string, unknown>> | undefined =
-    Array.isArray(args.blocks) && args.blocks.length > 0 ? args.blocks : undefined
+/** ccsc-2kw — best-effort upload of code snippets (the direct and streaming
+ *  paths). Each snippet is in-memory reply text: no path and no fs read, so no
+ *  `assertSendable`. The secret-value guard re-runs on the content and the
+ *  filename (journaling `exfil.block` on a hit), then `filesUploadV2` sends the
+ *  content. */
+async function executeReplySnippetUploads(
+  snippets: readonly CodeSnippet[],
+  chatId: string,
+  threadTs: string | undefined,
+  ctx: ToolContext,
+): Promise<void> {
+  for (const snippet of snippets) {
+    guardOutboundSecretValues(snippet.content, 'reply', ctx)
+    guardOutboundSecretValues(snippet.filename, 'reply', ctx)
+    const uploadArgs: Record<string, any> = {
+      channel_id: chatId,
+      content: snippet.content,
+      filename: snippet.filename,
+    }
+    if (threadTs) uploadArgs.thread_ts = threadTs
+    await ctx.web.filesUploadV2(uploadArgs as any)
+  }
+}
 
+/** Best-effort attachment tail of a reply: snippets first, then files, the
+ *  same order the durable path records them in. */
+async function executeReplyAttachmentUploads(
+  files: readonly string[] | undefined,
+  snippets: readonly CodeSnippet[],
+  chatId: string,
+  threadTs: string | undefined,
+  ctx: ToolContext,
+): Promise<void> {
+  await executeReplySnippetUploads(snippets, chatId, threadTs, ctx)
+  if (files && files.length > 0) {
+    await executeReplyFileUploads(files, chatId, threadTs, ctx)
+  }
+}
+
+/** True when a reply carries files or code snippets. */
+function hasReplyAttachments(
+  files: readonly string[] | undefined,
+  snippets: readonly CodeSnippet[],
+): boolean {
+  return (files?.length ?? 0) > 0 || snippets.length > 0
+}
+
+/** The ` + N snippet(s) + M file(s)` tail of a reply's result text. Shared by
+ *  the direct, streamed and durable paths so all three report the same counts;
+ *  a zero count is left out. */
+function attachmentCountSuffix(snippetCount: number, fileCount: number): string {
+  let suffix = ''
+  if (snippetCount > 0) suffix += ` + ${snippetCount} snippet(s)`
+  if (fileCount > 0) suffix += ` + ${fileCount} file(s)`
+  return suffix
+}
+
+function replyAttachmentSuffix(
+  files: readonly string[] | undefined,
+  snippets: readonly CodeSnippet[],
+): string {
+  return attachmentCountSuffix(snippets.length, files?.length ?? 0)
+}
+
+/** The reply tool's outbound gate prefix, run before anything is sent: the
+ *  delivered-channel check (journals `gate.outbound.deny` on a miss), the
+ *  value-exfiltration guard over the FULL text and any Block Kit content, and
+ *  the reserved `perm:` action_id check. Extracted from `executeReply`
+ *  (ccsc-2kw) so the snippet split fits under the CRAP-30 ceiling; behavior is
+ *  unchanged. Throws on any block. */
+function gateReplyOutbound(opts: {
+  chatId: string
+  threadTs: string | undefined
+  text: string
+  blocks: Array<Record<string, unknown>> | undefined
+  ctx: ToolContext
+}): void {
+  const { chatId, threadTs, text, blocks, ctx } = opts
   try {
     ctx.assertOutboundAllowed(chatId, threadTs)
   } catch (outboundErr) {
@@ -1593,6 +1685,25 @@ async function executeReply(args: Record<string, any>, ctx: ToolContext): Promis
       )
     }
   }
+}
+
+async function executeReply(args: Record<string, any>, ctx: ToolContext): Promise<ToolResult> {
+  const chatId: string = args.chat_id
+  const threadTs: string | undefined = args.thread_ts
+  const files: string[] | undefined = args.files
+  const stream: boolean = args.stream === true
+  const blocks: Array<Record<string, unknown>> | undefined =
+    Array.isArray(args.blocks) && args.blocks.length > 0 ? args.blocks : undefined
+
+  gateReplyOutbound({ chatId, threadTs, text: args.text, blocks, ctx })
+  // ccsc-2kw — split code snippets out only after the gate and the secret guard
+  // have passed over the full text; a blocks reply never splits.
+  const { text, snippets } = splitReplyCodeSnippets(
+    ctx.getAccess(),
+    chatId,
+    args.text,
+    blocks !== undefined,
+  )
 
   const access = ctx.getAccess()
   const limit = access.textChunkLimit || ctx.DEFAULT_CHUNK_LIMIT
@@ -1602,7 +1713,7 @@ async function executeReply(args: Record<string, any>, ctx: ToolContext): Promis
   // to keep executeReply's CRAP score under the 30 threshold.
   // Blocks replies never stream: a Block Kit payload is one message.
   if (stream && blocks === undefined && text.length > limit) {
-    return executeReplyStreamingPath({ chatId, threadTs, text, files, limit, ctx })
+    return executeReplyStreamingPath({ chatId, threadTs, text, files, snippets, limit, ctx })
   }
 
   // Non-streaming path. The gate.outbound.allow is journaled once here and
@@ -1629,12 +1740,20 @@ async function executeReply(args: Record<string, any>, ctx: ToolContext): Promis
   // A blocks reply is a single message: text is the notification fallback and
   // is never chunked (Slack renders the blocks, not the text).
   const chunks = blocks !== undefined ? [text] : chunkText(text, limit, mode)
-  const hasFiles = files !== undefined && files.length > 0
+  const hasAttachments = hasReplyAttachments(files, snippets)
 
   if (!stream && threadTs !== undefined && supervisor !== null) {
     try {
-      if (hasFiles) {
-        return await executeReplyFileDurablePath({ chatId, threadTs, chunks, files, blocks, ctx })
+      if (hasAttachments) {
+        return await executeReplyFileDurablePath({
+          chatId,
+          threadTs,
+          chunks,
+          files,
+          snippets,
+          blocks,
+          ctx,
+        })
       }
       return chunks.length <= 1
         ? await executeReplyDurablePath({ chatId, threadTs, text, blocks, ctx })
@@ -1661,16 +1780,14 @@ async function executeReply(args: Record<string, any>, ctx: ToolContext): Promis
     lastTs = (res.ts as string) || lastTs
   }
 
-  // Upload files if provided (shared helper — Gemini #188)
-  if (files && files.length > 0) {
-    await executeReplyFileUploads(files, chatId, threadTs, ctx)
-  }
+  // Snippets, then files (shared helpers — Gemini #188, ccsc-2kw)
+  await executeReplyAttachmentUploads(files, snippets, chatId, threadTs, ctx)
 
   return {
     content: [
       {
         type: 'text',
-        text: `Sent ${chunks.length} message(s)${files?.length ? ` + ${files.length} file(s)` : ''} to ${chatId}${lastTs ? ` [ts: ${lastTs}]` : ''}`,
+        text: `Sent ${chunks.length} message(s)${replyAttachmentSuffix(files, snippets)} to ${chatId}${lastTs ? ` [ts: ${lastTs}]` : ''}`,
       },
     ],
   }
@@ -1904,7 +2021,7 @@ async function executeDownloadAttachment(
     if (!resp.ok) continue
 
     const buffer = Buffer.from(await resp.arrayBuffer())
-    writeFileSync(outPath, buffer)
+    writePrivateFile(outPath, buffer)
     paths.push(outPath)
   }
 
@@ -2333,6 +2450,9 @@ function scrubToolResult(result: ToolResult, toolName: string): ToolResult {
   return { ...result, content }
 }
 
+// Monotonic per-process id for tool calls tracked as session work (ccsc-zaa5).
+let toolCallSeq = 0
+
 mcp.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name } = request.params
   let args = (request.params.arguments || {}) as Record<string, any>
@@ -2386,9 +2506,14 @@ mcp.setRequestHandler(CallToolRequestSchema, async (request) => {
       INBOX_DIR,
       DEFAULT_CHUNK_LIMIT,
     }
+    // ccsc-zaa5 — register the call as in-flight work on its live session, so
+    // the idle reaper and quiesce wait for it and shutdown can abort it.
+    const result = await runTracked(supervisor, toolSessionKey(args), `tool-${++toolCallSeq}`, () =>
+      handler(args, ctx),
+    )
     // ccsc-z0n.2 — scrub the result of any declared secret value before it
     // crosses back to the agent (defense-in-depth; see scrubToolResult).
-    return scrubToolResult(await handler(args, ctx), name)
+    return scrubToolResult(result, name)
   }
   return {
     content: [{ type: 'text', text: `Unknown tool: ${name}` }],
@@ -2535,9 +2660,15 @@ mcp.setNotificationHandler(
       sessionKey: { channel: targetChannel, thread: sessionThread },
       actor: 'claude_process',
     }
-    const decision = policyEvaluate(policyCall, policyRules, Date.now(), {
+    const policyNow = Date.now()
+    const decision = policyEvaluate(policyCall, policyRules, policyNow, {
       approvals: policyApprovals,
+      activity: policyActivity,
     })
+    // Count this request whatever the decision: a denied agent that keeps
+    // retrying keeps its budget window full (policy-evaluation-flow.md
+    // § Activity budget).
+    recordActivity(policyActivity, policyRules, targetChannel, params.tool_name, policyNow)
     const route = decidePermissionRoute(decision)
 
     const policySessionKey =
@@ -2699,48 +2830,57 @@ mcp.setNotificationHandler(
     })
 
     const safeTool = escMrkdwn(params.tool_name)
-    const safeDesc = escMrkdwn(params.description)
+    const safeDesc = escPermissionDescription(params.description)
 
     // Post Block Kit message with interactive buttons
-    await web.chat.postMessage({
-      channel: targetChannel,
-      // Fallback text for notifications and clients that don't support blocks
-      text: `Claude wants to run ${safeTool}: ${safeDesc} — reply \`y ${params.request_id}\` or \`n ${params.request_id}\``,
-      thread_ts: lastActiveThread,
-      unfurl_links: false,
-      unfurl_media: false,
-      blocks: [
-        {
-          type: 'section',
-          text: {
-            type: 'mrkdwn',
-            text: `🟡 *Claude wants to run \`${safeTool}\`*\n${safeDesc}`,
+    try {
+      await web.chat.postMessage({
+        channel: targetChannel,
+        // Fallback text for notifications and clients that don't support blocks
+        text: `Claude wants to run ${safeTool}: ${safeDesc} — reply \`y ${params.request_id}\` or \`n ${params.request_id}\``,
+        thread_ts: lastActiveThread,
+        unfurl_links: false,
+        unfurl_media: false,
+        blocks: [
+          {
+            type: 'section',
+            text: {
+              type: 'mrkdwn',
+              text: `🟡 *Claude wants to run \`${safeTool}\`*\n${safeDesc}`,
+            },
           },
-        },
-        {
-          type: 'actions',
-          elements: [
-            {
-              type: 'button',
-              text: { type: 'plain_text', text: '✅ Allow' },
-              style: 'primary',
-              action_id: `perm:allow:${params.request_id}`,
-            },
-            {
-              type: 'button',
-              text: { type: 'plain_text', text: '❌ Deny' },
-              style: 'danger',
-              action_id: `perm:deny:${params.request_id}`,
-            },
-            {
-              type: 'button',
-              text: { type: 'plain_text', text: '🔍 Details' },
-              action_id: `perm:more:${params.request_id}`,
-            },
-          ],
-        },
-      ],
-    })
+          {
+            type: 'actions',
+            elements: [
+              {
+                type: 'button',
+                text: { type: 'plain_text', text: '✅ Allow' },
+                style: 'primary',
+                action_id: `perm:allow:${params.request_id}`,
+              },
+              {
+                type: 'button',
+                text: { type: 'plain_text', text: '❌ Deny' },
+                style: 'danger',
+                action_id: `perm:deny:${params.request_id}`,
+              },
+              {
+                type: 'button',
+                text: { type: 'plain_text', text: '🔍 Details' },
+                action_id: `perm:more:${params.request_id}`,
+              },
+            ],
+          },
+        ],
+      })
+    } catch (postErr) {
+      // The request stays pending and can still be answered in the terminal.
+      // Log only the message, not the whole error object.
+      console.error(
+        '[slack] permission prompt post failed:',
+        postErr instanceof Error ? postErr.message : postErr,
+      )
+    }
   },
 )
 
@@ -2773,7 +2913,7 @@ async function handleMoreAction(
     : 'No preview available'
 
   const safeTool = escMrkdwn(details.tool_name)
-  const safeDesc = escMrkdwn(details.description)
+  const safeDesc = escPermissionDescription(details.description)
 
   try {
     await web.chat.update({
@@ -2876,7 +3016,7 @@ async function handleAllowDenyAction(
     }
     if (voteResult.kind === 'pending') {
       const safeTool = escMrkdwn(details.tool_name)
-      const safeDesc = escMrkdwn(details.description)
+      const safeDesc = escPermissionDescription(details.description)
       const progress = `${voteResult.state.approvedBy.size}/${voteResult.state.approversNeeded} approvals`
       if (channelId && messageTs) {
         try {
@@ -4032,7 +4172,7 @@ async function main(): Promise<void> {
   }
 
   // Boot the session supervisor. Must happen after the state dir is confirmed
-  // ready (mkdirSync above) and before Socket Mode connects so the first
+  // ready (ensurePrivateDir above) and before Socket Mode connects so the first
   // inbound deliver event finds the supervisor live. The idle threshold comes
   // from SLACK_SESSION_IDLE_MS (resolveIdleMs falls back to 4 h when unset).
   // See 000-docs/session-state-machine.md and ARCHITECTURE.md for the
@@ -4113,10 +4253,22 @@ async function main(): Promise<void> {
     readFile: (p) => readFileSync(resolve(p)),
     fileSize: (p) => statSync(resolve(p)).size,
   })
-  const outboxSend = (ob: DeliveryObligation): Promise<void> =>
-    ob.upload !== undefined
+  // ccsc-2kw — snippet obligations upload their in-memory content with the
+  // secret guard re-run; no path, so no assertSendable.
+  const snippetSendDeps = createSnippetSendDeps({
+    client: web,
+    assertNoSecretValues,
+    journalExfilBlock: (reason) =>
+      journalWrite({ kind: 'exfil.block', outcome: 'deny', toolName: 'reply', reason }),
+  })
+  const outboxSend = (ob: DeliveryObligation): Promise<void> => {
+    if (ob.snippet !== undefined) {
+      return sendSnippetObligation(snippetSendDeps, ob).then(() => undefined)
+    }
+    return ob.upload !== undefined
       ? sendFileObligation(fileSendDeps, ob).then(() => undefined)
       : idempotentSend(ob)
+  }
   const drainOutboxOnce = (): void => {
     void supervisor!
       .drainOutbox(outboxSend)
