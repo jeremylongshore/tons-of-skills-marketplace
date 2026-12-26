@@ -166,7 +166,7 @@ sources:
       name: Jeremy Longshore
       github: jeremylongshore
       email: jeremy@intentsolutions.io
-    license: MIT
+    license: Apache-2.0
     category: productivity
     verified: true
     include:
@@ -176,6 +176,12 @@ sources:
       # journal.ts, manifest.ts, policy.ts. Listing files explicitly drops
       # the imports and produces a non-functional mirror (see #645).
       - '**/*.ts'
+      # .mcp.json launches this committed Node bundle. Without it the plugin
+      # cannot start. The licence texts must ship with the bundled packages, and
+      # the provenance file lets anyone check the bundle against its sources.
+      - '/scripts/slack-channel-runtime.mjs'
+      - '/scripts/slack-channel-runtime.LICENSES.txt'
+      - '/scripts/slack-channel-runtime.provenance.json'
       # features/ holds upstream's gate-properties + runner test suites.
       # Tests are pure-unit (bun:test against lib functions) — no Slack creds
       # required. Synced so `bun test` finds them and CI passes (claude-7tig.1).
@@ -201,6 +207,14 @@ sources:
     exclude:
       # Keep upstream tracker setup docs outside the shipped channel.
       - '**/.beads/**'
+      # These check the upstream repo itself: they need Docker, the bundle
+      # builder or the 000-docs notes, none of which ship in this mirror.
+      # Upstream CI runs them on every change.
+      - '/slack-runtime.test.ts'
+      - '/slack-runtime-build.test.ts'
+      - '/context-docs.test.ts'
+      - '/scripts/check-context-docs.ts'
+      - '000-docs/**'
       - 'node_modules/**'
       - '.git/**'
       - '*.log'

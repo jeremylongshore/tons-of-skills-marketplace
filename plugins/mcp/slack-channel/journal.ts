@@ -703,7 +703,7 @@ export class JournalWriter {
     // BEFORE hash computation. A ZodError on bad input must propagate
     // without advancing seq/lastHash and without touching this.broken —
     // bad input is a caller bug, not a writer failure; the writer remains
-    // usable for the next call. Ordering invariant: validate → redact →
+    // usable for the next call. Ordering invariant: validate → drop undefined → redact →
     // truncate → build partial → hash → post-hash sanity parse → write.
     //
     // We validate only the caller-supplied fields (WriteInput) here.
@@ -720,6 +720,11 @@ export class JournalWriter {
     })
     WriteInputShape.parse(input)
 
+    // Drop `undefined` exactly as JSON serialisation does (ccsc-9vxf), so an
+    // optional field the caller left unset cannot make canonicalJson throw
+    // and cost the event. See dropUndefined().
+    const definedInput = dropUndefined(input) as WriteInput
+
     // Redact token-shaped values BEFORE hashing so the on-disk bytes,
     // the hash chain, and the journal the operator inspects all agree.
     // Surgical per audit-journal-architecture.md §183-184: only `input`
@@ -727,7 +732,7 @@ export class JournalWriter {
     // `ruleId`/`correlationId`/`toolName`-style identifiers that never
     // carry secrets by contract. An operator who mistakenly stuffs a
     // token into one of those is a caller bug, not a redactor gap.
-    const redactedInput = redactEventFields(input)
+    const redactedInput = redactEventFields(definedInput)
 
     // Truncate AFTER redaction so a half-truncated token never appears
     // on disk (audit-journal-architecture.md §206). Hard-cap per field
@@ -916,6 +921,32 @@ export function createBootAnchor(): string {
  *  Not exported — these helpers are the only callers. */
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/** Apply JSON serialisation's handling of `undefined` (ccsc-9vxf): drop an
+ *  `undefined` object member, write an `undefined` array element as `null`,
+ *  recursively. The writer runs this on every write input before redaction
+ *  and hashing, so the hashed form is the line `JSON.stringify` puts on disk
+ *  and the verifier recomputes the same bytes. Callers pass optional values
+ *  (`thread_ts` outside a thread, `sessionKey` with no active thread); without
+ *  this, `canonicalJson` threw on them and the event was lost. Every other
+ *  value passes through unchanged, so `canonicalJson` still rejects
+ *  functions, symbols and non-integer numbers. */
+export function dropUndefined(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => (item === undefined ? null : dropUndefined(item)))
+  }
+  if (isRecord(value)) {
+    // Object.fromEntries defines own properties. Plain assignment into `{}`
+    // would hit the inherited `__proto__` setter and lose an own
+    // `__proto__` field that JSON.parse can produce.
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([, item]) => item !== undefined)
+        .map(([key, item]) => [key, dropUndefined(item)]),
+    )
+  }
+  return value
 }
 
 // ---------------------------------------------------------------------------

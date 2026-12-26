@@ -28,7 +28,13 @@
  * verifier contract.
  */
 
-import { createPrivateKey, createPublicKey, randomBytes, sign as nodeSign, verify as nodeVerify } from 'node:crypto'
+import {
+  createPrivateKey,
+  createPublicKey,
+  sign as nodeSign,
+  verify as nodeVerify,
+  randomBytes,
+} from 'node:crypto'
 
 // ---------------------------------------------------------------------------
 // Ed25519KeyPair — the in-memory key shape

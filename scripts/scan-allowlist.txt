@@ -1114,3 +1114,9 @@ plugins/saas-packs/exa-pack/skills/*/scripts/exa_api.py:outbound-network  genera
 plugins/saas-packs/exa-pack/skills/exa-agent-run-verifier/scripts/verify_run.py:outbound-network  imports urllib.parse to read addresses; sends nothing itself — reviewed 2026-12-25
 plugins/saas-packs/exa-pack/skills/exa-response-auditor/scripts/audit_responses.py:outbound-network  imports urllib.parse to shorten addresses; no network — reviewed 2026-12-25
 plugins/saas-packs/exa-pack/skills/exa-contract-auditor/fixtures/search_service.py:outbound-network  synthetic fixture that is parsed as text and never run — reviewed 2026-12-25
+
+# slack-channel v0.14.1 committed Node bundle (upstream e8dc35d): reviewed 2026-12-26 by Claude Code (@jeremylongshore's maintainer session), after the owner approved this update.
+# Each entry covers one file. Upstream stubs the debug package's whole-environment read out of the bundle (scripts/debug-noop.cjs).
+plugins/mcp/slack-channel/scripts/slack-channel-runtime.mjs:secret-exfil-cooccur  SHA256 35bbb74b57c058b209fb223a183fefdef0ffa8d0ae11db01b4dc2cedf7853e87. Named reads only: SLACK_* settings and the standard proxy variables; the bridge builds its Slack clients with no slackApiUrl override, so the bot and app tokens go to https://slack.com/api/
+plugins/mcp/slack-channel/scripts/slack-channel-runtime.mjs:dynamic-exec  SHA256 35bbb74b57c058b209fb223a183fefdef0ffa8d0ae11db01b4dc2cedf7853e87. Two AJV schema compilers (new Function over opts.code.process / self / scope) from the MCP SDK, compiling its fixed schemas; the third match is a bound RegExp exec in get-intrinsic, not code execution
+plugins/mcp/slack-channel/scripts/slack-channel-runtime.LICENSES.txt:secret-exfil-cooccur  SHA256 4a712d9ee7d21af43736af265b8c6ddde6a481667d59932cd06fff35189d8059. Licence and README text, never executed; the match is an http_proxy example in the agent-base and https-proxy-agent READMEs kept for their MIT grants

@@ -3,14 +3,8 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "includes": [
-      "lib.ts",
-      "server.ts",
-      "policy.ts",
-      "journal.ts",
-      "manifest.ts",
-      "supervisor.ts",
-      "server.test.ts",
-      "validation-migration.test.ts",
+      "scripts/build-runtime.mjs",
+      "*.ts",
       "features/**/*.ts",
       "scripts/**/*.ts",
       "!**/node_modules/**",

@@ -46,8 +46,17 @@ path; it complements it.
 
 **Effect** is one of `auto_approve`, `deny`, `require_approval`.
 **json-match** is a JSON object literal for the `match` field — e.g.
-`'{"tool":"read_file","pathPrefix":"/workspace/docs"}'`. At least one field
-must be populated; the validator rejects empty matches.
+`'{"tool":"Bash","channel":"C0123456789"}'`. At least one field must be
+populated; the validator rejects empty matches.
+
+**Rules match what the permission relay sees.** The server consults policy when
+Claude Code asks for permission, so `tool` is the name Claude Code sends:
+`Bash`, `Read`, `Write`, `Edit`, or `mcp__<server>__<tool>` for an MCP tool. A
+rule naming any other string never matches. The relay sees `tool`, `channel`,
+`actor` and the activity counts, but not the tool's arguments, so it cannot
+check `pathPrefix` or `argEquals`: an `auto_approve` rule using one is skipped,
+and a `deny` or `require_approval` rule using one goes to a human. `lint` and
+`add` print an `UNENFORCEABLE:` line for every such rule.
 
 ### Options by effect
 
@@ -74,7 +83,7 @@ the validator script. Exit cleanly without writing if validation fails.
 1. Read `~/.claude/channels/slack/access.json`
 2. If the `policy` field is missing or empty, print `No policy rules authored. Evaluator applies defaults — see ACCESS.md §Default-branch behavior.` and return.
 3. Otherwise, print a table: `id | effect | match summary | extras`.
-   - **match summary** — join populated fields: `tool=read_file pathPrefix=/workspace` (omit undefined fields).
+   - **match summary** — join populated fields: `tool=Bash channel=C0123456789` (omit undefined fields). Show a budget as `minActivity=<calls>/<windowMs>ms`.
    - **extras** — for `deny` show `reason=…`; for `require_approval` show `ttlMs=… approvers=…`.
 
 ### `lint`
@@ -86,7 +95,8 @@ the validator script. Exit cleanly without writing if validation fails.
    - Report `count` rules loaded.
    - Print each shadow warning as `SHADOW: rule '<later>' is shadowed by '<earlier>'`.
    - Print each broad warning as `FOOTGUN: <message>`.
-   - If both arrays empty, print `Clean: no shadow or footgun warnings.`
+   - Print each `unenforceable` entry as `UNENFORCEABLE: <message>`.
+   - If all three arrays are empty, print `Clean: no shadow, footgun or unenforceable warnings.`
 
 ### `add <id> <effect> <json-match> [opts]`
 
@@ -110,7 +120,7 @@ the validator script. Exit cleanly without writing if validation fails.
       - Start it again: `bun server.ts`
     ```
     Hot reload is intentionally not supported — see ACCESS.md §"Where policies live".
-11. If the validator emitted shadow or footgun warnings, print them as `WARNING:` lines but do **not** roll back. Warnings are informational, not failures.
+11. If the validator emitted shadow, footgun or unenforceable warnings, print them as `WARNING:` lines but do **not** roll back. Warnings are informational, not failures.
 
 ### `remove <id>`
 
@@ -125,8 +135,8 @@ the validator script. Exit cleanly without writing if validation fails.
 
 - `list` — a table of authored rules (`id | effect | match summary | extras`),
   or a "no rules authored" notice pointing at the evaluator defaults.
-- `lint` — rule count plus any `SHADOW:` / `FOOTGUN:` warning lines, or
-  `Clean: no shadow or footgun warnings.`
+- `lint` — rule count plus any `SHADOW:` / `FOOTGUN:` / `UNENFORCEABLE:`
+  warning lines, or `Clean: no shadow, footgun or unenforceable warnings.`
 - `add` / `remove` — a confirmation naming the rule, always followed by the
   restart instruction (policy loads once at server boot; no hot reload).
 - Every successful write leaves `access.json` re-validated, atomically
@@ -140,7 +150,7 @@ the validator script. Exit cleanly without writing if validation fails.
 - **Duplicate rule id** — stop; the operator must `remove <id>` first or pick a new id.
 - **Post-write validation failure** — roll back the appended rule, re-write
   atomically, and report the validator error verbatim.
-- **Shadow / footgun warnings** — print as `WARNING:` lines but do **not**
+- **Shadow / footgun / unenforceable warnings** — print as `WARNING:` lines but do **not**
   roll back; warnings are informational, not failures.
 
 ## Security
@@ -163,20 +173,27 @@ the validator script. Exit cleanly without writing if validation fails.
 Common rule-authoring flows, from permissive to strict:
 
 ```
-# Allow claude-process reads under the workspace docs root
-/slack-channel:policy add safe-reads auto_approve '{"tool":"read_file","pathPrefix":"/workspace/docs"}'
+# Approve file reads in this channel without asking
+/slack-channel:policy add docs-reads auto_approve '{"tool":"Read","channel":"C0123456789"}'
 
-# Deny shell execution in this channel
-/slack-channel:policy add no-shell deny '{"tool":"run_shell"}' --reason "Shell execution is not permitted from this channel."
+# Deny shell commands in this channel
+/slack-channel:policy add no-shell deny '{"tool":"Bash","channel":"C0123456789"}' --reason "Shell commands are not permitted from this channel."
 
-# Two-person quorum for file uploads
-/slack-channel:policy add upload-quorum require_approval '{"tool":"upload_file"}' --approvers 2 --ttl-ms 600000
+# Two-person quorum for file writes
+/slack-channel:policy add write-quorum require_approval '{"tool":"Write"}' --approvers 2 --ttl-ms 600000
+
+# Activity budget for this channel: ask a human from the 51st permission
+# request in an hour, deny from the 101st. Add the hard limit FIRST: `add`
+# appends, and a soft rule listed above the hard one shadows it (lint warns).
+# This bounds activity, not tokens or dollars.
+/slack-channel:policy add budget-hard deny '{"minActivity":{"calls":100,"windowMs":3600000}}' --reason "Channel activity budget exhausted for this hour."
+/slack-channel:policy add budget-soft require_approval '{"minActivity":{"calls":50,"windowMs":3600000}}' --ttl-ms 60000
 
 # Lint — check shadows + footguns before you forget
 /slack-channel:policy lint
 
 # Remove
-/slack-channel:policy remove safe-reads
+/slack-channel:policy remove docs-reads
 ```
 
 ## Resources

@@ -308,7 +308,12 @@ export async function deliverChunkedReplyDurably(
   let firstTs: string | undefined
   let delivered = 0
   for (const record of records) {
-    const obligation: DeliveryObligation = { ...record, attempts: 0, state: 'pending', createdAt: 0 }
+    const obligation: DeliveryObligation = {
+      ...record,
+      attempts: 0,
+      state: 'pending',
+      createdAt: 0,
+    }
     const idemKey = deliveryIdempotencyKey(obligation)
     try {
       const ts = await deps.post(obligation, idemKey)
@@ -319,7 +324,11 @@ export async function deliverChunkedReplyDurably(
       const code = extractSlackErrorCode(err)
       const lastError = code ?? (err instanceof Error ? err.message : String(err))
       if (classifyDeliveryError(code) === 'non-retryable') {
-        await markObligation(handle, token, obligation.id, { state: 'dead', attempts: 1, lastError })
+        await markObligation(handle, token, obligation.id, {
+          state: 'dead',
+          attempts: 1,
+          lastError,
+        })
         throw err
       }
       // Transient: leave this chunk (and every later one) pending and STOP — the
@@ -413,7 +422,11 @@ export async function beginDurableStream(
       return markObligation(handle, token, reply.id, { state: 'delivered', attempts: 1 })
     },
     markDead(reason: string): Promise<void> {
-      return markObligation(handle, token, reply.id, { state: 'dead', attempts: 1, lastError: reason })
+      return markObligation(handle, token, reply.id, {
+        state: 'dead',
+        attempts: 1,
+        lastError: reason,
+      })
     },
   }
 }
@@ -490,10 +503,21 @@ export interface DurableFileReply {
   files: { path: string; filename: string; comment?: string }[]
   /** Block Kit blocks, attached to the first text chunk's obligation. */
   blocks?: Array<Record<string, unknown>>
+  /** ccsc-2kw — code snippets moved out of the text. Each becomes obligation
+   *  `<id>:snippet:<k>`, recorded with the rest and delivered after the text
+   *  and before the files. */
+  snippets?: { content: string; filename: string }[]
 }
 
 export type DurableFileDeliveryResult =
-  | { status: 'delivered'; ts: string | undefined; messagesSent: number; filesSent: number }
+  | {
+      status: 'delivered'
+      ts: string | undefined
+      messagesSent: number
+      filesSent: number
+      /** ccsc-2kw — code snippets sent, counted apart from `filesSent`. */
+      snippetsSent: number
+    }
   | { status: 'queued'; delivered: number; pending: number }
 
 /** Durable delivery of a reply with file attachments (ccsc-o7x.5) — the
@@ -515,7 +539,12 @@ export type DurableFileDeliveryResult =
  *  activated or holds no lease — the caller falls back to the best-effort direct
  *  path. */
 export async function deliverFileReplyDurably(
-  deps: { supervisor: SessionSupervisor; post: ReplyPoster; files: FileUploadDeps },
+  deps: {
+    supervisor: SessionSupervisor
+    post: ReplyPoster
+    files: FileUploadDeps
+    snippets?: SnippetUploadDeps
+  },
   reply: DurableFileReply,
 ): Promise<DurableFileDeliveryResult> {
   let handle: SessionHandle
@@ -548,23 +577,49 @@ export async function deliverFileReplyDurably(
     payload: '',
     upload,
   }))
-  const records = [...textRecords, ...fileRecords]
+  const snippetRecords = (reply.snippets ?? []).map((snippet, k) => ({
+    id: `${reply.id}:snippet:${k}`,
+    channel: reply.channel,
+    thread: reply.thread,
+    payload: '',
+    snippet,
+  }))
+  const records = [...textRecords, ...snippetRecords, ...fileRecords]
   await handle.recordTerminalDeliveries(token, records)
+  // The upload dedup scan only counts files shared since the obligation was
+  // recorded, so it needs the recorded time. With 0 it would match an OLDER
+  // file of the same name and size from an earlier reply and mark this upload
+  // delivered without sending it (a loss; snippets make it likely, since every
+  // reply restarts at snippet-1.<ext>). If the record cannot be read back,
+  // Infinity turns the name/size scan off: the worst case is a duplicate.
+  const recordedAt = new Map((handle.session.outbox ?? []).map((o) => [o.id, o.createdAt]))
 
   const total = records.length
   let firstTs: string | undefined
   let messagesSent = 0
   let filesSent = 0
+  let snippetsSent = 0
   let delivered = 0
   for (const record of records) {
     const obligation: DeliveryObligation = {
       ...record,
       attempts: 0,
       state: 'pending',
-      createdAt: 0,
+      createdAt: recordedAt.get(record.id) ?? Number.POSITIVE_INFINITY,
     }
     try {
-      if (obligation.upload !== undefined) {
+      if (obligation.snippet !== undefined) {
+        if (deps.snippets === undefined) {
+          throw new Error('deliverFileReplyDurably: snippet obligation without snippet deps')
+        }
+        const fileId = await sendSnippetObligation(deps.snippets, obligation)
+        await markObligation(handle, token, obligation.id, {
+          state: 'delivered',
+          attempts: 1,
+          uploadedFileId: fileId,
+        })
+        snippetsSent++
+      } else if (obligation.upload !== undefined) {
         const fileId = await sendFileObligation(deps.files, obligation)
         await markObligation(handle, token, obligation.id, {
           state: 'delivered',
@@ -585,16 +640,24 @@ export async function deliverFileReplyDurably(
       const nonRetryable =
         err instanceof ExfilBlockedError || classifyDeliveryError(code) === 'non-retryable'
       if (nonRetryable) {
-        await markObligation(handle, token, obligation.id, { state: 'dead', attempts: 1, lastError })
+        await markObligation(handle, token, obligation.id, {
+          state: 'dead',
+          attempts: 1,
+          lastError,
+        })
         throw err
       }
       // Transient: leave this item (and every later one) pending and STOP — the
       // poller redelivers the tail in order.
-      await markObligation(handle, token, obligation.id, { state: 'pending', attempts: 1, lastError })
+      await markObligation(handle, token, obligation.id, {
+        state: 'pending',
+        attempts: 1,
+        lastError,
+      })
       return { status: 'queued', delivered, pending: total - delivered }
     }
   }
-  return { status: 'delivered', ts: firstTs, messagesSent, filesSent }
+  return { status: 'delivered', ts: firstTs, messagesSent, filesSent, snippetsSent }
 }
 
 /** Pull the uploaded Slack file id out of a `filesUploadV2` response, tolerant of
@@ -656,39 +719,13 @@ export function createFileSendDeps(deps: {
     async findUploaded(obligation): Promise<string | null> {
       if (obligation.upload === undefined || !obligation.thread) return null
       const { filename, path } = obligation.upload
-      const recordedId = obligation.uploadedFileId
       let size = -1
       try {
         size = deps.fileSize(path)
       } catch {
         size = -1
       }
-      const res = await deps.client.conversations.replies({
-        channel: obligation.channel,
-        ts: obligation.thread,
-        limit: 200,
-      })
-      const messages = (res.messages ?? []) as Array<{
-        ts?: string
-        files?: Array<{ id?: string; name?: string; size?: number }>
-      }>
-      for (const m of messages) {
-        // Only a file shared as part of THIS obligation's delivery window counts
-        // for the (filename, size) scan: a multi-turn thread can hold an OLDER
-        // file with the same name + size, and matching it would falsely dedup and
-        // DROP this upload (a loss, not a dup). Slack `ts` is epoch seconds; the
-        // obligation's `createdAt` is epoch ms. The recorded-id match is exact, so
-        // it is NOT time-scoped.
-        const msgMs = m.ts ? Math.round(Number.parseFloat(m.ts) * 1000) : 0
-        const fromThisDelivery = msgMs >= obligation.createdAt
-        for (const f of m.files ?? []) {
-          if (recordedId && f.id === recordedId) return f.id ?? 'delivered'
-          if (fromThisDelivery && size >= 0 && f.name === filename && f.size === size) {
-            return f.id ?? 'delivered'
-          }
-        }
-      }
-      return null
+      return findSharedFile(deps.client, obligation, filename, size)
     },
     async upload(obligation, bytes): Promise<string> {
       if (obligation.upload === undefined) {
@@ -702,6 +739,114 @@ export function createFileSendDeps(deps: {
         ...(obligation.upload.comment ? { initial_comment: obligation.upload.comment } : {}),
         // filesUploadV2's argument type is a strict union (channel-vs-thread
         // destination); the reply tool casts the same way (executeReplyFileUploads).
+      } as Parameters<typeof deps.client.filesUploadV2>[0])
+      return extractUploadedFileId(res)
+    },
+  }
+}
+
+/** Thread scan shared by the file and snippet senders: the Slack file id if
+ *  this obligation's upload is already shared in its thread — the recorded
+ *  `uploadedFileId`, or a `(filename, size)` match among files shared since the
+ *  obligation was recorded — else `null`. File shares carry no app metadata,
+ *  so this scan is the dedup anchor. */
+async function findSharedFile(
+  client: WebClient,
+  obligation: DeliveryObligation,
+  filename: string,
+  size: number,
+): Promise<string | null> {
+  const recordedId = obligation.uploadedFileId
+  const res = await client.conversations.replies({
+    channel: obligation.channel,
+    ts: obligation.thread,
+    limit: 200,
+  })
+  const messages = (res.messages ?? []) as Array<{
+    ts?: string
+    files?: Array<{ id?: string; name?: string; size?: number }>
+  }>
+  for (const m of messages) {
+    // Only a file shared as part of THIS obligation's delivery window counts
+    // for the (filename, size) scan: a multi-turn thread can hold an OLDER
+    // file with the same name + size, and matching it would falsely dedup and
+    // DROP this upload (a loss, not a dup). Slack `ts` is epoch seconds; the
+    // obligation's `createdAt` is epoch ms. The recorded-id match is exact, so
+    // it is NOT time-scoped.
+    const msgMs = m.ts ? Math.round(Number.parseFloat(m.ts) * 1000) : 0
+    const fromThisDelivery = msgMs >= obligation.createdAt
+    for (const f of m.files ?? []) {
+      if (recordedId && f.id === recordedId) return f.id ?? 'delivered'
+      if (fromThisDelivery && size >= 0 && f.name === filename && f.size === size) {
+        return f.id ?? 'delivered'
+      }
+    }
+  }
+  return null
+}
+
+/** I/O for a durable code-snippet upload (ccsc-2kw). A snippet is in-memory
+ *  reply text, never a path: there is no fs read and no `assertSendable`. */
+export interface SnippetUploadDeps {
+  /** Re-run the secret-value guard on the snippet's content and filename.
+   *  THROWS `ExfilBlockedError` on a block (the impl journals `exfil.block`
+   *  first). */
+  guard(snippet: { content: string; filename: string }): void
+  /** Dedup: the Slack file id if this snippet already landed in the thread. */
+  findUploaded(obligation: DeliveryObligation): Promise<string | null>
+  /** Upload `obligation.snippet` via `filesUploadV2` with `content`; resolve the
+   *  Slack file id. */
+  upload(obligation: DeliveryObligation): Promise<string>
+}
+
+/** Idempotent, guarded durable snippet upload (ccsc-2kw). Order is
+ *  **dedup → guard → upload**, mirroring `sendFileObligation`. Returns the
+ *  Slack file id (existing on a dedup hit, fresh otherwise). */
+export async function sendSnippetObligation(
+  deps: SnippetUploadDeps,
+  obligation: DeliveryObligation,
+): Promise<string> {
+  if (obligation.snippet === undefined) {
+    throw new Error('sendSnippetObligation: obligation has no snippet descriptor')
+  }
+  const existing = await deps.findUploaded(obligation)
+  if (existing) return existing
+  deps.guard(obligation.snippet)
+  return deps.upload(obligation)
+}
+
+/** Build the production `SnippetUploadDeps` (ccsc-2kw) bound to a Slack
+ *  `WebClient` and the secret-value guard. */
+export function createSnippetSendDeps(deps: {
+  client: WebClient
+  assertNoSecretValues: (text: string) => void
+  journalExfilBlock: (reason: string) => void
+}): SnippetUploadDeps {
+  return {
+    guard(snippet): void {
+      try {
+        deps.assertNoSecretValues(snippet.content)
+        deps.assertNoSecretValues(snippet.filename)
+      } catch (err) {
+        const reason = err instanceof Error ? err.message : String(err)
+        deps.journalExfilBlock(reason)
+        throw new ExfilBlockedError(reason)
+      }
+    },
+    async findUploaded(obligation): Promise<string | null> {
+      if (obligation.snippet === undefined || !obligation.thread) return null
+      const { content, filename } = obligation.snippet
+      return findSharedFile(deps.client, obligation, filename, Buffer.byteLength(content, 'utf8'))
+    },
+    async upload(obligation): Promise<string> {
+      if (obligation.snippet === undefined) {
+        throw new Error('createSnippetSendDeps.upload: obligation has no snippet descriptor')
+      }
+      const res = await deps.client.filesUploadV2({
+        channel_id: obligation.channel,
+        content: obligation.snippet.content,
+        filename: obligation.snippet.filename,
+        ...(obligation.thread ? { thread_ts: obligation.thread } : {}),
       } as Parameters<typeof deps.client.filesUploadV2>[0])
       return extractUploadedFileId(res)
     },
