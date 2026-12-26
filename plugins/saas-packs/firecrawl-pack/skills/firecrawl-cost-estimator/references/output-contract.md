@@ -25,7 +25,7 @@ A field in neither the free nor the priced list is reported as NOT PRICED, and t
 | Field | Meaning |
 | --- | --- |
 | `ceiling`, `expected` | the most it can cost, and the expected cost; null when an agent run is included |
-| `pdf_pages_uncapped` | true when PDF pages can add to the most |
+| `pdf_pages_uncapped`, `pdf_note` | whether PDF pages can add to the most, and which ones |
 | `budget`, `rows[].fits_budget` | the budget, and the limit that fits it |
 | `rows` | per request: `runs`, `expected`, `ceiling`, `why`, `notes` |
 | `checked_at`, `prices_age_days`, `prices_stale` | when it was made, and how old the prices are |

@@ -115,7 +115,7 @@ line, what to do instead) and the silent changes that apply. See the [worked exa
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_firecrawl_migration_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_migration_auditor.py) (11 tests) covers the planted project, comments, other libraries, SDK ranges, before-and-after, and shapes taken from public code. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_firecrawl_migration_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_migration_auditor.py) (17 tests) (17 tests) covers the planted project, comments, other libraries, SDK ranges, before-and-after, and shapes taken from public code. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live.
 - **Behavioural evals:** none recorded.

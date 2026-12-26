@@ -15,7 +15,7 @@ Output:
 **Most it can cost:** 10000 credits ($16.70 at the hobby top-up rate).
 **Expected:** 10000 credits.
 **Checked:** 2026-12-26T12:00:00Z.
-**Budget:** 2000 credits; this plan does not fit. Within budget: limit: 400.
+**Budget:** 2000 credits. This plan does not fit. What fits is limit: 400.
 
 | Request | Runs | Expected | At most | Made of |
 | --- | --- | --- | --- | --- |

@@ -8,7 +8,7 @@ Firecrawl shut down API v1 and every `/extract` route in December 2026. Code tha
 
 ## Solution
 
-A script checks code, manifests and configs against 37 rules. Claude makes the approved edits. The script runs again and shows the difference.
+A script checks code, manifests and configs against 38 rules. Claude makes the approved edits. The script runs again and shows the difference.
 
 ## W5
 

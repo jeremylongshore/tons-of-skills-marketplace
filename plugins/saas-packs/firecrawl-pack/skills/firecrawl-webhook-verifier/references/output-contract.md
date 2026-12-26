@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | `never-sent` | yes | `crawl.failed` or `batch_scrape.failed`, or `"failed"` in the event filter of a crawl or batch |
 | `retired` | yes | an `extract.*` event |
-| `unknown-event` | yes | an event name Firecrawl does not document |
+| `unknown-event` | read the code | an event name Firecrawl does not document |
+| `check-filter` | read the code | `"failed"` in an event filter, in a file that starts no job |
 | `no-signature` | read the code | the file handles events and shows no signature check |
 | `optional-check` | read the code | the check seems to run only when a secret is set |
 | `unsafe-compare` | read the code | the signature seems to be compared with `==` |
@@ -35,7 +36,8 @@ Every payload has `metadata.synthetic: true` and a job ID of zeros, unless `--jo
 | `rows` | probe only: every delivery, the HTTP answer and `passed` |
 | `unread` | scan only: files that could not be read |
 
-`--out` goes before `scan` or `probe`, and never overwrites a file.
+`--out` goes before `scan` or `probe`, and never overwrites a file. In a file that never names Firecrawl, nothing is
+certain. A probe stops with exit 2 when every delivery gets the same redirect, 404 or 405.
 
 ## The regression test
 

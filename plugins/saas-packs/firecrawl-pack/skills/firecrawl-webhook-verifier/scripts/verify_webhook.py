@@ -33,7 +33,7 @@ DEADLINE_SECONDS = 10
 JOB = "00000000-0000-4000-8000-000000000000"
 LOCAL = {"127.0.0.1", "localhost", "::1"}
 EVENT = re.compile(
-    r"[\"'`](?P<name>(?:crawl|batch_scrape|extract|agent|monitor)\.(?!(?:log|json|csv|txt|html?|md|py|ts|js)\b)[a-z_.]+)[\"'`]"
+    r"[\"'`](?P<name>(?:crawl|batch_scrape|extract|agent|monitor)\.(?!(?:log|jsonl?|csv|txt|html?|md|py|tsx?|jsx?|ya?ml|toml|xml|sql|db|sh)\b)[a-z_.]+)[\"'`]"
 )
 KNOWN = {
     "crawl.started", "crawl.page", "crawl.completed",
@@ -41,6 +41,11 @@ KNOWN = {
     "agent.started", "agent.action", "agent.completed", "agent.failed", "agent.cancelled",
     "monitor.page", "monitor.check.completed",
 }  # fmt: skip
+DISTINCT = {name for name in KNOWN if name.startswith(("crawl.", "batch_scrape."))} | {
+    "crawl.failed",
+    "batch_scrape.failed",
+}
+SIGNATURE = "x-firecrawl-signature"
 # A crawl started with a filter such as events: ["completed", "failed"]. Agent jobs do send "failed".
 FILTER = re.compile(r"[\"']?events[\"']?\s*[:=]\s*\[[^\]]{0,300}[\"']failed[\"']")
 START = re.compile(
@@ -64,10 +69,11 @@ JOB_LOOKUP = re.compile(
     re.I,
 )
 STRING = r"\"\"\".*?\"\"\"|'''.*?'''|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"
-SLASH = re.compile(f"(?P<keep>{STRING})|//[^\n]*|/\\*.*?\\*/", re.S)
+# A slash after a backslash belongs to a JavaScript regular expression, not to a comment.
+SLASH = re.compile(f"(?P<keep>{STRING})|(?<!\\\\)//[^\n]*|(?<!\\\\)/\\*.*?\\*/", re.S)
 HASH = re.compile(f"(?P<keep>{STRING})|(?<![^\\s])#[^\n]*", re.S)
 # These are read from the code itself. The others depend on code the scan may not see.
-CERTAIN = {"never-sent", "retired", "unknown-event"}
+CERTAIN = {"never-sent", "retired"}
 NEVER = (
     "the webhook events page says it is never sent: a failed job sends completed, so read the job's status and /errors"
 )
@@ -100,10 +106,13 @@ def scan_text(text: str, suffix: str = ".py") -> list[tuple[int, str, str]]:
         near = min(starts, key=lambda s: abs(s.start() - match.start()), default=None)
         if near and not near["agent"]:
             found.append((line_of(match.start()), "never-sent", f'"failed" in a crawl or batch filter: {NEVER}'))
+        elif near is None:
+            detail = '"failed" in an events filter, and no job start in this file: only agent jobs send it'
+            found.append((line_of(match.start()), "check-filter", detail))
     if not events or suffix == ".json":
         return found
     line = events[0][0]
-    if "x-firecrawl-signature" not in text.lower():
+    if SIGNATURE not in text.lower():
         if not HELPER.search(text):
             found.append((line, "no-signature", "this file handles events and never checks X-Firecrawl-Signature"))
     else:
@@ -144,13 +153,19 @@ def scan(paths: list[Path]) -> dict:
             except (OSError, ValueError) as error:
                 unread.append({"file": str(file), "reason": type(error).__name__})
                 continue
-            if "firecrawl" not in text.lower() or not (
-                EVENT.search(text) or FILTER.search(text) or "x-firecrawl-signature" in text.lower()
-            ):
+            named = "firecrawl" in text.lower()
+            events = {m["name"] for m in EVENT.finditer(text)}
+            # A receiver may never name Firecrawl. These event names are distinctive enough to read it anyway.
+            if not (events & DISTINCT or named and (events or FILTER.search(text) or SIGNATURE in text.lower())):
                 continue
             files += 1
             findings += [
-                {"where": f"{file}:{line}", "kind": kind, "certain": kind in CERTAIN, "detail": detail}
+                {
+                    "where": f"{file}:{line}",
+                    "kind": kind,
+                    "certain": named and kind in CERTAIN,
+                    "detail": detail + ("" if named else " (this file never names Firecrawl)"),
+                }
                 for line, kind, detail in scan_text(text, file.suffix)
             ]
     return {"mode": "scan", "checked": files, "findings": findings, "unread": unread}
@@ -252,6 +267,11 @@ def probe(url: str, secret: str, send=post, job: str = JOB) -> dict:
         )
     if all(row["http"] is None for row in rows):
         raise ValueError("the receiver did not answer")
+    same = rows[0]["http"] if len({row["http"] for row in rows}) == 1 else None
+    if same in {404, 405} or 300 <= (same or 0) < 400:
+        raise ValueError(
+            f"every delivery got {same}, signed or not: this URL is not the receiver. Check path and slash"
+        )
     real = [row for row in rows if row["wanted"] == "accept"]
     answers = {row["http"] for row in real}
     if len(answers) == 1 and not real[0]["passed"] and answers.isdisjoint({None, 400, 401, 403}):

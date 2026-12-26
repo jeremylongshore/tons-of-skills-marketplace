@@ -34,6 +34,12 @@ SHORT_CHARS = 200
 THIN_PDF_CHARS = 200
 REPEATED_URLS, REPEATED_SHARE = 3, 0.10
 ROWS_SHOWN = 10
+# Fields that start or steer a crawl. A batch scrape does not take them.
+NOT_FOR_BATCH = set(
+    """url urls webhook endpoint name limit prompt includePaths excludePaths maxDiscoveryDepth sitemap delay
+    ignoreQueryParameters regexOnFullURL crawlEntireDomain allowExternalLinks allowSubdomains ignoreRobotsTxt
+    robotsUserAgent scrapeOptions""".split()
+)
 MAX_BYTES = 200_000_000
 
 
@@ -42,7 +48,11 @@ def camel(item: dict) -> dict:
 
     def name(key: str) -> str:
         head, *rest = key.split("_")
-        return head + "".join("URL" if part == "url" else part.capitalize() for part in rest) if head else key
+        return (
+            head + "".join({"url": "URL", "urls": "URLs", "pii": "PII"}.get(p, p.capitalize()) for p in rest)
+            if head
+            else key
+        )
 
     return {name(str(key)): value for key, value in item.items()}
 
@@ -64,8 +74,14 @@ def shown(url: str) -> str:
     return url.split("?")[0] + ("?..." if "?" in url else "") if url else "(no URL)"
 
 
+def scrub(text: object) -> str:
+    """A message from Firecrawl can quote a URL, and its query can hold a token."""
+    return re.sub(r"https?://[^\s\"'<>]+", lambda m: shown(full_url(m[0])), str(text), flags=re.I)
+
+
 def same(url: str) -> str:
-    return url.rstrip("/").lower()
+    """full_url has already lowercased the scheme and host. Paths are case-sensitive."""
+    return url.rstrip("/")
 
 
 def blank(value: object) -> bool:
@@ -121,9 +137,12 @@ def audit_page(item: dict) -> dict:
     state, detail = judge(meta, sizes)
     source, final = full_url(meta.get("sourceURL") or meta.get("url")), full_url(meta.get("url"))
     text = next((sizes[k] for k in ("markdown", "html", "rawHtml") if sizes.get(k, (0,))[0]), (0, ""))
+    # Without text, compare what did come back, except what differs on every page by design.
+    other = {k: v[1] for k, v in sorted(sizes.items()) if v[0] and k not in {"screenshot", "links", "images"}}
     credits = meta.get("creditsUsed")
     return {
-        "url": source, "final": final, "state": state, "detail": detail, "hash": text[1], "chars": text[0],
+        "url": source, "final": final, "state": state, "detail": detail, "hash": text[1],
+        "other": "" if text[0] else json.dumps(other) if other else "", "chars": text[0] or sum(v[0] for v in sizes.values()),
         "credits": credits if isinstance(credits, (int, float)) and credits >= 0 else None,
         "cached": str(meta.get("cachedAt") or "")[:20] if meta.get("cacheState") == "hit" else None,
     }  # fmt: skip
@@ -133,17 +152,25 @@ def mark_copies(rows: list[dict]) -> None:
     """One text on many URLs is probably a wall. A few copies are ordinary duplicates."""
     good = [row for row in rows if row["state"] in {"usable", "suspect"}]
     many = max(REPEATED_URLS, int(len(rows) * REPEATED_SHARE) + 1)
-    for key, what in (("hash", "the same text"), ("final", "a redirect to the same page")):
+    half = max(REPEATED_URLS, len(rows) // 2 + 1)  # Short extracted values repeat honestly, so ask for more.
+    for key, what, enough in (
+        ("hash", "the same text", many), ("final", "a redirect to the same page", many), ("other", "the same extracted content", half),
+    ):  # fmt: skip
         groups = defaultdict(list)
         for row in good:
-            if row[key] and (key == "hash" or same(row["final"]) != same(row["url"])):
+            if row[key] and (key != "final" or same(row["final"]) != same(row["url"])):
                 groups[row[key]].append(row)
         for group in groups.values():
-            if len({same(row["url"]) for row in group}) >= many:
+            if len({same(row["url"]) for row in group}) >= enough:
                 for row in group:
                     row |= {
                         "state": "repeated",
-                        "detail": f"{what} on {len(group)} URLs: probably a login or error page",
+                        "detail": f"{what} on {len(group)} URLs: "
+                        + (
+                            "may be a login page, or an honest repeat"
+                            if key == "other"
+                            else "probably a login or error page"
+                        ),
                     }
     first: dict[str, str] = {}
     for row in good:
@@ -156,8 +183,12 @@ def mark_copies(rows: list[dict]) -> None:
 
 def load(body: object, errors_file: object) -> tuple[dict, list, dict | None, str]:
     """(job fields, pages, error list, kind) from any supported file."""
+    if errors_file is not None:
+        if not isinstance(errors_file, dict) or not isinstance(errors_file.get("errors"), list):
+            raise ValueError("the --errors file holds no error list: save the job's /errors response again")
+        errors_file = camel(errors_file)
     if isinstance(body, list):
-        return {}, body, errors_file if isinstance(errors_file, dict) else None, "pages"
+        return {}, body, errors_file, "pages"
     if not isinstance(body, dict):
         raise ValueError("expected a saved Firecrawl response")
     body = camel(body)
@@ -165,7 +196,7 @@ def load(body: object, errors_file: object) -> tuple[dict, list, dict | None, st
         return body["job"] | {"capture": body}, body["data"], body, "receipt"
     if "status" in body and isinstance(body.get("data"), list):
         listed = errors_file or body.get("errorsResponse")
-        return body, body["data"], camel(listed) if isinstance(listed, dict) else None, "job"
+        return body, body["data"], camel(listed) if isinstance(listed, dict) and "errors" in listed else None, "job"
     page = body.get("data") if isinstance(body.get("data"), dict) else body
     if isinstance(page.get("metadata"), dict):
         return {"warning": body.get("warning")}, [page], {}, "scrape"
@@ -181,7 +212,7 @@ def audit(
     mark_copies(rows)
     warnings, errors = [], [e for e in (listed or {}).get("errors") or [] if isinstance(e, dict)]
     for error in errors:
-        code = re.sub(r"[^\w .:-]", "", str(error.get("code") or ""))[:60]
+        code = re.sub(r"[^\w .:-]", "", scrub(error.get("code") or ""))[:60]
         # Firecrawl lists external homepages it skipped on purpose next to real failures.
         state = "skipped" if code == "EXTERNAL_LINK" else "failed"
         detail = "external link, skipped on purpose" if state == "skipped" else code or "Firecrawl could not fetch it"
@@ -200,7 +231,7 @@ def audit(
         if status != "completed":
             warnings.append(f"The job is {str(status)[:20]}, not completed: this is a partial result.")
         if capture and capture.get("complete") is not True:
-            warnings.append(f"The capture is incomplete: {str(capture.get('note') or 'no reason saved')[:120]}.")
+            warnings.append(f"The capture is incomplete: {scrub(capture.get('note') or 'no reason saved')[:120]}.")
         if job.get("next"):
             warnings.append("The response has a next link: more results may exist and are not in this file.")
         if isinstance(completed, int) and completed > returned:
@@ -216,7 +247,7 @@ def audit(
     if limit is not None and returned + len(errors) >= limit:
         warnings.append(f"The crawl reached its limit of {limit}: the site may have more pages.")
     if job.get("warning"):
-        warnings.append(f"Firecrawl's own warning: {str(job['warning'])[:200]}")
+        warnings.append(f"Firecrawl's own warning: {scrub(job['warning'])[:200]}")
     for row in rows:
         row["action"] = ACTION[row["state"]]
     states = Counter(row["state"] for row in rows)
@@ -290,11 +321,12 @@ def markdown(report: dict) -> str:
 def retry_request(report: dict, request: dict) -> dict | None:
     """A batch scrape body for the pages worth another try, with the settings of the original job."""
     urls = [row["url"] for row in report["rows"] if row["action"] == "retry" and row["url"]]
-    options = request.get("scrapeOptions") if "url" in request else request
+    request = camel(request)
+    nested = request.get("scrapeOptions")
+    options = camel(nested) if isinstance(nested, dict) else request
     if request.get("zeroDataRetention"):
-        options = {**(options or {}), "zeroDataRetention": True}
-    dropped = {"url", "urls", "webhook", "endpoint", "name"}
-    return {"urls": urls, **{k: v for k, v in (options or {}).items() if k not in dropped}} if urls else None
+        options = {**options, "zeroDataRetention": True}
+    return {"urls": urls, **{k: v for k, v in options.items() if k not in NOT_FOR_BATCH}} if urls else None
 
 
 def write_files(folder: Path, report: dict, request: dict | None) -> list[Path]:
@@ -320,16 +352,23 @@ def write_files(folder: Path, report: dict, request: dict | None) -> list[Path]:
 
 def expected_urls(path: Path) -> list[str]:
     """URLs from a sitemap, a saved map response, or a text file with one URL per line."""
-    text = path.read_text(encoding="utf-8").strip()
+    text = path.read_text(encoding="utf-8-sig").strip()
     if text.startswith("<"):
+        if "<sitemapindex" in text:
+            raise ValueError("this is a sitemap index: give one of the sitemaps it lists")
+        text = re.sub(r"<!\[CDATA\[(.*?)\]\]>", lambda m: html.escape(m[1]), text, flags=re.S)
         found = [html.unescape(url.strip()) for url in re.findall(r"<loc>(.*?)</loc>", text, re.S)]
     elif text.startswith(("{", "[")):
         body = json.loads(text)
         links = body.get("links") if isinstance(body, dict) else body
         found = [link.get("url") if isinstance(link, dict) else link for link in links or []]
     else:
-        found = text.splitlines()
-    urls = [url for url in map(full_url, (str(item).strip() for item in found)) if url]
+        found = [line for line in text.splitlines() if line.strip() and not line.lstrip().startswith("#")]
+    urls = [full_url(str(item).strip()) for item in found]
+    if "" in urls:
+        raise ValueError(
+            f"{urls.count('')} entries in the expected list are not full URLs, first entry {urls.index('') + 1}"
+        )
     if not urls:
         raise ValueError("the expected list holds no URLs")
     return urls
@@ -338,7 +377,7 @@ def expected_urls(path: Path) -> list[str]:
 def read(path: Path) -> object:
     if path.stat().st_size > MAX_BYTES:
         raise ValueError("over 200 MB: capture the job by ID instead, which stores sizes and not text")
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def main(argv: list[str] | None = None) -> int:

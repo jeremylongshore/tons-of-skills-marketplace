@@ -32,4 +32,5 @@ When two rules about the same topic match one line, the first in the table is us
 | `change` | with `--before`: counts before and after, how many findings are gone, and how many are new |
 | `unread` | files that could not be read, with the reason |
 
-`--before` compares by file, rule and matched text, because line numbers move. `--out` never overwrites a file.
+`--before` compares by file, rule and matched text, because line numbers move. A finding counts as gone only when its file
+was read again. Saved `--json` reports are skipped. `--out` never overwrites a file.

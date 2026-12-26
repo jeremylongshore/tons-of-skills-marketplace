@@ -111,7 +111,7 @@ good, set a spend limit on the API key in the dashboard. For credits lost on bad
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_firecrawl_cost_estimator.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_cost_estimator.py) (8 tests) covers 21 price cases, unknown prices and fields, budgets, saved estimates and old prices. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_firecrawl_cost_estimator.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_cost_estimator.py) (11 tests) (11 tests) covers 21 price cases, unknown prices and fields, budgets, saved estimates and old prices. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 8 cases (6 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real bill has been compared.
 - **Behavioural evals:** none recorded.

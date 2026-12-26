@@ -14,7 +14,7 @@ Output:
 
 **Verdict:** findings. 5 dead, 3 breaking, 3 to review, in 6 files that mention Firecrawl.
 **Checked:** 2026-12-26T12:00:00Z.
-**Rules:** 37, retrieved 2026-12-26 (0 days ago).
+**Rules:** 38, retrieved 2026-12-26 (0 days ago).
 
 | Status | Where | Found | Do instead |
 | --- | --- | --- | --- |

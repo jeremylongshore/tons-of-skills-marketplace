@@ -29,13 +29,17 @@ LANGUAGES = {
     ".sh": "shell", ".env": "shell",
     ".php": "web", ".rb": "web",
 }  # fmt: skip
+# Files known by name, not by suffix.
+NAMED = {"Pipfile": "config", "setup.cfg": "config", "Dockerfile": "shell", "Containerfile": "shell"}
+PYTHON_MANIFESTS = (".txt", "pyproject.toml", "Pipfile", "setup.py", "setup.cfg", ".ipynb")
 LOCKFILES = {"package-lock.json", "pnpm-lock.yaml", "yarn.lock", "poetry.lock", "uv.lock", "Cargo.lock"}
 ORDER = {"dead": 0, "breaks": 1, "review": 2}
 STALE_DAYS = 90
 MAX_BYTES = 2_000_000
 
 STRING = r"\"\"\".*?\"\"\"|'''.*?'''|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`"
-SLASH = re.compile(f"(?P<keep>{STRING})|//[^\n]*|/\\*.*?\\*/", re.S)
+# A slash after a backslash belongs to a JavaScript regular expression, not to a comment.
+SLASH = re.compile(f"(?P<keep>{STRING})|(?<!\\\\)//[^\n]*|(?<!\\\\)/\\*.*?\\*/", re.S)
 HASH = re.compile(f"(?P<keep>{STRING})|(?<![^\\s])#[^\n]*", re.S)
 # Oldest major version of each SDK that calls v2, from the v1 to v2 guide.
 SDK_FLOOR = {
@@ -47,7 +51,7 @@ SDK_FLOOR = {
 MCP_EXTRACT_FLOOR = (3, 23, 7)
 PIN_ADVICE = {
     "sdk": ("dead", "upgrade to the latest release: this one calls v1", "migrate-to-v2"),
-    "sdk-range": ("review", "open range: check the installed version in the lockfile. Too old, and it calls v1", "migrate-to-v2"),
+    "sdk-range": ("review", "this range allows old and current releases: check the installed version in the lockfile. Too old, and it calls v1", "migrate-to-v2"),
     "mcp-extract": ("review", "upgrade to 3.23.7 or later: firecrawl_extract in this release still calls /extract", "migrating-from-extract"),
 }  # fmt: skip
 PIN = re.compile(
@@ -72,6 +76,8 @@ def language_of(path: Path) -> str | None:
     """By suffix, also for copies such as .mcp.json.example."""
     if path.name.startswith(".env"):
         return "shell"
+    if path.name in NAMED or path.name.startswith("Dockerfile."):
+        return NAMED.get(path.name, "shell")
     return next((LANGUAGES[s] for s in reversed(path.suffixes) if s in LANGUAGES), None)
 
 
@@ -85,14 +91,16 @@ def pins(text: str, manifest: str):
     for match in PIN.finditer(text):
         name, version = match["name"], _version(match["version"])
         floor = SDK_FLOOR[name]
-        if name == "firecrawl" and manifest.endswith((".txt", "pyproject.toml")):
+        if name == "firecrawl" and (manifest.endswith(PYTHON_MANIFESTS) or "==" in match.group()):
             floor = SDK_FLOOR["firecrawl-py"]
         if match["op"] in {"<", "<=", "!="}:
             continue
         line = text.count("\n", 0, match.start()) + 1
         rest = text[match.end() :].split("\n", 1)[0]
-        # ">=1.0" with no upper bound installs a current release today; only a lockfile shows which.
-        if version < floor and (match["open"] or match["op"] in {">=", ">"}) and not re.match(r"[^,\s]*\s*,\s*<", rest):
+        # ">=1.0" can install a current release today, unless an upper bound stops below v2. A lockfile shows which.
+        upper = re.match(r"[^,\s\"'<]*[\s,]*<(=?)\s*(\d+(?:\.\d+){0,2})", rest)
+        reaches = not upper or _version(upper[2]) > floor or bool(upper[1]) and _version(upper[2]) == floor
+        if version < floor and (match["open"] or match["op"] in {">=", ">"}) and reaches:
             yield line, name, match["version"], "sdk-range"
         elif version < floor:
             yield line, name, match["version"], "sdk"
@@ -115,6 +123,22 @@ def collect(paths: list[Path]):
             raise FileNotFoundError(path)
 
 
+def cells(text: str) -> list[tuple[int | None, str]]:
+    """(cell number, source) for the code cells of a notebook. Saved output is not code."""
+    book = json.loads(text)
+    found = []
+    for number, cell in enumerate(book.get("cells") or [], 1):
+        if cell.get("cell_type") == "code":
+            source = cell.get("source") or ""
+            found.append((number, source if isinstance(source, str) else "".join(source)))
+    return found
+
+
+def own_report(text: str) -> bool:
+    """A saved --json report, or the rule table, quotes dead calls. It is not code that makes them."""
+    return text.lstrip().startswith("{") and '"silent_changes"' in text and '"docs_commit"' in text
+
+
 def label(path: Path) -> str:
     try:
         return str(path.resolve().relative_to(Path.cwd()))
@@ -122,25 +146,29 @@ def label(path: Path) -> str:
         return str(path)
 
 
-def audit_text(text: str, language: str, name: str, rules: list[dict]) -> list[dict]:
+def audit_text(text: str, language: str, name: str, rules: list[dict], whole: str | None = None) -> list[dict]:
     comments = Path(name).suffix[1:] if language == "web" else language
     code, found = strip_comments(text, comments), {}
     # The host in one place and the path in another is common, and then the path alone looks self-hosted.
-    hosted = re.search(r"api\.firecrawl\.dev(?!/v\d)", code)
+    # In a notebook they can be in different cells, so the whole notebook is searched.
+    hosted = "api.firecrawl.dev" in (code if whole is None else whole)
     for rule in rules:
         if language not in rule["languages"]:
             continue
         for match in re.finditer(rule["pattern"], code):
             line = code.count("\n", 0, match.start()) + 1
             status, advice = rule["status"], rule["replacement"]
-            if rule["id"] == "self-host-v1" and hosted and re.search(r"(?:[})]|[+.]\s*[\"'`])$", code[: match.start()]):
-                status, advice = "dead", "use /v2: this file sends to api.firecrawl.dev, where v1 is shut down"
+            joined = match.group().startswith("$") or re.search(r"(?:[})]|[+.]\s*[\"'`])$", code[: match.start()])
+            if rule["id"] in {"self-host-v1", "extract-path"} and hosted and joined:
+                status = "dead"
+                if rule["id"] == "self-host-v1":
+                    advice = "use /v2: this file sends to api.firecrawl.dev, where v1 is shut down"
             # One line, one topic: the first rule in the table wins, so specific rules come first.
             found.setdefault((line, rule["topic"]), {
                 "line": line, "status": status, "rule": rule["id"], "found": match.group().strip()[:80],
                 "replacement": advice, "source": rule["source"],
             })  # fmt: skip
-    if language in {"config", "shell"}:
+    if language in {"config", "shell"} or name.endswith(("setup.py", ".ipynb")):
         for line, package, version, problem in pins(code, name):
             status, advice, page = PIN_ADVICE[problem]
             found[(line, "pin")] = {
@@ -151,7 +179,7 @@ def audit_text(text: str, language: str, name: str, rules: list[dict]) -> list[d
 
 
 def run(paths: list[Path], table: dict, today: dt.date) -> dict:
-    findings, unread, files = [], [], 0
+    findings, unread, files, seen = [], [], 0, []
     for path in collect(paths):
         language = language_of(path)
         if language is None or path.name in LOCKFILES:
@@ -159,15 +187,22 @@ def run(paths: list[Path], table: dict, today: dt.date) -> dict:
         try:
             if path.stat().st_size > MAX_BYTES:
                 raise ValueError("larger than 2 MB")
-            text = path.read_text(encoding="utf-8")
-        except (OSError, ValueError) as error:
+            text = path.read_text(encoding="utf-8-sig")
+            if own_report(text):
+                continue
+            parts = cells(text) if path.suffix == ".ipynb" else [(None, text)]
+        except (OSError, ValueError, AttributeError, TypeError) as error:
             unread.append({"file": label(path), "reason": type(error).__name__})
             continue
+        seen.append(label(path))
         if "firecrawl" not in text.lower():
             continue
         files += 1
-        findings += [{"file": label(path), **item} for item in audit_text(text, language, path.name, table["rules"])]
-    findings.sort(key=lambda f: (ORDER[f["status"]], f["file"], f["line"], f["rule"]))
+        whole = "\n".join(part for _, part in parts)
+        for cell, part in parts:
+            where = {"file": label(path)} | ({"cell": cell} if cell else {})
+            findings += [where | item for item in audit_text(part, language, path.name, table["rules"], whole)]
+    findings.sort(key=lambda f: (ORDER[f["status"]], f["file"], f.get("cell", 0), f["line"], f["rule"]))
     topics = {f["rule"] for f in findings}
     checks = [c for c in table["silent_changes"] if topics & set(c["when"])]
     age = (today - dt.date.fromisoformat(table["retrieved"])).days
@@ -183,11 +218,15 @@ def run(paths: list[Path], table: dict, today: dt.date) -> dict:
         "findings": findings,
         "silent_changes": [{"check": c["check"], "source": c["source"]} for c in checks],
         "unread": unread,
+        "seen": seen,
     }  # fmt: skip
 
 
 def compare(report: dict, before: dict) -> dict:
-    """What a migration fixed. Keyed by file, rule and text, because line numbers move."""
+    """What a migration fixed. Keyed by file, rule and text, because line numbers move.
+
+    A finding counts as gone only when its file was read again. A narrower path proves nothing about the rest.
+    """
 
     def keys(item):
         return Counter((f["file"], f["rule"], f["found"]) for f in item["findings"])
@@ -195,7 +234,9 @@ def compare(report: dict, before: dict) -> dict:
     old, new = keys(before), keys(report)
     return {
         "before": before["counts"], "after": report["counts"], "before_at": str(before.get("checked_at"))[:20],
-        "fixed": sum((old - new).values()), "new": sum((new - old).values()),
+        "fixed": sum(n for key, n in (old - new).items() if key[0] in report["seen"]),
+        "new": sum((new - old).values()),
+        "not_read_again": sum(n for key, n in old.items() if key[0] not in report["seen"]),
     }  # fmt: skip
 
 
@@ -221,12 +262,17 @@ def markdown(report: dict) -> str:
               for name, c in ((f"Before ({cell(change['before_at'])})", change["before"]), ("Now", change["after"]))),
             "", f"{change['fixed']} findings are gone and {change['new']} are new.",
         ]  # fmt: skip
+        if change["not_read_again"]:
+            lines.append(
+                f"{change['not_read_again']} earlier findings are in files that were not read this time, so they are not "
+                "counted as gone. Run it on the same path, from the same folder."
+            )
     if not report["files_read"]:
         lines += ["", "No file in a language this tool reads mentions Firecrawl. That is not a pass: check the path."]
     if report["findings"]:
         lines += ["", "| Status | Where | Found | Do instead |", "| --- | --- | --- | --- |"]
         lines += [
-            f"| {f['status']} | {cell(f['file'])}:{f['line']} | {cell(f['found'])} | {cell(f['replacement'])} |"
+            f"| {f['status']} | {cell(f['file'])}{' cell ' + str(f['cell']) if f.get('cell') else ''}:{f['line']} | {cell(f['found'])} | {cell(f['replacement'])} |"
             for f in report["findings"]
         ]
     if report["silent_changes"]:

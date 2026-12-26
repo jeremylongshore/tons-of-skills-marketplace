@@ -168,3 +168,32 @@ def test_the_report_can_be_saved_as_a_record(tmp_path, capsys):
     out = tmp_path / "scan.md"
     assert verify.main(["--out", str(out), "scan", str(DATA / "safe_receiver.py")]) == 0
     assert "**Checked:** 20" in out.read_text() == capsys.readouterr().out
+
+
+@pytest.mark.parametrize("status", [404, 405, 307])
+def test_a_wrong_address_is_not_judged_as_a_receiver(status, monkeypatch, capsys):
+    monkeypatch.setenv("FIRECRAWL_WEBHOOK_SECRET", SECRET)
+    with receiver(lambda headers, body: status) as url:
+        assert verify.main(["probe", url]) == 2
+    assert "not the receiver" in capsys.readouterr().err
+
+
+def scanned(tmp_path, name, text):
+    (tmp_path / name).write_text(text)
+    return {(f["kind"], f["certain"]) for f in verify.scan([tmp_path])["findings"]}
+
+
+def test_a_regular_expression_does_not_hide_the_rest_of_the_line(tmp_path):
+    code = r'/* firecrawl */ const u = x.replace(/^https?:\/\//, ""); if (e.type === "crawl.failed") f()'
+    assert ("never-sent", True) in scanned(tmp_path, "a.js", code)
+
+
+def test_file_names_are_not_events_and_other_names_are_not_certain(tmp_path):
+    assert scanned(tmp_path, "a.py", 'firecrawl; open("crawl.yaml"); log = "agent.jsonl"') == set()
+    assert ("unknown-event", False) in scanned(tmp_path, "a.py", 'firecrawl; get("crawl.limit")')
+
+
+def test_a_filter_or_receiver_that_is_hard_to_place_is_still_reported(tmp_path):
+    assert scanned(tmp_path, "a.py", 'firecrawl = {"events": ["completed", "failed"]}') == {("check-filter", False)}
+    found = scanned(tmp_path, "a.py", 'if body["type"] == "crawl.failed": alert()')
+    assert ("never-sent", False) in found and not any(certain for _, certain in found)

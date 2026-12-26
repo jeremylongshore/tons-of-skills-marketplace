@@ -12,7 +12,8 @@ response.
 | A `/v2/scrape` response, or a list of page objects | a list has no job status or counters, so it is never fully clean |
 | A receipt from `capture_job.py` | sizes and hashes instead of text |
 
-`--expected` takes a sitemap, a saved map response, or a text file with one URL per line.
+`--expected` takes a sitemap, a saved map response, or a text file with one full URL per line. A sitemap index, or an entry
+that is not a full URL, is refused. Paths are compared with their upper and lower case.
 
 ## States and actions (ours)
 
@@ -28,7 +29,7 @@ response.
 | `empty` | no content, empty Markdown, or JSON without any value | check |
 | `truncated` | `totalPages` is above `numPages` | check |
 | `suspect` | under 200 characters of Markdown, a PDF of 3 or more pages with under 200 characters each, no status code, or marked partial or in error | check |
-| `repeated` | the same text, or a redirect to the same address, on at least 3 URLs and more than 10% of the pages | check |
+| `repeated` | the same text, or a redirect to the same address, on at least 3 URLs and more than 10% of the pages; for jobs without text, the same JSON or summary on more than half | check |
 
 The 200-character and 10% limits are our choice, not Firecrawl's.
 

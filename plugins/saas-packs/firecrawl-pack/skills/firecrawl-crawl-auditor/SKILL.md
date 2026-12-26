@@ -121,7 +121,7 @@ problem; this skill judges every page and leaves a file.
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_firecrawl_crawl_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_crawl_auditor.py) (24 tests) covers every state, Python SDK files, login walls, paging, a hostile `next` link, private files and the retry body. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_firecrawl_crawl_auditor.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_crawl_auditor.py) (30 tests) (30 tests) covers every state, Python SDK files, login walls, paging, a hostile `next` link, private files and the retry body. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 9 cases (7 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real job has been captured.
 - **Behavioural evals:** none recorded.

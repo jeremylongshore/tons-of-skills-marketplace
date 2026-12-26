@@ -101,3 +101,36 @@ def test_the_saved_estimate_is_the_printed_one_and_is_never_overwritten(tmp_path
 def test_old_prices_say_so(tmp_path, capsys):
     assert cost.main([str(plan(tmp_path, {"endpoint": "map"})), "--today", "2027-06-01"]) == 1
     assert "STALE" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "request_, budget, fits",
+    [
+        ({"endpoint": "crawl", "limit": 1000, "pdf_pages": 510, "pdf_files": 10}, 2000, "limit: 1500"),
+        ({"endpoint": "crawl", "limit": 2000, "pdf_pages": 5000, "pdf_files": 10}, 2000, "nothing: the further PDF"),
+        ({"endpoint": "crawl", "limit": 10, "runs": 3, "pdf_pages": 11}, 90, "limit: 20"),
+        ({"endpoint": "agent", "runs": 5}, 3, "nothing"),
+    ],
+)
+def test_the_suggested_limit_really_fits_the_budget(request_, budget, fits):
+    row = cost.estimate_one(request_, PRICES, budget)
+    assert row["fits_budget"].startswith(fits)
+    if fits.startswith("limit"):
+        again = request_ | {"limit": int(row["fits_budget"].split(": ")[1])}
+        assert cost.estimate_one(again, PRICES)["ceiling"] <= budget
+        assert cost.estimate_one(again | {"limit": again["limit"] + 1}, PRICES)["ceiling"] > budget
+
+
+def test_unparsed_pdfs_are_left_open_because_large_ones_are_billed_per_page():
+    for request in ({"parsers": []}, {"formats": ["rawBase64"], "parsers": []}):
+        row = cost.estimate_one({"endpoint": "scrape", **request}, PRICES)
+        assert row["ceiling"] == 1 and row["pdf_pages_uncapped"] and "over 10 MB" in row["pdf_note"]
+
+
+def test_free_things_are_known_to_be_free():
+    fields = {"endpoint": "batch", "urls": ["https://a.example"], "proxy": "auto", "ignore_invalid_urls": True}
+    row = cost.estimate_one(fields | {"formats": ["branding"]}, PRICES)
+    assert row["ceiling"] == 1 and not row["look"]
+    papers = {"endpoint": "search", "limit": 10, "sources": ["web", {"type": "papers"}]}
+    assert cost.estimate_one(papers, PRICES)["ceiling"] == 2
+    assert cost.estimate_one(papers | {"sources": ["papers"]}, PRICES)["ceiling"] == 0

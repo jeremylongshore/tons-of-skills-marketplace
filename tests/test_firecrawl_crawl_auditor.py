@@ -255,3 +255,69 @@ def test_cached_pages_are_counted():
     item = page("/a")
     item["metadata"] |= {"cacheState": "hit", "cachedAt": "2025-01-01T00:00:00Z"}
     assert audit.audit(job(item))["from_cache"] == {"pages": 1, "oldest": "2025-01-01T00:00:00Z"}
+
+
+def test_an_error_reply_is_not_an_empty_error_list(tmp_path):
+    (tmp_path / "job.json").write_text(json.dumps(job(page("/"), page("/a", TEXT + "a"))))
+    (tmp_path / "errors.json").write_text('{"success": false, "error": "Job not found"}')
+    assert audit.main([str(tmp_path / "job.json"), "--errors", str(tmp_path / "errors.json")]) == 2
+
+
+@pytest.mark.parametrize(
+    "text, urls",
+    [
+        ("\ufeffhttps://a.example/x\r\n\r\n# note\r\nhttps://A.example/Y\r\n", ["https://a.example/x", "https://a.example/Y"]),
+        ("<urlset><url><loc><![CDATA[https://a.example/?a=1&b=2]]></loc></url></urlset>", ["https://a.example/?a=1&b=2"]),
+        ("<sitemapindex><sitemap><loc>https://a.example/s.xml</loc></sitemap></sitemapindex>", None),
+        ("https://a.example/x\na.example/y\n", None),
+        ("/contact\n", None),
+    ],
+)  # fmt: skip
+def test_the_expected_list_is_read_in_full_or_refused(tmp_path, text, urls):
+    file = tmp_path / "list"
+    file.write_text(text, encoding="utf-8")
+    if urls:
+        assert audit.expected_urls(file) == urls
+    else:
+        with pytest.raises(ValueError):
+            audit.expected_urls(file)
+
+
+def test_paths_that_differ_in_case_are_different_pages():
+    report = audit.audit(
+        job(page("/about"), page("/x", TEXT + "x")), None, ["https://example.com/About"], {"errors": []}
+    )
+    assert report["states"] == {"usable": 2, "missing": 1}
+
+
+def test_repeated_json_is_checked_but_never_dropped():
+    def item(n, value):
+        return {"json": value, "metadata": {"sourceURL": f"https://example.com/{n}", "statusCode": 200}}
+
+    wall = audit.audit(job(*[item(n, {"title": "Sign in"}) for n in range(12)]), None, None, {"errors": []})
+    assert wall["states"] == {"repeated": 12} and wall["actions"] == {"check": 12}
+    shop = [item(n, {"in_stock": n % 3 == 0, "sku": n if n > 3 else None}) for n in range(12)]
+    assert audit.audit(job(*shop), None, None, {"errors": []})["states"] == {"usable": 12}
+
+
+@pytest.mark.parametrize(
+    "request_, options",
+    [
+        ({"url": "u", "limit": 5, "scrape_options": {"formats": ["json"], "only_main_content": False}}, {"formats": ["json"], "onlyMainContent": False}),
+        ({"limit": 500, "includePaths": ["a"], "scrapeOptions": {"formats": ["html"]}}, {"formats": ["html"]}),
+        ({"url": "u", "limit": 5, "sitemap": "only"}, {}),
+        ({"url": "u", "formats": ["html"]}, {"formats": ["html"]}),
+        ({"urls": ["u"], "ignore_invalid_urls": True, "formats": ["html"]}, {"ignoreInvalidURLs": True, "formats": ["html"]}),
+    ],
+)  # fmt: skip
+def test_a_retry_keeps_the_page_settings_and_nothing_else(request_, options):
+    report = {"rows": [{"url": "https://example.com/a", "action": "retry"}]}
+    assert audit.retry_request(report, request_) == {"urls": ["https://example.com/a"], **options}
+
+
+def test_no_message_repeats_a_token_from_a_url():
+    address = "https://user:pw@a.example/reset?token=SECRET123"
+    errors = {"errors": [{"url": "https://a.example/x", "code": f"bad {address}"}]}
+    report = audit.audit(job(page("/"), warning=f"Could not scrape {address}."), None, None, errors)
+    said = json.dumps(report)
+    assert "SECRET123" not in said and "user:pw" not in said and "a.example/reset" in said

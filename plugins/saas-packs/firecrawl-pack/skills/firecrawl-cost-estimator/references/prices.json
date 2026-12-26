@@ -40,7 +40,9 @@
     "parse",
     "attributes",
     "network",
-    "screenshot"
+    "screenshot",
+    "branding",
+    "rawBase64"
   ],
   "usd_per_1000": {
     "pay-as-you-go": "2.00",

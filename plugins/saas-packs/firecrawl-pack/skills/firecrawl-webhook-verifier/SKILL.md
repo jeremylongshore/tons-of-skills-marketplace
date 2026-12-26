@@ -113,7 +113,7 @@ A report of what was checked, when, and what failed, plus a regression test the 
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_firecrawl_webhook_verifier.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_webhook_verifier.py) (12 tests) runs the probe and the bundled test against real local receivers, one correct and several faulty, and checks refused addresses and the scan. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_firecrawl_webhook_verifier.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_firecrawl_webhook_verifier.py) (16 tests) (16 tests) runs the probe and the bundled test against real local receivers, one correct and several faulty, and checks refused addresses and the scan. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 9 cases (7 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real Firecrawl delivery has been compared with the synthetic ones.
 - **Behavioural evals:** none recorded.

@@ -28,7 +28,8 @@ FREE_FIELDS = set(
     robotsUserAgent delay onlyMainContent onlyCleanContent includeTags excludeTags maxAge minAge headers waitFor mobile
     viewport colorScheme dismissCookies dismissPopups includeFrames skipTlsVerification timeout timeoutBehavior actions
     location removeBase64Images blockAds storeInCache webBotAuth auditMetadata query tbs country includeDomains
-    excludeDomains schema model origin integration search includeSubdomains language code strictConstrainToURLs""".split()
+    excludeDomains schema model origin integration search includeSubdomains language code strictConstrainToURLs
+    proxy""".split()
 )
 PRICED_FIELDS = {"limit", "maxCredits", "scrapeOptions", "formats", "parsers", "sources"}
 
@@ -42,7 +43,7 @@ def camel(item: dict) -> dict:
 
     def name(key: str) -> str:
         head, *rest = key.split("_")
-        return head + "".join({"url": "URL", "pii": "PII"}.get(p, p.capitalize()) for p in rest)
+        return head + "".join({"url": "URL", "urls": "URLs", "pii": "PII"}.get(p, p.capitalize()) for p in rest)
 
     return {name(str(key)): value for key, value in item.items()}
 
@@ -82,11 +83,25 @@ def pdf_cap(options: dict) -> int | None:
     """The most PDF pages one URL can add a charge for, or None when nothing caps it."""
     parsers = options.get("parsers")
     if parsers == []:
-        return 1
+        return 1  # Not parsed. A file over 10 MB is still billed per page: see raw_pdf.
     for parser in parsers or []:
         if isinstance(parser, dict) and parser.get("type") == "pdf" and isinstance(parser.get("maxPages"), int):
             return max(1, parser["maxPages"])
     return None
+
+
+def raw_pdf(options: dict) -> bool:
+    """True when PDFs come back unparsed. Firecrawl bills those per page only when the file is over 10 MB."""
+    names = [item.get("type") if isinstance(item, dict) else item for item in options.get("formats") or []]
+    return options.get("parsers") == [] or "rawBase64" in names
+
+
+def fit(field: str, budget: int, runs: int, each: int, fixed: int = 0) -> str:
+    """The largest value of a limit that keeps every run inside the budget."""
+    room = (budget // max(1, runs) - fixed) // each
+    if room > 0:
+        return f"{field}: {room}"
+    return f"nothing: {'the further PDF pages leave no room' if fixed else 'one page costs more than the budget'}"
 
 
 def estimate_one(request: dict, prices: dict, budget: int | None = None) -> dict:
@@ -107,7 +122,7 @@ def estimate_one(request: dict, prices: dict, budget: int | None = None) -> dict
         host = re.match(r"https?://(?:[^/@]*@)?([^/:?#]+)", str(address or ""), re.I)
         if host and any(f".{host[1].lower()}".endswith(f".{h}") for h in prices["provider_priced_hosts"]):
             raise Refused(f"{host[1][:60]} has its own price: see the billing page")
-    runs, notes, why, open_pdf, fits = whole(request, "runs", 1), [], [], False, None
+    runs, notes, why, open_pdf, fits = whole(request, "runs", 1), [], [], "", None
     look = bool(unknown)
     if unknown:
         notes.append(f"NOT PRICED, so the cost may be higher: {', '.join(unknown)[:200]}")
@@ -119,7 +134,7 @@ def estimate_one(request: dict, prices: dict, budget: int | None = None) -> dict
         if "maxCredits" not in request:
             notes.append(f"maxCredits is not set, so the cap is {ceiling}")
             look = True
-        fits = None if budget is None else f"maxCredits: {budget // max(1, runs)}"
+        fits = None if budget is None else fit("maxCredits", budget, runs, 1)
     elif kind == "interact":
         rate = prices["interact_minute"]["prompt" if request.get("prompt") else "code"]
         rate += prices["interact_minute"]["zdr_extra"] if request.get("zeroDataRetention") else 0
@@ -130,7 +145,10 @@ def estimate_one(request: dict, prices: dict, budget: int | None = None) -> dict
         pdf_each = prices["pdf_page_extra"] + (prices["pdf_page_redact_extra"] if options.get("redactPII") else 0)
         if kind == "search":
             sources = request.get("sources")
-            results = whole(request, "limit", 10) * (max(1, len(sources)) if isinstance(sources, list) else 1)
+            # The limit applies to each source. Paper records are free.
+            names = [s.get("type") if isinstance(s, dict) else s for s in sources] if isinstance(sources, list) else []
+            billed = len([n for n in names if n != "papers"]) if names else 1
+            results = whole(request, "limit", 10) * billed
             expected = -(-results // 10) * prices["search_per_10_results"]
             why = [f"search {expected}"]
             scraped = results if request.get("scrapeOptions") else 0
@@ -150,27 +168,29 @@ def estimate_one(request: dict, prices: dict, budget: int | None = None) -> dict
                 known_pages = len(urls) if isinstance(urls, list) else 1 if kind == "scrape" else None
                 cap = whole(request, "pages", known_pages)
             ceiling, expected = cap * each, min(whole(request, "expectedPages", cap), cap) * each
+        extra = 0
         if "pdfPages" in request:
             # A PDF's first page is the page already counted; each further page is extra.
             extra = max(0, whole(request, "pdfPages") - whole(request, "pdfFiles", 1)) * pdf_each
             ceiling, expected = ceiling + extra, expected + extra
             why.append(f"further PDF pages +{extra}")
         elif cap and cap_pdf is None:
-            open_pdf = True
+            open_pdf = ", plus every PDF page after the first"
             notes.append(
                 f"each PDF page after the first costs {pdf_each} more, and nothing caps them: set maxPages on the pdf parser"
             )
         elif cap and cap_pdf and cap_pdf > 1:
             ceiling += cap * (cap_pdf - 1) * pdf_each
             why.append(f"up to {cap_pdf} pages in every PDF")
+        if cap and "pdfPages" not in request and raw_pdf(options):
+            open_pdf = open_pdf or ", plus every further page of a PDF over 10 MB"
+            notes.append("a PDF that is not parsed is still billed per page when the file is over 10 MB")
         if budget is not None and kind in {"crawl", "batch"}:
-            worst = each + ((cap_pdf or 1) - 1) * pdf_each
-            room = budget // (worst * max(1, runs))
-            field = "limit" if kind == "crawl" else "URLs per batch"
-            fits = f"{field}: {room}" if room else "nothing: one page costs more than the budget"
+            worst = each if "pdfPages" in request else each + ((cap_pdf or 1) - 1) * pdf_each
+            fits = fit("limit" if kind == "crawl" else "URLs per batch", budget, runs, worst, extra)
     return {"name": str(request.get("name") or kind)[:60], "endpoint": kind, "runs": runs, "why": why, "notes": notes,
             "expected": None if expected is None else expected * runs, "ceiling": ceiling * runs,
-            "pdf_pages_uncapped": open_pdf, "fits_budget": fits, "look": look}  # fmt: skip
+            "pdf_pages_uncapped": bool(open_pdf), "pdf_note": open_pdf, "fits_budget": fits, "look": look}  # fmt: skip
 
 
 def cell(value: object) -> str:
@@ -182,7 +202,7 @@ def markdown(report: dict, prices: dict) -> str:
     money = ""
     if rate:
         money = f" (${Decimal(ceiling) * Decimal(prices['usd_per_1000'][rate]) / 1000:.2f} at the {rate} top-up rate)"
-    pdf = ", plus every PDF page after the first" if report["pdf_pages_uncapped"] else ""
+    pdf = report["pdf_note"]
     lines = [
         "# Firecrawl credit estimate", "",
         f"**Most it can cost:** {ceiling} credits{money}{pdf}.",
@@ -191,10 +211,8 @@ def markdown(report: dict, prices: dict) -> str:
     ]  # fmt: skip
     if report["budget"] is not None:
         row = report["rows"][0]
-        inside = "already fits" if ceiling <= report["budget"] else "does not fit"
-        lines.append(
-            f"**Budget:** {report['budget']} credits; this plan {inside}. Within budget: {row['fits_budget']}{pdf}."
-        )
+        inside = "already fits. The most that fits is" if ceiling <= report["budget"] else "does not fit. What fits is"
+        lines.append(f"**Budget:** {report['budget']} credits. This plan {inside} {row['fits_budget']}{pdf}.")
     lines += ["", "| Request | Runs | Expected | At most | Made of |", "| --- | --- | --- | --- | --- |"]
     lines += [
         f"| {cell(r['name'])} | {r['runs']} | {'unknown' if r['expected'] is None else r['expected']} | {r['ceiling']} | "
@@ -238,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
             "ceiling": sum(r["ceiling"] for r in rows),
             "expected": None if any(r["expected"] is None for r in rows) else sum(r["expected"] for r in rows),
             "pdf_pages_uncapped": any(r["pdf_pages_uncapped"] for r in rows),
+            "pdf_note": max((r["pdf_note"] for r in rows), key=lambda text: ("every PDF" in text, text)),
             "budget": args.budget,
             "rate": args.rate,
             "checked_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),

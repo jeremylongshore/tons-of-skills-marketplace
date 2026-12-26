@@ -123,6 +123,22 @@
       "source": "https://docs.firecrawl.dev/migrate-to-v2.md"
     },
     {
+      "id": "extract-path",
+      "topic": "url",
+      "status": "review",
+      "languages": [
+        "python",
+        "js",
+        "go",
+        "rust",
+        "shell",
+        "web"
+      ],
+      "pattern": "(?:\\$\\w+/(?:v2/)?extract|(?<=[\\\"'`}])/extract|/v2/extract)(?=[\\\"'`/?\\s]|$)",
+      "replacement": "is this Firecrawl's /extract? On api.firecrawl.dev it is dead: use scrape or batch scrape with a json format, or agent",
+      "source": "https://docs.firecrawl.dev/migrating-from-extract.md"
+    },
+    {
       "id": "self-host-v1",
       "topic": "url",
       "status": "review",

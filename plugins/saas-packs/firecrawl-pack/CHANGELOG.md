@@ -14,7 +14,7 @@ All notable changes to `firecrawl-pack`. Format: [Keep a Changelog](https://keep
 
 - `pages.csv` and a retry request from a finished crawl, a before-and-after migration report, a webhook regression test
   to keep, and a cost estimate that works back from a budget to a limit.
-- 37 dated rules for dead and changed Firecrawl calls, and a dated price table.
+- 38 dated rules for dead and changed Firecrawl calls, and a dated price table.
 - Synthetic fixtures with known answers, worked examples, evaluation cases and design documents.
 
 ### Fixed
