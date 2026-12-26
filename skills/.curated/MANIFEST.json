@@ -8,20 +8,20 @@
     "run_id": 176,
     "total": 3236,
     "grades": {
-      "A": 2881,
+      "A": 2883,
       "B": 78,
-      "C": 119,
+      "C": 117,
       "D": 154,
       "F": 4
     },
-    "grades_csv_sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425"
+    "grades_csv_sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf"
   },
   "selection": {
     "resolver": "graded∩first-party",
-    "count": 2354,
-    "sha256": "9d17f9111827ada02b14d5b0bd6fa1cf5e372584ff6bb8fb4a77b305eab435b0"
+    "count": 2356,
+    "sha256": "f9fa61f595ae7b48f040b7effec4766cd5eac581276529100e800d38fcc2f568"
   },
-  "count": 2354,
+  "count": 2356,
   "skills": [
     {
       "curated_name": "abridge-ci-integration",
@@ -12272,7 +12272,7 @@
         "fixtures/project/current.mjs",
         "fixtures/project/ingest.py",
         "fixtures/project/mcp.json",
-        "fixtures/project/package.json",
+        "fixtures/project/package.json.example",
         "fixtures/project/requirements.txt",
         "fixtures/project/search.mjs",
         "fixtures/project/unrelated.py",
@@ -12293,7 +12293,7 @@
       "run_id": 176,
       "files": [
         "SKILL.md",
-        "assets/test_firecrawl_webhook.py",
+        "assets/firecrawl_webhook_template.py",
         "docs/ADR.md",
         "docs/ONE-PAGER.md",
         "docs/PRD.md",
@@ -19737,6 +19737,21 @@
         "SKILL.md",
         "references/implementation-guide.md",
         "references/implementation.md"
+      ]
+    },
+    {
+      "curated_name": "lokalise-observability",
+      "source_path": "plugins/saas-packs/lokalise-pack/skills/lokalise-observability",
+      "category": "saas-packs",
+      "plugin": "lokalise-pack",
+      "recorded_grade": "A",
+      "recorded_score": "99",
+      "fresh_grade": "A",
+      "run_id": 176,
+      "files": [
+        "SKILL.md",
+        "references/alerts.md",
+        "references/collector.md"
       ]
     },
     {
@@ -33287,6 +33302,20 @@
       "run_id": 176,
       "files": [
         "SKILL.md"
+      ]
+    },
+    {
+      "curated_name": "twinmind-local-dev-loop",
+      "source_path": "plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop",
+      "category": "saas-packs",
+      "plugin": "twinmind-pack",
+      "recorded_grade": "A",
+      "recorded_score": "95",
+      "fresh_grade": "A",
+      "run_id": 176,
+      "files": [
+        "SKILL.md",
+        "references/fixture-adapter.md"
       ]
     },
     {

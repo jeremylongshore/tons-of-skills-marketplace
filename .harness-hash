@@ -174,7 +174,7 @@ d3301fdce10b1e3ec9c6a399d0d6ff572f935df7104a8c003af27aa47ed2fef1  skills/.curate
 a74ef6312235eb9857ca01571d363780345d503ec2beebb0d85cef8413cea51c  skills/.curated/firecrawl-cost-estimator/eval-spec.yaml
 48243b51406cc9fe3cfb753d1339aeac2be02e07ecad7ce76e47985347618356  skills/.curated/firecrawl-crawl-auditor/eval-spec.yaml
 71f3977bf178c4edbf3d40174377eaad8baab58e7ca5e87421de9552658b307b  skills/.curated/firecrawl-migration-auditor/eval-spec.yaml
-09e896d4de88f424d657410d5fe5058373f2acc3d5a4164af51efdff0f485b2c  skills/.curated/firecrawl-webhook-verifier/eval-spec.yaml
+75b20bcf1fd44b2c7076eb1ab8a41a6a15fab910e68b7c805169e4a0bfa745cd  skills/.curated/firecrawl-webhook-verifier/eval-spec.yaml
 bd3773945c221852c206d612d8e544297fc0232e038587d9384944e8e0051df4  skills/.curated/ga4-export-guardian/eval-spec.yaml
 df839eedee32588c2dfec2c063410e29dc447d4cea1e8a10d8e05849ad714e69  skills/.curated/ga4-measurement-verifier/eval-spec.yaml
 2b91ff6175fdfad0332100317059f8be6a61ed5568b5ca0c8dc3f967bcec3c55  skills/.curated/ga4-report-forensics/eval-spec.yaml

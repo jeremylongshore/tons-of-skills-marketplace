@@ -3,7 +3,7 @@
   "authority": "Blueprint 727 §8; Freshie graded export",
   "source": {
     "path": "freshie/grades.csv",
-    "sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425",
+    "sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf",
     "artifact_count": 3236
   },
   "rule_order": [
@@ -22015,8 +22015,8 @@
     },
     {
       "path": "plugins/saas-packs/lokalise-pack/skills/lokalise-observability/SKILL.md",
-      "grade": "C",
-      "score": 77,
+      "grade": "A",
+      "score": 99,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",
@@ -30507,8 +30507,8 @@
     },
     {
       "path": "plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop/SKILL.md",
-      "grade": "C",
-      "score": 78,
+      "grade": "A",
+      "score": 95,
       "diagnostics": [],
       "disposition": "CERTIFY-PENDING-EVIDENCE",
       "gate": "G7",

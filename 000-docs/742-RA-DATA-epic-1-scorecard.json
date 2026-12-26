@@ -22,9 +22,9 @@
       "error_files": 276,
       "error_total": 2790,
       "grade_distribution": {
-        "A": 2881,
+        "A": 2883,
         "B": 78,
-        "C": 119,
+        "C": 117,
         "D": 154,
         "F": 4
       },
@@ -112,9 +112,9 @@
           "error_files": 276,
           "error_total": 2790,
           "grade_distribution": {
-            "A": 2881,
+            "A": 2883,
             "B": 78,
-            "C": 119,
+            "C": 117,
             "D": 154,
             "F": 4
           },
@@ -131,16 +131,16 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2881,
+          "A": 2883,
           "B": 78,
-          "C": 119,
+          "C": 117,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 89,
+          "A": 89.1,
           "B": 2.4,
-          "C": 3.7,
+          "C": 3.6,
           "D": 4.8,
           "F": 0.1
         },
@@ -2588,7 +2588,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2354
+            "value": 2356
           },
           {
             "cohort": "curriculum",
@@ -2607,7 +2607,7 @@
             "value": 2645
           }
         ],
-        "distinct_numeric_answers": 5,
+        "distinct_numeric_answers": 4,
         "named_cohorts": 5
       }
     },
@@ -3872,7 +3872,7 @@
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
         "header_total_skills": 2660,
         "run_id": 176,
         "skill_row_delta": 0,
@@ -3892,26 +3892,26 @@
       "status": "target_met",
       "values": {
         "compliance_rows": 3236,
-        "export_dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "export_dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
         "export_run_id": 176,
         "grades_csv_rows": 3236,
-        "grades_csv_sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425",
+        "grades_csv_sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf",
         "histogram_grades": {
-          "A": 2881,
+          "A": 2883,
           "B": 78,
-          "C": 119,
+          "C": 117,
           "D": 154,
           "F": 4
         },
         "histogram_total": 3236,
         "immutable_grade_counts": {
-          "A": 2881,
+          "A": 2883,
           "B": 78,
-          "C": 119,
+          "C": 117,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+        "inventory_dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
         "inventory_run_id": 176,
         "target_lag_runs": 0
       }

@@ -14,7 +14,7 @@ description: 'Execute major migration to Lokalise from other TMS platforms with 
   '
 allowed-tools: Read, Write, Edit, Bash(npm:*), Bash(lokalise2:*), Bash(curl:*), Bash(jq:*),
   Bash(node:*), Bash(python3:*), Bash(mkdir:*), Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

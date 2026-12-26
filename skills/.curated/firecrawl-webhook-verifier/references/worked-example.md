@@ -57,7 +57,7 @@ Accepting the same delivery twice is correct. Whether the work ran twice cannot 
 
 ## The test that stays
 
-`assets/test_firecrawl_webhook.py`, connected to the same receiver before the fix:
+`assets/firecrawl_webhook_template.py`, connected to the same receiver before the fix:
 
 ```text
 test_the_raw_body_is_checked_not_rewritten_json ... FAIL

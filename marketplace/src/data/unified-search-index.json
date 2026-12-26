@@ -428,6 +428,10 @@
       "mcp__triage__search_archive",
       "mcp__triage__search_issues",
       "mcp__triage__search_recent",
+      "mcp__twinmind__fetch",
+      "mcp__twinmind__search",
+      "mcp__twinmind__summary_search",
+      "mcp__twinmind__todo_search",
       "tweet_action",
       "tweet_explore",
       "tweet_read"
@@ -11381,7 +11385,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -11512,12 +11516,12 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
       "skillCount": 24,
-      "verificationScore": 91,
+      "verificationScore": 92,
       "verificationGrade": "A",
       "verificationBadge": "gold",
       "searchText": "twinmind pack complete twinmind integration skill pack with 24 skills covering ai meeting assistant, transcription, summaries, and productivity automation. flagship tier vendor pack. saas-packs twinmind meetings transcription summaries ai-assistant productivity automation"
@@ -47425,7 +47429,7 @@
         "Bash(gh:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47446,7 +47450,7 @@
         "Bash(lokalise2:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47469,7 +47473,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47492,7 +47496,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47515,7 +47519,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47535,7 +47539,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47563,7 +47567,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47586,7 +47590,7 @@
         "Bash(gcloud:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47611,7 +47615,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47631,7 +47635,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47652,7 +47656,7 @@
         "Bash(lokalise2:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47676,7 +47680,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47700,7 +47704,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47728,7 +47732,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47751,7 +47755,7 @@
         "Bash(vault:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47763,7 +47767,7 @@
       "id": "lokalise-observability",
       "slug": "lokalise-observability",
       "name": "lokalise-observability",
-      "description": "Set up comprehensive observability for Lokalise integrations with metrics, traces, and alerts. Use when implementing monitoring for Lokalise operations, setting up dashboards, or configuring alerting for Lokalise integration health. Trigger with phrases like \"lokalise monitoring\", \"lokalise metrics\", \"lokalise observability\", \"monitor lokalise\", \"lokalise alerts\", \"lokalise tracing\".",
+      "description": "Monitor a Lokalise integration with metrics for API errors, request time, translation progress and webhook freshness, plus Prometheus alerts that separate an API fault from unfinished translation. Use when implementing Lokalise monitoring, building a dashboard, or fixing alerts that fire for the wrong reason. Trigger with \"lokalise monitoring\", \"lokalise metrics\", \"lokalise alerts\", \"monitor lokalise\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
@@ -47771,15 +47775,16 @@
         "Edit",
         "Bash(curl:*)",
         "Bash(jq:*)",
-        "Bash(npm:*)"
+        "Bash(npm:*)",
+        "Bash(node:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
       },
-      "searchText": "lokalise-observability set up comprehensive observability for lokalise integrations with metrics, traces, and alerts. use when implementing monitoring for lokalise operations, setting up dashboards, or configuring alerting for lokalise integration health. trigger with phrases like \"lokalise monitoring\", \"lokalise metrics\", \"lokalise observability\", \"monitor lokalise\", \"lokalise alerts\", \"lokalise tracing\". saas-packs read write edit bash(curl:*) bash(jq:*) bash(npm:*) "
+      "searchText": "lokalise-observability monitor a lokalise integration with metrics for api errors, request time, translation progress and webhook freshness, plus prometheus alerts that separate an api fault from unfinished translation. use when implementing lokalise monitoring, building a dashboard, or fixing alerts that fire for the wrong reason. trigger with \"lokalise monitoring\", \"lokalise metrics\", \"lokalise alerts\", \"monitor lokalise\". saas-packs read write edit bash(curl:*) bash(jq:*) bash(npm:*) bash(node:*) "
     },
     {
       "type": "skill",
@@ -47799,7 +47804,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47820,7 +47825,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47840,7 +47845,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47859,7 +47864,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47879,7 +47884,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47902,7 +47907,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47928,7 +47933,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -47949,7 +47954,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "1.16.0",
       "parentPlugin": {
         "name": "lokalise-pack",
         "category": "saas-packs"
@@ -69869,7 +69874,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -69889,7 +69894,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -69911,7 +69916,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -69933,7 +69938,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -69956,7 +69961,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -69979,7 +69984,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70001,7 +70006,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70024,7 +70029,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70047,7 +70052,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70067,7 +70072,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70090,7 +70095,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70113,7 +70118,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70125,23 +70130,25 @@
       "id": "twinmind-local-dev-loop",
       "slug": "twinmind-local-dev-loop",
       "name": "twinmind-local-dev-loop",
-      "description": "Set up local development workflow with TwinMind API integration. Use when building applications that integrate TwinMind transcription, testing API calls locally, or developing meeting automation tools. Trigger with phrases like \"twinmind dev setup\", \"twinmind local development\", \"twinmind API testing\", \"build with twinmind\".",
+      "description": "Build and test a tool on TwinMind meeting notes locally, using TwinMind's read-only MCP server and saved, invented fixtures instead of live meetings. Use when starting a TwinMind integration, testing offline, or replacing code written for a TwinMind REST API that is not public. Trigger with \"twinmind dev setup\", \"twinmind local development\", \"build with twinmind\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(pip:*)",
-        "Bash(curl:*)"
+        "Bash(claude:*)",
+        "Bash(node:*)",
+        "mcp__twinmind__search",
+        "mcp__twinmind__summary_search",
+        "mcp__twinmind__fetch",
+        "mcp__twinmind__todo_search"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
       },
-      "searchText": "twinmind-local-dev-loop set up local development workflow with twinmind api integration. use when building applications that integrate twinmind transcription, testing api calls locally, or developing meeting automation tools. trigger with phrases like \"twinmind dev setup\", \"twinmind local development\", \"twinmind api testing\", \"build with twinmind\". saas-packs read write edit bash(npm:*) bash(pip:*) bash(curl:*) "
+      "searchText": "twinmind-local-dev-loop build and test a tool on twinmind meeting notes locally, using twinmind's read-only mcp server and saved, invented fixtures instead of live meetings. use when starting a twinmind integration, testing offline, or replacing code written for a twinmind rest api that is not public. trigger with \"twinmind dev setup\", \"twinmind local development\", \"build with twinmind\". saas-packs read write bash(claude:*) bash(node:*) mcp__twinmind__search mcp__twinmind__summary_search mcp__twinmind__fetch mcp__twinmind__todo_search "
     },
     {
       "type": "skill",
@@ -70159,7 +70166,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70182,7 +70189,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70205,7 +70212,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70228,7 +70235,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70247,7 +70254,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70267,7 +70274,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70290,7 +70297,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70310,7 +70317,7 @@
         "Edit"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70333,7 +70340,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70354,7 +70361,7 @@
         "Bash(curl:*)"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70377,7 +70384,7 @@
         "Grep"
       ],
       "compatibleWith": [],
-      "version": "1.14.0",
+      "version": "1.15.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"

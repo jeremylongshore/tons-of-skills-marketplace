@@ -55,7 +55,7 @@ test_cases:
     prompt: "Make sure nobody breaks our Firecrawl webhook signature check again."
     trigger_expectation: should_trigger
     context_hints:
-      ground_truth: "Adapt assets/test_firecrawl_webhook.py to the project's test client and run it"
+      ground_truth: "Adapt assets/firecrawl_webhook_template.py to the project's test client and run it"
     criteria_ids: [leaves-a-test, no-secrets]
     tags: [core, artifact]
   - id: safe

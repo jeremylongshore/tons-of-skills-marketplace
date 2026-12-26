@@ -5,7 +5,7 @@ description: >-
   without full API keys. Use when preparing a TwinMind support request or bug report. Trigger with
   "debug twinmind", "twinmind diagnostics", "twinmind support bundle".
 allowed-tools: Read, Write, Bash(curl:*), Bash(npm:*), Grep
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

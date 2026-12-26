@@ -5,7 +5,7 @@ description: |
   Use when Lokalise bills grow or seats sit idle.
   Trigger with "reduce Lokalise costs", "find unused Lokalise keys".
 allowed-tools: Read, Write, Edit, Bash(curl:*), Bash(jq:*), Grep
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

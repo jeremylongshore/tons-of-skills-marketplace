@@ -5,7 +5,7 @@ description: >-
   calendar sync and extension errors. Use when a transcription fails or an API request is rejected.
   Trigger with "twinmind error", "twinmind not working", "twinmind transcription failed".
 allowed-tools: Read, Grep, Bash(curl:*)
-version: 1.14.0
+version: 1.15.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

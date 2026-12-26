@@ -4,10 +4,10 @@
   "semantics": "Family-name matches are review candidates, not automatic quality or retirement verdicts.",
   "sources": {
     "catalog": ".claude-plugin/marketplace.extended.json",
-    "catalog_sha256": "9f2811f03d4c785e57b96e59507eedbee5aade6e15de6225681af0876f45e64c",
+    "catalog_sha256": "c83e9bdc97b3d4001ae4ebb316eca650c932fb133a2bef9f5afefa1cf92b68c7",
     "curated_manifest": "skills/.curated/MANIFEST.json",
-    "curated_manifest_sha256": "2735e217a2b19e28c0ed67d57597cda08be8e7b2c84b3005e0ea976e6006d44a",
-    "tracked_inventory_sha256": "d8a18036632fcacd3534b6ea0ba0cbec241f33f9486466ad25432bd76ad75425"
+    "curated_manifest_sha256": "e3e0d9b2b0e85183bfc27129f40b0d7d768fc91855875f6a17b6220534d3894d",
+    "tracked_inventory_sha256": "30261e3642541e39977dfa934c4946d44e0be9b50f9b3921b35a482b08e5a069"
   },
   "family_definition": [
     "advanced-troubleshooting",
@@ -138,8 +138,8 @@
       "candidate_basis_points": 10000,
       "verification_grade": "A",
       "verification_score": 90,
-      "pack_inventory_sha256": "caa064692c58f026bca28ea0be4aeb410cb32f94d5a087a909f91a76746f4392",
-      "candidate_set_sha256": "f454103f1e7bfe0b8c4c172e26bb88ed1e8a0478be96d9d83ed8268f413be04c",
+      "pack_inventory_sha256": "0e0d5ef516f92e2b01399b9071a55225644b6cfcea1d8d80b23bd2a1edf901c9",
+      "candidate_set_sha256": "80dcfde3b02c403b290ff07618e53d2e1dc792a889d0c9678a8bd528d0a771f0",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -180,18 +180,6 @@
     },
     {
       "rank": 5,
-      "pack": "twinmind-pack",
-      "candidate_skills": 24,
-      "skill_count": 24,
-      "candidate_basis_points": 10000,
-      "verification_grade": "A",
-      "verification_score": 91,
-      "pack_inventory_sha256": "c1cc1d40399935232813cbcdde1f4735f0e58c70b085e3a83ac66c3226b8e502",
-      "candidate_set_sha256": "f36ba08b69f2779d6711b1a2361b7c47fd0bb40ccc0dffe48b6c62b96158c187",
-      "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
-    },
-    {
-      "rank": 6,
       "pack": "fathom-pack",
       "candidate_skills": 18,
       "skill_count": 18,
@@ -203,7 +191,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "pack": "hex-pack",
       "candidate_skills": 18,
       "skill_count": 18,
@@ -215,7 +203,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 8,
+      "rank": 7,
       "pack": "figma-pack",
       "candidate_skills": 30,
       "skill_count": 30,
@@ -227,7 +215,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 9,
+      "rank": 8,
       "pack": "retellai-pack",
       "candidate_skills": 30,
       "skill_count": 30,
@@ -239,7 +227,7 @@
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
-      "rank": 10,
+      "rank": 9,
       "pack": "apollo-pack",
       "candidate_skills": 24,
       "skill_count": 24,
@@ -248,6 +236,18 @@
       "verification_score": 92,
       "pack_inventory_sha256": "e0a62de25f0f112e3b42d0793e22009ff003b9e67a801256241cd99bea3d52d5",
       "candidate_set_sha256": "a32630fa8a5c3d89e4e125469f98016c99c4cdeb8d0da477787015013f965a2f",
+      "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
+    },
+    {
+      "rank": 10,
+      "pack": "twinmind-pack",
+      "candidate_skills": 24,
+      "skill_count": 24,
+      "candidate_basis_points": 10000,
+      "verification_grade": "A",
+      "verification_score": 92,
+      "pack_inventory_sha256": "779979f627ad64eb234dc5968a0741599c328f2de97934f6ca07865b125f2e78",
+      "candidate_set_sha256": "655067e6771559d12e76a81c7041ca0413cf06bc4d96511090633e968066a6a9",
       "next_action": "ENSURE_EXACTLY_ONE_PACK_DISPOSITION_CHILD"
     },
     {
@@ -12014,7 +12014,7 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "c069f7c78094feccb275d34cfadc2754c1004fbae8663ce3cbf93dd7d550e44f",
+      "pack_inventory_sha256": "0d73c25ce95fd965c1643b72d558cdfa4dad687c2c3d9422e73fab563ce009e9",
       "candidate_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "skill_count": 4,
       "catalog_declared_skill_count": 4,
@@ -18513,14 +18513,14 @@
     {
       "name": "lokalise-pack",
       "source": "plugins/saas-packs/lokalise-pack",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "verification": {
         "grade": "A",
         "score": 90
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/lokalise-pack",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -18529,14 +18529,14 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "caa064692c58f026bca28ea0be4aeb410cb32f94d5a087a909f91a76746f4392",
-      "candidate_set_sha256": "f454103f1e7bfe0b8c4c172e26bb88ed1e8a0478be96d9d83ed8268f413be04c",
+      "pack_inventory_sha256": "0e0d5ef516f92e2b01399b9071a55225644b6cfcea1d8d80b23bd2a1edf901c9",
+      "candidate_set_sha256": "80dcfde3b02c403b290ff07618e53d2e1dc792a889d0c9678a8bd528d0a771f0",
       "skill_count": 24,
       "catalog_declared_skill_count": 24,
       "tutorial_lattice_count": 24,
       "tutorial_lattice_basis_points": 10000,
-      "curated_skill_count": 23,
-      "candidate_curated_count": 23,
+      "curated_skill_count": 24,
+      "candidate_curated_count": 24,
       "candidate_skills": [
         {
           "directory_name": "lokalise-ci-integration",
@@ -18770,8 +18770,8 @@
           "family": "observability",
           "match_rule": "canonical-pack-prefix",
           "curated": {
-            "present": false,
-            "curated_name": null
+            "present": true,
+            "curated_name": "lokalise-observability"
           },
           "ownership": {
             "status": "first-party"
@@ -30213,14 +30213,14 @@
     {
       "name": "twinmind-pack",
       "source": "plugins/saas-packs/twinmind-pack",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "verification": {
         "grade": "A",
-        "score": 91
+        "score": 92
       },
       "npm_candidate": {
         "name": "@intentsolutionsio/twinmind-pack",
-        "version": "1.0.5",
+        "version": "1.0.6",
         "private": false,
         "files_include_skills": true,
         "live_registry_check": "REQUIRED_BEFORE_MUTATION"
@@ -30229,14 +30229,14 @@
       "ownership": {
         "status": "first-party"
       },
-      "pack_inventory_sha256": "c1cc1d40399935232813cbcdde1f4735f0e58c70b085e3a83ac66c3226b8e502",
-      "candidate_set_sha256": "f36ba08b69f2779d6711b1a2361b7c47fd0bb40ccc0dffe48b6c62b96158c187",
+      "pack_inventory_sha256": "779979f627ad64eb234dc5968a0741599c328f2de97934f6ca07865b125f2e78",
+      "candidate_set_sha256": "655067e6771559d12e76a81c7041ca0413cf06bc4d96511090633e968066a6a9",
       "skill_count": 24,
       "catalog_declared_skill_count": 24,
       "tutorial_lattice_count": 24,
       "tutorial_lattice_basis_points": 10000,
-      "curated_skill_count": 23,
-      "candidate_curated_count": 23,
+      "curated_skill_count": 24,
+      "candidate_curated_count": 24,
       "candidate_skills": [
         {
           "directory_name": "twinmind-ci-integration",
@@ -30425,8 +30425,8 @@
           "family": "local-dev-loop",
           "match_rule": "canonical-pack-prefix",
           "curated": {
-            "present": false,
-            "curated_name": null
+            "present": true,
+            "curated_name": "twinmind-local-dev-loop"
           },
           "ownership": {
             "status": "first-party"

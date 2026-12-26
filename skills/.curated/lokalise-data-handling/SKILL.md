@@ -5,7 +5,7 @@ description: |
   Use when organizing keys or export formats.
   Trigger with "export Lokalise as XLIFF", "snapshot a Lokalise project".
 allowed-tools: Read, Write, Edit
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

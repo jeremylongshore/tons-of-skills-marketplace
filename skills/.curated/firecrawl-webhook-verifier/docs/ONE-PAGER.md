@@ -25,7 +25,7 @@ One script reads the code and sends test deliveries to a local receiver. A bundl
 | Layer | Choice |
 | --- | --- |
 | Scan and probe | `scripts/verify_webhook.py` |
-| Regression test | `assets/test_firecrawl_webhook.py` |
+| Regression test | `assets/firecrawl_webhook_template.py` |
 | Runtime | Python 3.10+ standard library |
 
 ## Differentiators

@@ -5,7 +5,7 @@ description: |
   Use when Lokalise returns 429s.
   Trigger with "Lokalise 429 error", "throttle Lokalise requests".
 allowed-tools: Read, Write, Edit
-version: 1.15.0
+version: 1.16.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:

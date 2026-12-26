@@ -8418,7 +8418,7 @@
       "name": "lokalise-pack",
       "displayName": "lokalise pack",
       "description": "Complete Lokalise integration skill pack with 24 skills covering translation management, localization workflows, and i18n automation. Flagship tier vendor pack.",
-      "version": "1.15.0",
+      "version": "1.16.0",
       "category": "saas-packs",
       "keywords": [
         "lokalise",
@@ -8533,7 +8533,7 @@
       "name": "twinmind-pack",
       "displayName": "twinmind pack",
       "description": "Complete TwinMind integration skill pack with 24 skills covering AI meeting assistant, transcription, summaries, and productivity automation. Flagship tier vendor pack.",
-      "version": "1.14.0",
+      "version": "1.15.0",
       "category": "saas-packs",
       "keywords": [
         "twinmind",
