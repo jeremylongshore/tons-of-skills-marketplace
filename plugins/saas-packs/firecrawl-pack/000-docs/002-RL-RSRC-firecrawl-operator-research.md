@@ -94,6 +94,10 @@ is no longer used.
 - **Result files:** files saved from the Python SDK use other field names, and drafts rejected them. A login page
   returned for all 200 URLs passed as usable.
 
+An independent review then ran every command on awkward inputs and found 15 more faults that the tests had missed. Among
+them were a suggested limit that went over the budget, `/extract` calls missed when the address is built from a variable,
+and a wrong webhook address reported as a security fault.
+
 All of these were fixed before release, and each has a test.
 
 ## 7a. What Firecrawl already offers
