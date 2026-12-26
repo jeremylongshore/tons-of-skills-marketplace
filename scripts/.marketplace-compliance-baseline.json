@@ -3,11 +3,10 @@
   "corpus": {
     "agent_files": 366,
     "command_files": 370,
-    "plugin_dirs": 584,
-    "skill_files": 3303
+    "plugin_dirs": 587,
+    "skill_files": 3262
   },
   "corpus_definition": "resolveCorpus('graded')",
-  "corpus_source_sha": "8fa35f77699336511518d035735c4cde353a0e81",
   "entries": [
     "plugins/ai-agency/hyperflow/agents/README.md :: E-FATAL-9a99b10dfdaf :: _",
     "plugins/ai-agency/hyperflow/agents/accessibility-reviewer.md :: E-MISSING-REQUIRED-FIELD :: author",
@@ -2886,7 +2885,6 @@
     "plugins/productivity/skyvern/SKILL.md :: E-MISSING-REQUIRED-SECTION :: ## Prerequisites",
     "plugins/productivity/skyvern/SKILL.md :: E-MISSING-REQUIRED-SECTION :: ## Resources",
     "plugins/productivity/skyvern/SKILL.md :: E-YAML-SHELL-SUBSTITUTION :: description",
-    "plugins/saas-packs/obsidian-pack/skills/obsidian-reference-architecture/SKILL.md :: E-BODY-a8e5f61fa69b :: s/",
     "plugins/testing/cli-ux-tester/agents/cli-ux-tester.md :: E-MISSING-REQUIRED-FIELD :: author",
     "plugins/testing/cli-ux-tester/agents/cli-ux-tester.md :: E-MISSING-REQUIRED-FIELD :: background",
     "plugins/testing/cli-ux-tester/agents/cli-ux-tester.md :: E-MISSING-REQUIRED-FIELD :: disallowedTools",
@@ -2923,24 +2921,9 @@
   ],
   "finding_identity_version": 2,
   "generated_from": {
-    "captured_at": "2026-12-24T00:54:04.096723Z",
-    "run_id": "51477180206",
-    "sha": "3d316126d954d79dccdea822dfe89f9d05bb1df5"
-  },
-  "identity_migration": {
-    "historical_raw_error_occurrences": null,
-    "historical_validator_sha256": "90ecb6357caf2a435a27561895827cd53800e666295b629a2f9c66e022d43350",
-    "kind": "historical-required-sections-v1-to-v2",
-    "precise_section_identities": 1634,
-    "preserved_error_ceiling_offset": 0,
-    "prior_baseline_sha256": "43ded7b2e5f099de0539d7b5804d7b487488d7c4c39cc32cf148339ac8ab6954",
-    "prior_generated_from": {
-      "captured_at": "2026-12-19T02:06:36.508232Z",
-      "run_id": "50429397397",
-      "sha": "8fa35f77699336511518d035735c4cde353a0e81"
-    },
-    "prior_section_identities": 266,
-    "section_paths": 263
+    "captured_at": "2026-12-26T08:19:33.882944Z",
+    "run_id": "51920772556",
+    "sha": "cba0329a0184752d5ecbefa8b4170487fb2fe20d"
   },
   "rule_inventory": [
     "E-AGENT-8355989ea80e",
@@ -2965,8 +2948,9 @@
   ],
   "schema_version": "4.1.0",
   "totals": {
-    "errors": 2911,
-    "grade_A_plus_B": 3020,
-    "grade_A_plus_B_pct": 91.432
+    "errors": 2910,
+    "grade_A_plus_B": 2984,
+    "grade_A_plus_B_pct": 91.4776,
+    "raw_error_occurrences": 3021
   }
 }
