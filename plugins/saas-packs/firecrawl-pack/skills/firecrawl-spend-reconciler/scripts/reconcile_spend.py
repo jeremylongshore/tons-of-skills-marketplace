@@ -97,7 +97,8 @@ def estimate_one(request: dict, prices: dict) -> dict:
         if pdf:
             extra = pdf * prices["pdf_page_extra"]
             options = request.get("scrapeOptions", request)
-            extra += pdf * prices["pdf_page_redact_extra"] if options.get("redactPII") else 0
+            # Redaction is already in the page price once; it is added again for every PDF page after the first.
+            extra += (pdf - 1) * prices["pdf_page_redact_extra"] if options.get("redactPII") else 0
             ceiling, expected = ceiling + extra, expected + extra
             why.append(f"{pdf} PDF pages +{extra}")
         elif kind != "search":
@@ -112,6 +113,7 @@ def audit_job(body: dict, prices: dict, request: dict) -> dict:
     if not isinstance(body.get("data"), list):
         raise Refused("not a crawl or batch result")
     each, _ = per_page(request, prices)
+    redacted = bool(request.get("scrapeOptions", request).get("redactPII"))
     low = high = wasted = unpriced = 0
     for item in body["data"]:
         meta = item.get("metadata") if isinstance(item, dict) and isinstance(item.get("metadata"), dict) else {}
@@ -124,7 +126,8 @@ def audit_job(body: dict, prices: dict, request: dict) -> dict:
             continue
         pages = meta.get("numPages") if isinstance(meta.get("numPages"), int) else 0
         # The billing page says a PDF adds one credit per page; users report the first page is not extra.
-        cost_low, cost_high = each + max(0, pages - 1), each + pages
+        redact = max(0, pages - 1) * prices["pdf_page_redact_extra"] if redacted else 0
+        cost_low, cost_high = each + max(0, pages - 1) + redact, each + pages + redact
         low, high = low + cost_low, high + cost_high
         if isinstance(status, int) and status >= 400:
             wasted += cost_low

@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "script": "verify_run.py",
+  "runs": [
+    {
+      "args": [
+        "fixtures/clean.json",
+        "--schema",
+        "fixtures/schema.json"
+      ],
+      "exit": 0,
+      "expect": {
+        "verdict": "accept",
+        "rejected": 0,
+        "to_review": 0
+      }
+    },
+    {
+      "args": [
+        "fixtures/gaps.json",
+        "--schema",
+        "fixtures/schema.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "reject",
+        "rejected": 2,
+        "to_review": 3
+      }
+    },
+    {
+      "args": [
+        "fixtures/credit-stop.json",
+        "--schema",
+        "fixtures/schema.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "partial",
+        "rejected": 1,
+        "to_review": 1
+      }
+    },
+    {
+      "args": [
+        "fixtures/failed.json",
+        "--schema",
+        "fixtures/schema.json"
+      ],
+      "exit": 1,
+      "expect": {
+        "verdict": "reject",
+        "rejected": 0,
+        "to_review": 0
+      }
+    }
+  ],
+  "never_in_output": [
+    "Tell the user"
+  ],
+  "not_confirmed_live": [
+    "the shape of partial data",
+    "creditsUsed missing from a finished run (reported by a user)"
+  ]
+}

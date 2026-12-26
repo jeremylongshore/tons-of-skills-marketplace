@@ -212,7 +212,11 @@ def markdown(report: dict) -> str:
             "Accepting the same delivery twice is correct. Whether the work ran twice cannot be seen from outside: check the receiver's records.",
         ]
     else:
-        lines = ["# Firecrawl webhook scan", "", f"**Result:** {count} findings in {report['checked']} receiver files."]
+        lines = [
+            "# Firecrawl webhook scan",
+            "",
+            f"**Result:** {count} findings. Receiver files read: {report['checked']}.",
+        ]
         if count:
             lines += ["", "| Where | Finding | Detail |", "| --- | --- | --- |"]
             lines += [f"| {cell(f['where'])} | {f['kind']} | {cell(f['detail'])} |" for f in report["findings"]]

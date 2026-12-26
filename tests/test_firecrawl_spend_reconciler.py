@@ -28,6 +28,7 @@ CRAWLS = fixtures("firecrawl-crawl-auditor")
         ({"endpoint": "interact", "minutes": 0, "prompt": True}, 7),
         ({"endpoint": "interact", "minutes": 2, "zeroDataRetention": True}, 8),
         ({"endpoint": "batch", "pages": 2, "pdf_pages": 10}, 12),
+        ({"endpoint": "scrape", "pdf_pages": 10, "redactPII": True}, 51),
     ],
 )
 def test_ceilings_follow_the_billing_page(request_, ceiling):
@@ -54,7 +55,12 @@ def test_planned_work_without_caps_needs_attention(capsys):
 
 
 def test_finished_jobs_are_compared_only_when_complete(capsys):
-    code, report = run_json(spend, capsys, "jobs", *sorted(CRAWLS.glob("*.json")))
+    code, report = run_json(
+        spend,
+        capsys,
+        "jobs",
+        *(CRAWLS / f"{name}.json" for name in ("clean", "failed-job", "first-page-only", "looks-perfect")),
+    )
     assert code == 1
     assert {row["file"]: row["result"] for row in report["rows"]} == {
         "clean.json": "matches",
@@ -76,6 +82,12 @@ def test_blocked_pages_are_free_and_error_pages_are_not():
     assert spend.audit_job(job(404, 1), PRICES, {})["on_error_pages"] == 1
     assert spend.audit_job(job(200, 5), PRICES, {})["result"] == "higher than expected"
     assert spend.audit_job(job(200, 5), PRICES, {"formats": ["json"]})["result"] == "matches"
+
+
+def test_redacted_pdfs_cost_more_for_each_page_after_the_first():
+    meta = {"statusCode": 200, "sourceURL": "https://example.com/a.pdf", "numPages": 10, "totalPages": 10}
+    body = {"status": "completed", "creditsUsed": 51, "data": [{"metadata": meta}]}
+    assert spend.audit_job(body, PRICES, {"redactPII": True})["result"] == "matches"
 
 
 def test_provider_priced_sites_are_not_guessed():
