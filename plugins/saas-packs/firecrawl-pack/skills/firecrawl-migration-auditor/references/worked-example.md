@@ -19,7 +19,7 @@ Output:
 | Status | Where | Found | Do instead |
 | --- | --- | --- | --- |
 | dead | fixtures/project/ingest.py:9 | app.extract( | scrape or batch scrape with a json format, or agent |
-| dead | fixtures/project/package.json:4 | @mendable/firecrawl-js 1.29.0 | upgrade to the latest release: this one calls v1 |
+| dead | fixtures/project/package.json.example:4 | @mendable/firecrawl-js 1.29.0 | upgrade to the latest release: this one calls v1 |
 | dead | fixtures/project/requirements.txt:2 | firecrawl-py 2.16.1 | upgrade to the latest release: this one calls v1 |
 | dead | fixtures/project/search.mjs:2 | api.firecrawl.dev/v1/search | POST /v2/search; results move from data to data.web |
 | dead | fixtures/project/search.mjs:6 | api.firecrawl.dev/v1/team/credit-usage | the /v2 path; fields become camelCase |

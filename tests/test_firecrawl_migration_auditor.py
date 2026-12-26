@@ -32,7 +32,7 @@ def test_planted_project_gives_exactly_the_planted_findings():
         ("ingest.py", 9, "extract-method", "dead"),
         ("search.mjs", 2, "v1-search-url", "dead"),
         ("search.mjs", 6, "v1-credit-usage", "dead"),
-        ("package.json", 4, "sdk-version", "dead"),
+        ("package.json.example", 4, "sdk-version", "dead"),
         ("requirements.txt", 2, "sdk-version", "dead"),
         ("mcp.json", 3, "mcp-extract-version", "review"),
     }

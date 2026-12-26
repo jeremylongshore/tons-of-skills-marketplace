@@ -77,7 +77,7 @@ Exit 0: no findings. Exit 1: findings. Exit 2: nothing could be checked.
 
 ### Step 4: Leave the test behind
 
-Copy `${CLAUDE_SKILL_DIR}/assets/test_firecrawl_webhook.py` into the project's tests with Write. With Edit, fill in `deliver()` with the
+Copy `${CLAUDE_SKILL_DIR}/assets/firecrawl_webhook_template.py` into the project's tests as `test_firecrawl_webhook.py` with Write. With Edit, fill in `deliver()` with the
 project's own in-process test client, so nothing is sent over a network, and `work_done()`, so a repeated delivery is
 shown to do the work once. It fails until `deliver()` is filled in. Run it,
 and break the signature check once to see it fail.
@@ -122,5 +122,5 @@ A report of what was checked, when, and what failed, plus a regression test the 
 
 - [`${CLAUDE_SKILL_DIR}/references/output-contract.md`](references/output-contract.md): deliveries and report fields.
 - [`${CLAUDE_SKILL_DIR}/references/worked-example.md`](references/worked-example.md): a scan and a probe.
-- [`${CLAUDE_SKILL_DIR}/assets/test_firecrawl_webhook.py`](assets/test_firecrawl_webhook.py): the regression test to copy.
+- [`${CLAUDE_SKILL_DIR}/assets/firecrawl_webhook_template.py`](assets/firecrawl_webhook_template.py): the regression test to copy.
 - Firecrawl's [webhook events](https://docs.firecrawl.dev/webhooks/events.md) and [webhook security](https://docs.firecrawl.dev/webhooks/security.md).

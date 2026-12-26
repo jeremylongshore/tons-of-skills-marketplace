@@ -41,6 +41,6 @@ certain. A probe stops with exit 2 when every delivery gets the same redirect, 4
 
 ## The regression test
 
-`assets/test_firecrawl_webhook.py` has no network code. `deliver()` must be filled in with the project's own test client,
+`assets/firecrawl_webhook_template.py` has no network code. `deliver()` must be filled in with the project's own test client,
 and the test fails until it is. It signs with the made-up value `test-secret-not-real`, and `JOB` can be set to a job that
 test storage knows.

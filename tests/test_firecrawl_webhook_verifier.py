@@ -14,7 +14,7 @@ from tests.firecrawl_loader import fixtures, load_script
 
 verify = load_script("firecrawl-webhook-verifier", "verify_webhook")
 DATA = fixtures("firecrawl-webhook-verifier")
-ASSET = DATA.parent / "assets/test_firecrawl_webhook.py"
+ASSET = DATA.parent / "assets/firecrawl_webhook_template.py"
 SECRET = "SYNTHETIC-SECRET"
 
 
@@ -140,7 +140,8 @@ def test_a_receiver_that_does_not_know_the_job_is_not_blamed_for_its_signature_c
 def test_different_secrets_are_named_as_the_cause():
     with receiver(lambda headers, body: 401) as url:
         notes = {row["note"] for row in verify.probe(url, SECRET)["findings"]}
-    assert len(notes) == 1 and "same test secret" in notes.pop()
+    assert len(notes) == 1
+    assert "same test secret" in next(iter(notes))
 
 
 @pytest.mark.parametrize("decide, code", [(correct, 0), (trusts_everyone, 1), (rewrites_json, 1)])
