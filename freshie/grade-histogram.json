@@ -2,12 +2,12 @@
   "run_id": 176,
   "total": 3236,
   "grades": {
-    "A": 2881,
+    "A": 2883,
     "B": 78,
-    "C": 119,
+    "C": 117,
     "D": 154,
     "F": 4
   },
-  "dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
-  "grades_csv_sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425"
+  "dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
+  "grades_csv_sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf"
 }

@@ -1722,7 +1722,7 @@ plugins/saas-packs/lokalise-pack/skills/lokalise-install-auth,B,89
 plugins/saas-packs/lokalise-pack/skills/lokalise-local-dev-loop,A,91
 plugins/saas-packs/lokalise-pack/skills/lokalise-migration-deep-dive,A,90
 plugins/saas-packs/lokalise-pack/skills/lokalise-multi-env-setup,A,90
-plugins/saas-packs/lokalise-pack/skills/lokalise-observability,C,77
+plugins/saas-packs/lokalise-pack/skills/lokalise-observability,A,99
 plugins/saas-packs/lokalise-pack/skills/lokalise-performance-tuning,B,81
 plugins/saas-packs/lokalise-pack/skills/lokalise-prod-checklist,B,89
 plugins/saas-packs/lokalise-pack/skills/lokalise-rate-limits,A,90
@@ -2494,7 +2494,7 @@ plugins/saas-packs/twinmind-pack/skills/twinmind-enterprise-rbac,A,95
 plugins/saas-packs/twinmind-pack/skills/twinmind-hello-world,A,90
 plugins/saas-packs/twinmind-pack/skills/twinmind-incident-runbook,A,95
 plugins/saas-packs/twinmind-pack/skills/twinmind-install-auth,A,90
-plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop,C,78
+plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop,A,95
 plugins/saas-packs/twinmind-pack/skills/twinmind-migration-deep-dive,A,95
 plugins/saas-packs/twinmind-pack/skills/twinmind-multi-env-setup,A,95
 plugins/saas-packs/twinmind-pack/skills/twinmind-observability,A,96

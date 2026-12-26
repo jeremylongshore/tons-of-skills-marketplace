@@ -3,7 +3,7 @@
   "run_id": 176,
   "from_tag": "run-175",
   "to_tag": "run-176",
-  "dolt_commit": "eu60ef8tnmp6qcdcn0sk7gikapp4ktiv",
+  "dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
   "run_coherence": {
     "discovery_run_id": 176,
     "header_total_skills": 2660,
@@ -13,11 +13,11 @@
   },
   "grade_export": {
     "row_count": 3236,
-    "csv_sha256": "184fd9a220c1aa36c20c5dc600fa1aba8e6553d7322d85495af8c155f236b425",
+    "csv_sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf",
     "grade_counts": {
-      "A": 2881,
+      "A": 2883,
       "B": 78,
-      "C": 119,
+      "C": 117,
       "D": 154,
       "F": 4
     }
@@ -37,7 +37,7 @@
   },
   "tables_changed": 38,
   "schema_changes": [],
-  "rows_added": 86938,
+  "rows_added": 86921,
   "rows_deleted": 0,
   "rows_modified": 0,
   "tables": [
@@ -100,7 +100,7 @@
       "diff_type": "modified",
       "schema_change": false,
       "data_change": true,
-      "rows_added": 4380,
+      "rows_added": 4386,
       "rows_deleted": 0,
       "rows_modified": 0
     },
@@ -118,7 +118,7 @@
       "diff_type": "modified",
       "schema_change": false,
       "data_change": true,
-      "rows_added": 19744,
+      "rows_added": 19713,
       "rows_deleted": 0,
       "rows_modified": 0
     },
@@ -316,7 +316,7 @@
       "diff_type": "modified",
       "schema_change": false,
       "data_change": true,
-      "rows_added": 9892,
+      "rows_added": 9895,
       "rows_deleted": 0,
       "rows_modified": 0
     },
@@ -343,7 +343,7 @@
       "diff_type": "modified",
       "schema_change": false,
       "data_change": true,
-      "rows_added": 33,
+      "rows_added": 34,
       "rows_deleted": 0,
       "rows_modified": 0
     },
@@ -352,7 +352,7 @@
       "diff_type": "modified",
       "schema_change": false,
       "data_change": true,
-      "rows_added": 2548,
+      "rows_added": 2552,
       "rows_deleted": 0,
       "rows_modified": 0
     },
