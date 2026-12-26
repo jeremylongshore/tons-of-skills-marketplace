@@ -1,0 +1,6 @@
+{
+  "name": "synthetic-fixture",
+  "dependencies": {
+    "@mendable/firecrawl-js": "^1.29.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "expiresAt": "2026-12-21T00:00:00Z",
+  "model": "spark-2",
+  "status": "failed",
+  "error": "SYNTHETIC cancelled",
+  "creditsUsed": 0
+}

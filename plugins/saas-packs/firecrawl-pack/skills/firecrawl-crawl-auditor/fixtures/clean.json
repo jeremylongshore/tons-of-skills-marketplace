@@ -1,0 +1,65 @@
+{
+ "success": true,
+ "status": "completed",
+ "total": 7,
+ "completed": 7,
+ "creditsUsed": 7,
+ "createdAt": "2026-12-20T10:00:00Z",
+ "completedAt": "2026-12-20T10:04:00Z",
+ "expiresAt": "2026-12-21T10:04:00Z",
+ "data": [
+  {
+   "markdown": "SYNTHETIC page 1. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/1",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 2. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/2",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 3. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/3",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 4. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/4",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 5. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/5",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 6. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/6",
+    "statusCode": 200
+   }
+  },
+  {
+   "markdown": "SYNTHETIC page 7. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. Body text. ",
+   "metadata": {
+    "sourceURL": "https://docs.example.com/guide/7",
+    "statusCode": 200
+   }
+  }
+ ],
+ "errors_response": {
+  "errors": [],
+  "robotsBlocked": []
+ }
+}

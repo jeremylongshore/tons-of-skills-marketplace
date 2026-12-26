@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": [
+    "companies"
+  ],
+  "properties": {
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "employees"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "employees": {
+            "type": "integer"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

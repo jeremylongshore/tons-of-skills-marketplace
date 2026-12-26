@@ -1,0 +1,26 @@
+[
+    {
+        "name": "docs crawl",
+        "endpoint": "crawl",
+        "scrapeOptions": {
+            "formats": [
+                "markdown",
+                {
+                    "type": "json",
+                    "prompt": "SYNTHETIC"
+                }
+            ],
+            "redactPII": true
+        }
+    },
+    {
+        "name": "weekly search",
+        "endpoint": "search",
+        "limit": 11,
+        "runs": 4
+    },
+    {
+        "name": "research",
+        "endpoint": "agent"
+    }
+]
