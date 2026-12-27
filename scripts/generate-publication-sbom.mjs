@@ -97,6 +97,24 @@ export function buildBom(tree) {
   };
 }
 
+// pnpm answers with success and no output for a package outside
+// pnpm-workspace.yaml. That is a complete answer only when the package declares
+// nothing to install; with any declared dependency the graph is unknown.
+function graphFor(packageJson, stdout) {
+  if (stdout.trim() !== '') return JSON.parse(stdout);
+  const declared = [
+    'dependencies',
+    'optionalDependencies',
+    'peerDependencies',
+    'bundleDependencies',
+    'bundledDependencies',
+  ].filter((field) => packageJson[field] && Object.keys(packageJson[field]).length > 0);
+  if (declared.length > 0) {
+    throw new Error('package declares dependencies but pnpm has no graph for it');
+  }
+  return [{ name: packageJson.name, version: packageJson.version }];
+}
+
 function usage() {
   throw new Error(
     'usage: generate-publication-sbom.mjs --package <package.json> --out <sbom.cdx.json> [--print-digest]',
@@ -130,7 +148,7 @@ export function main(argv = process.argv.slice(2)) {
     },
   );
   if (result.status !== 0) throw new Error('pnpm dependency graph failed; no SBOM was generated');
-  const trees = JSON.parse(result.stdout);
+  const trees = graphFor(packageJson, result.stdout);
   if (!Array.isArray(trees) || trees.length !== 1)
     throw new Error('pnpm returned an ambiguous dependency graph');
   if (

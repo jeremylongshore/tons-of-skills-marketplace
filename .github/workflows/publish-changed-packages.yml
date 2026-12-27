@@ -232,6 +232,21 @@ jobs:
           test "${#filters[@]}" -gt 0
           pnpm install --frozen-lockfile --ignore-scripts "${filters[@]}"
 
+      # Build every bill of materials once before the first publish. An npm
+      # version cannot be taken back, and a package this step cannot describe
+      # used to surface only after everything was already public.
+      - name: Prove release evidence can be built before any release write
+        env:
+          PACKAGES_JSON: ${{ needs.detect.outputs.packages_json }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PACKAGES_JSON" | jq -c 'map({channel:"npm", name, version, package_path:.dir})' > /tmp/planned-publications.json
+          node scripts/build-publication-report.mjs \
+            --completed /tmp/planned-publications.json \
+            --out /tmp/planned-report.json \
+            --sbom-dir /tmp/planned-sboms
+          echo "Release evidence can be built for $(jq '.publications | length' /tmp/planned-report.json) package(s)."
+
       # GitHub refuses a tag pushed with the built-in token when the tagged commit
       # carries workflow files that differ from the default branch. A run approved
       # long after it was queued therefore died at its first tag (run 46719463348).
@@ -319,9 +334,15 @@ jobs:
             git rev-parse -q --verify "refs/tags/${TAG}^{tag}" >/dev/null
             gh release view "$TAG" >/dev/null
 
-            if ! (cd "$DIR" && npm publish --access public --provenance); then
+            if ! (cd "$DIR" && npm publish --access public --provenance 2>&1 | tee /tmp/npm-publish.log); then
               echo "❌ FAILED publish: $NAME@$VERSION — source release remains visible; investigate and bump patch to retry"
               FAILED=$((FAILED+1))
+              # Stop at the first refusal for volume. Carrying on cannot succeed
+              # and may extend the block.
+              if grep -qE 'E429|429 Too Many Requests|rate limited' /tmp/npm-publish.log; then
+                echo "::error::npm refused $NAME@$VERSION for publishing too much. Stopped; the packages after it were not attempted. Wait a day before the next run."
+                break
+              fi
               sleep 2
               continue
             fi

@@ -1,22 +1,22 @@
 name: '[Manual] Publish All @intentsolutionsio Packages'
 
-# One-shot mass publish. Manual trigger only — never runs on push.
-# Intended to be used once to seed the npm namespace after PR A (scaffolding)
-# lands. Subsequent changes are handled by `publish-changed-packages.yml`.
+# Releases the backlog: first-party package versions that are not on npm and that
+# `publish-changed-packages.yml` never proposes, because they last changed before
+# its floor commit. Manual trigger only. See RELEASING.md § "Releasing the backlog".
 #
 # Safety:
-#   1. Phase 1 runs `npm publish --dry-run` on every candidate. Any failure
-#      aborts before a single real publish happens.
-#   2. Phase 2 publishes only @intentsolutionsio/* scoped packages. The 12
-#      pre-existing non-scoped packages (axiom, pr-to-spec, etc.) are left
-#      alone to avoid republishing under the wrong name.
-#   3. Packages already published at their current version are skipped (so
-#      re-running is idempotent and safe).
-#   4. continue-on-error per package: one bad package doesn't block the rest.
-#   5. Batched with a 2s throttle to stay under npm's publish rate limits.
+#   1. One run releases one kind of change (patch, minor, major or new) and at most
+#      `batch_size` packages. The run page lists them before anyone approves.
+#   2. Versions already on npm, versions that would move `latest` backwards, and
+#      packages npm gives no clear answer about are left out.
+#   3. Phase 1 rehearses the whole batch with `npm publish --dry-run`. Any failure
+#      stops the run before a real publish.
+#   4. Phase 2 needs the npm-production approval, proves the release evidence can
+#      be built, then publishes with a pause between packages.
+#   5. It stops at the first "too many requests" answer. npm documents no publish
+#      limit, so the batch size is a precaution, not a known safe number.
 #
-# Required inputs when dispatching:
-#   - confirm: must be the literal string "publish all" to prevent accidents.
+# Run it again for the next batch: what was released drops off the list.
 
 on:
   workflow_dispatch:
@@ -30,6 +30,22 @@ on:
         required: true
         type: boolean
         default: true
+      change_type:
+        description: 'Which kind of version change to release'
+        required: true
+        type: choice
+        options: [patch, minor, major, new]
+        default: patch
+      batch_size:
+        description: 'Most packages to release in this run (1 to 50)'
+        required: true
+        type: number
+        default: 25
+
+# Two bulk runs at once would publish the same batch twice.
+concurrency:
+  group: npm-publish-bulk
+  cancel-in-progress: false
 
 permissions:
   actions: read
@@ -107,8 +123,11 @@ jobs:
           ref: ${{ needs.guard.outputs.sha }}
           fetch-depth: 0
 
-      - name: List @intentsolutionsio packages under plugins/
+      - name: Pick the batch
         id: list
+        env:
+          CHANGE_TYPE: ${{ inputs.change_type }}
+          BATCH_SIZE: ${{ inputs.batch_size }}
         run: |
           set -euo pipefail
           # The shared resolver is the publisher boundary. It excludes a
@@ -120,25 +139,30 @@ jobs:
             --json > /tmp/publish-report.json
           jq -r '.mirrorSkipped[] | "Mirror skipped: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           jq -r '.refused[] | "Refused: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
-          jq -r '.firstPartyCandidates[] | "First-party candidate: \(.name)@\(.version)"' /tmp/publish-report.json
-          jq -c '.firstPartyCandidates' /tmp/publish-report.json > /tmp/packages.json
+          node scripts/publish-registry-check.mjs /tmp/publish-report.json > /tmp/registry-check.json
+          node scripts/select-publish-batch.mjs /tmp/registry-check.json "$CHANGE_TYPE" "$BATCH_SIZE" > /tmp/batch.json
+          jq -c '.batch' /tmp/batch.json > /tmp/packages.json
 
           COUNT=$(jq length /tmp/packages.json)
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
-          # Emit as JSON string (jq -c ensures single line)
-          echo "packages_json=$(jq -c . /tmp/packages.json)" >> "$GITHUB_OUTPUT"
-          echo "Found $COUNT publishable @intentsolutionsio/* packages"
-          # Use jq slice instead of `| head -20` — SIGPIPE under `set -o pipefail`
-          # was aborting the whole step even though the listing succeeded.
-          jq -r '.[:20] | .[] | "  \(.name)@\(.version)  (\(.dir))"' /tmp/packages.json
-          if [ "$COUNT" -gt 20 ]; then
-            echo "  ... and $((COUNT - 20)) more"
-          fi
+          echo "packages_json=$(cat /tmp/packages.json)" >> "$GITHUB_OUTPUT"
+          # The person approving the publish job sees this on the run page.
+          {
+            echo "### This batch: $COUNT $CHANGE_TYPE package(s)"
+            echo ""
+            jq -r '.batch[] | "- `\(.name)` \(.npmLatest // "not on npm") → \(.version)"' /tmp/batch.json
+            echo ""
+            jq -r '"Not on npm yet, by kind: \(.counts | to_entries | map("\(.value) \(.key)") | join(", ")). Same kind left after this batch: \(.waiting | length)."' /tmp/batch.json
+            echo ""
+            jq -r '.notNewer[] | "- Needs a person, npm already has a newer version: `\(.name)` \(.npmLatest) on npm, \(.version) here"' /tmp/batch.json
+            jq -r '.lookupFailed[] | "- Left out, no clear answer: `\(.name)@\(.version)` (\(.reason))"' /tmp/batch.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   dry-run:
-    name: Phase 1 — dry-run all
+    name: Phase 1 — dry-run the batch
     runs-on: ubuntu-latest
     needs: [guard, enumerate, preflight]
+    if: ${{ needs.enumerate.outputs.count != '0' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -156,7 +180,9 @@ jobs:
           set -euo pipefail
           FAIL=0
           FAIL_LIST=()
-          printf '%s' "$PACKAGES_JSON" | jq -c '.[]' | while read -r row; do
+          # Not a pipe into `while`: that runs the loop in a subshell, and the
+          # failure count is lost when it ends.
+          while read -r row; do
             NAME=$(echo "$row" | jq -r '.name')
             DIR=$(echo "$row" | jq -r '.dir')
             VERSION=$(echo "$row" | jq -r '.version')
@@ -168,10 +194,11 @@ jobs:
             else
               echo "✓ $NAME@$VERSION"
             fi
-          done
+          done < <(printf '%s' "$PACKAGES_JSON" | jq -c '.[]')
           if [ "$FAIL" -gt 0 ]; then
             echo ""
             echo "❌ $FAIL package(s) failed dry-run. Aborting."
+            printf '  - %s\n' "${FAIL_LIST[@]}"
             exit 1
           fi
           echo ""
@@ -181,7 +208,7 @@ jobs:
     name: Phase 2 — real publish
     runs-on: ubuntu-latest
     needs: [guard, enumerate, preflight, dry-run]
-    if: ${{ inputs.dry_run_only == false && needs.guard.result == 'success' && needs.enumerate.result == 'success' && needs.preflight.result == 'success' && needs.dry-run.result == 'success' }}
+    if: ${{ inputs.dry_run_only == false && needs.guard.result == 'success' && needs.enumerate.result == 'success' && needs.enumerate.outputs.count != '0' && needs.preflight.result == 'success' && needs.dry-run.result == 'success' }}
     environment: npm-production
     outputs:
       publication_report: ${{ steps.publish.outputs.publication_report }}
@@ -214,6 +241,21 @@ jobs:
           test "${#filters[@]}" -gt 0
           pnpm install --frozen-lockfile --ignore-scripts "${filters[@]}"
 
+      # Build every bill of materials once before the first publish. An npm
+      # version cannot be taken back, and a package this step cannot describe
+      # used to surface only after everything was already public.
+      - name: Prove release evidence can be built before any release write
+        env:
+          PACKAGES_JSON: ${{ needs.enumerate.outputs.packages_json }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PACKAGES_JSON" | jq -c 'map({channel:"npm", name, version, package_path:.dir})' > /tmp/planned-publications.json
+          node scripts/build-publication-report.mjs \
+            --completed /tmp/planned-publications.json \
+            --out /tmp/planned-report.json \
+            --sbom-dir /tmp/planned-sboms
+          echo "Release evidence can be built for $(jq '.publications | length' /tmp/planned-report.json) package(s)."
+
       - name: Publish every package (skip already-published versions)
         id: publish
         env:
@@ -245,7 +287,7 @@ jobs:
               continue
             fi
 
-            if (cd "$DIR" && npm publish --access public --provenance); then
+            if (cd "$DIR" && npm publish --access public --provenance 2>&1 | tee /tmp/npm-publish.log); then
               echo "✓ published: $NAME@$VERSION"
               PUBLISHED=$((PUBLISHED+1))
               PUBLISHED_JSON=$(jq -cn --argjson prior "$PUBLISHED_JSON" --arg name "$NAME" --arg version "$VERSION" --arg package_path "$DIR" \
@@ -254,10 +296,15 @@ jobs:
               echo "❌ publish FAILED: $NAME@$VERSION"
               FAIL_NAMES+=("$NAME")
               FAILED=$((FAILED+1))
+              # Stop at the first refusal for volume. Carrying on cannot succeed
+              # and may extend the block.
+              if grep -qE 'E429|429 Too Many Requests|rate limited' /tmp/npm-publish.log; then
+                echo "::error::npm refused $NAME@$VERSION for publishing too much. Stopped; the packages after it were not attempted. Wait a day before the next run."
+                break
+              fi
             fi
 
-            # Throttle — stay under npm's 5/sec rate limit comfortably
-            sleep 2
+            sleep 5
           done < <(printf '%s' "$PACKAGES_JSON" | jq -c '.[]')
 
           echo ""

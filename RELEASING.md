@@ -88,7 +88,7 @@ candidate stays, and the publish job checks npm again before each publish.
 What this does not do:
 
 - **Versions last changed before the floor are never picked up**, whatever npm says. Releasing
-  those is a deliberate act: the manual `publish-all-packages.yml` workflow, dry run first.
+  those is a deliberate act: see [Releasing the backlog](#releasing-the-backlog).
 - **A version that already has a release tag is never retried.** The run pushes the tag before it
   publishes, so a run that fails or stops between the two leaves a tag with nothing on npm. The
   `detect` job raises a warning naming that version on every later run. Bump the patch version to
@@ -106,6 +106,26 @@ one did.
 Move the floor only in a reviewed pull request, to a commit on `main`, after confirming that no
 package changed version between the old and new floor without being released. The script refuses a
 floor that is not on the publication commit's first-parent line.
+
+## Releasing the backlog
+
+Versions last changed before the floor go out only through the manual
+`publish-all-packages.yml` workflow, one small batch per run:
+
+1. Start it from the Actions tab: type `publish all`, choose the kind of change (`patch`, `minor`,
+   `major` or `new`) and a batch size (25 by default, 50 at most), and leave the dry run on.
+2. Read the list on the run page. Minor, major and new packages deserve a look at their content
+   first: a published version cannot be replaced.
+3. Start it again with the dry run off and approve `npm-production`.
+4. Check that the versions are visible on npm (this can take 15 minutes), then start the next batch.
+   Released versions drop off the list by themselves.
+
+npm documents no limit on publishing, but publishers report being refused after a few dozen packages
+in a day. The run stops at the first `429` answer and leaves the rest of the batch untouched. Wait a
+day, then use a smaller batch.
+
+These runs create no Git tags or GitHub Releases. Versions that would move npm's `latest` backwards
+are listed and never published.
 
 ## Anatomy of a release
 
@@ -155,13 +175,13 @@ If the package mix shifts — fewer markdown plugins, more hand-curated APIs —
 
 ## Failure modes + recovery
 
-| Symptom                                            | Cause                                                                                                         | Fix                                                                                                        |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                                                                   | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.       |
-| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision                                         | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry. |
-| Tag was created but publish failed                 | The run tags and creates the GitHub Release first, then publishes. A failed `npm publish` leaves both behind. | Bump the patch version to retry. The tagged version is not retried automatically.                          |
-| `gh release create` fails                          | Permissions or transient API hiccup                                                                           | The run stops before `npm publish`, with the tag already pushed. Bump the patch version to retry.          |
-| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                                                                    | The workflow sleeps 2s between publishes. If you hit this, split the merge into smaller batches.           |
+| Symptom                                            | Cause                                                                                                         | Fix                                                                                                                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auto-bump-on-pr` fails on `git push` to PR branch | Forked PR (no write access)                                                                                   | Author manually bumps `package.json` patch in their PR. The publish workflow then ships it on merge.                                                        |
+| `publish-changed-packages` fails on one package    | Stale `npm publish` token, missing `provenance` perms, name collision                                         | Check the workflow log. Fix root cause, then bump the affected package's patch in a follow-up PR to retry.                                                  |
+| Tag was created but publish failed                 | The run tags and creates the GitHub Release first, then publishes. A failed `npm publish` leaves both behind. | Bump the patch version to retry. The tagged version is not retried automatically.                                                                           |
+| `gh release create` fails                          | Permissions or transient API hiccup                                                                           | The run stops before `npm publish`, with the tag already pushed. Bump the patch version to retry.                                                           |
+| 429 rate-limit on `npm publish` (very rare)        | Burst-publishing too many packages at once                                                                    | The run stops at the first refusal. Wait a day. The refused version is already tagged, so bump its patch version; the packages after it are proposed again. |
 
 ## Operational guardrails
 
