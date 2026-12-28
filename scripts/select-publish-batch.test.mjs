@@ -42,6 +42,19 @@ test('releases one kind, capped at the batch size, in a stable order', async () 
   assert.deepEqual(names(fresh.batch), ['e']);
 });
 
+test('a held package stays out, frees its place, and a misspelled name stops the run', async () => {
+  const rows = [row('a', '0.1.0'), row('b', '0.1.0'), row('c', '0.1.0')];
+  const options = { kind: 'new', size: 2, latest: async () => null };
+  const result = await selectBatch(rows, { ...options, hold: ['@intentsolutionsio/a'] });
+  assert.deepEqual(names(result.batch), ['b', 'c']);
+  assert.deepEqual(names(result.held), ['a']);
+  assert.deepEqual(result.waiting, []);
+  assert.equal(result.counts.new, 3);
+  for (const typo of ['@intentsolutionsio/aa', 'a']) {
+    await assert.rejects(selectBatch(rows, { ...options, hold: [typo] }), /Cannot hold/);
+  }
+});
+
 test('a package npm gives no clear answer about is reported and never published', async () => {
   const latest = async () => {
     throw new Error('npm answered 429');

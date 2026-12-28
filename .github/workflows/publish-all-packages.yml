@@ -41,6 +41,11 @@ on:
         required: true
         type: number
         default: 25
+      hold:
+        description: 'Full package names to leave out, separated by commas (optional)'
+        required: false
+        type: string
+        default: ''
 
 # Two bulk runs at once would publish the same batch twice.
 concurrency:
@@ -128,6 +133,7 @@ jobs:
         env:
           CHANGE_TYPE: ${{ inputs.change_type }}
           BATCH_SIZE: ${{ inputs.batch_size }}
+          HOLD: ${{ inputs.hold }}
         run: |
           set -euo pipefail
           # The shared resolver is the publisher boundary. It excludes a
@@ -140,7 +146,7 @@ jobs:
           jq -r '.mirrorSkipped[] | "Mirror skipped: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           jq -r '.refused[] | "Refused: \(.name) [\(.reasonCode)]"' /tmp/publish-report.json
           node scripts/publish-registry-check.mjs /tmp/publish-report.json > /tmp/registry-check.json
-          node scripts/select-publish-batch.mjs /tmp/registry-check.json "$CHANGE_TYPE" "$BATCH_SIZE" > /tmp/batch.json
+          node scripts/select-publish-batch.mjs /tmp/registry-check.json "$CHANGE_TYPE" "$BATCH_SIZE" "$HOLD" > /tmp/batch.json
           jq -c '.batch' /tmp/batch.json > /tmp/packages.json
 
           COUNT=$(jq length /tmp/packages.json)
@@ -154,6 +160,7 @@ jobs:
             echo ""
             jq -r '"Not on npm yet, by kind: \(.counts | to_entries | map("\(.value) \(.key)") | join(", ")). Same kind left after this batch: \(.waiting | length)."' /tmp/batch.json
             echo ""
+            jq -r '.held[] | "- Held back on request: `\(.name)@\(.version)`"' /tmp/batch.json
             jq -r '.notNewer[] | "- Needs a person, npm already has a newer version: `\(.name)` \(.npmLatest) on npm, \(.version) here"' /tmp/batch.json
             jq -r '.lookupFailed[] | "- Left out, no clear answer: `\(.name)@\(.version)` (\(.reason))"' /tmp/batch.json
           } | tee -a "$GITHUB_STEP_SUMMARY"

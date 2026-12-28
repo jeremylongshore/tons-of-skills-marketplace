@@ -11,12 +11,14 @@
  * The kind compares the repository version with npm's `latest`:
  *   new | major | minor | patch
  *
- * Two things are reported and never published:
+ * Three things are reported and never published:
  *   notNewer      the repository version is not above `latest`. `npm publish`
  *                 moves `latest`, so releasing it would downgrade users.
  *   lookupFailed  npm gave no clear answer about `latest`.
+ *   held          the operator named the package to keep it out of this run.
  *
- * Usage: node scripts/select-publish-batch.mjs <registry-check.json> <kind> <size>
+ * Usage: node scripts/select-publish-batch.mjs <registry-check.json> <kind> <size> [held]
+ *        held: package names separated by commas or spaces
  */
 
 import fs from 'node:fs';
@@ -64,14 +66,19 @@ export function changeKind(latest, version) {
   return ['major', 'minor', 'patch'][at];
 }
 
-export async function selectBatch(rows, { kind, size, latest = latestOnNpm }) {
+export async function selectBatch(rows, { kind, size, hold = [], latest = latestOnNpm }) {
   if (!Array.isArray(rows)) throw new Error('Expected the publish list of a registry check.');
   if (!KINDS.includes(kind)) throw new Error(`Kind must be one of ${KINDS.join(', ')}.`);
   if (!Number.isInteger(size) || size < 1 || size > MAX_BATCH) {
     throw new Error(`Batch size must be a whole number from 1 to ${MAX_BATCH}.`);
   }
+  // A misspelled name would otherwise release the package it was meant to hold.
+  const unknown = hold.filter((name) => !rows.some((row) => row.name === name));
+  if (unknown.length) {
+    throw new Error(`Cannot hold what is not waiting for release: ${unknown.join(', ')}.`);
+  }
   const counts = Object.fromEntries(KINDS.map((name) => [name, 0]));
-  const result = { batch: [], waiting: [], notNewer: [], lookupFailed: [], counts };
+  const result = { batch: [], waiting: [], notNewer: [], lookupFailed: [], held: [], counts };
   const sorted = [...rows].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   for (const row of sorted) {
     let npmLatest;
@@ -90,19 +97,24 @@ export async function selectBatch(rows, { kind, size, latest = latestOnNpm }) {
     }
     counts[change] += 1;
     if (change !== kind) continue;
+    if (hold.includes(row.name)) {
+      result.held.push(entry);
+      continue;
+    }
     (result.batch.length < size ? result.batch : result.waiting).push(entry);
   }
   return result;
 }
 
 async function main() {
-  const [file, kind, size, ...extra] = process.argv.slice(2);
+  const [file, kind, size, held = '', ...extra] = process.argv.slice(2);
   if (!file || !kind || !/^\d+$/.test(size ?? '') || extra.length) {
-    throw new Error('usage: select-publish-batch.mjs <registry-check.json> <kind> <size>');
+    throw new Error('usage: select-publish-batch.mjs <registry-check.json> <kind> <size> [held]');
   }
+  const hold = held.split(/[\s,]+/).filter(Boolean);
   const { publish } = JSON.parse(fs.readFileSync(file, 'utf8'));
   process.stdout.write(
-    `${JSON.stringify(await selectBatch(publish, { kind, size: Number(size) }))}\n`,
+    `${JSON.stringify(await selectBatch(publish, { kind, size: Number(size), hold }))}\n`,
   );
 }
 

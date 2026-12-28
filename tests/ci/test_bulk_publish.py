@@ -152,6 +152,9 @@ class BulkPublishTests(unittest.TestCase):
         self.assertIn("needs.enumerate.outputs.count != '0'", data["jobs"]["publish"]["if"])
         pick = step(BULK, "enumerate", id="list")
         self.assertNotIn("${{", pick["run"])
+        self.assertEqual(inputs["hold"]["default"], "")
+        self.assertEqual(pick["env"]["HOLD"], "${{ inputs.hold }}")
+        self.assertIn('"$CHANGE_TYPE" "$BATCH_SIZE" "$HOLD"', pick["run"])
         self.assertEqual(pick["run"].count("> /tmp/packages.json"), 1)
         self.assertIn("jq -c '.batch' /tmp/batch.json > /tmp/packages.json", pick["run"])
 
