@@ -36,6 +36,29 @@
 #   two flags are separate — see tonone.
 
 sources:
+  - name: onfinality-web3
+    description: Configure OnFinality RPC endpoints, verify chain identity, read blockchain data and diagnose RPC errors across EVM, Solana, Substrate and Cosmos.
+    repo: OnFinality-io/agent-plugins
+    branch: feat/tons-of-skills
+    source_path: plugins/onfinality-web3
+    target_path: plugins/api-development/onfinality-web3
+    author:
+      name: OnFinality
+      github: OnFinality-io
+    license: MIT
+    category: api-development
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/README.md'
+      - '/LICENSE'
+      - '/assets/icon.png'
+      - '/skills/**'
+    exclude:
+      - '/.codex-plugin/**'
+      - '**/node_modules/**'
+      - '**/.env*'
+
   # ============================================================
   # n-skills Marketplace (Numman Ali)
   # https://github.com/numman-ali/n-skills
