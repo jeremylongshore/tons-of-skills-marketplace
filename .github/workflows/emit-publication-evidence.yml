@@ -141,13 +141,17 @@ jobs:
         working-directory: ci/emit-evidence
         run: pnpm install --frozen-lockfile --ignore-workspace
 
+      # Sigstore names the workflow file that holds the signing job, which is
+      # this one, not the publisher that called it. GITHUB_WORKFLOW_REF is the
+      # caller, so it must not be used as the signer in the two steps below.
       - name: Build fail-closed evidence rows
         run: |
           set -euo pipefail
+          signer="${GITHUB_REPOSITORY}/.github/workflows/emit-publication-evidence.yml@${GITHUB_REF}"
           node --experimental-strip-types ci/emit-evidence/emit-evidence.ts \
             --out build/evidence \
             --ref "${GITHUB_REF}" \
-            --workflow-ref "${GITHUB_WORKFLOW_REF}" \
+            --workflow-ref "$signer" \
             --commit-sha "${{ inputs.source_sha }}" \
             --publication-report /tmp/publication-report.json \
             --publication-only \
@@ -156,7 +160,7 @@ jobs:
       - name: Sign and verify every evidence bundle
         run: |
           set -euo pipefail
-          identity="https://github.com/${GITHUB_WORKFLOW_REF}"
+          identity="https://github.com/${GITHUB_REPOSITORY}/.github/workflows/emit-publication-evidence.yml@${GITHUB_REF}"
           issuer="https://token.actions.githubusercontent.com"
           count=0
           for bundle in build/evidence/bundle-*.json; do
