@@ -18,7 +18,7 @@ The line came from the npm `debug` package, which arrives through three HTTP lib
 
 ```js
 exports.inspectOpts = Object.keys(process.env).filter(key => {
-	return /^debug_/i.test(key);
+  return /^debug_/i.test(key);
 }).reduce(/* ... */)
 ```
 
