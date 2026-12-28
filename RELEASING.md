@@ -115,7 +115,8 @@ Versions last changed before the floor go out only through the manual
 1. Start it from the Actions tab: type `publish all`, choose the kind of change (`patch`, `minor`,
    `major` or `new`) and a batch size (25 by default, 50 at most), and leave the dry run on.
 2. Read the list on the run page. Minor, major and new packages deserve a look at their content
-   first: a published version cannot be replaced.
+   first: a published version cannot be replaced. To keep a package back, put its full name in
+   `hold`; a name that is not waiting for release stops the run.
 3. Start it again with the dry run off and approve `npm-production`.
 4. Check that the versions are visible on npm (this can take 15 minutes), then start the next batch.
    Released versions drop off the list by themselves.
