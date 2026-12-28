@@ -176,6 +176,42 @@ class PublicationSboms(unittest.TestCase):
         install = next(s for s in steps if s.get("name") == "Install cosign")
         self.assertEqual(install["with"]["cosign-release"], "v2.5.2")
 
+    def test_signatures_are_checked_against_the_workflow_that_signs(self):
+        steps = {s.get("name"): s for s in workflow("emit-publication-evidence.yml")["jobs"]["emit"]["steps"]}
+        repo, ref = "fixture/repository", "refs/heads/main"
+        signer = f"{repo}/.github/workflows/emit-publication-evidence.yml@{ref}"
+        with tempfile.TemporaryDirectory(prefix="evidence-signer-") as raw:
+            root = Path(raw)
+            (root / "bin").mkdir()
+            evidence = root / "build/evidence"
+            evidence.mkdir(parents=True)
+            for index in range(4):
+                (evidence / f"bundle-{index}.json").write_text("{}")
+            clients = {
+                # Sigstore certificates carry the called workflow, never the caller.
+                "cosign": "import os,sys\na=sys.argv\nif a[1]=='sign-blob': open(a[a.index('--bundle')+1],'w').write('{}')\n"
+                "elif a[a.index('--certificate-identity')+1]!='https://github.com/'+os.environ['SIGNER']: raise SystemExit(1)\n",
+                "node": "import os,sys\na=sys.argv\nraise SystemExit(a[a.index('--workflow-ref')+1]!=os.environ['SIGNER'])\n",
+            }
+            for client, body in clients.items():
+                path = root / "bin" / client
+                path.write_text("#!/usr/bin/env python3\n" + body)
+                path.chmod(0o755)
+            env = {
+                "PATH": str(root / "bin") + os.pathsep + os.environ["PATH"],
+                "GITHUB_REPOSITORY": repo,
+                "GITHUB_REF": ref,
+                "GITHUB_WORKFLOW_REF": f"{repo}/.github/workflows/publish-all-packages.yml@{ref}",
+                "SIGNER": signer,
+            }
+            for name in ["Build fail-closed evidence rows", "Sign and verify every evidence bundle"]:
+                with self.subTest(step=name):
+                    shell = steps[name]["run"].replace("${{ inputs.source_sha }}", "a" * 40)
+                    result = subprocess.run(
+                        ["bash", "-c", shell], cwd=root, env=env, capture_output=True, text=True, check=False
+                    )
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_partial_npm_publication_retains_only_actual_successes(self):
         for name in ["publish-all-packages.yml", "publish-changed-packages.yml"]:
             for existing in [False, True]:
