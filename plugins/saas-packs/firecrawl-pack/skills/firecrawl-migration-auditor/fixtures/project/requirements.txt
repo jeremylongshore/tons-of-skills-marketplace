@@ -1,2 +1,2 @@
-requests==2.32.0
+requests==2.34.2
 firecrawl-py==2.16.1
