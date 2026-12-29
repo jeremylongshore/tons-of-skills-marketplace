@@ -49,7 +49,7 @@ def test_every_retired_name_redirects_as_the_readme_and_requirements_say():
     readme = (PACK / "README.md").read_text()
     table = dict(re.findall(r"(?m)^\| `(twinmind-[a-z-]+)`\s*\| \[`(twinmind-[a-z-]+)`\]", readme))
     assert table == REDIRECTS and len(table) == 23 and set(REDIRECTS.values()) == OPERATORS
-    text = (PACK / "000-docs/003-PR-PRDC-twinmind-v2-operator-prd.md").read_text()
+    text = (PACK / "000-docs" / "003-PR-PRDC-twinmind-v2-operator-prd.md").read_text()
     rows = text.split("### Disposition of the 23 retired skills", 1)[1].split("\n## ", 1)[0]
     named = {}
     for old, new in re.findall(r"(?m)^\| (`.+?`)\s+\| `(twinmind-[a-z-]+)`\s+\|", rows):
