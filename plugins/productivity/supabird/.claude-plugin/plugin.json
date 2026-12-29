@@ -1,0 +1,10 @@
+{
+  "name": "supabird",
+  "version": "1.1.0",
+  "description": "Save drafts, read the queue and schedule social posts through SupaBird's REST API. Drafts by default; publishes only after the user says so.",
+  "author": { "name": "SupaBird", "url": "https://supabird.io" },
+  "homepage": "https://supabird.io",
+  "repository": "https://github.com/Farid18baku/supabird-skills",
+  "license": "MIT",
+  "keywords": ["social-media", "scheduling", "drafts", "rest-api"]
+}

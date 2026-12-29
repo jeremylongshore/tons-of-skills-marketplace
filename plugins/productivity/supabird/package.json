@@ -1,0 +1,32 @@
+{
+  "name": "@intentsolutionsio/supabird",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Save drafts, read the queue and schedule social posts through SupaBird's REST API. Drafts by default; publishes only after the user says so.",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "drafts",
+    "rest-api",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/productivity/supabird"
+  },
+  "homepage": "https://tonsofskills.com/plugins/supabird",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "SupaBird",
+    "url": "https://supabird.io"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}
