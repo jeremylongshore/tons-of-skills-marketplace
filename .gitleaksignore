@@ -14,3 +14,7 @@ beb72d802ca2202a63f1631651eb5617af0e52b7:plugins/saas-packs/exa-pack/skills/exa-
 beb72d802ca2202a63f1631651eb5617af0e52b7:plugins/saas-packs/firecrawl-pack/skills/firecrawl-multi-env-setup/SKILL.md:generic-api-key:147
 beb72d802ca2202a63f1631651eb5617af0e52b7:plugins/saas-packs/posthog-pack/skills/posthog-multi-env-setup/SKILL.md:generic-api-key:156
 beb72d802ca2202a63f1631651eb5617af0e52b7:plugins/saas-packs/vastai-pack/skills/vastai-multi-env-setup/SKILL.md:generic-api-key:134
+
+# reason: retired host password in a deleted document; the owner confirmed on 2026-12-29 that it is dead.
+# scope: one historical commit, path, rule and line; the rest of that commit stays scanned.
+6efe20ade03978bc6dbde430738f294841b630cf:CREDENTIAL-MIGRATION-READY.md:generic-api-key:94

@@ -188,13 +188,35 @@ async function shellFixture(t, options) {
   f.write('jobs.json', JSON.stringify(f.options.pages));
   const checks = {
     total_count: 3,
-    check_runs: ['ci-required', 'gitleaks', 'skill-conform'].map((name) => ({
+    check_runs: ['ci-required', 'gitleaks', 'skill-conform'].map((name, index) => ({
       name,
       status: 'completed',
       conclusion: 'success',
+      check_suite: { id: index + 1 },
     })),
   };
+  // A weekly scan on the same commit; only the push result counts.
+  checks.check_runs.push({
+    name: 'gitleaks',
+    status: 'completed',
+    conclusion: 'failure',
+    check_suite: { id: 4 },
+  });
+  checks.total_count = checks.check_runs.length;
   f.write('checks.json', JSON.stringify([checks]));
+  f.write(
+    'push-runs.json',
+    JSON.stringify([
+      {
+        total_count: 3,
+        workflow_runs: [1, 2, 3].map((id) => ({
+          event: 'push',
+          head_branch: 'main',
+          check_suite_id: id,
+        })),
+      },
+    ]),
+  );
   f.write(
     'artifact.json',
     JSON.stringify({
@@ -225,6 +247,7 @@ if(a[0]==='api'){
  else if(endpoint.includes('/actions/runs/91/attempts/2/jobs?per_page=100')){if(!a.includes('--paginate')||!a.includes('--slurp'))throw Error('Missing pagination');file='jobs.json';}
  else if(endpoint.endsWith('/actions/artifacts/93'))file='artifact.json';
  else if(endpoint.includes('/commits/'+process.env.SOURCE_SHA+'/check-runs?per_page=100'))file='checks.json';
+ else if(endpoint.includes('/actions/runs?head_sha='+process.env.SOURCE_SHA+'&event=push&branch=main'))file='push-runs.json';
  else throw Error('Unexpected API');process.stdout.write(fs.readFileSync(path.join(root,file)));
 }else if(a[0]==='release'&&a[1]==='view')process.exit(0);
 else if(a[0]==='release'&&a[1]==='upload'){
@@ -447,6 +470,8 @@ test('actual protected-context waiter exhausts its bound without signing a missi
     .trim()
     .split('\n')
     .map(JSON.parse);
-  assert.equal(calls.length, 30);
+  // Each attempt asks for the push runs and then for the check results.
+  assert.equal(calls.filter((call) => call.at(-1).includes('/check-runs?')).length, 30);
+  assert.equal(calls.length, 60);
   assert.equal(readdirSync(f.root).includes('cosign-calls.jsonl'), false);
 });

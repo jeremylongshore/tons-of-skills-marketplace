@@ -82,6 +82,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read # tell push results from scheduled ones
       checks: read # read the three exact protected-branch contexts at this SHA
       contents: write # create/upload the rolling evidence-latest release
       id-token: write # cosign keyless (Fulcio OIDC)
@@ -128,7 +129,8 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 30); do
-            if ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs > /tmp/required-checks.json; then
+            if ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${GITHUB_SHA}&event=push&branch=main&per_page=100" > /tmp/push-runs.json ||
+              ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs --push-runs /tmp/push-runs.json > /tmp/required-checks.json; then
               echo "::warning::Incomplete check-run report; retrying (attempt $attempt/30)"
               sleep 20
               continue
@@ -366,7 +368,8 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 30); do
-            if gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs > /tmp/required-checks.json; then
+            if gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${SOURCE_SHA}&event=push&branch=main&per_page=100" > /tmp/push-runs.json &&
+              gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${SOURCE_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs --push-runs /tmp/push-runs.json > /tmp/required-checks.json; then
               if jq -e '.check_runs as $runs | ["ci-required", "gitleaks", "skill-conform"] | all(. as $name | ($runs | map(select(.name == $name and .status == "completed")) | length) == 1)' /tmp/required-checks.json >/dev/null; then
                 exit 0
               fi
@@ -470,6 +473,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      actions: read # tell push results from scheduled ones
       checks: read
       contents: read
       id-token: write
@@ -510,7 +514,8 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 30); do
-            if ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs > /tmp/required-checks.json; then
+            if ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${GITHUB_SHA}&event=push&branch=main&per_page=100" > /tmp/push-runs.json ||
+              ! gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/check-runs?per_page=100" | node ci/emit-evidence/merge-check-pages.mjs --push-runs /tmp/push-runs.json > /tmp/required-checks.json; then
               echo "::warning::Incomplete check-run report; retrying (attempt $attempt/30)"
               sleep 20
               continue

@@ -167,7 +167,7 @@ process.stdout.write(JSON.stringify(cases.map(github => !!check(github, {}))));
     def test_trial_has_no_write_or_publish_step(self):
         self.assertEqual(
             self.trial["permissions"],
-            {"checks": "read", "contents": "read", "id-token": "write"},
+            {"actions": "read", "checks": "read", "contents": "read", "id-token": "write"},
         )
         for step in self.trial["steps"]:
             self.assertNotIn("gh release", step.get("run", ""))
@@ -207,7 +207,7 @@ process.stdout.write(JSON.stringify(cases.map(github => !!check(github, {}))));
                 self.assertEqual(controls["with"]["ref"], "${{ github.sha }}")
                 runtime = next(i for i, step in enumerate(steps) if step["name"] == "Setup Node.js")
                 self.assertLess(runtime, steps.index(waiter))
-            for mode in ["valid", "transient", "always_bad"]:
+            for mode in ["valid", "transient", "always_bad", "scheduled_duplicate", "push_duplicate"]:
                 with (
                     self.subTest(kind=kind, mode=mode),
                     tempfile.TemporaryDirectory(prefix="cosign-waiter-") as directory,
@@ -227,14 +227,23 @@ process.stdout.write(JSON.stringify(cases.map(github => !!check(github, {}))));
 import json, os, sys
 from pathlib import Path
 root = Path(os.environ['CHECK_FIXTURE_DIR'])
+mode = os.environ['CHECK_MODE']
+assert '--slurp' in sys.argv
+if '/actions/runs?' in sys.argv[-1]:
+    assert sys.argv[-1] == os.environ['EXPECTED_RUNS_ENDPOINT']
+    suites = [1, 2, 3] + ([4] if mode == 'push_duplicate' else [])
+    print(json.dumps([{'total_count': len(suites), 'workflow_runs': [{'event': 'push', 'head_branch': 'main', 'check_suite_id': i} for i in suites]}]))
+    sys.exit(0)
 count = root / 'count'
 n = int(count.read_text()) + 1 if count.exists() else 1
 count.write_text(str(n))
-assert '--slurp' in sys.argv
 assert os.environ['EXPECTED_ENDPOINT'] in sys.argv
-checks = [{'name': name, 'status': 'completed', 'conclusion': 'success'} for name in ['ci-required', 'gitleaks', 'skill-conform']]
-second_total = 4 if os.environ['CHECK_MODE'] == 'always_bad' or (os.environ['CHECK_MODE'] == 'transient' and n == 1) else 3
-print(json.dumps([{'total_count': 3, 'check_runs': checks[:1]}, {'total_count': second_total, 'check_runs': checks[1:]}]))
+checks = [{'name': name, 'status': 'completed', 'conclusion': 'success', 'check_suite': {'id': i}} for i, name in enumerate(['ci-required', 'gitleaks', 'skill-conform'], 1)]
+if mode.endswith('_duplicate'):
+    checks.append({'name': 'gitleaks', 'status': 'completed', 'conclusion': 'failure', 'check_suite': {'id': 4}})
+total = len(checks)
+second_total = 4 if mode == 'always_bad' or (mode == 'transient' and n == 1) else total
+print(json.dumps([{'total_count': total, 'check_runs': checks[:1]}, {'total_count': second_total, 'check_runs': checks[1:]}]))
 """
                     (binary / "gh").write_text(mock)
                     (binary / "gh").chmod(0o700)
@@ -255,14 +264,17 @@ with (Path(os.environ['CHECK_FIXTURE_DIR']) / 'sleeps').open('a') as stream:
                         "CHECK_FIXTURE_DIR": str(work),
                         "CHECK_MODE": mode,
                         "EXPECTED_ENDPOINT": "repos/example/repo/commits/" + source_sha + "/check-runs?per_page=100",
+                        "EXPECTED_RUNS_ENDPOINT": "repos/example/repo/actions/runs?head_sha="
+                        + source_sha
+                        + "&event=push&branch=main&per_page=100",
                     }
                     output = work / "required-checks.json"
-                    script = waiter["run"].replace("/tmp/required-checks.json", str(output))
+                    script = waiter["run"].replace("/tmp/", str(work) + "/")
                     result = subprocess.run(
                         ["bash", "-c", script], cwd=work, env=environment, text=True, capture_output=True, timeout=30
                     )
                     attempts = int((work / "count").read_text())
-                    if mode == "always_bad":
+                    if mode in ("always_bad", "push_duplicate"):
                         self.assertNotEqual(result.returncode, 0)
                         self.assertEqual(attempts, 30)
                         self.assertNotIn("all three required contexts completed", result.stdout)
@@ -271,10 +283,13 @@ with (Path(os.environ['CHECK_FIXTURE_DIR']) / 'sleeps').open('a') as stream:
                         self.assertEqual(attempts, 2 if mode == "transient" else 1)
                         report = json.loads(output.read_text())
                         self.assertEqual(len(report["check_runs"]), 3)
+                        self.assertEqual({check["conclusion"] for check in report["check_runs"]}, {"success"})
                         self.assertIn("all three required contexts completed", result.stdout)
                     sleep_file = work / "sleeps"
                     sleeps = len(sleep_file.read_text().splitlines()) if sleep_file.exists() else 0
-                    self.assertEqual(sleeps, 30 if mode == "always_bad" else 1 if mode == "transient" else 0)
+                    self.assertEqual(
+                        sleeps, 30 if mode in ("always_bad", "push_duplicate") else 1 if mode == "transient" else 0
+                    )
 
     def test_both_production_installers_remain_v2_and_trial_pins_v3(self):
         def pin(job):
