@@ -1,6 +1,6 @@
 {
   "name": "@intentsolutionsio/firecrawl-pack",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs",
   "main": "README.md",
   "type": "module",

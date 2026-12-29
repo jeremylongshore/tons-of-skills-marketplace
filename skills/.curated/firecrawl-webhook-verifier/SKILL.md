@@ -7,7 +7,7 @@ description: |
   building or reviewing a webhook handler, or when finished jobs go unnoticed. Trigger with "test our Firecrawl
   webhook", "why did we miss a failed crawl" or "is our webhook signature check right".
 allowed-tools: Read, Write, Edit, Glob, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

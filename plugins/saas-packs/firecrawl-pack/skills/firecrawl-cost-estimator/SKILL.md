@@ -7,7 +7,7 @@ description: |
   or when choosing a limit. Trigger with "what will this crawl cost", "keep this under 2,000 credits" or "why is
   Firecrawl so expensive".
 allowed-tools: Read, Glob, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

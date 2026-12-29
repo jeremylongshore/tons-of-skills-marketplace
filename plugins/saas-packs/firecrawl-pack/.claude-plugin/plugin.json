@@ -1,6 +1,6 @@
 {
   "name": "firecrawl-pack",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs",
   "author": {
     "name": "Jeremy Longshore",

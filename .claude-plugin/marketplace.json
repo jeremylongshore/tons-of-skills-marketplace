@@ -5296,7 +5296,7 @@
       "name": "firecrawl-pack",
       "source": "./plugins/saas-packs/firecrawl-pack",
       "description": "Four Firecrawl skills that decide which crawled pages to keep, fix code broken by the v1 shutdown, test webhook receivers, and price a job before it runs.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "saas-packs",
       "keywords": [
         "firecrawl",
@@ -7314,7 +7314,7 @@
       "name": "a2a-client",
       "source": "./plugins/mcp/a2a-client",
       "description": "Security-hardened MCP client for Agent2Agent card discovery, messaging, streaming, and confirmation-gated task control",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "category": "mcp",
       "keywords": [
         "a2a",
