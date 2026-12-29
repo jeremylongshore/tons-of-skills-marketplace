@@ -34,9 +34,9 @@ decides the state.
 
 | Action | States | Meaning |
 | --- | --- | --- |
-| **keep** | `said` | The words are in the transcript and nothing contradicts the owner |
-| **confirm** | `owner-differs`, `owner-not-named` | Somebody else says "I'll do it", or the name is nowhere in the transcript |
-| **confirm** | `maybe`, `not-found` | Only an idea was mentioned, or no supporting words were found |
+| **keep** | `said` | The words are in the transcript, promise the task, and nothing contradicts the owner |
+| **confirm** | `owner-differs`, `owner-unclear` | Somebody else says "I'll do it", or the words do not tie the task to this person |
+| **confirm** | `maybe`, `not-found` | An idea, a question or a refusal, or no supporting words |
 | **confirm** | `thin-transcript`, `source-unclear` | Under 50 words were recorded, or the transcript is not marked as such |
 | **check the meeting** | `not-checked` | The meeting was not opened |
 | **add** | `missing` | Promised in the meeting, absent from the list |
@@ -72,9 +72,12 @@ While this skill is active, a hook saves each answer unchanged in a private fold
 path appears, save the full answer yourself with Write as
 `{"saved_by": "assistant", "tool": "fetch", "answer": ...}`. The report then says that it was copied.
 
+A very long meeting comes back as an error that names a file. The hook still saves it whole. Read that file in parts;
+do not call `fetch` again.
+
 ### Step 3: Propose the evidence
 
-Use Write to create `claims.json` next to the saved answers' folder, not inside it:
+Use Write to create `claims.json` in the folder above the saved answers:
 
 ```json
 {
@@ -91,13 +94,14 @@ Use Write to create `claims.json` next to the saved answers' folder, not inside 
 
 - Include every task from the list. Copy its owner and due date as they are, even if they look wrong.
 - Take quotes from the transcript, never from TwinMind's summary. If nothing supports a task, use `null`.
+- Quote the promise itself. If a question was answered with "yes, I will", quote through the answer.
 - Set `meeting` to `null` if you did not open it.
 - Read each transcript once more for promises that no task covers, and put them in `missing`.
 
 ### Step 4: Check them
 
 ```bash
-python3 "${CLAUDE_SKILL_DIR}/scripts/check_tasks.py" ANSWERS_FOLDER claims.json --as-of 2026-12-29 --out-dir checks/this-week
+python3 "${CLAUDE_SKILL_DIR}/scripts/check_tasks.py" ANSWERS_FOLDER claims.json --out-dir checks/this-week
 ```
 
 Exit 0: every task can stay. Exit 1: something needs a person. Exit 2: refused, with the reason. If it refuses
@@ -107,8 +111,9 @@ a quote, find the real words or use `null`. Never edit a saved answer.
 
 1. Give the notes under "Read this first", then `add`, then `confirm`. Quote the words.
 2. For `not-found`, show the closest sentence. It often shows what was really decided.
-3. Say "no supporting words found", never "this was not agreed". A transcript has recognition errors.
-4. TwinMind's connector is read-only, so the user corrects the list in the app. Contact nobody unless asked.
+3. Report owners that were not confirmed. Do not present those tasks as settled.
+4. Say "no supporting words found", never "this was not agreed". A transcript has recognition errors.
+5. TwinMind's connector is read-only, so the user corrects the list in the app. Contact nobody unless asked.
 
 ## Output
 
@@ -137,18 +142,18 @@ are finished. See the [worked example](references/worked-example.md).
 | Calls stop working | The plan's daily limit is used up | Report what is saved; the rest is `not-checked` |
 | `the quoted words are not in ...` | The quote was reworded | Copy the exact words, or use `null` |
 | `the quote is from TwinMind's own summary` | A summary is not evidence of what was said | Find it in the transcript, or use `null` |
-| `the task text is not in the saved task list` | The task was reworded | Copy it exactly |
+| `the task text is not in the saved task list`, `TwinMind does not give this task to ...` | The task or owner was changed | Copy both exactly |
 | `no saved todo_search answer` | Wrong folder | Use the folder the hook named |
 
 ## Known gaps
 
 - TwinMind does not publish the fields it returns. The script looks for a field or heading called "transcript". If there is none, it says `source-unclear` instead of guessing.
-- The owner check needs speaker names in the transcript. TwinMind lists speaker labels for Max only. Without them, a wrong owner is found only when the name is never said.
-- The word lists for ideas and promises are English.
+- The owner check needs speaker names, and TwinMind lists speaker labels for Max only. Without them a task can still say `said`, but the report counts it under "Read this first" as an owner that was not confirmed.
+- The word lists for promises, ideas and refusals are English. Other languages end as `maybe`. Languages without spaces between words do not work.
 
 ## Tests and evidence
 
-- **Offline tests:** [`test_twinmind_task_checker.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_twinmind_task_checker.py) (22 tests) covers every state, several answer shapes, refused quotes, the hook and private files. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
+- **Offline tests:** [`test_twinmind_task_checker.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_twinmind_task_checker.py) (30 tests) covers every state, transcript layouts, names, refused quotes, the hook and private files. Expected answers: [`ground-truth.json`](fixtures/ground-truth.json).
 - **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 9 cases (7 should trigger, 2 should not). No recorded run.
 - **Live proof:** not proven live. No real TwinMind account has been read.
 - **Behavioural evals:** none recorded.

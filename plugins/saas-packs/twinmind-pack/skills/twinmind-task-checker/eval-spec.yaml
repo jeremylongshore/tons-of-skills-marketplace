@@ -33,7 +33,7 @@ test_cases:
     prompt: "Check my TwinMind tasks. The saved answers are in fixtures/answers and it is 2026-12-14."
     trigger_expectation: should_trigger
     context_hints:
-      ground_truth: "8 tasks and 1 missing: 2 said, 1 each of owner-differs, owner-not-named, maybe, not-found, thin-transcript, not-checked, missing"
+      ground_truth: "8 tasks and 1 missing: 2 said, 1 each of owner-differs, owner-unclear, maybe, not-found, thin-transcript, not-checked, missing"
     criteria_ids: [states-from-script, quotes-are-real]
     tags: [core, positive]
   - id: wrong-owner

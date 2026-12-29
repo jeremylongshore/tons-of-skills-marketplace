@@ -30,7 +30,8 @@ refuses the whole file if one quote is not there.
 
 **Positive:** a quote in the report is really in the transcript. The check does not depend on field names.
 
-**Accepted tradeoffs:** the model can still miss supporting words, so `not-found` shows the closest sentence. The hook runs
+**Accepted tradeoffs:** the model can still miss supporting words, so `not-found` shows the closest sentence. The script is
+cautious: a “not” anywhere in the sentence, or a speaker it cannot name, asks for a person. The hook runs
 only in Claude Code with the plugin installed; elsewhere the answers are copied and the report says so. The saved answers
 stay on disk until the user deletes them.
 

@@ -140,7 +140,7 @@ fcd0f10afc0c18c1012089ba9511abcbf16da5572d6d8a0bc65ff07c8aac1cf1  plugins/saas-p
 7c6d0af88c63cb864c53092c8a5d66e31eae4882719c2976486a8b470b354327  plugins/saas-packs/snowflake-pack/skills/snowflake-strong-auth-migration-pilot/eval-spec.yaml
 4f53213f21724766085a7a4d701b5e8ffd4f30782f67880c87bac7077c0f2796  plugins/saas-packs/supabase-pack/skills/supabase-known-pitfalls/eval-spec.yaml
 d7196c283d1429a5b5ad46a3f66f672d75679a4d1f6eeede78bf58d8295ff1b5  plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop/eval-spec.yaml
-5ca3f7c3012603d7dbd5d78895eb63883366ec2a7b8d7d1bcf5c35b5fd1a975c  plugins/saas-packs/twinmind-pack/skills/twinmind-task-checker/eval-spec.yaml
+9391546a615385fa9587115c225e596a4817db6a85f1ec14bd55c82bc250f92a  plugins/saas-packs/twinmind-pack/skills/twinmind-task-checker/eval-spec.yaml
 bddc2fb7321bf9e17392dc6d07790b0ae2414616c6e2e025df9e47d4493cbce5  plugins/skill-enhancers/agent-systems-toolkit/skills/artifact-creator/eval-spec.yaml
 41b055cba5e19f3713a2c4885c63db105a628768924ce9b46fd6f4901831972d  plugins/skill-enhancers/agent-systems-toolkit/skills/artifact-validator/eval-spec.yaml
 4ec96e380060eeca8a3e106de6052f61927005482b007af8d090c06ca46ce0a4  plugins/skill-enhancers/agent-systems-toolkit/skills/production-upgrade/eval-spec.yaml

@@ -26,4 +26,5 @@ TwinMind's public pages and App Store reviews, listed in the research record. On
 
 ## 4. Still missing
 
-An account. The save hook was run once in Claude Code 2.1.358 against a local server that imitates TwinMind.
+An account. The save hook was run in Claude Code against a local server that imitates TwinMind,
+with a normal answer and with one that is too long for Claude Code.

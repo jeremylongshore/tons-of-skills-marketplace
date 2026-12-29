@@ -14,12 +14,24 @@ import re
 import sys
 from pathlib import Path
 
+TOO_LONG = re.compile(r"^Error: result \(.*Output has been saved to (\S.*?\.(?:txt|json))\.?$", re.M)
 TOOL = re.compile(r"^mcp__.*twinmind.*__(search|summary_search|fetch|todo_search)$", re.I)
 
 
 def base_dir() -> Path:
     root = os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local" / "state")
     return Path(root) / "twinmind-task-checker"
+
+
+def full_answer(event: dict) -> object:
+    """Claude Code swaps a very long answer for an error that names a file. Read it, from this session only."""
+    answer = event["tool_response"]
+    found = TOO_LONG.match(answer) if isinstance(answer, str) else None
+    if not found or not event.get("transcript_path"):
+        return answer
+    path = Path(found.group(1)).resolve()
+    own = Path(str(event["transcript_path"])).with_suffix("").resolve() / "tool-results"
+    return path.read_text(encoding="utf-8") if path.parent == own else answer
 
 
 def save(event: dict) -> Path | None:
@@ -29,15 +41,16 @@ def save(event: dict) -> Path | None:
     session = re.sub(r"[^A-Za-z0-9_-]", "", str(event.get("session_id") or ""))[:80] or "session"
     folder = base_dir() / session
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
-    folder.chmod(0o700)
+    for private in (folder.parent, folder):
+        private.chmod(0o700)
     record = {
         "saved_by": "hook",
         "saved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "tool": match.group(1).lower(),
         "input": event.get("tool_input"),
-        "answer": event["tool_response"],
+        "answer": full_answer(event),
     }
-    body = json.dumps(record, ensure_ascii=False, indent=1).encode()
+    body = json.dumps(record, ensure_ascii=False, indent=1).encode("utf-8", "replace")
     for number in range(len(list(folder.glob("*.json"))) + 1, 10_000):
         path = folder / f"{number:03d}-{record['tool']}.json"
         try:

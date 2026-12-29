@@ -13,25 +13,36 @@ import datetime as dt
 import hashlib
 import json
 import os
+import io
 import re
 import sys
 from pathlib import Path
 from typing import Any
 
+from transcript import Sentence, clean, decode, name_parts, plain, same_person, sentences, strings, transcript_of
+
 MIN_QUOTE_WORDS = 4
 THIN_WORDS = 50
-WORD = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
-HEADING = re.compile(r"(?im)^[#*\s]*(?:full |complete )?transcript(?:ion)?\b[*:\s]*$")
+LONG_SENTENCE = 40
+DONE = (
+    "sent|done|did|finished|completed|shared|booked|ordered|wrote|made|fixed|updated|posted|signed|paid|called|"
+    "emailed|submitted|created|uploaded"
+)
+IDIOMS = re.compile(r"\b(?:don't worry|not a problem|no problem|why not|can't wait|not only)\b")
+NEGATIVE = re.compile(r"\b(?:not|never|no longer|cannot|unable|nobody|[a-z]+n't)\b")
 FIRM = re.compile(
-    r"\b(?:i'll|we'll|he'll|she'll|they'll|will|i can|we can|let me|going to|gonna|i need to|we need to|must|"
-    r"please|can you|could you|by (?:mon|tues|wednes|thurs|fri|satur|sun)day)\b"
+    r"\b(?:i'll|we'll|he'll|she'll|they'll|will|i can|we can|let me|going to|gonna|i need to|we need to|must|please|"
+    rf"happy to|(?:i|we)(?:'ve| have)? (?:already |just )?(?:{DONE})|(?:is|are|been) (?:{DONE}))\b"
 )
 SOFT = re.compile(
     r"\b(?:maybe|might|could|should|perhaps|consider|think about|look into|someday|at some point|"
     r"if we have time|would be (?:nice|good|great)|what if)\b"
 )
-FIRST_PERSON = re.compile(r"\bi(?:'ll| will| can| need to|'m going to| am going to)\b|\blet me\b")
-LABEL = re.compile(r"^\s*(?:\[?\d{1,2}(?::\d{2}){1,2}\]?\s*[-|]?\s*)?([^\W\d_][\w .'-]{0,40}?)\s*(?:\(\d[\d:]*\))?:\s")
+FIRST_PERSON = re.compile(
+    r"\b(?:i'll|i will|i can|i need to|(?:i'm|i am) (?:going to|gonna|happy to|sending)|let me|"
+    rf"i(?:'ve| have)? (?:already |just )?(?:{DONE}))\b"
+)
+NO_PERSON = {"", "me", "you", "i", "us", "we", "team", "everyone", "all", "unassigned", "none", "unknown", "nobody"}
 FILLER = set(
     "the a an and or to of for in on at by with from is are be it this that we i you they he she our your my "
     "will send get do make up out about before after new next then so as".split()
@@ -39,7 +50,7 @@ FILLER = set(
 ACTIONS = {
     "said": "keep",
     "maybe": "confirm",
-    "owner-not-named": "confirm",
+    "owner-unclear": "confirm",
     "owner-differs": "confirm",
     "source-unclear": "confirm",
     "not-found": "confirm",
@@ -48,96 +59,22 @@ ACTIONS = {
     "missing": "add",
 }
 ORDER = list(ACTIONS)
-COLUMNS = ["action", "state", "overdue", "task", "owner", "due", "done", "quote", "closest_words", "meeting", "reason"]
+COLUMNS = ["action", "state", "overdue", "task", "owner", "due", "done", "quote", "said_by", "closest_words"]
+COLUMNS += ["meeting", "reason"]
 
 
 class Refused(Exception):
     pass
 
 
-def plain(text: str) -> str:
-    text = text.replace("\u2019", "'").replace("\u2018", "'").casefold()
-    return " ".join(WORD.findall(text))
-
-
-def decode(value: Any) -> Any:
-    """MCP servers often return JSON inside a text block."""
-    if isinstance(value, str) and value.lstrip()[:1] in "[{":
-        try:
-            return decode(json.loads(value))
-        except ValueError:
-            return value
-    if isinstance(value, list):
-        return [decode(v) for v in value]
+def longest_list(value: Any) -> list:
+    """The longest list of records, which is where a task list keeps its tasks."""
     if isinstance(value, dict):
-        return {k: decode(v) for k, v in value.items()}
-    return value
-
-
-def spoken(value: Any) -> list[str]:
-    """Transcript text, one entry a line, keeping a speaker that sits in its own field."""
-    if isinstance(value, dict):
-        text = next((value[k] for k in ("text", "content", "transcript") if isinstance(value.get(k), str)), None)
-        who = next((value[k] for k in ("speaker", "speaker_name", "name") if isinstance(value.get(k), str)), None)
-        if text is not None:
-            return [f"{who}: {text}" if who else text]
-        return [s for v in value.values() for s in spoken(v)]
+        return max((longest_list(v) for v in value.values()), key=len, default=[])
     if isinstance(value, list):
-        return [s for v in value for s in spoken(v)]
-    return [value] if isinstance(value, str) else []
-
-
-def speaker_of(quote: str, transcript: str) -> str:
-    """The label on the line that holds the quote, when the transcript has one and only one such line."""
-    words, found = plain(quote), set()
-    for line in transcript.splitlines():
-        if has(words, plain(line)):
-            label = LABEL.match(line)
-            found.add(label.group(1).strip() if label else "")
-    return found.pop() if len(found) == 1 else ""
-
-
-def strings(value: Any) -> list[str]:
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, list):
-        return [s for v in value for s in strings(v)]
-    if isinstance(value, dict):
-        return [s for v in value.values() for s in strings(v)]
+        own = value if all(isinstance(v, dict) and "type" not in v for v in value) else []
+        return max([own, *(longest_list(v) for v in value)], key=len)
     return []
-
-
-def transcript_of(value: Any) -> str | None:
-    """Text under a key that says transcript, or after a Transcript heading. None when neither exists."""
-    found: list[str] = []
-
-    def walk(node: Any) -> None:
-        if isinstance(node, dict):
-            for key, child in node.items():
-                if "transcript" in key.casefold() and spoken(child):
-                    found.extend(spoken(child))
-                else:
-                    walk(child)
-        elif isinstance(node, list):
-            for child in node:
-                walk(child)
-
-    walk(value)
-    if not found:
-        for text in strings(value):
-            parts = HEADING.split(text)
-            if len(parts) > 1:
-                found.append(parts[-1])
-    return "\n".join(found) if found else None
-
-
-def longest_list(value: Any) -> int:
-    if isinstance(value, dict):
-        return max((longest_list(v) for v in value.values()), default=0)
-    if isinstance(value, list):
-        own = len(value) if value and all(isinstance(v, dict) and "type" not in v for v in value) else 0
-        return max([own, *(longest_list(v) for v in value)])
-    return 0
 
 
 class Answer:
@@ -145,17 +82,23 @@ class Answer:
         raw = path.read_bytes()
         try:
             data = json.loads(raw)
-            self.tool, answer = data["tool"], decode(data["answer"])
-        except (ValueError, KeyError, TypeError):
+            self.tool, answer = str(data["tool"]), clean(decode(data["answer"]))
+        except (ValueError, KeyError, TypeError, RecursionError):
             raise Refused(f"{path.name} is not a saved answer") from None
         self.name = path.name
         self.sha = hashlib.sha256(raw).hexdigest()
         self.by_hook = data.get("saved_by") == "hook"
         self.saved_at = str(data.get("saved_at") or "unknown")
-        self.all = plain("\n".join(strings(answer)))
-        self.raw_transcript = transcript_of(answer) if self.tool == "fetch" else None
-        self.transcript = plain(self.raw_transcript or "")
+        self.texts = strings(answer)
+        self.all = plain("\n".join(self.texts))
         self.items = longest_list(answer)
+        self.parts = transcript_of(answer) if self.tool == "fetch" else None
+        self.said: list[Sentence] = []
+        self.words = ""
+
+    def read(self, people: list[str]) -> None:
+        self.said = sentences(self.parts or [], people)
+        self.words = " ".join(w for s in self.said for w in s.words)
 
 
 def load_answers(folder: Path) -> dict[str, Answer]:
@@ -169,101 +112,156 @@ def has(words: str, text: str) -> bool:
     return bool(words) and f" {words} " in f" {text} "
 
 
-def closest(task: str, answer: Answer | None) -> str:
-    """The transcript sentence that shares most content words with the task, so a miss can be judged."""
-    if answer is None or not answer.raw_transcript:
+def places(quote: str, said: list[Sentence]) -> list[list[Sentence]]:
+    """For each place the quote occurs, the sentences it touches, whole."""
+    want = quote.split()
+    flat = [(word, i) for i, s in enumerate(said) for word in s.words]
+    found = []
+    for at in range(len(flat) - len(want) + 1):
+        if [w for w, _ in flat[at : at + len(want)]] == want:
+            touched = [said[i] for i in range(flat[at][1], flat[at + len(want) - 1][1] + 1)]
+            if len(touched) == 1 and len(touched[0].words) > LONG_SENTENCE:
+                near = " ".join(w for w, _ in flat[max(0, at - 12) : at + len(want) + 12])
+                touched = [Sentence(touched[0].speaker, near, near.split())]
+            found.append(touched)
+    return found
+
+
+def weak_wording(touched: list[Sentence]) -> str:
+    """Why these sentences are not a promise, or an empty string when one of them is."""
+    firm = question = soft = False
+    for sentence in touched:
+        words = IDIOMS.sub(" ", " ".join(sentence.words))
+        if NEGATIVE.search(words):
+            return "The sentence says that something is not done or will not be done"
+        promise, idea = FIRM.search(words), SOFT.search(words)
+        asked = sentence.text.rstrip("\"')").endswith("?")
+        firm |= bool(promise) and not asked and not (idea and idea.start() < promise.start())
+        question |= asked
+        soft |= bool(idea)
+    if firm:
         return ""
+    if question:
+        return "This is a question, and no answer is quoted"
+    return "The words suggest an idea, not a promise" if soft else "No words here promise it"
+
+
+def check_owner(owner: str, touched: list[Sentence], answer: Answer, people: list[str]) -> tuple[str, str, bool]:
+    """State, reason, and whether the owner was really confirmed."""
+    speakers = {s.speaker for s in touched if s.speaker}
+    speaker = speakers.pop() if len(speakers) == 1 else ""
+    context = " ".join(w for s in touched for w in s.words)
+    parts = name_parts(owner)
+    named_here = any(has(p, context) for p in parts)
+    promise = FIRST_PERSON.search(context)
+    if plain(owner) in NO_PERSON:
+        return "said", "The quoted words are in the transcript, but the task has no named owner", False
+    if promise and "from you" in context:
+        return "owner-unclear", "The speaker may be asking somebody else for this", False
+    if promise and speaker:
+        match = same_person(owner, speaker)
+        if match == "yes":
+            return "said", f"{speaker} says this about themselves", True
+        if match == "maybe":
+            return "owner-unclear", f"{speaker} says this and may be {owner}", False
+        if any(has(p, context[promise.end() :]) for p in parts):
+            return "owner-unclear", f"{speaker} says this and names {owner} in the same sentence", False
+        return "owner-differs", f"{speaker} says this about themselves, not {owner}", False
+    everyone = [s.speaker for s in answer.said if s.speaker]
+    if not any(has(p, answer.words) for p in parts) and not any(same_person(owner, s) == "yes" for s in everyone):
+        return "owner-unclear", f"Nobody in the transcript is called {owner}", False
+    if not promise and named_here:
+        return "said", f"The quoted words are in the transcript and name {owner}", True
+    others = {p for p in [*people, *everyone] if same_person(owner, p) == "no"}
+    other = next((p for p in sorted(others) if any(has(x, context) for x in name_parts(p))), "")
+    if not promise and other:
+        return "owner-unclear", f"The sentence names {other}, not {owner}", False
+    return "said", "The quoted words are in the transcript, but it does not show who takes the task", False
+
+
+def closest(task: str, answer: Answer) -> str:
+    """The transcript sentence that shares most content words with the task, so a miss can be judged."""
     want = set(plain(task).split()) - FILLER
-    best, score = "", 0
-    for sentence in re.split(r"(?<=[.!?])\s+|\n+", answer.raw_transcript):
-        got = len(want & set(plain(sentence).split()))
-        if got > score:
-            best, score = sentence.strip(), got
-    return best[:240]
+    best = max(answer.said, key=lambda s: len(want & set(s.words)), default=None)
+    return best.text[:240] if best and want & set(best.words) else ""
 
 
-def date_of(value: Any, label: str) -> dt.date | None:
+def date_of(value: Any, label: str, problems: list[str]) -> dt.date | None:
     if value in (None, ""):
         return None
     try:
         return dt.date.fromisoformat(str(value)[:10])
     except ValueError:
-        raise Refused(f"{label}: due must be YYYY-MM-DD or null") from None
+        problems.append(f"{label}: due must be YYYY-MM-DD or null")
+        return None
 
 
-def judge(row: dict, answers: dict[str, Answer], listed: bool, label: str, problems: list[str]) -> dict:
-    task = str(row.get("task") or "").strip()
-    quote = str(row.get("quote") or "").strip()
-    owner = str(row.get("owner") or "").strip()
-    meeting = row.get("meeting")
-    answer = None
+def judge_quote(quote: str, owner: str, answer: Answer, people: list[str]) -> tuple[str, str, bool, str]:
+    """The most cautious result over every place the quote occurs, with the speaker."""
+    results = []
+    for touched in places(plain(quote), answer.said):
+        who = ", ".join(dict.fromkeys(s.speaker for s in touched if s.speaker))
+        weak = weak_wording(touched)
+        result = ("maybe", weak, False) if weak else check_owner(owner, touched, answer, people)
+        results.append((*result, who))
+    return max(results, key=lambda r: (ORDER.index(r[0]), not r[2]))
+
+
+def judge(row: dict, answers: dict[str, Answer], listed: bool, label: str, people: list[str], problems: list) -> dict:
+    task, quote, owner = (str(row.get(k) or "").strip() for k in ("task", "quote", "owner"))
+    meeting, done = row.get("meeting"), row.get("done", False)
+    lists = [a for a in answers.values() if a.tool == "todo_search"]
+    entries = [plain(" ".join(strings(i))) for a in lists for i in a.items if plain(task) in map(plain, strings(i))]
+    answer = answers.get(str(meeting)) if meeting else None
+    if meeting and (answer is None or answer.tool != "fetch"):
+        problems.append(f"{label}: {meeting} is not a saved fetch answer")
+        answer = None
     if not task:
         problems.append(f"{label}: task is empty")
-    if meeting:
-        answer = answers.get(str(meeting))
-        if answer is None or answer.tool != "fetch":
-            problems.append(f"{label}: {meeting} is not a saved fetch answer")
-            answer = None
-    lists = " ".join(a.all for a in answers.values() if a.tool == "todo_search")
-    in_list = has(plain(task), lists)
-    if listed and task and not in_list:
+    elif listed and not any(has(plain(task), a.all) for a in lists):
         problems.append(f"{label}: the task text is not in the saved task list; copy it exactly")
-    if not listed and in_list:
+    elif listed and owner and not any(has(plain(owner), t) for t in entries or [a.all for a in lists]):
+        problems.append(f"{label}: TwinMind does not give this task to {owner}; copy the owner, or use null")
+    elif not listed and entries:
         problems.append(f"{label}: this is in the task list, so it is not missing")
-    state, reason = "said", "The quoted words are in the transcript"
-    if quote:
-        words = plain(quote)
-        if len(words.split()) < MIN_QUOTE_WORDS:
-            problems.append(f"{label}: quote at least {MIN_QUOTE_WORDS} words")
-        if answer is None:
-            problems.append(f"{label}: a quote needs the saved meeting it comes from")
-        elif has(words, answer.transcript):
-            low = quote.replace("\u2019", "'").casefold()
-            first = plain(owner).split()[:1]
-            speaker = speaker_of(quote, answer.raw_transcript or "")
-            generic = re.match(r"(?i)(speaker|person|unknown|guest)\b", speaker)
-            if SOFT.search(low) and not FIRM.search(low):
-                state, reason = "maybe", "The words suggest an idea, not a promise"
-            elif first and not has(first[0], answer.transcript):
-                state, reason = "owner-not-named", "The task was said, but this name is nowhere in the transcript"
-            elif (
-                first
-                and speaker
-                and not generic
-                and FIRST_PERSON.search(low)
-                and first[0] not in plain(speaker).split()
-            ):
-                state, reason = "owner-differs", f"{speaker} says this about themselves, not {owner}"
-        elif answer.raw_transcript is None and has(words, answer.all):
-            state = "source-unclear"
-            reason = "The words are in the answer, but it does not show which part is the transcript"
-        elif has(words, answer.all):
-            problems.append(f"{label}: the quote is from TwinMind's own summary, not the transcript")
-        else:
-            problems.append(f"{label}: the quoted words are not in {answer.name}")
-    elif not listed:
+    if not isinstance(done, bool):
+        problems.append(f"{label}: done must be true or false")
+    state, reason, sure, who = "not-checked", "The meeting was not opened", True, ""
+    if quote and len(plain(quote).split()) < MIN_QUOTE_WORDS:
+        problems.append(f"{label}: quote at least {MIN_QUOTE_WORDS} words")
+    elif quote and answer is None:
+        problems.append(f"{label}: a quote needs the saved meeting it comes from")
+    elif quote and has(plain(quote), answer.words):
+        state, reason, sure, who = judge_quote(quote, owner, answer, people)
+    elif quote and not has(plain(quote), answer.all):
+        problems.append(f"{label}: the quoted words are not in {answer.name}")
+    elif quote and answer.parts is not None:
+        problems.append(f"{label}: the quote is from TwinMind's own summary, not the transcript")
+    elif not listed and not quote:
         problems.append(f"{label}: a missing commitment needs a quote")
-    elif answer is None:
-        state, reason = "not-checked", "The meeting was not opened"
-    elif len((answer.transcript or answer.all).split()) < THIN_WORDS:
-        state, reason = (
-            "thin-transcript",
-            f"The transcript has under {THIN_WORDS} words, so the recording may have failed",
-        )
-    else:
+    elif answer is not None and answer.parts is None:
+        state, reason = "source-unclear", "TwinMind's answer does not show which part is the transcript"
+    elif answer is not None and len(answer.words.split()) < THIN_WORDS:
+        state = "thin-transcript"
+        reason = f"The transcript has under {THIN_WORDS} words, so the recording may have failed"
+    elif answer is not None:
         state, reason = "not-found", "No supporting words were found in the transcript"
+    if not listed and state == "owner-differs":
+        problems.append(f"{label}: {reason}; correct the owner")
     if not listed and state == "said":
         state, reason = "missing", "Promised in the meeting, but not in the task list"
     return {
         "task": task,
         "owner": owner,
-        "due": date_of(row.get("due"), label),
-        "done": bool(row.get("done")),
+        "due": date_of(row.get("due"), label, problems),
+        "done": done,
         "quote": quote,
-        "closest_words": closest(task, answer) if state == "not-found" else "",
+        "said_by": who,
+        "closest_words": closest(task, answer) if state == "not-found" and answer else "",
         "meeting": str(meeting or ""),
         "state": state,
         "reason": reason,
+        "unsure": bool(owner) and state in ("said", "missing") and not sure,
     }
 
 
@@ -292,8 +290,8 @@ def report(rows: list[dict], answers: dict[str, Answer], as_of: dt.date, notes: 
     lines += [
         "## Rows",
         "",
-        "| Action | State | Task | Owner | Due | Words in the meeting |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| Action | State | Task | Owner | Due | Why | Words in the meeting |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in rows:
         words = (
@@ -302,7 +300,9 @@ def report(rows: list[dict], answers: dict[str, Answer], as_of: dt.date, notes: 
             else (f"closest: {md(r['closest_words'])}" if r["closest_words"] else "")
         )
         due = f"{r['due'] or ''}{' (overdue)' if r['overdue'] == 'yes' else ''}"
-        lines.append(f"| {r['action']} | {r['state']} | {md(r['task'])} | {md(r['owner'])} | {due} | {words} |")
+        lines.append(
+            f"| {r['action']} | {r['state']} | {md(r['task'])} | {md(r['owner'])} | {due} | {md(r['reason'])} | {words} |"
+        )
     lines += [
         "",
         "## What was checked",
@@ -325,15 +325,18 @@ def report(rows: list[dict], answers: dict[str, Answer], as_of: dt.date, notes: 
 def run(args: argparse.Namespace) -> int:
     answers = load_answers(args.answers)
     try:
-        claims = json.loads(args.claims.read_text(encoding="utf-8"))
+        claims = clean(json.loads(args.claims.read_text(encoding="utf-8")))
         tasks, missing = claims["tasks"], claims.get("missing", [])
         if not all(isinstance(r, dict) for r in [*tasks, *missing]):
             raise TypeError
     except (ValueError, KeyError, TypeError):
         raise Refused("the claims file needs a tasks list and an optional missing list") from None
+    people = sorted({str(r.get("owner")).strip() for r in [*tasks, *missing] if r.get("owner")})
+    for answer in answers.values():
+        answer.read(people)
     problems: list[str] = []
-    rows = [judge(r, answers, True, f"task {i}", problems) for i, r in enumerate(tasks, 1)]
-    rows += [judge(r, answers, False, f"missing {i}", problems) for i, r in enumerate(missing, 1)]
+    rows = [judge(r, answers, True, f"task {i}", people, problems) for i, r in enumerate(tasks, 1)]
+    rows += [judge(r, answers, False, f"missing {i}", people, problems) for i, r in enumerate(missing, 1)]
     if problems:
         raise Refused("\n  ".join(["the claims do not match the saved answers", *problems]))
     if not rows:
@@ -343,14 +346,17 @@ def run(args: argparse.Namespace) -> int:
         r["overdue"] = "yes" if r["due"] and r["due"] < args.as_of and not r["done"] else "no"
     rows.sort(key=lambda r: (-ORDER.index(r["state"]), r["overdue"] == "no", str(r["due"] or "9999")))
     notes = []
-    listed = sum(a.items for a in answers.values() if a.tool == "todo_search")
+    listed = len({json.dumps(i, sort_keys=True) for a in answers.values() if a.tool == "todo_search" for i in a.items})
+    unsure = sum(r["unsure"] for r in rows)
+    if unsure:
+        notes.append(f"{unsure} owners were not confirmed: the transcript does not show who takes the task.")
     if listed > len(tasks):
         notes.append(f"The task list has {listed} entries and {len(tasks)} were checked.")
     elif not listed:
         notes.append("The number of tasks in TwinMind's answer could not be counted, so some may be left out.")
     if any(not a.by_hook for a in answers.values()):
         notes.append("Some answers were copied by the assistant, so a quote proves less for those.")
-    if any(a.tool == "fetch" and a.raw_transcript is None for a in answers.values()):
+    if any(a.tool == "fetch" and a.parts is None for a in answers.values()):
         notes.append("At least one meeting answer has no part marked as the transcript.")
     text = report(rows, answers, args.as_of, notes)
     if args.out_dir:
@@ -358,8 +364,6 @@ def run(args: argparse.Namespace) -> int:
             args.out_dir.mkdir(mode=0o700, parents=True)
         except FileExistsError:
             raise Refused(f"{args.out_dir} already exists; choose a new folder") from None
-        import io
-
         buffer = io.StringIO()
         table = csv.DictWriter(buffer, COLUMNS, extrasaction="ignore")
         table.writeheader()
@@ -371,6 +375,8 @@ def run(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("answers", type=Path, help="folder of saved answers")
     parser.add_argument("claims", type=Path, help="JSON file with tasks and missing")

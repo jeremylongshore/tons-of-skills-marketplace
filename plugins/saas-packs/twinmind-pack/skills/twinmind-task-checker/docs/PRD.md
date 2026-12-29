@@ -43,7 +43,7 @@ time of each answer. The script writes both.
 
 - **FR-1:** Save each answer unchanged, without the model retyping it.
 - **FR-2:** Accept a quote only if its words are in the transcript.
-- **FR-3:** Compare the owner with the speaker who makes the promise.
+- **FR-3:** Compare the owner with the speaker who makes the promise, and say when the speaker is unknown.
 - **FR-4:** Report promises that the list leaves out.
 - **FR-5:** Say what was not checked, and stay inside the plan's daily calls.
 
