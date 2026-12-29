@@ -11593,6 +11593,26 @@
         "badge": "gold",
         "lastValidated": "2026-12-25T00:00:00.000Z"
       }
+    },
+    {
+      "name": "onfinality-web3",
+      "source": "./plugins/api-development/onfinality-web3",
+      "description": "Configure OnFinality RPC endpoints, verify chain identity, read blockchain data and diagnose RPC errors across EVM, Solana, Substrate and Cosmos.",
+      "version": "0.3.0",
+      "category": "api-development",
+      "author": {
+        "name": "OnFinality",
+        "url": "https://onfinality.io/en"
+      },
+      "homepage": "https://onfinality.io/en",
+      "repository": "https://github.com/OnFinality-io/agent-plugins",
+      "license": "MIT",
+      "verification": {
+        "score": 99,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2026-12-28T00:00:00.000Z"
+      }
     }
   ]
 }

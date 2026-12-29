@@ -1,0 +1,28 @@
+{
+  "name": "@intentsolutionsio/onfinality-web3",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Configure OnFinality RPC and troubleshoot EVM, Solana, Substrate and Cosmos reads.",
+  "keywords": [
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/api-development/onfinality-web3"
+  },
+  "homepage": "https://tonsofskills.com/plugins/onfinality-web3",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "OnFinality",
+    "url": "https://onfinality.io/en"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}
