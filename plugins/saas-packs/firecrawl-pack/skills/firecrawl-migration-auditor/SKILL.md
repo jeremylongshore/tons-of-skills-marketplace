@@ -7,7 +7,7 @@ description: |
   ENDPOINT_REMOVED, fail only sometimes, or before an SDK upgrade. Trigger with "Firecrawl returns 410", "is our
   Firecrawl code still v1" or "migrate us off Firecrawl extract".
 allowed-tools: Read, Edit, Glob, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code

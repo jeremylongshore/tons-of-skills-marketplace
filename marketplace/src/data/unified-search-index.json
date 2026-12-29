@@ -10390,7 +10390,7 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -13607,7 +13607,7 @@
         "email": "jeremy@intentsolutions.io"
       },
       "authorType": "official",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
@@ -35171,7 +35171,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
@@ -35191,7 +35191,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
@@ -35212,7 +35212,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"
@@ -35234,7 +35234,7 @@
         "Bash(python3:*)"
       ],
       "compatibleWith": [],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "parentPlugin": {
         "name": "firecrawl-pack",
         "category": "saas-packs"

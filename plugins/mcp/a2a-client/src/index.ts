@@ -3,6 +3,7 @@
 /** MCP-to-A2A bridge. Remote agent cards are untrusted reports, never local authority. */
 
 import { randomUUID } from 'node:crypto';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Role, type AgentCard, type Message, type Part } from '@a2a-js/sdk';
 import {
@@ -26,6 +27,7 @@ import {
   type GuardConfig,
 } from './net-guard.js';
 
+// The server version in .mcp.json, not the npm package version. A repository test compares the two.
 const SERVER_INFO = { name: 'a2a-client', version: '0.1.0' } as const;
 const CANCEL_CONFIRMATION_PREFIX = 'cancel ';
 
@@ -402,10 +404,17 @@ export async function main(): Promise<void> {
   console.error('a2a-client MCP server running on stdio');
 }
 
-const launchedDirectly = process.argv[1]
-  ? import.meta.url === pathToFileURL(process.argv[1]).href
-  : false;
-if (launchedDirectly) {
+/** npm starts the program through a symlink in node_modules/.bin, so compare real paths. */
+function launchedDirectly(): boolean {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+}
+
+if (launchedDirectly()) {
   main().catch((error: unknown) => {
     console.error('Fatal error in main():', error);
     process.exitCode = 1;

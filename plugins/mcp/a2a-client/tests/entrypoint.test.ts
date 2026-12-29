@@ -1,5 +1,6 @@
 import { dirname, join } from 'node:path';
-import { readFile, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, symlink } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +27,24 @@ describe('published stdio entrypoint', () => {
       expect(tools.tools.map((tool) => tool.name)).toContain('fetch_agent_card');
     } finally {
       await client.close();
+    }
+  });
+});
+
+describe('installed npm binary', () => {
+  it('starts through a symlink like node_modules/.bin', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'a2a-bin-'));
+    const link = join(dir, 'a2a-client');
+    await symlink(join(pluginRoot, 'dist/index.js'), link);
+    const client = new Client({ name: 'bin-test', version: '1.0.0' }, { capabilities: {} });
+    try {
+      await client.connect(
+        new StdioClientTransport({ command: process.execPath, args: [link], stderr: 'pipe' }),
+      );
+      expect((await client.listTools()).tools).toHaveLength(7);
+    } finally {
+      await client.close();
+      await rm(dir, { recursive: true, force: true });
     }
   });
 });

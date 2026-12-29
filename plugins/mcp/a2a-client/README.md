@@ -95,7 +95,7 @@ does not depend on an unpublished registry package.
 After the npm package is published, it can also be installed as a standalone binary:
 
 ```bash
-npm install --global @intentsolutionsio/a2a-client@0.1.0
+npm install --global @intentsolutionsio/a2a-client
 a2a-client
 ```
 

@@ -7,7 +7,7 @@ description: |
   cost. Use when a crawl looks short, before loading pages into a search index, or when answers cite junk pages.
   Trigger with "did the crawl get everything", "why are pages missing" or "audit this Firecrawl job".
 allowed-tools: Read, Glob, Bash(python3:*)
-version: 2.0.0
+version: 2.1.0
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 license: MIT
 compatibility: Designed for Claude Code
