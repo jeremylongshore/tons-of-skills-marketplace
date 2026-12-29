@@ -32,10 +32,7 @@ describe('published stdio entrypoint', () => {
 });
 
 describe('installed npm binary', () => {
-  it('starts through a symlink like node_modules/.bin and reports the package version', async () => {
-    const pkg = JSON.parse(await readFile(join(pluginRoot, 'package.json'), 'utf8')) as {
-      version: string;
-    };
+  it('starts through a symlink like node_modules/.bin', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'a2a-bin-'));
     const link = join(dir, 'a2a-client');
     await symlink(join(pluginRoot, 'dist/index.js'), link);
@@ -45,7 +42,6 @@ describe('installed npm binary', () => {
         new StdioClientTransport({ command: process.execPath, args: [link], stderr: 'pipe' }),
       );
       expect((await client.listTools()).tools).toHaveLength(7);
-      expect(client.getServerVersion()).toMatchObject({ name: 'a2a-client', version: pkg.version });
     } finally {
       await client.close();
       await rm(dir, { recursive: true, force: true });

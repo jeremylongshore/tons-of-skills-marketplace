@@ -3,7 +3,7 @@
 /** MCP-to-A2A bridge. Remote agent cards are untrusted reports, never local authority. */
 
 import { randomUUID } from 'node:crypto';
-import { readFileSync, realpathSync } from 'node:fs';
+import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { Role, type AgentCard, type Message, type Part } from '@a2a-js/sdk';
 import {
@@ -27,11 +27,8 @@ import {
   type GuardConfig,
 } from './net-guard.js';
 
-// Read at run time: src/ and dist/ both sit one level below package.json, which npm always packs.
-const { version } = z
-  .object({ version: z.string() })
-  .parse(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')));
-const SERVER_INFO = { name: 'a2a-client', version };
+// The server version in .mcp.json, not the npm package version. A repository test compares the two.
+const SERVER_INFO = { name: 'a2a-client', version: '0.1.0' } as const;
 const CANCEL_CONFIRMATION_PREFIX = 'cancel ';
 
 class ConfirmationRequiredError extends Error {
