@@ -655,7 +655,11 @@ sys.exit(code)
                 child = (
                     "import os,json,pathlib,time; "
                     "fields=pathlib.Path('/proc/self/stat').read_text().rsplit(')',1)[1].split(); "
-                    f"pathlib.Path({str(marker)!r}).write_text(json.dumps({{'pid':os.getpid(),'start':fields[19]}})); "
+                    # Rename into place: the helper may be killed as soon as the marker
+                    # exists, so it must never be visible while still empty.
+                    f"part=pathlib.Path({str(marker) + '.part'!r}); "
+                    "part.write_text(json.dumps({'pid':os.getpid(),'start':fields[19]})); "
+                    f"part.replace({str(marker)!r}); "
                     "time.sleep(60)"
                 )
                 helper = self.root / (mode + "-helper.py")

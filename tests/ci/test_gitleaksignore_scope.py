@@ -2,9 +2,9 @@
 
 Every suppression must be an exact, commit-bound Gitleaks fingerprint
 (<40-hex commit>:<path>:<rule>:<line>), so no path, rule or value blanket
-can slip in. The historical administrator-credential finding is a real
-incident: it must stay visible to full-history scans until it is rotated
-and adjudicated, so its commit may never appear in the ignore file.
+can slip in. The historical administrator-credential finding was a real
+incident. The owner confirmed on 2026-12-29 that the credential is dead, so its
+one exact fingerprint is allowed; anything else from that commit is not.
 """
 
 import re
@@ -14,8 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 IGNORE = ROOT / ".gitleaksignore"
 FINGERPRINT = re.compile(r"^[0-9a-f]{40}:[^:*?\s]+:[a-z0-9-]+:[0-9]+$")
-# Real credential incident (claude-vggd.1.2); must never be suppressed.
+# Real credential incident, closed: only this one finding may be suppressed.
 INCIDENT_COMMIT = "6efe20ade03978bc6dbde430738f294841b630cf"
+INCIDENT_FINGERPRINT = f"{INCIDENT_COMMIT}:CREDENTIAL-MIGRATION-READY.md:generic-api-key:94"
 
 
 def entries():
@@ -34,9 +35,9 @@ class GitleaksIgnoreScope(unittest.TestCase):
         lines = list(entries())
         self.assertEqual(len(lines), len(set(lines)), "duplicate suppressions")
 
-    def test_real_credential_incident_is_never_suppressed(self):
-        text = IGNORE.read_text(encoding="utf-8")
-        self.assertNotIn(INCIDENT_COMMIT[:10], text)
+    def test_only_the_adjudicated_incident_finding_is_suppressed(self):
+        found = [line for line in entries() if line.startswith(INCIDENT_COMMIT[:10])]
+        self.assertEqual(found, [INCIDENT_FINGERPRINT])
 
     def test_every_entry_has_a_reason_comment_above_its_block(self):
         lines = IGNORE.read_text(encoding="utf-8").splitlines()
