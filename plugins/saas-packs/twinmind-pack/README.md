@@ -1,92 +1,78 @@
-# TwinMind Skill Pack
+# TwinMind pack
 
-> Claude Code skill pack for TwinMind AI meeting assistant integration (24 skills)
+Two skills for people who use TwinMind's meeting notes with Claude: one checks its task list against what was said, and
+one helps you build on the notes safely.
 
-## Installation
+**Install:** `/plugin install twinmind-pack@claude-code-plugins-plus`
+
+**Status (2.0.0):** both skills are offline-tested. Neither is proven live: no real TwinMind account has been read. No
+behavioural evaluation has been recorded.
+
+| Skill | Question it answers | What you keep |
+| --- | --- | --- |
+| [Task Checker](skills/twinmind-task-checker/SKILL.md) | Did we really agree to this, and who said they would do it? | `tasks.csv`: keep, confirm, check or add for every task, with the words |
+| [Local Dev Loop](skills/twinmind-local-dev-loop/SKILL.md) | How do I build on TwinMind notes without live calls? | An invented fixture, one adapter and its tests |
+
+## Getting started
+
+Connect TwinMind, then sign in with `/mcp`:
 
 ```bash
-/plugin install twinmind-pack@claude-code-plugins-plus
+claude mcp add --transport http twinmind https://api.twinmind.com/mcp
 ```
 
-## About TwinMind
+TwinMind allows 5 tool calls a day on Free, 10 on Pro and any number on Max (read on 2026-12-29). The task checker needs
+Python 3.10+. The local development example needs Node.js 22.
 
-[TwinMind](https://twinmind.com) is an AI-powered "second brain" that captures and organizes your spoken knowledge. Built by ex-Google X scientists at ThirdEar AI Inc., TwinMind transcribes meetings, generates summaries, extracts action items, and builds a searchable memory vault of everything you've discussed. Raised $5.7M (seed round, Sept 2025).
+## If you used version 1
 
-**Key facts:**
+**Version 1 was wrong.** 23 of its 24 skills described a REST API, API keys, webhooks and hosting options that TwinMind
+does not document. If you have code that calls `api.twinmind.com/v1`, it cannot work. Use the MCP server instead;
+[Local Dev Loop](skills/twinmind-local-dev-loop/SKILL.md) shows how. TwinMind's
+[speech API](https://twinmind.com/transcribe) has a waitlist.
 
-- **Ear-3 speech model**: 5.26% Word Error Rate, 3.8% speaker diarization error, 140+ languages
-- **Privacy-first**: On-device audio processing, no recordings stored, local transcripts with optional encrypted cloud backup
-- **Multi-model AI**: Auto-routes to GPT-4, Claude, or Gemini based on task (summaries, quick answers, memory search)
-- **Platforms**: Chrome extension, iOS, Android with two-way sync
-- **Pricing**: Free (unlimited transcription) / Pro $10/mo / Enterprise (custom, on-premise)
+## What the pack never does
 
-## Skills Included
+- Change anything in TwinMind. The connection is read-only.
+- Send messages, or create tasks in other tools.
+- Accept a quote that is not in the transcript.
+- Say that something was not agreed. It says when it found no supporting words.
 
-### Standard Skills (S01-S12)
+The task checker saves TwinMind's answers in `~/.local/state/twinmind-task-checker/`, readable by you only. Delete that
+folder when you are finished.
 
-| Skill | Description |
-|-------|-------------|
-| `twinmind-install-auth` | Install Chrome extension, mobile app, calendar integration |
-| `twinmind-hello-world` | First meeting transcription with AI summary and action items |
-| `twinmind-local-dev-loop` | Development workflow with TwinMind API integration |
-| `twinmind-sdk-patterns` | Transcription patterns, memory vault queries, AI routing |
-| `twinmind-core-workflow-a` | Meeting transcription and summary workflow |
-| `twinmind-core-workflow-b` | Action item extraction and follow-up automation |
-| `twinmind-common-errors` | Diagnose microphone, transcription, and sync errors |
-| `twinmind-debug-bundle` | Audio diagnostics, API health, extension state |
-| `twinmind-rate-limits` | API limits, context token management, model routing |
-| `twinmind-security-basics` | On-device processing, encrypted backups, permissions |
-| `twinmind-prod-checklist` | Production deployment and integration checklist |
-| `twinmind-upgrade-migration` | Plan tier upgrades and feature migrations |
+## Retired skills
 
-### Pro Skills (P13-P18)
+Each old name has a permanent redirect. Most topics had no real successor and go to the closest skill.
 
-| Skill | Description |
-|-------|-------------|
-| `twinmind-ci-integration` | CI pipeline for meeting workflow automation |
-| `twinmind-deploy-integration` | Production deployment with API access |
-| `twinmind-webhooks-events` | Meeting events, transcription completion, calendar sync |
-| `twinmind-performance-tuning` | Ear-3 configuration, audio quality, caching |
-| `twinmind-cost-tuning` | Tier selection, usage monitoring, cost optimization |
-| `twinmind-reference-architecture` | Meeting AI pipeline architecture |
+| Retired skill | Successor |
+| --- | --- |
+| `twinmind-ci-integration` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-common-errors` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-core-workflow-a` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-core-workflow-b` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-cost-tuning` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-data-handling` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-debug-bundle` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-deploy-integration` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-enterprise-rbac` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-hello-world` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-incident-runbook` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-install-auth` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-migration-deep-dive` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-multi-env-setup` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-observability` | [`twinmind-task-checker`](skills/twinmind-task-checker/SKILL.md) |
+| `twinmind-performance-tuning` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-prod-checklist` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-rate-limits` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-reference-architecture` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-sdk-patterns` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-security-basics` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-upgrade-migration` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
+| `twinmind-webhooks-events` | [`twinmind-local-dev-loop`](skills/twinmind-local-dev-loop/SKILL.md) |
 
-### Flagship Skills (F19-F24)
+## Design records
 
-| Skill | Description |
-|-------|-------------|
-| `twinmind-multi-env-setup` | Dev/staging/prod environment configuration |
-| `twinmind-observability` | Transcription quality, coverage, and vault health |
-| `twinmind-incident-runbook` | Transcription failures, sync issues, recovery |
-| `twinmind-data-handling` | GDPR compliance, data export, retention policies |
-| `twinmind-enterprise-rbac` | On-premise, SSO, custom models, team sharing |
-| `twinmind-migration-deep-dive` | Migrate from Otter.ai, Fireflies, Grain |
-
-## Quick Start
-
-1. Install Chrome extension from [Chrome Web Store](https://chromewebstore.google.com/detail/twinmind/agpbjhhcmoanaljagpoheldgjhclepdj)
-2. Sign in with Google or email
-3. Join a Google Meet, Zoom, or Teams call in your browser
-4. Click TwinMind icon and "Start Transcribing"
-5. After the meeting: review transcript, AI summary, and action items
-
-## Ear-3 Speech Model
-
-| Metric | Value | Industry Comparison |
-|--------|-------|-------------------|
-| Word Error Rate | 5.26% | Best in class |
-| Speaker Diarization | 3.8% DER | Best in class |
-| Languages | 140+ | Broadest coverage |
-| Cost | $0.23/hour | Competitive |
-| Latency | Real-time | On-device processing |
-
-## Resources
-
-- [TwinMind Website](https://twinmind.com)
-- [Chrome Extension Tutorial](https://twinmind.com/ce-tutorial)
-- [Ear-3 Model Announcement](https://www.marktechpost.com/2025/09/11/twinmind-introduces-ear-3-model/)
-- [iOS App](https://apps.apple.com/us/app/twinmind-ai-notes-memory/id6504585781)
-- [Android App](https://play.google.com/store/apps/details?id=ai.twinmind.android)
-
-## License
-
-MIT
+Research, requirements and test-data sources are in
+[`000-docs/`](https://github.com/jeremylongshore/tons-of-skills-marketplace/tree/main/plugins/saas-packs/twinmind-pack/000-docs).
+This pack is independent and is not endorsed by TwinMind.

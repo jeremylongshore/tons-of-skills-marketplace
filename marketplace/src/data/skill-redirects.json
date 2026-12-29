@@ -905,6 +905,121 @@
       "from": "firecrawl-webhooks-events",
       "to": "firecrawl-webhook-verifier",
       "status": 301
+    },
+    {
+      "from": "twinmind-ci-integration",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-common-errors",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-core-workflow-a",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-core-workflow-b",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-cost-tuning",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-data-handling",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-debug-bundle",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-deploy-integration",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-enterprise-rbac",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-hello-world",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-incident-runbook",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-install-auth",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-migration-deep-dive",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-multi-env-setup",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-observability",
+      "to": "twinmind-task-checker",
+      "status": 301
+    },
+    {
+      "from": "twinmind-performance-tuning",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-prod-checklist",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-rate-limits",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-reference-architecture",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-sdk-patterns",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-security-basics",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-upgrade-migration",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
+    },
+    {
+      "from": "twinmind-webhooks-events",
+      "to": "twinmind-local-dev-loop",
+      "status": 301
     }
   ]
 }

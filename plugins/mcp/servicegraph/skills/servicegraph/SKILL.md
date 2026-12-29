@@ -1,6 +1,6 @@
 ---
 name: servicegraph
-description: The branded entry point to ServiceGraph — use whenever the user explicitly names **ServiceGraph** — "use ServiceGraph to…", "what datasets does ServiceGraph have", "search ServiceGraph for…", "pull contacts from ServiceGraph for these domains", "how many credits do I have on ServiceGraph". ServiceGraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. This skill explains how to drive the API (api.servicegraph.co / mcp.servicegraph.co) against ANY dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. Dataset-agnostic by design — it discovers everything through the API at runtime. When the user describes an intent WITHOUT naming ServiceGraph (e.g. "find a PR agency in NY"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). Skip non-US firms, consumer/personal services, and individual freelancers.
+description: The branded entry point to ServiceGraph . Use when the user explicitly names **ServiceGraph**. Trigger with "use ServiceGraph to…", "what datasets does ServiceGraph have", "search ServiceGraph for…", "pull contacts from ServiceGraph for these domains", "how many credits do I have on ServiceGraph". ServiceGraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. This skill explains how to drive the API (api.servicegraph.co / mcp.servicegraph.co) against ANY dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. It discovers everything through the API at runtime. When the user describes an intent WITHOUT naming ServiceGraph (e.g. "find a PR agency in NY"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). Skip non-US firms, consumer/personal services, and individual freelancers.
 version: "0.1.0"
 allowed-tools:
   - Bash(curl:*)
@@ -61,7 +61,7 @@ Both speak to the same backend; use whichever your harness has.
 - **REST** — `https://api.servicegraph.co`, any HTTP client, Bearer-auth with
   a `vk_…` key. The universal fallback.
 
-## How it works
+## Instructions
 
 Everything except unlocking is **free** — discover, inspect, validate, and
 browse as much as you like; only revealing detail costs credits.
@@ -76,11 +76,16 @@ browse as much as you like; only revealing detail costs credits.
 | **Unlock rows → reveal contacts + full metrics** | `unlock_rows` | `POST …/unlocks` | **spends credits** |
 | Check credit balance | `get_credit_balance` | `GET /v1/me/credits` | free |
 
-The shape is always the same: **discover datasets → discover the dataset's
-schema → search free briefs → unlock the rows the user picks.** Rows are keyed
-by **apex domain** (`stripe.com`, not a full URL). Confirm field and value
-names against the API before trusting a zero-result search — the filter parser
-accepts invented values silently.
+The shape is always the same:
+
+1. **Discover datasets** with `list_datasets`. Read ids and prices from the answer.
+2. **Discover the dataset's schema** with `describe_dataset` and `list_fields`.
+3. **Validate the filter** with `check_filter`. Confirm field and value names
+   against the API before trusting a zero-result search — the filter parser
+   accepts invented values silently.
+4. **Search free briefs** with `search_dataset`. Rows are keyed by **apex
+   domain** (`stripe.com`, not a full URL).
+5. **Unlock the rows the user picks**, after they confirm the cost.
 
 ## Auth (REST path)
 
@@ -116,7 +121,7 @@ All responses are JSON.
 - **Credit balance** (`get_credit_balance` / `GET /v1/me/credits`) returns the
   current balance.
 
-## Errors
+## Error Handling
 
 - **401** on the REST path — the key is missing or invalid. Ask the user to
   set `SERVICEGRAPH_API_KEY` (env or `.env.local`) and retry; never accept the

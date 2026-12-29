@@ -1,0 +1,14 @@
+{
+  "saved_by": "hook",
+  "saved_at": "2026-12-14T09:00:00+00:00",
+  "tool": "fetch",
+  "input": {
+    "id": "mem-102"
+  },
+  "answer": [
+    {
+      "type": "text",
+      "text": "{\"id\": \"mem-102\", \"title\": \"Office admin\", \"date\": \"2026-12-08\", \"summary\": \"Badges to be ordered.\", \"transcript\": \"Priya: Can everyone hear me? Hello?\"}"
+    }
+  ]
+}

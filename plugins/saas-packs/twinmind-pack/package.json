@@ -1,7 +1,7 @@
 {
   "name": "@intentsolutionsio/twinmind-pack",
-  "version": "1.0.6",
-  "description": "Claude Code skill pack for TwinMind - 24 skills covering AI meeting assistant, transcription, and memory vault integration",
+  "version": "2.0.0",
+  "description": "Two TwinMind skills that check which meeting tasks were really agreed and by whom, and test tools built on TwinMind notes without live calls or real conversations",
   "main": "README.md",
   "type": "module",
   "files": [
@@ -13,10 +13,10 @@
     "claude-code",
     "claude-code-plugin",
     "twinmind",
-    "meeting-ai",
-    "transcription",
-    "speech-to-text",
-    "ai-skills",
+    "meetings",
+    "action-items",
+    "verification",
+    "mcp",
     "saas-pack"
   ],
   "author": {

@@ -1,0 +1,77 @@
+{
+  "tasks": [
+    {
+      "task": "Send Northwind the revised quote",
+      "owner": "Priya",
+      "due": "2026-12-11",
+      "done": false,
+      "meeting": "002-fetch.json",
+      "quote": "I'll send them the revised quote by Friday"
+    },
+    {
+      "task": "Book the venue for the spring workshop",
+      "owner": "Priya",
+      "due": "2026-12-18",
+      "done": false,
+      "meeting": "002-fetch.json",
+      "quote": "For the spring workshop I will book the venue next week"
+    },
+    {
+      "task": "Migrate the billing service to the new region",
+      "owner": "Tomas",
+      "due": "2026-12-31",
+      "done": false,
+      "meeting": "002-fetch.json",
+      "quote": null
+    },
+    {
+      "task": "Add a dark mode to the customer portal",
+      "owner": "Priya",
+      "due": null,
+      "done": false,
+      "meeting": "002-fetch.json",
+      "quote": "Maybe we could look at it if we have time in the new year"
+    },
+    {
+      "task": "Send Elena the signed contract",
+      "owner": "Gregor",
+      "due": "2026-12-16",
+      "done": false,
+      "meeting": "002-fetch.json",
+      "quote": "we'll send you the signed contract"
+    },
+    {
+      "task": "Share the onboarding checklist with support",
+      "owner": "Marcus",
+      "due": "2026-12-09",
+      "done": true,
+      "meeting": "002-fetch.json",
+      "quote": "I sent the onboarding checklist to support this morning"
+    },
+    {
+      "task": "Order replacement badges",
+      "owner": "Priya",
+      "due": "2026-12-15",
+      "done": false,
+      "meeting": "003-fetch.json",
+      "quote": null
+    },
+    {
+      "task": "Prepare the board slides",
+      "owner": "Marcus",
+      "due": "2026-12-20",
+      "done": false,
+      "meeting": null,
+      "quote": null
+    }
+  ],
+  "missing": [
+    {
+      "task": "Draft the workshop agenda",
+      "owner": "Elena",
+      "due": "2026-12-14",
+      "meeting": "002-fetch.json",
+      "quote": "I'll draft the workshop agenda and share it on Monday"
+    }
+  ]
+}

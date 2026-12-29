@@ -1,0 +1,14 @@
+{
+  "saved_by": "hook",
+  "saved_at": "2026-12-14T09:00:00+00:00",
+  "tool": "todo_search",
+  "input": {
+    "query": ""
+  },
+  "answer": [
+    {
+      "type": "text",
+      "text": "{\"tasks\": [{\"title\": \"Send Northwind the revised quote\", \"assignee\": \"Priya\", \"deadline\": \"2026-12-11\", \"priority\": \"high\", \"status\": \"pending\"}, {\"title\": \"Book the venue for the spring workshop\", \"assignee\": \"Priya\", \"deadline\": \"2026-12-18\", \"priority\": \"medium\", \"status\": \"pending\"}, {\"title\": \"Migrate the billing service to the new region\", \"assignee\": \"Tomas\", \"deadline\": \"2026-12-31\", \"priority\": \"high\", \"status\": \"pending\"}, {\"title\": \"Add a dark mode to the customer portal\", \"assignee\": \"Priya\", \"deadline\": null, \"priority\": \"low\", \"status\": \"pending\"}, {\"title\": \"Send Elena the signed contract\", \"assignee\": \"Gregor\", \"deadline\": \"2026-12-16\", \"priority\": \"high\", \"status\": \"pending\"}, {\"title\": \"Share the onboarding checklist with support\", \"assignee\": \"Marcus\", \"deadline\": \"2026-12-09\", \"priority\": \"medium\", \"status\": \"done\"}, {\"title\": \"Order replacement badges\", \"assignee\": \"Priya\", \"deadline\": \"2026-12-15\", \"priority\": \"low\", \"status\": \"pending\"}, {\"title\": \"Prepare the board slides\", \"assignee\": \"Marcus\", \"deadline\": \"2026-12-20\", \"priority\": \"high\", \"status\": \"pending\"}]}"
+    }
+  ]
+}
