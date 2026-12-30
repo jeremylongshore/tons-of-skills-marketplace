@@ -132,16 +132,19 @@ CREATE POLICY "Users delete own data"
   USING (auth.uid() = user_id);
 ```
 
-**Policy pattern — public read, authenticated write:**
+**Policy pattern — public read, author-only insert:**
+
+Checking only `auth.uid() IS NOT NULL` on insert lets any signed-in user create rows with someone else's `author_id`. Tie the new row to the caller.
 
 ```sql
 CREATE POLICY "Anyone can read posts"
   ON public.posts FOR SELECT
   USING (true);
 
-CREATE POLICY "Authenticated users can insert"
+CREATE POLICY "Users insert own posts"
   ON public.posts FOR INSERT
-  WITH CHECK (auth.uid() IS NOT NULL);
+  TO authenticated
+  WITH CHECK ((SELECT auth.uid()) = author_id);
 ```
 
 **Policy pattern — role-based access via custom JWT claims:**
@@ -184,6 +187,37 @@ CREATE POLICY "Org members can read projects"
 - `WITH CHECK (expr)` — validates new/modified row data (INSERT, UPDATE)
 - For UPDATE, you need both: USING controls which rows can be targeted, WITH CHECK controls what the new values can be
 
+**Views and functions that skip RLS:**
+
+A policy on a table does not protect every route to its rows. A view runs with its owner's rights unless it is created with `security_invoker` (Postgres 15+), and a `SECURITY DEFINER` function runs as its owner. If either is exposed and granted to `anon` or `authenticated`, it can return rows the table's policies would hide.
+
+```sql
+-- Audit: public views that do not apply the caller's RLS
+SELECT n.nspname AS schema, c.relname AS view
+FROM pg_class c
+JOIN pg_namespace n ON n.oid = c.relnamespace
+WHERE c.relkind = 'v'
+AND n.nspname = 'public'
+AND NOT COALESCE((
+  SELECT option_value::boolean
+  FROM pg_options_to_table(c.reloptions)
+  WHERE option_name = 'security_invoker'
+), false);
+
+-- Audit: SECURITY DEFINER functions that API roles can call
+SELECT p.oid::regprocedure AS function
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE p.prosecdef
+AND n.nspname = 'public'
+AND (
+  has_function_privilege('anon', p.oid, 'EXECUTE')
+  OR has_function_privilege('authenticated', p.oid, 'EXECUTE')
+);
+```
+
+Review each result before changing it; some are public on purpose. To fix a view, run `ALTER VIEW public.my_view SET (security_invoker = true);`. To close a function, revoke `EXECUTE` from `PUBLIC` as well as `anon` and `authenticated`, because Postgres grants it to `PUBLIC` by default.
+
 ### Step 3 — Harden the API Surface
 
 **JWT verification:** Supabase verifies JWTs server-side automatically. The `auth.uid()` function in RLS policies extracts the authenticated user's ID from the verified JWT. You do not need to verify tokens manually in RLS policies — Supabase handles this.
@@ -210,18 +244,17 @@ const { data } = await supabase
 
 **SSL enforcement:** Dashboard > Settings > Database > SSL Configuration. Enforce SSL for all direct database connections.
 
-**Statement timeouts:** Prevent long-running queries from exhausting database resources:
+**Statement timeouts:** Supabase already sets `3s` for `anon` and `8s` for `authenticated`. Check the current values first, and only lower them; a larger value weakens the default:
 
 ```sql
-ALTER ROLE authenticated SET statement_timeout = '10s';
-ALTER ROLE anon SET statement_timeout = '5s';
+SELECT rolname, rolconfig
+FROM pg_roles
+WHERE rolname IN ('anon', 'authenticated');
 ```
 
-**Revoke default schema grants (verify only):**
+**Review table grants:** On projects with the original default privileges, new `public` tables are granted to `anon` and `authenticated` automatically, so RLS is the only barrier. Revoke what the app does not use:
 
 ```sql
--- Supabase handles this by default, but verify:
--- anon and authenticated roles should only access data through RLS policies
 SELECT grantee, privilege_type, table_name
 FROM information_schema.role_table_grants
 WHERE table_schema = 'public'
@@ -251,7 +284,8 @@ After completing these steps you will have:
 - [ ] SSL enforcement enabled (Dashboard > Database > SSL)
 - [ ] Database password changed from default
 - [ ] Network restrictions configured for direct DB connections
-- [ ] `statement_timeout` set for `authenticated` and `anon` roles
+- [ ] `statement_timeout` for `anon` and `authenticated` is no higher than the Supabase defaults (3s and 8s)
+- [ ] Exposed views use `security_invoker`, and exposed `SECURITY DEFINER` functions are intentional
 - [ ] MFA enabled for sensitive user operations
 - [ ] Point-in-time recovery (PITR) enabled for production
 - [ ] API keys rotated after any suspected exposure
@@ -264,8 +298,8 @@ After completing these steps you will have:
 | Query returns empty `data` with no error | RLS `USING` clause filters out all rows | Verify `auth.uid()` in the policy matches the authenticated user; check JWT claims |
 | `PGRST301: JWSError` | Invalid or expired JWT token | Re-authenticate the user; verify `SUPABASE_ANON_KEY` matches the project |
 | `PGRST302: anonymous access disabled` | Anon key not provided in client init | Pass the anon key to `createClient()`; check environment variable is set |
-| `permission denied for table X` | RLS enabled but no matching policy | Create a policy for the specific operation (SELECT/INSERT/UPDATE/DELETE) |
-| `Could not find the function auth.uid()` | Running SQL outside PostgREST context | `auth.uid()` only works in RLS policies evaluated by PostgREST; use explicit user IDs in migrations |
+| `42501: permission denied for table X` | The role has no table privilege; this is checked before RLS, so a policy cannot fix it | `GRANT` only the needed operation to the role, with RLS and a policy in place. A missing policy looks different: reads return no rows |
+| `auth.uid()` returns `NULL` | No signed-in user in the session, such as the SQL editor or a migration | Use explicit user IDs in migrations; test policies with the request role and JWT claims set |
 
 ## Examples
 
@@ -311,6 +345,8 @@ const { data: notes, error } = await supabase
 
 - [Row Level Security Guide](https://supabase.com/docs/guides/database/postgres/row-level-security)
 - [Securing Your API](https://supabase.com/docs/guides/api/securing-your-api)
+- [Timeouts and role defaults](https://supabase.com/docs/guides/database/postgres/timeouts)
+- [Reproducible lab: new-table 42501 grant errors](https://github.com/manra399/supabase-rls-labs/tree/main/06-new-table-42501-grants)
 - [Security Overview](https://supabase.com/docs/guides/security)
 - [Production Checklist](https://supabase.com/docs/guides/deployment/going-into-prod)
 - [Custom Claims & RBAC](https://supabase.com/docs/guides/auth/custom-claims-and-role-based-access-control-rbac)
