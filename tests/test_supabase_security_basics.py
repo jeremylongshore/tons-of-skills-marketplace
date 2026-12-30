@@ -12,14 +12,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "plugins/saas-packs/supabase-pack/skills/supabase-security-basics/SKILL.md"
+SKILL = ROOT / "plugins/saas-packs/supabase-pack/skills/supabase-security-basics"
 USER_A = "00000000-0000-4000-8000-000000000001"
 USER_B = "00000000-0000-4000-8000-000000000002"
 
 
-def published(marker):
-    """Return the one SQL block in the skill that contains marker."""
-    blocks = [b for b in re.findall(r"```sql\n(.*?)\n```", SKILL.read_text(), re.S) if marker in b]
+def published(marker, name="SKILL.md"):
+    """Return the one SQL block in the skill file that contains marker."""
+    blocks = [b for b in re.findall(r"```sql\n(.*?)\n```", (SKILL / name).read_text(), re.S) if marker in b]
     assert len(blocks) == 1, f"expected one SQL block with {marker!r}, found {len(blocks)}"
     return blocks[0]
 
@@ -100,7 +100,7 @@ GRANT SELECT ON public.notes, public.leaky, public.safe TO authenticated;
     assert created.returncode == 0, created.stderr
     for source, rows in (("notes", "0"), ("leaky", "1"), ("safe", "0"), ("open_fn()", "1")):
         assert query(as_user(USER_A, f"SELECT count(*) FROM {source}")).stdout.strip() == rows, source
-    audit = query(published("Audit: public views"))
+    audit = query(published("Audit: public views", "references/rls-bypass-audit.md"))
     assert audit.stdout.split() == ["public|leaky", "open_fn()"], audit.stderr
 
 
