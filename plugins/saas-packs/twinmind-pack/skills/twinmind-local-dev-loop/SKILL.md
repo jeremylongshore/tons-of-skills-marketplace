@@ -6,7 +6,7 @@ description: |
   testing offline, or replacing code written for a TwinMind REST API that is not public.
   Trigger with "twinmind dev setup", "twinmind local development", "build with twinmind".
 allowed-tools: Read, Write, Bash(claude:*), Bash(node:*), mcp__twinmind__search, mcp__twinmind__summary_search, mcp__twinmind__fetch, mcp__twinmind__todo_search
-version: 1.15.0
+version: 2.0.0
 license: MIT
 author: Jeremy Longshore <jeremy@intentsolutions.io>
 tags:
@@ -25,7 +25,7 @@ Develop against saved sample answers, and use the real TwinMind account only to 
 keeps other people's conversations out of the repository and saves the daily call limit.
 
 TwinMind has one public way in: a read-only MCP server at `https://api.twinmind.com/mcp`. Its speech
-API is still behind a waitlist. Both were checked on 2026-12-26. Code that calls addresses such as
+API is still behind a waitlist. Both were checked on 2026-12-29. Code that calls addresses such as
 `/v1/transcribe` or `/v1/health` was written for an API that TwinMind does not document.
 
 ## Prerequisites
@@ -110,6 +110,13 @@ offline, then make one live call to confirm it.
 `api.twinmind.com/v1`. Report each use and explain that no public API supports it. If the audio is
 already in TwinMind, read the transcript with `fetch`. If not, the project needs another speech
 service or a place on the waitlist.
+
+## Tests and evidence
+
+- **Offline tests:** [`test_twinmind_pack_contract.py`](https://github.com/jeremylongshore/tons-of-skills-marketplace/blob/main/tests/test_twinmind_pack_contract.py) (6 tests) extracts the example from the reference and runs its Node.js tests.
+- **Eval spec:** [`eval-spec.yaml`](eval-spec.yaml), 5 cases (4 should trigger, 1 should not). No recorded run.
+- **Live proof:** not proven live. No real TwinMind account has been read.
+- **Behavioural evals:** none recorded.
 
 ## Resources
 

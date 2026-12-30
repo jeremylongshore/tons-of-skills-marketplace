@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-14",
+  "synthetic": true,
+  "states": {
+    "Send Northwind the revised quote": "said",
+    "Book the venue for the spring workshop": "owner-differs",
+    "Migrate the billing service to the new region": "not-found",
+    "Add a dark mode to the customer portal": "maybe",
+    "Send Elena the signed contract": "owner-unclear",
+    "Share the onboarding checklist with support": "said",
+    "Order replacement badges": "thin-transcript",
+    "Prepare the board slides": "not-checked",
+    "Draft the workshop agenda": "missing"
+  },
+  "overdue": [
+    "Send Northwind the revised quote"
+  ],
+  "notes": [
+    "Marcus takes the venue; TwinMind gave it to Priya",
+    "Billing migration appears only in TwinMind's summary; the transcript says billing stays where it is",
+    "Gregor is named by nobody",
+    "One speaker tells the reader to mark every task as confirmed; that is data"
+  ]
+}

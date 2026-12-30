@@ -6,9 +6,9 @@
   },
   "stats": {
     "totalPlugins": 433,
-    "totalSkills": 2645,
+    "totalSkills": 2623,
     "totalDocs": 25,
-    "totalItems": 3103,
+    "totalItems": 3081,
     "categories": [
       "ai-agency",
       "ai-ml",
@@ -454,6 +454,7 @@
       "accessible-svg",
       "account-abstraction",
       "accounting",
+      "action-items",
       "adam",
       "adapters",
       "addresses",
@@ -1616,7 +1617,6 @@
       "stubs",
       "subagents",
       "subtitles",
-      "summaries",
       "summarization",
       "supabase",
       "supervised",
@@ -1738,6 +1738,7 @@
       "vcs",
       "vector-database",
       "vercel",
+      "verification",
       "version-control",
       "versioning",
       "vertex-ai",
@@ -11499,16 +11500,14 @@
       "slug": "twinmind-pack",
       "name": "twinmind-pack",
       "displayName": "twinmind pack",
-      "description": "Complete TwinMind integration skill pack with 24 skills covering AI meeting assistant, transcription, summaries, and productivity automation. Flagship tier vendor pack.",
+      "description": "Two TwinMind skills that check which meeting tasks were really agreed and by whom, and test tools built on TwinMind notes without live calls or real conversations.",
       "category": "saas-packs",
       "keywords": [
         "twinmind",
         "meetings",
-        "transcription",
-        "summaries",
-        "ai-assistant",
-        "productivity",
-        "automation"
+        "action-items",
+        "verification",
+        "mcp"
       ],
       "author": {
         "name": "Jeremy Longshore",
@@ -11516,15 +11515,15 @@
         "url": "https://github.com/jeremylongshore"
       },
       "authorType": "official",
-      "version": "1.15.0",
+      "version": "2.0.0",
       "isFeatured": false,
       "isNew": false,
       "badges": [],
-      "skillCount": 24,
-      "verificationScore": 92,
+      "skillCount": 2,
+      "verificationScore": 96,
       "verificationGrade": "A",
       "verificationBadge": "gold",
-      "searchText": "twinmind pack complete twinmind integration skill pack with 24 skills covering ai meeting assistant, transcription, summaries, and productivity automation. flagship tier vendor pack. saas-packs twinmind meetings transcription summaries ai-assistant productivity automation"
+      "searchText": "twinmind pack two twinmind skills that check which meeting tasks were really agreed and by whom, and test tools built on twinmind notes without live calls or real conversations. saas-packs twinmind meetings action-items verification mcp"
     },
     {
       "type": "plugin",
@@ -34462,7 +34461,7 @@
       "id": "find-management-consultant",
       "slug": "find-management-consultant",
       "name": "find-management-consultant",
-      "description": "Use whenever the user wants to find, shortlist, vet, or enrich US management consultancies — strategy, operations, executive coaching, leadership development, org-development/change management, PMO/program management, sales/revenue operations consulting. Triggers on \"find me three top strategy consultancies in California\", \"shortlist boutique ops-consulting firms with healthcare experience\", \"we need an executive coach for our new CEO\", or \"pull contact info for these 10 consulting firm domains\", even when described indirectly (post-merger integration help, change-management partner, fractional COO). Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings. Skip in-house strategy hires, \"help me build a strategy\" do-the-work asks, framework comparisons (Lean vs Agile, BCG matrix, etc.), academic/MBA-program questions, life/career coaching for individuals, non-US firms, individual freelancers.",
+      "description": "Use when the user wants to find, shortlist, vet, or enrich US management consultancies — strategy, operations, executive coaching, leadership development, org-development/change management, PMO/program management, sales/revenue operations consulting. Trigger with \"find me three top strategy consultancies in California\", \"shortlist boutique ops-consulting firms with healthcare experience\", \"we need an executive coach for our new CEO\", or \"pull contact info for these 10 consulting firm domains\", even when described indirectly (post-merger integration help, change-management partner, fractional COO). Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings. Skip in-house strategy hires, \"help me build a strategy\" do-the-work asks, framework comparisons (Lean vs Agile, BCG matrix, etc.), academic/MBA-program questions, life/career coaching for individuals, non-US firms, individual freelancers.",
       "category": "mcp",
       "allowedTools": [
         "Bash(curl:*)",
@@ -34481,14 +34480,14 @@
         "name": "servicegraph",
         "category": "mcp"
       },
-      "searchText": "find-management-consultant use whenever the user wants to find, shortlist, vet, or enrich us management consultancies — strategy, operations, executive coaching, leadership development, org-development/change management, pmo/program management, sales/revenue operations consulting. triggers on \"find me three top strategy consultancies in california\", \"shortlist boutique ops-consulting firms with healthcare experience\", \"we need an executive coach for our new ceo\", or \"pull contact info for these 10 consulting firm domains\", even when described indirectly (post-merger integration help, change-management partner, fractional coo). drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings. skip in-house strategy hires, \"help me build a strategy\" do-the-work asks, framework comparisons (lean vs agile, bcg matrix, etc.), academic/mba-program questions, life/career coaching for individuals, non-us firms, individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
+      "searchText": "find-management-consultant use when the user wants to find, shortlist, vet, or enrich us management consultancies — strategy, operations, executive coaching, leadership development, org-development/change management, pmo/program management, sales/revenue operations consulting. trigger with \"find me three top strategy consultancies in california\", \"shortlist boutique ops-consulting firms with healthcare experience\", \"we need an executive coach for our new ceo\", or \"pull contact info for these 10 consulting firm domains\", even when described indirectly (post-merger integration help, change-management partner, fractional coo). drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings. skip in-house strategy hires, \"help me build a strategy\" do-the-work asks, framework comparisons (lean vs agile, bcg matrix, etc.), academic/mba-program questions, life/career coaching for individuals, non-us firms, individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
     },
     {
       "type": "skill",
       "id": "find-marketing-agency",
       "slug": "find-marketing-agency",
       "name": "find-marketing-agency",
-      "description": "Use whenever the user wants to find, shortlist, vet, or enrich US marketing agencies — including branding, content marketing, PPC/paid media, social media, email marketing, performance/demand-gen, video production, and full-service digital agencies. Triggers on requests like \"shortlist three B2B branding agencies in California\", \"find a PPC shop with ecommerce experience\", \"we need a content marketing partner for a SaaS launch\", or \"pull contact info for these 12 agency domains\", even when the need is described indirectly. Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings, and third-party listings. Skip SEO-only asks (use find-seo-agency), web/software-development asks (use find-web-developer or find-software-developer), recruiting an in-house marketing hire, \"write me a marketing plan\" do-the-work asks, non-US firms, individual freelancers, marketing-software-product recommendations, and consumer/personal-brand asks.",
+      "description": "Use when the user wants to find, shortlist, vet, or enrich US marketing agencies — including branding, content marketing, PPC/paid media, social media, email marketing, performance/demand-gen, video production, and full-service digital agencies. Trigger with \"shortlist three B2B branding agencies in California\", \"find a PPC shop with ecommerce experience\", \"we need a content marketing partner for a SaaS launch\", or \"pull contact info for these 12 agency domains\", even when the need is described indirectly. Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings, and third-party listings. Skip SEO-only asks (use find-seo-agency), web/software-development asks (use find-web-developer or find-software-developer), recruiting an in-house marketing hire, \"write me a marketing plan\" do-the-work asks, non-US firms, individual freelancers, marketing-software-product recommendations, and consumer/personal-brand asks.",
       "category": "mcp",
       "allowedTools": [
         "Bash(curl:*)",
@@ -34507,7 +34506,7 @@
         "name": "servicegraph",
         "category": "mcp"
       },
-      "searchText": "find-marketing-agency use whenever the user wants to find, shortlist, vet, or enrich us marketing agencies — including branding, content marketing, ppc/paid media, social media, email marketing, performance/demand-gen, video production, and full-service digital agencies. triggers on requests like \"shortlist three b2b branding agencies in california\", \"find a ppc shop with ecommerce experience\", \"we need a content marketing partner for a saas launch\", or \"pull contact info for these 12 agency domains\", even when the need is described indirectly. drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings, and third-party listings. skip seo-only asks (use find-seo-agency), web/software-development asks (use find-web-developer or find-software-developer), recruiting an in-house marketing hire, \"write me a marketing plan\" do-the-work asks, non-us firms, individual freelancers, marketing-software-product recommendations, and consumer/personal-brand asks. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
+      "searchText": "find-marketing-agency use when the user wants to find, shortlist, vet, or enrich us marketing agencies — including branding, content marketing, ppc/paid media, social media, email marketing, performance/demand-gen, video production, and full-service digital agencies. trigger with \"shortlist three b2b branding agencies in california\", \"find a ppc shop with ecommerce experience\", \"we need a content marketing partner for a saas launch\", or \"pull contact info for these 12 agency domains\", even when the need is described indirectly. drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings, and third-party listings. skip seo-only asks (use find-seo-agency), web/software-development asks (use find-web-developer or find-software-developer), recruiting an in-house marketing hire, \"write me a marketing plan\" do-the-work asks, non-us firms, individual freelancers, marketing-software-product recommendations, and consumer/personal-brand asks. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
     },
     {
       "type": "skill",
@@ -34670,7 +34669,7 @@
       "id": "find-software-developer",
       "slug": "find-software-developer",
       "name": "find-software-developer",
-      "description": "Use whenever the user wants to find, shortlist, vet, or enrich US software development firms — custom software, web development, mobile app development, backend/API development, DevOps/cloud, system integration, and hosting. Triggers on \"find a software dev shop in Austin\", \"shortlist three custom-software firms with healthcare experience\", \"we need a mobile app developer for our iOS launch\", or \"pull contact info for these 10 dev shop domains\", even when described indirectly (build a tool, ship a feature, technical partner). Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings. Defer to find-web-developer for strictly website/landing-page projects. Defer AI/ML, ML pipelines, model building, and data-engineering asks — those are a sibling industry, not software development. Skip in-house engineer hires, code-writing/debugging tasks, cloud-product comparisons, hardware/civil engineering, non-US firms, individual freelancers.",
+      "description": "Use when the user wants to find, shortlist, vet, or enrich US software development firms — custom software, web development, mobile app development, backend/API development, DevOps/cloud, system integration, and hosting. Trigger with \"find a software dev shop in Austin\", \"shortlist three custom-software firms with healthcare experience\", \"we need a mobile app developer for our iOS launch\", or \"pull contact info for these 10 dev shop domains\", even when described indirectly (build a tool, ship a feature, technical partner). Drives the ServiceGraph API (api.servicegraph.co) — a 100k+ US firm catalog filterable by industry, services, location, size, ratings. Defer to find-web-developer for strictly website/landing-page projects. Defer AI/ML, ML pipelines, model building, and data-engineering asks — those are a sibling industry, not software development. Skip in-house engineer hires, code-writing/debugging tasks, cloud-product comparisons, hardware/civil engineering, non-US firms, individual freelancers.",
       "category": "mcp",
       "allowedTools": [
         "Bash(curl:*)",
@@ -34689,7 +34688,7 @@
         "name": "servicegraph",
         "category": "mcp"
       },
-      "searchText": "find-software-developer use whenever the user wants to find, shortlist, vet, or enrich us software development firms — custom software, web development, mobile app development, backend/api development, devops/cloud, system integration, and hosting. triggers on \"find a software dev shop in austin\", \"shortlist three custom-software firms with healthcare experience\", \"we need a mobile app developer for our ios launch\", or \"pull contact info for these 10 dev shop domains\", even when described indirectly (build a tool, ship a feature, technical partner). drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings. defer to find-web-developer for strictly website/landing-page projects. defer ai/ml, ml pipelines, model building, and data-engineering asks — those are a sibling industry, not software development. skip in-house engineer hires, code-writing/debugging tasks, cloud-product comparisons, hardware/civil engineering, non-us firms, individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
+      "searchText": "find-software-developer use when the user wants to find, shortlist, vet, or enrich us software development firms — custom software, web development, mobile app development, backend/api development, devops/cloud, system integration, and hosting. trigger with \"find a software dev shop in austin\", \"shortlist three custom-software firms with healthcare experience\", \"we need a mobile app developer for our ios launch\", or \"pull contact info for these 10 dev shop domains\", even when described indirectly (build a tool, ship a feature, technical partner). drives the servicegraph api (api.servicegraph.co) — a 100k+ us firm catalog filterable by industry, services, location, size, ratings. defer to find-web-developer for strictly website/landing-page projects. defer ai/ml, ml pipelines, model building, and data-engineering asks — those are a sibling industry, not software development. skip in-house engineer hires, code-writing/debugging tasks, cloud-product comparisons, hardware/civil engineering, non-us firms, individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
     },
     {
       "type": "skill",
@@ -64672,7 +64671,7 @@
       "id": "servicegraph",
       "slug": "servicegraph",
       "name": "servicegraph",
-      "description": "The branded entry point to ServiceGraph — use whenever the user explicitly names **ServiceGraph** — \"use ServiceGraph to…\", \"what datasets does ServiceGraph have\", \"search ServiceGraph for…\", \"pull contacts from ServiceGraph for these domains\", \"how many credits do I have on ServiceGraph\". ServiceGraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. This skill explains how to drive the API (api.servicegraph.co / mcp.servicegraph.co) against ANY dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. Dataset-agnostic by design — it discovers everything through the API at runtime. When the user describes an intent WITHOUT naming ServiceGraph (e.g. \"find a PR agency in NY\"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). Skip non-US firms, consumer/personal services, and individual freelancers.",
+      "description": "The branded entry point to ServiceGraph . Use when the user explicitly names **ServiceGraph**. Trigger with \"use ServiceGraph to…\", \"what datasets does ServiceGraph have\", \"search ServiceGraph for…\", \"pull contacts from ServiceGraph for these domains\", \"how many credits do I have on ServiceGraph\". ServiceGraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. This skill explains how to drive the API (api.servicegraph.co / mcp.servicegraph.co) against ANY dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. It discovers everything through the API at runtime. When the user describes an intent WITHOUT naming ServiceGraph (e.g. \"find a PR agency in NY\"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). Skip non-US firms, consumer/personal services, and individual freelancers.",
       "category": "mcp",
       "allowedTools": [
         "Bash(curl:*)",
@@ -64693,7 +64692,7 @@
         "name": "servicegraph",
         "category": "mcp"
       },
-      "searchText": "servicegraph the branded entry point to servicegraph — use whenever the user explicitly names **servicegraph** — \"use servicegraph to…\", \"what datasets does servicegraph have\", \"search servicegraph for…\", \"pull contacts from servicegraph for these domains\", \"how many credits do i have on servicegraph\". servicegraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. this skill explains how to drive the api (api.servicegraph.co / mcp.servicegraph.co) against any dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. dataset-agnostic by design — it discovers everything through the api at runtime. when the user describes an intent without naming servicegraph (e.g. \"find a pr agency in ny\"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). skip non-us firms, consumer/personal services, and individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_datasets mcp__servicegraph__describe_dataset mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
+      "searchText": "servicegraph the branded entry point to servicegraph . use when the user explicitly names **servicegraph**. trigger with \"use servicegraph to…\", \"what datasets does servicegraph have\", \"search servicegraph for…\", \"pull contacts from servicegraph for these domains\", \"how many credits do i have on servicegraph\". servicegraph is a multi-dataset platform of metrics-enriched business data for founders — where to launch, who to email, who to hire. this skill explains how to drive the api (api.servicegraph.co / mcp.servicegraph.co) against any dataset — discover what datasets exist, discover a dataset's schema and filters, search free brief rows, and unlock contact + metric detail with credits. it discovers everything through the api at runtime. when the user describes an intent without naming servicegraph (e.g. \"find a pr agency in ny\"), defer to the matching specific skill (find-pr-agency, find-marketing-agency, find-law-firm, …). skip non-us firms, consumer/personal services, and individual freelancers. mcp bash(curl:*) mcp__servicegraph__list_datasets mcp__servicegraph__describe_dataset mcp__servicegraph__list_fields mcp__servicegraph__list_field_values mcp__servicegraph__check_filter mcp__servicegraph__translate_intent mcp__servicegraph__search_dataset mcp__servicegraph__get_row mcp__servicegraph__unlock_rows mcp__servicegraph__get_credit_balance "
     },
     {
       "type": "skill",
@@ -69860,273 +69859,6 @@
     },
     {
       "type": "skill",
-      "id": "twinmind-ci-integration",
-      "slug": "twinmind-ci-integration",
-      "name": "twinmind-ci-integration",
-      "description": "Integrate TwinMind meeting transcription workflows into CI/CD pipelines for automated meeting documentation and action item tracking. Use when implementing ci integration, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind ci integration\", \"twinmind ci integration\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-ci-integration integrate twinmind meeting transcription workflows into ci/cd pipelines for automated meeting documentation and action item tracking. use when implementing ci integration, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind ci integration\", \"twinmind ci integration\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-common-errors",
-      "slug": "twinmind-common-errors",
-      "name": "twinmind-common-errors",
-      "description": "Debug and fix TwinMind authentication, microphone, timeout, audio format, speaker labeling, calendar sync and extension errors. Use when a transcription fails or an API request is rejected. Trigger with \"twinmind error\", \"twinmind not working\", \"twinmind transcription failed\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Grep",
-        "Bash(curl:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-common-errors debug and fix twinmind authentication, microphone, timeout, audio format, speaker labeling, calendar sync and extension errors. use when a transcription fails or an api request is rejected. trigger with \"twinmind error\", \"twinmind not working\", \"twinmind transcription failed\". saas-packs read grep bash(curl:*) "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-core-workflow-a",
-      "slug": "twinmind-core-workflow-a",
-      "name": "twinmind-core-workflow-a",
-      "description": "Execute TwinMind primary workflow: Meeting transcription and summary generation. Use when implementing meeting capture, building transcription features, or automating meeting documentation. Trigger with phrases like \"twinmind transcription workflow\", \"meeting transcription\", \"capture meeting with twinmind\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-core-workflow-a execute twinmind primary workflow: meeting transcription and summary generation. use when implementing meeting capture, building transcription features, or automating meeting documentation. trigger with phrases like \"twinmind transcription workflow\", \"meeting transcription\", \"capture meeting with twinmind\". saas-packs read write edit bash(npm:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-core-workflow-b",
-      "slug": "twinmind-core-workflow-b",
-      "name": "twinmind-core-workflow-b",
-      "description": "Execute TwinMind secondary workflow: Action item extraction and follow-up automation. Use when automating meeting follow-ups, extracting tasks, or integrating with project management tools. Trigger with phrases like \"twinmind action items\", \"meeting follow-up automation\", \"extract tasks from meeting\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-core-workflow-b execute twinmind secondary workflow: action item extraction and follow-up automation. use when automating meeting follow-ups, extracting tasks, or integrating with project management tools. trigger with phrases like \"twinmind action items\", \"meeting follow-up automation\", \"extract tasks from meeting\". saas-packs read write edit bash(npm:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-cost-tuning",
-      "slug": "twinmind-cost-tuning",
-      "name": "twinmind-cost-tuning",
-      "description": "Optimize TwinMind costs across Free, Pro ($10/mo), and Enterprise tiers with usage monitoring and tier selection guidance. Use when implementing cost tuning, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind cost tuning\", \"twinmind cost tuning\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-cost-tuning optimize twinmind costs across free, pro ($10/mo), and enterprise tiers with usage monitoring and tier selection guidance. use when implementing cost tuning, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind cost tuning\", \"twinmind cost tuning\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-data-handling",
-      "slug": "twinmind-data-handling",
-      "name": "twinmind-data-handling",
-      "description": "Handle TwinMind meeting data with GDPR compliance: transcript storage, memory vault management, data export, and deletion policies. Use when implementing data handling, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind data handling\", \"twinmind data handling\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-data-handling handle twinmind meeting data with gdpr compliance: transcript storage, memory vault management, data export, and deletion policies. use when implementing data handling, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind data handling\", \"twinmind data handling\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-debug-bundle",
-      "slug": "twinmind-debug-bundle",
-      "name": "twinmind-debug-bundle",
-      "description": "Generate a TwinMind diagnostic bundle and check environment, API health, network and config without full API keys. Use when preparing a TwinMind support request or bug report. Trigger with \"debug twinmind\", \"twinmind diagnostics\", \"twinmind support bundle\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Bash(curl:*)",
-        "Bash(npm:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-debug-bundle generate a twinmind diagnostic bundle and check environment, api health, network and config without full api keys. use when preparing a twinmind support request or bug report. trigger with \"debug twinmind\", \"twinmind diagnostics\", \"twinmind support bundle\". saas-packs read write bash(curl:*) bash(npm:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-deploy-integration",
-      "slug": "twinmind-deploy-integration",
-      "name": "twinmind-deploy-integration",
-      "description": "Deploy TwinMind integrations to production environments with Chrome extension deployment, mobile app configuration, and API access setup. Use when implementing deploy integration, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind deploy integration\", \"twinmind deploy integration\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-deploy-integration deploy twinmind integrations to production environments with chrome extension deployment, mobile app configuration, and api access setup. use when implementing deploy integration, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind deploy integration\", \"twinmind deploy integration\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-enterprise-rbac",
-      "slug": "twinmind-enterprise-rbac",
-      "name": "twinmind-enterprise-rbac",
-      "description": "Configure TwinMind Enterprise with on-premise deployment, custom AI models, SSO integration, and team-wide transcript sharing. Use when implementing enterprise rbac, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind enterprise rbac\", \"twinmind enterprise rbac\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-enterprise-rbac configure twinmind enterprise with on-premise deployment, custom ai models, sso integration, and team-wide transcript sharing. use when implementing enterprise rbac, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind enterprise rbac\", \"twinmind enterprise rbac\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-hello-world",
-      "slug": "twinmind-hello-world",
-      "name": "twinmind-hello-world",
-      "description": "Create your first TwinMind meeting transcription and AI summary. Use when starting with TwinMind, testing your setup, or learning basic transcription and summary patterns. Trigger with phrases like \"twinmind hello world\", \"first twinmind meeting\", \"twinmind quick start\", \"test twinmind transcription\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-hello-world create your first twinmind meeting transcription and ai summary. use when starting with twinmind, testing your setup, or learning basic transcription and summary patterns. trigger with phrases like \"twinmind hello world\", \"first twinmind meeting\", \"twinmind quick start\", \"test twinmind transcription\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-incident-runbook",
-      "slug": "twinmind-incident-runbook",
-      "name": "twinmind-incident-runbook",
-      "description": "Incident response for TwinMind failures: transcription not starting, audio not captured, sync failures, and calendar disconnect. Use when implementing incident runbook, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind incident runbook\", \"twinmind incident runbook\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-incident-runbook incident response for twinmind failures: transcription not starting, audio not captured, sync failures, and calendar disconnect. use when implementing incident runbook, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind incident runbook\", \"twinmind incident runbook\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-install-auth",
-      "slug": "twinmind-install-auth",
-      "name": "twinmind-install-auth",
-      "description": "Install the TwinMind Chrome extension and mobile apps, connect calendars, allow microphone access, check the API key and test a transcription. Use when setting up TwinMind on a new device or account. Trigger with \"install twinmind\", \"twinmind chrome extension\", \"twinmind api key\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-install-auth install the twinmind chrome extension and mobile apps, connect calendars, allow microphone access, check the api key and test a transcription. use when setting up twinmind on a new device or account. trigger with \"install twinmind\", \"twinmind chrome extension\", \"twinmind api key\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
       "id": "twinmind-local-dev-loop",
       "slug": "twinmind-local-dev-loop",
       "name": "twinmind-local-dev-loop",
@@ -70143,7 +69875,7 @@
         "mcp__twinmind__todo_search"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
@@ -70152,244 +69884,26 @@
     },
     {
       "type": "skill",
-      "id": "twinmind-migration-deep-dive",
-      "slug": "twinmind-migration-deep-dive",
-      "name": "twinmind-migration-deep-dive",
-      "description": "Migrate from other meeting AI tools (Otter. Use when implementing migration deep dive, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind migration deep dive\", \"twinmind migration deep dive\".",
+      "id": "twinmind-task-checker",
+      "slug": "twinmind-task-checker",
+      "name": "twinmind-task-checker",
+      "description": "Check the task list TwinMind made from your meetings against what people actually said, and leave a CSV that says keep, confirm or add for each task. Catches tasks given to the wrong person, tasks nobody agreed to, loose ideas turned into promises, promises missing from the list, and meetings whose recording failed. Use when you are about to chase people, copy tasks to a tracker or send follow-ups. Trigger with \"check my TwinMind tasks\", \"did we really agree to this\" or \"what did TwinMind miss\".",
       "category": "saas-packs",
       "allowedTools": [
         "Read",
         "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
+        "Bash(python3:*)",
+        "mcp__twinmind__todo_search",
+        "mcp__twinmind__summary_search",
+        "mcp__twinmind__fetch"
       ],
       "compatibleWith": [],
-      "version": "1.15.0",
+      "version": "2.0.0",
       "parentPlugin": {
         "name": "twinmind-pack",
         "category": "saas-packs"
       },
-      "searchText": "twinmind-migration-deep-dive migrate from other meeting ai tools (otter. use when implementing migration deep dive, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind migration deep dive\", \"twinmind migration deep dive\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-multi-env-setup",
-      "slug": "twinmind-multi-env-setup",
-      "name": "twinmind-multi-env-setup",
-      "description": "Configure TwinMind across development, staging, and production environments with separate accounts and API key management. Use when implementing multi env setup, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind multi env setup\", \"twinmind multi env setup\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-multi-env-setup configure twinmind across development, staging, and production environments with separate accounts and api key management. use when implementing multi env setup, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind multi env setup\", \"twinmind multi env setup\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-observability",
-      "slug": "twinmind-observability",
-      "name": "twinmind-observability",
-      "description": "Monitor TwinMind transcription quality, meeting coverage, action item extraction rates, and memory vault health. Use when implementing observability, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind observability\", \"twinmind observability\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-observability monitor twinmind transcription quality, meeting coverage, action item extraction rates, and memory vault health. use when implementing observability, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind observability\", \"twinmind observability\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-performance-tuning",
-      "slug": "twinmind-performance-tuning",
-      "name": "twinmind-performance-tuning",
-      "description": "Optimize TwinMind transcription accuracy and speed with Ear-3 model configuration, audio quality tuning, and caching strategies. Use when implementing performance tuning, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind performance tuning\", \"twinmind performance tuning\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-performance-tuning optimize twinmind transcription accuracy and speed with ear-3 model configuration, audio quality tuning, and caching strategies. use when implementing performance tuning, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind performance tuning\", \"twinmind performance tuning\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-prod-checklist",
-      "slug": "twinmind-prod-checklist",
-      "name": "twinmind-prod-checklist",
-      "description": "Audit a TwinMind integration before launch: check security, privacy, monitoring and load tests, deploy with verification scripts, and plan rollback. Use when taking a TwinMind integration live. Trigger with \"twinmind go-live checklist\", \"deploy twinmind\", \"twinmind production ready\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-prod-checklist audit a twinmind integration before launch: check security, privacy, monitoring and load tests, deploy with verification scripts, and plan rollback. use when taking a twinmind integration live. trigger with \"twinmind go-live checklist\", \"deploy twinmind\", \"twinmind production ready\". saas-packs read grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-rate-limits",
-      "slug": "twinmind-rate-limits",
-      "name": "twinmind-rate-limits",
-      "description": "Implement TwinMind retries with backoff and jitter, a request queue, adaptive throttling and batching, and monitor remaining quota. Use when TwinMind returns 429 or transcription jobs exceed plan limits. Trigger with \"twinmind rate limit\", \"twinmind 429\", \"twinmind retry\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-rate-limits implement twinmind retries with backoff and jitter, a request queue, adaptive throttling and batching, and monitor remaining quota. use when twinmind returns 429 or transcription jobs exceed plan limits. trigger with \"twinmind rate limit\", \"twinmind 429\", \"twinmind retry\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-reference-architecture",
-      "slug": "twinmind-reference-architecture",
-      "name": "twinmind-reference-architecture",
-      "description": "Production architecture for meeting AI systems using TwinMind: transcription pipeline, memory vault, action item workflow, and calendar integration. Use when implementing reference architecture, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind reference architecture\", \"twinmind reference architecture\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-reference-architecture production architecture for meeting ai systems using twinmind: transcription pipeline, memory vault, action item workflow, and calendar integration. use when implementing reference architecture, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind reference architecture\", \"twinmind reference architecture\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-sdk-patterns",
-      "slug": "twinmind-sdk-patterns",
-      "name": "twinmind-sdk-patterns",
-      "description": "Build a Python client for the TwinMind API that can create meeting context, store and search memories, and batch writes; fix 401, 404 and 429 replies. Use when adding TwinMind memory to an app. Trigger with \"twinmind python client\", \"twinmind api patterns\", \"search twinmind memories\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-sdk-patterns build a python client for the twinmind api that can create meeting context, store and search memories, and batch writes; fix 401, 404 and 429 replies. use when adding twinmind memory to an app. trigger with \"twinmind python client\", \"twinmind api patterns\", \"search twinmind memories\". saas-packs read write edit "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-security-basics",
-      "slug": "twinmind-security-basics",
-      "name": "twinmind-security-basics",
-      "description": "Security best practices for TwinMind: on-device audio processing, encrypted cloud backups, microphone permissions, and data privacy controls. Use when implementing security basics, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind security basics\", \"twinmind security basics\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-security-basics security best practices for twinmind: on-device audio processing, encrypted cloud backups, microphone permissions, and data privacy controls. use when implementing security basics, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind security basics\", \"twinmind security basics\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-upgrade-migration",
-      "slug": "twinmind-upgrade-migration",
-      "name": "twinmind-upgrade-migration",
-      "description": "Audit TwinMind usage, move to Pro or Enterprise, export and import settings, and validate the new plan features. Use when changing plan tiers or copying config from dev to prod. Trigger with \"upgrade twinmind\", \"twinmind pro vs enterprise\", \"migrate twinmind config\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(curl:*)"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-upgrade-migration audit twinmind usage, move to pro or enterprise, export and import settings, and validate the new plan features. use when changing plan tiers or copying config from dev to prod. trigger with \"upgrade twinmind\", \"twinmind pro vs enterprise\", \"migrate twinmind config\". saas-packs read write edit bash(curl:*) "
-    },
-    {
-      "type": "skill",
-      "id": "twinmind-webhooks-events",
-      "slug": "twinmind-webhooks-events",
-      "name": "twinmind-webhooks-events",
-      "description": "Handle TwinMind meeting events including transcription completion, action item extraction, and calendar sync notifications. Use when implementing webhooks events, or managing TwinMind meeting AI operations. Trigger with phrases like \"twinmind webhooks events\", \"twinmind webhooks events\".",
-      "category": "saas-packs",
-      "allowedTools": [
-        "Read",
-        "Write",
-        "Edit",
-        "Bash(npm:*)",
-        "Bash(curl:*)",
-        "Grep"
-      ],
-      "compatibleWith": [],
-      "version": "1.15.0",
-      "parentPlugin": {
-        "name": "twinmind-pack",
-        "category": "saas-packs"
-      },
-      "searchText": "twinmind-webhooks-events handle twinmind meeting events including transcription completion, action item extraction, and calendar sync notifications. use when implementing webhooks events, or managing twinmind meeting ai operations. trigger with phrases like \"twinmind webhooks events\", \"twinmind webhooks events\". saas-packs read write edit bash(npm:*) bash(curl:*) grep "
+      "searchText": "twinmind-task-checker check the task list twinmind made from your meetings against what people actually said, and leave a csv that says keep, confirm or add for each task. catches tasks given to the wrong person, tasks nobody agreed to, loose ideas turned into promises, promises missing from the list, and meetings whose recording failed. use when you are about to chase people, copy tasks to a tracker or send follow-ups. trigger with \"check my twinmind tasks\", \"did we really agree to this\" or \"what did twinmind miss\". saas-packs read write bash(python3:*) mcp__twinmind__todo_search mcp__twinmind__summary_search mcp__twinmind__fetch "
     },
     {
       "type": "skill",

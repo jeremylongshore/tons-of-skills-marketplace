@@ -107,7 +107,7 @@ exclude = [
   "^https?://defillama\\.com/docs/api",
 
   # Apollo, Notion, Cast.ai, Supabase, MaintainX, Mindtickle, Linktree,
-  # Speak, Twinmind, Fathom — login-gated or restructured developer
+  # Speak, Fathom — login-gated or restructured developer
   # portals that return 4xx/5xx to lychee but are valid for users.
   "^https?://docs\\.apollo\\.io/reference/",
   "^https?://developers\\.notion\\.com/changelog",
@@ -121,8 +121,6 @@ exclude = [
   "^https?://developers\\.speak\\.com",
   "^https?://(docs|developers)\\.fathom\\.video",
   "^https?://fathom\\.video/api",
-  "^https?://twinmind\\.com/(docs/api|ear-3)",
-  "^https?://docs\\.twinmind\\.com",
   "^https?://docs\\.klingai\\.com",
   "^https?://app\\.lindy\\.ai",
   "^https?://api\\.juicebox\\.ai",

@@ -22,13 +22,13 @@
       "error_files": 276,
       "error_total": 2790,
       "grade_distribution": {
-        "A": 2883,
-        "B": 78,
-        "C": 117,
+        "A": 2867,
+        "B": 76,
+        "C": 113,
         "D": 154,
         "F": 4
       },
-      "rows": 3236
+      "rows": 3214
     }
   },
   "rows": {
@@ -42,7 +42,7 @@
       "unpersisted_values": ["tracked_files"],
       "values": {
         "plugin_agent_files": 355,
-        "raw_tracked_plugin_skill_files": 2736
+        "raw_tracked_plugin_skill_files": 2714
       }
     },
     "2": {
@@ -91,17 +91,17 @@
         },
         "marketplace_terminal": {
           "error_total_all_validated_surfaces": 3021,
-          "fully_compliant_surfaces": 2010,
+          "fully_compliant_surfaces": 2011,
           "terminal_denominator": {
             "agents": 366,
             "commands": 370,
-            "files": 4559,
+            "files": 4537,
             "label": "skills_plus_commands_plus_agents_plus_plugin_manifests",
             "plugin_manifests": 587,
-            "skills": 3236
+            "skills": 3214
           },
           "validated_plugin_manifests": 595,
-          "validator_reported_mixed_denominator_percent": 44.1
+          "validator_reported_mixed_denominator_percent": 44.3
         },
         "skill_rows": {
           "a_error_total": 23,
@@ -112,13 +112,13 @@
           "error_files": 276,
           "error_total": 2790,
           "grade_distribution": {
-            "A": 2883,
-            "B": 78,
-            "C": 117,
+            "A": 2867,
+            "B": 76,
+            "C": 113,
             "D": 154,
             "F": 4
           },
-          "rows": 3236
+          "rows": 3214
         }
       }
     },
@@ -131,20 +131,20 @@
       "values": {
         "average_score": 92.2,
         "grade_distribution": {
-          "A": 2883,
-          "B": 78,
-          "C": 117,
+          "A": 2867,
+          "B": 76,
+          "C": 113,
           "D": 154,
           "F": 4
         },
         "grade_percentages": {
-          "A": 89.1,
+          "A": 89.2,
           "B": 2.4,
-          "C": 3.6,
+          "C": 3.5,
           "D": 4.8,
           "F": 0.1
         },
-        "rows": 3236
+        "rows": 3214
       }
     },
     "6": {
@@ -161,7 +161,7 @@
         "b_error_total": 139,
         "b_failing": 12,
         "certified_target": 0,
-        "skill_summary_rows": 3236
+        "skill_summary_rows": 3214
       }
     },
     "7": {
@@ -188,7 +188,7 @@
         "missing_required_field_occurrences": 580,
         "missing_required_section_occurrences": 1634,
         "other_skill_error_occurrences": 576,
-        "skill_rows": 3236,
+        "skill_rows": 3214,
         "structural_occurrences": 2214,
         "structural_share_of_skill_errors_pct": 79.3548,
         "target": 0,
@@ -296,12 +296,12 @@
       ],
       "status": "partial",
       "values": {
-        "declared": 3225,
+        "declared": 3203,
         "folded_scalar": 5,
         "malformed_frontmatter": 0,
         "malformed_shape": 0,
         "missing": 11,
-        "rows": 3236,
+        "rows": 3214,
         "target_malformed": 0
       }
     },
@@ -421,7 +421,7 @@
             "value": "Cross-platform — talks WebDriver HTTP directly via Node's built-in node:https; no platform-specific binary dependency. Requires Node.js >= 18, a persistent local filesystem (the observe-decide-act loop passes state through local turn files), and ~/.kobiton/.credentials written by /automate:setup — scripts/appium.js reads that file directly and never calls the MCP getCredential tool, so it is required, not a fallback. An authenticated Kobiton MCP connection is additionally useful for device selection."
           },
           {
-            "count": 2005,
+            "count": 1983,
             "value": "Designed for Claude Code"
           },
           {
@@ -2588,7 +2588,7 @@
         "answers": [
           {
             "cohort": "curated-mirror",
-            "value": 2356
+            "value": 2334
           },
           {
             "cohort": "curriculum",
@@ -2596,15 +2596,15 @@
           },
           {
             "cohort": "first-party",
-            "value": 2356
+            "value": 2334
           },
           {
             "cohort": "graded",
-            "value": 3236
+            "value": 3214
           },
           {
             "cohort": "marketplace-visible",
-            "value": 2645
+            "value": 2623
           }
         ],
         "distinct_numeric_answers": 4,
@@ -3866,17 +3866,17 @@
       "dimension": "Inventory header versus rows",
       "reproduce": "pnpm run measure:e1 --row=52 --stdout",
       "source": [
-        "freshie/reports/run-delta-176.json",
+        "freshie/reports/run-delta-177.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
       ],
       "status": "target_met",
       "values": {
-        "dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
-        "header_total_skills": 2660,
-        "run_id": 176,
+        "dolt_commit": "ldujrr1ap1v968t3br3cqj8ro155ct60",
+        "header_total_skills": 2638,
+        "run_id": 177,
         "skill_row_delta": 0,
-        "skill_rows": 2660,
+        "skill_rows": 2638,
         "target_skill_row_delta": 0
       }
     },
@@ -3887,32 +3887,32 @@
       "source": [
         "freshie/grade-histogram.json",
         "freshie/grades.csv",
-        "freshie/reports/run-delta-176.json"
+        "freshie/reports/run-delta-177.json"
       ],
       "status": "target_met",
       "values": {
-        "compliance_rows": 3236,
-        "export_dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
-        "export_run_id": 176,
-        "grades_csv_rows": 3236,
-        "grades_csv_sha256": "f5a0a589f1be57a4f5b4f52b0c49eae9a2df705e61ffeb70045f1185862773cf",
+        "compliance_rows": 3214,
+        "export_dolt_commit": "ldujrr1ap1v968t3br3cqj8ro155ct60",
+        "export_run_id": 177,
+        "grades_csv_rows": 3214,
+        "grades_csv_sha256": "f2966796adfc30b2288896888451b3cf4d0f12164f02fad93b5e4f9bdc78e196",
         "histogram_grades": {
-          "A": 2883,
-          "B": 78,
-          "C": 117,
+          "A": 2867,
+          "B": 76,
+          "C": 113,
           "D": 154,
           "F": 4
         },
-        "histogram_total": 3236,
+        "histogram_total": 3214,
         "immutable_grade_counts": {
-          "A": 2883,
-          "B": 78,
-          "C": 117,
+          "A": 2867,
+          "B": 76,
+          "C": 113,
           "D": 154,
           "F": 4
         },
-        "inventory_dolt_commit": "389bfeu0q54g90iu1e9vp1vhmekeg9is",
-        "inventory_run_id": 176,
+        "inventory_dolt_commit": "ldujrr1ap1v968t3br3cqj8ro155ct60",
+        "inventory_run_id": 177,
         "target_lag_runs": 0
       }
     },
@@ -3922,7 +3922,7 @@
       "reproduce": "pnpm run measure:e1 --row=54 --stdout",
       "source": [
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-176.json",
+        "freshie/reports/run-delta-177.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py",
@@ -3936,7 +3936,7 @@
           "E2": 0,
           "E3": 0
         },
-        "current_run_id": 176,
+        "current_run_id": 177,
         "invalid_identities": 0,
         "legacy_e0_records": 3,
         "retained_e2_e3": 0,
@@ -3960,7 +3960,7 @@
       "source": [
         "000-docs/807-DR-STND-evaluation-evidence.md",
         "freshie/reports/legacy-forge-proofs-demotion.json",
-        "freshie/reports/run-delta-176.json",
+        "freshie/reports/run-delta-177.json",
         "freshie/reports/run-delta-19.json",
         "freshie/scripts/dolt-sync.py",
         "freshie/scripts/run-delta.py"
@@ -4092,6 +4092,8 @@
         "plugins/saas-packs/snowflake-pack/skills/snowflake-query-forensics/eval-spec.yaml",
         "plugins/saas-packs/snowflake-pack/skills/snowflake-strong-auth-migration-pilot/eval-spec.yaml",
         "plugins/saas-packs/supabase-pack/skills/supabase-known-pitfalls/eval-spec.yaml",
+        "plugins/saas-packs/twinmind-pack/skills/twinmind-local-dev-loop/eval-spec.yaml",
+        "plugins/saas-packs/twinmind-pack/skills/twinmind-task-checker/eval-spec.yaml",
         "plugins/skill-enhancers/agent-systems-toolkit/skills/artifact-creator/eval-spec.yaml",
         "plugins/skill-enhancers/agent-systems-toolkit/skills/artifact-validator/eval-spec.yaml",
         "plugins/skill-enhancers/agent-systems-toolkit/skills/production-upgrade/eval-spec.yaml",
@@ -4180,15 +4182,17 @@
         "skills/.curated/snowflake-query-forensics/eval-spec.yaml",
         "skills/.curated/snowflake-strong-auth-migration-pilot/eval-spec.yaml",
         "skills/.curated/supabase-known-pitfalls/eval-spec.yaml",
+        "skills/.curated/twinmind-local-dev-loop/eval-spec.yaml",
+        "skills/.curated/twinmind-task-checker/eval-spec.yaml",
         "skills/.curated/validate-skillmd/eval-spec.yaml"
       ],
       "status": "measured",
       "values": {
-        "adoption_percent": 3.62,
-        "curated_copies": 85,
-        "plugin_skill_rows": 2736,
-        "source_eval_specs": 99,
-        "tracked_eval_specs": 184
+        "adoption_percent": 3.72,
+        "curated_copies": 87,
+        "plugin_skill_rows": 2714,
+        "source_eval_specs": 101,
+        "tracked_eval_specs": 188
       }
     },
     "58": {
