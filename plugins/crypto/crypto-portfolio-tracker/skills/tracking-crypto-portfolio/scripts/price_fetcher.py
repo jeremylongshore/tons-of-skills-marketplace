@@ -37,6 +37,7 @@ SYMBOL_TO_ID = {
     "MATIC": "matic-network",
     "BNB": "binancecoin",
     "LTC": "litecoin",
+    "XNO": "nano",
     "ATOM": "cosmos",
     "UNI": "uniswap",
     "AAVE": "aave",
