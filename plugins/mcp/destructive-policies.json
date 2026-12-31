@@ -68,6 +68,11 @@
       "enforcing_artifact": "plugins/mcp/publora/skills/social-post/SKILL.md",
       "rationale": "The remote Publora server can publish, change and delete posts and media on the user's connected social accounts, and no code here gates those calls. Two softer controls exist: every posting skill tells the agent to show the final text, account and time and wait for confirmation, and allowed-tools pre-approves only read-only tools, so a host's normal permission prompt still applies to writes. Blast radius: the social accounts the user connected to Publora. The mirror does not ship the MCP configuration. Mirror content \u2014 declaration lives here, not in the mirror."
     },
+    "rizamo": {
+      "policy": "permit",
+      "enforcing_artifact": "plugins/mcp/rizamo/skills/rizamo-publish/SKILL.md",
+      "rationale": "The remote Rizamo server can publish, change and delete posts, reply to people and moderate comments on the user's connected social accounts, and no code here gates those calls. Two softer controls exist: the posting and inbox skills tell the agent to show the exact post or reply and wait for a yes, and allowed-tools pre-approves only read-only tools, so a host's normal permission prompt still applies to writes. Blast radius: the social accounts the user connected to Rizamo, and a prepaid balance for posts and replies on X. The mirror does not ship the MCP configuration."
+    },
     "servicegraph": {
       "policy": "permit-with-confirmation",
       "enforcing_artifact": "plugins/mcp/servicegraph/hooks/hooks.json",

@@ -1069,6 +1069,24 @@
         "references.md": "sha256:fdfa14f5028a71bc05c9c91d2517ed0a2c2e8c3d1764b1781657c8ddef1cb6b4"
       }
     },
+    "rizamo": {
+      "repo": "rizamohq/claude-code-rizamo",
+      "resolved_ref": "924330ecb221533a72e94ed4e648bf0c8fc402ae",
+      "locked_at": "2026-12-31T10:03:36.737Z",
+      "files": {
+        ".claude-plugin/icon.png": "sha256:429eaa163759a545e57ab44d97c952146136ef895e3df0ed39f6829e45fe2ed2",
+        ".claude-plugin/plugin.json": "sha256:90711c4b9c0ede91f13222df51d4db08951a3797128159cafad6a353451691b3",
+        "LICENSE": "sha256:6cf3332ac47359894e1f9dddd708553baa4683bd077829eb5b7554f0403af795",
+        "README.md": "sha256:2e67f7fb544b6ef04f606343104b1a3e540dc9e6e67ca1605ff1993bb868a412",
+        "docs/ADR.md": "sha256:0faf64322edbd8c678848ea97ab2ea0838d4d5efe71128ff7b264674043d93b8",
+        "docs/PRD.md": "sha256:415b97b6c00509c587ec5c0c492abe0c7d2972178d3ecdadd1c755d36377b0dc",
+        "skills/rizamo-inbox/SKILL.md": "sha256:f05eced2170595ea81561d239ef030c016e22e6c59ac28b9433577c74d70d757",
+        "skills/rizamo-publish/SKILL.md": "sha256:774f650025323f4446eba33e62ae6265c328d148a5b304f5e45718772796cb63",
+        "skills/rizamo-publish/references/network-choices.md": "sha256:e59a1ebffe72f8c163c3be7d6068d09842001958f5128b3607e9c35ccb30ee38",
+        "skills/rizamo-report/SKILL.md": "sha256:4cb030b3bc8b7bf81b9f4d794294ea2bddb523c1363f1fe949b240366a857d5a",
+        "skills/rizamo-report/references/reading-the-numbers.md": "sha256:753a53e9e3a639a672fe9ff90d951104e6a73e1c2ea1c14bef2dc580210b42d3"
+      }
+    },
     "schedule-after-usage-reset": {
       "repo": "lemondepat/schedule-after-usage-reset",
       "resolved_ref": "a83ea16590b5c7895987b496785d228c3d4b5346",

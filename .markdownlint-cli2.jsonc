@@ -138,6 +138,7 @@
     "plugins/mcp/governed-second-brain/**",
     "plugins/mcp/pr-to-spec/**",
     "plugins/mcp/publora/**",
+    "plugins/mcp/rizamo/**",
     "plugins/mcp/servicegraph/**",
     "plugins/mcp/slack-channel/**",
     "plugins/mcp/x-bug-triage/**",
