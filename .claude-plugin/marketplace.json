@@ -8409,6 +8409,30 @@
       "homepage": "https://patchlabs.dev/docs/claude-plugin",
       "repository": "https://github.com/manra399/patchlabs-claude-plugin",
       "license": "Apache-2.0"
+    },
+    {
+      "name": "rizamo",
+      "source": "./plugins/mcp/rizamo",
+      "description": "Draft, check, schedule and publish social posts on 14 networks, report how they did, and answer comments, messages and reviews, through the Rizamo MCP server",
+      "version": "1.0.0",
+      "category": "mcp",
+      "keywords": [
+        "social-media",
+        "scheduling",
+        "publishing",
+        "analytics",
+        "inbox",
+        "marketing",
+        "mcp"
+      ],
+      "author": {
+        "name": "Rizamo",
+        "url": "https://rizamo.com",
+        "email": "hi@rizamo.com"
+      },
+      "homepage": "https://docs.rizamo.com/connect-an-agent",
+      "repository": "https://github.com/rizamohq/claude-code-rizamo",
+      "license": "MIT"
     }
   ]
 }

@@ -1619,6 +1619,33 @@ sources:
       - '.git/**'
       - '*.log'
 
+  # ============================================================
+  # Rizamo (official)
+  # https://github.com/rizamohq/claude-code-rizamo
+  # ============================================================
+
+  - name: rizamo
+    description: Draft, check, schedule and publish social posts on 14 networks, report how they did, and answer comments, messages and reviews, through the Rizamo MCP server
+    repo: rizamohq/claude-code-rizamo
+    source_path: .
+    target_path: plugins/mcp/rizamo
+    author:
+      name: Rizamo
+      github: rizamohq
+      email: hi@rizamo.com
+    license: MIT
+    category: mcp
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/.claude-plugin/icon.png'
+      - '/skills/**'
+      - '/docs/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - '.git/**'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)

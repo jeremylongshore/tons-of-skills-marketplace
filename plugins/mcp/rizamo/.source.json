@@ -1,0 +1,28 @@
+{
+  "synced_from": {
+    "repo": "rizamohq/claude-code-rizamo",
+    "path": ".",
+    "branch": "main"
+  },
+  "last_sync": "2026-12-31T10:03:36.703Z",
+  "author": {
+    "name": "Rizamo",
+    "github": "rizamohq",
+    "email": "hi@rizamo.com"
+  },
+  "license": "MIT",
+  "files_synced": 11,
+  "files": [
+    ".claude-plugin/icon.png",
+    ".claude-plugin/plugin.json",
+    "LICENSE",
+    "README.md",
+    "docs/ADR.md",
+    "docs/PRD.md",
+    "skills/rizamo-inbox/SKILL.md",
+    "skills/rizamo-publish/SKILL.md",
+    "skills/rizamo-publish/references/network-choices.md",
+    "skills/rizamo-report/SKILL.md",
+    "skills/rizamo-report/references/reading-the-numbers.md"
+  ]
+}
