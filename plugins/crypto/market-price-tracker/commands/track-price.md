@@ -49,7 +49,7 @@ class MarketPriceTracker {
                 oanda: 'wss://stream-fxtrade.oanda.com',
                 forexConnect: 'https://api-fxtrade.oanda.com/v3',
                 currencyLayer: process.env.CURRENCY_LAYER_API,
-                exchangeRates: 'https://api.exchangerate.host'
+                exchangeRates: 'https://allratestoday.com/api/compat/exchangerate-host'
             },
             commodities: {
                 quandl: process.env.QUANDL_API,
