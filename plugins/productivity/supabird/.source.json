@@ -1,0 +1,21 @@
+{
+  "synced_from": {
+    "repo": "Farid18baku/supabird-skills",
+    "path": ".",
+    "branch": "main"
+  },
+  "last_sync": "2026-12-29T23:37:03.755Z",
+  "author": {
+    "name": "SupaBird",
+    "github": "Farid18baku"
+  },
+  "license": "MIT",
+  "files_synced": 5,
+  "files": [
+    ".claude-plugin/plugin.json",
+    "LICENSE",
+    "README.md",
+    "docs/PRD.md",
+    "skills/supabird-api/SKILL.md"
+  ]
+}

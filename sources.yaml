@@ -1619,6 +1619,31 @@ sources:
       - '.git/**'
       - '*.log'
 
+  # ============================================================
+  # SupaBird
+  # https://github.com/Farid18baku/supabird-skills
+  # ============================================================
+
+  - name: supabird
+    description: Save drafts and schedule posts to X, LinkedIn, Threads, Bluesky, Instagram, TikTok and Facebook Pages through SupaBird's REST API, publishing only after you say so (paid app with a free trial)
+    repo: Farid18baku/supabird-skills
+    source_path: .
+    target_path: plugins/productivity/supabird
+    author:
+      name: SupaBird
+      github: Farid18baku
+    license: MIT
+    category: productivity
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/skills/**'
+      - '/docs/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - '.git/**'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)

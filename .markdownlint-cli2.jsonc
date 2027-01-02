@@ -152,6 +152,7 @@
     "plugins/productivity/publishing-skills/**",
     "plugins/productivity/schedule-after-usage-reset/**",
     "plugins/productivity/skyvern/**",
+    "plugins/productivity/supabird/**",
     "plugins/saas-packs/coreweave-pack/**",
     "plugins/security/hol-guard/**",
     "plugins/security/patchlabs/**",

@@ -1302,6 +1302,18 @@
         "plugin.json": "sha256:5c0c564f8cd524d2685e0e28c04a1b3e861b8fcef9ec8a74ba3226bbac914130"
       }
     },
+    "supabird": {
+      "repo": "Farid18baku/supabird-skills",
+      "resolved_ref": "0bf5b6542cc4080d8988eba872493410e643fdb5",
+      "locked_at": "2026-12-29T23:37:03.780Z",
+      "files": {
+        ".claude-plugin/plugin.json": "sha256:d4753509a99b0f66934980f8ca19fe63c3070dda616ba553efa7bae9e62914b6",
+        "LICENSE": "sha256:c91b3a69f7be3f2289ef820b5602d5128c0fff11cc113b142e7bc56880b72273",
+        "README.md": "sha256:33a73eda05545b190228b5f89af0c6d70c8ffce99586a035a9396194f1d21c5f",
+        "docs/PRD.md": "sha256:60ecc0cf7794da7ab8e92e10efd278cf35a0a09ce962bf3254947cbff774ff1c",
+        "skills/supabird-api/SKILL.md": "sha256:3e2996ff981de13d183982c402382a9e5f20d1216dc49d05cab6d3fa4c565866"
+      }
+    },
     "swift-ship": {
       "repo": "chsistrying/swift-ship-skills",
       "resolved_ref": "b2b0b9b5de94877cbcf2764234234a4334517e68",
