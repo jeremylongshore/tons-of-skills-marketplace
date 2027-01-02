@@ -1619,6 +1619,36 @@ sources:
       - '.git/**'
       - '*.log'
 
+  # ============================================================
+  # Xanguard (Xanguard)
+  # https://github.com/xanguard-tech/xanguard-mcp-server
+  # ============================================================
+
+  - name: xanguard
+    description: Real-time Twitter/X WebSocket and REST API skill and MCP server for live post monitoring, deleted tweet recovery, follow and profile alerts, configurable image OCR, and live latency telemetry.
+    repo: xanguard-tech/xanguard-mcp-server
+    source_path: .
+    target_path: plugins/mcp/xanguard
+    author:
+      name: Xanguard
+      github: xanguard-tech
+      email: support@xanguard.tech
+    license: MIT
+    category: mcp
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/plugin.json'
+      - '/mcp.json'
+      - '/.mcp.json'
+      - '/skills/**'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - 'node_modules/**'
+      - '.git/**'
+      - '*.log'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)
