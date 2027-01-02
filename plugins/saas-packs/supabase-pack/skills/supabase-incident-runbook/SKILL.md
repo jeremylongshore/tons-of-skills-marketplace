@@ -118,7 +118,7 @@ After running this incident runbook, you will have:
 | `FetchError: request failed` | Supabase API unreachable | Check status.supabase.com; verify network/DNS |
 | `connection refused` on port 5432 | Direct DB access blocked or wrong credentials | Use pooler URL (port 6543) or check dashboard connection strings |
 | `too many clients already` | Connection pool exhausted | Kill idle-in-transaction connections; enable Supavisor pooling |
-| `permission denied for table` | RLS blocking or wrong role | Check policies with `pg_policies`; verify JWT claims |
+| `permission denied for table` | Missing table privilege or wrong role | Check grants in `information_schema.role_table_grants` and the request role; RLS policies are checked later |
 | `WORKER_LIMIT` in Edge Function | Memory/CPU exceeded | Reduce function payload size; optimize imports |
 | `JWT expired` | Token not refreshing | Verify `autoRefreshToken: true` in `createClient` options |
 | `storage/object-not-found` | File deleted or wrong path | Check bucket policies; verify path with service role client |

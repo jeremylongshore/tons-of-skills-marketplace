@@ -32123,7 +32123,8 @@
         "SKILL.md",
         "references/errors.md",
         "references/examples.md",
-        "references/implementation.md"
+        "references/implementation.md",
+        "references/rls-bypass-audit.md"
       ]
     },
     {

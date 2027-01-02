@@ -119,7 +119,7 @@ The full singleton pattern, the FK-index detection query, and the `supabase gen 
 | `data` is `null` after insert | Missing `.select()` chain | Add `.select('column1, column2')` after `.insert()` |
 | `TypeError: Cannot read property of null` | Destructured only `data`, ignoring `error` | Always destructure `{ data, error }` and check error first |
 | `too many connections for role` | Direct connection from serverless | Use pooled connection string (port 6543) |
-| `permission denied for table` | RLS blocking access, no matching policy | Check RLS policies match the authenticated user's JWT claims |
+| `permission denied for table` | Role lacks the table privilege (checked before RLS) | Grant only the needed operation, with RLS and a policy in place; a policy alone cannot fix it |
 | `relation does not exist` | Table name typo, not caught at compile time | Use generated types for compile-time validation |
 
 More operator-facing failure modes (legacy codebases, false positives, fixes that break tests): [references/errors.md](references/errors.md).
