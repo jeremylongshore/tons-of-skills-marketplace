@@ -535,7 +535,7 @@ class PluginValidator {
     this.log('\n🔒 Security Checks...', 'blue');
     this.checkSecrets();
 
-    this.generateReport();
+    return this.generateReport();
   }
 
   generateReport() {
