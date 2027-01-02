@@ -771,6 +771,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "ai-short-drama-director",
+      "name": "ai-short-drama-director",
+      "description": "Turn novel chapters or short-drama scripts into 9:16 multi-shot storyboards, 2K character turnaround sheets, Seedance 2.0 Fast ($0.0103/s) motion drafts, Kling 4.5 3x3 9-grid action sequences ($0.0353/s), and Seedance 2.6 voiced dialogue episodes. Use when producing vertical 9:16 AI short dramas, motion comics, anime episodes, or multi-shot voiced narratives. Trigger with 'short drama pipeline', 'anime episode storyboard', 'multi-shot drama video', or 'comic to video'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "alchemy-ci-integration",
       "name": "alchemy-ci-integration",
       "description": "Gate Alchemy integration changes with deterministic unit, contract, fork, secret, and negative-path checks. Use when adding Alchemy to CI or hardening an existing pipeline. Trigger with \"Alchemy CI\", \"Alchemy GitHub Actions\", or \"test Alchemy in CI\".",
@@ -9015,6 +9027,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "ecommerce-sku-studio",
+      "name": "ecommerce-sku-studio",
+      "description": "Transform white-background or phone-shot product photos into geometry-preserving 2K/4K commercial lifestyle scenes ($0.02-$0.027/img) and 5s-45s spoken lip-sync TikTok Shop / Reels / Amazon storefront videos ($0.0176/s). Use when retouching e-commerce SKU photos, swapping product backgrounds without warping logos, or batch-producing spoken UGC product videos. Trigger with 'ecommerce SKU video', 'TikTok Shop product ad', 'product background swap', or 'SKU lip-sync pitch'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "elevenlabs-ci-integration",
       "name": "elevenlabs-ci-integration",
       "description": "Configure CI/CD pipelines for ElevenLabs with mocked unit tests and gated integration tests. Use when setting up GitHub Actions for TTS projects, configuring CI test strategies, or automating ElevenLabs integration validation without burning character quota on every PR. Trigger with \"elevenlabs CI\", \"elevenlabs GitHub Actions\", \"elevenlabs automated tests\", \"CI elevenlabs\", \"elevenlabs pipeline\".",
@@ -11487,6 +11511,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "flux-3-ltx-2-5-video",
+      "name": "flux-3-ltx-2-5-video",
+      "description": "Generate stylized motion drafts, high-frame-rate 24-50 fps camera choreography, and ultra-low-cost $0.0096/s video clips using Black Forest Labs FLUX 3 Video Draft ($0.0408/s), Lightricks LTX-2.5 Fast/Pro ($0.0612-$0.0816/s), and Meta Muse Video 2 ($0.0096/s). Use when calling FLUX 3 Video, LTX-2.5 50fps camera-controlled video, Wan 3.0 Prime, MAGI-2, or ultra-cheap Muse Video 2 ($0.0096/s, ~104s per $1). Trigger with 'flux 3 video', 'ltx 2.5 video', 'muse video 2', or '50fps AI video API'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "flux-health",
       "name": "flux-health",
       "description": "Data quality and pipeline health check — freshness, schema drift, null rates, orphaned records, pipeline status. Use when asked about \"data quality check\", \"pipeline health\", \"is our data fresh\", or \"schema drift\".",
@@ -12351,6 +12387,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "gemini-omni-flash-video",
+      "name": "gemini-omni-flash-video",
+      "description": "Migrate deprecated Veo 3.1 Preview endpoints and high-cost Vertex AI video workloads to Google Gemini Omni Flash v1.2 ($0.0232/s, up to 4K, optional audio) and v1.1 ($0.0204/s) across text-to-video, image-to-video, and reference-to-video. Use when calling Google Gemini Omni Flash v1.2 or migrating broken Veo 3.1 preview video integrations to pay-per-second POST /v1/tasks without GCP Vertex quotas or monthly Flow credit tiers. Trigger with 'gemini omni flash video', 'veo 3.1 migration', 'google video API', or 'gemini-omni-flash/v1.2'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "generate-doc-template",
       "name": "generate-doc-template",
       "description": "Generates on-brand document and deck templates — letterhead, slide, and one-pager — as SVG from the active brand profile, with editable title, subtitle, and body zones. Vector output needs no account, key, or network. Use when a user asks for a letterhead, a slide or deck master, or a branded one-pager. Trigger with \"make a letterhead\", \"branded slide\", or \"/brand-make letterhead\".",
@@ -12705,6 +12753,18 @@
       "version": "2.26.0",
       "category": "productivity",
       "parentPlugin": "004-jeremy-google-cloud-agent-sdk",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "gpt-image-2-6-recraft-v4",
+      "name": "gpt-image-2-6-recraft-v4",
+      "description": "Generate typography-accurate posters, UI mockups, transparent-background assets, and ultra-cheap $0.0048 illustrations using OpenAI GPT Image 2.6 ($0.02/img), Seedream 5.5 ($0.02/img), Grok Imagine v2.0 ($0.0272/img), Meta Muse Image ($0.0068/img), and Recraft v4.1 Flash ($0.0048/img, ~210 images per $1). Use when generating text-heavy posters, transparent PNG stickers/icons, high-volume thumbnail batches (~210 images per $1), or comparing 2027 image APIs. Trigger with 'gpt image 2.6', 'recraft v4.1', 'seedream 5.5', 'grok imagine 2.0', or 'transparent PNG AI image'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -13245,6 +13305,18 @@
       "version": "1.25.0",
       "category": "api-development",
       "parentPlugin": "api-error-handler",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "happywan-45s-lipsync",
+      "name": "happywan-45s-lipsync",
+      "description": "Generate up to 45-second continuous spoken lip-sync product pitches, founder explainers, and character monologues using HappyWan JH ($0.0176/s, ~$0.79 per 45s video) and HappyWan Prime JH ($0.0235/s). Use when producing long-take talking-head videos, 15-45s spoken UGC ads, avatar explainers, or HeyGen/Synthesia replacements without monthly seat fees. Trigger with 'happywan 45s', '45s lip-sync video', 'spoken avatar API', or 'long-take talking video'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -15687,6 +15759,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "kling-4-5",
+      "name": "kling-4-5",
+      "description": "Render 3-45s continuous single-pass cinema and 3x3 9-grid multi-shot storyboard action videos with Kling 4.5 Preview (scenepond-ks/kling-v4.5-preview/text-to-video and image-to-video at $0.0353/s 480p). Use when generating Kling 4.5 Preview videos, 15-45s continuous action sequences, or animating a borderless 3x3 9-grid storyboard contact sheet in one pass. Trigger with 'kling 4.5', 'kling-v4.5-preview', '3x3 storyboard video', or '45s multi-shot action'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "klingai-async-workflows",
       "name": "klingai-async-workflows",
       "description": "Build async video generation workflows with Kling AI using queues, state machines, and event-driven patterns. Trigger with phrases like 'klingai async', 'kling ai workflow', 'klingai pipeline', 'async video generation'.",
@@ -16041,6 +16125,18 @@
       "version": "1.18.0",
       "category": "saas-packs",
       "parentPlugin": "klingai-pack",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "landing-page-media-generator",
+      "name": "landing-page-media-generator",
+      "description": "Generate production 2K/4K hero visuals, feature bento cards, Open Graph social banners, and 5-10s ambient background motion videos directly into public/ for Next.js, React, Astro, and SaaS landing pages. Use when building or redesigning a website or web app that needs real bespoke imagery or ambient motion loops instead of placeholder boxes. Trigger with 'generate hero image', 'landing page visuals', 'create OG banner', or 'ambient background video'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -18759,6 +18855,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "minimax-h3",
+      "name": "minimax-h3",
+      "description": "Generate expressive voiced character acting and cinematic physics videos with MiniMax Hailuo H3 Max Turbo ($0.017/s with native audio, ~58s per $1), H3 Max ($0.034/s), and H3 ($0.034/s). Use when generating MiniMax Hailuo H3 or H3 Max Turbo text-to-video and image-to-video clips with native audio and prompt expansion control. Trigger with 'minimax h3', 'hailuo h3 max turbo', 'minimax video API', or 'h3-max-turbo'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "miro-ci-integration",
       "name": "miro-ci-integration",
       "description": "Design and implement repository-side Miro CI gates with schema-faithful fixtures, protected live-test handoffs, test-board isolation, and cleanup proof. Use when adding Miro checks to CI. Trigger with \"test Miro in CI\".",
@@ -19221,6 +19329,18 @@
       "version": "1.27.0",
       "category": "crypto",
       "parentPlugin": "whale-alert-monitor",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "nano-banana-3",
+      "name": "nano-banana-3",
+      "description": "Generate 1K/2K/4K photorealistic studio imagery and multi-reference geometry-locked image edits (up to 16 input images) using Google Nano Banana 3 (google/nano-banana-3/text-to-image and edit at $0.027/image). Use when generating 4K commercial photos, editing existing images with mask or multi-image references, or preserving product packaging and character faces across shots. Trigger with 'nano banana 3', '4K AI image edit', 'multi-reference image edit', or 'google/nano-banana-3'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -25899,6 +26019,18 @@
       "fallback_for_tools": []
     },
     {
+      "slug": "scenepond",
+      "name": "scenepond",
+      "description": "Generate pay-per-second voiced AI videos (Seedance 2.6, Kling 4.5 45s 9-grid, HappyWan 45s lip-sync, Gemini Omni Flash v1.2, MiniMax H3, FLUX 3, LTX-2.5) and 4K commercial images (Nano Banana 3, Seedream 5.5, GPT Image 2.6, Recraft v4.1) via the official scenepond CLI. Use when generating or editing AI videos, lip-sync clips, storyboards, or 4K product images. Trigger with 'scenepond video', 'scenepond image', 'pay-per-second video API', or 'generate voiced AI video'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
       "slug": "schedule-after-usage-reset",
       "name": "schedule-after-usage-reset",
       "description": "Schedule a task to run after the Claude usage limit resets. Use when the user says things like: schedule this after my usage resets, run this when my tokens refresh, queue this task for after the limit lifts, or any variation of wanting to defer a task until after a Claude usage/token limit reset. Finds the reset time from the Anthropic usage API and calls /schedule with that exact time. Trigger with phrases like \"schedule after my usage resets\" or \"run this when my limit lifts\".",
@@ -25929,6 +26061,18 @@
       "version": "1.0.0",
       "category": "productivity",
       "parentPlugin": "cli-power-skills",
+      "requires_env": [],
+      "requires_tools": [],
+      "fallback_for_env": [],
+      "fallback_for_tools": []
+    },
+    {
+      "slug": "seedance-2-6",
+      "name": "seedance-2-6",
+      "description": "Generate native voiced lip-sync AI videos, multi-character reference-to-video scenes, and cheap motion drafts using ByteDance Seedance 2.6 ($0.0824/s), Seedance 2.6 Flash (from $0.0162/s 480p and $0.0265/s 720p), and Seedance 2.0 Fast ($0.0103/s). Use when calling Seedance 2.6, Seedance 2.6 Flash, or Seedance 2.0 Fast for text-to-video, image-to-video, or multi-character reference-to-video with synchronized dialogue and foley. Trigger with 'seedance 2.6', 'seedance-2.6-flash', 'seedancevoiced video', or 'seedance reference to video'.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "parentPlugin": "scenepond",
       "requires_env": [],
       "requires_tools": [],
       "fallback_for_env": [],
@@ -31743,7 +31887,7 @@
       "fallback_for_tools": []
     }
   ],
-  "count": 2645,
+  "count": 2657,
   "categories": [
     "ai-agency",
     "ai-ml",

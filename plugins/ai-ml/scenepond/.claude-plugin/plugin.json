@@ -1,0 +1,27 @@
+{
+  "name": "scenepond",
+  "version": "0.2.2",
+  "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images.",
+  "author": {
+    "name": "Scenepond",
+    "email": "support@scenepond.ai",
+    "url": "https://open.scenepond.ai/en/cli"
+  },
+  "homepage": "https://open.scenepond.ai/en/cli",
+  "repository": "https://github.com/lingozhi/scenepond-mcp",
+  "license": "MIT",
+  "keywords": [
+    "ai-video",
+    "image-generation",
+    "landing-page",
+    "ecommerce",
+    "storyboard",
+    "seedance",
+    "kling",
+    "happywan",
+    "gemini-omni-flash",
+    "minimax-h3",
+    "mcp",
+    "cli"
+  ]
+}
