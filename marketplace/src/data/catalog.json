@@ -5,16 +5,16 @@
     "generator": "marketplace/scripts/sync-catalog.mjs"
   },
   "stats": {
-    "totalPlugins": 433,
-    "totalSkills": 2645,
+    "totalPlugins": 434,
+    "totalSkills": 2657,
     "totalCommands": 82,
-    "pluginsWithSkills": 399,
+    "pluginsWithSkills": 400,
     "byCategory": {
       "productivity": 28,
       "security": 29,
       "testing": 28,
       "ai-agency": 9,
-      "ai-ml": 36,
+      "ai-ml": 37,
       "mcp": 18,
       "packages": 5,
       "performance": 25,
@@ -11753,6 +11753,40 @@
         "name": "PatchLabs",
         "url": "https://patchlabs.dev",
         "email": "manraj@patchlabs.dev"
+      },
+      "type": "instruction-plugin"
+    },
+    {
+      "slug": "scenepond",
+      "name": "scenepond",
+      "displayName": "scenepond",
+      "description": "Generate pay-per-second voiced AI videos (Seedance 2.6, Kling 4.5 45s 9-grid, HappyWan 45s lip-sync, Gemini Omni Flash v1.2, MiniMax H3, FLUX 3, LTX-2.5) and 4K commercial images (Nano Banana 3, GPT Image 2.6, Seedream 5.5, Recraft v4.1) via the scenepond CLI with zero-cost dry-run validation.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "keywords": [
+        "ai-video",
+        "image-generation",
+        "landing-page",
+        "ecommerce",
+        "storyboard",
+        "seedance",
+        "kling",
+        "happywan",
+        "gemini-omni-flash",
+        "minimax-h3",
+        "mcp",
+        "cli"
+      ],
+      "hasSkills": true,
+      "skillCount": 12,
+      "commandCount": 0,
+      "installCommand": "/plugin install scenepond@claude-code-plugins-plus",
+      "sourcePath": "./plugins/ai-ml/scenepond",
+      "isFeatured": false,
+      "author": {
+        "name": "Scenepond",
+        "url": "https://open.scenepond.ai/en/cli",
+        "email": "support@scenepond.ai"
       },
       "type": "instruction-plugin"
     }

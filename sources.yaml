@@ -1619,6 +1619,44 @@ sources:
       - '.git/**'
       - '*.log'
 
+  # ============================================================
+  # Scenepond (Scenepond Multimodal Media CLI & Skills)
+  # https://github.com/lingozhi/scenepond-mcp
+  # ============================================================
+
+  - name: scenepond
+    description: Generate pay-per-second voiced AI videos (Seedance 2.6, Kling 4.5 45s 9-grid, HappyWan 45s lip-sync, Gemini Omni Flash v1.2, MiniMax H3, FLUX 3, LTX-2.5) and 4K commercial images (Nano Banana 3, GPT Image 2.6, Seedream 5.5, Recraft v4.1) via the scenepond CLI with zero-cost dry-run validation.
+    repo: lingozhi/scenepond-mcp
+    source_path: .
+    target_path: plugins/ai-ml/scenepond
+    author:
+      name: Scenepond
+      github: lingozhi
+      email: support@scenepond.ai
+    license: MIT
+    category: ai-ml
+    verified: false
+    include:
+      - '/.claude-plugin/plugin.json'
+      - '/skills/scenepond/SKILL.md'
+      - '/skills/landing-page-media-generator/SKILL.md'
+      - '/skills/ai-short-drama-director/SKILL.md'
+      - '/skills/ecommerce-sku-studio/SKILL.md'
+      - '/skills/seedance-2-6/SKILL.md'
+      - '/skills/kling-4-5/SKILL.md'
+      - '/skills/happywan-45s-lipsync/SKILL.md'
+      - '/skills/gemini-omni-flash-video/SKILL.md'
+      - '/skills/minimax-h3/SKILL.md'
+      - '/skills/flux-3-ltx-2-5-video/SKILL.md'
+      - '/skills/nano-banana-3/SKILL.md'
+      - '/skills/gpt-image-2-6-recraft-v4/SKILL.md'
+      - '/README.md'
+      - '/LICENSE'
+    exclude:
+      - 'node_modules/**'
+      - '.git/**'
+      - '*.log'
+
 # Sync configuration
 config:
   # Branch to sync from (default: main)

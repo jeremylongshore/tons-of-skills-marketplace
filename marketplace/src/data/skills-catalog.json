@@ -2012,6 +2012,33 @@
       "filePath": "plugins/business-tools/general-legal-assistant/skills/agreement-generator/SKILL.md"
     },
     {
+      "slug": "ai-short-drama-director",
+      "name": "ai-short-drama-director",
+      "description": "Turn novel chapters or short-drama scripts into 9:16 multi-shot storyboards, 2K character turnaround sheets, Seedance 2.0 Fast ($0.0103/s) motion drafts, Kling 4.5 3x3 9-grid action sequences ($0.0353/s), and Seedance 2.6 voiced dialogue episodes. Use when producing vertical 9:16 AI short dramas, motion comics, anime episodes, or multi-shot voiced narratives. Trigger with 'short drama pipeline', 'anime episode storyboard', 'multi-shot drama video', or 'comic to video'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>AI Short-Drama &amp; Motion-Comic Episode Director</h1>\n<h2>Overview</h2>\n<p>Cut episode production cost by 70-85% with a two-stage pipeline: screen camera blocking on Seedance 2.0 Fast ($0.0103/s, ~$0.05 per 5s draft), lock character sheets on Seedream 5.5 ($0.02/img), and render final scenes on Kling 4.5 3x3 9-grid ($0.0353/s) or Seedance 2.6 voiced video ($0.0162-$0.0265/s).</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Verify credentials via <code>npx -y scenepond auth status</code> or <code>npx -y scenepond auth login</code>.</li>\n<li>Decompose the script scene into structured shot beats:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond director --preset comic_storyboard --shots 6 --aspect-ratio 9:16 \\\n     --prompt &quot;Rainy rooftop confrontation: operative uncovers forged memory chip&quot;\n</code></pre>\n<ol>\n<li>Generate a consistent 2K character turnaround sheet with <code>bytedance/seedream/v5.5/text-to-image</code> ($0.02/img) or <code>google/nano-banana-3/text-to-image</code> ($0.027/img).</li>\n<li>Screen 2-3 motion blocking takes on <code>scenepond-js/seedance-2.0-fast/text-to-video</code> ($0.0103/s) before committing voiced dialogue shots to <code>scenepond-js/seedance-2.6-flash/reference-to-video</code> or 28-45s continuous action to <code>scenepond-ks/kling-v4.5-preview/image-to-video</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: Lock character identity and render voiced 9:16 dialogue cut</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond image --model bytedance/seedream/v5.5/text-to-image \\\n  --resolution 2K --aspect-ratio 9:16 --out ./ep01/refs \\\n  --prompt &quot;Character sheet, silver-haired cyber-operative in dark crimson trench coat, neutral grey studio backdrop&quot;\n\nnpx -y scenepond video --model scenepond-js/seedance-2.6-flash/reference-to-video \\\n  --image ./ep01/refs/lead.png --duration 6 --aspect-ratio 9:16 --out ./ep01/shots \\\n  --prompt &quot;9:16 rain close-up. @image1 steps forward and whispers in English: &#39;You forged the cipher key yourself.&#39; Rain foley.&quot;\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/ai-short-drama-director/SKILL.md"
+    },
+    {
       "slug": "alchemy-ci-integration",
       "name": "alchemy-ci-integration",
       "description": "Gate Alchemy integration changes with deterministic unit, contract, fork, secret, and negative-path checks. Use when adding Alchemy to CI or hardening an existing pipeline. Trigger with \"Alchemy CI\", \"Alchemy GitHub Actions\", or \"test Alchemy in CI\".",
@@ -23569,6 +23596,33 @@
       "filePath": "plugins/ai-agency/tonone/skills/echo-segment/SKILL.md"
     },
     {
+      "slug": "ecommerce-sku-studio",
+      "name": "ecommerce-sku-studio",
+      "description": "Transform white-background or phone-shot product photos into geometry-preserving 2K/4K commercial lifestyle scenes ($0.02-$0.027/img) and 5s-45s spoken lip-sync TikTok Shop / Reels / Amazon storefront videos ($0.0176/s). Use when retouching e-commerce SKU photos, swapping product backgrounds without warping logos, or batch-producing spoken UGC product videos. Trigger with 'ecommerce SKU video', 'TikTok Shop product ad', 'product background swap', or 'SKU lip-sync pitch'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>E-Commerce SKU Photo &amp; 45s Storefront Video Studio</h1>\n<h2>Overview</h2>\n<p>Turn raw white-background SKU photos into geometry-locked 2K/4K lifestyle scenes (Nano Banana 3 $0.027/img or Seedream 5.5 $0.02/img) and up to 45-second spoken English product reviews (HappyWan $0.0176/s, ~$0.82 total per finished 45s SKU video).</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Confirm CLI authentication via <code>npx -y scenepond auth status</code>.</li>\n<li>Pass the local white-background product image (<code>--image ./sku.png</code>); the CLI uploads it free of charge to <code>/v1/media/images</code> (<code>scenepond-input://</code>).</li>\n<li>Run geometry-locked scene replacement on <code>google/nano-banana-3/edit</code> ($0.027/img) explicitly instructing the prompt to keep packaging silhouette and printed typography 100% intact:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond image --model google/nano-banana-3/edit \\\n     --image ./sku.png --resolution 2K --aspect-ratio 9:16 --dry-run \\\n     --prompt &quot;Keep bottle geometry and label typography 100% unchanged on sunlit travertine counter&quot;\n</code></pre>\n<ol>\n<li>Animate the approved scene into a 5s macro orbit (<code>scenepond-js/seedance-2.6-flash/image-to-video</code>) or a 45s spoken creator review (<code>alibaba/happywan-jh/image-to-video</code>).</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: White-BG tumbler -&gt; 2K kitchen scene -&gt; 45s spoken review (~$0.82 total)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond image --model google/nano-banana-3/edit \\\n  --image ./tumbler.png --resolution 2K --aspect-ratio 9:16 --out ./sku-out \\\n  --prompt &quot;Keep matte-black tumbler silhouette and embossed logo 100% intact in barista hand, sunlit oak kitchen&quot;\n\nnpx -y scenepond run alibaba/happywan-jh/image-to-video \\\n  --params &#39;{&quot;image_url&quot;:&quot;./sku-out/scene.png&quot;,&quot;duration&quot;:45,&quot;aspect_ratio&quot;:&quot;9:16&quot;,&quot;resolution&quot;:&quot;720p&quot;}&#39; \\\n  --prompt &quot;Natural handheld 9:16 review with crisp English lip-sync: &#39;Locks espresso aroma for twelve hours and rinses clean in five seconds.&#39;&quot; \\\n  --out ./sku-out\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/ecommerce-sku-studio/SKILL.md"
+    },
+    {
       "slug": "elevenlabs-ci-integration",
       "name": "elevenlabs-ci-integration",
       "description": "Configure CI/CD pipelines for ElevenLabs with mocked unit tests and gated integration tests. Use when setting up GitHub Actions for TTS projects, configuring CI test strategies, or automating ElevenLabs integration validation without burning character quota on every PR. Trigger with \"elevenlabs CI\", \"elevenlabs GitHub Actions\", \"elevenlabs automated tests\", \"CI elevenlabs\", \"elevenlabs pipeline\".",
@@ -29871,6 +29925,33 @@
       "filePath": "plugins/ai-agency/tonone/skills/flux/SKILL.md"
     },
     {
+      "slug": "flux-3-ltx-2-5-video",
+      "name": "flux-3-ltx-2-5-video",
+      "description": "Generate stylized motion drafts, high-frame-rate 24-50 fps camera choreography, and ultra-low-cost $0.0096/s video clips using Black Forest Labs FLUX 3 Video Draft ($0.0408/s), Lightricks LTX-2.5 Fast/Pro ($0.0612-$0.0816/s), and Meta Muse Video 2 ($0.0096/s). Use when calling FLUX 3 Video, LTX-2.5 50fps camera-controlled video, Wan 3.0 Prime, MAGI-2, or ultra-cheap Muse Video 2 ($0.0096/s, ~104s per $1). Trigger with 'flux 3 video', 'ltx 2.5 video', 'muse video 2', or '50fps AI video API'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>FLUX 3 Video, LTX-2.5 (50fps) &amp; Muse Video 2 Skill</h1>\n<h2>Overview</h2>\n<p>Access specialized 2027 motion engines on one API key: <code>scenepond-ns/muse-video-2/*</code> ($0.0096/s, ~104s per $1), <code>blackforestlabs/flux-3/*/draft</code> ($0.0408/s, 5-20s with <code>generate_audio</code>), and <code>lightricks/ltx-2.5/*/{fast,pro}</code> ($0.0612-$0.0816/s, explicit <code>camera_motion</code> and <code>24/25/48/50 fps</code>).</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Query the exact model schema via <code>npx -y scenepond schema &lt;model_id&gt;</code> before passing model-specific fields.</li>\n<li>For <code>lightricks/ltx-2.5/text-to-video/fast</code>, use explicit <code>camera_motion</code> enums (<code>&quot;dolly_in&quot;</code>, <code>&quot;dolly_out&quot;</code>, <code>&quot;dolly_left&quot;</code>, <code>&quot;dolly_right&quot;</code>, <code>&quot;jib_up&quot;</code>, <code>&quot;jib_down&quot;</code>, <code>&quot;static&quot;</code>, <code>&quot;focus_shift&quot;</code>), <code>fps</code> (<code>24</code>, <code>25</code>, <code>48</code>, <code>50</code>), and even-integer <code>duration</code> (<code>6..20</code>).</li>\n<li>For <code>blackforestlabs/flux-3/text-to-video/draft</code>, pass <code>duration</code> (<code>5..20</code>), <code>aspect_ratio</code>, and <code>generate_audio</code> (<code>true</code>/<code>false</code>).</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: 8s 50fps dolly-in on LTX-2.5 Fast &amp; $0.048 B-roll on Muse Video 2</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run lightricks/ltx-2.5/text-to-video/fast \\\n  --params &#39;{&quot;aspect_ratio&quot;:&quot;16:9&quot;,&quot;duration&quot;:8,&quot;fps&quot;:50,&quot;camera_motion&quot;:&quot;dolly_in&quot;}&#39; \\\n  --prompt &quot;Macro clockwork tourbillon gears spinning in warm studio rim lighting&quot; --dry-run\n\nnpx -y scenepond run scenepond-ns/muse-video-2/text-to-video \\\n  --params &#39;{&quot;aspect_ratio&quot;:&quot;9:16&quot;,&quot;duration&quot;:5}&#39; \\\n  --prompt &quot;Timelapse clouds racing above alpine ridge at sunrise&quot; --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/flux-3-ltx-2-5-video/SKILL.md"
+    },
+    {
       "slug": "flux-health",
       "name": "flux-health",
       "description": "Data quality and pipeline health check — freshness, schema drift, null rates, orphaned records, pipeline status. Use when asked about \"data quality check\", \"pipeline health\", \"is our data fresh\", or \"schema drift\".",
@@ -32187,6 +32268,33 @@
       "filePath": "plugins/ai-ml/jeremy-gcp-starter-examples/skills/gcp-examples-expert/SKILL.md"
     },
     {
+      "slug": "gemini-omni-flash-video",
+      "name": "gemini-omni-flash-video",
+      "description": "Migrate deprecated Veo 3.1 Preview endpoints and high-cost Vertex AI video workloads to Google Gemini Omni Flash v1.2 ($0.0232/s, up to 4K, optional audio) and v1.1 ($0.0204/s) across text-to-video, image-to-video, and reference-to-video. Use when calling Google Gemini Omni Flash v1.2 or migrating broken Veo 3.1 preview video integrations to pay-per-second POST /v1/tasks without GCP Vertex quotas or monthly Flow credit tiers. Trigger with 'gemini omni flash video', 'veo 3.1 migration', 'google video API', or 'gemini-omni-flash/v1.2'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Google Gemini Omni Flash v1.2 Video &amp; Veo Migration Skill</h1>\n<h2>Overview</h2>\n<p>Call <code>google/gemini-omni-flash/v1.2/{text-to-video,image-to-video,reference-to-video}</code> from $0.0232/s (~43s per $1) and <code>v1.1</code> from $0.0204/s on Scenepond <code>/v1/tasks</code> — replacing retired Veo 3.1 preview IDs and $19.99-$199.99/mo Flow credit plans.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Check the live schema for <code>google/gemini-omni-flash/v1.2/text-to-video</code>:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond schema google/gemini-omni-flash/v1.2/text-to-video\n</code></pre>\n<ol>\n<li>Note live field names: audio toggle on Gemini Omni Flash v1.2 is <code>audio: true</code> (boolean), <code>duration</code> accepts <code>3..15</code> seconds, <code>aspect_ratio</code> accepts <code>&quot;16:9&quot;</code> or <code>&quot;9:16&quot;</code>, and <code>resolution</code> supports <code>&quot;360p&quot;</code>, <code>&quot;720p&quot;</code>, <code>&quot;1080p&quot;</code>, and <code>&quot;4k&quot;</code>.</li>\n<li>Validate payload with <code>--dry-run</code> at $0.00 before dispatching production renders.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: Render a 5s 720p voiced clip on Gemini Omni Flash v1.2 (~$0.116)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run google/gemini-omni-flash/v1.2/text-to-video \\\n  --params &#39;{&quot;resolution&quot;:&quot;720p&quot;,&quot;aspect_ratio&quot;:&quot;16:9&quot;,&quot;duration&quot;:5,&quot;audio&quot;:true}&#39; \\\n  --prompt &quot;Aerial coastal highway tracking shot at golden hour, ocean surf crashing against basalt cliffs below&quot; \\\n  --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/gemini-omni-flash-video/SKILL.md"
+    },
+    {
       "slug": "generate-doc-template",
       "name": "generate-doc-template",
       "description": "Generates on-brand document and deck templates — letterhead, slide, and one-pager — as SVG from the active brand profile, with editable title, subtitle, and body zones. Vector output needs no account, key, or network. Use when a user asks for a letterhead, a slide or deck master, or a branded one-pager. Trigger with \"make a letterhead\", \"branded slide\", or \"/brand-make letterhead\".",
@@ -33150,6 +33258,33 @@
         "description": "Build, evaluate, deploy, publish, and migrate Google ADK applications with Google's maintained agents-cli workflow for Agent Runtime, Cloud Run, GKE, and Gemini Enterprise."
       },
       "filePath": "plugins/productivity/004-jeremy-google-cloud-agent-sdk/skills/google-cloud-agent-sdk-master/SKILL.md"
+    },
+    {
+      "slug": "gpt-image-2-6-recraft-v4",
+      "name": "gpt-image-2-6-recraft-v4",
+      "description": "Generate typography-accurate posters, UI mockups, transparent-background assets, and ultra-cheap $0.0048 illustrations using OpenAI GPT Image 2.6 ($0.02/img), Seedream 5.5 ($0.02/img), Grok Imagine v2.0 ($0.0272/img), Meta Muse Image ($0.0068/img), and Recraft v4.1 Flash ($0.0048/img, ~210 images per $1). Use when generating text-heavy posters, transparent PNG stickers/icons, high-volume thumbnail batches (~210 images per $1), or comparing 2027 image APIs. Trigger with 'gpt image 2.6', 'recraft v4.1', 'seedream 5.5', 'grok imagine 2.0', or 'transparent PNG AI image'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>GPT Image 2.6, Seedream 5.5, Grok Imagine 2.0 &amp; Recraft v4.1 Skill</h1>\n<h2>Overview</h2>\n<p>Choose the optimal 2027 image engine per task on one Scenepond balance: <code>recraft/v4.1/flash/text-to-image</code> ($0.0048/img, ~210 images/$1), <code>meta/muse-image/text-to-image</code> ($0.0068/img), <code>openai/gpt-image-2.6/{flare,sunburst}/*</code> ($0.02/img with <code>background: &quot;transparent&quot;</code>), <code>bytedance/seedream/v5.5/*</code> ($0.02/img), and <code>xai/grok-imagine-image/v2.0/*</code> ($0.0272/img).</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to confirm model-specific fields (<code>background: &quot;transparent&quot;</code> on GPT Image 2.6 &amp; Seedream 5.5; RGB <code>background_color</code> on Recraft v4.1 Flash; ultra-wide <code>20:9</code> / <code>19.5:9</code> aspect ratios on Grok Imagine v2.0).</li>\n<li>Use <code>recraft/v4.1/flash/text-to-image</code> ($0.0048/img) for high-volume blog/catalog illustrations and <code>openai/gpt-image-2.6/flare/text-to-image</code> ($0.02/img) when exact multi-line embedded typography or transparent alpha channels are required.</li>\n<li>Validate batch payloads at $0.00 with <code>--dry-run</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: Transparent UI sticker on GPT Image 2.6 ($0.02) &amp; batch cover on Recraft v4.1 ($0.0048)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run openai/gpt-image-2.6/flare/text-to-image \\\n  --params &#39;{&quot;aspect_ratio&quot;:&quot;1:1&quot;,&quot;background&quot;:&quot;transparent&quot;,&quot;complexity&quot;:&quot;high&quot;}&#39; \\\n  --prompt &quot;Isometric brushed-titanium API gateway cube icon with crisp &#39;v1&#39; badge, transparent background&quot; \\\n  --out ./outputs\n\nnpx -y scenepond run recraft/v4.1/flash/text-to-image \\\n  --params &#39;{&quot;background_color&quot;:{&quot;r&quot;:15,&quot;g&quot;:23,&quot;b&quot;:42}}&#39; \\\n  --prompt &quot;Clean editorial vector illustration of autonomous coding agents routing video frames&quot; \\\n  --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/gpt-image-2-6-recraft-v4/SKILL.md"
     },
     {
       "slug": "grammarly-access-readiness",
@@ -34501,6 +34636,33 @@
         "description": "Implement standardized error handling with proper HTTP status codes"
       },
       "filePath": "plugins/api-development/api-error-handler/skills/handling-api-errors/SKILL.md"
+    },
+    {
+      "slug": "happywan-45s-lipsync",
+      "name": "happywan-45s-lipsync",
+      "description": "Generate up to 45-second continuous spoken lip-sync product pitches, founder explainers, and character monologues using HappyWan JH ($0.0176/s, ~$0.79 per 45s video) and HappyWan Prime JH ($0.0235/s). Use when producing long-take talking-head videos, 15-45s spoken UGC ads, avatar explainers, or HeyGen/Synthesia replacements without monthly seat fees. Trigger with 'happywan 45s', '45s lip-sync video', 'spoken avatar API', or 'long-take talking video'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>HappyWan 45-Second Continuous Lip-Sync Video Skill</h1>\n<h2>Overview</h2>\n<p>Replace $29-$99/mo expiring avatar subscriptions with <code>alibaba/happywan-jh/image-to-video</code> ($0.0176/s — ~$0.79 for an entire 45-second uninterrupted spoken monologue) and <code>alibaba/happywan-prime-jh/*</code> ($0.0235/s) on POST <code>/v1/tasks</code>.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Inspect live HappyWan parameters (<code>duration</code> <code>4..45</code>, <code>resolution</code> <code>&quot;480p&quot; | &quot;720p&quot; | &quot;1080p&quot;</code>, <code>aspect_ratio</code> <code>&quot;9:16&quot; | &quot;16:9&quot; | &quot;1:1&quot;</code>):</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond schema alibaba/happywan-jh/image-to-video\n</code></pre>\n<ol>\n<li>Provide a clean presenter or presenter-holding-SKU keyframe via <code>image_url</code> (local files upload automatically to <code>scenepond-input://</code>).</li>\n<li>Place the exact spoken script inside quotation marks in <code>prompt</code> (~95-110 English words fits a natural 45-second cadence) alongside room acoustics cues.</li>\n<li>Preview with <code>--dry-run</code>, submit, and poll <code>task_id</code> via <code>npx -y scenepond task &lt;task_id&gt; --wait 180 --out ./outputs</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: 45s 9:16 spoken English product pitch (~$0.792 total)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run alibaba/happywan-jh/image-to-video \\\n  --params &#39;{&quot;image_url&quot;:&quot;./presenter-sku.png&quot;,&quot;duration&quot;:45,&quot;aspect_ratio&quot;:&quot;9:16&quot;,&quot;resolution&quot;:&quot;720p&quot;}&#39; \\\n  --prompt &quot;Natural handheld 9:16 review with crisp synchronized English lip-sync and warm kitchen acoustics. Creator speaks clearly: &#39;Stop letting iced espresso water down on your commute. This ceramic-lined tumbler locks aroma for twelve hours without metallic aftertaste and rinses clean in five seconds.&#39;&quot; \\\n  --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/happywan-45s-lipsync/SKILL.md"
     },
     {
       "slug": "helm",
@@ -40780,6 +40942,33 @@
       "filePath": "plugins/saas-packs/klaviyo-pack/skills/klaviyo-webhooks-events/SKILL.md"
     },
     {
+      "slug": "kling-4-5",
+      "name": "kling-4-5",
+      "description": "Render 3-45s continuous single-pass cinema and 3x3 9-grid multi-shot storyboard action videos with Kling 4.5 Preview (scenepond-ks/kling-v4.5-preview/text-to-video and image-to-video at $0.0353/s 480p). Use when generating Kling 4.5 Preview videos, 15-45s continuous action sequences, or animating a borderless 3x3 9-grid storyboard contact sheet in one pass. Trigger with 'kling 4.5', 'kling-v4.5-preview', '3x3 storyboard video', or '45s multi-shot action'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Kling 4.5 Preview 3-45s &amp; 3x3 Storyboard Video Skill</h1>\n<h2>Overview</h2>\n<p>Render 3 to 45 seconds of continuous multi-shot cinema on <code>scenepond-ks/kling-v4.5-preview/image-to-video</code> and <code>text-to-video</code> starting at $0.0353/s (<code>480p</code>, ~$0.99 for a 28s 9-shot sequence) with native combat/ambient audio.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Inspect the live Kling 4.5 schema first:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond schema scenepond-ks/kling-v4.5-preview/image-to-video\n</code></pre>\n<ol>\n<li>IMPORTANT schema invariant: do NOT pass <code>aspect_ratio</code> to <code>scenepond-ks/kling-v4.5-preview/image-to-video</code>; output aspect ratio is inherited natively from the <code>16:9</code> or <code>9:16</code> <code>image_url</code> storyboard sheet (<code>duration</code>: <code>3..45</code>, <code>resolution</code>: <code>&quot;480p&quot;</code> or <code>&quot;1080p&quot;</code>, <code>remove_watermark</code>: <code>true</code>).</li>\n<li>For multi-shot 28-45s sequences, supply a borderless <code>3x3</code> (9-panel) in-motion storyboard as <code>image_url</code> and write a 3-5 chapter continuous physical cause-and-effect story-flow prompt rather than isolated <code>#01 cut</code> cards.</li>\n<li>Run <code>480p</code> first to verify motion continuity before upgrading to <code>1080p</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: 28s 3x3 9-grid multi-shot rooftop pursuit (~$0.99 at 480p)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run scenepond-ks/kling-v4.5-preview/image-to-video \\\n  --params &#39;{&quot;image_url&quot;:&quot;./rooftop-3x3-grid.png&quot;,&quot;duration&quot;:28,&quot;resolution&quot;:&quot;480p&quot;,&quot;remove_watermark&quot;:true}&#39; \\\n  --prompt &quot;Chapter 1 (0-9s): Mid-leap 1.5m above wet rooftop gap, courier slams boots onto steel and slides under piping in one unbroken tracking take. Chapter 2 (9-19s): Carrying slide momentum, courier pivots 180 degrees as spotlight sweeps rain mist. Chapter 3 (19-28s): Camera whip-tilts down neon canyon as courier sprints off-frame.&quot; \\\n  --dry-run\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/kling-4-5/SKILL.md"
+    },
+    {
       "slug": "klingai-async-workflows",
       "name": "klingai-async-workflows",
       "description": "Build async video generation workflows with Kling AI using queues, state machines, and event-driven patterns. Trigger with phrases like 'klingai async', 'kling ai workflow', 'klingai pipeline', 'async video generation'.",
@@ -41708,6 +41897,33 @@
         "description": "Kling AI skill pack - 30 skills for AI video generation, image-to-video, text-to-video, and production workflows"
       },
       "filePath": "plugins/saas-packs/klingai-pack/skills/klingai-webhook-config/SKILL.md"
+    },
+    {
+      "slug": "landing-page-media-generator",
+      "name": "landing-page-media-generator",
+      "description": "Generate production 2K/4K hero visuals, feature bento cards, Open Graph social banners, and 5-10s ambient background motion videos directly into public/ for Next.js, React, Astro, and SaaS landing pages. Use when building or redesigning a website or web app that needs real bespoke imagery or ambient motion loops instead of placeholder boxes. Trigger with 'generate hero image', 'landing page visuals', 'create OG banner', or 'ambient background video'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Landing Page &amp; Web App Media Generator</h1>\n<h2>Overview</h2>\n<p>Generate palette-matched 2K/4K hero artwork, bento feature renders, 16:9 Open Graph cards, and subtle ambient video loops directly into a frontend project public/ directory via <code>npx -y scenepond</code>.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Check authentication with <code>npx -y scenepond auth status</code> (or sign in via <code>npx -y scenepond auth login</code>).</li>\n<li>Inspect the frontend repository CSS tokens or Tailwind palette so prompt lighting, surface materials, and negative space match typography contrast.</li>\n<li>Validate the image request at $0.00 using <code>--dry-run</code>, then render 2K/4K assets into <code>./public/media</code>:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond image --model google/nano-banana-3/text-to-image \\\n     --prompt &quot;Dark-slate architectural studio render, emerald glass prism refracting soft caustic light on matte stone, clean left negative space&quot; \\\n     --resolution 2K --aspect-ratio 16:9 --dry-run\n</code></pre>\n<ol>\n<li>Animate the approved hero still into a seamless 5s ambient loop using <code>scenepond-js/seedance-2.0-fast/image-to-video</code> ($0.0103/s) or <code>scenepond-js/seedance-2.6-flash/image-to-video</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: Render a 2K SaaS hero banner and animate a 5s ambient loop</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond image --model google/nano-banana-3/text-to-image \\\n  --prompt &quot;Minimalist obsidian studio desk with warm brass rim light and negative space on left third&quot; \\\n  --resolution 2K --aspect-ratio 16:9 --out ./public/media\n\nnpx -y scenepond video --model scenepond-js/seedance-2.0-fast/image-to-video \\\n  --first-frame ./public/media/hero.png \\\n  --prompt &quot;Subtle slow caustic light drift across matte obsidian surface, locked tripod frame&quot; \\\n  --duration 5 --aspect-ratio 16:9 --out ./public/media\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/landing-page-media-generator/SKILL.md"
     },
     {
       "slug": "langchain-ci-integration",
@@ -48846,6 +49062,33 @@
       "filePath": "plugins/saas-packs/mindtickle-pack/skills/mindtickle-webhooks-events/SKILL.md"
     },
     {
+      "slug": "minimax-h3",
+      "name": "minimax-h3",
+      "description": "Generate expressive voiced character acting and cinematic physics videos with MiniMax Hailuo H3 Max Turbo ($0.017/s with native audio, ~58s per $1), H3 Max ($0.034/s), and H3 ($0.034/s). Use when generating MiniMax Hailuo H3 or H3 Max Turbo text-to-video and image-to-video clips with native audio and prompt expansion control. Trigger with 'minimax h3', 'hailuo h3 max turbo', 'minimax video API', or 'h3-max-turbo'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>MiniMax H3 &amp; H3 Max Turbo Voiced Video Skill</h1>\n<h2>Overview</h2>\n<p>Render high-expressivity character performance and fluid camera motion with native audio on <code>minimax/h3-max-turbo/{text-to-video,image-to-video}</code> at $0.017/s (~58s per $1) and <code>minimax/h3-max/*</code> at $0.034/s.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Inspect live MiniMax H3 Max Turbo constraints:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond schema minimax/h3-max-turbo/text-to-video\n</code></pre>\n<ol>\n<li>Supported parameters include <code>prompt</code> (up to 50,000 chars), <code>aspect_ratio</code> (<code>&quot;21:9&quot;</code>, <code>&quot;16:9&quot;</code>, <code>&quot;4:3&quot;</code>, <code>&quot;1:1&quot;</code>, <code>&quot;3:4&quot;</code>, <code>&quot;9:16&quot;</code>), <code>duration</code> (<code>0.92..15</code> seconds, default <code>5</code>), and <code>prompt_expansion_mode</code> (<code>&quot;balanced&quot;</code>, <code>&quot;quality&quot;</code>, or <code>&quot;disabled&quot;</code>).</li>\n<li>Set <code>prompt_expansion_mode: &quot;disabled&quot;</code> when supplying camera-locked directorial prompts so camera movement executes verbatim.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: 6s cinematic widescreen 21:9 shot on MiniMax H3 Max Turbo (~$0.102)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run minimax/h3-max-turbo/text-to-video \\\n  --params &#39;{&quot;aspect_ratio&quot;:&quot;21:9&quot;,&quot;duration&quot;:6,&quot;prompt_expansion_mode&quot;:&quot;balanced&quot;}&#39; \\\n  --prompt &quot;21:9 anamorphic close-up of a jazz trumpeter under smoky amber stage spotlight, brass notes echoing across club&quot; \\\n  --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/minimax-h3/SKILL.md"
+    },
+    {
       "slug": "miro-ci-integration",
       "name": "miro-ci-integration",
       "description": "Design and implement repository-side Miro CI gates with schema-faithful fixtures, protected live-test handoffs, test-board isolation, and cleanup proof. Use when adding Miro checks to CI. Trigger with \"test Miro in CI\".",
@@ -50081,6 +50324,33 @@
         "description": "Monitor large crypto transactions and whale wallet movements in real-time"
       },
       "filePath": "plugins/crypto/whale-alert-monitor/skills/monitoring-whale-activity/SKILL.md"
+    },
+    {
+      "slug": "nano-banana-3",
+      "name": "nano-banana-3",
+      "description": "Generate 1K/2K/4K photorealistic studio imagery and multi-reference geometry-locked image edits (up to 16 input images) using Google Nano Banana 3 (google/nano-banana-3/text-to-image and edit at $0.027/image). Use when generating 4K commercial photos, editing existing images with mask or multi-image references, or preserving product packaging and character faces across shots. Trigger with 'nano banana 3', '4K AI image edit', 'multi-reference image edit', or 'google/nano-banana-3'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Google Nano Banana 3 4K Image &amp; Multi-Ref Edit Skill</h1>\n<h2>Overview</h2>\n<p>Render crisp 1K/2K/4K commercial photography and multi-reference edits (1 to 16 reference images plus optional <code>mask_url</code>) on <code>google/nano-banana-3/text-to-image</code> and <code>google/nano-banana-3/edit</code> starting at $0.027/image (~37 images per $1).</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Inspect live parameters with <code>npx -y scenepond schema google/nano-banana-3/edit</code>.</li>\n<li>Pass 1-16 reference images (<code>--image ./ref1.png</code> in CLI or <code>image_urls: [...]</code> in <code>/v1/tasks</code>), optional <code>mask_url</code>, <code>aspect_ratio</code> (<code>&quot;1:1&quot;</code>, <code>&quot;16:9&quot;</code>, <code>&quot;9:16&quot;</code>, <code>&quot;21:9&quot;</code>, <code>&quot;4:5&quot;</code>, <code>&quot;auto&quot;</code>), and <code>output_format</code> (<code>&quot;png&quot;</code>, <code>&quot;jpeg&quot;</code>, <code>&quot;webp&quot;</code>).</li>\n<li>Preview with <code>--dry-run</code> before running batch edits and archive outputs locally via <code>--out</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: Multi-reference product + scene composite in PNG ($0.027)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond image --model google/nano-banana-3/edit \\\n  --image ./bottle.png --resolution 2K --aspect-ratio 4:5 --out ./outputs \\\n  --prompt &quot;Place exact glass serum bottle on wet slate beside white orchid, keep printed serif typography 100% sharp&quot;\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/nano-banana-3/SKILL.md"
     },
     {
       "slug": "navan-ci-integration",
@@ -67647,6 +67917,33 @@
       "filePath": "plugins/crypto/market-movers-scanner/skills/scanning-market-movers/SKILL.md"
     },
     {
+      "slug": "scenepond",
+      "name": "scenepond",
+      "description": "Generate pay-per-second voiced AI videos (Seedance 2.6, Kling 4.5 45s 9-grid, HappyWan 45s lip-sync, Gemini Omni Flash v1.2, MiniMax H3, FLUX 3, LTX-2.5) and 4K commercial images (Nano Banana 3, Seedream 5.5, GPT Image 2.6, Recraft v4.1) via the official scenepond CLI. Use when generating or editing AI videos, lip-sync clips, storyboards, or 4K product images. Trigger with 'scenepond video', 'scenepond image', 'pay-per-second video API', or 'generate voiced AI video'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Scenepond Multimodal CLI &amp; Pay-Per-Second Media Engine</h1>\n<h2>Overview</h2>\n<p>Route 110+ live AI video, 4K image, and language endpoints through https://open.scenepond.ai/v1 with a $1 non-expiring minimum and $0 failed-task protection (error.charged: false). Every CLI command emits pure JSON on stdout and human progress logs on stderr.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Check CLI sign-in status before submitting paid generation tasks:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond auth status\n</code></pre>\n<p>Run <code>npx -y scenepond auth login</code> (or export <code>SCENEPOND_API_KEY</code>) when <code>authenticated</code> is <code>false</code>.</p>\n<ol>\n<li>Query live models and inspect exact JSON Schema fields (free, zero credentials required):</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond models &quot;seedance&quot; --recommended\n   npx -y scenepond schema scenepond-js/seedance-2.6-flash/text-to-video\n</code></pre>\n<ol>\n<li>Preview normalized payload and unit cost at $0.00 using <code>--dry-run</code>:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond video --model scenepond-js/seedance-2.6-flash/text-to-video \\\n     --prompt &quot;Rain-misted neon alley dolly-in with spoken dialogue&quot; --duration 5 --dry-run\n</code></pre>\n<ol>\n<li>Execute generation with <code>--out ./outputs</code> so MP4 and PNG artifacts archive locally before the 14-day cloud retention window expires.</li>\n<li>Resume polling any <code>in_progress</code> task free of charge via <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code> instead of re-submitting <code>POST /v1/tasks</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example 1: Screen motion at $0.0103/s then render voiced Seedance 2.6 cut ($0.0162/s+)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond video --model scenepond-js/seedance-2.0-fast/text-to-video \\\n  --prompt &quot;Handheld 9:16 tracking shot of courier vaulting rooftop vent in rain&quot; \\\n  --aspect-ratio 9:16 --duration 5 --out ./outputs\n\nnpx -y scenepond video --model scenepond-js/seedance-2.6-flash/text-to-video \\\n  --prompt &quot;Close-up inside freight elevator, courier whispers in English: &#39;Check sector seven now.&#39; Rain thunder.&quot; \\\n  --aspect-ratio 9:16 --duration 6 --out ./outputs\n</code></pre>\n<h3>Example 2: 2K SKU scene swap ($0.027/img) + 45s HappyWan lip-sync ($0.0176/s)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond image --model google/nano-banana-3/edit \\\n  --image ./sku.png --resolution 2K --aspect-ratio 9:16 --out ./outputs \\\n  --prompt &quot;Keep product geometry and printed label 100% intact on sunlit oak counter&quot;\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/scenepond/SKILL.md"
+    },
+    {
       "slug": "schedule-after-usage-reset",
       "name": "schedule-after-usage-reset",
       "description": "Schedule a task to run after the Claude usage limit resets. Use when the user says things like: schedule this after my usage resets, run this when my tokens refresh, queue this task for after the limit lifts, or any variation of wanting to defer a task until after a Claude usage/token limit reset. Finds the reset time from the Anthropic usage API and calls /schedule with that exact time. Trigger with phrases like \"schedule after my usage resets\" or \"run this when my limit lifts\".",
@@ -67740,6 +68037,33 @@
         "description": "Agentic CLI tool skills for Claude Code — 7 domain-grouped skills covering 26 CLI tools"
       },
       "filePath": "plugins/productivity/cli-power-skills/skills/security-scanning/SKILL.md"
+    },
+    {
+      "slug": "seedance-2-6",
+      "name": "seedance-2-6",
+      "description": "Generate native voiced lip-sync AI videos, multi-character reference-to-video scenes, and cheap motion drafts using ByteDance Seedance 2.6 ($0.0824/s), Seedance 2.6 Flash (from $0.0162/s 480p and $0.0265/s 720p), and Seedance 2.0 Fast ($0.0103/s). Use when calling Seedance 2.6, Seedance 2.6 Flash, or Seedance 2.0 Fast for text-to-video, image-to-video, or multi-character reference-to-video with synchronized dialogue and foley. Trigger with 'seedance 2.6', 'seedance-2.6-flash', 'seedancevoiced video', or 'seedance reference to video'.",
+      "allowedTools": [
+        "Bash(npx:*)"
+      ],
+      "compatibleWith": [],
+      "visibility": {
+        "requires_env": [],
+        "requires_tools": [],
+        "fallback_for_env": [],
+        "fallback_for_tools": []
+      },
+      "version": "0.2.2",
+      "author": "Scenepond <support@scenepond.ai>",
+      "license": "MIT",
+      "content": "<h1>Seedance 2.6 &amp; 2.6 Flash Voiced AI Video Skill</h1>\n<h2>Overview</h2>\n<p>Call ByteDance Seedance 2.6 (<code>scenepond-js/seedance-2.6/*</code> from $0.0824/s), Seedance 2.6 Flash (<code>scenepond-js/seedance-2.6-flash/*</code> from $0.0162/s at 480p and $0.0265/s at 720p), and Seedance 2.0 Fast (<code>scenepond-js/seedance-2.0-fast/*</code> from $0.0103/s) on POST <code>/v1/tasks</code> with native dialogue lip-sync and environmental foley.</p>\n<h2>Prerequisites</h2>\n<ul>\n<li>Node.js 20+ (<code>npx -y scenepond</code> runs with zero global install)</li>\n<li>Scenepond credentials via 1-click encrypted browser login (<code>npx -y scenepond auth login</code>) or <code>SCENEPOND_API_KEY</code> from <code>https://open.scenepond.ai/en/keys?utm_source=agent_skill</code></li>\n</ul>\n<h2>Instructions</h2>\n<ol>\n<li>Inspect live parameters and allowed resolutions (<code>480p</code>, <code>720p</code>, <code>1080p</code>) before submitting:</li>\n</ol>\n<pre data-lang=\"bash\"><code>\n   npx -y scenepond schema scenepond-js/seedance-2.6-flash/text-to-video\n</code></pre>\n<ol>\n<li>Keep <code>reference-to-video</code> (<code>scenepond-js/seedance-2.6-flash/reference-to-video</code>) within a single continuous physical space (<code>duration</code> 4-30s) and declare character left/center/right baseline coordinates to prevent character cloning.</li>\n<li>Validate at $0.00 with <code>--dry-run</code>, starting at <code>480p</code> ($0.0162/s, ~$0.08 per 5s clip) to verify camera speed difference and lip-sync timing before rendering <code>720p</code> or <code>1080p</code>.</li>\n<li>Poll any <code>in_progress</code> task via <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n</ol>\n<h2>Output</h2>\n<p>Commands emit pure JSON on <code>stdout</code>:</p>\n<ul>\n<li><code>task_id</code> (<code>string</code>): asynchronous task identifier on <code>POST /v1/tasks</code></li>\n<li><code>status</code> (<code>&quot;succeeded&quot; | &quot;in_progress&quot; | &quot;failed&quot;</code>): lifecycle state</li>\n<li><code>artifacts</code> (<code>Array&lt;{ url: string, local_path?: string }&gt;</code>): generated MP4 or PNG media</li>\n<li><code>error.charged</code> (<code>boolean</code>): automatic <code>$0</code> settlement guarantee (<code>false</code>) whenever an upstream task fails</li>\n</ul>\n<h2>Error Handling</h2>\n<ul>\n<li><strong>HTTP 400 (<code>invalid_parameters</code>)</strong>: Run <code>npx -y scenepond schema &lt;model_id&gt;</code> to verify exact allowed resolutions, durations, and parameter names.</li>\n<li><strong>HTTP 401 (<code>unauthorized</code>)</strong>: Run <code>npx -y scenepond auth login</code> or set <code>SCENEPOND_API_KEY</code>.</li>\n<li><strong>Poll timeout while <code>in_progress</code></strong>: Never re-run <code>video</code>, <code>image</code>, or <code>run</code> (which creates a second billable task). Poll free of charge with <code>npx -y scenepond task &lt;task_id&gt; --wait 120 --out ./outputs</code>.</li>\n<li><strong>Task <code>failed</code></strong>: Confirm <code>error.charged === false</code> (<code>$0</code> deducted) before adjusting parameters.</li>\n</ul>\n<h2>Examples</h2>\n<h3>Example: 480p voiced dialogue verification ($0.097) -&gt; 720p production cut ($0.159)</h3>\n<pre data-lang=\"bash\"><code>\nnpx -y scenepond run scenepond-js/seedance-2.6-flash/text-to-video \\\n  --params &#39;{&quot;resolution&quot;:&quot;480p&quot;,&quot;aspect_ratio&quot;:&quot;16:9&quot;,&quot;duration&quot;:6}&#39; \\\n  --prompt &quot;Rain-streaked freight elevator close-up. Engineer speaks in crisp English: &#39;Both voice and foley rendered in one pass.&#39; Heavy cable hum.&quot; \\\n  --out ./outputs\n\nnpx -y scenepond run scenepond-js/seedance-2.6-flash/image-to-video \\\n  --params &#39;{&quot;image_url&quot;:&quot;./keyframe.png&quot;,&quot;resolution&quot;:&quot;720p&quot;,&quot;aspect_ratio&quot;:&quot;9:16&quot;,&quot;duration&quot;:6}&#39; \\\n  --prompt &quot;Rapid whip-pan tracking courier sprinting past foreground neon awning blur&quot; --out ./outputs\n</code></pre>\n<h2>Resources</h2>\n<ul>\n<li>Live Per-Second &amp; Per-Image Pricing JSON: <code>https://open.scenepond.ai/en/benchmarks/ai-video-api-pricing.json</code></li>\n<li>Agent CLI &amp; Progressive MCP Hub: <code>https://open.scenepond.ai/en/cli</code></li>\n<li>OpenAPI 3.1 Specification: <code>https://open.scenepond.ai/openapi.json</code></li>\n<li>B2B Production Boilerplates: <code>https://github.com/lingozhi/scenepond-b2b-boilerplates</code></li>\n</ul>",
+      "parentPlugin": {
+        "name": "scenepond",
+        "category": "ai-ml",
+        "path": "plugins/ai-ml/scenepond",
+        "version": "0.2.2",
+        "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K images."
+      },
+      "filePath": "plugins/ai-ml/scenepond/skills/seedance-2-6/SKILL.md"
     },
     {
       "slug": "sentry-advanced-troubleshooting",
@@ -83161,7 +83485,7 @@
       "filePath": "plugins/skill-enhancers/zero-tech-debt/skills/zero-tech-debt/SKILL.md"
     }
   ],
-  "count": 2645,
+  "count": 2657,
   "categories": [
     "ai-agency",
     "ai-ml",

@@ -1069,6 +1069,28 @@
         "references.md": "sha256:fdfa14f5028a71bc05c9c91d2517ed0a2c2e8c3d1764b1781657c8ddef1cb6b4"
       }
     },
+    "scenepond": {
+      "repo": "lingozhi/scenepond-mcp",
+      "resolved_ref": "167947d20ba761fd65273c9e5aa6f8dc0b4e92f4",
+      "locked_at": "2027-01-02T17:18:49.222Z",
+      "files": {
+        ".claude-plugin/plugin.json": "sha256:122ae937c78d9bb667f01fce44961648ec851d60b4995299d96cd0db70c01a98",
+        "LICENSE": "sha256:1ffe1e5df938dea387bd837999419807409fae3b2fedbfa365762090cc3d49b6",
+        "README.md": "sha256:75ce46fc1e052f074a1b8f3f959da95d6456f4e9b35df9bd75cbc0845e8e48e6",
+        "skills/ai-short-drama-director/SKILL.md": "sha256:6548a70b66b5285898df9de3cfc4e7111b70a1ea4b5fdfa3253e7fbe8622c875",
+        "skills/ecommerce-sku-studio/SKILL.md": "sha256:a58c23b50a22dbcdd7369dd377f03751995216a21ee526213515fadc81fef051",
+        "skills/flux-3-ltx-2-5-video/SKILL.md": "sha256:ff71eb34016c34f49d5ed7b8ee55adcfc4b4354d4f021c93a41cc1dafd9b173a",
+        "skills/gemini-omni-flash-video/SKILL.md": "sha256:19b89f516aef42ff4647e3aa7d7f36bf07f689d196ca5ad30905a697d63374db",
+        "skills/gpt-image-2-6-recraft-v4/SKILL.md": "sha256:e4bade935c8634fef82f6fa44dc663ba06b6bd78ba353cfe74ed618b58e0347a",
+        "skills/happywan-45s-lipsync/SKILL.md": "sha256:f97bdce195a51c3513bfabc1bcd7fe1d8ceeebb2cf3a5cfaf9a9429090776089",
+        "skills/kling-4-5/SKILL.md": "sha256:bb11adbf641af16d7de4987784f865ec4b63b169d157a4c9ba811cc1991934bf",
+        "skills/landing-page-media-generator/SKILL.md": "sha256:2ef94d1a122e0a424da5487566bdce1dceaa8ada46dad82038c51fb9aa6c6eb5",
+        "skills/minimax-h3/SKILL.md": "sha256:956c7ecbc628265b0d39862ae702da08df65bee3c0ce49cbf7f724353f3e5144",
+        "skills/nano-banana-3/SKILL.md": "sha256:31e1a904cc474c37099c051a33ee5c678f06ef71a44bd3d6f8ef0d3b17588b01",
+        "skills/scenepond/SKILL.md": "sha256:0fb67c9e1ff422d10a30ede2456f2c0822757a0ae40ddd40e20be87596b919f0",
+        "skills/seedance-2-6/SKILL.md": "sha256:801f8bc868223c89b55abb36985a181c34968c0ae9a0fc033d1d9e590f4bfd94"
+      }
+    },
     "schedule-after-usage-reset": {
       "repo": "lemondepat/schedule-after-usage-reset",
       "resolved_ref": "a83ea16590b5c7895987b496785d228c3d4b5346",

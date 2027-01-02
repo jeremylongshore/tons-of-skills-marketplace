@@ -32,6 +32,7 @@ extend-exclude = [
   # >>> BEGIN sync-lint-ignores (managed by scripts/sync-lint-ignores.mjs — run it; do not hand-edit) <<<
   "plugins/ai-agency/hyperflow",
   "plugins/ai-agency/tonone",
+  "plugins/ai-ml/scenepond",
   "plugins/api-development/x-twitter-scraper",
   "plugins/business-tools/fiscal-odoo",
   "plugins/community/ejentum-anti-deception",

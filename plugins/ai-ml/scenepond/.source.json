@@ -1,0 +1,32 @@
+{
+  "synced_from": {
+    "repo": "lingozhi/scenepond-mcp",
+    "path": ".",
+    "branch": "main"
+  },
+  "last_sync": "2027-01-02T17:18:49.174Z",
+  "author": {
+    "name": "Scenepond",
+    "github": "lingozhi",
+    "email": "support@scenepond.ai"
+  },
+  "license": "MIT",
+  "files_synced": 15,
+  "files": [
+    ".claude-plugin/plugin.json",
+    "LICENSE",
+    "README.md",
+    "skills/ai-short-drama-director/SKILL.md",
+    "skills/ecommerce-sku-studio/SKILL.md",
+    "skills/flux-3-ltx-2-5-video/SKILL.md",
+    "skills/gemini-omni-flash-video/SKILL.md",
+    "skills/gpt-image-2-6-recraft-v4/SKILL.md",
+    "skills/happywan-45s-lipsync/SKILL.md",
+    "skills/kling-4-5/SKILL.md",
+    "skills/landing-page-media-generator/SKILL.md",
+    "skills/minimax-h3/SKILL.md",
+    "skills/nano-banana-3/SKILL.md",
+    "skills/scenepond/SKILL.md",
+    "skills/seedance-2-6/SKILL.md"
+  ]
+}

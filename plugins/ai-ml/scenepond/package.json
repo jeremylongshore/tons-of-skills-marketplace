@@ -1,0 +1,41 @@
+{
+  "name": "@intentsolutionsio/scenepond",
+  "private": true,
+  "version": "0.2.2",
+  "description": "Agent-First CLI, 12 Grade-A Model & Workflow Skills, and 5-Tool Progressive MCP for pay-per-second voiced AI video (Seedance 2.6, Kling 4.5, HappyWan 45s, Gemini Omni Flash v1.2, MiniMax H3) and 4K im",
+  "keywords": [
+    "ai-video",
+    "image-generation",
+    "landing-page",
+    "ecommerce",
+    "storyboard",
+    "seedance",
+    "kling",
+    "happywan",
+    "gemini-omni-flash",
+    "minimax-h3",
+    "mcp",
+    "cli",
+    "claude-code",
+    "claude-plugin",
+    "tonsofskills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremylongshore/tons-of-skills-marketplace.git",
+    "directory": "plugins/ai-ml/scenepond"
+  },
+  "homepage": "https://tonsofskills.com/plugins/scenepond",
+  "bugs": "https://github.com/jeremylongshore/tons-of-skills-marketplace/issues",
+  "license": "MIT",
+  "author": {
+    "name": "Scenepond",
+    "email": "support@scenepond.ai",
+    "url": "https://open.scenepond.ai/en/cli"
+  },
+  "files": [
+    "README.md",
+    ".claude-plugin",
+    "skills"
+  ]
+}

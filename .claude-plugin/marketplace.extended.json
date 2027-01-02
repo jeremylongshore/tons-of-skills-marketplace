@@ -11593,6 +11593,41 @@
         "badge": "gold",
         "lastValidated": "2026-12-25T00:00:00.000Z"
       }
+    },
+    {
+      "name": "scenepond",
+      "source": "./plugins/ai-ml/scenepond",
+      "description": "Generate pay-per-second voiced AI videos (Seedance 2.6, Kling 4.5 45s 9-grid, HappyWan 45s lip-sync, Gemini Omni Flash v1.2, MiniMax H3, FLUX 3, LTX-2.5) and 4K commercial images (Nano Banana 3, GPT Image 2.6, Seedream 5.5, Recraft v4.1) via the scenepond CLI with zero-cost dry-run validation.",
+      "version": "0.2.2",
+      "category": "ai-ml",
+      "keywords": [
+        "ai-video",
+        "image-generation",
+        "landing-page",
+        "ecommerce",
+        "storyboard",
+        "seedance",
+        "kling",
+        "happywan",
+        "gemini-omni-flash",
+        "minimax-h3",
+        "mcp",
+        "cli"
+      ],
+      "author": {
+        "name": "Scenepond",
+        "url": "https://open.scenepond.ai/en/cli",
+        "email": "support@scenepond.ai"
+      },
+      "homepage": "https://open.scenepond.ai/en/cli",
+      "repository": "https://github.com/lingozhi/scenepond-mcp",
+      "license": "MIT",
+      "verification": {
+        "score": 93,
+        "grade": "A",
+        "badge": "gold",
+        "lastValidated": "2027-01-02T00:00:00.000Z"
+      }
     }
   ]
 }
